@@ -77,10 +77,10 @@ def verify(audit_path):
     data = BOARD.read_bytes()
     sha = hashlib.sha256(data).hexdigest()
     txt = data.decode('utf-8', 'ignore')
-    chk(sha == BOARD_SHA, f'board sha256 == {BOARD_SHA[:8]} (got {sha[:8]}, size {len(data)})')
-    chk(len(data) == 991, 'board size 991')
+    chk(sha == REVERT_SHA, f'board sha256 == {REVERT_SHA[:8]} (got {sha[:8]}, size {len(data)})')
+    chk(len(data) == 972, 'board size 972')
     lines = txt.splitlines()
-    chk(sum(1 for l in lines if l.strip() == 'schema_version = 2') == 1, 'board schema_version=2 count 1')
+    chk(sum(1 for l in lines if l.strip() == 'schema_version = 2') == 0, 'board schema_version=2 count 0')
     chk('soc_source' not in txt, 'board soc_source absent')
     chk('os_profile' not in txt, 'board os_profile absent (note: placeholder path strings in audit only)')
     chk('name = "sweet"' in txt and 'soc = "SM7150"' in txt, 'board sweet/SM7150 lines')
@@ -96,12 +96,12 @@ def verify(audit_path):
     ssha = hashlib.sha256(SENT.read_bytes()).hexdigest() if SENT.exists() else ''
     chk(ssha == SENT_SHA, f'sentinel sha256 prefix {ssha[:16]}')
     # feeds / found / expected
-    chk(not (FEEDS / 'mu_basecore-8f10084c').exists(), 'mu_basecore-8f10084c ABSENT')
+    chk((FEEDS / 'mu_basecore-8f10084c').exists(), 'mu_basecore-8f10084c PRESENT')
     found = FEEDS / 'mu_basecore-89034cbb'
     chk(found.exists(), 'mu_basecore-89034cbb present')
     head = (found / '.git/HEAD').read_text().strip() if (found / '.git/HEAD').exists() else ''
     chk(head == COMMIT, f'found HEAD == {COMMIT[:12]} (got {head[:12]})')
-    chk(not (found / 'BaseTools/Source/C/bin/GenFw').exists(), 'found GenFw bin ABSENT')
+    chk((found / 'BaseTools/Source/C/bin/GenFw').exists() and (found / 'BaseTools/Source/C/bin/GenFw').stat().st_size == 335784, 'found GenFw bin PRESENT 335784B')
     wrp = found / 'BaseTools/BinWrappers/PosixLike/GenFw'
     chk(wrp.exists() and wrp.stat().st_size == 43, 'found GenFw wrapper present 43B')
     for rel, token in [

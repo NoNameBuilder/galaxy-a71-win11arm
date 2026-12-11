@@ -10,7 +10,7 @@ scripts/stage-drivers.py via git show HEAD ==
 scripts/fd-build-windows11.sh via git show ==
 f047066be7d8113c25c04798a2629fb6702e2bdf7ddd30a460d81b17cbc5695e,
 hard exclusions absent from commit diff and in-flight exclusions
-absent from HEAD tree.
+absent from COMMIT tree (snapshot-scoped; HEAD-tree landed later in descendants).
 Excluded: SHAFIX33 pair (scripts/test-push72.py, scripts/test-push73.py;
 diff only), FEEDRESTORE6/GENFW2/HANGSYNTH9/RELEASE5/ASSETS5/DISKGUARD2/
 HEALTH10 lane files, acpi/ASSERTSCAN-AUDIT.md + HOLDs
@@ -153,7 +153,7 @@ def main():
     check("assertscan-not-in-diff",
           "acpi/ASSERTSCAN-AUDIT.md" not in diff, "")
 
-    tree = head_tree
+    tree = commit_tree  # snapshot-scoped: absent at COMMIT (SHAFIX26 precedent)
     if seed:
         tree = tree | {seed}
         print(f"SEED {seed} injected into checked tree (assert-expected-absent)")

@@ -65,9 +65,9 @@ def verify(audit_path):
     headp = EXPECTED / '.git/HEAD'
     head = headp.read_text().strip() if headp.exists() else ''
     chk(head == COMMIT, f'HEAD via expected == {COMMIT[:12]} (got {head[:12]!r})')
-    # GenFw via expected (absent per GENFW2)
-    chk(not (EXPECTED / 'BaseTools/Source/C/bin/GenFw').exists(), 'GenFw bin via expected ABSENT')
-    chk(not (EXPECTED / 'BaseTools/Source/C/bin').exists(), 'GenFw bin dir via expected ABSENT')
+    # GenFw via expected (present per GENFW3: compiled size 335784)
+    chk((EXPECTED / 'BaseTools/Source/C/bin/GenFw').exists() and (EXPECTED / 'BaseTools/Source/C/bin/GenFw').stat().st_size == 335784, 'GenFw bin via expected PRESENT 335784B')
+    chk((EXPECTED / 'BaseTools/Source/C/bin').is_dir(), 'GenFw bin dir via expected PRESENT')
     wrp = EXPECTED / 'BaseTools/BinWrappers/PosixLike/GenFw'
     chk(wrp.exists() and wrp.stat().st_size == 43, 'wrapper via expected present 43B')
     # Gate3A via expected

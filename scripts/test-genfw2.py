@@ -28,9 +28,9 @@ def verify(path,label):
                 "FfsInfStatement.py"]:
         chk(tok in a, f"audit token {tok!r}")
     # live feed state (names/existence only for dirs)
-    chk(not os.path.exists(BASE+"/Source/C/bin"), "feed Source/C/bin ABSENT")
-    chk(not os.path.exists(BASE+"/Source/C/bin/GenFw"), "feed bin/GenFw ABSENT")
-    chk(not os.path.exists(EXP), "expected 8f dir ABSENT")
+    chk(os.path.isdir(BASE+"/Source/C/bin"), "feed Source/C/bin PRESENT")
+    chk(os.path.isfile(BASE+"/Source/C/bin/GenFw") and os.path.getsize(BASE+"/Source/C/bin/GenFw")==335784, "feed bin/GenFw PRESENT 335784B")
+    chk(os.path.lexists(EXP) and os.path.exists(EXP), "expected 8f dir PRESENT")
     try:
         names=os.listdir(BASE+"/Source/C/GenFw")
     except Exception: names=[]

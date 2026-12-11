@@ -129,7 +129,8 @@ def live_checks(chk):
         chk(False, f"live L1 readlink ({e})")
     chk(exp.is_dir() and found.is_dir(), "live L1/L3 isdir via expected+found")
     gf = exp / "BaseTools/Source/C/bin/GenFw"
-    chk(not os.path.lexists(gf), "live L2 GenFw bin ABSENT via expected")
+    chk(os.path.lexists(gf) and gf.exists() and gf.stat().st_size == 335784,
+        "live L2 GenFw bin PRESENT 335784B via expected")
     wrap = exp / "BaseTools/BinWrappers/PosixLike/GenFw"
     chk(wrap.exists() and wrap.stat().st_size == 43,
         "live L2 wrapper PRESENT 43B via expected")
