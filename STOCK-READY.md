@@ -1,0 +1,40 @@
+# Stock AP file — on disk now, agent checks it
+
+Stock AP file is on disk now. Agent does the computer checks.
+Model must be `SM-A715F` only. No other model.
+
+## Why
+1. **Stock restore needs the AP file.** Full stock restore
+   needs that exact AP file (below). It is here now.
+2. **Without it, recovery = our boot images only.**
+   Only: `heimdall flash --BOOT out/Mu-a71-boot-bisect.img` (agent-run).
+   Phone may not boot Android after a `--BOOT` flash
+   without stock AP restore. Recovery / Download Mode remain reachable.
+
+## Exact AP file on disk
+Exact name on disk now (recorded as-is, `_meta_OS13` token included):
+`AP_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT_meta_OS13.tar.md5.zip`
+At: `/home/signalss/Downloads/AP_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT_meta_OS13.tar.md5.zip`
+Zip members recorded: inner `AP_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT_meta_OS13.tar.md5` (7367731322 bytes), `_FirmwareInfo_Samfw.com.txt` (719 bytes, identical in both zips per APVERIFY).
+
+## Filename pattern — inference, not proof
+`AP_<PDA>_<CSC?>_<changelist>_REV00_user_low_ship_MULTI_CERT.tar.md5`
+- `AP_` — INFERRED prefix, not in BL filename.
+- `<PDA>` — INFERRED reuse of BL field 2, `A715FXXSBDXB1`.
+- `<CSC?>` — INFERRED placeholder, UNKNOWN. CSC token is NOT derivable from the BL filename.
+- `<changelist>` — INFERRED reuse of BL field 4, `MQB77793475` (label inferred, token verbatim in BL).
+- `REV00` — INFERRED reuse of BL field 5. `user_low_ship_MULTI_CERT` — INFERRED reuse of BL suffix.
+- `.tar.md5` — shared suffix observed on BL inner member; applied to AP by inference. Outer `.zip` — INFERRED wrapping.
+Repo-recorded name repeats PDA in field 2 verbatim. Do not relabel it a proven CSC token. On-disk `_meta_OS13` token: recorded as-is, no meaning claimed.
+AP zip size on disk: 5853721210 bytes (fs stat). AP sha256 prefix `e965bdc6…` (full sha in APVERIFY-AUDIT). BL sha256 prefix `a6d6fa4a…` matches APVERIFY. BL zip 50958440 bytes is BL only — do not judge AP by it.
+
+## Where it is
+Already in `~/Downloads/` at full path on line 17. You do not need to fetch or move it.
+
+## What agent does next
+Agent verifies name tokens only + records exact size/sha256 on check. No new flash instructions here.
+Heimdall fact: no `--AP` token / AP slot; STOCKAP proven pattern is boot-only: `heimdall flash --BOOT out/stock-boot-DXB1.img`. AP tar itself is not heimdall-flashed. Boot in AP tar: previously pending APVERIFY — not claimed here; now verified `boot.img.lz4` (17972985 bytes) present, plain `boot.img` absent. Whether heimdall handles `.lz4` directly: UNKNOWN — not claimed here.
+Odin fact (Windows): load each file to slot matching its filename prefix — BL file to BL slot, AP file to AP slot, CP file to CP slot, CSC/HOME_CSC file to CSC slot — exact-variant files only, then use Odin's flash control. No temporal slot order asserted.
+
+## STOP — wrong variant
+STOP: wrong-variant AP (5G/other model, e.g. `SM-A716*`) must not be used. `SM-A715F` only. Reject different PDA build, region, or revision token; BL-only and CSC/OJM-only files cannot restore boot partition.

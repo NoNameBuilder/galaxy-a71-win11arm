@@ -5,10 +5,14 @@ flashing, bootloader/unlock steps, or adb/fastboot writes by this
 project). User device tests of the FD9 and FD10 boot images have since
 run — see Device test status below.
 
-**Git snapshot:** snapshot 00:11, 69 uncommitted lane files at lane
-start; local HEAD `cfeacfc83f6a43bb1a49687581e8466df8a38c45` (snapshot
-only per `PUSH50-AUDIT.md`; `PUSH51` may land mid-lane, no push-state
-claim beyond that snapshot). Prior v5 snapshot: snapshot 23:45, 43
+**Git snapshot:** snapshot 00:21, 90 uncommitted lane files at lane
+start; local HEAD `99327f32d3b22ee8fb933e1d7406d0814140bbd0` (snapshot
+only per `PUSH53-AUDIT.md`; `PUSH54` may land mid-lane, no push-state
+claim beyond that snapshot). Prior v6 snapshot: snapshot 00:11, 69
+uncommitted lane files at lane start; HEAD
+`cfeacfc83f6a43bb1a49687581e8466df8a38c45` (snapshot only per
+`PUSH50-AUDIT.md`; `PUSH51` may land mid-lane). Prior v5 snapshot:
+snapshot 23:45, 43
 uncommitted lane files at lane start; HEAD
 `797086d3226352dc66c4d9ce2e0663a824d25669` (snapshot only per
 `PUSH47-AUDIT.md`; `PUSH48` may land mid-lane). Prior v4 snapshot: snapshot 23:26, 34
@@ -86,6 +90,9 @@ The FD8 release asset has **not** been device-tested (host-verified only).
 Recovery if hung after flashing (unchanged): force-reboot, then Samsung
 Download Mode + stock boot reflash (exact-variant stock firmware) — see
 `TEST-GUIDE.md` troubleshooting.
+Stock restore: exact-variant AP+BL files now on disk in `~/Downloads/`
+per `STOCK-READY.md` (AP sha256 pending APVERIFY — no sha claimed;
+boot.img inside AP not claimed).
 Phone-steps runbook (FD2 first, one page): `PHONE-READY.md`.
 
 ## Release v0.1.0-alpha — status (honest)
@@ -110,7 +117,7 @@ Phone-steps runbook (FD2 first, one page): `PHONE-READY.md`.
   sha256 `7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39` (pushed in PUSH43, HEAD blob; README4-era `(uncommitted)`)
   (`SHAFIX2-AUDIT.md`, `PUSH43-AUDIT.md`; historical former committed HEAD blob `db6c118eeafac471b33b5e38310cf9ee702f046b34bb7d2f0d7b08a826645831` per `VERIFY3-AUDIT.md` / `PUSH41-AUDIT.md`), and `validate.py` sole FAIL `iso-present`
   (drivers-present PASS),
-  harness health (snapshot): 117/187 pass (`HARNSWEEP-AUDIT.md`, drift noted); SHAFIX3-13 fixed 22 harnesses since (2 per batch; README5-era SHAFIX3-8 fixed 12 harnesses), not re-swept — no new pass count claimed,
+  harness health (snapshot): 117/187 pass (`HARNSWEEP-AUDIT.md`, drift noted); SHAFIX3-20 fixed 36 harnesses since (2 per batch; README6-era SHAFIX3-13 fixed 22 harnesses, README5-era SHAFIX3-8 fixed 12 harnesses), not re-swept — no new pass count claimed,
   WinPE zip usable-with-manual-synthesis with the real-tree builder run
   rc 0 (`WINPECHK-AUDIT.md`; no `WINPEBUILD-AUDIT.md` at this snapshot),
   GPT/ESP image builder rehearsal without ISO (`IMAGE-REHEARSAL-AUDIT.md`,
@@ -150,6 +157,16 @@ Phone-steps runbook (FD2 first, one page): `PHONE-READY.md`.
     82 descriptors; ⚠ oversize >1533952 B boot10 class, fit not
     claimed, `TEST-GUIDE.md` Boot image assets): B-branch asset, outcome-B (`MEMMAPFD-AUDIT.md`),
     flash gated on photo — **NOT a fix**.
+  - `Mu-a71-boot-r08rev.img` (1564672 B, sha256
+    `7518706f2aa0f37b9c621c200c73b690012f67a622a68dd500bfb5793f1868bb`,
+    embedded FD sha256
+    `676167cc503ae2de423cfbf50302fa9979af5c93dbee4821c0c2d0b3e680a1a3`;
+    ⚠ oversize >1533952 B boot10 class, fit not claimed,
+    `TEST-GUIDE.md` Boot image assets): B1-split R08-only asset,
+    present host-side (`R08FD2-AUDIT.md`), flash gated on photo
+    (BISECT-PROTOCOL Stage 3 B1) — **NOT a fix**. `TEST-GUIDE.md`
+    r08rev row in flight at snapshot (GUIDE13 audit absent — not
+    claimed landed).
 
 ## Safety — read before touching a device
 
