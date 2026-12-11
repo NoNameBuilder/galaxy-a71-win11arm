@@ -9,7 +9,7 @@
 # acpi/MUPERFECT2-AUDIT.md §3 rc0 dry-run, position after xhci-input);
 # (b) heap2-fix slot after memmap-heap-fix (GCD lane, see gate below);
 # (c) DSDT accepts MERGED8_DSDT, else MERGED7_DSDT, else MERGED6_DSDT,
-# else default merged6 path; (d) output windows11.fd.
+# else default merged8 path; (d) output windows11.fd.
 # MODE_DG=dg-inert-drop-fvtrim-fix MODE_DE=de-negative-excluded
 # Canonical Mu patch: patches/a71pkg-mu-sister-sync.patch ONLY.
 # patches/a71pkg-perfect-mu.patch EXCLUDED: same single a71.dsc hunk, same
@@ -26,14 +26,16 @@
 # overflow (FVMAIN 64 B free decompressed, auto-sized; FVMAIN_COMPACT
 # 1533952 B free, FD9-REPORT.md) -> no reclaim patch in this stack.
 # DSDT source: MERGED8_DSDT env if set, else MERGED7_DSDT if set, else
-# MERGED6_DSDT if set, else default $ROOT/acpi/merged6/a71-merged6.dsl
-# (mirrors the v10 MERGED7>MERGED6 mechanism, generalized minimally).
-# heap2-gate (GCD lane owns the verdict): patches/memmap-heap2-fix.patch
-# is ABSENT at FD11 script-write time. GCD verdict pending: build BLOCKED
-# until heap2 patch lands. This script exits fail BEFORE any copy/build
-# when the heap2 patch file is absent at runtime, unless
-# FD11_ALLOW_NO_HEAP2=1 (dry testing only, never a real FD11 build).
-# When the patch lands, it is applied fatal right after memmap-heap-fix.
+# MERGED6_DSDT if set, else default $ROOT/acpi/merged8/a71-merged8.dsl
+# (FD11 default; set MERGED7_DSDT/MERGED6_DSDT to force an older DSDT.
+# If the default file is absent the script fails listing that path.)
+# heap2-gate: patches/memmap-heap2-fix.patch has landed (comment-only,
+# HEAP2INT stacking rc0), so the gate passes without any override.
+# The gate still fails BEFORE any copy/build if the patch file is
+# absent at runtime, unless FD11_ALLOW_NO_HEAP2=1. That override is
+# retained for dry testing / backward compat only (never set it for a
+# real build). When present, the patch is applied fatal right after
+# memmap-heap-fix.
 # DWC3 vendoring (acpi/DWC3-AUDIT.md, acpi/DWC3VENDOR-AUDIT.md): the 5
 # vendor files are staged from $FD11_VENDOR_DWC3 (default
 # $ROOT/vendor/dwc3-host/Binaries; see FD11_VENDOR_DWC3 below): fail-clean
@@ -91,18 +93,21 @@ if [ -f config/a71.env ]; then
 fi
 
 # FD11 DSDT source: MERGED8_DSDT env if set, else MERGED7_DSDT env if
-# set, else MERGED6_DSDT env if set (default merged6 under acpi/).
-MERGED6_DSL="${MERGED8_DSDT:-${MERGED7_DSDT:-${MERGED6_DSDT:-$ROOT/acpi/merged6/a71-merged6.dsl}}}"
+# set, else MERGED6_DSDT env if set, else default merged8 under acpi/
+# (if that default file is absent, the existence check below fails
+# listing the expected path).
+MERGED6_DSL="${MERGED8_DSDT:-${MERGED7_DSDT:-${MERGED6_DSDT:-$ROOT/acpi/merged8/a71-merged8.dsl}}}"
 # FD11 DWC3 vendor staging dir: FD11_VENDOR_DWC3 env if set, else the
 # in-repo vendor tree (staging -> $UEFI mapping: acpi/DWC3VENDOR-AUDIT.md).
 FD11_VENDOR_DWC3="${FD11_VENDOR_DWC3:-$ROOT/vendor/dwc3-host/Binaries}"
 
 fail() { echo "BLOCKED: $*"; exit 1; }
-# heap2-gate: GCD verdict pending: build BLOCKED until heap2 patch lands.
-# Fail BEFORE any copy/build when patches/memmap-heap2-fix.patch is absent
-# at runtime. FD11_ALLOW_NO_HEAP2=1 overrides for dry testing ONLY.
+# heap2-gate: patches/memmap-heap2-fix.patch has landed (comment-only),
+# so this gate passes without FD11_ALLOW_NO_HEAP2. It still fails
+# BEFORE any copy/build if the file is absent at runtime;
+# FD11_ALLOW_NO_HEAP2=1 overrides for dry testing / backward compat ONLY.
 if [ ! -f "$PATCH_HEAP2" ] && [ "${FD11_ALLOW_NO_HEAP2:-}" != "1" ]; then
-  fail "heap2-gate: patches/memmap-heap2-fix.patch absent at runtime (GCD verdict pending: build BLOCKED until heap2 patch lands; FD11_ALLOW_NO_HEAP2=1 enables dry testing only, never a real build)"
+  fail "heap2-gate: patches/memmap-heap2-fix.patch absent at runtime (build BLOCKED: heap2 patch landed comment-only, restore it or set FD11_ALLOW_NO_HEAP2=1 for dry testing only, never a real build)"
 fi
 [ -f "$PATCH" ] || fail "patch missing: $PATCH"
 [ -f "$PATCH_MU" ] || fail "patch missing: $PATCH_MU"
@@ -118,7 +123,7 @@ fi
 [ -f "$PATCH_GIC" ] || fail "patch missing: $PATCH_GIC"
 [ -f "$PATCH_HEAP" ] || fail "patch missing: $PATCH_HEAP"
 command -v patch >/dev/null || fail "patch(1) not found"
-[ -f "$MERGED6_DSL" ] || fail "MERGED8_DSDT/MERGED7_DSDT/MERGED6_DSDT missing: $MERGED6_DSL (FD11 DSDT source not delivered yet: set MERGED8_DSDT (or MERGED7_DSDT/MERGED6_DSDT) to the merged8/merged7/merged6 DSL path, default acpi/merged6/a71-merged6.dsl; to rebuild FD10 unchanged use scripts/fd-build-windows10.sh)"
+[ -f "$MERGED6_DSL" ] || fail "MERGED8_DSDT/MERGED7_DSDT/MERGED6_DSDT missing: $MERGED6_DSL (FD11 DSDT source not delivered yet: set MERGED8_DSDT (or MERGED7_DSDT/MERGED6_DSDT) to the merged8/merged7/merged6 DSL path, default acpi/merged8/a71-merged8.dsl (set MERGED6_DSDT=$ROOT/acpi/merged6/a71-merged6.dsl to force merged6); to rebuild FD10 unchanged use scripts/fd-build-windows10.sh)"
 [ -d "$MOOREA_FIXED" ] || fail "moorea-fixed dir missing: $MOOREA_FIXED"
 for t in APIC DBG2 FACP FACS GTDT IORT PPTT; do
   [ -f "$MOOREA_FIXED/$t.aml" ] || fail "moorea-fixed AML missing: $MOOREA_FIXED/$t.aml"
@@ -215,14 +220,15 @@ apply_patch memmap-modem "$PATCH_MODEM" "$MEMMAP_C_REL" nonfatal
 # and hung on device. Restore exact name on the 0x9A917000 Conv segment.
 apply_patch memmap-heap-fix "$PATCH_HEAP" "$MEMMAP_C_REL" fatal
 grep -q '{"DXE Heap", 0x9A917000' "$UEFI/$MEMMAP_C_REL" || fail "memmap-heap-fix: exact DXE Heap descriptor missing in MemoryMapLib.c"
-# 9c. heap2-gate (GCD lane): memmap-heap2-fix applied fatal right after
-# memmap-heap-fix when the patch file exists at runtime. Absence was
-# already failed BEFORE copy/build above (FD11_ALLOW_NO_HEAP2=1 dry
-# testing only falls through here with a loud warning).
+# 9c. heap2-gate: memmap-heap2-fix (landed, comment-only) applied fatal
+# right after memmap-heap-fix when the patch file exists at runtime.
+# Absence was already failed BEFORE copy/build above; the override
+# path (FD11_ALLOW_NO_HEAP2=1, dry testing / backward compat only)
+# falls through here with a loud warning.
 if [ -f "$PATCH_HEAP2" ]; then
   apply_patch memmap-heap2-fix "$PATCH_HEAP2" "$MEMMAP_C_REL" fatal
 else
-  echo "WARN heap2-gate: memmap-heap2-fix.patch absent, FD11_ALLOW_NO_HEAP2=1 dry testing only (GCD verdict pending)"
+  echo "WARN heap2-gate: memmap-heap2-fix.patch absent, FD11_ALLOW_NO_HEAP2=1 dry testing only (backward-compat override, never a real build)"
 fi
 # 10. XHCI-input lane (UiApp only; positive-present at script-write
 # snapshot): after fv-trim-fix (CX stackfix order). No longer last Mu
@@ -251,7 +257,7 @@ done
 rm -f "$MOOREA_DIR/CSRT.aml" "$MOOREA_DIR/MCFG.aml"
 
 # Merged8/7/6 (MERGED8_DSDT > MERGED7_DSDT > MERGED6_DSDT > default
-# merged6) DSDT candidate replaces the old acpi/DSDT.aml at the v1 path.
+# merged8) DSDT candidate replaces the old acpi/DSDT.aml at the v1 path.
 # -vw 6035: narrow suppression of Error 6035 (_HID suffix must be all hex
 # digits) from merged8 TAS256X HID (non-hex suffix X, MERGE8-REPORT.md).
 iasl -vw 6035 -p "$SCRATCH/DSDT" "$MERGED6_DSL" || fail "iasl failed on MERGED8_DSDT/MERGED7_DSDT/MERGED6_DSDT=$MERGED6_DSL"
