@@ -1,0 +1,32 @@
+TASDEFAULTS register-defaults disposition for Galaxy A71 (stacked AFTER tas256x-adapt-draft.patch + tas256x-mono-fix.patch + tas256x-ppc3-fix.patch)
+NEGATIVE (comment-only): no defaults patch needed for first-boot audio test. Gate TAS256X_A71_DISABLE_PPC3=1 stays; no register write added or changed by this patch.
+Evidence: post-gate unmute is outside PPC3 - tas256x_load_config (Device.c patched:909) -> tas256x_set_power_state(POWER_ACTIVE) -> tas256x_set_power_up writes TAS256X_POWERCONTROL OPERATIONALMODE10_ACTIVE (patched:226); IV-sense enable TRUE (patched:695) and amp level PLAYBACKCFG 0x20 via tas2562_specific (patched:611) also still run. Only playback-volume (DVC_PCM) write is inside gated tas256x_load_ctrl_values: dvc_pcm[30]={0x00,0x33,0xCF,0x8E} (-50 dB).
+Mainline (REAL path /home/signalss/a71-mainline/linux-mainline/sound/soc/codecs/tas2562.c:649-660, 10-entry regcache tas2562_reg_defaults, 0 regmap_sync): { TAS2562_DVC_CFG1, 0x40 }, { TAS2562_DVC_CFG2, 0x40 }, { TAS2562_DVC_CFG3, 0x00 }, { TAS2562_DVC_CFG4, 0x00 } = 0x40400000 (~unity, +0.03 dB) post-reset DVC, and { TAS2562_PB_CFG1, 0x20 } matches the still-live Windows 0x20 write. Mainline writes no boost/limiter/BOP/BOSD/overtemp registers (0 hits), same as gate-off Windows.
+Verdict: amp is NOT left muted/silent by gate-off - it plays at reset ~unity DVC, ~50 dB hotter than gated miatoll -50 dB write. First-boot test at LOW OS volume. IV slots VSNS6/ISNS4 unchanged (needs PPC3/runtime cal, see audit).
+Apply from tas256X_win repo root AFTER draft+mono+ppc3: patch -p1 < tas256x-defaults-fix.patch
+Audit: acpi/TASDEFAULTS-AUDIT.md. Harness: scripts/test-tasdefaults.py
+--- a/tas256X_win/Device.c
++++ b/tas256X_win/Device.c
+@@ -25,6 +25,22 @@
+  */
+ #define TAS256X_A71_DISABLE_PPC3 1
+ 
++/*
++ * TASDEFAULTS audit (acpi/TASDEFAULTS-AUDIT.md): NEGATIVE - no
++ * defaults patch needed for a first-boot audio test. Post-gate
++ * unmute already runs outside the PPC3 path:
++ * tas256x_load_config -> tas256x_set_power_state(POWER_ACTIVE) ->
++ * tas256x_set_power_up writes POWERCONTROL OPERATIONALMODE10_ACTIVE.
++ * The only gated playback-volume write is DVC_PCM
++ * (dvc_pcm[tas256x_dvc_pcm] = index 30, -50 dB); after software
++ * reset the chip DVC default per mainline tas2562_reg_defaults
++ * (linux-mainline sound/soc/codecs/tas2562.c:656-659) is
++ * {0x40, 0x40, 0x00, 0x00} (~unity), and PLAYBACKCFG amp level
++ * 0x20 is still written by tas2562_specific. So the amp plays,
++ * ~50 dB hotter in DVC than the gated miatoll write: test at low
++ * OS volume. Comment-only, no register write added here.
++ */
++
+ #ifdef ALLOC_PRAGMA
+ #pragma alloc_text (PAGE, Tas2562CreateDevice)
+ #endif

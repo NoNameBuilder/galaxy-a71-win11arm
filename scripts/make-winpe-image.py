@@ -14,7 +14,10 @@ BOTH partitions with the identical PE tree preserved verbatim:
   ESP  (GPT type ESP, name "ESP", FAT32)  -- Mu/EDK2 default bootmgfw path
   pe   (GPT type basic-data, name "pe", FAT32) -- guide Method-2 layout
 plus a synthesized `EFI/BOOT/BOOTAA64.EFI` copy of bootmgfw.efi when the
-PE tree lacks one (fallback/removable-media + Renegade entry point).
+PE tree lacks one (fallback/removable-media + Renegade entry point). When
+the tree lacks bootmgfw.efi but carries EFI/BOOT/BOOTAA64.EFI (the same
+binary in the Driverless zip), bootmgfw.efi is synthesized from it in the
+staged tree only (input tree untouched).
 Optional --fd embeds the FD at /EFI/BOOT/SILICIUM_UEFI.fd on the ESP
 (production-image convention). No faking: missing required PE files
 (EFI/Microsoft/Boot/bootmgfw.efi, EFI/Microsoft/Boot/BCD, sources/boot.wim)
@@ -183,28 +186,41 @@ def main():
         print(f"FAIL  --fd artifact missing: {fd} -- no output written")
         return 1
 
-    # --- required PE files (fail clean, naming each missing file) ---
-    missing = [rel for rel in REQUIRED if find_rel(pe_dir, rel) is None]
-    for rel in REQUIRED:
-        got = find_rel(pe_dir, rel)
-        print(f"PE-FILE {rel} {'present' if got else 'MISSING'}"
-              + (f" size={got.stat().st_size} sha256={sha256(got)} path={got.relative_to(pe_dir)}" if got else ""))
-    if missing:
-        for rel in missing:
-            print(f"FAIL  missing required PE file: {rel} under --pe-dir {pe_dir} -- no output written")
-        return 1
     n_pe_files = sum(1 for p in pe_dir.rglob("*") if p.is_file())
     print(f"INFO  pe-dir file count: {n_pe_files}")
 
     screen = work / "pe-tree"
     work.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, MTOOLS_SKIP_CHECK="1")
-    # Staged copy: verbatim tree + synthesized BOOTAA64.EFI fallback when absent.
+    # Staged copy: verbatim tree + synthesized bootmgfw.efi/BOOTAA64.EFI
+    # fallbacks when absent (same binary; input tree untouched).
     if screen.exists():
         shutil.rmtree(screen)
     shutil.copytree(pe_dir, screen)
     boot_aa64 = find_rel(screen, "EFI/BOOT/BOOTAA64.EFI")
     bootmgfw = find_rel(screen, "EFI/Microsoft/Boot/bootmgfw.efi")
+    if bootmgfw is None and boot_aa64 is not None:
+        bcd = find_rel(screen, "EFI/Microsoft/Boot/BCD")
+        dest_dir = bcd.parent if bcd else screen / "EFI" / "Microsoft" / "Boot"
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        dest = dest_dir / "bootmgfw.efi"
+        shutil.copy2(boot_aa64, dest)
+        print(f"SYNTH EFI/Microsoft/Boot/bootmgfw.efi copied from {boot_aa64.relative_to(screen)} sha256={sha256(dest)} "
+              f"(Driverless zip carries bootmgfw binary as EFI/BOOT/BOOTAA64.EFI; Mu EDK2 default path)")
+        bootmgfw = dest
+
+    # --- required PE files on staged tree (fail clean, naming each missing file) ---
+    missing = [rel for rel in REQUIRED if find_rel(screen, rel) is None]
+    for rel in REQUIRED:
+        got = find_rel(screen, rel)
+        print(f"PE-FILE {rel} {'present' if got else 'MISSING'}"
+              + (f" size={got.stat().st_size} sha256={sha256(got)} path={got.relative_to(screen)}" if got else ""))
+    if missing:
+        for rel in missing:
+            print(f"FAIL  missing required PE file: {rel} under --pe-dir {pe_dir} -- no output written")
+        if "EFI/Microsoft/Boot/bootmgfw.efi" in missing:
+            print(f"FAIL  no synthesis source for bootmgfw.efi: EFI/BOOT/BOOTAA64.EFI also absent under --pe-dir {pe_dir} -- no output written")
+        return 1
     if boot_aa64 is None:
         dest = screen / "EFI" / "BOOT" / "BOOTAA64.EFI"
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -234,7 +250,7 @@ def main():
             "Layout: ESP=EFI/Microsoft/Boot/bootmgfw.efi+BCD+sources/boot.wim (Mu EDK2 path);\n"
             "pe partition same tree at root (Project-Silicium guide Method 2).\n"
             f"FD: {fd.name + ' sha256=' + sha256(fd) if fd else '(none embedded)'}\n"
-            "Synthesized EFI/BOOT/BOOTAA64.EFI from bootmgfw.efi when tree lacked one.\n")
+            "Synthesized EFI/BOOT/BOOTAA64.EFI from bootmgfw.efi / bootmgfw.efi from BOOTAA64.EFI (staged tree only) when tree lacked one.\n")
         run(["mcopy", "-i", esp, readme, "::/A71WINPE.txt"], env)
         for img, lab in ((esp, "ESP"), (pe_img, "pe")):
             r = run(["mdir", "-i", img, "-/"], env, capture=True)
