@@ -1,227 +1,183 @@
-# _SUB/PSUB completeness across A71 DSDT — NEGATIVE (zero gaps)
+# SUBSYS audit — SEC07150 INF-models strategy (host-only static)
 
-Lane BL (host-only, no device). Scratch `tmp/phase-subsys/` only,
-cleaned at lane end. Deliverables: `patches/subsys-complete.patch`
-(comment-only NEGATIVE), `scripts/test-subsys-acpi.py`,
-`logs/phase-subsys-*.log`. No DSL edited (hashes in
-`logs/phase-subsys-snapshot.log` / `-rebase.log` unchanged).
+Lane SUBSYS. Scratch `tmp/phase-subsys/` only (own shallow clone, deleted
+at lane end). No device ops, no git ops on the project. Deliverables:
+this file, `patches/subsys-strategy.patch` (**NEGATIVE**, comment-only),
+`scripts/test-subsys.py`, `logs/phase-subsys-*.log`.
 
-**Verdict: patch is NEGATIVE.** Every device present in
-`a71-perfect2.dsl` / `a71-perfect3.dsl` / `a71-merged2.dsl` whose
-staged INF carries a `SUBSYS_SEC07150` Models line already resolves
-`_SUB = SEC07150`. Zero `GAP-NEEDS-ALIAS`, zero `CONFLICT`, zero
-duplicate `_SUB`. Harness PASS exit 0; seed (PILC Alias removed in
-temp merged2 copy) FAIL exit 1 naming `PILC(QCOM14DF)=GAP-NEEDS-ALIAS`.
+## Sources
 
-## Snapshot decision
+- BSP clone (own scratch): `https://github.com/Project-Aloha/windows_silicon_qcom_moorea`
+  @ `3a2f39bc612f648c1e12c6dfa38821229b0e95c7` (URL from
+  `acpi/UFSWIN-AUDIT.md:20-21`; depth-1 clone, checked out at that commit).
+- `acpi/UFSWIN-AUDIT.md` §3 (90 `&SUBSYS_` lines / 21 files / 0 SEC07150;
+  uke format), `INVENTORY.md:72-76` (WLAN/BT SUBSYS rows),
+  `patches/moorea-a71-subsys.patch` (5 added lines, 4 files),
+  `patches/uke-wiring-fix.patch:90-102` (INF part, 2 added lines).
+- `acpi/merged8/a71-merged8.dsl`: `Name (PSUB, "SEC07150")` :35; code
+  `_SUB` definitions = **58** (57 `Alias (\_SB.PSUB, _SUB)` + 1
+  `Method (_SUB…)` on PEP0 :47; comment-only mentions excluded).
 
-At lane start `acpi/perfect3/a71-perfect3.dsl` already exists
-(sha256 `9ce93a37…`, `logs/phase-subsys-snapshot.log`), so BJ's
-perfect3 had landed. Per task preference the patch base stays
-**perfect2** (`92d797f3…`). perfect3 differs from perfect2 only at
-lines 284/383 (`Alias (\_SB.SVMJ, _HRV)` → `Name (_HRV, 0x0001)`);
-the `_SUB`/`PSUB` table is identical (40 devices, same forms).
-The comment hunk anchors on the PSUB block (lines 12–16, identical
-in both), so it rebases onto perfect3 at **offset 0** — verified
-by applying to a temp perfect3 copy + iasl 0 errors
-(`logs/phase-subsys-rebase.log`).
+Counting method (reproduces UFSWIN §3 exactly): UTF-16-decoded INFs,
+model ID tokens = RHS tokens containing `\` on `%desc% = Install, ID`
+lines; `;` comments stripped. Logs: `phase-subsys-census.log`,
+`phase-subsys-scan1.log`, `phase-subsys-apply.log`.
 
-## Method / INF-need derivation
+## 1. BSP Models format census (109 INFs, 315 model tokens)
 
-- DSDT parse (harness + independent scan, agree): brace-aware
-  `Device()` blocks, nested devices excluded from parent body,
-  `Scope(\_SB.X)` `_SUB` methods folded in. Forms counted:
-  `Alias(\_SB.PSUB,_SUB)`, `Name(_SUB,"…")`, `Method(_SUB,…)`.
-  `PSUB` = `Name (PSUB, "SEC07150")` in all three DSDTs.
-- SEC-needing HID set decoded from **staged INF Models in
-  `out/driver-manifest.json`** (retained record; BSP clones are
-  scratch-cleaned): every `hid_models`/`subsys_lines` entry
-  matching `DEV_xxxx&SUBSYS_SEC07150` → codes
-  `{141D, 141E, 1423, 142B, 143A, 1471, 14DC, 14DF}` (32 SEC
-  model/subsys lines; manifest summary counts 17 SEC07150
-  `subsys_lines` across 9 patched INFs). These are exactly the
-  BT/WLAN/GPU/AMSS/PIL-ext lines added by
-  `patches/moorea-a71-subsys.patch`, `moorea-amss-subsys.patch`,
-  `moorea-pil-pgm.patch`, `moorea-pil-ext-subsys.patch`
-  (DRIVERS-AUDIT bind matrix: only `QCOM143A` of these binds in
-  perfect2; the rest are ahead of perfect2, present in merged2).
-- A present device **needs** `_SUB=SEC07150` iff its HID code is
-  in that SEC set. All other present devices' INFs (where a BSP
-  INF exists) carry plain-HID Models only → `OK-NO-SUBSIDY-NEEDED`
-  (an `_SUB` alias there is harmless: PnP also generates a
-  `&SUBSYS_SEC07150` ID that matches no INF line).
-- Sister analogs: Silicium-ACPI@d95abf4 clone in scratch,
-  surya (`Platforms/Xiaomi/surya`, PSUB `IDP07150`) primary,
-  a52q (`Platforms/Samsung/a52q`, PSUB `IDP07180`) same `_SUB`
-  shapes with `QCOM0xxx` SM7125 HID spellings (not Moorea-binding).
+### 1a. Shapes — only one SUBSYS shape exists
 
-## Counts
+| Shape (prefix\rest) | n | Sample (file:line) |
+|---|---|---|
+| `ACPI\QCOMxxxx` plain | 168 | `Drivers/Audio/Orientation/AudioService7150.inf:36` `ACPI\QCOM14D2` |
+| `ACPI\VEN_QCOM&DEV_xxxx&SUBSYS_<val>` | 58 | `Drivers/Bluetooth/BTFMUART/qcbtfmuart7150.inf:44` `…&DEV_1471&SUBSYS_IDP07150` |
+| `QCMS\VEN_QCOM&DEV_xxxx&SUBSYS_<val>` | 18 | `Drivers/WLAN/qcwlan7150.inf:31` `…&DEV_142B&SUBSYS_IDP07150` |
+| `AUDD\…&SUBSYS_…` / `ADCM\…&SUBSYS_…` / `ADSP\…&SUBSYS_…` | 7 / 5 / 2 | `qcauddev7150.inf:46` `AUDD\VEN_QCOM&DEV_1437&SUBSYS_QRD07150`; `qcacsp7150.inf:61` `ADSP\…&SUBSYS_CLS07150` |
+| `ACPI\VEN_QCOM&DEV_xxxx` plain (no qualifier) | 5 | `Drivers/Battery/BatteryCurrentLimiter/qcfgbcl7150.inf:43` `…&DEV_147F` |
+| `QCMS\VEN_QCOM&DEV_142B` plain | 1 | `qcwlan7150.inf:30` |
+| `ACPI\VEN_QCOM&DEV_xxxx&REV_<val>` | 4 | `qcdx7150.inf:104-105` `&REV_0D13`/`&REV_0912`; `qcsmmu7150.inf:44,47` `&REV_0001` (only `&REV_0001` tokens in BSP: 2) |
+| other-prefix plain `QCOMxxxx` (AUDD5 ADCM3 ADSP2 QCMS2 DBUS1) | 13 | `qcauddev7150.inf:42` `ADCM\QCOM1425` |
+| non-QCOM bus ids (USBFN19, URS3, SWC incl. `&PLAT_7150` ×3, DEADCODE, …) | 34 | `QCListenSM_swc7150.inf:34` `SWC\VEN_QCOM&DEV_QCListenSoundModel&PLAT_7150` |
 
-| DSDT | devices | OK-ALIAS-SEC | OK-LITERAL-SEC | OK-NO-SUBSIDY-NEEDED | GAP | CONFLICT |
-|---|---|---|---|---|---|---|
-| perfect2 | 40 | 1 (GPU0) | 0 | 39 | 0 | 0 |
-| perfect3 | 40 | 1 (GPU0) | 0 | 39 | 0 | 0 |
-| merged2 | 53 | 5 (GPU0, BTH0, AMSS, PILC, PDSR) | 0 | 48 | 0 | 0 |
+Shapes searched for and **absent (n=0)** in all 109 INFs: `ACPI\QCOMxxxx&SUBSYS_…`
+(no `VEN_QCOM&DEV_`), `ACPI\SECxxxxx…` / any `SEC` token, combined
+`&SUBSYS_…&REV_…` or `&REV_…&SUBSYS_…` on one token, `&SUBSYS_SEC07150`
+(0/90). Every one of the 90 SUBSYS lines is the single shape
+`<prefix>\VEN_QCOM&DEV_xxxx&SUBSYS_<val8>`, prefix ∈ {ACPI 58, QCMS 18,
+AUDD 7, ADCM 5, ADSP 2}. SUBSYS values: IDP07150×29, QRD07150×28,
+IDPA7150×14, QRDA7150×13, QSIP7150×3, CLS07150×2, CLSA7150×1; DEV ids:
+14DF, 141E, 14B3, 14DC, 1471, 1425, 1437, 142B, 147F, 141D, 1423, 142C,
+143A, 1424, 1489.
 
-No literal `_SUB` (`Name (_SUB, "…")`) exists in any A71 DSDT;
-the only Method-form `_SUB` is PEP0 (`Return (\_SB.PSUB)`, plain-HID
-INF, classed `OK-NO-SUBSIDY-NEEDED`). Duplicate `_SUB` forms per
-device: 0 everywhere.
+### 1b. Moorea DSDT `_SUB` in the BSP tree — absent, indirect only
 
-## Device table — perfect2/perfect3 (40; identical _SUB in both)
+The BSP tree ships **no DSDT source at all**: `.dsl/.asl/.aml` count = 0
+(795 files: 109 INF, 109 CAT, 83 SYS, …). The only `_SUB`/`PSUB` evidence
+in-tree is `docs/PLATIDs.md`: platform `_SUB` strings IDP07150/IDPA7150/
+QRD07150/QRDA7150 matched against `\ _SB.PSUB` + SOID/PLST for DT-overlay
+selection. So per-device `_SUB` in Moorea's own (external firmware) DSDT
+cannot be censused from the BSP — a stated limitation, not inferred.
 
-`_SUB` = form in perfect2 (perfect3 same). INF need from manifest
-Models. Sister = surya analog form.
+Indirect evidence both ways:
 
-| Device | HID | _SUB form/value | INF SEC-need | Class | Sister (surya) analog |
-|---|---|---|---|---|---|
-| PEP0 | QCOM1419 | Method `Return(\_SB.PSUB)` → SEC07150 | no (plain) | OK-NO-SUBSIDY-NEEDED | Method in Device :559 |
-| ABD | QCOM1427 | Alias PSUB → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | Alias :253 |
-| SPMI | QCOM140C | — absent | no | OK-NO-SUBSIDY-NEEDED | Alias :39056 (A71 diverges, harmless: plain INF) |
-| SCM0 | QCOM140B | — absent | no | OK-NO-SUBSIDY-NEEDED | Alias :39018 (same note) |
-| PMIC | QCOM142E | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | Alias :275 |
-| PM01 | QCOM1430 | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | Alias :316 |
-| PMAP | QCOM142F | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | Alias :392 |
-| PRTC | ACPI000E | — absent | no (no QCOM INF) | OK-NO-SUBSIDY-NEEDED | none :426 |
-| GIO0 | QCOM140D | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | Alias :39088 |
-| MMU0 | QCOM1409 | Alias → SEC07150 | no (REV_0001-only INF; see Residuals) | OK-NO-SUBSIDY-NEEDED | Alias :29700 |
-| MMU1 | QCOM1409 | Alias → SEC07150 | no (same) | OK-NO-SUBSIDY-NEEDED | Alias :29950 |
-| UFS0 | QCOM24A5 | Alias → SEC07150 | no BSP INF (inbox storage) | OK-NO-SUBSIDY-NEEDED | Alias :110 |
-| DEV0 | — none | — absent | no | OK-NO-SUBSIDY-NEEDED | none :136 |
-| SDC2 | QCOM2466 | Alias → SEC07150 | no BSP INF | OK-NO-SUBSIDY-NEEDED | Alias :206 |
-| UCS0 | QCOM14A9 | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | none :42658 (A71 adds, harmless) |
-| URS0 | QCOM1497 | Alias → SEC07150 | no (role suffix) | OK-NO-SUBSIDY-NEEDED | Alias :42234 |
-| USB0 | — none | — absent | no | OK-NO-SUBSIDY-NEEDED | none :42257 |
-| RHUB | — none | — absent | no | OK-NO-SUBSIDY-NEEDED | none :42284 |
-| PRT1 | — none | — absent | no | OK-NO-SUBSIDY-NEEDED | none :42287 |
-| UARD | QCOM1418 | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | Alias :27161 |
-| SPI2 | QCOM140F | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | no device by name in surya (HID-class analogs alias) |
-| I2C3 | QCOM1411 | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | Alias :27199 |
-| SP07 | QCOM140F | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | no device by name in surya |
-| I2C1 | QCOM1411 | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | no surya device by name; a52q I2C1 Alias |
-| I2C8 | QCOM1411 | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | no surya device by name; a52q I2C8 Alias |
-| IC10 | QCOM1411 | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | Alias :27231 |
-| GPU0 | QCOM143A | Alias → SEC07150 | **YES** `qcdx7150.inf` SEC line | **OK-ALIAS-SEC** | Alias :30018–30021 verbatim pattern |
-| MON0 | — none | — absent | no | OK-NO-SUBSIDY-NEEDED | none :30025 |
-| ADC1 | QCOM1412 | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | Alias :43754 |
-| ADC2 | QCOM1412 | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | Alias :43887 |
-| AGR0 | ACPI000C | — absent | no | OK-NO-SUBSIDY-NEEDED | none :42722 |
-| BTNS | ACPI0011 | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | Alias :43585 |
-| CPU0–CPU7 | ACPI0007 | — absent (×8) | no | OK-NO-SUBSIDY-NEEDED | none |
+- BSP side: 90 SUBSYS-shaped Models lines presuppose `_SUB` returning
+  those values on their devices in the DSDT paired with this BSP
+  (otherwise the lines are never generated as hardware IDs).
+- A71 side: merged8 (sister-derived) carries `_SUB` on 58 devices; the
+  HID overlap with BSP SUBSYS DEV ids is exactly 7 —
+  141D (ADSP), 141E (AMSS), 1423 (CDSP), 143A (GPU0), 1471 (BTH0),
+  14DC (PDSR), 14DF (PILC). For those 7, BSP shapes present:
+  143A all shapes (plain/VEN/REV/SUBSYS); 141D/141E/1423 plain base +
+  SUBSYS (141E both in CombinedSubsystem); 1471 SUBSYS-only;
+  14DC/14DF SUBSYS-only (extensions). The other 8 BSP SUBSYS DEVs
+  (1424, 1425, 142B WLAN-child, 142C, 1437, 147F, 1489, 14B3) have no
+  merged8 `_SUB` device — device absent or child device — so no
+  Moorea-DSDT shape claim is made for them here.
 
-## Device table — merged2-only devices (13; perfect2-subset rows unchanged, +10 line offset)
+## 2. Does plain `ACPI\QCOMxxxx` bind an `_HID`+`_SUB SEC07150` device?
 
-| Device | HID | _SUB form/value | INF SEC-need | Class | Sister (surya) analog |
-|---|---|---|---|---|---|
-| UAR4 | QCOM1418 | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | Alias :27122 |
-| BTH0 | QCOM1471 | Alias → SEC07150 | **YES** BT UART + ext INFs | **OK-ALIAS-SEC** | Alias :43718–43721 |
-| AMSS | QCOM141E | Alias → SEC07150 | **YES** `qcsubsys7150.inf` + ext_mpss | **OK-ALIAS-SEC** | Device none; `Scope(\_SB.AMSS)` Method _SUB :29649 default `Return(\_SB.PSUB)` |
-| QWLN | — none (nested in AMSS) | — absent | n/a (see WLAN row below) | OK-NO-SUBSIDY-NEEDED | none :29403 (nested in AMSS) |
-| COEX | QCOM145F | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | Alias :29508 |
-| RPEN | QCOM14E0 | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | Alias :29191 |
-| GLNK | QCOM148D | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | Alias :39168 |
-| IPC0 | QCOM140E | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | Alias :39158 |
-| PILC | QCOM14DF | Alias → SEC07150 | **YES** ext INFs (pil-ext/pgm/adsp/cdsp) | **OK-ALIAS-SEC** | Device none; `Scope(\_SB.PILC)` Method _SUB :29636 default `Return(\_SB.PSUB)` (PILC-AUDIT) |
-| PDSR | QCOM14DC | Alias → SEC07150 | **YES** ext INFs | **OK-ALIAS-SEC** | Alias :29582 |
-| TFTP | QCOM148B | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | Alias :29626 |
-| SSDD | QCOM1422 | Alias → SEC07150 | no (plain model in qcsubsys INF) | OK-NO-SUBSIDY-NEEDED | Alias :29560 |
-| RFS0 | QCOM1417 | Alias → SEC07150 | no | OK-NO-SUBSIDY-NEEDED | Alias :39233 |
+**Yes for binding, with a BSP-intent caveat (below).** Evidence only
+from INFs + in-tree audits, no external PnP documentation invoked:
 
-PILC/AMSS note (pattern proof, no fix needed): sisters carry the
-`_SUB` as a Scope Method whose `SOID==0x01EF → "IDPA7150"` branch
-is dead (SOID never assigned; absent in A71 DSDTs) and whose
-default returns `\_SB.PSUB`. merged2's `Alias (\_SB.PSUB, _SUB)`
-reproduces that default with A71 `SEC07150` — the precedent patch
-`patches/amss-pilc-subsys.patch` already landed in merged2
-verbatim (merged2 header: "extra-amss-deps (verbatim + amss-pilc-
-subsys temp patch)"). AMSS alias additionally feeds the QCMS bus
-child ID (merged2 `extra-wlan-bt` comment at AMSS device).
+Co-occurrence census (per INF, same-DEV plain vs SUBSYS):
 
-## SEC-needing HIDs with no ACPI device (not GAP-NEEDS-ALIAS)
+- **5/21** SUBSYS-bearing INFs carry a same-DEV plain line in the same
+  file: `qcdx7150.inf` (plain `ACPI\QCOM143A` + `VEN…&DEV_143A`, then
+  REV, then SUBSYS lines 102-107), `qcwlan7150.inf` (plain
+  `QCMS\VEN…&DEV_142B` + 4 SUBSYS), `qcsubsys7150.inf` Combined
+  (`ACPI\QCOM141E` plain at :59/:77 alongside AMSS SUBSYS lines),
+  `qcauddev7150.inf` (`ADCM\QCOM1425`/`AUDD\QCOM1437` plain + SUBSYS),
+  `qcauddev_ext7150.inf` (plain `ADCM\QCOM1425` + SUBSYS).
+  On IDP/QRD boards these devices carry `_SUB`=IDP…/QRD… yet the plain
+  lines are kept as functioning fallback entries in the same INF —
+  i.e. BSP design treats plain as binding a `_SUB`-carrying device,
+  with SUBSYS lines as the more specific/ranked entries
+  (DXKM: SUBSYS lines even select a different, IDP install section).
+- **16/21** SUBSYS INFs are SUBSYS-only (every `Extensions/*`,
+  `Services/*`, `Libraries/Cellular/*` file, plus BT base
+  `qcbtfmuart7150.inf` — 4 SUBSYS lines, zero plain, `ExcludeFromSelect=*`).
+  There the BSP authors gated binding to the listed platforms;
+  nothing in those files relies on plain matching. Family-level split
+  example: BatteryCurrentLimiter base is plain-only
+  (`ACPI\QCOM147F` + VEN plain), its extension is SUBSYS-only.
+- Merged8 in-tree comments state the same rule for A71 devices carrying
+  the SEC07150 `_SUB` alias: plain HID binds, `_SUB` never consulted
+  (`a71-merged8.dsl:27-30` header, :2690-2694 ARPC, :3044-3047
+  RMNT…GPS); 88/109 BSP INFs have no SUBSYS line at all and bind plain.
+  `UFSWIN-AUDIT.md:108-109`: "Plain `ACPI\QCOM24A5` alone already
+  matches UFS0 `_HID` as a compatible ID; the SUBSYS line only improves
+  ranking."
 
-A `GAP-NEEDS-ALIAS` requires a present device missing `_SUB`.
-These codes have no device to alias — adding an Alias would
-require inventing a device, out of scope here:
+Rule for staging therefore: plain-suffices **iff the same INF already
+carries a same-DEV plain line**. Where the INF family is SUBSYS-only,
+follow the family pattern and add the SEC07150 SUBSYS line — do not
+invent a plain line the BSP authors deliberately omit (it changes
+platform gating and, for extensions, the intended applicability).
 
-| Code | Device | perfect2/3 | merged2 | Disposition |
-|---|---|---|---|---|
-| 1471 | BTH0 (BT) | absent | present, OK-ALIAS-SEC | complete via merged2 |
-| 141E | AMSS (modem) | absent | present, OK-ALIAS-SEC | complete via merged2 |
-| 14DF | PILC | absent | present, OK-ALIAS-SEC | complete via merged2 |
-| 14DC | PDSR | absent | present, OK-ALIAS-SEC | complete via merged2 |
-| 142B | WLAN (QCMS bus child) | absent | absent as ACPI device (by design: qcsubsys creates `QCOM142B` child from AMSS parent; AMSS `_SUB=SEC07150` propagates; sisters likewise have no ACPI QCOM142B, QWLN has no HID) | no ACPI device exists to alias; propagation unproven on device |
-| 141D | ADSP | absent | absent (device exists in surya: HID-only + Scope Method _SUB :29667 `Return(\_SB.PSUB)`) | **residual absent-device**: ext INF SEC lines inert until an ADSP device is added by its owner lane |
-| 1423 | CDSP | absent | absent (surya: Alias in Device :29606) | **residual absent-device**: same |
+## 3. Our patches audit — wrong-format count 0
 
-## Sister pattern quotes (verbatim, surya@d95abf4)
+Format test = token matches a §1a census shape byte-for-byte in shape
+(prefix preserved per file). Apply-test (`logs/phase-subsys-apply.log`):
+`moorea-a71-subsys.patch` applies **rc=0** on UTF-8-decoded,
+CRLF-kept copies of the 4 BSP INFs @3a2f39b (adds exactly the 5 SEC
+lines); on pristine UTF-16 INFs `git apply` fails on encoding only —
+staging must decode/re-encode, that is not a format error.
 
+| Added line | Format | Binding verdict |
+|---|---|---|
+| BT base `ACPI\VEN_QCOM&DEV_1471&SUBSYS_SEC07150` | valid (ACPI shape, siblings :44-47) | **SUBSYS-needed** — file has no plain fallback |
+| BT ext `ACPI\VEN_QCOM&DEV_1471&SUBSYS_SEC07150` | valid (siblings :20-23) | **SUBSYS-needed** — extension SUBSYS-only pattern |
+| WLAN `QCMS\VEN_QCOM&DEV_142B&SUBSYS_SEC07150` ×2 (ndi + NMODEM.ndi) | valid (QCMS shape, siblings in same file) | redundant-if-plain-binds — plain `QCMS\…&DEV_142B` same installs; same install sections as siblings, ranking-neutral |
+| DXKM `ACPI\VEN_QCOM&DEV_143A&SUBSYS_SEC07150` | valid (siblings :106-107) | redundant-if-plain-binds for binding (plain lines :102-103) — **but install-selecting**: SEC match routes to `QCDX_Inst_IDP_7150` instead of generic `QCDX_Inst`; staging decision, not format |
+| uke `ACPI\VEN_QCOM&DEV_24A5&SUBSYS_SEC07150` | valid (ACPI shape) | redundant-if-plain-binds (plain `ACPI\QCOM24A5` kept, same install) — ranking-up only |
+| uke `ACPI\VEN_QCOM&DEV_24A5&REV_0001` | valid shape (qcsmmu exact token) | match-unproven/inert — UFS0 has no `_HRV` (UFSWIN §1); not a SUBSYS line |
+
+**Proven wrong-format lines: 0** (0/5 moorea SUBSYS + 0/1 uke SUBSYS;
+uke REV line shape-valid).
+
+## 4. Verdict + staging strategy (for VENDRV lane)
+
+`patches/subsys-strategy.patch` is **NEGATIVE** (comment-only, zero
+hunks): the POSITIVE condition — a proven wrong-format line in our
+patches needing a fix — does not hold (count 0 above). No INF token
+changes. Per-family staging table:
+
+| INF family (BSP examples) | Plain suffices? | SEC07150 SUBSYS line |
+|---|---|---|
+| BT UART base + ext (1471) — patched | No (no plain line exists) | **Needed** — stage both patched lines |
+| WLAN base (142B) — patched | Yes (plain same install) | Optional, harmless, keep |
+| Graphics DXKM (143A) — patched | Yes (generic install) | Stage only if IDP-install GPU config wanted on A71 (sisters: GPU ❌, `INVENTORY.md:32-34`); else drop at staging |
+| uke UFS (24A5, non-BSP) | Yes (plain kept) | Keep (ranking) |
+| CombinedSubsystem base (141D/141E/1422/1423) | Yes (plain `ACPI\QCOM…` lines) | Not needed for base binding |
+| Subsystems/HexagonLoader extensions (141D/141E/1423/14DF/14DC) | No (SUBSYS-only pattern) | **Needed if extensions staged** — future VENDRV additions, same `VEN&DEV&SUBSYS_SEC07150` shape; not in current patch |
+| Audio Device base (1425/1437) | Yes (plain per-prefix lines) | Optional |
+| Audio/PMIC/Cellular extensions (1424/1425/142C/1437/147F/14B3/1489) | No (SUBSYS-only, except qcauddev_ext plain) | Needed per pattern **plus device must exist** in merged8 (14B3/1489/etc. absent — line alone insufficient) |
+| All other 88 BSP INFs | Yes (plain only, no SUBSYS pattern) | None — do not invent |
+
+## 5. Harness
+
+`python3 scripts/test-subsys.py` (stdlib only):
+
+- **BSP mode** (`--bsp tmp/phase-subsys/moorea`): 109 INFs, 315 tokens,
+  shape counts (168/58/18/…), 90 SUBSYS lines / 21 files, values
+  census, 0 SEC07150, 0 combined SUBSYS+REV, `&REV_0001`==2 (qcsmmu),
+  co-occurrence 5 both / 16 SUBSYS-only, BT SUBSYS-only + DXKM
+  co-occurrence samples, no `.dsl/.asl/.aml` in BSP, PLATIDs PSUB.
+  Log: `logs/phase-subsys-test-bsp.log` (PASS).
+- **Static mode** (default, post-cleanup): embedded census vs
+  `moorea-a71-subsys.patch` + `uke-wiring-fix.patch` (6 SUBSYS lines,
+  0 wrong-format), strategy patch NEGATIVE/no-hunks, merged8 58 `_SUB`
+  defs + PSUB, audit contents. Log: `phase-subsys-test-static.log`.
+- **Seed** (`--seed --bsp <clone>`): flips `IDP07150→SEC07150` in a tmp
+  INF-only copy tree under `tmp/phase-subsys/seed-moorea/` → census
+  assert FAILs, exit 1. Log: `phase-subsys-seed.log`.
+
+Recreate scratch (deleted at lane end, verified empty):
+```sh
+mkdir -p tmp/phase-subsys
+git clone --depth 1 https://github.com/Project-Aloha/windows_silicon_qcom_moorea tmp/phase-subsys/moorea
+git -C tmp/phase-subsys/moorea checkout 3a2f39bc612f648c1e12c6dfa38821229b0e95c7
+python3 scripts/test-subsys.py --bsp tmp/phase-subsys/moorea
+python3 scripts/test-subsys.py --seed --bsp tmp/phase-subsys/moorea  # expect FAIL/exit1
+python3 scripts/test-subsys.py                                       # static PASS anytime
 ```
-30020  Name (_HID, "QCOM143A")  // GPU0
-30021  Alias (\_SB.PSUB, _SUB)
-43720  Name (_HID, "QCOM1471")  // BTH0
-43721  Alias (\_SB.PSUB, _SUB)
-29606  Name (_HID, "QCOM1423")  // CDSP
-29607  Alias (\_SB.PSUB, _SUB)
-29638  Method (_SUB, 0, NotSerialized)  // Scope(\_SB.PILC):29636
-29640      If ((\_SB.SOID == 0x01EF)) { Return ("IDPA7150") }
-29645      Return (\_SB.PSUB)
-29667  Scope (\_SB.ADSP) { Method (_SUB, …) { Return (\_SB.PSUB) } }
-```
-PSUB/SOID: surya `Name (PSUB, "IDP07150")` / `Name (SOID,
-0xFFFFFFFF)`; a52q `IDP07180`, same shapes, conditional
-`IDPA7180`. Full sister device dump: `logs/phase-subsys-sister*.log`.
-
-## Patch rationale
-
-`patches/subsys-complete.patch` is comment-only (one comment block
-above `Name (PSUB, "SEC07150")` in perfect2, header explains the
-negative). No `Alias` lines added because no present device needs
-one: the single SEC-needing perfect2 device (GPU0) already aliases,
-and merged2's five SEC devices already alias. Adding aliases to
-plain-HID devices (SPMI/SCM0) or inventing ADSP/CDSP devices would
-exceed `Alias ONLY to GAP devices (sister-pattern-traced)` scope.
-
-## merged3 integration note
-
-Apply nothing for `_SUB` completeness. If merged3 is built from
-perfect3 + merged2 extras, the `_SUB` table carries over complete;
-just re-run `python3 scripts/test-subsys-acpi.py` (it parses
-perfect3 if present). The comment patch applies to perfect3 at
-offset 0 against the perfect2 path (rename path or `patch -p1`
-after copying); it is documentation only and may be dropped.
-
-## Residuals (unknown SUBSYS needs — not patched here)
-
-1. **ADSP (141D) / CDSP (1423) absent devices** — SEC ext-INF lines
-   exist, no A71 ACPI device in any tree. Needs device-owner lane.
-2. **WLAN 142B QCMS-child propagation** — depends on qcsubsys
-   copying AMSS `_SUB` to the created child; unproven until device
-   test (DRIVERS-AUDIT gap #3 context).
-3. **DEV_1451-class PEP profile children** — `qcpep.*7150.inf`
-   Models include plain-HID `QCOM143B…QCOM1451…` profile codes with
-   no SEC line anywhere; only PEP0 itself is a DSDT device. If any
-   profile driver internally requires a SUBSYS match it is unproven
-   (needs device test); no SEC INF line exists to alias against.
-4. **MMU0/MMU1 QCOM1409** — INF is `DEV_1409&REV_0001`-only;
-   `_HRV` reconciliation (perfect2 `SVMJ=0xFFFF` alias vs perfect3
-   `0x0001`) still open per DRIVERS-AUDIT gap #1. Not a `_SUB` issue.
-5. **UFS0/SDC2** — no BSP INF (inbox storage, DRIVERS-AUDIT gap #2);
-   `_SUB` alias present but bind claim stays `UNKNOWN`.
-6. Non-SEC SUBSYS-only INF codes with no DSDT device (e.g. audio
-   `1425/1437&SUBSYS_IDP07150/QRD07150`) — BSP completeness, not
-   A71 bind evidence.
-
-## Harness + seed result
-
-`python3 scripts/test-subsys-acpi.py` → **PASS** exit 0
-(`logs/phase-subsys-harness.log`): SEC set from manifest Models
-== {141D,141E,1423,142B,143A,1471,14DC,14DF}, PSUB==SEC07150 in
-all DSDTs, SEC-present devices resolve SEC07150 (perfect2/3: GPU0;
-merged2: GPU0/BTH0/AMSS/PILC/PDSR), duplicates 0, patch applies
-cleanly to temp perfect2, iasl on patched temp copy **0 errors**
-(AML 5089 bytes), alias count unchanged (comment-only).
-Seed `python3 scripts/test-subsys-acpi.py --seed-remove-alias` →
-**FAIL** exit 1 (`logs/phase-subsys-seed.log`), sole failure
-`PILC(QCOM14DF)=GAP-NEEDS-ALIAS eff=None`. Baseline iasl on
-unpatched perfect2/merged2 also 0 errors
-(`logs/phase-subsys-iasl-base.log`).

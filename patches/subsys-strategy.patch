@@ -1,0 +1,14 @@
+# SUBSYS NEGATIVE (comment-only, no hunks) -- SEC07150 INF-models strategy.
+# Lane SUBSYS (acpi/SUBSYS-AUDIT.md). Verdict: 0 proven wrong-format lines
+# in our patches, so the POSITIVE condition (format fix needed) fails.
+# Audited added SUBSYS lines: patches/moorea-a71-subsys.patch 5 lines
+# (BT base/ext 1471, WLAN 142B x2, DXKM 143A) + patches/uke-wiring-fix.patch
+# 1 SUBSYS line (uke 24A5). All match a BSP census shape verbatim:
+# <prefix>\VEN_QCOM&DEV_xxxx&SUBSYS_<8-char value> (90 BSP lines, prefixes
+# ACPI 58 / QCMS 18 / AUDD 7 / ADCM 5 / ADSP 2; SEC07150 in BSP = 0).
+# Apply-test: moorea-a71-subsys.patch applies rc=0 on UTF-8-decoded
+# (CRLF-kept) copies of the 4 BSP INFs @3a2f39b; on pristine UTF-16 INFs
+# git-apply fails on encoding only (staging must decode/re-encode).
+# Staging strategy (plain-suffices vs SUBSYS-needed per INF family) is the
+# table in acpi/SUBSYS-AUDIT.md section 4, for the VENDRV lane. Applying
+# this file is a no-op by design; do not git-apply it as a change.
