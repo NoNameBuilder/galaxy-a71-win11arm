@@ -5,10 +5,13 @@ flashing, bootloader/unlock steps, or adb/fastboot writes by this
 project). User device tests of the FD9 and FD10 boot images have since
 run — see Device test status below.
 
-**Git snapshot:** snapshot 00:21, 90 uncommitted lane files at lane
-start; local HEAD `99327f32d3b22ee8fb933e1d7406d0814140bbd0` (snapshot
-only per `PUSH53-AUDIT.md`; `PUSH54` may land mid-lane, no push-state
-claim beyond that snapshot). Prior v6 snapshot: snapshot 00:11, 69
+**Git snapshot:** snapshot 00:31, 100 uncommitted lane files at lane
+start; local HEAD `cfb1c885ba6c5656ffa72f89949d4736fdfb9f8b` (snapshot
+only per `PUSH57-AUDIT.md`; `PUSH58` may land mid-lane, no push-state
+claim beyond that snapshot). Prior v7 snapshot: snapshot 00:21, 90
+uncommitted lane files at lane start; HEAD
+`99327f32d3b22ee8fb933e1d7406d0814140bbd0` (snapshot only per
+`PUSH53-AUDIT.md`; `PUSH54` may land mid-lane). Prior v6 snapshot: snapshot 00:11, 69
 uncommitted lane files at lane start; HEAD
 `cfeacfc83f6a43bb1a49687581e8466df8a38c45` (snapshot only per
 `PUSH50-AUDIT.md`; `PUSH51` may land mid-lane). Prior v5 snapshot:
@@ -94,6 +97,8 @@ Stock restore: exact-variant AP+BL files now on disk in `~/Downloads/`
 per `STOCK-READY.md` (AP sha256 pending APVERIFY — no sha claimed;
 boot.img inside AP not claimed).
 Phone-steps runbook (FD2 first, one page): `PHONE-READY.md`.
+`PHONE-READY.md` PHOTO-INTAKE pointer landed per `RUNBOOK4-AUDIT.md`
+(snapshot at lane start: audit present — not claimed pushed).
 
 ## Release v0.1.0-alpha — status (honest)
 
@@ -117,7 +122,7 @@ Phone-steps runbook (FD2 first, one page): `PHONE-READY.md`.
   sha256 `7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39` (pushed in PUSH43, HEAD blob; README4-era `(uncommitted)`)
   (`SHAFIX2-AUDIT.md`, `PUSH43-AUDIT.md`; historical former committed HEAD blob `db6c118eeafac471b33b5e38310cf9ee702f046b34bb7d2f0d7b08a826645831` per `VERIFY3-AUDIT.md` / `PUSH41-AUDIT.md`), and `validate.py` sole FAIL `iso-present`
   (drivers-present PASS),
-  harness health (snapshot): 117/187 pass (`HARNSWEEP-AUDIT.md`, drift noted); SHAFIX3-20 fixed 36 harnesses since (2 per batch; README6-era SHAFIX3-13 fixed 22 harnesses, README5-era SHAFIX3-8 fixed 12 harnesses), not re-swept — no new pass count claimed,
+  harness health (snapshot): 117/187 pass (`HARNSWEEP-AUDIT.md`, drift noted); SHAFIX3-22 fixed 39 harnesses since (36+1+2=39: SHAFIX21 +1, SHAFIX22 +2; README7-era SHAFIX3-20 fixed 36 harnesses, README6-era SHAFIX3-13 fixed 22 harnesses, README5-era SHAFIX3-8 fixed 12 harnesses), not re-swept — no new pass count claimed,
   WinPE zip usable-with-manual-synthesis with the real-tree builder run
   rc 0 (`WINPECHK-AUDIT.md`; no `WINPEBUILD-AUDIT.md` at this snapshot),
   GPT/ESP image builder rehearsal without ISO (`IMAGE-REHEARSAL-AUDIT.md`,
@@ -165,8 +170,18 @@ Phone-steps runbook (FD2 first, one page): `PHONE-READY.md`.
     `TEST-GUIDE.md` Boot image assets): B1-split R08-only asset,
     present host-side (`R08FD2-AUDIT.md`), flash gated on photo
     (BISECT-PROTOCOL Stage 3 B1) — **NOT a fix**. `TEST-GUIDE.md`
-    r08rev row in flight at snapshot (GUIDE13 audit absent — not
-    claimed landed).
+    r08rev row landed per `GUIDE13-AUDIT.md` (pushed in PUSH57, HEAD
+    `cfb1c885…` snapshot).
+  - `Mu-a71-boot-r11rev.img` (1564672 B, sha256
+    `cacbb7ada8c5fc520590552e9ce1ca9a6bf5fc97223b200af189038e110aab4b`,
+    embedded FD sha256
+    `001cf95bd2ed1cbc4c4d69ad8ae94a3b0e1aa736720daad37a90a4346d25753e`;
+    ⚠ oversize >1533952 B boot10 class, fit not claimed,
+    `TEST-GUIDE.md` Boot image assets): B1-split R11-only asset,
+    present host-side (`R11FD2-AUDIT.md`), flash gated on photo
+    (BISECT-PROTOCOL Stage 3 B1) — **NOT a fix**. `TEST-GUIDE.md`
+    r11rev row landed per `GUIDE13-AUDIT.md` (pushed in PUSH57, HEAD
+    `cfb1c885…` snapshot).
 
 ## Safety — read before touching a device
 

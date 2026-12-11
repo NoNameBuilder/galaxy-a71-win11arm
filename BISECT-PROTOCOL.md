@@ -16,14 +16,35 @@ candidate texts per `acpi/ASSERTSCAN-AUDIT.md`, ranking per
 |---|---|---|---|
 | 1 — FD2 bisect (test first) | `out/Mu-a71-boot-bisect.img` | 1517568 B | `c4ff708b7f6a5de6fd764cf42b9462c72225ae7c489f314770ea9dc5fbcd5c82` |
 | 1.5 — pristine control (only if FD2 class A; **not a fix**) | `out/Mu-a71-boot-pristine.img` | 1488896 B | `d6fb941a83ac7f2c514bee1e0ecab78f6ae880239723d9f3ad11494720923be7` |
+| 1.5-S — seclog A1-branch (only if FD2 class A1; **branch asset only, not a fix**) | `out/Mu-a71-boot-seclog.img` | 1542144 B | `75bfa64ccfa38ca780d7d000f40a3a114162e1b4cef5cac44bc36ddb5dd979e3` |
 | 2 — boot11 (only if FD2 passes; **not a fix**) | `out/Mu-a71-boot11.img` | 1564672 B | `592331d97f6d4a1786841ba22e7d51cbd58614f8b2250d2ad0594d2db8e94c17` |
+| 2-C — boot12 context (Stage 2 boot12 per ASSETS2 catalog; **not a fix**; context only — Stage 2 flash asset in this protocol remains boot11 above) | `out/Mu-a71-boot12.img` | 1564672 B | `81fbd008fac58be1043b2341cadedaba874f5ffa4cd1ff581fcb6a274982e3e5` |
+| 2-B — memmaprev outcome-B branch (only if FD2 class B; **asset only, not a fix**; 82 descriptors, R08+R09+R11 omitted) | `out/Mu-a71-boot-memmaprev.img` | 1564672 B | `731d8033f04e418cb1a4f73328b027abd5a79d0d06ec2c8b8823d28077fe01d4` |
+| 2-B1a — r08rev B1-split R08-only (only after memmaprev (B1) pass photo; **asset only, not a fix**; flash gated on B1 photo only, first single-revert) | `out/Mu-a71-boot-r08rev.img` | 1564672 B | `7518706f2aa0f37b9c621c200c73b690012f67a622a68dd500bfb5793f1868bb` |
+| 2-B1b — r11rev B1-split R11-only (only on B1 photo sequence after r08rev split; **asset only, not a fix**; flash gated on B1 photo sequence only, sequence-gated after r08rev/V-R09only, not immediate next flash) | `out/Mu-a71-boot-r11rev.img` | 1564672 B | `cacbb7ada8c5fc520590552e9ce1ca9a6bf5fc97223b200af189038e110aab4b` |
 | 0 — current FD10 (context only, do not reflash for Stage 0) | `out/Mu-a71-boot10.img` | 1533952 B | `ccc3478ce91fc487e284852c04f9644d55fd15ec1e891eeef306ece3a2abc032` |
 
 From the project root:
 
 ```bash
-sha256sum out/Mu-a71-boot-bisect.img out/Mu-a71-boot-pristine.img out/Mu-a71-boot11.img
+sha256sum out/Mu-a71-boot-bisect.img out/Mu-a71-boot-pristine.img out/Mu-a71-boot-seclog.img out/Mu-a71-boot11.img out/Mu-a71-boot-memmaprev.img
 ```
+
+memmaprev row detail (`MEMMAPFD-AUDIT.md`): `out/Mu-a71-boot-memmaprev.img`
+1564672 B, sha256 `731d8033f04e418cb1a4f73328b027abd5a79d0d06ec2c8b8823d28077fe01d4`,
+82 descriptors (pristine 71 + R12 net +11; windows11 89 — R08+R09+R11
+omitted, steps 206–208). Asset only, not a fix; flash gated on FD2
+outcome-B photo (Stage 3 outcome-B branch below).
+
+seclog row detail (`SECLOGFD-AUDIT.md`): `out/Mu-a71-boot-seclog.img`
+1542144 B, sha256 `75bfa64ccfa38ca780d7d000f40a3a114162e1b4cef5cac44bc36ddb5dd979e3`,
+embedded FD `79db00735d6b34d4ea35e752cf710f84db3410450dafec3e0a48c00d495818ed`
+3145728 B (canonical FD11 stack + step 1b seclog-restore after
+windows-acpi, before mu-sister-sync). FrameBuffer glyph inner 0 vs
+canon 43 — FB DEBUG gone. Branch asset only, not a fix; flash gated
+on FD2 class A1 photo evidence (Stage 3 outcome-A/(A1) branch
+below). Photo warning: GCD DEBUG lines vanish ≠ not reached —
+absence proves SecLog routing, sec_log readout required instead.
 
 Both hashes/sizes must match the table exactly (`BISECTREADY-AUDIT.md`
 FLASH-READY for the bisect image; `BOOT11-AUDIT.md` FLASH-GATE:
@@ -168,7 +189,22 @@ splits the pre-FD3 base stack from the FD3+ memmap window.
    partition size line from its output for the report
    (`heimdall print-pit > tmp/phase-flash-pit.txt`; same-session
    bonus per `READBACK-AUDIT.md` §4); it changes nothing on the
-   phone. Send that file back with the report.
+   phone. Send that file back with the report. Then parse it and
+   record the parser output line for the report:
+
+   ```bash
+   python3 scripts/pit-parse.py tmp/phase-flash-pit.txt
+   ```
+
+   Record its output line (`BOOT raw_token=... parsed_int=...` on
+   success). If it prints `BOOT-SIZE-NOT-FOUND` (exit 2): fallback —
+   record the raw `tmp/phase-flash-pit.txt` file and eyeball the BOOT
+   size line from it for the report (parser is format-tolerant, real
+   print-pit format UNKNOWN — no abort). **Compare:** record the
+   chosen img size from the Artifacts table above (Stage 1 bisect:
+   1517568 B; pristine 1488896 B, seclog 1542144 B, boot11/memmaprev
+   1564672 B) against the BOOT size from the parse (or eyeballed
+   fallback): img size must be ≤ BOOT size else STOP — do not flash.
 5. Flash the bisect image (exact FD10-REPORT pattern, bisect file):
 
    ```bash
@@ -318,13 +354,124 @@ Send the photo + transcription + outcome letter to the main agent;
 the next lane is chosen from this table. Audits named are the
 evidence owners, not new guesses.
 
+### Stage 3 outcome-B branch — memmaprev (FULLREV, DT-10 last memmap leaf)
+
+Gate: flash memmaprev **only if FD2 outcome-B photo** (Stage 1 class
+(B): `DxeMain: MemoryBaseAddress=0x... MemoryLength=0x...` present).
+memmaprev is an asset only, not a fix; flash gated on FD2 outcome-B
+photo (`MEMMAPFD-AUDIT.md`; `acpi/HANGSYNTH2-AUDIT.md` DT-10 sequence
+`FD2=B → boot11 D` → memmap-revert variants, FULLREV last). Stage 1.5
+pristine gate unchanged: outcome-A only, this branch does not unlock
+or alter it.
+
+Deviation note (`MEMMAPFD-AUDIT.md`): heap-fix/heap2 literal
+application is impossible once R08+R09+R11 are omitted (heap-fix
+anchors on R11 output `{"PIL IPA …"}`/`{"DXE Heap Upper", …}`, heap2
+on the heap-fix comment/`{"DXE Heap", …}`; both fail rc1 in the
+minus-3 dep-probe). Semantic kept instead: untouched pristine
+descriptor `{"DXE Heap", 0x97700000, 0x04500000, …Conv…}` satisfies
+the SEC `LocateMemoryRegionByName` lookup; heap2 is comment-only
+(zero descriptor bytes). This is the HANGSYNTH2 FULLREV spec wording
+("pristine heap restore"), not literal R18/R19 patch application.
+
+1. Verify the memmaprev sha/size (table above; sha256 prefix
+   `731d8033`). Stop on mismatch. Confirm battery ≥50% and the
+   BOOT-overwrite warning above.
+2. Power off (VolDn+Power, 10 s). Enter Download Mode exactly as
+   Stage 1 step 3 (`adb reboot download` from recovery, or the
+   buttons fallback onto the blue SM-A715F Download screen).
+3. `heimdall detect` — continue only on a positive detect.
+4. Flash memmaprev (from the project root):
+
+   ```bash
+   heimdall flash --BOOT out/Mu-a71-boot-memmaprev.img
+   ```
+
+   Require rc 0 / `BOOT upload successful`. On failure: stop,
+   photograph, report exact output. Do not retry blindly.
+5. Boot, photograph the whole screen when it freezes, transcribe
+   all visible lines (Photo rule; last lines matter most).
+6. Record exactly one memmaprev outcome class:
+   - **(B1) memmaprev passes DxeCore lines** — the photo shows
+     `DxeMain: MemoryBaseAddress=0x... MemoryLength=0x...`
+     transcribed. Meaning: memmap delta R08/R09/R11 joint cause
+     confirmed (all three omitted ⇒ pass). Next: single-revert
+     splits spec (host lane; DT-10 order `FD12-MM-R09R18` →
+     `FD12-MM-R11OFF` → `FD12-MM-R08OFF+R09R18`).
+   - **(B2) memmaprev same hang text** — last line is either
+     candidate ASSERT verbatim (record which, plus
+     BaseAddress/Length hex values if shown). Meaning: cause in
+     R12/R14 or later-stack (R08/R09/R11 jointly exonerated).
+     Pointer: `acpi/HANGSYNTH2-AUDIT.md` DT-10 tree — backups
+     `FD12-MM-R12OFF` / `FD12-MM-R14OFF` next.
+   - Different hang text — record verbatim; map by last line in
+     the table below as outcome (C), do not force it into (B1)/(B2).
+7. Power off (VolDn+Power, 10 s). Stop and report with the class
+   letter (B1/B2). Do not flash anything further under this branch.
+
+### Stage 3 outcome-A/(A1) branch — seclog (FD2S-SECL asset)
+
+Gate: flash seclog **only if FD2 class A1** (Stage 1.5 outcome (A1):
+pristine passes DxeCore where FD2 hangs) — or an FD10 photo showing
+FB-only DEBUG (`SECLOGFD-AUDIT.md` STATE). Branch asset only, not a
+fix; kills FB diagnostics. Stage 1.5 pristine gate unchanged:
+outcome-A only, this branch runs after (A1), never instead of it.
+
+Photo warning (`SECLOG-AUDIT.md` §4, `SECLOGFD-AUDIT.md` STATE): with
+the SecLog restore, DEBUG reroutes FrameBufferSerialPortLib →
+SecLogSerialPortLib — screen shows only non-DEBUG ASSERT/console
+output, GCD DEBUG lines disappear, and absence of GCD lines on a
+photo ≠ GCD not reached. sec_log (`/proc/last_kmsg`) readout is
+required instead; an ASSERT text still displays and discriminates.
+
+1. Verify the seclog sha/size (table above; sha256 prefix
+   `75bfa64c`). Stop on mismatch. Confirm battery ≥50% and the
+   BOOT-overwrite warning above.
+2. Power off (VolDn+Power, 10 s). Enter Download Mode exactly as
+   Stage 1 step 3 (`adb reboot download` from recovery, or the
+   buttons fallback onto the blue SM-A715F Download screen).
+3. `heimdall detect` — continue only on a positive detect.
+4. Flash seclog (from the project root):
+
+   ```bash
+   heimdall flash --BOOT out/Mu-a71-boot-seclog.img
+   ```
+
+   Require rc 0 / `BOOT upload successful`. On failure: stop,
+   photograph, report exact output. Do not retry blindly.
+5. Boot, photograph the whole screen when it freezes, transcribe
+   all visible lines (Photo rule; last lines matter most). Record
+   GCD-line absence as routing evidence only, never as not-reached;
+   obtain the sec_log readout (`/proc/last_kmsg`) for the report.
+6. Record exactly one seclog outcome class:
+   - **(A1a) seclog passes DxeCore** — no candidate ASSERT on
+     screen and boot proceeds past DxeCore init (confirm via
+     sec_log: `DxeMain: MemoryBaseAddress=…` present). Meaning:
+     R01 FB-routing was the hang (FrameBufferSerialPortLib DEBUG
+     writer removed by the SecLog restore).
+   - **(A1b) seclog same hang text** — either candidate ASSERT
+     verbatim on screen (record which, plus sec_log lines).
+     Meaning: cause beyond R01. Next per HANGSYNTH3 tree
+     (`acpi/HANGSYNTH3-AUDIT.md`, tree unchanged DT-01..DT-14;
+     DT-07 `FD2S-SECL` leaf here, residuals ranked (i)–(iv)).
+   - Different hang text — record verbatim (+ sec_log); map by
+     last line in the table below as outcome (C), do not force
+     it into (A1a)/(A1b).
+7. Power off (VolDn+Power, 10 s). Stop and report with the class
+   letter (A1a/A1b) plus photo transcription and sec_log readout.
+   Do not flash anything further under this branch.
+
 | Outcome | What it proves | Next lane (audit file) | Suspect / next step |
 |---|---|---|---|
 | Stage 0 / (A) with `Gcd.c(2791)` last | GCD calc assert fired; MemoryProtection never registered (`acpi/DXESEQ-AUDIT.md` row 2) | `acpi/GCD-AUDIT.md` + `FDMEMMAP-AUDIT.md` reading | Photo Length vs Minimal hex decides: Length < `0x1D2000` falsifies the GCD model. On FD2 (A) the fault is pre-FD3 base/pristine (`BISECT-AUDIT.md`: stage-0 pristine build unavailable) |
 | Stage 0 / (A) with `MemoryProtectionSupport.c(529)` last | GCD passed necessarily; notify fired in CpuDxe dispatch (`acpi/DXESEQ-AUDIT.md` row 9) | `acpi/MEMPROT-AUDIT.md`, `acpi/HOBSRC-AUDIT.md` §4 ranking #1/#2 | Descriptor-only HOB source stands (`acpi/HOBSRC-AUDIT.md` verdict); unaligned-Length source outside the descriptor table is the MEMPROT lane's hunt. Photo file:line settles paraphrase-vs-real |
 | (B) FD2 passes (MemoryBaseAddress line) | Fault entered after FD2: FD3+ memmap window (`acpi/ROWSTRIAGE-AUDIT.md` outcome-B order) | `acpi/ROWSTRIAGE-AUDIT.md`, `acpi/R0911TRACE-AUDIT.md`, `FDMEMMAP-AUDIT.md`; then Stage 2 | B order: 1) **R08+R09+R11 joint** residual shrink (R09+R11 rank 1, explicitly with R08 joint — FD10 `DXE Heap 0x9A917000+0x12E9000`), 2) R12 `memmap-reserved2` HOB growth (HIGH, tiny), 3) R14 `mu-sister-sync` LargeAddressLoad (MED), 4) R17+R16 FV-size side effects; exonerated: R10/R19 no-op, R13 AP9, R20 FD11-only, whole ≤FD2 stack. No existing artifact covers FD3–FD8 at the DxeCore stage (boot9 masks it) — next step is a fresh FD5- or FD8-stack boot image build (host lane, not this protocol) |
+| (B1) memmaprev passes (MemoryBaseAddress line) | R08+R09+R11 omitted ⇒ passes: memmap delta R08/R09/R11 joint cause confirmed | `MEMMAPFD-AUDIT.md`, `acpi/HANGSYNTH2-AUDIT.md` DT-10 | Next: single-revert splits spec (DT-10 order `FD12-MM-R09R18` → `FD12-MM-R11OFF` → `FD12-MM-R08OFF+R09R18`, host lane); memmaprev was asset only, not a fix |
+| (B2) memmaprev same hang text | R08/R09/R11 jointly exonerated; cause in R12/R14 or later-stack | `acpi/HANGSYNTH2-AUDIT.md` DT-10 tree, `MEMMAPFD-AUDIT.md` | Backups `FD12-MM-R12OFF` / `FD12-MM-R14OFF` per DT-10; heap-fix/heap2 literal impossible once R08+R09+R11 omitted, pristine descriptor semantic kept (`MEMMAPFD-AUDIT.md` deviation) |
 | (A) any — suspect order | FD2 fails same text: fault is ≤FD2 (`acpi/ROWSTRIAGE-AUDIT.md` outcome-A order); discriminated by Stage 1.5 pristine control `(A1)`/`(A2)` below | `acpi/ROWSTRIAGE-AUDIT.md`, `acpi/R01TRACE-AUDIT.md`, `PRISTINEBUILD-AUDIT.md` | First run Stage 1.5. A order: 1) **R01-first** — R01 SerialPortLib (SecLog override) drop, sole PRE-capable ≤FD2 patch row (mechanism-weak per R01TRACE §4), 2) outside the patch stack (pristine-base/build delta; GAP529 residuals), 3) R05+R07+R06 FV-placement only, 4) R02, R03/R04 timing-exonerated |
 | (A1) pristine passes DxeCore lines (MemoryBaseAddress) | Pristine base passes where FD2 hangs: cause in FD2-era stack, `windows-acpi` patch / R01 seclog-drop first per ROWSTRIAGE outcome-A order | `acpi/ROWSTRIAGE-AUDIT.md`, `acpi/R01TRACE-AUDIT.md`, `PRISTINEBUILD-AUDIT.md` | Single out the R01 SerialPortLib (SecLog override) drop first; pristine base/build exonerated |
+| (A1a) seclog passes DxeCore (no ASSERT; sec_log MemoryBaseAddress) | R01 FB-routing was the hang: SecLog restore removes the FrameBufferSerialPortLib DEBUG writer | `SECLOGFD-AUDIT.md`, `SECLOG-AUDIT.md`, `acpi/R01TRACE-AUDIT.md` | Branch asset only, not a fix (FB diagnostics killed); GCD lines vanish ≠ not reached — sec_log readout discriminates |
+| (A1b) seclog same hang text (candidate ASSERT verbatim) | Cause beyond R01: hang persists with SecLog routing restored | `acpi/HANGSYNTH3-AUDIT.md` tree (DT-07 executed), `SECLOGFD-AUDIT.md` | Next per HANGSYNTH3 tree residuals (i)–(iv) ranked; ASSERT text + sec_log lines are the discriminators |
 | (A2) pristine same hang text | **Outside-stack**: pristine hakios itself hangs there; photo text = new prime evidence; all FD10-modelled-dead audits apply to pristine too | `acpi/GAP529-AUDIT.md`, `PRISTINEBUILD-AUDIT.md` | Pristine-base/build-environment lane; GAP529 residuals (EnvDxe binary-only driver, arbitrary corruption, paraphrase-error/non-assert deadloop) are the prime suspects — do not re-rank FD10-modelled-dead mechanisms |
 | (C) `Failed to Locate "DXE Heap" Memory Region!` last | SEC lookup failed; DxeCore never reached (`acpi/DXESEQ-AUDIT.md` row 1) | `acpi/HANG-AUDIT.md`, `FD9-REPORT.md` cause | `memmap-fwregions` rename mode (FD9-proven). Unexpected on FD2 — report verbatim, do not reflash |
 | (C) `MemoryProfileInit …` last, nothing after | `:2518` passed; hang in silent Handle/Image init or GCD priming (`acpi/DXESEQ-AUDIT.md` row 4) | `acpi/DXESEQ-AUDIT.md` §1c D4/D5, GCD priming lane | Priming (`CoreInitializeGcdServices`, silent DEBUG_GCD dumps suppressed on FD10) |
@@ -347,8 +494,10 @@ evidence owners, not new guesses.
 2. Power off with VolDn+Power for 10 s when done photographing.
    Do not lock the bootloader. Do not flash boot9.
 3. Report back, per stage reached:
-   - outcome class letter ((A) / (A1) / (A2) / (B) / (C) / (D) /
-     (D-later) / (D-different)), Stage 0 result or "skipped — already off";
+   - outcome class letter ((A) / (A1) / (A1a) / (A1b) / (A2) / (B) /
+     (B1) / (B2) / (C) / (D) / (D-later) / (D-different)), Stage 0
+     result or "skipped — already off" (seclog branch: add sec_log
+     readout; GCD absence = routing, ≠ not reached);
    - the full-screen photo(s) plus a transcription of **all**
      visible lines, hex values verbatim, last line first;
    - exact host outputs: `sha256sum` lines, `heimdall detect`
@@ -357,7 +506,13 @@ evidence owners, not new guesses.
      battery %, exact model string from the Download screen.
 
 Sources consolidated: `FDMEMMAP-AUDIT.md` (order, FD2-first,
-boot11-only-if-FD2-passes, ranked suspects), `PRISTINEBUILD-AUDIT.md`
+boot11-only-if-FD2-passes, ranked suspects), `MEMMAPFD-AUDIT.md`
+(memmaprev sha/size, 82 descriptors, R08+R09+R11 omitted steps
+206–208, heap-fix deviation), `SECLOGFD-AUDIT.md` (seclog sha/size,
+FD step 1b, glyph inner 0 vs canon 43, photo warning),
+`acpi/HANGSYNTH2-AUDIT.md` DT-10 (FULLREV leaf, R12/R14 backups),
+`acpi/HANGSYNTH3-AUDIT.md` tree (DT-07 seclog leaf, residuals),
+`PRISTINEBUILD-AUDIT.md`
 (pristine control FD/image sha+size, Stage 1.5 gate),
 `acpi/ROWSTRIAGE-AUDIT.md` outcome-A order (R01 > outside-stack),
 `acpi/GAP529-AUDIT.md` (residuals for (A2)), `BISECTREADY-AUDIT.md`
