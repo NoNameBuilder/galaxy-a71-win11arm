@@ -1,0 +1,22 @@
+--- a/acpi/perfect2/a71-perfect2.dsl
++++ b/acpi/perfect2/a71-perfect2.dsl
+@@ -737,10 +737,15 @@
+                 })
+                 Return (ABUF)
+             }
+-            // TODO _DOD stub: sister _DOD Package {0x24321} is the
+-            // AVS0 camera child _ADR (surya:38609-38615), not a panel
+-            // ID; no AVS0/panel child exists here. Zero placeholder
+-            // keeps sister shape until a real display child is traced.
++            // _DOD stub Zero, negative verdict (acpi/DOD-AUDIT.md):
++            // sister _DOD {0x24321} (surya:38609-38612,
++            // a52q:49648-49651) is the AVS0 camera child _ADR --
++            // the MS CAM0 example value, vendor-specific bits15:0,
++            // bit31 scheme clear -- not a panel/DP ID. perfect2 has
++            // no AVS0/panel display child, the A71 panel is cmd-mode
++            // DSI with no EDID, and the DP node is disabled: no
++            // A71-traced display ID exists. Keep Zero (not 0x24321);
++            // replace only with a traced display-child _ADR.
+             Name (_DOD, Package (0x01) { Zero })
+         }
+ 

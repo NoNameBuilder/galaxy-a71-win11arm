@@ -1,0 +1,24 @@
+--- a/acpi/a71.dsl
++++ b/acpi/a71.dsl
+@@ -183,7 +183,7 @@
+         // HC + PHY aperture); dtsi splits HC 0x3000 @1D84000, PHY @1D87000.
+         Device (UFS0)
+         {
+-            Name (_DEP, Package (One) { \_SB.PEP0 })
++            Name (_DEP, Package (0x02) { \_SB.PEP0, \_SB.GIO0 })
+             Name (_HID, "QCOM24A5")
+             Alias (\_SB.PSUB, _SUB)
+             Name (_UID, Zero)
+@@ -195,6 +195,12 @@
+                     Memory32Fixed (ReadWrite, 0x01D84000, 0x00014000)
+                     Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, )
+                     { 297 }
++                    // UFS device reset: TLMM119, active-low (mainline
++                    // &ufs_mem_hc reset-gpios; stock dev-reset states
++                    // pull-down, drive low/high). See acpi/GPIO-AUDIT.md.
++                    GpioIo (Exclusive, PullDown, 0x0000, 0x0000, IoRestrictionNone,
++                        "\\_SB.GIO0", 0x00, ResourceConsumer, ,)
++                    { 119 }
+                 })
+                 Return (RBUF)
+             }

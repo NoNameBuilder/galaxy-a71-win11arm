@@ -1,0 +1,14 @@
+--- a/Silicium-ACPI/Platforms/Samsung/a71/AcpiTables.inf
++++ b/Silicium-ACPI/Platforms/Samsung/a71/AcpiTables.inf
+@@ -9,11 +9,9 @@
+   ASL|DSDT.aml
+   ASL|Common/SSDT.aml
+   ASL|Moorea/APIC.aml
+-  ASL|Moorea/CSRT.aml
+   ASL|Moorea/DBG2.aml
+   ASL|Moorea/FACP.aml
+   ASL|Moorea/FACS.aml
+   ASL|Moorea/GTDT.aml
+   ASL|Moorea/IORT.aml
+-  ASL|Moorea/MCFG.aml
+   ASL|Moorea/PPTT.aml

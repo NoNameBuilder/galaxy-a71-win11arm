@@ -1,0 +1,20 @@
+--- a/acpi/perfect2/a71-perfect2.dsl
++++ b/acpi/perfect2/a71-perfect2.dsl
+@@ -281,7 +281,7 @@
+             Name (_HID, "QCOM1409")
+             Name (_UID, Zero)
+             Alias (\_SB.PSUB, _SUB)
+-            Alias (\_SB.SVMJ, _HRV)
++            Name (_HRV, 0x0001)
+             Name (_DEP, Package (One) { \_SB.PEP0 })
+             Method (_CRS, 0, NotSerialized)
+             {
+@@ -380,7 +380,7 @@
+             Name (_HID, "QCOM1409")
+             Name (_UID, One)
+             Alias (\_SB.PSUB, _SUB)
+-            Alias (\_SB.SVMJ, _HRV)
++            Name (_HRV, 0x0001)
+             Name (_DEP, Package (One) { \_SB.PEP0 })
+             Method (_CRS, 0, NotSerialized)
+             {

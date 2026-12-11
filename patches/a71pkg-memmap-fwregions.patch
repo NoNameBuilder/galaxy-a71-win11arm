@@ -1,0 +1,29 @@
+--- a/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
++++ b/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+@@ -45,14 +45,19 @@
+   {"SMEM", 0x86000000, 0x00200000, AddMem, MEM_RES, UNCACHEABLE, Reserv, UNCACHED_UNBUFFERED_XN},
+   {"Removed Region (QTEE/TZApps)", 0x86200000, 0x02D00000, AddMem, MEM_RES, UNCACHEABLE, Reserv, UNCACHED_UNBUFFERED_XN},
+   {"PIL Reserved", 0x8AB00000, 0x0CB00000, AddMem, MEM_RES, UNCACHEABLE, Reserv, UNCACHED_UNBUFFERED_XN},
+-  // WLAN MSA (wlan_msa_mem 0x9A700000+0x180000) sits inside the stock
+-  // DXE Heap range. Split it out Reserved (Payload pattern above) so DXE
+-  // Conventional allocation cannot hand the MSA to Windows before the WLAN
+-  // driver claims it. Heap ends unchanged (0x97700000+0x4500000), and the
+-  // heap is partitioned exactly: 0x3000000 + 0x180000 + 0x1380000.
+-  {"DXE Heap", 0x97700000, 0x03000000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
++  // Firmware regions inside the stock DXE Heap range (runtime DT:
++  // pil_cdsp_mem tail, pil_adsp_mem, wlan_msa_mem, npu_mem). Split each
++  // out Reserved (Payload pattern above) so DXE Conventional allocation
++  // cannot hand them to Windows before PIL claims them. Only the CDSP
++  // heap intersection is listed here; the rest of pil_cdsp_mem
++  // (0x96100000+0x1600000 below the heap) stays as-is. Heap ends
++  // unchanged (0x97700000+0x4500000), partitioned exactly:
++  // 0x800000 + 0x2800000 + 0x180000 + 0x80000 + 0x1300000.
++  {"PIL CDSP Heap Tail", 0x97700000, 0x00800000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
++  {"PIL ADSP", 0x97F00000, 0x02800000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
+   {"WLAN MSA", 0x9A700000, 0x00180000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
+-  {"DXE Heap Upper", 0x9A880000, 0x01380000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
++  {"PIL NPU", 0x9A880000, 0x00080000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
++  {"DXE Heap Upper", 0x9A900000, 0x01300000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+   {"Sched Heap", 0x9BC00000, 0x00400000, AddMem, SYS_MEM, SYS_MEM_CAP, BsData, WRITE_BACK_XN},
+   {"Display Reserved", 0x9C000000, 0x01800000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_THROUGH_XN},
+   {"FV Region", 0x9F800000, 0x00200000, AddMem, SYS_MEM, SYS_MEM_CAP, BsData, WRITE_BACK_XN},

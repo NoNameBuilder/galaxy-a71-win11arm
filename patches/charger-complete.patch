@@ -1,0 +1,19 @@
+--- a/acpi/perfect3/a71-perfect3.dsl
++++ b/acpi/perfect3/a71-perfect3.dsl
+@@ -464,6 +464,16 @@
+             Name (_UID, Zero)
+         }
+ 
++        // Charger/fuel-gauge: deliberately absent (CHARGER-AUDIT.md).
++        // Stock overlay has two board-rev populations: r00-r05
++        // s2mu107 (FG @0x3B on i2c-gpio TLMM42/43, IRQ TLMM104);
++        // r06/r07 merged result s2mu106 (FG @0x3B on i2c-gpio
++        // TLMM101/102, IRQ TLMM104; MFD @0x3D, IRQ TLMM68; USB-PD
++        // @0x3C, IRQ TLMM32; PCA9468 @0x57, IRQ TLMM57). Neither bus
++        // is a GENI SE and no Moorea INF binds an s2mu106/107 HID,
++        // so no device is added rather than silently picking a
++        // population. No _BIF/_BST: neither sister DSDT has a
++        // PNP0C0A battery-class device.
+         // DWC3 USB controller (URS0) + host child (mirror surya/a52q).
+         // A71 wiring is USB2-only (stock r06: maximum-speed high-speed,
+         // QMP PHY disabled); controller enumeration unchanged.

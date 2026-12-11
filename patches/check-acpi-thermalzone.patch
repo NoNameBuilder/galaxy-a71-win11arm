@@ -1,0 +1,25 @@
+--- a/scripts/check-acpi.py
++++ b/scripts/check-acpi.py
+@@ -302,7 +302,7 @@
+ 
+ TOKEN_RE = re.compile(
+     r"\bAlias\s*\(\s*[^,]+,\s*([A-Za-z0-9_]+)\s*\)"
+-    r"|\b(Device|Name|Method|Scope)\s*\(\s*([^,\)]+)"
++    r"|\b(Device|ThermalZone|PowerResource|Processor|Name|Method|Scope)\s*\(\s*([^,\)]+)"
+     r"|([{}])"
+ )
+ 
+@@ -341,11 +341,11 @@
+             continue
+         kind, arg = m.group(2), m.group(3).strip()
+         arg = arg.strip('<>\\').strip() if kind == "Scope" else re.sub(r"[^A-Za-z0-9_]", "", arg)
+-        if kind == "Device":
++        if kind in ("Device", "ThermalZone", "PowerResource", "Processor"):
+             base = cur()
+             path = f"{base}.{arg}" if base else arg
+             register(path, line)
+-            if base == "_SB":
++            if kind == "Device" and base == "_SB":
+                 top_devices.add(arg)
+             pending = path
+         elif kind == "Method":

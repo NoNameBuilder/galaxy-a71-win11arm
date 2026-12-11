@@ -1,0 +1,11 @@
+--- a/acpi/a71-perfect.dsl
++++ b/acpi/a71-perfect.dsl
+@@ -711,7 +711,7 @@
+             Name (_HID, "QCOM143A")
+             Alias (\_SB.PSUB, _SUB)
+             Name (_UID, Zero)
+-            Name (_CLS, Package (0x04) { 0x01, 0x03, 0x00, 0x00 })
++            Name (_CLS, Package (0x03) { 0x01, 0x03, 0x00 })
+             Name (_HRV, 0x7C)
+             Device (MON0)
+             {

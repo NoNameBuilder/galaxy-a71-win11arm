@@ -1,0 +1,59 @@
+--- a/Extensions/HexagonLoader/qcpilEXT7150.inf
++++ b/Extensions/HexagonLoader/qcpilEXT7150.inf
+@@ -29,6 +29,7 @@
+ 
+ [QC.NTARM64.10.0...16299]
+ %PIL.DeviceDesc% = PIL_Device_Ext, ACPI\VEN_QCOM&DEV_14DF&SUBSYS_IDP07150
++%PIL.DeviceDesc% = PIL_Device_Ext, ACPI\VEN_QCOM&DEV_14DF&SUBSYS_SEC07150
+ %PIL.DeviceDesc% = PIL_Device_Ext, ACPI\VEN_QCOM&DEV_14DF&SUBSYS_IDPA7150
+ %PIL.DeviceDesc% = PIL_Device_Ext, ACPI\VEN_QCOM&DEV_14DF&SUBSYS_QRD07150
+ %PIL.DeviceDesc% = PIL_Device_Ext, ACPI\VEN_QCOM&DEV_14DF&SUBSYS_QRDA7150
+--- a/Extensions/Subsystems/Audio/qcsubsys_ext_adsp7150.inf
++++ b/Extensions/Subsystems/Audio/qcsubsys_ext_adsp7150.inf
+@@ -130,14 +130,17 @@
+ 
+ [Extension.NTARM64]
+ %ADSP.DeviceDesc% = SUBSYS_Device_ADSP_ext, ACPI\VEN_QCOM&DEV_141D&SUBSYS_IDP07150
++%ADSP.DeviceDesc% = SUBSYS_Device_ADSP_ext, ACPI\VEN_QCOM&DEV_141D&SUBSYS_SEC07150
+ %ADSP.DeviceDesc% = SUBSYS_Device_ADSP_ext, ACPI\VEN_QCOM&DEV_141D&SUBSYS_IDPA7150
+ %ADSP.DeviceDesc% = SUBSYS_Device_ADSP_ext, ACPI\VEN_QCOM&DEV_141D&SUBSYS_QRD07150
+ %ADSP.DeviceDesc% = SUBSYS_Device_ADSP_ext, ACPI\VEN_QCOM&DEV_141D&SUBSYS_QRDA7150
+ %PIL.DeviceDesc%  = PIL_Device_Ext,         ACPI\VEN_QCOM&DEV_14DF&SUBSYS_IDP07150
++%PIL.DeviceDesc%  = PIL_Device_Ext,         ACPI\VEN_QCOM&DEV_14DF&SUBSYS_SEC07150
+ %PIL.DeviceDesc%  = PIL_Device_Ext,         ACPI\VEN_QCOM&DEV_14DF&SUBSYS_IDPA7150
+ %PIL.DeviceDesc%  = PIL_Device_Ext,         ACPI\VEN_QCOM&DEV_14DF&SUBSYS_QRD07150
+ %PIL.DeviceDesc%  = PIL_Device_Ext,         ACPI\VEN_QCOM&DEV_14DF&SUBSYS_QRDA7150
+ %PDSR.DeviceDesc% = PDSR_Device_JSN_EXT,    ACPI\VEN_QCOM&DEV_14DC&SUBSYS_IDP07150
++%PDSR.DeviceDesc% = PDSR_Device_JSN_EXT,    ACPI\VEN_QCOM&DEV_14DC&SUBSYS_SEC07150
+ %PDSR.DeviceDesc% = PDSR_Device_JSN_EXT,    ACPI\VEN_QCOM&DEV_14DC&SUBSYS_IDPA7150
+ %PDSR.DeviceDesc% = PDSR_Device_JSN_EXT,    ACPI\VEN_QCOM&DEV_14DC&SUBSYS_QRD07150
+ %PDSR.DeviceDesc% = PDSR_Device_JSN_EXT,    ACPI\VEN_QCOM&DEV_14DC&SUBSYS_QRDA7150
+@@ -174,7 +177,7 @@
+ 
+ [PIL_Reg_MSM]
+ ; ADSP registry values
+-HKR, SubsystemLoad\ADSP, MemoryReservation, %REG_DWORD%, 0x1E00000
++HKR, SubsystemLoad\ADSP, MemoryReservation, %REG_DWORD%, 0x2800000
+ 
+ [PDSR_Device_JSN_EXT.NT]
+ AddReg    = PDSRReg_common, JSON_PathMapping
+--- a/Extensions/Subsystems/Compute/qcsubsys_ext_cdsp7150.inf
++++ b/Extensions/Subsystems/Compute/qcsubsys_ext_cdsp7150.inf
+@@ -101,14 +101,17 @@
+ 
+ [Extension.NTARM64]
+ %CDSP.DeviceDesc% = SUBSYS_Device_CDSP_ext, ACPI\VEN_QCOM&DEV_1423&SUBSYS_IDP07150
++%CDSP.DeviceDesc% = SUBSYS_Device_CDSP_ext, ACPI\VEN_QCOM&DEV_1423&SUBSYS_SEC07150
+ %CDSP.DeviceDesc% = SUBSYS_Device_CDSP_ext, ACPI\VEN_QCOM&DEV_1423&SUBSYS_IDPA7150
+ %CDSP.DeviceDesc% = SUBSYS_Device_CDSP_ext, ACPI\VEN_QCOM&DEV_1423&SUBSYS_QRD07150
+ %CDSP.DeviceDesc% = SUBSYS_Device_CDSP_ext, ACPI\VEN_QCOM&DEV_1423&SUBSYS_QRDA7150
+ %PIL.DeviceDesc%  = PIL_Device_Ext,         ACPI\VEN_QCOM&DEV_14DF&SUBSYS_IDP07150
++%PIL.DeviceDesc%  = PIL_Device_Ext,         ACPI\VEN_QCOM&DEV_14DF&SUBSYS_SEC07150
+ %PIL.DeviceDesc%  = PIL_Device_Ext,         ACPI\VEN_QCOM&DEV_14DF&SUBSYS_IDPA7150
+ %PIL.DeviceDesc%  = PIL_Device_Ext,         ACPI\VEN_QCOM&DEV_14DF&SUBSYS_QRD07150
+ %PIL.DeviceDesc%  = PIL_Device_Ext,         ACPI\VEN_QCOM&DEV_14DF&SUBSYS_QRDA7150
+ %PDSR.DeviceDesc% = PDSR_Device_JSN_EXT,    ACPI\VEN_QCOM&DEV_14DC&SUBSYS_IDP07150
++%PDSR.DeviceDesc% = PDSR_Device_JSN_EXT,    ACPI\VEN_QCOM&DEV_14DC&SUBSYS_SEC07150
+ %PDSR.DeviceDesc% = PDSR_Device_JSN_EXT,    ACPI\VEN_QCOM&DEV_14DC&SUBSYS_IDPA7150
+ %PDSR.DeviceDesc% = PDSR_Device_JSN_EXT,    ACPI\VEN_QCOM&DEV_14DC&SUBSYS_QRD07150
+ %PDSR.DeviceDesc% = PDSR_Device_JSN_EXT,    ACPI\VEN_QCOM&DEV_14DC&SUBSYS_QRDA7150

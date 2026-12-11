@@ -1,0 +1,22 @@
+--- a/acpi/extra-amss-deps.dsl
++++ b/acpi/extra-amss-deps.dsl
+@@ -63,12 +63,16 @@
+         Alias (\_SB.PSUB, _SUB)
+     }
+ 
+-    // PILC (peripheral image loader controller). No _DEP/_CRS in
+-    // sisters; the SOID-based Scope _SUB method is not copied
+-    // (\_SB.SOID absent in a71.dsl, and it returns IDPA7150).
++    // PILC (peripheral image loader controller). No _DEP/_CRS/_DSM
++    // in sisters. Sister Scope _SUB method (surya:29638-29646)
++    // returns \_SB.PSUB by default; its SOID==0x01EF -> "IDPA7150"
++    // branch is dead (SOID never assigned, stays 0xFFFFFFFF; SOID
++    // absent in a71.dsl). Alias reproduces the default branch with
++    // A71 PSUB=SEC07150 -- see acpi/PILC-AUDIT.md.
+     Device (PILC)
+     {
+         Name (_HID, "QCOM14DF")
++        Alias (\_SB.PSUB, _SUB)
+         Method (_STA, 0, NotSerialized) { Return (0x0F) }
+     }
+ 

@@ -1,0 +1,15 @@
+--- a/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
++++ b/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+@@ -44,6 +44,12 @@
+   {"AOP CMD DB", 0x85F20000, 0x00020000, AddMem, MEM_RES, UNCACHEABLE, Reserv, UNCACHED_UNBUFFERED_XN},
+   {"SMEM", 0x86000000, 0x00200000, AddMem, MEM_RES, UNCACHEABLE, Reserv, UNCACHED_UNBUFFERED_XN},
+   {"Removed Region (QTEE/TZApps)", 0x86200000, 0x02D00000, AddMem, MEM_RES, UNCACHEABLE, Reserv, UNCACHED_UNBUFFERED_XN},
++  // PIL modem (pil_modem_mem 0x8D000000+0x08C00000; winner in
++  // acpi/PIL-AUDIT.md) already lies inside this entry
++  // (0x8AB00000+0x0CB00000 Reserv, ..0x97600000), so no Conv segment
++  // covers it and no modem split is needed (negative patch; proof
++  // in acpi/MEMMAP-MODEM-AUDIT.md). Loser base-map variant
++  // 0x8B000000+0x08400000 is likewise inside this entry.
+   {"PIL Reserved", 0x8AB00000, 0x0CB00000, AddMem, MEM_RES, UNCACHEABLE, Reserv, UNCACHED_UNBUFFERED_XN},
+   // Firmware regions inside the stock DXE Heap range (runtime DT:
+   // pil_cdsp_mem tail, pil_adsp_mem, wlan_msa_mem, npu_mem). Split each

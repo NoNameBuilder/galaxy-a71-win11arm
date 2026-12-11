@@ -1,0 +1,2511 @@
+{
+ "schema": 1,
+ "source": {
+  "repo": "https://github.com/Project-Silicium/Silicium-ACPI",
+  "commit": "d95abf48088db3ee186d9c218d924fdfecd0673d",
+  "surya": "Platforms/Xiaomi/surya/Decompiled/DSDT.dsl",
+  "a52q": "Platforms/Samsung/a52q/Decompiled/DSDT.dsl"
+ },
+ "counts": {
+  "surya": 135,
+  "a52q": 139
+ },
+ "surya": [
+  {
+   "path": "\\_SB.AUDS",
+   "name": "AUDS",
+   "kind": "Device",
+   "hid": "QCOM14D2",
+   "cid": [],
+   "uid": "Zero",
+   "line": 104
+  },
+  {
+   "path": "\\_SB.UFS0",
+   "name": "UFS0",
+   "kind": "Device",
+   "hid": "QCOM24A5",
+   "cid": [],
+   "uid": "Zero",
+   "line": 110
+  },
+  {
+   "path": "\\_SB.UFS0.DEV0",
+   "name": "DEV0",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 136
+  },
+  {
+   "path": "\\_SB.SDC1",
+   "name": "SDC1",
+   "kind": "Device",
+   "hid": "QCOM24BF",
+   "cid": [],
+   "uid": "Zero",
+   "line": 150
+  },
+  {
+   "path": "\\_SB.SDC1.EMMC",
+   "name": "EMMC",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 188
+  },
+  {
+   "path": "\\_SB.SDC2",
+   "name": "SDC2",
+   "kind": "Device",
+   "hid": "QCOM2466",
+   "cid": [],
+   "uid": "One",
+   "line": 206
+  },
+  {
+   "path": "\\_SB.ABD",
+   "name": "ABD",
+   "kind": "Device",
+   "hid": "QCOM1427",
+   "cid": [],
+   "uid": "Zero",
+   "line": 253
+  },
+  {
+   "path": "\\_SB.PMIC",
+   "name": "PMIC",
+   "kind": "Device",
+   "hid": "QCOM142E",
+   "cid": [
+    "PNP0CA3"
+   ],
+   "uid": null,
+   "line": 275
+  },
+  {
+   "path": "\\_SB.PM01",
+   "name": "PM01",
+   "kind": "Device",
+   "hid": "QCOM1430",
+   "cid": [],
+   "uid": "One",
+   "line": 316
+  },
+  {
+   "path": "\\_SB.PMAP",
+   "name": "PMAP",
+   "kind": "Device",
+   "hid": "QCOM142F",
+   "cid": [],
+   "uid": null,
+   "line": 392
+  },
+  {
+   "path": "\\_SB.PRTC",
+   "name": "PRTC",
+   "kind": "Device",
+   "hid": "ACPI000E",
+   "cid": [],
+   "uid": null,
+   "line": 426
+  },
+  {
+   "path": "\\_SB.BAT1",
+   "name": "BAT1",
+   "kind": "Device",
+   "hid": "PMFG",
+   "cid": [],
+   "uid": "Zero",
+   "line": 485
+  },
+  {
+   "path": "\\_SB.BCL1",
+   "name": "BCL1",
+   "kind": "Device",
+   "hid": "QCOM147F",
+   "cid": [],
+   "uid": null,
+   "line": 501
+  },
+  {
+   "path": "\\_SB.PEP0",
+   "name": "PEP0",
+   "kind": "Device",
+   "hid": "QCOM1419",
+   "cid": [
+    "PNP0D80"
+   ],
+   "uid": null,
+   "line": 559
+  },
+  {
+   "path": "\\_SB.BAM1",
+   "name": "BAM1",
+   "kind": "Device",
+   "hid": "QCOM140A",
+   "cid": [],
+   "uid": "One",
+   "line": 26984
+  },
+  {
+   "path": "\\_SB.BAM5",
+   "name": "BAM5",
+   "kind": "Device",
+   "hid": "QCOM140A",
+   "cid": [],
+   "uid": "0x05",
+   "line": 27007
+  },
+  {
+   "path": "\\_SB.BAM6",
+   "name": "BAM6",
+   "kind": "Device",
+   "hid": "QCOM140A",
+   "cid": [],
+   "uid": "0x06",
+   "line": 27030
+  },
+  {
+   "path": "\\_SB.BAM7",
+   "name": "BAM7",
+   "kind": "Device",
+   "hid": "QCOM140A",
+   "cid": [],
+   "uid": "0x07",
+   "line": 27053
+  },
+  {
+   "path": "\\_SB.BAME",
+   "name": "BAME",
+   "kind": "Device",
+   "hid": "QCOM140A",
+   "cid": [],
+   "uid": "0x0E",
+   "line": 27076
+  },
+  {
+   "path": "\\_SB.BAMF",
+   "name": "BAMF",
+   "kind": "Device",
+   "hid": "QCOM140A",
+   "cid": [],
+   "uid": "0x0F",
+   "line": 27099
+  },
+  {
+   "path": "\\_SB.UAR4",
+   "name": "UAR4",
+   "kind": "Device",
+   "hid": "QCOM1418",
+   "cid": [],
+   "uid": "0x04",
+   "line": 27122
+  },
+  {
+   "path": "\\_SB.UARD",
+   "name": "UARD",
+   "kind": "Device",
+   "hid": "QCOM1418",
+   "cid": [],
+   "uid": "0x09",
+   "line": 27161
+  },
+  {
+   "path": "\\_SB.I2C3",
+   "name": "I2C3",
+   "kind": "Device",
+   "hid": "QCOM1411",
+   "cid": [],
+   "uid": "0x03",
+   "line": 27199
+  },
+  {
+   "path": "\\_SB.IC10",
+   "name": "IC10",
+   "kind": "Device",
+   "hid": "QCOM1411",
+   "cid": [],
+   "uid": "0x0A",
+   "line": 27231
+  },
+  {
+   "path": "\\_SB.SPI1",
+   "name": "SPI1",
+   "kind": "Device",
+   "hid": "QCOM140F",
+   "cid": [],
+   "uid": "One",
+   "line": 27263
+  },
+  {
+   "path": "\\_SB.SP12",
+   "name": "SP12",
+   "kind": "Device",
+   "hid": "QCOM140F",
+   "cid": [],
+   "uid": "0x0C",
+   "line": 27297
+  },
+  {
+   "path": "\\_SB.RPEN",
+   "name": "RPEN",
+   "kind": "Device",
+   "hid": "QCOM14E0",
+   "cid": [],
+   "uid": null,
+   "line": 29191
+  },
+  {
+   "path": "\\_SB.PILC",
+   "name": "PILC",
+   "kind": "Device",
+   "hid": "QCOM14DF",
+   "cid": [],
+   "uid": null,
+   "line": 29197
+  },
+  {
+   "path": "\\_SB.CDI",
+   "name": "CDI",
+   "kind": "Device",
+   "hid": "QCOM1432",
+   "cid": [],
+   "uid": null,
+   "line": 29206
+  },
+  {
+   "path": "\\_SB.ADSP",
+   "name": "ADSP",
+   "kind": "Device",
+   "hid": "QCOM141D",
+   "cid": [],
+   "uid": null,
+   "line": 29221
+  },
+  {
+   "path": "\\_SB.ADSP.SLM1",
+   "name": "SLM1",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 29251
+  },
+  {
+   "path": "\\_SB.ADSP.ADCM",
+   "name": "ADCM",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 29272
+  },
+  {
+   "path": "\\_SB.ADSP.ADCM.AUDD",
+   "name": "AUDD",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 29300
+  },
+  {
+   "path": "\\_SB.ADSP.ADCM.AUDD.MBHC",
+   "name": "MBHC",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 29358
+  },
+  {
+   "path": "\\_SB.ADSP.ADCM.AUDD.QCRT",
+   "name": "QCRT",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 29371
+  },
+  {
+   "path": "\\_SB.AMSS",
+   "name": "AMSS",
+   "kind": "Device",
+   "hid": "QCOM141E",
+   "cid": [],
+   "uid": null,
+   "line": 29379
+  },
+  {
+   "path": "\\_SB.AMSS.QWLN",
+   "name": "QWLN",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 29403
+  },
+  {
+   "path": "\\_SB.COEX",
+   "name": "COEX",
+   "kind": "Device",
+   "hid": "QCOM145F",
+   "cid": [],
+   "uid": null,
+   "line": 29508
+  },
+  {
+   "path": "\\_SB.QSM",
+   "name": "QSM",
+   "kind": "Device",
+   "hid": "QCOM1420",
+   "cid": [],
+   "uid": null,
+   "line": 29531
+  },
+  {
+   "path": "\\_SB.SSDD",
+   "name": "SSDD",
+   "kind": "Device",
+   "hid": "QCOM1422",
+   "cid": [],
+   "uid": null,
+   "line": 29560
+  },
+  {
+   "path": "\\_SB.MPTM",
+   "name": "MPTM",
+   "kind": "Device",
+   "hid": "QCOM14AF",
+   "cid": [],
+   "uid": null,
+   "line": 29572
+  },
+  {
+   "path": "\\_SB.PDSR",
+   "name": "PDSR",
+   "kind": "Device",
+   "hid": "QCOM14DC",
+   "cid": [],
+   "uid": null,
+   "line": 29582
+  },
+  {
+   "path": "\\_SB.CDSP",
+   "name": "CDSP",
+   "kind": "Device",
+   "hid": "QCOM1423",
+   "cid": [],
+   "uid": null,
+   "line": 29594
+  },
+  {
+   "path": "\\_SB.TFTP",
+   "name": "TFTP",
+   "kind": "Device",
+   "hid": "QCOM148B",
+   "cid": [],
+   "uid": null,
+   "line": 29626
+  },
+  {
+   "path": "\\_SB.LLC",
+   "name": "LLC",
+   "kind": "Device",
+   "hid": "QCOM148C",
+   "cid": [],
+   "uid": null,
+   "line": 29675
+  },
+  {
+   "path": "\\_SB.MMU0",
+   "name": "MMU0",
+   "kind": "Device",
+   "hid": "QCOM1409",
+   "cid": [],
+   "uid": "Zero",
+   "line": 29700
+  },
+  {
+   "path": "\\_SB.MMU1",
+   "name": "MMU1",
+   "kind": "Device",
+   "hid": "QCOM1409",
+   "cid": [],
+   "uid": "One",
+   "line": 29950
+  },
+  {
+   "path": "\\_SB.IMM0",
+   "name": "IMM0",
+   "kind": "Device",
+   "hid": "QCOM149B",
+   "cid": [],
+   "uid": "Zero",
+   "line": 30004
+  },
+  {
+   "path": "\\_SB.IMM1",
+   "name": "IMM1",
+   "kind": "Device",
+   "hid": "QCOM149B",
+   "cid": [],
+   "uid": "One",
+   "line": 30011
+  },
+  {
+   "path": "\\_SB.GPU0",
+   "name": "GPU0",
+   "kind": "Device",
+   "hid": "QCOM143A",
+   "cid": [],
+   "uid": "Zero",
+   "line": 30018
+  },
+  {
+   "path": "\\_SB.GPU0.MON0",
+   "name": "MON0",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 30025
+  },
+  {
+   "path": "\\_SB.GPU0.AVS0",
+   "name": "AVS0",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 38613
+  },
+  {
+   "path": "\\_SB.SCM0",
+   "name": "SCM0",
+   "kind": "Device",
+   "hid": "QCOM140B",
+   "cid": [],
+   "uid": "Zero",
+   "line": 39018
+  },
+  {
+   "path": "\\_SB.TREE",
+   "name": "TREE",
+   "kind": "Device",
+   "hid": "QCOM1476",
+   "cid": [],
+   "uid": "Zero",
+   "line": 39029
+  },
+  {
+   "path": "\\_SB.SPMI",
+   "name": "SPMI",
+   "kind": "Device",
+   "hid": "QCOM140C",
+   "cid": [
+    "PNP0CA2"
+   ],
+   "uid": "One",
+   "line": 39056
+  },
+  {
+   "path": "\\_SB.GIO0",
+   "name": "GIO0",
+   "kind": "Device",
+   "hid": "QCOM140D",
+   "cid": [],
+   "uid": "Zero",
+   "line": 39088
+  },
+  {
+   "path": "\\_SB.IPC0",
+   "name": "IPC0",
+   "kind": "Device",
+   "hid": "QCOM140E",
+   "cid": [],
+   "uid": null,
+   "line": 39158
+  },
+  {
+   "path": "\\_SB.GLNK",
+   "name": "GLNK",
+   "kind": "Device",
+   "hid": "QCOM148D",
+   "cid": [],
+   "uid": "Zero",
+   "line": 39168
+  },
+  {
+   "path": "\\_SB.ARPC",
+   "name": "ARPC",
+   "kind": "Device",
+   "hid": "QCOM1460",
+   "cid": [],
+   "uid": null,
+   "line": 39210
+  },
+  {
+   "path": "\\_SB.ARPD",
+   "name": "ARPD",
+   "kind": "Device",
+   "hid": "QCOM148A",
+   "cid": [],
+   "uid": null,
+   "line": 39222
+  },
+  {
+   "path": "\\_SB.RFS0",
+   "name": "RFS0",
+   "kind": "Device",
+   "hid": "QCOM1417",
+   "cid": [],
+   "uid": null,
+   "line": 39233
+  },
+  {
+   "path": "\\_SB.IPA",
+   "name": "IPA",
+   "kind": "Device",
+   "hid": "QCOM1470",
+   "cid": [],
+   "uid": "Zero",
+   "line": 39289
+  },
+  {
+   "path": "\\_SB.GSI",
+   "name": "GSI",
+   "kind": "Device",
+   "hid": "QCOM1483",
+   "cid": [],
+   "uid": "Zero",
+   "line": 39328
+  },
+  {
+   "path": "\\_SB.QDIG",
+   "name": "QDIG",
+   "kind": "Device",
+   "hid": "QCOM1414",
+   "cid": [],
+   "uid": null,
+   "line": 39362
+  },
+  {
+   "path": "\\_SB.SSM",
+   "name": "SSM",
+   "kind": "Device",
+   "hid": "QCOM1415",
+   "cid": [],
+   "uid": null,
+   "line": 39372
+  },
+  {
+   "path": "\\_SB.SYSM",
+   "name": "SYSM",
+   "kind": "Device",
+   "hid": "ACPI0010",
+   "cid": [],
+   "uid": "0x00100000",
+   "line": 39387
+  },
+  {
+   "path": "\\_SB.SYSM.CLUS",
+   "name": "CLUS",
+   "kind": "Device",
+   "hid": "ACPI0010",
+   "cid": [],
+   "uid": "0x10",
+   "line": 39426
+  },
+  {
+   "path": "\\_SB.SYSM.CLUS.CPU0",
+   "name": "CPU0",
+   "kind": "Device",
+   "hid": "ACPI0007",
+   "cid": [],
+   "uid": "Zero",
+   "line": 39495
+  },
+  {
+   "path": "\\_SB.SYSM.CLUS.CPU1",
+   "name": "CPU1",
+   "kind": "Device",
+   "hid": "ACPI0007",
+   "cid": [],
+   "uid": "One",
+   "line": 39667
+  },
+  {
+   "path": "\\_SB.SYSM.CLUS.CPU2",
+   "name": "CPU2",
+   "kind": "Device",
+   "hid": "ACPI0007",
+   "cid": [],
+   "uid": "0x02",
+   "line": 39839
+  },
+  {
+   "path": "\\_SB.SYSM.CLUS.CPU3",
+   "name": "CPU3",
+   "kind": "Device",
+   "hid": "ACPI0007",
+   "cid": [],
+   "uid": "0x03",
+   "line": 40011
+  },
+  {
+   "path": "\\_SB.SYSM.CLUS.CPU4",
+   "name": "CPU4",
+   "kind": "Device",
+   "hid": "ACPI0007",
+   "cid": [],
+   "uid": "0x04",
+   "line": 40183
+  },
+  {
+   "path": "\\_SB.SYSM.CLUS.CPU5",
+   "name": "CPU5",
+   "kind": "Device",
+   "hid": "ACPI0007",
+   "cid": [],
+   "uid": "0x05",
+   "line": 40355
+  },
+  {
+   "path": "\\_SB.SYSM.CLUS.CPU6",
+   "name": "CPU6",
+   "kind": "Device",
+   "hid": "ACPI0007",
+   "cid": [],
+   "uid": "0x06",
+   "line": 40527
+  },
+  {
+   "path": "\\_SB.SYSM.CLUS.CPU7",
+   "name": "CPU7",
+   "kind": "Device",
+   "hid": "ACPI0007",
+   "cid": [],
+   "uid": "0x07",
+   "line": 40699
+  },
+  {
+   "path": "\\_SB.GPS",
+   "name": "GPS",
+   "kind": "Device",
+   "hid": "QCOM1472",
+   "cid": [],
+   "uid": "Zero",
+   "line": 40873
+  },
+  {
+   "path": "\\_SB.QGP0",
+   "name": "QGP0",
+   "kind": "Device",
+   "hid": "QCOM1493",
+   "cid": [],
+   "uid": "Zero",
+   "line": 40903
+  },
+  {
+   "path": "\\_SB.QGP1",
+   "name": "QGP1",
+   "kind": "Device",
+   "hid": "QCOM1493",
+   "cid": [],
+   "uid": "One",
+   "line": 40934
+  },
+  {
+   "path": "\\_SB.QWPP",
+   "name": "QWPP",
+   "kind": "Device",
+   "hid": "QCOM1481",
+   "cid": [],
+   "uid": "Zero",
+   "line": 40965
+  },
+  {
+   "path": "\\_SB.NFCD",
+   "name": "NFCD",
+   "kind": "Device",
+   "hid": "NXP1001",
+   "cid": [
+    "ACPINXP1001"
+   ],
+   "uid": null,
+   "line": 40995
+  },
+  {
+   "path": "\\_SB.SOCP",
+   "name": "SOCP",
+   "kind": "Device",
+   "hid": "QCOM14AA",
+   "cid": [],
+   "uid": null,
+   "line": 41200
+  },
+  {
+   "path": "\\_SB.QDSS",
+   "name": "QDSS",
+   "kind": "Device",
+   "hid": "QCOM145A",
+   "cid": [],
+   "uid": "Zero",
+   "line": 41207
+  },
+  {
+   "path": "\\_SB.QCDB",
+   "name": "QCDB",
+   "kind": "Device",
+   "hid": "QCOM1461",
+   "cid": [],
+   "uid": null,
+   "line": 41250
+  },
+  {
+   "path": "\\_SB.RMNT",
+   "name": "RMNT",
+   "kind": "Device",
+   "hid": "QCOM14A1",
+   "cid": [],
+   "uid": null,
+   "line": 41256
+  },
+  {
+   "path": "\\_SB.MBRG",
+   "name": "MBRG",
+   "kind": "Device",
+   "hid": "QCOM1407",
+   "cid": [],
+   "uid": null,
+   "line": 41262
+  },
+  {
+   "path": "\\_SB.RMAT",
+   "name": "RMAT",
+   "kind": "Device",
+   "hid": "QCOM1408",
+   "cid": [],
+   "uid": null,
+   "line": 41268
+  },
+  {
+   "path": "\\_SB.DPLB",
+   "name": "DPLB",
+   "kind": "Device",
+   "hid": "QCOM1477",
+   "cid": [],
+   "uid": null,
+   "line": 41274
+  },
+  {
+   "path": "\\_SB.CCID",
+   "name": "CCID",
+   "kind": "Device",
+   "hid": "QCOM14A7",
+   "cid": [],
+   "uid": null,
+   "line": 41280
+  },
+  {
+   "path": "\\_SB.SSVC",
+   "name": "SSVC",
+   "kind": "Device",
+   "hid": "QCOM1491",
+   "cid": [
+    "ACPIQCOM1491"
+   ],
+   "uid": "Zero",
+   "line": 41326
+  },
+  {
+   "path": "\\_SB.HWN0",
+   "name": "HWN0",
+   "kind": "Device",
+   "hid": "QCOM146D",
+   "cid": [],
+   "uid": "Zero",
+   "line": 41340
+  },
+  {
+   "path": "\\_SB.SPK1",
+   "name": "SPK1",
+   "kind": "Device",
+   "hid": "TAS256X",
+   "cid": [],
+   "uid": "Zero",
+   "line": 41382
+  },
+  {
+   "path": "\\_SB.CAMP",
+   "name": "CAMP",
+   "kind": "Device",
+   "hid": "QCOM1435",
+   "cid": [],
+   "uid": "0x1B",
+   "line": 41421
+  },
+  {
+   "path": "\\_SB.CAMS",
+   "name": "CAMS",
+   "kind": "Device",
+   "hid": "QCOM1429",
+   "cid": [],
+   "uid": "0x15",
+   "line": 41585
+  },
+  {
+   "path": "\\_SB.CAMF",
+   "name": "CAMF",
+   "kind": "Device",
+   "hid": "QCOM1406",
+   "cid": [],
+   "uid": "0x1A",
+   "line": 41659
+  },
+  {
+   "path": "\\_SB.MPCS",
+   "name": "MPCS",
+   "kind": "Device",
+   "hid": "QCOM14A4",
+   "cid": [],
+   "uid": "0x18",
+   "line": 41733
+  },
+  {
+   "path": "\\_SB.JPGE",
+   "name": "JPGE",
+   "kind": "Device",
+   "hid": "QCOM1436",
+   "cid": [],
+   "uid": "0x17",
+   "line": 41782
+  },
+  {
+   "path": "\\_SB.VFE0",
+   "name": "VFE0",
+   "kind": "Device",
+   "hid": "QCOM1428",
+   "cid": [],
+   "uid": "0x16",
+   "line": 41866
+  },
+  {
+   "path": "\\_SB.SEN2",
+   "name": "SEN2",
+   "kind": "Device",
+   "hid": "QCOM149F",
+   "cid": [
+    "QCOM146C"
+   ],
+   "uid": null,
+   "line": 42221
+  },
+  {
+   "path": "\\_SB.URS0",
+   "name": "URS0",
+   "kind": "Device",
+   "hid": "QCOM1497",
+   "cid": [
+    "PNP0CA1",
+    "QCOMFFE1"
+   ],
+   "uid": "Zero",
+   "line": 42234
+  },
+  {
+   "path": "\\_SB.URS0.USB0",
+   "name": "USB0",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 42257
+  },
+  {
+   "path": "\\_SB.URS0.USB0.RHUB",
+   "name": "RHUB",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 42284
+  },
+  {
+   "path": "\\_SB.URS0.USB0.RHUB.PRT1",
+   "name": "PRT1",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 42287
+  },
+  {
+   "path": "\\_SB.URS0.UFN0",
+   "name": "UFN0",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 42431
+  },
+  {
+   "path": "\\_SB.URS0.UFN0.RHUB",
+   "name": "RHUB",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 42435
+  },
+  {
+   "path": "\\_SB.URS0.UFN0.RHUB.PRT1",
+   "name": "PRT1",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 42438
+  },
+  {
+   "path": "\\_SB.UCS0",
+   "name": "UCS0",
+   "kind": "Device",
+   "hid": "QCOM14A9",
+   "cid": [],
+   "uid": null,
+   "line": 42658
+  },
+  {
+   "path": "\\_SB.AGR0",
+   "name": "AGR0",
+   "kind": "Device",
+   "hid": "ACPI000C",
+   "cid": [],
+   "uid": null,
+   "line": 42722
+  },
+  {
+   "path": "\\_SB.TZ0",
+   "name": "TZ0",
+   "kind": "ThermalZone",
+   "hid": "QCOM145C",
+   "cid": [],
+   "uid": "Zero",
+   "line": 42736
+  },
+  {
+   "path": "\\_SB.TZ1",
+   "name": "TZ1",
+   "kind": "ThermalZone",
+   "hid": "QCOM145C",
+   "cid": [],
+   "uid": "One",
+   "line": 42758
+  },
+  {
+   "path": "\\_SB.TZ2",
+   "name": "TZ2",
+   "kind": "ThermalZone",
+   "hid": "QCOM145D",
+   "cid": [],
+   "uid": "Zero",
+   "line": 42801
+  },
+  {
+   "path": "\\_SB.TZ3",
+   "name": "TZ3",
+   "kind": "ThermalZone",
+   "hid": "QCOM145D",
+   "cid": [],
+   "uid": "One",
+   "line": 42819
+  },
+  {
+   "path": "\\_SB.TZ5",
+   "name": "TZ5",
+   "kind": "ThermalZone",
+   "hid": "QCOM149D",
+   "cid": [],
+   "uid": "Zero",
+   "line": 42862
+  },
+  {
+   "path": "\\_SB.TZ7",
+   "name": "TZ7",
+   "kind": "ThermalZone",
+   "hid": "QCOM144F",
+   "cid": [],
+   "uid": "Zero",
+   "line": 42904
+  },
+  {
+   "path": "\\_SB.TZ9",
+   "name": "TZ9",
+   "kind": "ThermalZone",
+   "hid": "QCOM149E",
+   "cid": [],
+   "uid": "Zero",
+   "line": 42946
+  },
+  {
+   "path": "\\_SB.TZ15",
+   "name": "TZ15",
+   "kind": "ThermalZone",
+   "hid": "QCOM1462",
+   "cid": [],
+   "uid": "Zero",
+   "line": 43001
+  },
+  {
+   "path": "\\_SB.TZ16",
+   "name": "TZ16",
+   "kind": "ThermalZone",
+   "hid": "QCOM1462",
+   "cid": [],
+   "uid": "One",
+   "line": 43052
+  },
+  {
+   "path": "\\_SB.TZ17",
+   "name": "TZ17",
+   "kind": "ThermalZone",
+   "hid": "QCOM1462",
+   "cid": [],
+   "uid": "0x02",
+   "line": 43102
+  },
+  {
+   "path": "\\_SB.TZ18",
+   "name": "TZ18",
+   "kind": "ThermalZone",
+   "hid": "QCOM1465",
+   "cid": [],
+   "uid": "Zero",
+   "line": 43156
+  },
+  {
+   "path": "\\_SB.TZ19",
+   "name": "TZ19",
+   "kind": "ThermalZone",
+   "hid": "QCOM1465",
+   "cid": [],
+   "uid": "One",
+   "line": 43207
+  },
+  {
+   "path": "\\_SB.TZ22",
+   "name": "TZ22",
+   "kind": "ThermalZone",
+   "hid": "QCOM1463",
+   "cid": [],
+   "uid": "Zero",
+   "line": 43257
+  },
+  {
+   "path": "\\_SB.TZ23",
+   "name": "TZ23",
+   "kind": "ThermalZone",
+   "hid": "QCOM1467",
+   "cid": [],
+   "uid": "Zero",
+   "line": 43277
+  },
+  {
+   "path": "\\_SB.TZ40",
+   "name": "TZ40",
+   "kind": "ThermalZone",
+   "hid": "QCOM144B",
+   "cid": [],
+   "uid": "Zero",
+   "line": 43297
+  },
+  {
+   "path": "\\_SB.TZ41",
+   "name": "TZ41",
+   "kind": "ThermalZone",
+   "hid": "QCOM145F",
+   "cid": [],
+   "uid": "One",
+   "line": 43339
+  },
+  {
+   "path": "\\_SB.TZ99",
+   "name": "TZ99",
+   "kind": "ThermalZone",
+   "hid": "QCOM145E",
+   "cid": [],
+   "uid": "0x64",
+   "line": 43347
+  },
+  {
+   "path": "\\_SB.HWN1",
+   "name": "HWN1",
+   "kind": "Device",
+   "hid": "QCOM146E",
+   "cid": [],
+   "uid": "One",
+   "line": 43409
+  },
+  {
+   "path": "\\_SB.TSC1",
+   "name": "TSC1",
+   "kind": "Device",
+   "hid": "NTTS36672C",
+   "cid": [],
+   "uid": null,
+   "line": 43486
+  },
+  {
+   "path": "\\_SB.IRL1",
+   "name": "IRL1",
+   "kind": "Device",
+   "hid": "IRLED7150",
+   "cid": [],
+   "uid": null,
+   "line": 43561
+  },
+  {
+   "path": "\\_SB.BTNS",
+   "name": "BTNS",
+   "kind": "Device",
+   "hid": "ACPI0011",
+   "cid": [],
+   "uid": "Zero",
+   "line": 43585
+  },
+  {
+   "path": "\\_SB.RVRM",
+   "name": "RVRM",
+   "kind": "Device",
+   "hid": "QCOM14A8",
+   "cid": [],
+   "uid": null,
+   "line": 43660
+  },
+  {
+   "path": "\\_SB.DBUS",
+   "name": "DBUS",
+   "kind": "Device",
+   "hid": "QCOM14CF",
+   "cid": [],
+   "uid": null,
+   "line": 43666
+  },
+  {
+   "path": "\\_SB.QDCI",
+   "name": "QDCI",
+   "kind": "Device",
+   "hid": "QCOM1413",
+   "cid": [],
+   "uid": null,
+   "line": 43698
+  },
+  {
+   "path": "\\_SB.FMSL",
+   "name": "FMSL",
+   "kind": "Device",
+   "hid": "QCOM146F",
+   "cid": [],
+   "uid": null,
+   "line": 43708
+  },
+  {
+   "path": "\\_SB.BTH0",
+   "name": "BTH0",
+   "kind": "Device",
+   "hid": "QCOM1471",
+   "cid": [],
+   "uid": null,
+   "line": 43718
+  },
+  {
+   "path": "\\_SB.ADC1",
+   "name": "ADC1",
+   "kind": "Device",
+   "hid": "QCOM1412",
+   "cid": [],
+   "uid": "Zero",
+   "line": 43754
+  },
+  {
+   "path": "\\_SB.ADC2",
+   "name": "ADC2",
+   "kind": "Device",
+   "hid": "QCOM1412",
+   "cid": [],
+   "uid": "One",
+   "line": 43887
+  }
+ ],
+ "a52q": [
+  {
+   "path": "\\_SB.AUDS",
+   "name": "AUDS",
+   "kind": "Device",
+   "hid": "QCOM08D2",
+   "cid": [],
+   "uid": "Zero",
+   "line": 144
+  },
+  {
+   "path": "\\_SB.UFS0",
+   "name": "UFS0",
+   "kind": "Device",
+   "hid": "QCOM24A5",
+   "cid": [],
+   "uid": "Zero",
+   "line": 150
+  },
+  {
+   "path": "\\_SB.UFS0.DEV0",
+   "name": "DEV0",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 172
+  },
+  {
+   "path": "\\_SB.SDC1",
+   "name": "SDC1",
+   "kind": "Device",
+   "hid": "QCOM24BF",
+   "cid": [],
+   "uid": "Zero",
+   "line": 186
+  },
+  {
+   "path": "\\_SB.SDC1.EMMC",
+   "name": "EMMC",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 224
+  },
+  {
+   "path": "\\_SB.SDC2",
+   "name": "SDC2",
+   "kind": "Device",
+   "hid": "QCOM2466",
+   "cid": [],
+   "uid": "One",
+   "line": 242
+  },
+  {
+   "path": "\\_SB.ABD",
+   "name": "ABD",
+   "kind": "Device",
+   "hid": "QCOM0427",
+   "cid": [],
+   "uid": "Zero",
+   "line": 291
+  },
+  {
+   "path": "\\_SB.PMIC",
+   "name": "PMIC",
+   "kind": "Device",
+   "hid": "QCOM082E",
+   "cid": [
+    "PNP0CA3"
+   ],
+   "uid": null,
+   "line": 313
+  },
+  {
+   "path": "\\_SB.PML0",
+   "name": "PML0",
+   "kind": "Device",
+   "hid": "QCOM08B4",
+   "cid": [],
+   "uid": null,
+   "line": 354
+  },
+  {
+   "path": "\\_SB.PM01",
+   "name": "PM01",
+   "kind": "Device",
+   "hid": "QCOM0830",
+   "cid": [],
+   "uid": "One",
+   "line": 390
+  },
+  {
+   "path": "\\_SB.PMAP",
+   "name": "PMAP",
+   "kind": "Device",
+   "hid": "QCOM082F",
+   "cid": [],
+   "uid": null,
+   "line": 466
+  },
+  {
+   "path": "\\_SB.PRTC",
+   "name": "PRTC",
+   "kind": "Device",
+   "hid": "ACPI000E",
+   "cid": [],
+   "uid": null,
+   "line": 500
+  },
+  {
+   "path": "\\_SB.PMBM",
+   "name": "PMBM",
+   "kind": "Device",
+   "hid": "QCOM082D",
+   "cid": [],
+   "uid": null,
+   "line": 559
+  },
+  {
+   "path": "\\_SB.BCL1",
+   "name": "BCL1",
+   "kind": "Device",
+   "hid": "QCOM087F",
+   "cid": [],
+   "uid": null,
+   "line": 582
+  },
+  {
+   "path": "\\_SB.PMGK",
+   "name": "PMGK",
+   "kind": "Device",
+   "hid": "QCOM089A",
+   "cid": [],
+   "uid": null,
+   "line": 640
+  },
+  {
+   "path": "\\_SB.PEP0",
+   "name": "PEP0",
+   "kind": "Device",
+   "hid": "QCOM0819",
+   "cid": [
+    "PNP0D80"
+   ],
+   "uid": null,
+   "line": 826
+  },
+  {
+   "path": "\\_SB.BAM1",
+   "name": "BAM1",
+   "kind": "Device",
+   "hid": "QCOM080A",
+   "cid": [],
+   "uid": "One",
+   "line": 38265
+  },
+  {
+   "path": "\\_SB.BAM5",
+   "name": "BAM5",
+   "kind": "Device",
+   "hid": "QCOM080A",
+   "cid": [],
+   "uid": "0x05",
+   "line": 38288
+  },
+  {
+   "path": "\\_SB.BAME",
+   "name": "BAME",
+   "kind": "Device",
+   "hid": "QCOM080A",
+   "cid": [],
+   "uid": "0x0E",
+   "line": 38311
+  },
+  {
+   "path": "\\_SB.BAMF",
+   "name": "BAMF",
+   "kind": "Device",
+   "hid": "QCOM080A",
+   "cid": [],
+   "uid": "0x0F",
+   "line": 38334
+  },
+  {
+   "path": "\\_SB.UAR4",
+   "name": "UAR4",
+   "kind": "Device",
+   "hid": "QCOM0818",
+   "cid": [],
+   "uid": "0x04",
+   "line": 38357
+  },
+  {
+   "path": "\\_SB.UARD",
+   "name": "UARD",
+   "kind": "Device",
+   "hid": "QCOM0818",
+   "cid": [],
+   "uid": "0x09",
+   "line": 38396
+  },
+  {
+   "path": "\\_SB.I2C1",
+   "name": "I2C1",
+   "kind": "Device",
+   "hid": "QCOM0811",
+   "cid": [],
+   "uid": "One",
+   "line": 38429
+  },
+  {
+   "path": "\\_SB.I2C5",
+   "name": "I2C5",
+   "kind": "Device",
+   "hid": "QCOM0811",
+   "cid": [],
+   "uid": "0x05",
+   "line": 38456
+  },
+  {
+   "path": "\\_SB.I2C8",
+   "name": "I2C8",
+   "kind": "Device",
+   "hid": "QCOM0811",
+   "cid": [],
+   "uid": "0x08",
+   "line": 38483
+  },
+  {
+   "path": "\\_SB.IC10",
+   "name": "IC10",
+   "kind": "Device",
+   "hid": "QCOM0811",
+   "cid": [],
+   "uid": "0x0A",
+   "line": 38511
+  },
+  {
+   "path": "\\_SB.IC12",
+   "name": "IC12",
+   "kind": "Device",
+   "hid": "QCOM0811",
+   "cid": [],
+   "uid": "0x0C",
+   "line": 38543
+  },
+  {
+   "path": "\\_SB.RPEN",
+   "name": "RPEN",
+   "kind": "Device",
+   "hid": "QCOM04E0",
+   "cid": [],
+   "uid": null,
+   "line": 40698
+  },
+  {
+   "path": "\\_SB.PILC",
+   "name": "PILC",
+   "kind": "Device",
+   "hid": "QCOM04DF",
+   "cid": [],
+   "uid": null,
+   "line": 40704
+  },
+  {
+   "path": "\\_SB.CDI",
+   "name": "CDI",
+   "kind": "Device",
+   "hid": "QCOM0832",
+   "cid": [],
+   "uid": null,
+   "line": 40709
+  },
+  {
+   "path": "\\_SB.ADSP",
+   "name": "ADSP",
+   "kind": "Device",
+   "hid": "QCOM081D",
+   "cid": [],
+   "uid": null,
+   "line": 40724
+  },
+  {
+   "path": "\\_SB.ADSP.SLM1",
+   "name": "SLM1",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 40754
+  },
+  {
+   "path": "\\_SB.ADSP.ADCM",
+   "name": "ADCM",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 40775
+  },
+  {
+   "path": "\\_SB.ADSP.ADCM.AUDD",
+   "name": "AUDD",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 40803
+  },
+  {
+   "path": "\\_SB.ADSP.ADCM.AUDD.MBHC",
+   "name": "MBHC",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 40861
+  },
+  {
+   "path": "\\_SB.ADSP.ADCM.AUDD.QCRT",
+   "name": "QCRT",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 40874
+  },
+  {
+   "path": "\\_SB.AMSS",
+   "name": "AMSS",
+   "kind": "Device",
+   "hid": "QCOM081E",
+   "cid": [],
+   "uid": null,
+   "line": 40882
+  },
+  {
+   "path": "\\_SB.AMSS.QWLN",
+   "name": "QWLN",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 40906
+  },
+  {
+   "path": "\\_SB.COEX",
+   "name": "COEX",
+   "kind": "Device",
+   "hid": "QCOM085F",
+   "cid": [],
+   "uid": null,
+   "line": 41011
+  },
+  {
+   "path": "\\_SB.QSM",
+   "name": "QSM",
+   "kind": "Device",
+   "hid": "QCOM0820",
+   "cid": [],
+   "uid": null,
+   "line": 41034
+  },
+  {
+   "path": "\\_SB.SSDD",
+   "name": "SSDD",
+   "kind": "Device",
+   "hid": "QCOM0822",
+   "cid": [],
+   "uid": null,
+   "line": 41063
+  },
+  {
+   "path": "\\_SB.MPTM",
+   "name": "MPTM",
+   "kind": "Device",
+   "hid": "QCOM08AF",
+   "cid": [],
+   "uid": null,
+   "line": 41075
+  },
+  {
+   "path": "\\_SB.PDSR",
+   "name": "PDSR",
+   "kind": "Device",
+   "hid": "QCOM04DC",
+   "cid": [],
+   "uid": null,
+   "line": 41085
+  },
+  {
+   "path": "\\_SB.CDSP",
+   "name": "CDSP",
+   "kind": "Device",
+   "hid": "QCOM0823",
+   "cid": [],
+   "uid": null,
+   "line": 41097
+  },
+  {
+   "path": "\\_SB.SPSS",
+   "name": "SPSS",
+   "kind": "Device",
+   "hid": "QCOM0899",
+   "cid": [],
+   "uid": null,
+   "line": 41129
+  },
+  {
+   "path": "\\_SB.TFTP",
+   "name": "TFTP",
+   "kind": "Device",
+   "hid": "QCOM048B",
+   "cid": [],
+   "uid": null,
+   "line": 41177
+  },
+  {
+   "path": "\\_SB.QCSK",
+   "name": "QCSK",
+   "kind": "Device",
+   "hid": "QCOM08B3",
+   "cid": [],
+   "uid": null,
+   "line": 41187
+  },
+  {
+   "path": "\\_SB.LLC",
+   "name": "LLC",
+   "kind": "Device",
+   "hid": "QCOM088C",
+   "cid": [],
+   "uid": null,
+   "line": 41236
+  },
+  {
+   "path": "\\_SB.MMU0",
+   "name": "MMU0",
+   "kind": "Device",
+   "hid": "QCOM0809",
+   "cid": [],
+   "uid": "Zero",
+   "line": 41261
+  },
+  {
+   "path": "\\_SB.MMU1",
+   "name": "MMU1",
+   "kind": "Device",
+   "hid": "QCOM0809",
+   "cid": [],
+   "uid": "One",
+   "line": 41535
+  },
+  {
+   "path": "\\_SB.IMM0",
+   "name": "IMM0",
+   "kind": "Device",
+   "hid": "QCOM089B",
+   "cid": [],
+   "uid": "Zero",
+   "line": 41589
+  },
+  {
+   "path": "\\_SB.IMM1",
+   "name": "IMM1",
+   "kind": "Device",
+   "hid": "QCOM089B",
+   "cid": [],
+   "uid": "One",
+   "line": 41596
+  },
+  {
+   "path": "\\_SB.GPU0",
+   "name": "GPU0",
+   "kind": "Device",
+   "hid": "QCOM083A",
+   "cid": [],
+   "uid": "Zero",
+   "line": 41603
+  },
+  {
+   "path": "\\_SB.GPU0.MON0",
+   "name": "MON0",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 41610
+  },
+  {
+   "path": "\\_SB.GPU0.AVS0",
+   "name": "AVS0",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 49652
+  },
+  {
+   "path": "\\_SB.SCM0",
+   "name": "SCM0",
+   "kind": "Device",
+   "hid": "QCOM080B",
+   "cid": [],
+   "uid": "Zero",
+   "line": 50057
+  },
+  {
+   "path": "\\_SB.TREE",
+   "name": "TREE",
+   "kind": "Device",
+   "hid": "QCOM0876",
+   "cid": [],
+   "uid": "Zero",
+   "line": 50064
+  },
+  {
+   "path": "\\_SB.SPMI",
+   "name": "SPMI",
+   "kind": "Device",
+   "hid": "QCOM080C",
+   "cid": [
+    "PNP0CA2"
+   ],
+   "uid": "One",
+   "line": 50086
+  },
+  {
+   "path": "\\_SB.GIO0",
+   "name": "GIO0",
+   "kind": "Device",
+   "hid": "QCOM080D",
+   "cid": [],
+   "uid": "Zero",
+   "line": 50118
+  },
+  {
+   "path": "\\_SB.IPC0",
+   "name": "IPC0",
+   "kind": "Device",
+   "hid": "QCOM080E",
+   "cid": [],
+   "uid": null,
+   "line": 50192
+  },
+  {
+   "path": "\\_SB.GLNK",
+   "name": "GLNK",
+   "kind": "Device",
+   "hid": "QCOM088D",
+   "cid": [],
+   "uid": "Zero",
+   "line": 50202
+  },
+  {
+   "path": "\\_SB.ARPC",
+   "name": "ARPC",
+   "kind": "Device",
+   "hid": "QCOM0860",
+   "cid": [],
+   "uid": null,
+   "line": 50244
+  },
+  {
+   "path": "\\_SB.ARPD",
+   "name": "ARPD",
+   "kind": "Device",
+   "hid": "QCOM088A",
+   "cid": [],
+   "uid": null,
+   "line": 50256
+  },
+  {
+   "path": "\\_SB.RFS0",
+   "name": "RFS0",
+   "kind": "Device",
+   "hid": "QCOM0817",
+   "cid": [],
+   "uid": null,
+   "line": 50267
+  },
+  {
+   "path": "\\_SB.IPA",
+   "name": "IPA",
+   "kind": "Device",
+   "hid": "QCOM0870",
+   "cid": [],
+   "uid": "Zero",
+   "line": 50323
+  },
+  {
+   "path": "\\_SB.GSI",
+   "name": "GSI",
+   "kind": "Device",
+   "hid": "QCOM0883",
+   "cid": [],
+   "uid": "Zero",
+   "line": 50362
+  },
+  {
+   "path": "\\_SB.QDIG",
+   "name": "QDIG",
+   "kind": "Device",
+   "hid": "QCOM0814",
+   "cid": [],
+   "uid": null,
+   "line": 50396
+  },
+  {
+   "path": "\\_SB.SSM",
+   "name": "SSM",
+   "kind": "Device",
+   "hid": "QCOM0815",
+   "cid": [],
+   "uid": null,
+   "line": 50406
+  },
+  {
+   "path": "\\_SB.SYSM",
+   "name": "SYSM",
+   "kind": "Device",
+   "hid": "ACPI0010",
+   "cid": [],
+   "uid": "0x00100000",
+   "line": 50421
+  },
+  {
+   "path": "\\_SB.SYSM.CLUS",
+   "name": "CLUS",
+   "kind": "Device",
+   "hid": "ACPI0010",
+   "cid": [],
+   "uid": "0x10",
+   "line": 50460
+  },
+  {
+   "path": "\\_SB.SYSM.CLUS.CPU0",
+   "name": "CPU0",
+   "kind": "Device",
+   "hid": "ACPI0007",
+   "cid": [],
+   "uid": "Zero",
+   "line": 50529
+  },
+  {
+   "path": "\\_SB.SYSM.CLUS.CPU1",
+   "name": "CPU1",
+   "kind": "Device",
+   "hid": "ACPI0007",
+   "cid": [],
+   "uid": "One",
+   "line": 50701
+  },
+  {
+   "path": "\\_SB.SYSM.CLUS.CPU2",
+   "name": "CPU2",
+   "kind": "Device",
+   "hid": "ACPI0007",
+   "cid": [],
+   "uid": "0x02",
+   "line": 50873
+  },
+  {
+   "path": "\\_SB.SYSM.CLUS.CPU3",
+   "name": "CPU3",
+   "kind": "Device",
+   "hid": "ACPI0007",
+   "cid": [],
+   "uid": "0x03",
+   "line": 51045
+  },
+  {
+   "path": "\\_SB.SYSM.CLUS.CPU4",
+   "name": "CPU4",
+   "kind": "Device",
+   "hid": "ACPI0007",
+   "cid": [],
+   "uid": "0x04",
+   "line": 51217
+  },
+  {
+   "path": "\\_SB.SYSM.CLUS.CPU5",
+   "name": "CPU5",
+   "kind": "Device",
+   "hid": "ACPI0007",
+   "cid": [],
+   "uid": "0x05",
+   "line": 51389
+  },
+  {
+   "path": "\\_SB.SYSM.CLUS.CPU6",
+   "name": "CPU6",
+   "kind": "Device",
+   "hid": "ACPI0007",
+   "cid": [],
+   "uid": "0x06",
+   "line": 51561
+  },
+  {
+   "path": "\\_SB.SYSM.CLUS.CPU7",
+   "name": "CPU7",
+   "kind": "Device",
+   "hid": "ACPI0007",
+   "cid": [],
+   "uid": "0x07",
+   "line": 51733
+  },
+  {
+   "path": "\\_SB.GPS",
+   "name": "GPS",
+   "kind": "Device",
+   "hid": "QCOM0872",
+   "cid": [],
+   "uid": "Zero",
+   "line": 51907
+  },
+  {
+   "path": "\\_SB.QGP0",
+   "name": "QGP0",
+   "kind": "Device",
+   "hid": "QCOM0893",
+   "cid": [],
+   "uid": "Zero",
+   "line": 51937
+  },
+  {
+   "path": "\\_SB.QGP1",
+   "name": "QGP1",
+   "kind": "Device",
+   "hid": "QCOM0893",
+   "cid": [],
+   "uid": "One",
+   "line": 51964
+  },
+  {
+   "path": "\\_SB.QWPP",
+   "name": "QWPP",
+   "kind": "Device",
+   "hid": "QCOM0881",
+   "cid": [],
+   "uid": "Zero",
+   "line": 51995
+  },
+  {
+   "path": "\\_SB.SOCP",
+   "name": "SOCP",
+   "kind": "Device",
+   "hid": "QCOM04AA",
+   "cid": [],
+   "uid": null,
+   "line": 52025
+  },
+  {
+   "path": "\\_SB.QDSS",
+   "name": "QDSS",
+   "kind": "Device",
+   "hid": "QCOM085A",
+   "cid": [],
+   "uid": "Zero",
+   "line": 52032
+  },
+  {
+   "path": "\\_SB.QCSP",
+   "name": "QCSP",
+   "kind": "Device",
+   "hid": "QCOM0892",
+   "cid": [],
+   "uid": null,
+   "line": 52075
+  },
+  {
+   "path": "\\_SB.QCDB",
+   "name": "QCDB",
+   "kind": "Device",
+   "hid": "QCOM0461",
+   "cid": [],
+   "uid": null,
+   "line": 52091
+  },
+  {
+   "path": "\\_SB.RMNT",
+   "name": "RMNT",
+   "kind": "Device",
+   "hid": "QCOM08A1",
+   "cid": [],
+   "uid": null,
+   "line": 52097
+  },
+  {
+   "path": "\\_SB.MBRG",
+   "name": "MBRG",
+   "kind": "Device",
+   "hid": "QCOM0807",
+   "cid": [],
+   "uid": null,
+   "line": 52103
+  },
+  {
+   "path": "\\_SB.RMAT",
+   "name": "RMAT",
+   "kind": "Device",
+   "hid": "QCOM0808",
+   "cid": [],
+   "uid": null,
+   "line": 52109
+  },
+  {
+   "path": "\\_SB.DPLB",
+   "name": "DPLB",
+   "kind": "Device",
+   "hid": "QCOM0877",
+   "cid": [],
+   "uid": null,
+   "line": 52115
+  },
+  {
+   "path": "\\_SB.CCID",
+   "name": "CCID",
+   "kind": "Device",
+   "hid": "QCOM08A7",
+   "cid": [],
+   "uid": null,
+   "line": 52121
+  },
+  {
+   "path": "\\_SB.SSVC",
+   "name": "SSVC",
+   "kind": "Device",
+   "hid": "QCOM0491",
+   "cid": [
+    "ACPIQCOM0491"
+   ],
+   "uid": "Zero",
+   "line": 52167
+  },
+  {
+   "path": "\\_SB.HWN0",
+   "name": "HWN0",
+   "kind": "Device",
+   "hid": "QCOM086D",
+   "cid": [],
+   "uid": "Zero",
+   "line": 52181
+  },
+  {
+   "path": "\\_SB.CAMP",
+   "name": "CAMP",
+   "kind": "Device",
+   "hid": "QCOM0835",
+   "cid": [],
+   "uid": "0x1B",
+   "line": 52223
+  },
+  {
+   "path": "\\_SB.CAMS",
+   "name": "CAMS",
+   "kind": "Device",
+   "hid": "QCOM0829",
+   "cid": [],
+   "uid": "0x15",
+   "line": 52388
+  },
+  {
+   "path": "\\_SB.CAMF",
+   "name": "CAMF",
+   "kind": "Device",
+   "hid": "QCOM0806",
+   "cid": [],
+   "uid": "0x1A",
+   "line": 52462
+  },
+  {
+   "path": "\\_SB.MPCS",
+   "name": "MPCS",
+   "kind": "Device",
+   "hid": "QCOM08A4",
+   "cid": [],
+   "uid": "0x18",
+   "line": 52536
+  },
+  {
+   "path": "\\_SB.JPGE",
+   "name": "JPGE",
+   "kind": "Device",
+   "hid": "QCOM0836",
+   "cid": [],
+   "uid": "0x17",
+   "line": 52601
+  },
+  {
+   "path": "\\_SB.VFE0",
+   "name": "VFE0",
+   "kind": "Device",
+   "hid": "QCOM0828",
+   "cid": [],
+   "uid": "0x16",
+   "line": 52686
+  },
+  {
+   "path": "\\_SB.SEN2",
+   "name": "SEN2",
+   "kind": "Device",
+   "hid": "QCOM089F",
+   "cid": [
+    "QCOM086C"
+   ],
+   "uid": null,
+   "line": 53034
+  },
+  {
+   "path": "\\_SB.BAT",
+   "name": "BAT",
+   "kind": "Device",
+   "hid": "SM5714F",
+   "cid": [],
+   "uid": "One",
+   "line": 53047
+  },
+  {
+   "path": "\\_SB.PM3P",
+   "name": "PM3P",
+   "kind": "Device",
+   "hid": "SM5714P",
+   "cid": [],
+   "uid": "One",
+   "line": 53085
+  },
+  {
+   "path": "\\_SB.HWNS",
+   "name": "HWNS",
+   "kind": "Device",
+   "hid": "SECHWN",
+   "cid": [],
+   "uid": "One",
+   "line": 53134
+  },
+  {
+   "path": "\\_SB.URS0",
+   "name": "URS0",
+   "kind": "Device",
+   "hid": "QCOM0897",
+   "cid": [
+    "PNP0CA1",
+    "QCOMFFE1"
+   ],
+   "uid": "Zero",
+   "line": 53154
+  },
+  {
+   "path": "\\_SB.URS0.USB0",
+   "name": "USB0",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 53177
+  },
+  {
+   "path": "\\_SB.URS0.USB0.RHUB",
+   "name": "RHUB",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 53204
+  },
+  {
+   "path": "\\_SB.URS0.USB0.RHUB.PRT1",
+   "name": "PRT1",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 53207
+  },
+  {
+   "path": "\\_SB.URS0.UFN0",
+   "name": "UFN0",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 53351
+  },
+  {
+   "path": "\\_SB.URS0.UFN0.RHUB",
+   "name": "RHUB",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 53355
+  },
+  {
+   "path": "\\_SB.URS0.UFN0.RHUB.PRT1",
+   "name": "PRT1",
+   "kind": "Device",
+   "hid": null,
+   "cid": [],
+   "uid": null,
+   "line": 53358
+  },
+  {
+   "path": "\\_SB.UCS0",
+   "name": "UCS0",
+   "kind": "Device",
+   "hid": "QCOM08A9",
+   "cid": [],
+   "uid": null,
+   "line": 53578
+  },
+  {
+   "path": "\\_SB.AGR0",
+   "name": "AGR0",
+   "kind": "Device",
+   "hid": "ACPI000C",
+   "cid": [],
+   "uid": null,
+   "line": 53642
+  },
+  {
+   "path": "\\_SB.TZ0",
+   "name": "TZ0",
+   "kind": "ThermalZone",
+   "hid": "QCOM085C",
+   "cid": [],
+   "uid": "Zero",
+   "line": 53656
+  },
+  {
+   "path": "\\_SB.TZ1",
+   "name": "TZ1",
+   "kind": "ThermalZone",
+   "hid": "QCOM085C",
+   "cid": [],
+   "uid": "One",
+   "line": 53678
+  },
+  {
+   "path": "\\_SB.TZ2",
+   "name": "TZ2",
+   "kind": "ThermalZone",
+   "hid": "QCOM085D",
+   "cid": [],
+   "uid": "Zero",
+   "line": 53721
+  },
+  {
+   "path": "\\_SB.TZ3",
+   "name": "TZ3",
+   "kind": "ThermalZone",
+   "hid": "QCOM085D",
+   "cid": [],
+   "uid": "One",
+   "line": 53739
+  },
+  {
+   "path": "\\_SB.TZ5",
+   "name": "TZ5",
+   "kind": "ThermalZone",
+   "hid": "QCOM089D",
+   "cid": [],
+   "uid": "Zero",
+   "line": 53782
+  },
+  {
+   "path": "\\_SB.TZ7",
+   "name": "TZ7",
+   "kind": "ThermalZone",
+   "hid": "QCOM084F",
+   "cid": [],
+   "uid": "Zero",
+   "line": 53824
+  },
+  {
+   "path": "\\_SB.TZ9",
+   "name": "TZ9",
+   "kind": "ThermalZone",
+   "hid": "QCOM089E",
+   "cid": [],
+   "uid": "Zero",
+   "line": 53866
+  },
+  {
+   "path": "\\_SB.TZ15",
+   "name": "TZ15",
+   "kind": "ThermalZone",
+   "hid": "QCOM0862",
+   "cid": [],
+   "uid": "Zero",
+   "line": 53921
+  },
+  {
+   "path": "\\_SB.TZ16",
+   "name": "TZ16",
+   "kind": "ThermalZone",
+   "hid": "QCOM0862",
+   "cid": [],
+   "uid": "One",
+   "line": 53972
+  },
+  {
+   "path": "\\_SB.TZ17",
+   "name": "TZ17",
+   "kind": "ThermalZone",
+   "hid": "QCOM0862",
+   "cid": [],
+   "uid": "0x02",
+   "line": 54022
+  },
+  {
+   "path": "\\_SB.TZ18",
+   "name": "TZ18",
+   "kind": "ThermalZone",
+   "hid": "QCOM0865",
+   "cid": [],
+   "uid": "Zero",
+   "line": 54076
+  },
+  {
+   "path": "\\_SB.TZ19",
+   "name": "TZ19",
+   "kind": "ThermalZone",
+   "hid": "QCOM0865",
+   "cid": [],
+   "uid": "One",
+   "line": 54127
+  },
+  {
+   "path": "\\_SB.TZ22",
+   "name": "TZ22",
+   "kind": "ThermalZone",
+   "hid": "QCOM0863",
+   "cid": [],
+   "uid": "Zero",
+   "line": 54177
+  },
+  {
+   "path": "\\_SB.TZ23",
+   "name": "TZ23",
+   "kind": "ThermalZone",
+   "hid": "QCOM0867",
+   "cid": [],
+   "uid": "Zero",
+   "line": 54197
+  },
+  {
+   "path": "\\_SB.TZ40",
+   "name": "TZ40",
+   "kind": "ThermalZone",
+   "hid": "QCOM084B",
+   "cid": [],
+   "uid": "Zero",
+   "line": 54217
+  },
+  {
+   "path": "\\_SB.TZ41",
+   "name": "TZ41",
+   "kind": "ThermalZone",
+   "hid": "QCOM085F",
+   "cid": [],
+   "uid": "One",
+   "line": 54259
+  },
+  {
+   "path": "\\_SB.TZ99",
+   "name": "TZ99",
+   "kind": "ThermalZone",
+   "hid": "QCOM085E",
+   "cid": [],
+   "uid": "0x64",
+   "line": 54267
+  },
+  {
+   "path": "\\_SB.HWN1",
+   "name": "HWN1",
+   "kind": "Device",
+   "hid": "QCOM086E",
+   "cid": [],
+   "uid": "One",
+   "line": 54329
+  },
+  {
+   "path": "\\_SB.TSC1",
+   "name": "TSC1",
+   "kind": "Device",
+   "hid": "STFT556A",
+   "cid": [],
+   "uid": null,
+   "line": 54406
+  },
+  {
+   "path": "\\_SB.BTNS",
+   "name": "BTNS",
+   "kind": "Device",
+   "hid": "ACPI0011",
+   "cid": [],
+   "uid": "Zero",
+   "line": 54480
+  },
+  {
+   "path": "\\_SB.RVRM",
+   "name": "RVRM",
+   "kind": "Device",
+   "hid": "QCOM08A8",
+   "cid": [],
+   "uid": null,
+   "line": 54555
+  },
+  {
+   "path": "\\_SB.DBUS",
+   "name": "DBUS",
+   "kind": "Device",
+   "hid": "QCOM08CF",
+   "cid": [],
+   "uid": null,
+   "line": 54561
+  },
+  {
+   "path": "\\_SB.QDCI",
+   "name": "QDCI",
+   "kind": "Device",
+   "hid": "QCOM0813",
+   "cid": [],
+   "uid": null,
+   "line": 54593
+  },
+  {
+   "path": "\\_SB.FMSL",
+   "name": "FMSL",
+   "kind": "Device",
+   "hid": "QCOM086F",
+   "cid": [],
+   "uid": null,
+   "line": 54603
+  },
+  {
+   "path": "\\_SB.BTH0",
+   "name": "BTH0",
+   "kind": "Device",
+   "hid": "QCOM0871",
+   "cid": [],
+   "uid": null,
+   "line": 54613
+  },
+  {
+   "path": "\\_SB.ADC1",
+   "name": "ADC1",
+   "kind": "Device",
+   "hid": "QCOM0812",
+   "cid": [],
+   "uid": "Zero",
+   "line": 54649
+  },
+  {
+   "path": "\\_SB.ADC2",
+   "name": "ADC2",
+   "kind": "Device",
+   "hid": "QCOM0812",
+   "cid": [],
+   "uid": "One",
+   "line": 54782
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+--- a/acpi/extra-pep0.dsl
++++ b/acpi/extra-pep0.dsl
+@@ -60,8 +60,19 @@
+             \_SB.AGR0._PUR [One] = Arg0
+             Notify (\_SB.AGR0, 0x80)
+         }
+-        // TODO(phase4): INTR real package (sister addresses are
+-        // SM7125 peripheral map, semantics driver-private).
++        // NEGATIVE (see acpi/PEP0-INTR7150-AUDIT.md): sister 24-int
++        // INTR package (surya:1634-1664/a52q:1901-1931) NOT copied.
++        // Only 5/24 fields SM7150-traceable: idx8-9 SMEM
++        // 0x86000000/0x00200000 (sm7150.dtsi:274-275; sister base
++        // 0x80900000 is SM7125), idx12-13 AOSS_QMP 0x0C300000/0x0400
++        // (sm7150.dtsi:2359-2361; stock-a71.dts size 0x1000
++        // conflicts), idx20 0x17C0000C (apss_shared base at
++        // sm7150.dtsi:2352-2355; stock syscon@17c0000c:3079-3081).
++        // idx5 0x17911008 + idx16-17 0x01FD4000/0x08 absent from
++        // SM7125 (atoll.dtsi/sc7180.dtsi) and SM7150 DT; header/
++        // flag fields idx0-4,6 semantics UNKNOWN (qcpep-private,
++        // 0 ASL callers/refs in sisters). 5/24 < 12 threshold and
++        // layout unknown: adapting would invent it. Keep stub.
+         Method (INTR, 0, NotSerialized) { Return (Zero) }
+         // TODO(phase4): STND real list (sister STNX names DM*/XM*
+         // dummy domains; no such devices in a71.dsl).

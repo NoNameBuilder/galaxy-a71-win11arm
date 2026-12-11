@@ -1,0 +1,385 @@
+
+===== Xiaomi Poco X3 NFC 177039
+Xiaomi Poco X3 NFC
+
+<img align="right" src="Resources/Pictures/Xiaomi-Poco-X3-NFC.png" width="500" alt="Preview">
+
+**State:** Active <br>
+**Codename:** surya
+
+**Contributors:** [remtrik](https://github.com/remtrik), [Nikroks](https://github.com/N1kroks)
+
+### UEFI Status
+
+| Feature            | Description       | State |
+|:-------------------|:------------------|:-----:|
+| Display            |                   | ✅    |
+| Internal Storage   |                   | ✅    |
+| Side Buttons       |                   | ✅    |
+| USB Host Mode      |                   | ❌    |
+| USB Device Mode    |                   | ✅    |
+| USB Power Delivery |                   | ❌    |
+| Mass Storage       |                   | ✅    |
+| SD Card            |                   | ✅    |
+| Windows Boot       |                   | ✅    |
+| Linux Boot         |                   | ✅    |
+
+### OS Status
+
+<table>
+<tr><th>Windows</th></tr>
+<tr><td>
+
+> [!IMPORTANT]
+> Needs Windows Drivers.
+
+| Feature              | Description              | State |
+|:---------------------|:-------------------------|:-----:|
+| Internal Storage     |                          | ✅    |
+| SD Card              |                          | ✅    |
+| Side Buttons         |                          | ✅    |
+| Proximity Sensor     |                          | ❌    |
+| Light Sensor         |                          | ❌    |
+| Accelerometer Sensor |                          | ❌    |
+| Compass Sensor       |                          | ❌    |
+| Gyroscope Sensor     |                          | ❌    |
+| Barometer Sensor     |                          | ❌    |
+| Geomagnetic Sensor   |                          | ❌    |
+| Fingerprint Sensor   |                          | ❌    |
+| Hall Sensor          |                          | ❌    |
+| Gravity Sensor       |                          | ❌    |
+| NFC Sensor           |                          | ⚠️    |
+| Temperature Sensor   |                          | ✅    |
+| Battery              |                          | ✅    |
+| USB Host Mode        |                          | ✅    |
+| USB Device Mode      | Needs manual mode change | ⚠️    |
+| USB Power Delivery   |                          | ✅    |
+| Charging             |                          | ⚠️    |
+| WLAN                 |                          | ✅    |
+| CPU                  |                          | ✅    |
+| Touchscreen          |                          | ✅    |
+| Bluetooth            |                          | ✅    |
+| GPS                  |                          | ✅    |
+| Speakers             |                          | ❌    |
+| Microphone           |                          | ❌    |
+| GPU                  |                          | ❌    |
+| Camera               |                          | ❌    |
+| Mobile Data          |                          | ✅    |
+| Display              |                          | ✅    |
+| Vibration            |                          | ❌    |
+
+</td></tr>
+</table>
+
+## Xiaomi Poco X2 / Redmi K30
+
+<img align="right" src="Resources/Pictures/Xiaomi-Poco-X2.png" width="500" alt="Preview">
+
+**State:** Inactive <br>
+**Codename:** phoenix <br>
+**Models:** 2
+
+**Contributors:** [remtrik](https://github.com/remtrik)
+
+### UEFI Status
+
+| Feature            | Description       | State |
+|:-------------------|:------------------|:-----:|
+| Display            |                   | ✅    |
+| Internal Storage   |                   | ✅    |
+| Side Buttons       |     
+
+===== Xiaomi Poco X2 180050
+Xiaomi Poco X2 / Redmi K30
+
+<img align="right" src="Resources/Pictures/Xiaomi-Poco-X2.png" width="500" alt="Preview">
+
+**State:** Inactive <br>
+**Codename:** phoenix <br>
+**Models:** 2
+
+**Contributors:** [remtrik](https://github.com/remtrik)
+
+### UEFI Status
+
+| Feature            | Description       | State |
+|:-------------------|:------------------|:-----:|
+| Display            |                   | ✅    |
+| Internal Storage   |                   | ✅    |
+| Side Buttons       |                   | ✅    |
+| USB Host Mode      |                   | ❌    |
+| USB Device Mode    |                   | ✅    |
+| USB Power Delivery |                   | ❌    |
+| Mass Storage       |                   | ✅    |
+| SD Card            |                   | ❌    |
+| Windows Boot       |                   | ❌    |
+| Linux Boot         |                   | ❌    |
+
+## Xiaomi Redmi Note 12 Pro 4G
+
+<img align="right" src="Resources/Pictures/Xiaomi-Redmi-Note-12-Pro-4G.png" width="500" alt="Preview">
+
+**State:** Inactive <br>
+**Codename:** sweet_k6a
+
+**Contributors:** [Robotix](https://github.com/Robotix22/)
+
+### UEFI Status
+
+| Feature            | Description | State |
+|:-------------------|:------------|:-----:|
+| Display            |             | ✅    |
+| Internal Storage   |             | ✅    |
+| Side Buttons       |             | ✅    |
+| USB Host Mode      |             | ❌    |
+| USB Device Mode    |             | ✅    |
+| USB Power Delivery |             | ❌    |
+| Mass Storage       |             | ❔    |
+| SD Card            |             | ❌    |
+| Windows Boot       |             | ❌    |
+| Linux Boot         |             | ❌    |
+
+</details>
+
+---
+
+</details>
+
+<details>
+<summary><b><strong>Snapdragon 720G Devices</strong></b></summary>
+
+<br>
+
+<details>
+<summary><b><strong>Xiaomi Devices</strong></b></summary>
+
+## Xiaomi Redmi Note 9 Pro / 9 Pro India / 9 Pro Max India / 10 Lite / 9S / Poco M2 Pro
+
+<img align="right" src="Resources/Pictures/Xiaomi-Redmi-Note-9S.png" width="500" alt="Preview">
+
+**State:** Active <br>
+**Codename:** miatoll <br>
+**Models:** 6
+
+**Contributors:** [N1kroks](https://github.com/N1kroks/)
+
+### UEFI Status
+
+| Feature            | Description       | State |
+|:-------------------|:------------------|:-----:|
+| Display            |                   | ✅    |
+| Internal Storage   |                   | ✅    |
+| Side Buttons       |                   | ✅    |
+| USB Host Mode      |                   | ❌    |
+| USB Device Mode    |                   | ✅    |
+| USB Power Delivery |                   | ❌    |
+| Mass Storage       |                   | ✅    |
+| SD Card            |                   | ✅    |
+| Windows Boot       |                   | ✅    |
+| Linux Boot         |                   | ✅    |
+
+### OS Status
+
+<table>
+<tr><th>Windows</th><th>Linux</th></tr>
+<tr><td>
+
+> [!IMPORTANT]
+> Needs [Windows Drivers](https://github.com/woa-miatoll/Miatoll-Releases).
+
+| Feature              | Description              | State |
+|:---------------------|:-------------------------|:-----:|
+| Internal Storage     |                          | ✅    |
+| SD Card              |                          | ✅    |
+| Side Buttons         |                          | ✅    |
+| Proximity Sensor     |                          | ✅    |
+| Light Sensor         |                          | ✅    |
+| Accelerometer Sensor |                          | ✅    |
+| Compass Sensor       |                          | ✅    |
+| Gyroscope Sensor     |          
+
+===== Samsung Galaxy A52
+ 186353
+Samsung Galaxy A52
+
+<!--
+<table>
+<tr><td>
+
+> [!CAUTION]
+> `BIT-?` Version is Required on this Device!
+
+</td></tr>
+</table>
+-->
+
+<img align="right" src="Resources/Pictures/Samsung-Galaxy-A52.png" width="500" alt="Preview">
+
+**State:** Active <br>
+**Codename:** a52q
+
+**Contributors:** [arminask](https://github.com/arminask/), [N1kroks](https://github.com/N1kroks/)
+
+### UEFI Status
+
+| Feature            | Description       | State |
+|:-------------------|:------------------|:-----:|
+| Display            |                   | ✅    |
+| Internal Storage   |                   | ✅    |
+| Side Buttons       |                   | ✅    |
+| USB Host Mode      |                   | ✅    |
+| USB Device Mode    |                   | ❌    |
+| USB Power Delivery |                   | ❌    |
+| Mass Storage       | Needs Device Mode | ❌    |
+| SD Card            |                   | ✅    |
+| Windows Boot       |                   | ✅    |
+| Linux Boot         |                   | ❌    |
+
+### OS Status
+
+<table>
+<tr><th>Windows</th><th>Linux</th></tr>
+<tr><td>
+
+> [!IMPORTANT]
+> Needs [Windows Drivers](https://github.com).
+> (Not published yet, work in progress)
+
+| Feature              | Description           | State |
+|:---------------------|:----------------------|:-----:|
+| Internal Storage     |                       | ✅    |
+| SD Card              |                       | ✅    |
+| Side Buttons         |                       | ✅    |
+| Proximity Sensor     |                       | ❌    |
+| Light Sensor         |                       | ❌    |
+| Accelerometer Sensor |                       | ❌    |
+| Compass Sensor       |                       | ❌    |
+| Gyroscope Sensor     |                       | ❌    |
+| Fingerprint Sensor   |                       | ❌    |
+| NFC Sensor           |                       | ❌    |
+| Battery              |                       | ✅    |
+| USB Host Mode        |                       | ✅    |
+| USB Device Mode      |                       | ❌    |
+| USB Power Delivery   |                       | ❌    |
+| Charging             |                       | ✅    |
+| WLAN                 |                       | ✅    |
+| CPU                  |                       | ✅    |
+| Touchscreen          |                       | ✅    |
+| Bluetooth            |                       | ❌    |
+| GPS                  |                       | ❌    |
+| Speakers             |                       | ❌    |
+| 3.5mm Audio Jack     |                       | ❌    |
+| Microphone           |                       | ❌    |
+| GPU                  |                       | ❌    |
+| Camera               |                       | ❌    |
+| Mobile Data          |                       | ❌    |
+| Display              |                       | ✅    |
+| Vibration            |                       | ✅    |
+
+</td><td>
+
+| Feature              | Description | State |
+|:---------------------|:------------|:-----:|
+| Internal Storage     |             | ❌    |
+| SD Card              |             | ❌    |
+| Side Buttons         |             | ❌    |
+| Proximity Sensor     |             | ❌    |
+| Light Sensor         |             | ❌    |
+| Accelerometer Sensor |             | ❌    |
+| Compass Sensor       |             | ❌    |
+| Gyroscope Sensor     |             | ❌    |
+| Fingerprint Sensor   |             | ❌    |
+| NFC Sensor           |             | ❌    |
+| Battery              |             | ❌    |
+| USB Host Mode        |             | ❌    
+
+===== Samsung Galaxy A52s 167319
+Samsung Galaxy A52s 5G
+
+<table>
+<tr><td>
+
+> [!CAUTION]
+> `BIT-11` Version is Required on this Device!
+
+</td></tr>
+</table>
+
+<img align="right" src="Resources/Pictures/Samsung-Galaxy-A52s-5G.png" width="500" alt="Preview">
+
+**State:** Active <br>
+**Codename:** a52sxq
+
+**Contributors:** [Robotix](https://github.com/Robotix22/), [arminask](https://github.com/arminask/), People from Group <br>
+
+### UEFI Status
+
+| Feature            | Description                         | State |
+|:-------------------|:------------------------------------|:-----:|
+| Display            |                                     | ✅    |
+| Internal Storage   |                                     | ✅    |
+| Side Buttons       |                                     | ✅    |
+| USB Host Mode      |                                     | ❌    |
+| USB Device Mode    |                                     | ✅    |
+| USB Power Delivery |                                     | ❌    |
+| Mass Storage       | Unstable, Breaks on Large Transfers | ⚠️    |
+| SD Card            |                                     | ✅    |
+| Windows Boot       |                                     | ✅    |
+| Linux Boot         |                                     | ❌    |
+
+### OS Status
+
+<table>
+<tr><th>Windows</th></tr>
+<tr><td>
+
+> [!IMPORTANT]
+> Needs [Windows Drivers](https://github.com/woa-a52s/windows_oem_samsung_a52sxq).
+
+| Feature              | Description           | State |
+|:---------------------|:----------------------|:-----:|
+| Internal Storage     |                       | ✅    |
+| SD Card              |                       | ✅️    |
+| Side Buttons         |                       | ✅    |
+| Proximity Sensor     |                       | ✅    |
+| Light Sensor         |                       | ✅    |
+| Accelerometer Sensor |                       | ✅    |
+| Compass Sensor       |                       | ✅    |
+| Fingerprint Sensor   |                       | ❌    |
+| Hall Sensor          |                       | ✅    |
+| NFC Sensor           |                       | ❌    |
+| Temperature Sensor   |                       | ✅    |
+| Battery              |                       | ✅    |
+| USB Host Mode        |                       | ✅    |
+| USB Device Mode      |                       | ✅    |
+| USB Power Delivery   |                       | ❌    |
+| Charging             |                       | ✅    |
+| WLAN                 |                       | ✅    |
+| CPU                  |                       | ✅    |
+| Touchscreen          |                       | ✅    |
+| Bluetooth            |                       | ✅    |
+| GPS                  |                       | ✅    |
+| Speakers             |                       | ❌    |
+| Microphone           |                       | ❌    |
+| GPU                  |                       | ❌    |
+| Camera               |                       | ❌    |
+| Mobile Data          |                       | ❌    |
+| Display              |                       | ✅    |
+| Vibration            |                       | ✅    |
+
+</td></tr>
+</table>
+
+</details>
+
+<details>
+<summary><b><strong>Xiaomi Devices</strong></b></summary>
+
+## Xiaomi 11 Lite 5G NE / Xiaomi 11 Lite NE 5G / Xiaomi Mi 11 LE / Xiaomi Mi 11 Lite NE
+
+<img align="right" src="Resources/Pictures/Xiaomi-11-Lite-5G-NE.png" width="500" alt="Preview">
+
+**State:** Active <br>
+**Codename:** lisa
+
+**Contributors:** [ETCHDEV](https://github.com/ETCHDEV/), [Nikroks](https://github.com/N1kroks/)

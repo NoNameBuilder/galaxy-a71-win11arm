@@ -1,0 +1,22 @@
+--- a/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
++++ b/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+@@ -63,7 +63,18 @@
+   {"PIL ADSP", 0x97F00000, 0x02800000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
+   {"WLAN MSA", 0x9A700000, 0x00180000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
+   {"PIL NPU", 0x9A880000, 0x00080000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
+-  {"DXE Heap Upper", 0x9A900000, 0x01300000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
++  // IPA/GPU firmware regions inside the DXE Heap Upper Conv tail
++  // (runtime DT: pil_ipa_fw_mem 0x9A900000+0x10000, pil_ipa_gsi_mem
++  // 0x9A910000+0x5000, pil_gpu_mem 0x9A915000+0x2000; traced in
++  // acpi/MEMMAP-RESERVED-AUDIT.md). Split each out Reserved (Payload
++  // pattern above) so DXE Conventional allocation cannot hand them
++  // to Windows before PIL/Zap loads them. Heap ends unchanged
++  // (0x9A900000+0x1300000), partitioned exactly:
++  // 0x10000 + 0x5000 + 0x2000 + 0x12E9000.
++  {"PIL IPA FW", 0x9A900000, 0x00010000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
++  {"PIL IPA GSI", 0x9A910000, 0x00005000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
++  {"PIL GPU", 0x9A915000, 0x00002000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
++  {"DXE Heap Upper", 0x9A917000, 0x012E9000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+   {"Sched Heap", 0x9BC00000, 0x00400000, AddMem, SYS_MEM, SYS_MEM_CAP, BsData, WRITE_BACK_XN},
+   {"Display Reserved", 0x9C000000, 0x01800000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_THROUGH_XN},
+   {"FV Region", 0x9F800000, 0x00200000, AddMem, SYS_MEM, SYS_MEM_CAP, BsData, WRITE_BACK_XN},

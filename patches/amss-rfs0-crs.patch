@@ -1,0 +1,34 @@
+--- a/acpi/extra-amss-deps.dsl
++++ b/acpi/extra-amss-deps.dsl
+@@ -98,11 +98,26 @@
+         Name (_DEP, Package (0x03) { \_SB.GLNK, \_SB.PDSR, \_SB.TFTP })
+     }
+ 
+-    // RFS0 (remote filesystem). Header only (ADAPT): sister _CRS
+-    // is a dummy placeholder (0x88888888/0x99999999/... overwritten
+-    // from \_SB.RMTB/RMTX/RFMB/RFMS/RFAB/RFAS, never assigned in
+-    // surya/a52q) and no A71-traced 3-region map exists, so no
+-    // _CRS is emitted. Sister Scope _STA (needs SOID/PLST) omitted.
++    // RFS0 (remote filesystem). Header only (ADAPT, phase-rfs0
++    // NEGATIVE _CRS verdict -- acpi/RFS0-AUDIT.md): sister _CRS is
++    // an unfilled template, not a real resource map. Its three
++    // Memory32Fixed slots (template 0x88888888/0x99999999 etc.,
++    // overwritten via CreateDWordField from \_SB.RMTB/RMTX,
++    // \_SB.RFMB/RFMS, \_SB.RFAB/RFAS) read Name constants
++    // 0xAAAAAAAA/0xBBBBBBBB/0xCCCCCCCC/0xDDDDDDDD/0xEEEEEEEE/
++    // 0x77777777 (surya:92-97, a52q:129-134) that are never
++    // assigned anywhere in either sister DSDT. No A71-traced
++    // static replacement exists: mainline sm7150.dtsi has no
++    // rmtfs node at all, and the single stock rmtfs node
++    // (sdmmagpie.dtsi:2482-2488, also Moorea IDP filled DT and
++    // live FDT) is reg <0x0 0x200000> -- base 0, size only, for
++    // a dynamically dma-allocated sharedmem-uio region, not a
++    // static carveout. Emitting it (or the modem/reserved
++    // regions, which belong to PIL/other subsystems) as _CRS
++    // would invent addresses. So no _CRS is emitted; sister
++    // Scope _STA (needs \_SB.SOID/\_SB.PLST) also omitted.
++    // TODO(phase-rfs0): revisit only if a static 3-region
++    // RMT/RFM/RFA carveout map is ever traced from firmware.
+     Device (RFS0)
+     {
+         Name (_DEP, Package (One) { \_SB.IPC0 })

@@ -1,0 +1,22 @@
+--- a/acpi/perfect3/a71-perfect3.dsl
++++ b/acpi/perfect3/a71-perfect3.dsl
+@@ -642,6 +642,19 @@
+ 
+         // GENI I2C controllers enabled on A71 (no child devices in phase 2:
+         // SE7 touch child has three conflicting populations, see AUDIT.md).
++        // Touch child: NEGATIVE (phase-touch; see acpi/TOUCH-AUDIT.md).
++        // DT-traced populations on this bus (SE7 qupv3_se7_i2c @0xA84000):
++        //   sec,sec_ts @0x48 irq TLMM9 LevelLow, no reset-gpio (r07 frag88)
++        //   st,fts @0x49 irq TLMM9 LevelLow, reset TLMM8 High (r07 frag35)
++        //   synaptics,dsx-i2c @0x20 irq TLMM9, reset TLMM8 (r07 frag35)
++        // Per-unit IC unknowable host-side. Sisters emit one TSC1, single
++        // board-specific _HID, no _CID (surya NTTS36672C SPI; a52q
++        // STFT556A I2C 0x49); Moorea BSP ships no touch INF (109 INFs,
++        // 0 touch HIDs). No traced ACPI _HID for any A71 population;
++        // addrs differ per IC so single-device _CID probe-all cannot
++        // work, and 3x Exclusive pin-9 children would conflict. Child
++        // stays absent until a _HID + Windows touch driver are traced.
++        // Controller only (I2C8 below).
+         Device (I2C1)
+         {
+             Name (_HID, "QCOM1411")

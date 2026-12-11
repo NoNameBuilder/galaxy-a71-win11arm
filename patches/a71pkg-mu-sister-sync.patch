@@ -1,0 +1,40 @@
+--- a/Platforms/Samsung/a71Pkg/a71.dsc
++++ b/Platforms/Samsung/a71Pkg/a71.dsc
+@@ -43,24 +43,23 @@
+   gEfiMdePkgTokenSpaceGuid.PcdDebugPrintErrorLevel|0x80000040
+ 
+   #
+-  # Direct boot, no autoboot wait. SiliciumPkg.dsc.inc sets 3, which makes
+-  # BdsDxe BdsWait() stall 3 s showing "[Volume Up] Boot Manager" before
+-  # booting BootOrder[0]. 0 skips the wait loop entirely (BdsEntry.c
+-  # guards the completion callback on nonzero), so HakiShim boots at once.
+-  # The held-Volume-Up Boot Manager check in PriorityBoot still runs.
++  # Boot timeout: no override (Windows variant, mu-sister sync). Sister
++  # platforms surya/a52q/phoenix inherit SiliciumPkg.dsc.inc
++  # PcdPlatformBootTimeOut|3: BdsDxe BdsWait() shows "[Volume Up] Boot
++  # Manager" for 3 s before booting BootOrder[0] (MsBootOptionsLib
++  # Internal/USB Storage). The hakios |0 override existed only so
++  # HakiShim booted at once; HakiShim is removed for Windows by
++  # a71pkg-windows-acpi.patch. See acpi/MU-SISTER-AUDIT.md.
+   #
+-  gEfiMdePkgTokenSpaceGuid.PcdPlatformBootTimeOut|0
+ 
+   #
+-  # DxeCore would first ask for the PE image's preferred base (the HakiOS
+-  # loader is linked at 0xA1000000). On this phone that range is the
+-  # bootloader's reserved kernel window and Samsung's sec_log, so the request
+-  # fails inside ConvertPages over reserved memory and the loader never runs
+-  # (sec_log 2026-12-04: "ConvertPages: failed to find range A1000000 -
+-  # A1F99F"). The loader has relocations, so let DxeCore allocate anywhere and
+-  # relocate it instead of trying the preferred base at all.
++  # Image load address: no override (Windows variant, mu-sister sync).
++  # Sister platforms inherit MdeModulePkg.dec
++  # PcdImageLargeAddressLoad|TRUE: DxeCore tries the PE preferred base,
++  # then falls back to AllocateAnyPages + relocate (Image.c
++  # CoreLoadImage). The hakios |FALSE override existed only for the
++  # HakiOS loader linked at 0xA1000000. See acpi/MU-SISTER-AUDIT.md.
+   #
+-  gEfiMdeModulePkgTokenSpaceGuid.PcdImageLargeAddressLoad|FALSE
+ 
+   #
+   # DDR Memory

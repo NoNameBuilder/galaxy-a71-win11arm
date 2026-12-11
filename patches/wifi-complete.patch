@@ -1,0 +1,32 @@
+# wifi-complete patch vs acpi/merged4/a71-merged4.dsl (WLAN/AMSS chain only).
+# Snapshot decision: merged4 (WLAN/BT present only merged3+; perfect3 has
+# no AMSS/QWLN/BTH0 -- see acpi/WIFI-AUDIT.md).
+# REAL/NARROW: AMSS _DEP trimmed {PEP0} -> sister chain + PEP0 cumulative
+# (surya:29382-29389; GLNK/PILC/RFS0/RPEN/SSDD defined in merged4 by
+# extra-amss-deps). QWLN _CRS, BTH0/UAR4, _SUB: already DT+BSP+sister
+# correct, untouched. NO PCIe/ECAM device added: SM7150/A71 WLAN is
+# WCN3990 SNOC/icnss (DT 0 pcie/ecam/mhi hits; WLAN INF binds
+# QCMS\VEN_QCOM&DEV_142B created by qcsubsys, 0 PCI HWIDs) -- adding a
+# PCIe RC would invent hardware. NO GpioIo added: DT wifi/icnss has no
+# enable/reset gpios (regulator supplies only), sisters none.
+diff --git a/acpi/merged4/a71-merged4.dsl b/acpi/merged4/a71-merged4.dsl
+--- a/acpi/merged4/a71-merged4.dsl
++++ b/acpi/merged4/a71-merged4.dsl
+@@ -1186,14 +1186,14 @@
+     // Modem subsystem parent for the QCMS bus (qcsubsys binds here and
+     // creates the QCOM142B WLAN child). _SUB alias added vs sisters
+     // (they carry none on AMSS) so SEC07150 propagates to the QCMS
+-    // child ID. _DEP trimmed to devices present in a71.dsl; sisters
+-    // also list GLNK/PILC/RFS0/RPEN/SSDD (absent phase-2) — TODO.
++    // child ID. _DEP restored (WIFI-AUDIT/AMSS-AUDIT step 2): sister
++    // {GLNK,PILC,RFS0,RPEN,SSDD} (surya:29382-29389) + PEP0 cumulative.
+     Device (AMSS)
+     {
+         Name (_HID, "QCOM141E")
+         Alias (\_SB.PSUB, _SUB)
+         Name (_CCA, Zero)
+-        Name (_DEP, Package (One) { \_SB.PEP0 })
++        Name (_DEP, Package (0x06) { \_SB.PEP0, \_SB.GLNK, \_SB.PILC, \_SB.RFS0, \_SB.RPEN, \_SB.SSDD })
+         Method (_CRS, 0, NotSerialized)
+         {
+             Name (RBUF, ResourceTemplate ()

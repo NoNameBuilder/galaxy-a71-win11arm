@@ -1,0 +1,28 @@
+# SUBSYS completeness patch (phase-subsys) -- NEGATIVE, comment-only.
+# Base: acpi/perfect2/a71-perfect2.dsl (sha256 92d797f3...). Zero GAP devices:
+# the only SEC07150-needing device present in perfect2 (GPU0 QCOM143A)
+# already carries Alias(\_SB.PSUB,_SUB); SEC devices absent here
+# (1471/141E/14DF/14DC) are present+aliased in merged2, ADSP/CDSP
+# (141D/1423) and WLAN QCMS child (142B) have no ACPI device to alias.
+# perfect3 (landed before generation) has identical _SUB table;
+# its only diff vs perfect2 is _HRV lines 284/383, so this comment
+# hunk rebases at offset 0. Proof: acpi/SUBSYS-AUDIT.md.
+--- a/acpi/perfect2/a71-perfect2.dsl
++++ b/acpi/perfect2/a71-perfect2.dsl
+@@ -12,6 +12,16 @@
+ {
+     Scope (\_SB)
+     {
++        // SUBSYS completeness (phase-subsys, NEGATIVE: no Alias added).
++        // Every device present here whose INF carries a
++        // SUBSYS_SEC07150 Models line (only GPU0/QCOM143A in this
++        // DSDT) already resolves _SUB=SEC07150 via
++        // the PSUB _SUB alias; all other devices bind by plain
++        // HID. SEC07150 devices absent from perfect2 (BT/AMSS/PILC/
++        // PDSR/ADSP/CDSP/WLAN-child) live in merged2, already
++        // aliased there. Proof: acpi/SUBSYS-AUDIT.md,
++        // scripts/test-subsys-acpi.py. This comment is the whole
++        // patch -- see patches/subsys-complete.patch header.
+         Name (PSUB, "SEC07150")
+         Name (SVMJ, 0xFFFF)
+ 

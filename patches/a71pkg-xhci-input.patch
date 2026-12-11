@@ -1,0 +1,95 @@
+USB XHCI input gap (proposed, host-audit only; no build in this lane).
+Base: pristine Mu-Silicium tree (/home/signalss/a71/uefi), paths vs tree root.
+Stack order: apply AFTER patches/a71pkg-windows-acpi.patch and AFTER
+patches/a71pkg-fv-trim.patch (fv-trim touches the DisplayDxe block in
+DXE.inc/APRIORI.inc; this patch anchors on the BdsDxe line in DXE.inc and
+on SiliciumPkg.dsc.inc, both disjoint -- harness scripts/test-xhci-dxe.py
+proves fv-trim -> xhci-input rc0 on pristine tmp copies). FD9 integration:
+windows-acpi -> fv-trim -> xhci-input.
+
+VERDICT (acpi/XHCI-AUDIT.md): NO DWC3 host-controller DXE exists in this
+tree copy. POSITIVE part of this patch = UiApp only (traced below).
+XhciDxe additions are NEGATIVE (see below); UsbKbDxe presence in the FV
+does not give a working USB keyboard until a DWC3 host DXE runs.
+
+ADDED (UiApp only, each traced):
+- UiApp (Mu_Basecore/MdeModulePkg/Application/UiApp/UiApp.inf,
+  FILE_GUID 462CAA21-7614-4503-836E-8AB6F4662331, UEFI_APPLICATION,
+  source-buildable in tree): packaged on the EDK2-standard path (no
+  Snapdragon platform in tree packages it; a71/surya boot via BdsDxe +
+  MsBootPolicy + BootManagerMenuApp today). Deps already in FD7 FV:
+  HiiDatabase, SetupBrowserDxe (currently orphaned -- UiApp is its
+  consumer), ConSplitter/GraphicsConsole, BdsDxe. Input: A71KeysDxe
+  emits SCAN_UP/SCAN_DOWN/CR (VolUp/VolDown/Power), exactly UiApp's
+  navigation keys. Two hunks because a SOURCE module needs both:
+  (1) FDF packaging INF in a71Pkg/Include/DXE.inc after BdsDxe;
+  (2) DSC [Components] entry in SiliciumPkg.dsc.inc next to
+  BootManagerMenuApp (UiApp is in NO DSC in the a71 chain -- only
+  standalone MdeModulePkg.dsc:408; fv-trim's DisplayReEnablerDxe was
+  already a DSC component, UiApp is not). DSC file is the shared
+  Silicon/Silicium file (BootManagerMenuApp/SetupBrowser precedent:
+  shared DSC + shared FDF app entries); FDF packaging here is a71-local.
+  NOT added to APRIORI.inc: UiApp is UEFI_APPLICATION (dispatched on
+  demand, not a DXE driver); BootManagerMenuApp precedent is likewise
+  absent from APRIORI.inc. CAVEATS: (a) no BDS launcher hook found in
+  tree (Mu BdsDxe BdsEntry.c has no FrontPage path, UefiBootManagerLib
+  registers BootManagerMenuApp only, QcomPkg PlatformBootManagerLib
+  has no UiApp/FrontPage ref) -- packaging alone leaves UiApp
+  unreachable until a hotkey/boot-option registration follow-up lands;
+  (b) FV size delta UNKNOWN pre-build (no UiApp.efi build artifact in
+  tree; FD7 compressed headroom 1549400 B by FVINV accounting).
+
+NEGATIVE (checked, deliberately NOT patched):
+- Generic XhciDxe (Mu_Basecore/MdeModulePkg/Bus/Pci/XhciDxe/XhciDxe.inf,
+  B7F50E91-A759-412C-ADE4-DCD03E7F7C28, UEFI_DRIVER, consumes
+  gEfiPciIoProtocolGuid, produces gEfiUsb2HcProtocolGuid,
+  PCD PcdDelayXhciHCReset): source present in tree, but
+  XhcDriverBindingSupported() opens PciIo and requires PCI class
+  0x0C/0x03 prog-if 0x30. SM7150 DWC3 is a platform MMIO device
+  (Windows _CRS URS0: 0x0A600000 len 0xFC100), not behind PCI; DXE
+  PciIo never appears for it, so the driver binds nothing. Same PCI
+  binding in generic EhciDxe/UhciDxe. Packaging any of them = dead
+  module bloat. No addition.
+- Stock Qcom XhciDxe + XhciPciEmulationDxe pair: 49 other Snapdragon
+  platforms in tree reference Binaries/<board|generic>/QcomPkg/Drivers/
+  XhciDxe/XhciDxe.inf + XhciPciEmulationDxe.inf in DXE.inc/APRIORI.inc
+  (e.g. a52q RennellPkg, r8q, OnePlus/Realme/Nothing pkgs). In THIS
+  checkout Binaries/ contains only a71/ (git ls-files Binaries = 1):
+  no Xhci INF/.efi and no XhciPciEmulation source anywhere in tree
+  (find/grep = 0), so the pair is neither present nor buildable here.
+  a71 + surya (Moorea SM7150 sisters) package neither, matching FD7.
+  No addition; obtaining the upstream pair is a follow-up (audit spec).
+- UsbfnDwc3Dxe: present in FD7 FV (stock binary, gadget/device mode,
+  gEfiUsbFunctionIoProtocolGuid) -- NOT a host controller. No change.
+- UsbBusDxe/UsbKbDxe/UsbMassStorageDxe: already in DXE.inc +
+  APRIORI.inc + SiliciumPkg.dsc.inc and in FD7 FV. Not missing.
+
+--- a/Platforms/Samsung/a71Pkg/Include/DXE.inc
++++ b/Platforms/Samsung/a71Pkg/Include/DXE.inc
+@@ -96,5 +96,17 @@
+ 
+   INF MdeModulePkg/Universal/BdsDxe/BdsDxe.inf
+ 
++  # XHCI-input (acpi/XHCI-AUDIT.md): UiApp packaged (EDK2-standard source,
++  # Mu_Basecore/MdeModulePkg/Application/UiApp/). No DWC3 host DXE exists in
++  # this tree: generic XhciDxe binds PCI only (SM7150 DWC3 is MMIO platform
++  # device) and the stock XhciDxe+XhciPciEmulationDxe pair used by 49 other
++  # Snapdragon platforms is absent from this checkout (Binaries/ holds only
++  # a71/). UsbKbDxe therefore still has no host controller; A71KeysDxe phone
++  # keys (VolUp/VolDown/Power -> SCAN_UP/SCAN_DOWN/CR) are the BDS input.
++  # UiApp is an APPLICATION: not added to APRIORI.inc (BootManagerMenuApp
++  # precedent). BDS launcher registration (FrontPage hotkey/boot option) is
++  # a follow-up; Silicium BdsDxe/PlatformBootManagerLib has no UiApp hook.
++  INF MdeModulePkg/Application/UiApp/UiApp.inf
++
+   INF Binaries/a71/QcomPkg/Drivers/PILDxe/PILDxe.inf
+   INF Binaries/a71/QcomPkg/Drivers/ShmBridgeDxe/ShmBridgeDxeLA.inf
+--- a/Silicon/Silicium/SiliciumPkg/SiliciumPkg.dsc.inc
++++ b/Silicon/Silicium/SiliciumPkg/SiliciumPkg.dsc.inc
+@@ -506,5 +506,6 @@
+   # UEFI Applications
+   #
+   MdeModulePkg/Application/BootManagerMenuApp/BootManagerMenuApp.inf
++  MdeModulePkg/Application/UiApp/UiApp.inf
+   SiliciumPkg/Applications/UFPLoader/UFPLoader.inf
+   SiliciumPkg/Applications/MassStorage/MassStorage.inf

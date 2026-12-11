@@ -1,0 +1,94 @@
+# dep-complete patch vs acpi/merged5/a71-merged5.dsl (DEP lane DA, proposed only).
+# REAL: 5 _DEP restores to sister sets (only targets present in merged5):
+# AMSS (CR wifi-complete rebased, supersedes patches/wifi-complete.patch
+# for merged6), MMU0, I2C8, TZ15/TZ18 (Method _DEP). AMSS/MMU0 keep
+# proven PEP0 entry cumulative (sister-first would drop it; see
+# acpi/DEP-AUDIT.md). GPU0 sister _DEP NOT added: IMM0/IMM1 absent
+# in merged5 (TARGET-ABSENT, GPU lane). No device added/removed.
+diff --git a/acpi/merged5/a71-merged5.dsl b/acpi/merged5/a71-merged5.dsl
+--- a/acpi/merged5/a71-merged5.dsl
++++ b/acpi/merged5/a71-merged5.dsl
+@@ -299,11 +299,13 @@
+         {
+             Name (_HID, "QCOM1409")
+             Name (_UID, Zero)
+             Alias (\_SB.PSUB, _SUB)
+             Name (_HRV, 0x0001)
+-            Name (_DEP, Package (One) { \_SB.PEP0 })
++            // DEP-AUDIT: sister {MMU1} restored cumulative + PEP0
++            // (proven entry kept; see acpi/DEP-AUDIT.md).
++            Name (_DEP, Package (0x02) { \_SB.PEP0, \_SB.MMU1 })
+             Method (_CRS, 0, NotSerialized)
+             {
+                 Name (RBUF, ResourceTemplate ()
+                 {
+                     Memory32Fixed (ReadWrite, 0x15000000, 0x00100000)
+@@ -701,11 +703,12 @@
+         Device (I2C8)
+         {
+             Name (_HID, "QCOM1411")
+             Alias (\_SB.PSUB, _SUB)
+             Name (_UID, 0x08)
+-            Name (_DEP, Package (0x01) { \_SB.PEP0 })
++            // DEP-AUDIT: a52q sister {PEP0,QGP1} restored (QGP1 present).
++            Name (_DEP, Package (0x02) { \_SB.PEP0, \_SB.QGP1 })
+             Name (_CCA, Zero)
+             Method (_CRS, 0, NotSerialized)
+             {
+                 Name (RBUF, ResourceTemplate ()
+                 {
+@@ -1193,18 +1196,19 @@
+     }
+ 
+     // Modem subsystem parent for the QCMS bus (qcsubsys binds here and
+     // creates the QCOM142B WLAN child). _SUB alias added vs sisters
+     // (they carry none on AMSS) so SEC07150 propagates to the QCMS
+-    // child ID. _DEP trimmed to devices present in a71.dsl; sisters
+-    // also list GLNK/PILC/RFS0/RPEN/SSDD (absent phase-2) — TODO.
++    // child ID. _DEP restored (DEP-AUDIT, rebased CR wifi-complete):
++    // sister {GLNK,PILC,RFS0,RPEN,SSDD} (surya:29382-29389) + PEP0
++    // cumulative. Supersedes patches/wifi-complete.patch for merged6.
+     Device (AMSS)
+     {
+         Name (_HID, "QCOM141E")
+         Alias (\_SB.PSUB, _SUB)
+         Name (_CCA, Zero)
+-        Name (_DEP, Package (One) { \_SB.PEP0 })
++        Name (_DEP, Package (0x06) { \_SB.PEP0, \_SB.GLNK, \_SB.PILC, \_SB.RFS0, \_SB.RPEN, \_SB.SSDD })
+         Method (_CRS, 0, NotSerialized)
+         {
+             Name (RBUF, ResourceTemplate ()
+             {
+                 Interrupt (ResourceConsumer, Edge, ActiveHigh, Exclusive, ,, )
+@@ -2066,13 +2070,13 @@
+         Name (TPSV, 0x0F28)
+         Method (_PSV, 0, NotSerialized) { Return (\_SB.TZ15.TPSV) }
+         // TODO(phase4): _TMP stub, see TZ1.
+         Method (_TMP, 0, NotSerialized) { Return (Zero) }
+         Name (_TZP, Zero)
+-        Method (_DEP, 0, NotSerialized)
++        Method (_DEP, 0, NotSerialized)  // DEP-AUDIT: sister {PEP0,ADC1,ADC2}
+         {
+-            Return (Package (0x01) { \_SB.PEP0 })
++            Return (Package (0x03) { \_SB.PEP0, \_SB.ADC1, \_SB.ADC2 })
+         }
+     }
+ 
+     // DTZONE cpuss-1-thermal
+     // Sister TZ18 (surya:43156): QCOM1465 UID0, _TZD all CPUs:
+@@ -2090,13 +2094,13 @@
+         Name (TPSV, 0x0F28)
+         Method (_PSV, 0, NotSerialized) { Return (\_SB.TZ18.TPSV) }
+         // TODO(phase4): _TMP stub, see TZ1.
+         Method (_TMP, 0, NotSerialized) { Return (Zero) }
+         Name (_TZP, Zero)
+-        Method (_DEP, 0, NotSerialized)
++        Method (_DEP, 0, NotSerialized)  // DEP-AUDIT: sister {PEP0,ADC1,ADC2}
+         {
+-            Return (Package (0x01) { \_SB.PEP0 })
++            Return (Package (0x03) { \_SB.PEP0, \_SB.ADC1, \_SB.ADC2 })
+         }
+     }
+ 
+     // DTZONE cwlan-thermal
+     // Sister TZ40 (surya:43297): QCOM144B UID0, _TZD {COEX}.

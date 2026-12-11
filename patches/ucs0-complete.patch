@@ -1,0 +1,57 @@
+--- a/acpi/perfect3/a71-perfect3.dsl
++++ b/acpi/perfect3/a71-perfect3.dsl
+@@ -455,13 +455,53 @@
+             // triggered iasl 3141, _SRS alone triggers the _PRS half.
+         }
+ 
+-        // Type-C UCSI stub so URS0 _DEP resolves (mirror surya UCS0).
++        // Type-C UCSI shim state (mirror surya/a52q _SB names; values
++        // byte-identical surya:42634-42652 = a52q:53554-53572, HDFL is
++        // sister-External surya:26/a52q:53 defined here for this
++        // single-DSDT build). Moorea qcusbcucsi7150 driver evaluates
++        // UCS0 CCVL/MUXV/DPVL/HPDM/HSEN (sys strings).
++        Name (HPDS, Zero)
++        Name (CCST, Buffer (One) { 0x02 })
++        Name (HSFL, Buffer (One) { 0x01 })
++        Name (DPPN, 0x0D)
++        Name (MUXC, Buffer (One) { 0x00 })
++        Name (HDFL, Zero)
++        // UCS0: Moorea INF binds ACPI\QCOM14A9 only. No standard
++        // UCSI device (no USBC000/ACPI0016 INF, no DT MMIO block;
++        // surya/a52q have none, a52q PMGK is _STA Zero + External).
++        // NO _CRS GpioIo: sister pin 0x68=104 is A71 fuel-gauge IRQ
++        // (a71dts interrupts<104> + pins gpio104; r07 fuel_int 0x68),
++        // and PM6150 Type-C is SPMI typec@1500/pdphy@1700 with no
++        // A71 TLMM pin traced -- copying 104 would claim FG IRQ.
+         Device (UCS0)
+         {
+             Name (_HID, "QCOM14A9")
+             Name (_DEP, Package (One) { \_SB.PEP0 })
+             Alias (\_SB.PSUB, _SUB)
+             Name (_UID, Zero)
++            Method (CCOT, 2, NotSerialized)
++            {
++                \_SB.CCST = Arg0
++                \_SB.HSFL = Arg1
++            }
++            Method (CCVL, 0, NotSerialized) { Return (\_SB.CCST) }
++            Method (MUXV, 0, NotSerialized) { Return (\_SB.MUXC) }
++            Method (DPVL, 0, NotSerialized) { Return (\_SB.DPPN) }
++            Method (HPDM, 0, NotSerialized) { Return (\_SB.HPDS) }
++            Method (HSEN, 0, NotSerialized) { Return (\_SB.HSFL) }
++        }
++
++        // Sister HPDF (surya:42711-42720 = a52q:53631-53640): PEP/GPU
++        // side writer of the shim state above; GPU0 exists here.
++        Method (HPDF, 5, NotSerialized)
++        {
++            \_SB.MUXC = Arg0
++            \_SB.CCST = Arg1
++            \_SB.DPPN = Arg2
++            \_SB.HDFL = Arg3
++            \_SB.HPDS = Arg4
++            Notify (\_SB.GPU0, \_SB.DPPN)
++            Notify (\_SB.UCS0, 0xA0)
+         }
+ 
+         // DWC3 USB controller (URS0) + host child (mirror surya/a52q).

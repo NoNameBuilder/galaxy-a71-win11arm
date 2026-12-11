@@ -1,0 +1,64 @@
+# BTNSPON integrated patch vs acpi/perfect3/a71-perfect3.dsl (BTNS only).
+# Supersedes patches/a71-dsl-btns-complete.patch for BTNS: merged4 must
+# apply this patch INSTEAD of a71-dsl-btns-complete.patch. Applying both
+# (either order) conflicts on the BTNS comment + pin2 GpioInt line --
+# see acpi/BTNSPON-AUDIT.md and scripts/test-btnspon.py order verdicts.
+# Integrates acpi/extra-pon-win.dsl (PM01 pins 0/1 emulated PON) with
+# pin2 PullUp per DT bias-pull-up (fragment had PullDown).
+diff --git a/acpi/perfect3/a71-perfect3.dsl b/acpi/perfect3/a71-perfect3.dsl
+--- a/acpi/perfect3/a71-perfect3.dsl
++++ b/acpi/perfect3/a71-perfect3.dsl
+@@ -1018,10 +1018,17 @@
+             Method (_OST, 3, NotSerialized) { \_SB.PEP0.ROST = Arg2 }
+         }
+ 
+-        // Volume-up button on PM6150L GPIO2 (A71 dts gpio-keys, active-low).
+-        // Volume-down is PON resin (KEY_VOLUMEDOWN in A71 dts), not a PMIC
+-        // GPIO pin: omitted, see AUDIT.md. _DSD entry shape mirrors
+-        // surya/a52q BTNS volume-up entry; semantics unverified on A71.
++        // Buttons on PM01 (QCOM1430, qcpmicgpio7150): index 0 pin 0
++        // power (emulated PON KPDPWR, ExclusiveAndWake), index 1 pin 2
++        // volume-up (PM6150L GPIO2 ACTIVE_LOW, DT bias-pull-up ->
++        // PullUp), index 2 pin 1 volume-down (emulated PON RESIN,
++        // Exclusive). Pins 0/1: driver-emulated PON per surya and the
++        // 15/15 sister corpus (PM01 _DSM1 {0, 1}); no Qualcomm text
++        // names pin0=KPDPWR on 7150 -- corpus inference, worst case
++        // inert. Supersedes a71-dsl-btns-complete.patch for BTNS:
++        // apply this INSTEAD, never both. No _AEI/_Lxx (sisters none;
++        // HidInterrupt.sys consumes the GpioInts). See
++        // acpi/BTNSPON-AUDIT.md and acpi/PON-WIN-AUDIT.md.
+         Device (BTNS)
+         {
+             Name (_HID, "ACPI0011")
+@@ -1031,18 +1038,27 @@
+             {
+                 Name (RBUF, ResourceTemplate ()
+                 {
+-                    GpioInt (Edge, ActiveLow, ExclusiveAndWake, PullDown, 0x0000,
++                    GpioInt (Edge, ActiveBoth, ExclusiveAndWake, PullDown, 0x0000,
+                         "\\_SB.PM01", 0x00, ResourceConsumer, ,)
+-                    { 2 }
++                    { 0x0000 }
++                    GpioInt (Edge, ActiveLow, ExclusiveAndWake, PullUp, 0x0000,
++                        "\\_SB.PM01", 0x00, ResourceConsumer, ,)
++                    { 0x0002 }
++                    GpioInt (Edge, ActiveBoth, Exclusive, PullDown, 0x0000,
++                        "\\_SB.PM01", 0x00, ResourceConsumer, ,)
++                    { 0x0001 }
+                 })
+                 Return (RBUF)
+             }
+             Name (_DSD, Package (0x02)
+             {
+                 ToUUID ("fa6bd625-9ce8-470d-a2c7-b3ca36c4282e"),
+-                Package (0x01)
++                Package (0x04)
+                 {
+-                    Package (0x05) { Zero, Zero, One, 0x0C, 0xE9 }
++                    Package (0x05) { Zero, One, Zero, One, 0x0D },
++                    Package (0x05) { One, Zero, One, One, 0x81 },
++                    Package (0x05) { One, One, One, 0x0C, 0xE9 },
++                    Package (0x05) { One, 0x02, One, 0x0C, 0xEA }
+                 }
+             })
+         }

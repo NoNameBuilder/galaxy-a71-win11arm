@@ -1,0 +1,32 @@
+--- a/acpi/a71.dsl
++++ b/acpi/a71.dsl
+@@ -228,7 +228,9 @@
+                 })
+                 Return (RBUF)
+             }
+-            Method (_DIS, 0, NotSerialized) {}
++            // _DIS removed by patches/a71-dsl-usb-sdc-fix.patch:
++            // empty _DIS without _SRS/_PRS trips iasl 3141 (see
++            // acpi/USB-SDC-AUDIT.md). No sister ships _SRS.
+         }
+ 
+         // Type-C UCSI stub so URS0 _DEP resolves (mirror surya UCS0).
+@@ -259,6 +261,18 @@
+             {
+                 Name (_ADR, Zero)
+                 Name (_S0W, 0x03)
++                // IRQ trace (acpi/USB-SDC-AUDIT.md): ACPI = GIC_SPI+32.
++                // 0xA5=SPI133 dwc_usb3, direct GIC (sm7150.dtsi:1266);
++                // 0xA2=SPI130 pwr_event, direct GIC (dtsi:1267);
++                // 0x206=SPI486 ss_phy_irq via PDC hw6 (dtsi:1271;
++                // qcom,pdc-ranges hw0->SPI480 at dtsi:2247), Level ok;
++                // 0x208=SPI488 dm_hs_phy_irq via PDC hw8 (dtsi:1270),
++                // Edge ok; 0x209=SPI489 dp_hs_phy_irq via PDC hw9
++                // (dtsi:1269), Edge ok. Stock corroboration:
++                // sdmmagpie-usb.dtsi:28-33 (489/130/486/488 +
++                // qcom,use-pdc-interrupts), dwc3 core SPI133 at :90.
++                // SPI131 hs_phy_irq (dtsi:1268) omitted: absent from
++                // stock glue list and surya/a52q USB0 _CRS.
+                 Name (_CRS, ResourceTemplate ()
+                 {
+                     Interrupt (ResourceConsumer, Level, ActiveHigh, Shared, ,, )

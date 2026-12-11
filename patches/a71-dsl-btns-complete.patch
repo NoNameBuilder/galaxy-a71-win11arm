@@ -1,0 +1,35 @@
+diff --git a/acpi/a71-perfect.dsl b/acpi/a71-perfect.dsl
+index d1f5292..ef542fd 100644
+--- a/acpi/a71-perfect.dsl
++++ b/acpi/a71-perfect.dsl
+@@ -994,9 +994,18 @@ DefinitionBlock ("", "DSDT", 2, "QCOMM ", "SDM7150 ", 0x00000003)
+         }
+ 
+         // Volume-up button on PM6150L GPIO2 (A71 dts gpio-keys, active-low).
+-        // Volume-down is PON resin (KEY_VOLUMEDOWN in A71 dts), not a PMIC
+-        // GPIO pin: omitted, see AUDIT.md. _DSD entry shape mirrors
+-        // surya/a52q BTNS volume-up entry; semantics unverified on A71.
++        // Volume-down and power are NOT PMIC/TLMM GPIOs on A71: vol-down is
++        // PM6150 PON resin (pm6150_resin, KEY_VOLUMEDOWN) and power is PON
++        // kpdpwr (pm6150_pwrkey, KEY_POWER) -- dedicated PON peripheral pins
++        // with SPMI interrupts 0x8:0/1 (pm6150.dtsi pon@800), no gpios
++        // property in the qcom,pm8941-pwrkey/resin binding or driver.
++        // No GpioInt is faked for them here. Sister surya/a52q BTNS wire
++        // all keys to PM01 GPIOs (their boards differ) -- not copied.
++        // No _AEI/_Exx/_Lxx on BTNS: neither sister has any (wake via
++        // ExclusiveAndWake below). Bias PullUp traces DT vol_up_n state
++        // (bias-pull-up, a71 dts / r07 key_vol_up_default). _DSD entry
++        // shape mirrors surya/a52q BTNS volume-up entry; semantics
++        // unverified on A71. See BTNS-AUDIT.md.
+         Device (BTNS)
+         {
+             Name (_HID, "ACPI0011")
+@@ -1006,7 +1015,7 @@ DefinitionBlock ("", "DSDT", 2, "QCOMM ", "SDM7150 ", 0x00000003)
+             {
+                 Name (RBUF, ResourceTemplate ()
+                 {
+-                    GpioInt (Edge, ActiveLow, ExclusiveAndWake, PullDown, 0x0000,
++                    GpioInt (Edge, ActiveLow, ExclusiveAndWake, PullUp, 0x0000,
+                         "\\_SB.PM01", 0x00, ResourceConsumer, ,)
+                     { 2 }
+                 })

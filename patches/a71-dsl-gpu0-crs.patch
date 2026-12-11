@@ -1,0 +1,34 @@
+--- a/acpi/a71-perfect.dsl
++++ b/acpi/a71-perfect.dsl
+@@ -717,6 +717,31 @@
+             {
+                 Method (_ADR, 0, NotSerialized) { Return (Zero) }
+             }
++            // GPU0 MDSS window + _DOD stub (proposed, GPU0CRS lane;
++            // see acpi/GPU0CRS-AUDIT.md). Window/IRQ traced: sisters
++            // surya:30050-30061 / a52q:41635-41646
++            // (0x0AE00000+0x151000, IRQ 0x73); A71 DT mdss reg
++            // <0 0x0AE00000 0 0x1000> (sm7150.dtsi:1571), IRQ
++            // <GIC_SPI 83 IRQ_TYPE_LEVEL_HIGH> (dtsi:1584; GIC_SPI=0,
++            // IRQ_TYPE_LEVEL_HIGH=4) -> ACPI 83+32=115 (0x73)
++            // Level/ActiveHigh. Only this window/IRQ: other sister
++            // GPU0 windows/IRQs deferred. No _DEP (sister chain needs
++            // IMM0/IMM1/PILC/RPEN/TREE, absent here) and no GpioIo
++            // (sister pin 0x21 != A71 panel TLMM11/10; deferred).
++            Method (_CRS, 0, NotSerialized)
++            {
++                Name (ABUF, ResourceTemplate ()
++                {
++                    Memory32Fixed (ReadWrite, 0x0AE00000, 0x00151000)
++                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, ) { 0x73 }
++                })
++                Return (ABUF)
++            }
++            // TODO _DOD stub: sister _DOD Package {0x24321} is the
++            // AVS0 camera child _ADR (surya:38609-38615), not a panel
++            // ID; no AVS0/panel child exists here. Zero placeholder
++            // keeps sister shape until a real display child is traced.
++            Name (_DOD, Package (0x01) { Zero })
+         }
+ 
+         Device (ADC1)

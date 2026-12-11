@@ -1,0 +1,22 @@
+# PWRBTN completeness patch (phase-pwrbtn) vs acpi/merged5/a71-merged5.dsl.
+# NEGATIVE, comment-only: merged5 already carries BTNSPON (merged4+)
+# BTNS pins [0,2,1] + 4-entry _DSD, PM01 _DSM1 {0,1}; FACP fixed
+# power/sleep buttons are zero-block hw-reduced vestige; PNP0C0C
+# (power), PNP0C0D (lid), PNP0C0E (sleep) are absent in surya/a52q
+# and unneeded on phone A71 (no lid, no separate sleep key).
+# Proof table + merged6/7 note: acpi/PWRBTN-AUDIT.md.
+# Harness: scripts/test-pwrbtn.py (temp-apply + iasl0/dup0).
+--- a/acpi/merged5/a71-merged5.dsl
++++ b/acpi/merged5/a71-merged5.dsl
+@@ -1054,6 +1054,11 @@
+             Method (_OST, 3, NotSerialized) { \_SB.PEP0.ROST = Arg2 }
+         }
+ 
++        // PWRBTN audit (phase-pwrbtn, NEGATIVE: no device added).
++        // Power/vol+/vol- already complete below via BTNSPON pins
++        // [0,2,1]; FACP fixed button is zero-block hw-reduced
++        // vestige, PNP0C0C/D/E absent in surya/a52q and unneeded
++        // (phone, no lid/sleep key). See acpi/PWRBTN-AUDIT.md.
+         // MERGED4: BTNS manual transplant from patches/btns-pon-complete.patch (BP vs perfect3);
+         // merged3 single-pin btns-complete BTNS replaced below. See MERGE4-REPORT.md.
+         // Buttons on PM01 (QCOM1430, qcpmicgpio7150): index 0 pin 0

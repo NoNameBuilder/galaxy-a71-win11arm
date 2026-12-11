@@ -1,0 +1,82 @@
+FV inventory trim (proposed, host-audit only; no build in this lane).
+Base: pristine Mu-Silicium tree (/home/signalss/a71/uefi), paths vs tree root.
+Apply after patches/a71pkg-windows-acpi.patch in the FD stack (disjoint
+files: that patch touches a71.dsc/a71.fdf/AcpiTables.inf, this patch touches
+only Include/DXE.inc + Include/APRIORI.inc, so it also applies clean on a
+pristine tree -- harness scripts/test-fvinv.py proves rc0 on pristine copies).
+
+ADDED (confirmed missing vs sister suryaPkg, each cited):
+- DisplayReEnablerDxe (GUID BB137A47-96F3-4A7B-BFA3-BDBFF9678076):
+  suryaPkg/Include/DXE.inc:61 and Include/APRIORI.inc:80 package
+  QcomPkg/Drivers/DisplayReEnablerDxe/DisplayReEnablerDxe.inf inside the
+  USE_CUSTOM_DISPLAY_DRIVER==1 branch; a71Pkg omits the INF in both files so
+  FD7 FV has no such FFS. The module is already a DSC [Components] entry for
+  every Moorea board (Silicon/Qualcomm/QcomPkg/QcomPkg.dsc.inc [Components],
+  reached via MooreaPkg.dsc.inc from a71.dsc), i.e. built but not packaged.
+  Source-buildable (Silicon/Qualcomm/QcomPkg/Drivers/DisplayReEnablerDxe/),
+  no stock-XBL binary needed. Placement mirrors surya exactly (after
+  DisplayDxe, before the SimpleFbDxe !else). Caveat: sister presence is
+  proof of packaging gap, not proof the a71 BOE panel needs the off/on
+  toggle; keep/drop is a device decision.
+
+NEGATIVE (checked, deliberately NOT patched):
+- Darwin removals: none. The only Darwin-only FFS in pristine a71Pkg is
+  HakiShim (64478724-56DA-44F8-A2D8-0ADCE48D4F4D, a71.fdf + a71.dsc),
+  already removed by patches/a71pkg-windows-acpi.patch in the FD7 stack.
+  FD7 FV contains zero Darwin FFS modules (scripts/test-fvinv.py asserts
+  HakiShim + DecompressDxe 8A71DEC0-3D7E-4A11-9C1E-6F0E2D5B7C41 absent by
+  GUID and no UI name matches haki|xnu|darwin|apple). Nothing to remove.
+- UsbKbDxe / ConSplitterDxe / GraphicsConsoleDxe / BootManagerMenuApp /
+  EnglishDxe: all present in a71 DXE.inc and in FD7 FV (naming variants
+  UsbKbDxe, ConSplitterDxe, GraphicsConsoleDxe, BootManagerMenuApp,
+  EnglishDxe). Not missing; no addition.
+- XhciDxe (+ XhciPciEmulationDxe): absent from BOTH a71 and surya (same
+  SM7150 sister); present only in 8-series Samsung pkgs (e.g. a52qPkg)
+  via Binaries/<board>/QcomPkg/Drivers/XhciDxe stock binaries. a71 stock
+  extraction (scripts/extract-stock-drivers.py) has no Xhci entry and no
+  Binaries/a71 XhciDxe.inf exists; generic MdeModulePkg XhciDxe is
+  PCI-based and SM7150 has no usable PCIe XHCI. Not sister-confirmed,
+  not buildable here; no addition.
+- UiApp: absent from every platform FDF/DXE.inc in the tree (only
+  Mu_Basecore MdeModulePkg.dsc builds it generically); surya boots via
+  BdsDxe + MsBootPolicy + BootManagerMenuApp instead. No addition.
+- EmmcDxe / SdDxe / DtPlatformDxe: DSC Components entries in
+  SiliciumPkg.dsc.inc but in neither sister's FDF DXE chain; SD/eMMC on
+  a71 is served by stock SdccDxe. No addition.
+- Unused-bloat (SetupBrowser, UFPLoader, ufpdevicefw, MassStorage app +
+  MassStorage.bmp, ~1.28 MB decompressed): listed in acpi/FVINV-AUDIT.md
+  as a follow-up trim candidate only. Out of scope for this patch (scope
+  was Darwin removals + sister-confirmed additions only); it also applies
+  to the shared SiliciumPkg/Extra.fdf.inc chain, not a71Pkg-local files.
+- Panel XML RAW files: surya RawFiles-include two panel XMLs under
+  USE_CUSTOM_DISPLAY_DRIVER==1; a71 RAW.inc includes none and FD7 FV has
+  no panel XML (DisplayDxe runs on built-in defaults). Flagged in the
+  audit as a display-path risk note; RAW additions are not DXE additions
+  and are out of this patch's scope.
+
+--- a/Platforms/Samsung/a71Pkg/Include/DXE.inc
++++ b/Platforms/Samsung/a71Pkg/Include/DXE.inc
+@@ -65,6 +65,10 @@
+
+ !if $(USE_CUSTOM_DISPLAY_DRIVER) == 1
+   INF Binaries/a71/QcomPkg/Drivers/DisplayDxe/DisplayDxe.inf
++  # FV-inv trim (sister-confirmed): suryaPkg DXE.inc/APRIORI.inc package
++  # DisplayReEnablerDxe (already a DSC component via QcomPkg.dsc.inc);
++  # a71 omitted the FDF INF so the module was built but not in FV.
++  INF QcomPkg/Drivers/DisplayReEnablerDxe/DisplayReEnablerDxe.inf
+ !else
+   INF SiliciumPkg/Drivers/SimpleFbDxe/SimpleFbDxe.inf
+ !endif
+--- a/Platforms/Samsung/a71Pkg/Include/APRIORI.inc
++++ b/Platforms/Samsung/a71Pkg/Include/APRIORI.inc
+@@ -80,6 +80,10 @@
+
+ !if $(USE_CUSTOM_DISPLAY_DRIVER) == 1
+   INF Binaries/a71/QcomPkg/Drivers/DisplayDxe/DisplayDxe.inf
++  # FV-inv trim (sister-confirmed): suryaPkg DXE.inc/APRIORI.inc package
++  # DisplayReEnablerDxe (already a DSC component via QcomPkg.dsc.inc);
++  # a71 omitted the FDF INF so the module was built but not in FV.
++  INF QcomPkg/Drivers/DisplayReEnablerDxe/DisplayReEnablerDxe.inf
+ !else
+   INF SiliciumPkg/Drivers/SimpleFbDxe/SimpleFbDxe.inf
+ !endif

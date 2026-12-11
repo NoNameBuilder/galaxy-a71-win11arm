@@ -1,0 +1,387 @@
+# UKE UFS SM7150 source port -- patch vs MuxYang/uke-woa-repository@7051f4a6b0376fd01fc9b2f9d90ec65c7d826060
+# Source-only port. NO Windows driver compilation performed: no MSVC ARM64 / WDK on this Linux host.
+# Runtime selection: HwMajor from REG_UFS_HW_VERSION @0xE4 (W13). hw>=4 retains SM7675 path;
+# hw<4 is the SM7150-era (pre-V4) path. No _HRV exists in perfect3 UFS0 -- none invented.
+# INF unchanged (still binds ACPI\QCOM24A5 and ACPI\UKE0001; pre-V4 runtime forces lanes=1, RO=1).
+# Per-hunk audit refs (acpi/UKE-UFS-AUDIT.md):
+#  uke_ufs_hw.h       W3 W4 W5 W6 W9 W11 W13 S1 S2 S3 S4 U5 (+W2/U4 TODO on Pad7 window)
+#  uke_ufs.h          W13 (HwVersion/HwMajor + telemetry, version 2->3; DmePeerSet proto for W9)
+#  uke_ufs_hwinit.c   W1 W2 W3 W4 W5 W6 W9 W11 W13 S1 S2 S3 S4 S8 U1 U2 U3 (+TODO U1/U2/U3)
+#  uke_ufs_codec.h    W1/W2 comments only
+#  uke_ufs_codec.c    U4/W2 TODO comment only (block-size gate unchanged)
+#  uke_ufs_storport.c BAR_MIN rename to UFS_QCOM_BAR_MIN_LEN (value 0x3000 unchanged, G9)
+# Apply: git apply patches/uke-ufs-sm7150-port.patch inside a uke-woa-repository @7051f4a clone.
+
+diff --git a/drivers/uke-ufs/src/uke_ufs.h b/drivers/uke-ufs/src/uke_ufs.h
+index 8600791..1ffdfdc 100644
+--- a/drivers/uke-ufs/src/uke_ufs.h
++++ b/drivers/uke-ufs/src/uke_ufs.h
+@@ -75,10 +75,11 @@ typedef struct _UKE_UFS_TELEMETRY {
+     ULONG G4UpmsHcs;
+     ULONG G4Uecpa;
+     ULONG ConfigFlags;     /* Bit0=ReadOnlyMode, Bit1=WriteWindowActive */
++    ULONG HwVersion;       /* REG_UFS_HW_VERSION @0xE4 (W13) */
+ } UKE_UFS_TELEMETRY;
+ 
+ #define UKE_UFS_TELEMETRY_MAGIC   0x5346554Bu /* 'KUFS' */
+-#define UKE_UFS_TELEMETRY_VERSION 2u
++#define UKE_UFS_TELEMETRY_VERSION 3u
+ 
+ typedef struct _UKE_UFS_SRB_EXT {
+     UCHAR   Slot;
+@@ -93,6 +94,8 @@ typedef struct _UKE_UFS_SRB_EXT {
+ typedef struct _UKE_UFS_EXTENSION {
+     PVOID               MmioBase;
+     ULONG               MmioLength;
++    ULONG               HwVersion;       /* REG_UFS_HW_VERSION @0xE4, read in InitController (W13) */
++    ULONG               HwMajor;         /* HwVersion major (bits 31:28); 0 until read */
+     BOOLEAN             AdapterReady;
+     BOOLEAN             InReset;
+     UCHAR               DumpMode;        /* 0=normal, non-zero=crash/hiber/mark/resume */
+@@ -177,6 +180,7 @@ BOOLEAN UkeUfsSendUic(
+ BOOLEAN UkeUfsDmeGet(_In_ PUKE_UFS_EXTENSION Ext, _In_ ULONG Attr, _In_ ULONG Sel, _Out_ PULONG Val, _In_ BOOLEAN AtPassive);
+ BOOLEAN UkeUfsDmeSet(_In_ PUKE_UFS_EXTENSION Ext, _In_ ULONG Attr, _In_ ULONG Sel, _In_ ULONG Val, _In_ BOOLEAN AtPassive);
+ BOOLEAN UkeUfsDmePeerGet(_In_ PUKE_UFS_EXTENSION Ext, _In_ ULONG Attr, _In_ ULONG Sel, _Out_ PULONG Val, _In_ BOOLEAN AtPassive);
++BOOLEAN UkeUfsDmePeerSet(_In_ PUKE_UFS_EXTENSION Ext, _In_ ULONG Attr, _In_ ULONG Sel, _In_ ULONG Val, _In_ BOOLEAN AtPassive);
+ 
+ BOOLEAN UkeUfsInitController(_In_ PUKE_UFS_EXTENSION Ext, _In_ BOOLEAN AtPassive);
+ 
+diff --git a/drivers/uke-ufs/src/uke_ufs_codec.c b/drivers/uke-ufs/src/uke_ufs_codec.c
+index eef83f8..e93d66b 100644
+--- a/drivers/uke-ufs/src/uke_ufs_codec.c
++++ b/drivers/uke-ufs/src/uke_ufs_codec.c
+@@ -441,7 +441,9 @@ int UkeUfsDmaRangeValid(uint64_t address, uint32_t length, uint32_t cap) {
+ }
+ 
+ int UkeUfsUnitHasWriteGeometry(const uint8_t* desc, uint32_t length, uint64_t endLba) {
+-    /* Unit Descriptor bLogicalBlockSize is the base-two exponent at 0x0A. */
++    /* Unit Descriptor bLogicalBlockSize is the base-two exponent at 0x0A.
++     * TODO U4/W2: exponent-12 (4096 B) gate hardcoded; A71 Samsung unit
++     * descriptor value NO-SOURCE in audit lane -- parameterize when sourced. */
+     return desc != NULL && length >= 0x13u && desc[0x0Au] == 12u &&
+            UkeUfsParseUnitLogicalBlockCount(desc, length) > endLba;
+ }
+diff --git a/drivers/uke-ufs/src/uke_ufs_codec.h b/drivers/uke-ufs/src/uke_ufs_codec.h
+index 645f08c..426d0dd 100644
+--- a/drivers/uke-ufs/src/uke_ufs_codec.h
++++ b/drivers/uke-ufs/src/uke_ufs_codec.h
+@@ -124,11 +124,11 @@ uint16_t UkeUfsEncodePrdtFromFragments(
+ typedef struct _UKE_UFS_CONFIG {
+     uint32_t HighSpeedGearMode; /* 3 or 4 (default 3) */
+     uint32_t HSSeries;          /* 1=Rate-A, 2=Rate-B (default 2) */
+-    uint32_t NumLanes;          /* 1 or 2 (default 2) */
++    uint32_t NumLanes;          /* 1 or 2 (default 2; pre-V4/SM7150 runtime forces 1, W1) */
+     uint32_t ReadOnlyMode;      /* 1=reject write commands with DATA_PROTECT, 0=windowed R/W */
+     uint32_t SkipHsInit;        /* 1=stay in pre-negotiated PWM mode for debugging */
+     uint32_t TimeoutMs;         /* Command/UIC polling timeout during init */
+-    uint32_t WriteAllowLun;     /* Pad 7 Windows user LUN (0) */
++    uint32_t WriteAllowLun;     /* Pad 7 Windows user LUN (0); A71 window TODO W2 */
+     uint32_t WriteAllowStartLba;/* Inclusive start LBA for diagnostic write window (4 KiB blocks) */
+     uint32_t WriteAllowEndLba;  /* Inclusive end LBA for diagnostic write window */
+     uint32_t AutoHibern8IdleMs; /* 0 disables the controller idle timer */
+diff --git a/drivers/uke-ufs/src/uke_ufs_hw.h b/drivers/uke-ufs/src/uke_ufs_hw.h
+index fb9487f..d16e4a3 100644
+--- a/drivers/uke-ufs/src/uke_ufs_hw.h
++++ b/drivers/uke-ufs/src/uke_ufs_hw.h
+@@ -39,15 +39,53 @@ extern "C" {
+ #define UFS_REG_UICCMDARG2 0x98u
+ #define UFS_REG_UICCMDARG3 0x9Cu
+ 
+-/* Qualcomm SM7675 vendor UFSHCI MMIO offsets within 0x3000 window */
++/* Qualcomm vendor UFSHCI MMIO offsets (mainline ufs-qcom.h:60,67-70) */
+ #define UFS_QCOM_REG_SYS1CLK_1US   0x00C0u
+ #define UFS_QCOM_REG_VS_CTRL       0x00C4u
+-#define UFS_QCOM_REG_UFS_CFG1      0x00D8u
+-
+-#define UFS_SM7675_SYS1CLK_1US_VAL 0x00000193u /* 403, verified in UFSDxe.efi and hs-g3-rateb-54 */
+-#define UFS_QCOM_CFG1_QUNIPRO_SEL  0x00000001u /* Bit0 QUNIPRO_SEL must stay set per UFSDxe/ufs-qcom */
+-#define UFS_QCOM_CFG1_G4_SEL       0x00000020u /* Clear bit5 G4_SEL; never overwrite with 0x01312D00 */
+-#define UFS_SM7675_BAR_MIN_LEN     0x00003000u
++#define UFS_QCOM_REG_UFS_CFG0      0x00D8u
++#define UFS_QCOM_REG_UFS_CFG1      0x00DCu
++#define UFS_QCOM_REG_HW_VERSION    0x00E4u
++
++/* REG_UFS_HW_VERSION fields (mainline ufs-qcom.h:20-22,235-239) */
++#define UFS_QCOM_HW_VER_MAJOR_SHIFT 28u
++#define UFS_QCOM_HW_VER_MAJOR_MASK  0xF0000000u
++
++/* CFG0/CFG1 bits (mainline ufs-qcom.h:124,127) */
++#define UFS_QCOM_CFG0_G4_SEL       0x00000020u /* BIT(5), CFG0 @0xD8, hw>=5 only */
++#define UFS_QCOM_CFG1_QUNIPRO_SEL  0x00000001u /* BIT(0), CFG1 @0xDC */
++
++/* SM7675 / hw>=4 path, retained: 403, verified in UFSDxe.efi and hs-g3-rateb-54 */
++#define UFS_SM7675_SYS1CLK_1US_VAL 0x00000193u /* 403 */
++#define UFS_QCOM_BAR_MIN_LEN     0x00003000u /* == SM7150 HC reg size (sm7150.dtsi:1134) */
++
++/*
++ * SM7150-era (pre-V4) constants, traced (audit W3-W6):
++ * core_clk max 200 MHz (sm7150.dtsi:1163-1164 freq-table-hz);
++ * core_clk_unipro max 150 MHz (sm7150.dtsi:1167; mainline backwards-compat
++ * default 150, ufs-qcom.c:1523).
++ */
++#define UFS_SM7150_CORE_CLK_MAX_MHZ    200u
++#define UFS_SM7150_UNIPRO_CLK_MAX_MHZ  150u
++#define UFS_SM7150_SYS1CLK_1US_VAL     200u /* 200 MHz / 1 us (ufs-qcom.c:673-675), if written */
++
++/* DME_VS_CORE_CLK_CTRL masks (mainline ufs-qcom.h:169-171) */
++#define UFS_QCOM_CORECLKCTRL_MASK_V4     0x0FFF0000u /* GENMASK(27,16) */
++#define UFS_QCOM_CORECLKCTRL_MASK_PREV4  0x000000FFu /* GENMASK(7,0) */
++#define UFS_QCOM_CORECLKCTRL_DIV_EN      0x00000100u /* BIT(8) */
++
++/* PA_VS_CORE_CLK_40NS_CYCLES (9007): hw>=4 only (ufs-qcom.c:1452-1453);
++ * 150 MHz -> 6 cycles (ufs-qcom.c:1473-1474); mask GENMASK(6,0) (ufs-qcom.h:173) */
++#define UFS_QCOM_40NS_CYCLES_150MHZ      6u
++#define UFS_QCOM_40NS_CYCLES_MASK        0x0000007Fu
++
++/* PA_PWRMODEUSERDATA5 default (mainline include/ufs/unipro.h:189) */
++#define UFS_PA_PWRMODEUSERDATA5_PREV4    0x00007FFFu /* 32767 */
++
++/* Samsung-device quirks (mainline ufs-qcom.h:163,166,186; ufs-qcom.c:910,1047-1050) */
++#define UFS_MIB_PA_TX_HSG1_SYNC_LENGTH   0x1552u
++#define UFS_PA_TX_HSG1_SYNC_LENGTH_VAL   0x4Au
++#define UFS_MIB_TX_HS_EQUALIZER          0x0037u
++#define UFS_TX_HS_EQUALIZER_NO_DEEMPHASIS 0u /* gear != 5 (ufs-qcom.c:38-39,910) */
+ 
+ /* Interrupt status & enable bits */
+ #define UFS_IS_UTRCS   (1u << 0)
+@@ -87,7 +125,10 @@ extern "C" {
+ #define UFS_AHIT_DEFAULT_MS   150u
+ #define UFS_AHIT_MAX_MS       102300u
+ 
+-/* Pad 7 UFS user-LUN layout, in native logical blocks. */
++/* Pad 7 UFS user-LUN layout, in native logical blocks (SM7675/hw>=4 only).
++ * TODO W2/U4: A71 (SM7150) GPT LUN0 window + unit-desc block-size exponent are
++ * NO-SOURCE (audit); pre-V4 path forces ReadOnlyMode=1 in UkeUfsInitController
++ * and must not reuse this window as writable. */
+ #define UFS_UKE_BLOCK_BYTES       4096u
+ #define UFS_UKE_WINDOWS_LUN      0u
+ #define UFS_UKE_WINDOWS_FIRST    32455424ull
+@@ -177,6 +218,7 @@ extern "C" {
+ #define UFS_QUERY_FLAG_DEVICE_INIT 0x01u
+ #define UFS_QUERY_ATTR_BOOT_LUN_EN 0x00u
+ 
++/* TODO U5: CAP.NUTRS never read; SM7150 HC CAP value NO-SOURCE locally. */
+ #define UFS_MAX_TRD_SLOTS         32u
+ #define UFS_MAX_INTERNAL_SLOT     31u
+ #define UFS_MAX_SCSI_SLOTS        31u /* Slots 0..30 for SCSI, Slot 31 for init/internal */
+diff --git a/drivers/uke-ufs/src/uke_ufs_hwinit.c b/drivers/uke-ufs/src/uke_ufs_hwinit.c
+index c27a7dd..047bc54 100644
+--- a/drivers/uke-ufs/src/uke_ufs_hwinit.c
++++ b/drivers/uke-ufs/src/uke_ufs_hwinit.c
+@@ -228,6 +228,11 @@ BOOLEAN UkeUfsDmePeerGet(_In_ PUKE_UFS_EXTENSION Ext, _In_ ULONG Attr, _In_ ULON
+     return UkeUfsSendUic(Ext, UFS_UIC_DME_PEER_GET, arg1, 0u, 0u, NULL, Val, AtPassive);
+ }
+ 
++BOOLEAN UkeUfsDmePeerSet(_In_ PUKE_UFS_EXTENSION Ext, _In_ ULONG Attr, _In_ ULONG Sel, _In_ ULONG Val, _In_ BOOLEAN AtPassive) {
++    ULONG arg1 = (Attr > 0xFFFFu) ? Attr : ((Attr << 16) | (Sel & 0xFFFFu));
++    return UkeUfsSendUic(Ext, UFS_UIC_DME_PEER_SET, arg1, 0u, Val, NULL, NULL, AtPassive);
++}
++
+ VOID UkeUfsDisableAhit(_In_ PUKE_UFS_EXTENSION Ext) {
+     if ((UkeUfsRegRead(Ext, UFS_REG_CAP) & UFS_CAP_AH8) != 0u) {
+         UkeUfsRegWrite(Ext, UFS_REG_AHIT, 0u);
+@@ -474,31 +479,46 @@ BOOLEAN UkeUfsSendTaskMgmt(
+ static VOID UkeUfsConfigureVendorClocks(_In_ PUKE_UFS_EXTENSION Ext, _In_ BOOLEAN AtPassive) {
+     ULONG coreClk = 0u;
+     ULONG val9007 = 0u;
+-    ULONG desired9007 = 0x10u; /* 403 MHz * 40ns = 16 cycles per UFSDxe 0x1ed88 table */
++    ULONG desired9007 = 0x10u; /* hw>=4 only: 403 MHz * 40ns = 16 cycles per UFSDxe 0x1ed88 table */
+     ULONG res9007 = 0xFFFFFFFFu;
+ 
++    /* W4: CORECLKCTRL mask/field by HwMajor (mainline ufs-qcom.c:1548-1561).
++     * hw>=4: bits[27:16] = 403 (retained SM7675 path).
++     * hw<4: bits[7:0] = 150 (SM7150 unipro max, sm7150.dtsi:1167) + DIV_EN cleared. */
+     if (UkeUfsDmeGet(Ext, UFS_MIB_QCOM_VS_CORECLKCTRL, 0u, &coreClk, AtPassive)) {
+-        ULONG desired = (coreClk & ~0x0FFF0000u) | (UFS_SM7675_SYS1CLK_1US_VAL << 16);
++        ULONG desired;
++        if (Ext->HwMajor >= 4u) {
++            desired = (coreClk & ~UFS_QCOM_CORECLKCTRL_MASK_V4) | (UFS_SM7675_SYS1CLK_1US_VAL << 16);
++        } else {
++            desired = (coreClk & ~UFS_QCOM_CORECLKCTRL_MASK_PREV4 & ~UFS_QCOM_CORECLKCTRL_DIV_EN) |
++                      UFS_SM7150_UNIPRO_CLK_MAX_MHZ;
++        }
+         Ext->Telemetry.CoreClkBefore = coreClk;
+         if (desired != coreClk) {
+             (VOID)UkeUfsDmeSet(Ext, UFS_MIB_QCOM_VS_CORECLKCTRL, 0u, desired, AtPassive);
+         }
+         (VOID)UkeUfsDmeGet(Ext, UFS_MIB_QCOM_VS_CORECLKCTRL, 0u, &Ext->Telemetry.CoreClkAfter, AtPassive);
+     }
+-    if (UkeUfsDmeGet(Ext, UFS_MIB_QCOM_VS_CLKDIV_9007, 0u, &val9007, AtPassive)) {
+-        desired9007 = (val9007 & ~0x7Fu) | 0x10u;
+-    }
+-    (VOID)UkeUfsSendUic(
+-        Ext,
+-        UFS_UIC_DME_SET,
+-        UFS_MIB_QCOM_VS_CLKDIV_9007,
+-        0u,
+-        desired9007,
+-        &res9007,
+-        NULL,
+-        AtPassive
+-    );
+-    Ext->Telemetry.Vendor9007Result = res9007;
++    /* W5: 9007 (PA_VS_CORE_CLK_40NS_CYCLES) only if hw>=4 (ufs-qcom.c:1452-1453).
++     * Pre-V4: skip entirely (150 MHz would be 6 cycles, ufs-qcom.c:1473-1474). */
++    if (Ext->HwMajor >= 4u) {
++        if (UkeUfsDmeGet(Ext, UFS_MIB_QCOM_VS_CLKDIV_9007, 0u, &val9007, AtPassive)) {
++            desired9007 = (val9007 & ~UFS_QCOM_40NS_CYCLES_MASK) | 0x10u;
++        }
++        (VOID)UkeUfsSendUic(
++            Ext,
++            UFS_UIC_DME_SET,
++            UFS_MIB_QCOM_VS_CLKDIV_9007,
++            0u,
++            desired9007,
++            &res9007,
++            NULL,
++            AtPassive
++        );
++        Ext->Telemetry.Vendor9007Result = res9007;
++    } else {
++        Ext->Telemetry.Vendor9007Result = 0u; /* skipped, pre-V4 */
++    }
+ 
+     (VOID)UkeUfsDmeSet(Ext, UFS_MIB_PA_LOCAL_TX_LCC_ENABLE, 0u, 0u, AtPassive);
+     (VOID)UkeUfsDmeSet(Ext, UFS_MIB_PA_PEER_TX_LCC_ENABLE, 0u, 0u, AtPassive);
+@@ -530,7 +550,22 @@ static ULONG UkeUfsTryHsGear(
+     (VOID)UkeUfsDmeSet(Ext, UFS_MIB_PA_PWRMODEUSERDATA2, 0u, 0x7FFFu, AtPassive);
+     (VOID)UkeUfsDmeSet(Ext, UFS_MIB_PA_PWRMODEUSERDATA3, 0u, 0x1FFFu, AtPassive);
+     (VOID)UkeUfsDmeSet(Ext, UFS_MIB_PA_PWRMODEUSERDATA4, 0u, 0xFFFFu, AtPassive);
+-    (VOID)UkeUfsDmeSet(Ext, UFS_MIB_PA_PWRMODEUSERDATA5, 0u, 0xFFFFu, AtPassive);
++    /* W11: USERDATA5 pre-V4 = 0x7FFF (unipro.h:189); hw>=4 retains 0xFFFF. */
++    (VOID)UkeUfsDmeSet(Ext, UFS_MIB_PA_PWRMODEUSERDATA5, 0u,
++                       (Ext->HwMajor >= 4u) ? 0xFFFFu : UFS_PA_PWRMODEUSERDATA5_PREV4, AtPassive);
++
++    /* W9: Samsung-device quirks, pre-V4 only in this port (mainline gates on
++     * Samsung manufacturer ID, ufs-qcom.c:1047-1050; uke does not read it --
++     * TODO verify A71 device ID before relying on this). */
++    if (Ext->HwMajor < 4u) {
++        ULONG lane;
++        (VOID)UkeUfsDmePeerSet(Ext, UFS_MIB_PA_TX_HSG1_SYNC_LENGTH, 0u,
++                               UFS_PA_TX_HSG1_SYNC_LENGTH_VAL, AtPassive);
++        for (lane = 0u; lane < Ext->Config.NumLanes; ++lane) {
++            (VOID)UkeUfsDmeSet(Ext, UFS_MIB_TX_HS_EQUALIZER, lane,
++                               UFS_TX_HS_EQUALIZER_NO_DEEMPHASIS, AtPassive);
++        }
++    }
+ 
+     if (Gear >= 4u) {
+         if (UkeUfsDmePeerGet(Ext, UFS_MIB_MPHY_RX_ADAPT_CAP, 4u, &adapt009F, AtPassive)) {
+@@ -590,6 +625,12 @@ static VOID UkeUfsNegotiateHs(_In_ PUKE_UFS_EXTENSION Ext, _In_ BOOLEAN AtPassiv
+         }
+     }
+ 
++    /* S8/W9-adjacent: pre-V4 HC defaults to HS-G3 (mainline ufs-qcom.c:480-484);
++     * clamp so the hw>=4 G4 attempt path stays unreachable on SM7150-era HC. */
++    if (Ext->HwMajor < 4u && targetGear > 3u) {
++        targetGear = 3u;
++    }
++
+     st = UkeUfsTryHsGear(Ext, targetGear, AtPassive);
+     if (targetGear >= 4u) {
+         Ext->Telemetry.G4AttemptStatus = st;
+@@ -639,12 +680,43 @@ BOOLEAN UkeUfsInitController(_In_ PUKE_UFS_EXTENSION Ext, _In_ BOOLEAN AtPassive
+     Ext->Telemetry.Magic = UKE_UFS_TELEMETRY_MAGIC;
+     Ext->Telemetry.Version = UKE_UFS_TELEMETRY_VERSION;
+     Ext->Telemetry.Size = sizeof(Ext->Telemetry);
++    Ext->Telemetry.Cap = UkeUfsRegRead(Ext, UFS_REG_CAP);
++    Ext->Telemetry.Ver = UkeUfsRegRead(Ext, UFS_REG_VER);
++
++    /* W13: read HW_VERSION @0xE4 first; all SoC-era branches key on HwMajor
++     * (mainline ufs-qcom.h:70,235-239). No _HRV in perfect3 UFS0 (checked
++     * acpi/perfect3/a71-perfect3.dsl:407-429) -- do not invent one here. */
++    Ext->HwVersion = UkeUfsRegRead(Ext, UFS_QCOM_REG_HW_VERSION);
++    Ext->HwMajor = (Ext->HwVersion & UFS_QCOM_HW_VER_MAJOR_MASK) >> UFS_QCOM_HW_VER_MAJOR_SHIFT;
++    Ext->Telemetry.HwVersion = Ext->HwVersion;
++
++    if (Ext->HwMajor < 4u) {
++        /* SM7150-era pre-V4 HC (expected; numeric major NO-SOURCE in audit,
++         * threshold mirrors mainline branches). Runtime selection, so the
++         * hw>=4 INF/code defaults below stay untouched. */
++        Ext->Config.NumLanes = 1u;      /* W1: DT lanes-per-direction=<1> (sm7150.dtsi:1138) overrides INF 2 */
++        Ext->Config.ReadOnlyMode = 1u;  /* W2 TODO-NO-SOURCE: A71 GPT window unknown; fail-safe RO, Pad7 window not reused on pre-V4 */
++        if (Ext->DumpMode == 0u && Ext->DumpData.Magic == UKE_UFS_DUMP_DATA_MAGIC) {
++            Ext->DumpData.Config.NumLanes = Ext->Config.NumLanes;
++            Ext->DumpData.Config.ReadOnlyMode = Ext->Config.ReadOnlyMode;
++        }
++    }
++
++    /* TODO U1/W7: no PHY/clock/reset/GDSC bring-up. Mainline does host-reset +
++     * phy_init/power_on/calibrate + lane clocks (ufs-qcom.c:505-540,600-613);
++     * SM7150 QMP tables exist (phy-qcom-qmp-ufs.c:431,450,1440,2206) but the
++     * Windows mechanism is NO-SOURCE (perfect3 UFS0 has no GCC/PHY resource,
++     * only _DEP PEP0; _CRS 0x14000 covers PHY aperture @0x1D87000 but this
++     * driver maps only the HC). Assumes UFSDxe leaves PHY+clocks live.
++     * TODO U2/W8: no device-reset GPIO pulse (DT TLMM119 ACTIVE_LOW,
++     * sm7150-samsung-a71.dts:1413); QUERY DEVICE_INIT path retained.
++     * TODO U3/W10: no inline-crypto (ICE) handling vs DT ice @0x1D90000
++     * (sm7150.dtsi:1198-1206); exact reg sequence NO-SOURCE in audit lane. */
++
+     Ext->Telemetry.ConfigFlags =
+         ((Ext->Config.ReadOnlyMode != 0u) ? 1u : 0u) |
+         ((Ext->Config.WriteAllowEndLba > Ext->Config.WriteAllowStartLba) ? 2u : 0u) |
+         ((Ext->DumpMode != 0u) ? 4u : 0u);
+-    Ext->Telemetry.Cap = UkeUfsRegRead(Ext, UFS_REG_CAP);
+-    Ext->Telemetry.Ver = UkeUfsRegRead(Ext, UFS_REG_VER);
+ 
+     if (!UkeUfsStopController(Ext)) {
+         Ext->Telemetry.Reserved = 1001u;
+@@ -652,15 +724,24 @@ BOOLEAN UkeUfsInitController(_In_ PUKE_UFS_EXTENSION Ext, _In_ BOOLEAN AtPassive
+         return FALSE;
+     }
+ 
++    /* W6/S4: CFG split (mainline ufs-qcom.c:424-430). QUNIPRO_SEL bit0 in
++     * CFG1 @0xDC always; G4_SEL bit5 in CFG0 @0xD8 only if hw>=5.
++     * Never write bit0 to 0xD8. */
+     cfg1 = UkeUfsRegRead(Ext, UFS_QCOM_REG_UFS_CFG1);
+     Ext->Telemetry.Cfg1Before = cfg1;
+-    /* Preserve UFSDxe REG_UFS_CFG1 QUNIPRO_SEL (bit0=1) and ensure G4_SEL (bit5) is cleared. */
+     {
+-        ULONG desiredCfg1 = (cfg1 & ~UFS_QCOM_CFG1_G4_SEL) | UFS_QCOM_CFG1_QUNIPRO_SEL;
++        ULONG desiredCfg1 = cfg1 | UFS_QCOM_CFG1_QUNIPRO_SEL;
+         if (desiredCfg1 != cfg1) {
+             UkeUfsRegWrite(Ext, UFS_QCOM_REG_UFS_CFG1, desiredCfg1);
+         }
+     }
++    if (Ext->HwMajor >= 5u) {
++        ULONG cfg0 = UkeUfsRegRead(Ext, UFS_QCOM_REG_UFS_CFG0);
++        ULONG desiredCfg0 = cfg0 & ~UFS_QCOM_CFG0_G4_SEL;
++        if (desiredCfg0 != cfg0) {
++            UkeUfsRegWrite(Ext, UFS_QCOM_REG_UFS_CFG0, desiredCfg0);
++        }
++    }
+     Ext->Telemetry.Cfg1After = UkeUfsRegRead(Ext, UFS_QCOM_REG_UFS_CFG1);
+ 
+     UkeUfsRegWrite(Ext, UFS_REG_HCE, UFS_HCE_ENABLE);
+@@ -681,8 +762,16 @@ BOOLEAN UkeUfsInitController(_In_ PUKE_UFS_EXTENSION Ext, _In_ BOOLEAN AtPassive
+     }
+     UkeUfsRegWrite(Ext, UFS_REG_IS, UkeUfsRegRead(Ext, UFS_REG_IS));
+ 
+-    /* Program SM7675 SYS1CLK_1US = 403; never write invalid [0xC4]. */
+-    UkeUfsRegWrite(Ext, UFS_QCOM_REG_SYS1CLK_1US, UFS_SM7675_SYS1CLK_1US_VAL);
++    /* W3/S1: SYS1CLK_1US by HwMajor (mainline ufs-qcom.c:637-675).
++     * hw>=4: mandatory, retained SM7675 value 403.
++     * hw<4: mainline skips when interrupt aggregation is not allowed; uke
++     * never enables aggregation (UFS_REG_UTRIACR never written), so skip.
++     * If aggregation is ever enabled, SM7150 value would be 200
++     * (core_clk max 200 MHz, sm7150.dtsi:1163-1164; formula ufs-qcom.c:673).
++     * Never write invalid [0xC4]. */
++    if (Ext->HwMajor >= 4u) {
++        UkeUfsRegWrite(Ext, UFS_QCOM_REG_SYS1CLK_1US, UFS_SM7675_SYS1CLK_1US_VAL);
++    }
+     Ext->Telemetry.Sys1ClkAfter = UkeUfsRegRead(Ext, UFS_QCOM_REG_SYS1CLK_1US);
+ 
+     UkeUfsRegWrite(Ext, UFS_REG_UTRLBA, (ULONG)(Ext->PoolPhys.QuadPart & 0xFFFFFC00ull));
+diff --git a/drivers/uke-ufs/src/uke_ufs_storport.c b/drivers/uke-ufs/src/uke_ufs_storport.c
+index ace5978..8f2f534 100644
+--- a/drivers/uke-ufs/src/uke_ufs_storport.c
++++ b/drivers/uke-ufs/src/uke_ufs_storport.c
+@@ -23,7 +23,7 @@ static BOOLEAN UkeUfsMapRange(
+     }
+     for (i = 0; i < count; ++i) {
+         ACCESS_RANGE r = (*ConfigInfo->AccessRanges)[i];
+-        if (r.RangeInMemory && r.RangeLength >= UFS_SM7675_BAR_MIN_LEN && r.RangeStart.QuadPart != 0) {
++        if (r.RangeInMemory && r.RangeLength >= UFS_QCOM_BAR_MIN_LEN && r.RangeStart.QuadPart != 0) {
+             PVOID mapped = StorPortGetDeviceBase(
+                 Ext,
+                 ConfigInfo->AdapterInterfaceType,

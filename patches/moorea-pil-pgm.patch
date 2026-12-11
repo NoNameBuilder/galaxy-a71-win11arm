@@ -1,0 +1,43 @@
+--- a/Drivers/SOC/HexagonLoader/qcpil7150.inf
++++ b/Drivers/SOC/HexagonLoader/qcpil7150.inf
+@@ -104,8 +104,8 @@
+ HKR, MSAL,      Type,                  %REG_DWORD%, 1
+ 
+ ;PGCM
+-HKR, PGCM, BaseAddress, %REG_DWORD%, 0x8B000000
+-HKR, PGCM, Size,        %REG_DWORD%, 0xCF00000
++HKR, PGCM, BaseAddress, %REG_DWORD%, 0x8D000000
++HKR, PGCM, Size,        %REG_DWORD%, 0x8C00000
+ 
+ ;IMEM
+ HKR, IMEM, BaseAddress, %REG_DWORD%, 0x146AA000
+--- a/Extensions/Subsystems/Modem/qcsubsys_ext_mpss7150.inf
++++ b/Extensions/Subsystems/Modem/qcsubsys_ext_mpss7150.inf
+@@ -44,10 +44,13 @@
+ 
+ [Extension.NTARM64]
+ %AMSS.DeviceDesc% = SUBSYS_Device_AMSS_MSM_Ext, ACPI\VEN_QCOM&DEV_141E&SUBSYS_IDP07150
++%AMSS.DeviceDesc% = SUBSYS_Device_AMSS_MSM_Ext, ACPI\VEN_QCOM&DEV_141E&SUBSYS_SEC07150
+ %AMSS.DeviceDesc% = SUBSYS_Device_AMSS_MSM_Ext, ACPI\VEN_QCOM&DEV_141E&SUBSYS_QRD07150
+ %PIL.DeviceDesc%  = PIL_Device_Ext,             ACPI\VEN_QCOM&DEV_14DF&SUBSYS_IDP07150
++%PIL.DeviceDesc%  = PIL_Device_Ext,             ACPI\VEN_QCOM&DEV_14DF&SUBSYS_SEC07150
+ %PIL.DeviceDesc%  = PIL_Device_Ext,             ACPI\VEN_QCOM&DEV_14DF&SUBSYS_QRD07150
+ %PDSR.DeviceDesc% = PDSR_Device_JSN_EXT,        ACPI\VEN_QCOM&DEV_14DC&SUBSYS_IDP07150
++%PDSR.DeviceDesc% = PDSR_Device_JSN_EXT,        ACPI\VEN_QCOM&DEV_14DC&SUBSYS_SEC07150
+ %PDSR.DeviceDesc% = PDSR_Device_JSN_EXT,        ACPI\VEN_QCOM&DEV_14DC&SUBSYS_QRD07150
+ 
+ [SUBSYS_Device_AMSS_MSM_Ext.NT]
+@@ -78,11 +81,11 @@
+ 
+ [SubsysReg_7150]
+ ; AMSS registry values
+-HKR, SubsystemLoad\MODEM, MemoryAddress, %REG_DWORD%, 0x8B000000
++HKR, SubsystemLoad\MODEM, MemoryAddress, %REG_DWORD%, 0x8D000000
+ 
+ [SubsysReg_MSM]
+ ; AMSS registry values
+-HKR, SubsystemLoad\MODEM, MemoryReservation, %REG_DWORD%, 0x8400000
++HKR, SubsystemLoad\MODEM, MemoryReservation, %REG_DWORD%, 0x8C00000
+ 
+ [PDSR_Device_JSN_EXT.NT]
+ AddReg    = PDSRReg_common, JSON_PathMapping

@@ -1,0 +1,25 @@
+--- a/acpi/extra-pep0.dsl
++++ b/acpi/extra-pep0.dsl
+@@ -288,6 +288,22 @@
+     // (WFI sentinel / PSCI state in low bits). Sister C2
+     // (400/100, mode 2) excluded: no DT level traces it.
+     // CPU0-5 = Silver (DT pm-cpu@0), CPU6-7 = Gold (pm-cpu@1).
++    // NEGATIVE (see acpi/LPI-AUDIT.md): phase-lpi audit vs
++    // Silicium-ACPI@d95abf4 surya/a52q per-CPU _LPI (surya
++    // SYSM/CLUS/CPU hierarchy L39387-40872, a52q
++    // L50421-51906): all 24 entry Register tuples
++    // (FFixedHW,0x20,0x00,addr,0x03) and
++    // flags/arch/resfreq/enparent match sister C1/C3/C4
++    // exactly; addrs {0xFFFFFFFF,0x40000003,0x40000004}
++    // subset of sister set (sister-only C2 addr 0x02,
++    // flags=0, dropped above). Only deviations: C1
++    // latencies 121/60 Silver, 121/66 Gold = DT wfi
++    // min/exit (sister C1 0/0) and header Count 3 vs 4.
++    // No _CST in sisters/A71 (_LPI only). FFixedHW low-32
++    // PSCI-state semantics on SM7150 EL3/qcpep7150 remain
++    // sister-inherited risk (ARM FFH DEN0048B s3.1.1:
++    // width32/offset0/access3, WFI=0xFFFFFFFF, else PSCI
++    // power_state); address set unchanged, do not invent.
+     Scope (\_SB.CPU0)
+     {
+         Name (_LPI, Package (0x06)

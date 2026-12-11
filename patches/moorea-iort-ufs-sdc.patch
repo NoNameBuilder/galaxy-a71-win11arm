@@ -1,0 +1,40 @@
+# patches/moorea-iort-ufs-sdc.patch — PROPOSED diff vs pristine
+# Silicium-ACPI@d95abf48088db3ee186d9c218d924fdfecd0673d
+# Silicon/Qualcomm/Moorea/IORT.asl
+#
+# VERDICT: NO CHANGE. Header comment only — this file intentionally
+# contains no hunks.
+#
+# Why no change (see acpi/UFS-SDC-SMMU-AUDIT.md):
+# - Mainline DT (sm7150.dtsi ufs_mem_hc:1124, sdhc2:1984; board
+#   sm7150-samsung-a71.dts &ufs_mem_hc:1190, &sdhc2:1512): NO iommus
+#   property for UFS0 or SDC2.
+# - Stock downstream (android_kernel_samsung_a71@1ba7a90 sdmmagpie.dtsi
+#   sdhc_2:2206, ufshc_mem:2349; overlay r07 fragments @30/@33/@104):
+#   also NO iommus for either device. No DT value exists to prefer
+#   over IORT, and DT-COLLAPSED does not apply (stock is silent, not
+#   agreeing with a subset).
+# - Pristine Moorea IORT (EDK2 QCOMEDK2 allocation, OEM Rev 0x7150):
+#   \_SB.UFS0 input 0x81030000 -> SID 0xa0 @apps_smmu (0x15000000);
+#   \_SB.SDC2 inputs 0x86030000 -> 0x80, 0x86030001 -> 0x60 @apps_smmu.
+#   Rennell (SM7125) carries identical values; Cedros differs, so the
+#   allocation is SoC-specific, not invented.
+# - Qualcomm EDK2 tree (/home/signalss/a71/uefi): no numeric UFS/SDC
+#   SMMU stream config found (MooreaPkg PlatformSec detaches only MDP
+#   streams 0x800/0x801/0x840/0x841/0xC00/0xC01/0xC40/0xC41;
+#   IortDtDxe only sets UFS CacheCoherency on the XBL DT node;
+#   a71Pkg sets EnableUfsIOC=0 / UfsSmmuConfigForOtherBootDev=0).
+#
+# Per-SID verdict: packaged-unresolved (TRUST-IORT-as-is) for
+# 0xa0, 0x80, 0x60. Keep pristine values verbatim. Removal would
+# leave ACPI-present UFS0/SDC2 with no SMMU mapping at all.
+#
+# Note: pristine Silicium-ACPI ships NO Silicon/Qualcomm/Moorea/IORT.asl
+# (only IORT.aml + Decompiled/IORT.dsl, an iasl comment dump, not
+# compilable ASL). There is therefore no ASL text to patch; the table
+# is binary-patched in the moorea-fixed workflow. This patch records
+# the decision not to alter UFS0/SDC2 mappings in that workflow.
+#
+# Integration: acpi/moorea-fixed/IORT.asl record lines 419-435 (SDC2)
+# and 490-499 (UFS0) already carry these exact values — no conflict,
+# no hunk to reconcile. See UFS-SDC-SMMU-AUDIT.md.

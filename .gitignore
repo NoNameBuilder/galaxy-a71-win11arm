@@ -1,0 +1,24 @@
+# stock firmware / extracted DXE binaries: reference only, never commit
+*.efi
+*.depex
+tmp/
+out/
+config/a71.env
+__pycache__/
+*.pyc
+
+# build outputs (release assets live in GitHub Release, not in git)
+*.fd
+*.img
+*.aml
+# exception: small Moorea common-table AMLs are required FD build inputs
+# (scripts/fd-build-windows8.sh copies these 7 files; total ~4 KB)
+!acpi/moorea-fixed/*.aml
+
+# logs: bulk build logs stay local (587 *.log, ~25 MB); small *.txt evidence tracked
+logs/*.log
+
+# vendor/: user-supplied driver trees / clones stay local (currently empty).
+# Stage drivers with scripts/stage-drivers.py; see README "Drivers".
+vendor/*
+!vendor/.gitkeep
