@@ -20,7 +20,9 @@ ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / "tmp" / "phase-ukeint" / "test"
 LIVE = ROOT / "scripts" / "stage-drivers.py"
 PATCH = ROOT / "patches" / "stage-drivers-ukefix.patch"
-POST_SHA = "070ccd46f3af7bd1695320f2f11d23d7493fad68747a72ad298c2365cd54949d"
+# ponytail: blob-pin = sha256 of HEAD:scripts/stage-drivers.py at SHAFIX24
+# (live = HEAD blob, HEAD may move on unrelated blobs). Bump when it lands.
+POST_SHA = "7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39"
 PRE_SHA = "5471eb7cf50a22e2b7602ff591884784ae68deaa72bdb9d2c642f2285250e796"
 FAILS = []
 

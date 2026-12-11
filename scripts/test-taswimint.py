@@ -16,7 +16,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / "tmp" / "phase-taswimint" / "test"
 LIVE = ROOT / "scripts" / "stage-drivers.py"
-POST_SHA = "01e368c6a3d828f9f1d1786a7714f697eab9a90e32d7ef3d8f1fe438a2e1ece3"
+# ponytail: blob-pin = sha256 of HEAD:scripts/stage-drivers.py at SHAFIX23
+# (live = HEAD blob, HEAD may move on unrelated blobs). Bump when it lands.
+POST_SHA = "7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39"
 FAILS = []
 
 QCOM_INF = ("; fixture QCOM\n[Version]\nSignature=\"$Windows NT$\"\n"
@@ -28,7 +30,11 @@ TAS_INF = ("; tas256X_win stub\n[Version]\nSignature=\"$Windows NT$\"\n"
 UNKNOWN_INF = ("; unknown fixture\n[Version]\nSignature=\"$Windows NT$\"\n"
                "[Standard.NT$ARCH$]\n%Dev% = Dev, ACPI\\QCOM9999\n")
 
-BLOCK = ('            if rel == "tas256X_win/tas256X_win.inf":\n'
+# ponytail: evolved tuple allowlist in live stage-drivers.py (SHAFIX22/23);
+# seed strips whole branch -> tas fixture EXTRA FAIL. Upgrade: revive
+# single-path BLOCK if live reverts to `if rel == ...`.
+BLOCK = ('            if rel in ("tas256X_win/tas256X_win.inf", '
+         '"fingertips556a/FingerTipS556A.inf", "uke_ufs/uke_ufs.inf"):\n'
          '                ignored.append(rel)\n'
          '            else:\n'
          '                bad.append(f"EXTRA {rel}")\n')
@@ -86,8 +92,10 @@ def main():
     check("live-post-sha", live_sha0 == POST_SHA, f"{live_sha0[:16]}...")
     check("live-tokens", all(t in text for t in (
         "HWID_RE", "--verify", "cmd_verify", "EXTRA",
-        "tas256X_win/tas256X_win.inf", "EXTRA-IGNORED",
-        "allowlisted tas256X_win")), "fix B exact-path allowlist present")
+        "tas256X_win/tas256X_win.inf", "fingertips556a/FingerTipS556A.inf",
+        "uke_ufs/uke_ufs.inf", "EXTRA-IGNORED",
+        "allowlisted tas256X_win/fingertips556a/uke_ufs")),
+        "fix B exact-path allowlist present")
     try:
         compile(text, str(LIVE), "exec")
         comp = True

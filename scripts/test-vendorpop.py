@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """VendorPop harness (stdlib only): vendor/drivers population checks.
 
-Asserts: INF count == 109, &SUBSYS_SEC07150 lines == 17 (per-INF shape
-for the 9 SEC INFs + PGCM-only qcpil7150.inf), the 10 expected patched
+Asserts: INF count == 110, &SUBSYS_SEC07150 lines == 20 (per-INF shape
+for the 12 SEC INFs + PGCM-only qcpil7150.inf), the 13 expected patched
 INF paths exist, and scripts/validate.py prints the drivers-present
 PASS token (validate rc is 1 while iso-present FAILs on unset
 WIN11ARM_ISO, so token lines are asserted, not rc).
@@ -22,20 +22,26 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEST = ROOT / "vendor" / "drivers"
 SCRATCH = ROOT / "tmp" / "phase-vendorpop" / "test-vendorpop"
 
-EXPECTED_INF_COUNT = 109
-EXPECTED_SEC_LINES = 17
+# ponytail: live counts at SHAFIX25: 110 INFs; SEC 20 = 17 original
+# + audio 2 (qcacsp/qcaudminiport_Extension) + mcfg 1 (landed live).
+EXPECTED_INF_COUNT = 110
+EXPECTED_SEC_LINES = 20
 EXPECTED_SEC_PER_INF = {
     "Drivers/Bluetooth/BTFMUART/qcbtfmuart7150.inf": 1,
     "Drivers/Graphics/DXKM/qcdx7150.inf": 1,
     "Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.inf": 2,
     "Drivers/WLAN/qcwlan7150.inf": 2,
+    "Extensions/Audio/ACDB/qcacsp7150.inf": 1,
+    "Extensions/Audio/AudMiniport/qcaudminiport_Extension7150.inf": 1,
     "Extensions/Bluetooth/qcbtfmuart_ext7150.inf": 1,
     "Extensions/HexagonLoader/qcpilEXT7150.inf": 1,
     "Extensions/Subsystems/Audio/qcsubsys_ext_adsp7150.inf": 3,
     "Extensions/Subsystems/Compute/qcsubsys_ext_cdsp7150.inf": 3,
     "Extensions/Subsystems/Modem/qcsubsys_ext_mpss7150.inf": 3,
+    "Extensions/Subsystems/ModemConfig/mcfg_subsys_ext7150.inf": 1,
 }
-# 10 patched INFs (PILEXT dry-run: a71 4 + amss 1 + pil-pgm 2 + pil-ext 3);
+# 13 patched INFs (PILEXT dry-run: a71 4 + amss 1 + pil-pgm 2 + pil-ext 3,
+# + audio 2 + mcfg 1 landed live)
 # qcpil7150.inf is patched (PGCM resize) but carries 0 SEC lines.
 EXPECTED_PATCHED = sorted(list(EXPECTED_SEC_PER_INF) + [
     "Drivers/SOC/HexagonLoader/qcpil7150.inf"])

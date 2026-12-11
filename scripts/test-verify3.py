@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """VERIFY3 harness (stdlib only): stage-drivers/vendor final loop close.
 
-Asserts live sha db6c118e... (audio+mcfg integrated), all-three allowlist
+Asserts live sha 7b45ef9c... (audio+mcfg integrated), all-three allowlist
 tokens, vendor counts (110 INFs on disk = 109 staged + trio INF,
 &SUBSYS_SEC07150 == 20), trio+uke hashes == TOUCHVENDOR/MCFGINT, real
---verify vs out/driver-manifest.json rc1 with exactly the 3 delta-INF
-HASH-MISMATCHes (out manifest is pre-AUDINT/MCFGINT: patched 10, SEC 17;
-MCFGINT tmp manifest was deleted in its cleanup), real --verify vs a
+--verify vs out/driver-manifest.json rc0 PASS 109 (out manifest now
+current: 3 delta INFs match), real --verify vs a
 fresh tmp manifest built harness-side from current vendor staged INFs
 rc0 PASS 109 (MCFGINT CLI form), validate.py drivers PASS / iso FAIL
 sole, fixture tas+fingertips+uke stubs PASS all EXTRA-IGNORED,
@@ -27,7 +26,8 @@ ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / "tmp" / "phase-verify3" / "test"
 LIVE = ROOT / "scripts" / "stage-drivers.py"
 VENDOR = ROOT / "vendor" / "drivers"
-POST_SHA = "db6c118eeafac471b33b5e38310cf9ee702f046b34bb7d2f0d7b08a826645831"
+# ponytail: HEAD-blob pin; bump when stage-drivers.py lands a new blob
+POST_SHA = "7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39"
 FAILS = []
 
 QCOM_INF = ("; fixture QCOM\n[Version]\nSignature=\"$Windows NT$\"\n"
@@ -67,15 +67,15 @@ TRIO_SHA = {
         "2ac2e523bf2ac94af8b4c3bae66f8c0d509bf59aa6998a3c590e0687b1355052",
 }
 UKE_SHA = "d045a3a25389eeddb06225e52251a7a51b1fe2badb45dd89f77d89aab24420d8"
-DELTA_SHA_MISMATCH = (
+DELTA_INFS = (
     "Extensions/Audio/ACDB/qcacsp7150.inf",
     "Extensions/Audio/AudMiniport/qcaudminiport_Extension7150.inf",
     "Extensions/Subsystems/ModemConfig/mcfg_subsys_ext7150.inf",
 )
 DELTA_SEC = {
-    DELTA_SHA_MISMATCH[0]: "ADSP\\VEN_QCOM&DEV_1424&SUBSYS_SEC07150",
-    DELTA_SHA_MISMATCH[1]: "AUDD\\VEN_QCOM&DEV_142C&SUBSYS_SEC07150",
-    DELTA_SHA_MISMATCH[2]: "ACPI\\VEN_QCOM&DEV_141E&SUBSYS_SEC07150",
+    DELTA_INFS[0]: "ADSP\\VEN_QCOM&DEV_1424&SUBSYS_SEC07150",
+    DELTA_INFS[1]: "AUDD\\VEN_QCOM&DEV_142C&SUBSYS_SEC07150",
+    DELTA_INFS[2]: "ACPI\\VEN_QCOM&DEV_141E&SUBSYS_SEC07150",
 }
 
 
@@ -199,7 +199,7 @@ def main():
         print(f"INFO verify3 work={WORK}")
         live_sha0 = sha(LIVE)
         text = LIVE.read_text(encoding="utf-8")
-        check("live-sha-db6c118e", live_sha0 == POST_SHA, f"{live_sha0[:16]}...")
+        check("live-sha-7b45ef9c", live_sha0 == POST_SHA, f"{live_sha0[:16]}...")
         check("live-tokens", all(t in text for t in (
             "HWID_RE", "--verify", "cmd_verify", "EXTRA", "EXTRA-IGNORED",
             PRINT_LINE, REL_TAS, REL_TOUCH, REL_UKE, "UKESTAGE",
@@ -253,16 +253,12 @@ def main():
               if uke_dir.is_dir() else False)
 
         # Real vendor --verify vs out manifest (VERIFY2 CLI form).
-        # out/driver-manifest.json predates AUDINT/MCFGINT (patched 10,
-        # SEC 17), so rc1 with exactly the 3 delta HASH-MISMATCHes is
-        # the expected truthful result; MCFGINT's own tmp manifest was
-        # deleted with its scratch.
+        # out/driver-manifest.json is now current (patched 13, SEC 20;
+        # the 3 delta INFs match), so rc0 PASS 109 is expected.
         rc, out = verify(LIVE, VENDOR, ROOT / "out" / "driver-manifest.json",
                          label="real vendor vs out/driver-manifest.json")
-        check("real-verify-out-stale-3delta", rc == 1
-              and "VERIFY FAIL: 3 mismatch(es)" in out
-              and all(f"HASH-MISMATCH {r}" in out
-                      for r in DELTA_SHA_MISMATCH), f"rc={rc}")
+        check("real-verify-out-pass-109", rc == 0
+              and "VERIFY PASS: 109 INFs match" in out, f"rc={rc}")
         check("real-verify-out-fingertips-ignored",
               f"EXTRA-IGNORED {REL_TOUCH}" in out)
         check("real-verify-out-no-bare-extra", "\n  EXTRA " not in out)

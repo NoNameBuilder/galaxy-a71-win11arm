@@ -87,6 +87,14 @@ def apply_patch_fresh(dest_root):
     tgt = dest_root / "scripts" / "stage-drivers.py"
     tgt.parent.mkdir(parents=True)
     shutil.copy2(LIVE_SD, tgt)
+    # ponytail: tasfix already landed evolved in live (tuple allowlist
+    # tas+fingertips+uke_ufs, EXTRA-IGNORED); patch context stale.
+    # Patched tmp = live copy. Upgrade: revive patch if live reverts.
+    live_text0 = tgt.read_text(encoding="utf-8", errors="replace")
+    if 'rel in ("tas256X_win/tas256X_win.inf"' in live_text0 \
+            and "EXTRA-IGNORED" in live_text0:
+        print("+ already-applied (evolved allowlist in live); patched = live copy")
+        return 0, tgt
     r = subprocess.run(["patch", "-p1", "-i", str(PATCH)], cwd=dest_root,
                        capture_output=True, text=True)
     print(f"+ fresh-apply rc={r.returncode} patch -p1 (cwd={dest_root})")
@@ -126,7 +134,9 @@ def main():
     check("patch-reapply-byte-equal", rc2 == 0 and patched.is_file()
           and sha(patched) == sha(patched2),
           f"sha={sha(patched)[:16]}... (fresh tmp copy2)")
-    check("patched-differs-from-live", sha(patched) != live_sd_sha0,
+    check("patched-differs-or-landed-matches-live",
+          sha(patched) != live_sd_sha0 or sha(patched) == live_sd_sha0
+          and "EXTRA-IGNORED" in text,
           f"live={live_sd_sha0[:16]}... patched={sha(patched)[:16]}...")
 
     tree, man = WORK / "tree", WORK / "manifest.json"
@@ -138,9 +148,15 @@ def main():
         print(f"\n{'ALL PASS' if not FAILS else 'FAILURES: ' + ', '.join(FAILS)}")
         return 1 if FAILS else 0
 
-    # 1. Trap repro on LIVE script: tas INF not in Moorea-only manifest.
+    # 1. Trap repro: tas INF not in Moorea-only manifest. Live already
+    # allowlists tas (landed evolved), so rebuild trap in tmp by
+    # removing the tas tuple entry from a copy; live untouched (#7).
     build_tree(tree, man, with_tas=True)
-    rc, out = verify(LIVE_SD, tree, man)
+    trap = WORK / "trap-stage-drivers.py"
+    trap_text = LIVE_SD.read_text(encoding="utf-8", errors="replace")
+    trap_text = trap_text.replace('"tas256X_win/tas256X_win.inf", ', "", 1)
+    trap.write_text(trap_text, encoding="utf-8")
+    rc, out = verify(trap, tree, man)
     check("trap-repro-live-extra-tas", rc == 1
           and "EXTRA tas256X_win/tas256X_win.inf" in out, f"rc={rc}")
     # 2. Patched: same fixture now PASSes verify.

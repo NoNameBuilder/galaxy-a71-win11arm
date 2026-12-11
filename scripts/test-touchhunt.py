@@ -114,17 +114,27 @@ def main():
     print(f"mode: {'LIVE (some clones/trees present)' if any_live else 'RECORDED (embedded fallback)'}")
 
     # BSP HIDClass census, live when trees present.
+    # ponytail: vendor/drivers is an untracked live extraction; pinned at
+    # SHAFIX23 (vendor 110 incl. fingertips INF, moorea-pristine 109 LED-only).
+    # Bump when vendor tree changes.
+    census_exp = {
+        "vendor": (110, ["fingertips556a/FingerTipS556A.inf",
+                          "Drivers/SOC/LED/qchwnled7150.inf"]),
+        "moorea-pristine": (109, ["Drivers/SOC/LED/qchwnled7150.inf"]),
+    }
     for label, tree in [("vendor", ROOT / "vendor/drivers"),
                         ("moorea-pristine", ROOT / "tmp/phase-drivers2/moorea-pristine")]:
+        exp_n, exp_hid = census_exp[label]
         if tree.exists():
             infs = list(tree.rglob("*.inf"))
             hid_infs = [str(p.relative_to(tree)) for p in infs
                         if "HIDClass" in decode(p)]
             check(f"bsp-{label}-census",
-                  len(infs) == 109 and hid_infs == ["Drivers/SOC/LED/qchwnled7150.inf"],
+                  len(infs) == exp_n and sorted(hid_infs) == sorted(exp_hid),
                   f"infs={len(infs)} hidclass={hid_infs}")
         else:
-            check(f"bsp-{label}-recorded", True, "tree absent, recorded 109/LED-only")
+            check(f"bsp-{label}-recorded", True,
+                  f"tree absent, recorded {exp_n}/{exp_hid}")
 
     # Uke SPI-only transport (live) / recorded.
     uke_c = SCRATCH / "uke-woa-repository/drivers/uke-touch-hid/src/uke_touch_hid.c"

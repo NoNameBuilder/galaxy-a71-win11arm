@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """VERIFYDRV harness (stdlib only): post-integration drivers checks.
 
-Asserts vendor/drivers INF count == 109 and decoded
-&SUBSYS_SEC07150 lines == 17, runs scripts/validate.py via
-subprocess and asserts the `PASS  drivers-present` + `109 INFs`
+Asserts vendor/drivers INF count == 110 on disk (109 staged +
+fingertips556a trio INF) and decoded
+&SUBSYS_SEC07150 lines == 20, runs scripts/validate.py via
+subprocess and asserts the `PASS  drivers-present` + `110 INFs`
 tokens (rc 1 allowed only for iso-present FAIL).
 
 Seed (--seed-only): tmp copy of one SEC INF flipped
@@ -21,8 +22,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEST = ROOT / "vendor" / "drivers"
 SCRATCH = ROOT / "tmp" / "phase-verifydrv" / "test-verifydrv"
 SEED_INF = "Extensions/Bluetooth/qcbtfmuart_ext7150.inf"
-EXPECTED_INF_COUNT = 109
-EXPECTED_SEC_LINES = 17
+# ponytail: on-disk counts (110 = 109 staged + fingertip trio INF)
+EXPECTED_INF_COUNT = 110
+EXPECTED_SEC_LINES = 20
 
 
 def decode_inf(raw):

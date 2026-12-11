@@ -51,7 +51,12 @@ def build(variant, campfix):
             rc = apply_patch(wd, CAMPFIX)
             if rc != 0:
                 return None, rc
-    rc = apply_patch(wd, PATCH6035)
+    # ponytail: skip if 6035 already integrated into live tree; patch
+    # would otherwise apply reversed (-R) and strip the -vw 6035 arg.
+    if '"-vw", "6035"' in LIVE.read_text(errors="ignore"):
+        rc = 0
+    else:
+        rc = apply_patch(wd, PATCH6035)
     return wd / "scripts" / "check-acpi.py", rc
 
 

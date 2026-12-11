@@ -19,7 +19,9 @@ ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / "tmp" / "phase-touchint" / "test"
 LIVE = ROOT / "scripts" / "stage-drivers.py"
 PATCH = ROOT / "patches" / "stage-drivers-touchfix.patch"
-POST_SHA = "5471eb7cf50a22e2b7602ff591884784ae68deaa72bdb9d2c642f2285250e796"
+# ponytail: blob-pin = sha256 of HEAD:scripts/stage-drivers.py at SHAFIX24
+# (live = HEAD blob, HEAD may move on unrelated blobs). Bump when it lands.
+POST_SHA = "7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39"
 PRE_SHA = "01e368c6a3d828f9f1d1786a7714f697eab9a90e32d7ef3d8f1fe438a2e1ece3"
 FAILS = []
 
@@ -36,7 +38,12 @@ TAS_INF = ("; tas256X_win stub\n[Version]\nSignature=\"$Windows NT$\"\n"
 UNKNOWN_INF = ("; unknown fixture\n[Version]\nSignature=\"$Windows NT$\"\n"
                "[Standard.NT$ARCH$]\n%Dev% = Dev, ACPI\\QCOM9999\n")
 
+# ponytail: live evolved past touchfix via ukefix to the 3-entry tuple
+# (SHAFIX22/23); seed strips whole branch. Historical 2-entry line kept
+# only for patch-file-tokens (touchfix patch itself unchanged).
 ALLOW_LINE = ('            if rel in ("tas256X_win/tas256X_win.inf", '
+              '"fingertips556a/FingerTipS556A.inf", "uke_ufs/uke_ufs.inf"):\n')
+PATCH_LINE = ('            if rel in ("tas256X_win/tas256X_win.inf", '
               '"fingertips556a/FingerTipS556A.inf"):\n')
 BLOCK = (ALLOW_LINE +
          '                ignored.append(rel)\n'
@@ -103,14 +110,15 @@ def main():
     check("live-not-pre-sha", live_sha0 != PRE_SHA, f"{live_sha0[:16]}...")
     check("live-tokens", all(t in text for t in (
         "HWID_RE", "--verify", "cmd_verify", "EXTRA",
-        "EXTRA-IGNORED", "allowlisted tas256X_win",
+        "EXTRA-IGNORED", "allowlisted tas256X_win/fingertips556a/uke_ufs",
         "tas256X_win/tas256X_win.inf",
-        "fingertips556a/FingerTipS556A.inf")), "exact-path allowlist")
+        "fingertips556a/FingerTipS556A.inf",
+        "uke_ufs/uke_ufs.inf")), "exact-path allowlist")
     check("live-allowlist-line", ALLOW_LINE in text, "touchfix line present")
     check("live-old-tas-only-line-absent", OLD_LINE not in text,
           "tas-only if replaced, not duplicated")
     patch_text = PATCH.read_text(encoding="utf-8") if PATCH.is_file() else ""
-    check("patch-file-tokens", ALLOW_LINE.strip() in patch_text
+    check("patch-file-tokens", PATCH_LINE.strip() in patch_text
           and OLD_LINE.strip() in patch_text
           and "stage-drivers-touchfix" not in patch_text,
           "patch matches live change")
