@@ -29,6 +29,16 @@ verified absent). Logs `logs/phase-outcome-*.log`.
 > DECISION-ROWS 25→26; all other rows unchanged (AM/NF inspected:
 > no r09rev-absent claim).
 
+> **Delta 2026-12-12 (GUIDE35 fold-in / R09FD4):** §0 snapshot predates R09FD4 landing
+> and is superseded for r09rev: `R09FD4-AUDIT.md` PRESENT PASS,
+> `out/Mu-a71-boot-r09rev.img` PRESENT 1564672 B sha256
+> `10cd638f06e752286a80b03b6876df42b1b00ee26a00d0da84fec43b7699dd0d`
+> (live re-verified 2026-12-12, matches R09FD4 record; FD
+> `36a8fc07720956b809b2832f6426d87af631755b707ea7a6ce421eef04f333fa`
+> / 3145728 B, counts 87/87, WLAN 1 Heap 2/1). R26 and §2 gate
+> row updated accordingly; DECISION-ROWS stays 26; all other rows
+> unchanged.
+
 DECISION-ROWS: 26
 AMBIGUITY-ROWS: 8
 NOFLASH-ROWS: 6
@@ -45,7 +55,7 @@ NOFLASH-ROWS: 6
 | `SPLITSPEC-AUDIT.md` | PRESENT — B1-gated single-reverts V-R08only/V-R09only/V-R11only; §4 order: **revert R08 first** (only PRE-DxeCore-RED row of R08/R09/R11), flash V-R08only first |
 | `R08FD2-AUDIT.md` (sibling) | PRESENT (2026-12-12 delta, supersedes snapshot) — img `out/Mu-a71-boot-r08rev.img` 1564672 B sha256 `7518706f2aa0f37b9c621c200c73b690012f67a622a68dd500bfb5793f1868bb`, FD `676167cc503ae2de423cfbf50302fa9979af5c93dbee4821c0c2d0b3e680a1a3` / 3145728 B, counts 88/88, WLAN 0 Heap 2/0 (R08FD2 record; live re-verified R08DELTA) |
 | `R11FD2-AUDIT.md` (sibling) | PRESENT (2026-12-12 delta, supersedes snapshot) — img `out/Mu-a71-boot-r11rev.img` 1564672 B sha256 `cacbb7ada8c5fc520590552e9ce1ca9a6bf5fc97223b200af189038e110aab4b`, FD `001cf95bd2ed1cbc4c4d69ad8ae94a3b0e1aa736720daad37a90a4346d25753e` / 3145728 B, counts 86/86, WLAN 1 Heap 2/0 (R11FD2 record; live re-verified OUTCOME3) |
-| `R09FD3-AUDIT.md` (sibling) | PRESENT STOP NEGATIVE, no img (2026-12-12 OUTCOME4 snapshot) — `out/Mu-a71-boot-r09rev.img` ABSENT pending-build, no size/sha claimed; R09SPEC expect for V-R09only: 87 desc, Heap 2/1, WLAN present (R09FD3 record; snapshot re-checked OUTCOME4, no img hash) |
+| `R09FD4-AUDIT.md` (sibling) | PRESENT PASS (2026-12-12 GUIDE35 fold-in, supersedes OUTCOME4 snapshot) — img `out/Mu-a71-boot-r09rev.img` 1564672 B sha256 `10cd638f06e752286a80b03b6876df42b1b00ee26a00d0da84fec43b7699dd0d`, FD `36a8fc07720956b809b2832f6426d87af631755b707ea7a6ce421eef04f333fa` / 3145728 B, counts 87/87, WLAN 1 Heap 2/1 (R09FD4 record; live re-verified GUIDE35) |
 
 Intake fields used (from `PHOTO-INTAKE.md`): §1 `Img flashed` (+sha-prefix,
 BOOT size, heimdall rc, size-gate checked), §2 exact first line, exact last
@@ -92,15 +102,15 @@ Frozen = screen frozen at photo time (intake §2 blank-or-frozen).
 | R22 | `out/Mu-a71-boot-memmaprev.img` (only after FD2 B, via R19/D path) | first: SEC banner · last: post-DxeCore text, not a Length ASSERT · ASSERT Length: no · `MemoryBaseAddress=`: yes verbatim · `Exception at`: no · frozen: no (memmaprev passes) | (B1) | `out/Mu-a71-boot-r08rev.img` — present, 1564672 B, sha256 `7518706f…1868bb`; flash-gated-on-B1-photo only (SPLITSPEC first revert: R08, V-R08only) | ⚠ oversize-flag `out/Mu-a71-boot-r08rev.img` 1564672 B (>1533952 B, fit NOT claimed); size-gate: img size must be ≤ BOOT size else STOP (pit-parse) | Next photo (only after that img is flashed on B1): whole screen at freeze/UI, last-first, `MemoryBaseAddress=` yes/no verbatim §2 fields. |
 | R23 | `out/Mu-a71-boot-memmaprev.img` | first: SEC banner · last: either candidate Length ASSERT verbatim · ASSERT: yes · `MemoryBaseAddress=`: no for Gcd / yes-above for 529 · `Exception at`: no · frozen: yes | (B2) | NO-FLASH — none (stop and report; `FD12-MM-R12OFF`/`FD12-MM-R14OFF` are spec-only, no img in ASSETS) | n/a no img; any future flash gated: img size must be ≤ BOOT size else STOP | No next flash: send photo + transcription; record which candidate ASSERT + hex values if shown. |
 | R24 | `out/Mu-a71-boot-memmaprev.img` | first/last: different hang text (R05–R12 forms) · fields per last line | (C) by last line (not B1/B2) | NO-FLASH — none (stop and report) | n/a no img; any future flash gated: img size must be ≤ BOOT size else STOP | No next flash: send photo + transcription verbatim; do not force into (B1)/(B2). |
-| R25 | `out/Mu-a71-boot-r08rev.img` (only after B1-outcome via R22, and R08-split in B1 sequence; sequence-gated, not immediate next flash) | first: SEC banner · last: post-DxeCore text, not a Length ASSERT (R08-split FAIL pattern) · ASSERT Length: no · `MemoryBaseAddress=`: yes verbatim · `Exception at`: no · frozen: yes (V-R08only fails DxeCore, no pass) | (B1-split R11-only) | `out/Mu-a71-boot-r11rev.img` — present, 1564672 B, sha256 `cacbb7ad…0aab4b`; flash-gated-on-B1-photo-sequence only (SPLITSPEC §4: revert R08 first, then R11/R09 sequence-gated — R08 only PRE-DxeCore-RED row of R08/R09/R11; a V-R08only FAIL exonerates R08, moves to V-R09only, then V-R11only) | ⚠ oversize-flag `out/Mu-a71-boot-r11rev.img` 1564672 B (>1533952 B, fit NOT claimed); size-gate: img size must be ≤ BOOT size else STOP (pit-parse) | Next photo (only after that img is flashed on B1-sequence): whole screen at freeze/UI, last-first, `MemoryBaseAddress=` yes/no verbatim §2 fields. |
-| R26 | `out/Mu-a71-boot-r11rev.img` (only after B1-outcome via R22, and R11-split in B1 sequence; sequence-gated, not immediate next flash) | first: SEC banner · last: post-DxeCore text, not a Length ASSERT (R11-split FAIL pattern) · ASSERT Length: no · `MemoryBaseAddress=`: yes verbatim · `Exception at`: no · frozen: yes (V-R11only fails DxeCore, no pass) | (B1-split R09-only) | `out/Mu-a71-boot-r09rev.img` — pending-build (R09FD3 STOP NEGATIVE, no FD/img; no size/sha claimed; R09SPEC V-R09only expect 87 desc, Heap 2/1); flash-gated-on-B1-photo-sequence only (sequence R08→R11→R09; SPLITSPEC §4 quoted: "revert R08 first" (only PRE-DxeCore-RED row of R08/R09/R11), a V-R08only FAIL "moves to V-R09only, then V-R11only") | ⚠ oversize-flag pending-build `out/Mu-a71-boot-r09rev.img` pending-build (size/sha pending-build, fit NOT claimed); size-gate: img size must be ≤ BOOT size else STOP (pit-parse) | Next photo (only after that img is flashed on B1-sequence): whole screen at freeze/UI, last-first, `MemoryBaseAddress=` yes/no verbatim §2 fields. |
+| R25 | `out/Mu-a71-boot-r08rev.img` (only after B1-outcome via R22, and R08-split in B1 sequence; sequence-gated, not immediate next flash) | first: SEC banner · last: post-DxeCore text, not a Length ASSERT (R08-split FAIL pattern) · ASSERT Length: no · `MemoryBaseAddress=`: yes verbatim · `Exception at`: no · frozen: yes (V-R08only fails DxeCore, no pass) | (B1-split R11-only) | `out/Mu-a71-boot-r11rev.img` — present, 1564672 B, sha256 `cacbb7ad…0aab4b`; flash-gated-on-B1-photo-sequence only (SPLITSPEC §4: revert R08 first, then R11/R09 sequence-gated — R08 only PRE-DxeCore-RED row of R08/R09/R11; SPLITSPEC diagnostic order, distinct from flash sequence R08→R11→R09: a V-R08only FAIL exonerates R08, moves to V-R09only, then V-R11only) | ⚠ oversize-flag `out/Mu-a71-boot-r11rev.img` 1564672 B (>1533952 B, fit NOT claimed); size-gate: img size must be ≤ BOOT size else STOP (pit-parse) | Next photo (only after that img is flashed on B1-sequence): whole screen at freeze/UI, last-first, `MemoryBaseAddress=` yes/no verbatim §2 fields. |
+| R26 | `out/Mu-a71-boot-r11rev.img` (only after B1-outcome via R22, and R11-split in B1 sequence; sequence-gated, not immediate next flash) | first: SEC banner · last: post-DxeCore text, not a Length ASSERT (R11-split FAIL pattern) · ASSERT Length: no · `MemoryBaseAddress=`: yes verbatim · `Exception at`: no · frozen: yes (V-R11only fails DxeCore, no pass) | (B1-split R09-only) | `out/Mu-a71-boot-r09rev.img` — pending-build (R09FD3 STOP NEGATIVE, no FD/img; no size/sha claimed; R09SPEC V-R09only expect 87 desc, Heap 2/1); flash-gated-on-B1-photo-sequence only (sequence R08→R11→R09; SPLITSPEC §4 quoted diagnostic order, distinct from flash sequence: "revert R08 first" (only PRE-DxeCore-RED row of R08/R09/R11), a V-R08only FAIL "moves to V-R09only, then V-R11only") | ⚠ oversize-flag pending-build `out/Mu-a71-boot-r09rev.img` pending-build (size/sha pending-build, fit NOT claimed); size-gate: img size must be ≤ BOOT size else STOP (pit-parse) | Next photo (only after that img is flashed on B1-sequence): whole screen at freeze/UI, last-first, `MemoryBaseAddress=` yes/no verbatim §2 fields. |
 
 Sequence notes (no new order invented): FD2 first (R02–R04 context);
 pristine only on A (R13–R15); seclog only on A1 (R16–R18); boot11 only
 on B (R19–R21); memmaprev on the B/D path (`FD2=B → boot11 D →
 memmap-revert variants`, DT-10 quoted in protocol Stage 3 B-branch);
 single-revert splits only on B1, **R08 first** per `SPLITSPEC-AUDIT.md`
-§4 (R22; R11-only R25 sequence-gated after R08, then R09, then R11;
+§4 (R22; R11-only R25 sequence-gated after R08, then R11, then R09;
 R09-only R26 sequence-gated after R11, sequence R08→R11→R09,
 pending-build).
 Terminal rows stop: protocol Stage 1.5/2/3 step "stop and

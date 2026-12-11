@@ -11,7 +11,8 @@ scripts/stage-drivers.py via git show HEAD ==
 scripts/fd-build-windows11.sh via git show ==
 f047066be7d8113c25c04798a2629fb6702e2bdf7ddd30a460d81b17cbc5695e,
 hard exclusions absent from commit diff and in-flight exclusions
-absent from HEAD tree.
+absent from COMMIT tree (snapshot-scoped; HEAD-tree landed later in
+descendants).
 Excluded: GENFW3/TMPRM4/DISKGUARD2/RELEASE7/HANGSYNTH10/HEALTH12 lane
 files, acpi/ASSERTSCAN-AUDIT.md + HOLDs (scripts/fd-build-windows9.sh,
 scripts/test-winpe-image.py; diff only), config/a71.env, vendor/**,
@@ -156,7 +157,7 @@ def main():
           "GENFW2-AUDIT.md" not in diff
           and "scripts/test-genfw2.py" not in diff, "")
 
-    tree = head_tree
+    tree = commit_tree  # snapshot-scoped: absent at COMMIT (SHAFIX26 precedent)
     if seed:
         tree = tree | {seed}
         print(f"SEED {seed} injected into checked tree (assert-expected-absent)")
