@@ -241,7 +241,7 @@ user ISO exist. Until then, Step 2 is the ceiling.
 |---|---|---|
 | `fastboot devices` shows nothing | Wrong cable (charge-only), missing platform-tools on PATH, or phone not actually in fastboot mode | Use a known data cable in a rear USB port; re-check `fastboot --version`; re-enter fastboot (Volume Down + Power from off); on Windows install Google's USB drivers from the same platform-tools page above |
 | Hang at DXE Heap memory-region message (early UEFI console, no UEFI UI) | Known FD9 issue: `Mu-a71-boot9.img` device-tested 2026 on SM-A715F hangs at DXE Heap; memmap patch stack suspected, fix in progress | Do **not** repeatedly flash the same FD9 image. Force-reboot (Volume Down + Power held 10–20 s), then recover via Samsung Download Mode + exact-variant stock boot reflash (see reboot-loop row below). FD8 `Mu-a71-boot.img` is host-verified, not device-tested |
-| DxeCore assert / Length hang (after DXE Heap line, no UEFI UI) | Known FD10 result: `out/Mu-a71-boot10.img` passes memory init, then hangs at DxeCore ASSERT Length; Gcd.c:2518 suspect, GCD cause under investigation (not proven beyond the assert text) | Hold **Volume Down + Power ~10 s** until the phone powers off / force-reboots. Do **not** repeatedly flash the same image. Then recover via Samsung Download Mode + exact-variant stock boot reflash (see reboot-loop row below) |
+| DxeCore assert / Length hang (after DXE Heap line, no UEFI UI) | Known FD10 result: `out/Mu-a71-boot10.img` passes memory init, then hangs at a DxeCore Length ASSERT; exact screen text **unproven** (paraphrase only). Two binary-proven candidates, neither reachable on modelled inputs (`acpi/GCD-AUDIT.md` NEGATIVE, `acpi/ASSERTSCAN-AUDIT.md`): `ASSERT [DxeCore] MemoryProtectionSupport.c(529): (*Length & 0xFFF) == 0` or `ASSERT [DxeCore] Gcd.c(2791): Length >= MinimalMemorySizeNeeded` (FD10 line; pristine 2518) | **Photograph the screen first** — see "ASSERT photo step" in the 2026-12 update below; the photo decides which candidate it is. Hold **Volume Down + Power ~10 s** until the phone powers off / force-reboots. Do **not** repeatedly flash the same image. Then recover via Samsung Download Mode + exact-variant stock boot reflash (see reboot-loop row below) |
 | Phone hangs at the Samsung logo / black screen after `fastboot boot` | Wrong-variant DTB, or a firmware (XBL) version mismatch — this build is based on stock firmware `DXB1` (`BL_A715FXXSBDXB1...`, see `README.md` Phase 3) | Abort with Volume Down + Power held 10–20 s. Confirm the model really is SM-A715F (not SM-A716*). Do not retry flashing anything — report back (below) with your exact stock firmware/build |
 | UEFI/Boot Manager shows no boot entry for Windows/WinPE | ESP/`pe` files missing, or BDS did not enumerate the partition | In Step 2 terms: verify `efi/`, `sources/`, `boot/` are at the `pe` root and `EFI/BOOT/BOOTAA64.EFI` exists; check whether Mu needs a manual Boot#### entry (UNKNOWN — `WINPE-AUDIT.md`). Note the temp-boot image alone contains no Windows files |
 | Reboot loop / phone will not boot Android | A Step 2 partition change went wrong, or a temp boot left the bootloader waiting | Force-reboot (Volume Down + Power). If Android still will not boot, recovery is Samsung Download Mode + Odin with the **exact-variant stock firmware** (same model, region/CSC and binary-revision family — a mismatched package may refuse to flash). Example stock BL package on this host (example only, not a download link): `/home/signalss/Downloads/BL_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5.zip` |
@@ -273,3 +273,137 @@ used:
 - `scripts/pack-bootimg.py`, `scripts/make-winpe-image.py`,
   `scripts/make-production-image.py` — the three host tools named above.
 - `README.md`, `INVENTORY.md` — project status and exact-variant notes.
+
+## 2026-12 update (GUIDE2)
+
+This section consolidates later host-only audits. It **adds to** the
+steps above; it does not replace them. Where an audit supersedes an
+older note, the older row above says so.
+
+### 1. ASSERT photo step — do this first on a hang
+
+If the phone is still showing the assert screen, **photograph it now,
+before rebooting**. The debug text stays frozen on screen (the firmware
+stops there and prints nothing more), so the photo is still readable.
+The phone screen holds **90 columns × 100 rows with no scrollback**
+(`acpi/DEBUGCAP-AUDIT.md`): the last 100 printed rows are on screen,
+anything older is erased. Photograph the **whole screen, top to
+bottom**, in focus — the last lines at the bottom matter most.
+
+Lines needed in the photo: the `ASSERT [module] file(line): expression`
+line, **and the line above it** (plus the few printed lines before
+that, if they fit). Two exact candidates are proven in the FD10
+binary (`acpi/GCD-AUDIT.md`, `acpi/ASSERTSCAN-AUDIT.md`) — match the
+photo's last ASSERT line against them verbatim:
+
+```
+ASSERT [DxeCore] MemoryProtectionSupport.c(529): (*Length & 0xFFF) == 0
+```
+
+```
+CoreInitializeMemoryServices:
+BaseAddress - 0x<BASE> Length - 0x<LENGTH> MinimalMemorySizeNeeded - 0x<MINNEEDED>
+ASSERT [DxeCore] Gcd.c(2791): Length >= MinimalMemorySizeNeeded
+```
+
+Send that photo back with your report. The hex values on the
+`BaseAddress` line settle which candidate fired.
+
+If the phone is already off (you rebooted or it powered down):
+flashing again is only useful **to get the photo** — a photo of the
+**same hang is expected**. `boot11` is built and hash-checked but is
+**NOT a fix** (see the status table below, `BOOT11-AUDIT.md`
+FLASH-GATE): flash it (or `boot10`) only to reproduce the frozen
+screen for the photo, not expecting it to boot further. With the
+phone in Samsung Download Mode, USB connected, from the project root:
+
+```bash
+heimdall flash --BOOT out/Mu-a71-boot10.img
+heimdall flash --BOOT out/Mu-a71-boot11.img
+```
+
+Photograph the screen as soon as it freezes, then force-reboot
+(Volume Down + Power ~10 s) and recover as in the troubleshooting
+table.
+
+### 2. PIT capture — when the phone is in Download mode
+
+No usable partition table (PIT) dump exists on this computer yet
+(`PIT-AUDIT.md`, NEGATIVE-absent), so real partition sizes are still
+unknown. Capture one when the phone is next in **Samsung Download
+mode**: USB data cable connected, from the project root. Run the
+detect first and **stop if it does not detect the phone** — only
+continue on a positive detect (the phone must actually be in Download
+mode):
+
+```bash
+heimdall detect
+heimdall print-pit > tmp/phase-flash-pit.txt
+```
+
+Send that file back. It is read-only: it changes nothing on the phone.
+
+### 3. Downloads still needed
+
+- **Samsung AP tarball (stock restore).** Exact filename — do not
+  substitute a different build/region (`RECOVERYALT-AUDIT.md`):
+
+  ```
+  AP_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5.zip
+  ```
+
+  On samfw.com, search model `A715F` and PDA `A715FXXSBDXB1`. Put the
+  file in `~/Downloads/` with that exact name. CSC/OJM-only or
+  BL-only files cannot restore the boot partition — only this AP file
+  can. Tell us "AP here" once it is downloaded.
+- **Windows 11 ARM64 ISO (Step 3 only, not yet usable).** The audits
+  use the placeholder pattern `Win11_ARM64.iso` (e.g.
+  `~/Downloads/Win11_ARM64.iso`, `WINIMG-AUDIT.md`); the exact
+  Microsoft filename is not recorded — record its `sha256sum` when it
+  arrives. It must contain `EFI/Microsoft/Boot/bootmgfw.efi` and
+  `sources/install.wim`.
+- **WinPE zip.** The local `~/Downloads/winpe_desktop_NODRIVERS.zip`
+  is usable after one manual copy in the extracted tree
+  (`WINPECHK-AUDIT.md`): `cp <extracted>/efi/boot/bootaa64.efi
+  <extracted>/efi/microsoft/boot/bootmgfw.efi` — the builder does not
+  do this copy itself. No re-download needed if the local file is
+  intact (Step 2 above).
+- **Optional host package:** `sudo pacman -S ntfs-3g` (needed later by
+  the production image builder's NTFS finish; not needed for Steps
+  1–2).
+
+### 4. Drivers — build on a Windows host
+
+Two drivers are built on the user's **Windows** host, never on this
+Linux computer. Full commands, patch stacks, signing notes and
+troubleshooting tokens: **`WINDOWS-HOST-GUIDE.md`** — use that guide,
+do not improvise from this summary.
+
+- **uke UFS storage driver** (the Step 3 storage blocker): build
+  outputs staged under `vendor/drivers/Storage/UKEUFS/` per
+  `WINDOWS-HOST-GUIDE.md` §4 (guide-proposed subdir; the package is
+  `uke_ufs.inf` + `uke_ufs.sys` + `uke_ufs.cat` together).
+- **tas256X audio driver:** staged at `vendor/drivers/tas256X_win/`
+  holding exactly `tas256X_win.inf` + `tas256X_win.sys` +
+  `tas256X_win.cat`.
+
+Both packages must be passed explicitly (`--drivers-dir
+vendor/drivers`) or the image builder silently omits them
+(`WINDOWS-HOST-GUIDE.md` §4). Neither build produces a
+Secure-Boot-acceptable signed package by itself — see the guide's
+signing section before expecting either driver to load.
+
+### 5. Status snapshot (2026-12, host-verified)
+
+| Item | State |
+|---|---|
+| `out/Mu-a71-boot10.img` (FD10) | 1533952 B, sha256 `ccc3478ce91fc487e284852c04f9644d55fd15ec1e891eeef306ece3a2abc032` — device-flashed; hangs at the DxeCore Length ASSERT above (`FD10-REPORT.md`) |
+| `out/Mu-a71-boot11.img` (FD11) | 1564672 B, sha256 `592331d97f6d4a1786841ba22e7d51cbd58614f8b2250d2ad0594d2db8e94c17`; FD `out/SILICIUM_UEFI-windows11.fd` 3145728 B, sha256 `5989059b2c50f770c6deff5f02b091fe588cfa177bc0598f67d9c99425250da1` — artifact ready only, **NOT a fix**, same ASSERT expected (`BOOT11-AUDIT.md`) |
+| WinPE image | No `WINPEBUILD-AUDIT.md` at this snapshot; per `WINPECHK-AUDIT.md` the local zip is usable-with-manual-synthesis (one-file copy in §3 above) and the real-tree builder run passed rc 0. Current host `out/a71-winpe.img` is 1677721600 B (1600 MiB; the 64 MiB default fits only the audit fixture) |
+| ACPI validator (merged8) | `python3 scripts/check-acpi.py acpi/merged8/a71-merged8.dsl` → exit 0, 74 pass / 0 fail / 45 warn, CAMP PASS (`acpi/CHECKINT-AUDIT.md`) |
+| GCD investigation | **Negative:** no memmap patch justified; both ASSERT candidates are unreachable on modelled inputs — modelled Length `0x966000` vs Minimal `0x1D2000`, margin `0x794000` (`acpi/GCD-AUDIT.md`). The photo in §1 is what settles it |
+
+New audit sources for this section: `acpi/DEBUGCAP-AUDIT.md`,
+`acpi/GCD-AUDIT.md`, `acpi/ASSERTSCAN-AUDIT.md`, `RECOVERYALT-AUDIT.md`,
+`PIT-AUDIT.md`, `WINIMG-AUDIT.md`, `WINPECHK-AUDIT.md`, `BOOT11-AUDIT.md`,
+`FD11IASL-AUDIT.md`, `WINDOWS-HOST-GUIDE.md`, `acpi/CHECKINT-AUDIT.md`.
