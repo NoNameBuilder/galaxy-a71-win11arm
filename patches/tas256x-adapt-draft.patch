@@ -1,0 +1,215 @@
+DRAFT - NOT BUILD-VERIFIED (static adaptation draft, no WDK build)
+Patch: TAS2562 WoA (woa-miatoll/tas256X_win) adaptation for Galaxy A71 (SM7150, single TAS2562)
+Base: woa-miatoll/tas256X_win@f195c267f47cefc3c554bc14de00ee6f35b3f064 (tas256X_win/Device.c + tas256x.h)
+CsAudio origin: sunflower2333/tas2557_win@13ce3044512837cded656c3b67a15d1b34ec63bb TAS2557_amp/Device.c:131-180,
+  as adapted pre-drop in f195c26^ tas256X_win/Device.c:1309-1386 (definitions dropped by f195c26).
+Apply from tas256X_win repo root: patch -p1 < tas256x-adapt-draft.patch
+Items: (a) restore CsAudioCallbackFunction/CSAudioRegisterEndpoint definitions
+       (b) single-speaker rx STEREO_DOWNMIX(3) -> TAS256X_A71_SINGLE_RX_CFG (MONO_LEFT=1; SECONDARY MI2S port 0x1002)
+       (c) IV sense bitwidth 16BITS -> 12BITS (stock ti,iv-width=<0xc>)
+       (d) A71-TODO markers only (no invented values): format 24/16@48kHz, PPC3 ctrl values + tables, IV slot bytes
+Audit: acpi/TASADAPT-AUDIT.md (Galaxy A71 Win11 ARM project). Harness: scripts/test-tasadapt.py
+--- a/tas256X_win/Device.c
++++ b/tas256X_win/Device.c
+@@ -272,6 +272,14 @@
+     return result;
+ }
+ 
++/*
++ * A71-TODO: REG5 0x46 / REG6 0x44 (speaker A) decode as VSNS slot 6 /
++ * ISNS slot 4 with enable bit6 set. Stock overlay has no imon/vmon
++ * slot props (mainline ti,imon-slot-no=0 / ti,vmon-slot-no=2 are
++ * mainline defaults, not stock values). Confirm the IV TX slot map
++ * against Q6AFE SECONDARY MI2S TX (port 0x1003) before changing;
++ * slot values are NOT changed in this draft.
++ */
+ NTSTATUS tas256x_iv_slot_config(PDEVICE_CONTEXT pDevice)
+ {
+     NTSTATUS result;
+@@ -287,9 +295,10 @@
+     return result;
+ }
+ 
++/* A71: stock ti,iv-width=<0xc> is 12-bit IV sense. Fork hardcoded 16-bit. */
+ NTSTATUS tas256x_iv_bitwidth_config(PDEVICE_CONTEXT pDevice)
+ {
+-    return tas256x_reg_update_bits_shared(pDevice, TAS256X_TDMCONFIGURATIONREG2, TAS256X_TDMCONFIGURATIONREG2_IVLEN76_MASK, TAS256X_TDMCONFIGURATIONREG2_IVLENCFG76_16BITS);
++    return tas256x_reg_update_bits_shared(pDevice, TAS256X_TDMCONFIGURATIONREG2, TAS256X_TDMCONFIGURATIONREG2_IVLEN76_MASK, TAS256X_TDMCONFIGURATIONREG2_IVLENCFG76_12BITS);
+ }
+ 
+ NTSTATUS tas256x_set_samplerate(PDEVICE_CONTEXT pDevice, INT32 samplerate)
+@@ -453,6 +462,24 @@
+     return result;
+ }
+ 
++/*
++ * A71 (Galaxy A71, SM7150): single TAS2562 at I2C 0x4C on SECONDARY
++ * MI2S (stock ti,port_id=<0x1002>, ti,channels=<1>, ti,left-channel
++ * present in overlay). The miatoll fork's single-speaker branch used
++ * STEREO_DOWNMIX (3) in tas256x_load_config; A71 needs a mono rx mode.
++ * Values match the tas256x_update_rx_cfg switch below
++ * (0=MONO_I2C, 1=MONO_LEFT, 2=MONO_RIGHT, 3=STEREO_DOWNMIX, mapping to
++ * TAS256X_TDMCONFIGURATIONREG2_RXSCFG54_* in tas256x.h).
++ * A71-TODO: confirm MONO_LEFT vs MONO_RIGHT against the Q6AFE
++ * SECONDARY MI2S RX slot map on device; flip this one define if
++ * Q6AFE drives the right slot.
++ */
++#define TAS256X_RX_CFG_MONO_I2C 0
++#define TAS256X_RX_CFG_MONO_LEFT 1
++#define TAS256X_RX_CFG_MONO_RIGHT 2
++#define TAS256X_RX_CFG_STEREO_DOWNMIX 3
++#define TAS256X_A71_SINGLE_RX_CFG TAS256X_RX_CFG_MONO_LEFT
++
+ NTSTATUS tas256x_update_rx_cfg(SPB_CONTEXT* SpbContext, UINT8 value)
+ {
+     UINT8 data;
+@@ -730,6 +757,14 @@
+     return tas256x_reg_bulk_write_shared(pDevice, TAS256X_BOSD_TH, bsd_thd[tas256x_bosd_thd], sizeof(bsd_thd[tas256x_bosd_thd]));
+ }
+ 
++/*
++ * A71-TODO: PPC3 ctrl values applied here (boost voltage/current
++ * limit, limiter attack/release, BOP/BOSD thresholds, DVC tables in
++ * Device.c dvc_pcm/bsd_thd/bop_thd) are miatoll-profile constants
++ * (tas256x.h tas2562_* defines). Cross-check vs A71 stock calibration
++ * (tas25xx-calib / ACDB Speaker_cal.acdb) before enabling full
++ * volume; conservative values first. Values NOT changed in this draft.
++ */
+ NTSTATUS tas256x_load_ctrl_values(PDEVICE_CONTEXT pDevice)
+ {
+     NTSTATUS result = 0;
+@@ -831,7 +866,7 @@
+         result |= tas256x_update_rx_cfg(&pDevice->SpbContextA, 1);
+         result |= tas256x_update_rx_cfg(&pDevice->SpbContextB, 2);
+     } else {
+-        result |= tas256x_update_rx_cfg(&pDevice->SpbContextA, 3);
++        result |= tas256x_update_rx_cfg(&pDevice->SpbContextA, TAS256X_A71_SINGLE_RX_CFG); // A71 mono (SECONDARY MI2S port 0x1002), see define above
+     }
+ 
+     result |= tas2562_specific(&pDevice->SpbContextA, pDevice->SpbContextA_ID);
+@@ -839,6 +874,10 @@
+         result |= tas2564_specific(&pDevice->SpbContextB, pDevice->SpbContextB_ID);
+ 
+     result |= tas256x_load_ctrl_values(pDevice);
++    /* A71-TODO: format hardcoded 24-bit word / 16-bit slot / 48 kHz,
++     * rx offset 1 / falling edge (fork defaults; Readme warns settings
++     * are hardcoded per device). Must match the A71 Q6AFE SECONDARY
++     * MI2S config; values unknown here and NOT invented in this draft. */
+     result |= tas256x_rx_set_fmt(pDevice, FALSE, 1);
+     result |= tas256x_set_bitwidth_slotwidth(pDevice, 24, 16);
+     result |= tas256x_set_samplerate(pDevice, 48000);
+@@ -1047,6 +1086,100 @@
+     TraceEvents(TRACE_LEVEL_INFORMATION, TRACE_DEVICE, "%!FUNC! Leaving.");
+     return;
+ }
++
++/*
++ * Restored CsAudio callback. The miatoll fork dropped the definitions
++ * in f195c26 while the registration references in OnSelfManagedIoInit
++ * remained, so the tree cannot link as-is. Shape from the tas2557_win
++ * origin (sunflower2333/tas2557_win@13ce3044512837cded656c3b67a15d1b34ec63bb
++ * TAS2557_amp/Device.c:131-180), as adapted in this fork's pre-drop
++ * revision (f195c26^ tas256X_win/Device.c:1309-1386): Stop ->
++ * TAS256X_POWER_MUTE, Start while muted -> TAS256X_POWER_ACTIVE,
++ * Start while shut down -> tas256x_load_config reload.
++ * tas256x_power_check() returns masked OPERATIONALMODE10 bits
++ * (ACTIVE 0x0 / MUTE 0x1 / SHUTDOWN 0x2), numerically equal to
++ * TAS256X_POWER_ACTIVE/MUTE/SHUTDOWN (tas256x.h:389-391).
++ * Without AudFilter/AFT1 this callback never fires and the amp is
++ * always-on at D0 (OnD0Entry -> tas256x_load_config).
++ */
++int CsAudioArg2 = 1;
++
++VOID
++CSAudioRegisterEndpoint(
++    PDEVICE_CONTEXT pDevice
++) {
++    CsAudioArg arg;
++    RtlZeroMemory(&arg, sizeof(CsAudioArg));
++    arg.argSz = sizeof(CsAudioArg);
++    arg.endpointType = CSAudioEndpointTypeSpeaker;
++    arg.endpointRequest = CSAudioEndpointRegister;
++    ExNotifyCallback(pDevice->CSAudioAPICallback, &arg, &CsAudioArg2);
++}
++
++VOID
++CsAudioCallbackFunction(
++    IN PDEVICE_CONTEXT pDevice,
++    CsAudioArg* arg,
++    PVOID Argument2
++) {
++    TraceEvents(TRACE_LEVEL_INFORMATION, TRACE_DEVICE, "%!FUNC! Entering.");
++
++    if (!pDevice) {
++        return;
++    }
++
++    if (Argument2 == &CsAudioArg2) {
++        return;
++    }
++
++    pDevice->CSAudioManaged = TRUE;
++
++    CsAudioArg localArg;
++    RtlZeroMemory(&localArg, sizeof(CsAudioArg));
++    RtlCopyMemory(&localArg, arg, min(arg->argSz, sizeof(CsAudioArg)));
++
++    TraceEvents(TRACE_LEVEL_INFORMATION, TRACE_DEVICE, "endpointType = %d", localArg.endpointType);
++
++    if (localArg.endpointType == CSAudioEndpointTypeDSP && localArg.endpointRequest == CSAudioEndpointRegister) {
++        CSAudioRegisterEndpoint(pDevice);
++    }
++    else if (localArg.endpointType != CSAudioEndpointTypeSpeaker) {
++        return;
++    }
++
++    if (localArg.endpointRequest == CSAudioEndpointStop) {
++        tas256x_set_power_state(pDevice, TAS256X_POWER_MUTE);
++    }
++
++    BOOLEAN muted = FALSE;
++    BOOLEAN unloaded = FALSE;
++
++    if (localArg.endpointRequest == CSAudioEndpointStart) {
++        if (tas256x_power_check(&pDevice->SpbContextA) == TAS256X_POWER_MUTE)
++            muted = TRUE;
++        if (tas256x_power_check(&pDevice->SpbContextA) == TAS256X_POWER_SHUTDOWN)
++            unloaded = TRUE;
++        if (pDevice->TwoSpeakers) {
++            if (tas256x_power_check(&pDevice->SpbContextB) == TAS256X_POWER_MUTE)
++                muted = TRUE;
++            if (tas256x_power_check(&pDevice->SpbContextB) == TAS256X_POWER_SHUTDOWN)
++                unloaded = TRUE;
++        }
++    }
++    if (unloaded) {
++        TraceEvents(TRACE_LEVEL_INFORMATION, TRACE_DEVICE, "TAS RELOAD");
++        tas256x_load_config(pDevice);
++        goto exit;
++    }
++    if (muted) {
++        TraceEvents(TRACE_LEVEL_INFORMATION, TRACE_DEVICE, "TAS UNMUTE");
++        tas256x_set_power_state(pDevice, TAS256X_POWER_ACTIVE);
++    }
++
++exit:
++    TraceEvents(TRACE_LEVEL_INFORMATION, TRACE_DEVICE, "%!FUNC! Leaving.");
++    return;
++}
+ 
+ NTSTATUS
+ OnSelfManagedIoInit(
+--- a/tas256X_win/tas256x.h
++++ b/tas256X_win/tas256x.h
+@@ -417,6 +417,11 @@
+ 
+ #define RESTART_MAX 3
+ 
++/* A71-TODO: PPC3 calibration value defines below (dvc_pcm index,
++ * limiter rates/thresholds, tas2562_bst_vltg/bst_ilm, BOP/BOSD) are
++ * miatoll-profile values. Replace with A71 stock calibration
++ * (tas25xx-calib / ACDB Speaker_cal.acdb) after Q6AFE/on-device check;
++ * do not invent values. Applied via tas256x_load_ctrl_values (Device.c). */
+ #define tas256x_dvc_pcm 30
+ #define tas256x_lim_max_attn 7
+ #define tas256x_lim_thr_max 13
