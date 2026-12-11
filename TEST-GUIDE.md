@@ -281,7 +281,7 @@ not repeatedly flash the same FD9 image.
    <details><summary>Contingency only — ESP partition if BDS ignores `pe`</summary>
    Only if BDS does not find the `pe` files: shrink 3276732s,
    `userdata [U0s, U0e-3276732]`, ESP `[U0e-3276731, U0e-1638332]`
-   (`dd ... bs=512 skip=34 count=1638400`), `pe [U0e-1638331, U0e]`
+   host-extract ESP slice `dd if=out/a71-winpe.img of=<host_esp_slice> bs=512 skip=34 count=1638400`, then (only after `print` identifies the ESP device) device-write that slice to the ESP partition only — never the whole image, `pe [U0e-1638331, U0e]`
    (`skip=1638434 count=1638332`);
    ESP device token UNKNOWN until `print` — MUST-VERIFY ON DEVICE.
    </details>
@@ -432,6 +432,7 @@ Fill PHOTO-INTAKE.md (one form per flash + boot) and send it with the photo.
 If the phone is already off (you rebooted or it powered down), write
 "Stage 0 skipped — phone already off" and go to Stage 1 below:
 do not reflash boot10/boot11 just to recreate Stage 0
+Gate for any `--BOOT` flash: image size must be ≤ BOOT size else STOP — do not flash.
 (`BISECT-PROTOCOL.md` Stage 0). Do not run
 `heimdall flash --BOOT out/Mu-a71-boot10.img` or
 `heimdall flash --BOOT out/Mu-a71-boot11.img` to reproduce the frozen
@@ -458,6 +459,7 @@ reachable; `BISECT-PROTOCOL.md` Safety).
    root, flash the bisect image, then photograph and classify the
    outcome (A)/(B)/(C) per `BISECT-PROTOCOL.md` Stage 1:
 
+   Gate: bisect img 1517568 B must be ≤ BOOT size else STOP — do not flash (same-session print-pit/pit-parse).
    ```bash
    heimdall flash --BOOT out/Mu-a71-boot-bisect.img
    ```
@@ -466,6 +468,7 @@ reachable; `BISECT-PROTOCOL.md` Safety).
    pristine control **only if FD2 class A** (same hang text as FD10);
    it is discrimination only, **NOT a fix**:
 
+   Gate: pristine img 1488896 B must be ≤ BOOT size else STOP — do not flash (same-session print-pit/pit-parse).
    ```bash
    heimdall flash --BOOT out/Mu-a71-boot-pristine.img
    ```
@@ -474,6 +477,7 @@ reachable; `BISECT-PROTOCOL.md` Safety).
    FD2 passes DxeCore** (Stage 1 class (B), MemoryBaseAddress line
    present); it is **NOT a hang-fix**, **NOT a fix**:
 
+   Gate: boot12 img 1564672 B must be ≤ BOOT size else STOP — do not flash (same-session print-pit/pit-parse).
    ```bash
    heimdall flash --BOOT out/Mu-a71-boot12.img
    ```
@@ -483,6 +487,8 @@ reachable; `BISECT-PROTOCOL.md` Safety).
    the canonical repack of that boot11-class image, functionally the
    same, delta = embedded FD only (`BOOT12PACK-AUDIT.md`); do not
    flash either as a fix or for a Stage 0 photo.
+
+After `BOOT upload successful`, run no reboot command: the phone reboots itself. Wait for freeze or UI; if neither appears within <TIMEOUT TBD by protocol owner>, stop, photograph whatever is on screen, report 'no freeze/UI within timeout' + exact flash output. Do not unplug/replug before the photo unless told.
 
 Photograph the screen as soon as it freezes, then force-reboot
 (Volume Down + Power ~10 s) and recover as in the troubleshooting
@@ -502,10 +508,16 @@ mode):
 ```bash
 heimdall detect
 heimdall print-pit > tmp/phase-flash-pit.txt
+```
+
+Require print-pit rc 0 and non-empty `tmp/phase-flash-pit.txt` containing `--- Entry #` lines before pit-parse. On rc≠0 or empty file: stop, report exact heimdall output, do not flash.
+
+```bash
 python3 scripts/pit-parse.py tmp/phase-flash-pit.txt
 ```
 
 Parser is entry-aware: multi-entry output, BOOT one entry among many.
+Record BOOT size with its unit exactly as printed in the raw `tmp/phase-flash-pit.txt` BOOT entry; state the conversion used to bytes (if any) next to `parsed_int` before the ≤ compare. If unit is unclear, eyeball the raw BOOT size line and record both numbers; do not flash on an unstated conversion.
 Gate: image size must be ≤ BOOT size else STOP — do not flash.
 
 Send that file back. It is read-only: it changes nothing on the phone.

@@ -1,22 +1,24 @@
 #!/usr/bin/env python3
-"""TMPIMAGE audit tokens + live bounded checks.
+"""TMPIMAGE audit tokens + post-TMPRM1 live bounded checks.
 
-Stdlib only. Audit tokens: size 540104008, verdict STALE-RESIDUE,
-owner IMAGE-REHEARSAL, esp.fat 536870912, cleanup quote. Live:
-depth<=2 total of tmp/phase-image via getsize only (no content
-reads), phase-image in tmp listdir, ASSETS3/build.sh/Makefile/
-config/a71.env contain no phase-image token.
---seed: size-token flip 540104008->540104009 in tmp audit copy under
-tmp/phase-tmpimage/, verify must FAIL rc1; seed copy self-cleans.
+Stdlib only. History audit tokens: deletion size 540104008, verdict
+STALE-RESIDUE, owner IMAGE-REHEARSAL, esp.fat 536870912, cleanup
+promise quote, candidate path. Live post-deletion contract (TMPRM1
+deleted tmp/phase-image, 540104008 B; tmp/stockxbl untouched):
+tmp/phase-image ABSENT (os.path.exists False, not in tmp listdir),
+tmp/stockxbl present, ASSETS3/build.sh/Makefile/config/a71.env
+contain no phase-image token.
+--seed: flip 540104008->540104009 in tmp audit copy under
+tmp/phase-shafix31/, verify must FAIL rc1; seed copy self-cleans
+and never recreates tmp/phase-image.
 """
 import argparse, os, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 AUDIT = ROOT / "TMPIMAGE-AUDIT.md"
-SCRATCH = ROOT / "tmp" / "phase-tmpimage"
+SCRATCH = ROOT / "tmp" / "phase-shafix31"
 TARGET = ROOT / "tmp" / "phase-image"
-TOTAL = 540104008
 CHECKS = 0
 FAILS = []
 
@@ -28,30 +30,17 @@ def check(name, ok, detail=""):
         FAILS.append(name)
     return ok
 
-def depthle2_total(d):
-    total = 0
-    for n in sorted(os.listdir(d)):
-        p = d / n
-        if p.is_file():
-            total += os.path.getsize(p)
-        elif p.is_dir():
-            for s in sorted(os.listdir(p)):
-                p2 = p / s
-                if p2.is_file():
-                    total += os.path.getsize(p2)
-    return total
-
 def verify(audit_text):
-    check("size token 540104008 in audit", "540104008" in audit_text)
+    check("deletion-size token 540104008 in audit", "540104008" in audit_text)
     check("verdict STALE-RESIDUE in audit", "STALE-RESIDUE" in audit_text)
     check("owner IMAGE-REHEARSAL token in audit", "IMAGE-REHEARSAL" in audit_text)
     check("esp.fat size 536870912 token in audit", "536870912" in audit_text)
     check("cleanup quote token in audit", "is removed at lane end; both scripts recreate it on demand" in audit_text)
     check("candidate path token in audit", "/home/signalss/galaxy-a71-win11arm/tmp/phase-image" in audit_text)
-    check("tmp/phase-image present in tmp listdir", "phase-image" in os.listdir(ROOT / "tmp"))
-    live = depthle2_total(TARGET) if TARGET.is_dir() else -1
-    print(f"CENSUS depth<=2 total={live} expected={TOTAL}")
-    check("live depth<=2 total == 540104008", live == TOTAL, f"live={live}")
+    check("tmp/phase-image absent (os.path.exists False)", not os.path.exists(TARGET))
+    check("phase-image absent in tmp listdir", "phase-image" not in os.listdir(ROOT / "tmp"))
+    print(f"CENSUS phase-image exists={os.path.exists(TARGET)} expected=False deleted_size=540104008")
+    check("tmp/stockxbl present (untouched)", (ROOT / "tmp" / "stockxbl").is_dir())
     for rel in ("ASSETS3-AUDIT.md", "build.sh", "Makefile", "config/a71.env"):
         p = ROOT / rel
         txt = p.read_text(errors="replace") if p.is_file() and p.stat().st_size <= 512 * 1024 else ""
