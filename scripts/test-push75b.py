@@ -11,7 +11,8 @@ scripts/fd-build-windows11.sh via git show ==
 f047066be7d8113c25c04798a2629fb6702e2bdf7ddd30a460d81b17cbc5695e,
 hard exclusions absent from commit diff (incl. PHONE-READY.md and
 acpi/ASSERTSCAN-AUDIT.md NOT in diff; both tracked in tree) and
-in-flight exclusions absent from HEAD tree.
+in-flight exclusions absent from COMMIT tree (snapshot-scoped; HEAD-tree
+landed later in descendants).
 Excluded from diff/tree (next/in-flight): GUIDE32 pair, PHONE-READY.md
 (diff only, PUSH76), FEEDRESTORE5/GENFW2/STATUS3/RELEASE5/HEALTH9/
 ASSETS5 lane files, ASSERTSCAN + HOLDs (scripts/fd-build-windows9.sh,
@@ -153,7 +154,7 @@ def main():
     check("assertscan-not-in-diff",
           "acpi/ASSERTSCAN-AUDIT.md" not in diff, "")
 
-    tree = head_tree
+    tree = commit_tree  # snapshot-scoped: absent at COMMIT (SHAFIX26 precedent)
     if seed:
         tree = tree | {seed}
         print(f"SEED {seed} injected into checked tree (assert-expected-absent)")
