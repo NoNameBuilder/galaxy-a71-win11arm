@@ -1,0 +1,103 @@
+# UKE SM7150 GCC BCR/GDSC fix -- stacked diff vs uke source AFTER port1+port2
+# (patches/uke-ufs-sm7150-port.patch -> patches/uke-ufs-sm7150-port2.patch
+# -> this patch). Apply-test: fresh clone
+# MuxYang/uke-woa-repository@7051f4a6b0376fd01fc9b2f9d90ec65c7d826060
+# -> port1 rc=0 -> port2 rc=0 -> this patch rc=0 (logs/phase-gccbcr-apply.log).
+# Source-only. NO Windows driver compilation performed: no MSVC/WDK on host.
+# Lane GCCBCR (acpi/GCCBCR-AUDIT.md). Verdict B (firmware-owned, REMOVE):
+#  port2 added only unused defines UFS_SM7150_GCC_UFS_PHY_BCR_OFF 0x77000 /
+#  _GDSC_OFF 0x77004 -- GCC-relative offsets (GCC base 0x100000, PA
+#  0x177000/0x177004), NOT offsets in the 0x14000 UFS0 BAR (base
+#  0x1D84000). UkeUfsRegWrite(0x77000) would hit PA 0x1DFB000. No GCC
+#  _CRS resource, second mapping, MmMapIoSpace, soc-arb path (ADR-003:
+#  uke-ufs never calls it; its vote covers APCS regs only), or SCM/clock
+#  protocol in this tree reaches BCR/GDSC from this StorPort miniport.
+#  XBL/UFSDxe owns UFS clocks/GDSC before Windows loads from UFS;
+#  PhyPowerUp keeps the existing firmware-handoff assumption.
+# This patch REMOVES the two defines and replaces the TODO-register
+# comments with the verdict. No code path changes (defines were unused).
+# Apply: git apply patches/uke-gccbcr-fix.patch inside uke clone AFTER port1+port2.
+diff --git a/drivers/uke-ufs/src/uke_ufs_hw.h b/drivers/uke-ufs/src/uke_ufs_hw.h
+index c3da35b..7634642 100644
+--- a/drivers/uke-ufs/src/uke_ufs_hw.h
++++ b/drivers/uke-ufs/src/uke_ufs_hw.h
+@@ -92,8 +92,10 @@ extern "C" {
+  * SM7150 port2 (W7/W8/W10; CA audit acpi/UKE-TODO-AUDIT.md). Pre-V4 only.
+  * QMPv3 PHY aperture @0x1D87000 = MmioBase+0x3000, ICE @0x1D90000 = +0xC000;
+  * both inside the perfect3 0x14000 mapping (a71-perfect3.dsl:407-429).
+- * GCC @0x100000 is NOT in that mapping: BCR/GDSC offsets below are
+- * TODO-register notes only -- never poked through this BAR.
++ * GCC @0x100000 is NOT in that mapping, and no GCC BCR/GDSC define
++ * exists in this header any more (GCCBCR verdict B, see below): the
++ * 0x177000/0x177004 registers belong to the GCC clock controller,
++ * not to this BAR -- never poked through MmioBase.
+  */
+ #define UFS_SM7150_PHY_MMIO_OFF        0x3000u /* 0x1D87000 - 0x1D84000 */
+ #define UFS_SM7150_PHY_END_OFF         0x3DDCu /* +0x3000 + PHY size 0xDDC (sm7150.dtsi phy reg) */
+@@ -121,16 +123,32 @@ extern "C" {
+  * iface_clk, core_clk_unipro, core_clk_ice, ref_clk, tx_lane0_sync_clk,
+  * rx_lane0_sync_clk. Freq pairs: core 50/200 MHz, unipro 37.5/150 MHz,
+  * ICE 75/300 MHz, others 0/0. Windows/GCC clock programming mechanism is
+- * absent (see GCC note above); frequencies recorded for the DSDT/GCC lane.
++ * absent (see GCCBCR note below); frequencies recorded for the DSDT/GCC lane.
+  */
+ #define UFS_SM7150_CORE_CLK_MIN_HZ     50000000u
+ #define UFS_SM7150_UNIPRO_CLK_MIN_HZ   37500000u
+ #define UFS_SM7150_ICE_CLK_MIN_HZ      75000000u /* core_clk_ice 75 MHz */
+ #define UFS_SM7150_ICE_CLK_MAX_HZ      300000000u /* core_clk_ice 300 MHz; op-freq 300 MHz */
+-/* GCC registers (mainline gcc-sm7150.c:2672-2678,2914): NOT reachable via
+- * the 0x14000 UFS0 mapping (GCC base 0x100000) -- TODO-register only. */
+-#define UFS_SM7150_GCC_UFS_PHY_BCR_OFF 0x77000u /* GCC_UFS_PHY_BCR @0x0177000 */
+-#define UFS_SM7150_GCC_UFS_PHY_GDSC_OFF 0x77004u /* ufs_phy_gdsc.gdscr @0x0177004 */
++/*
++ * GCCBCR verdict B (acpi/GCCBCR-AUDIT.md): the port2 defines
++ * UFS_SM7150_GCC_UFS_PHY_BCR_OFF (0x77000) / _GDSC_OFF (0x77004) are
++ * REMOVED. Those are GCC-relative offsets (GCC base 0x100000, absolute
++ * PA 0x177000/0x177004; sdmmagpie clock_gcc@100000 + gdsc@177004,
++ * DT resets=<&clock_gcc GCC_UFS_PHY_BCR>), not offsets in the 0x14000
++ * UFS0 BAR. UkeUfsRegWrite(Ext, 0x77000) would hit MmioBase+0x77000
++ * (PA 0x1DFB000), a wrong-peripheral poke past the BAR. This StorPort
++ * miniport has exactly one mapped base (UkeUfsMapRange, first _CRS
++ * range via StorPortGetDeviceBase), no GCC _CRS resource, no
++ * MmMapIoSpace mapping, and per ADR-003 never calls uke-soc-arb
++ * (whose GCC vote covers only APCS vote regs, not BCR/GDSC). No
++ * SCM/clock protocol in this tree reaches BCR/GDSC from a miniport.
++ * Correct ownership: firmware (XBL/UFSDxe) enables UFS/PHY clocks
++ * and the GDSC before Windows loads from UFS; PhyPowerUp above
++ * assumes that handoff, same as the PMIC rails. Wiring BCR/GDSC
++ * would need a GCC Memory32Fixed _CRS resource + second mapped
++ * base + a sourced bit/poll sequence (none exists today) -- until
++ * then, do not re-add these offsets as MmioBase-relative defines.
++ */
+ 
+ /* W8: device reset TLMM119 ACTIVE_LOW; pulse 10-15 us both edges, suspend
+  * 10 ms (mainline ufs-qcom.c:1940-1959,744-757; sm7150-samsung-a71.dts:1413).
+diff --git a/drivers/uke-ufs/src/uke_ufs_hwinit.c b/drivers/uke-ufs/src/uke_ufs_hwinit.c
+index 1a873fe..1a941e2 100644
+--- a/drivers/uke-ufs/src/uke_ufs_hwinit.c
++++ b/drivers/uke-ufs/src/uke_ufs_hwinit.c
+@@ -758,8 +758,10 @@ static const UKE_UFS_PHY_CAL UkeUfsSm7150PhyCal[] = {
+  * (Rate-A tables + Rate-B override if HSSeries==2; 1 lane so no 2nd-lane
+  * table), deassert, settle, serdes start @PHY_OFF(0x00), poll PCS ready
+  * @PHY_OFF(0x160) step 10 us / timeout 1000000 us. GCC clocks/BCR/GDSC
+- * (0x77000/0x77004) are outside this BAR -- UFSDxe handoff assumed for
+- * clocks/rails; calibration success on the A71 unit is device-dependent.
++ * are firmware-owned (GCCBCR verdict B: GCC @0x100000 is outside
++ * this BAR and the port2 BCR/GDSC offset defines were removed --
++ * see uke_ufs_hw.h) -- UFSDxe/XBL handoff assumed for clocks/rails;
++ * calibration success on the A71 unit is device-dependent.
+  */
+ static BOOLEAN UkeUfsSm7150PhyPowerUp(_In_ PUKE_UFS_EXTENSION Ext) {
+     ULONG cfg1;
+@@ -908,8 +910,9 @@ BOOLEAN UkeUfsInitController(_In_ PUKE_UFS_EXTENSION Ext, _In_ BOOLEAN AtPassive
+     /* Port2 W7/W8/W10 (CA audit): pre-V4 PHY power-up, ICE v3 enable and
+      * device-reset hook are called below guarded by HwMajor<4 and by
+      * MmioLength covering the PHY (+0x3000) / ICE (+0xC000) apertures in
+-     * the 0x14000 mapping. GCC BCR/GDSC (0x77000/0x77004) stay
+-     * TODO-register: GCC base 0x100000 is outside this BAR. */
++     * the 0x14000 mapping. GCC BCR/GDSC are NOT poked here
++     * (GCCBCR verdict B: firmware-owned, defines removed; GCC base
++     * 0x100000 is outside this BAR). */
+ 
+     Ext->Telemetry.ConfigFlags =
+         ((Ext->Config.ReadOnlyMode != 0u) ? 1u : 0u) |

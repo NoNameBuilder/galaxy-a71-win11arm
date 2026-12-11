@@ -1,0 +1,19 @@
+# NEGATIVE (comment-only): no SEC MMU allocation defect. MMUALLOC lane;
+# see acpi/MMUALLOC-AUDIT.md. Runtime page tables are NOT stored at the
+# descriptor address below: MemoryInitPei ArmConfigureMmu heap-allocates
+# them top-down from the DXE Heap segment (47 pages FD10), and this
+# descriptor only reserves/maps 0x9FF8D000+0x3000 (identity mapping plus
+# BsData allocation HOB). Do not enlarge/use it as table storage.
+--- a/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
++++ b/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+@@ -114,6 +114,10 @@
+   {"UEFI FD", 0x9FC00000, 0x00300000, AddMem, SYS_MEM, SYS_MEM_CAP, BsData, WRITE_BACK},
+   {"SEC Heap", 0x9FF00000, 0x0008C000, AddMem, SYS_MEM, SYS_MEM_CAP, BsData, WRITE_BACK_XN},
+   {"CPU Vectors", 0x9FF8C000, 0x00001000, AddMem, SYS_MEM, SYS_MEM_CAP, BsData, WRITE_BACK},
++  // Runtime MMU tables live in the DXE Heap segment, heap-allocated
++  // top-down by ArmConfigureMmu (MemoryInitPeiLib), not here. This
++  // descriptor only maps/reserves 3 pages; 47 table pages FD10 do not
++  // fit between CPU Vectors and UEFI Stack. See MMUALLOC-AUDIT.md.
+   {"MMU PageTables", 0x9FF8D000, 0x00003000, AddMem, SYS_MEM, SYS_MEM_CAP, BsData, WRITE_BACK_XN},
+   {"UEFI Stack", 0x9FF90000, 0x00040000, AddMem, SYS_MEM, SYS_MEM_CAP, BsData, WRITE_BACK_XN},
+   {"DBI Dump", 0x9FFD0000, 0x00027000, AddMem, SYS_MEM, SYS_MEM_CAP, RtData, WRITE_BACK_XN},
