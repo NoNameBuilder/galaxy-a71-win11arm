@@ -2,10 +2,10 @@
 
 Host-side research scaffold. Project lanes made no device writes (no
 flashing, bootloader/unlock steps, or adb/fastboot writes by this
-project). One user device test of the FD9 boot image has since run —
-see Device test status below.
+project). User device tests of the FD9 and FD10 boot images have since
+run — see Device test status below.
 
-## Device test status — FD10 passes memory init, hangs in DxeCore (read first)
+## Device test status — FD10 passes memory init, hangs in DxeCore; FD11 packed, hang cause unknown (read first)
 
 FD9 hang cause proven: `a71pkg-memmap-fwregions` renamed the only
 remaining Conventional heap descriptor `DXE Heap` → `DXE Heap Upper`,
@@ -19,9 +19,32 @@ with heimdall `--BOOT out/Mu-a71-boot10.img` (1533952 B, sha256
 BOOT rc=0; FD inside `out/SILICIUM_UEFI-windows10.fd`, sha256
 `11e997300a25db0125d674b1c28aaaa0837b322ad62689d631f56730d73ed1dd`).
 Device result: the phone passes memory init and the DXE Heap line,
-then hangs at a DxeCore ASSERT Length. `Gcd.c:2518` is the suspect
-line; the GCD cause is under investigation, not proven beyond the
-assert text. **Do not flash `Mu-a71-boot10.img` expecting a boot until a GCD fix lands.**
+then hangs at a DxeCore ASSERT Length (paraphrase only — the exact
+screen text was never captured). **Hang cause unknown:** `acpi/GCD-AUDIT.md`
+is NEGATIVE (1 line: no memmap patch justified; `patches/memmap-heap2-fix.patch`
+is comment-only) — modelled `Length >= MinimalMemorySizeNeeded` cannot
+fire (Length `0x966000` vs Minimal `0x1D2000`). `acpi/ASSERTSCAN-AUDIT.md`
+narrows the FD10 binary to exactly 2 non-boilerplate candidates:
+`MemoryProtectionSupport.c:529` `(*Length & 0xFFF) == 0` (prime by
+elimination) and `Gcd.c:2791` `Length >= MinimalMemorySizeNeeded`.
+**Next step on a hang: photograph the frozen ASSERT screen** (whole
+screen plus the preceding DEBUG lines) per `TEST-GUIDE.md` GUIDE2 §1 —
+the photographed hex values settle which candidate fired.
+**Do not flash `Mu-a71-boot10.img` expecting a boot until a GCD fix lands.**
+FD11/boot11 is ready as a packed host artifact only (`BOOT11-AUDIT.md`):
+`out/Mu-a71-boot11.img` (1564672 B, sha256
+`592331d97f6d4a1786841ba22e7d51cbd58614f8b2250d2ad0594d2db8e94c17`),
+FD inside `out/SILICIUM_UEFI-windows11.fd` (3145728 B, sha256
+`5989059b2c50f770c6deff5f02b091fe588cfa177bc0598f67d9c99425250da1`) with
+DWC3 in FV (XhciDxe + XhciPciEmulationDxe GUID-proven, `FD11IASL-AUDIT.md`)
+and the merged8 DSDT (16357 B). FD11 was built without heap2, so it is
+**NOT a flash-fix: the same ASSERT is expected on device** — flash it
+only to reproduce the frozen screen for the photo above.
+FD2 bisect is ready host-side (integrity only, `BISECTREADY-AUDIT.md`):
+`out/Mu-a71-boot-bisect.img` (1517568 B, sha256
+`c4ff708b7f6a5de6fd764cf42b9462c72225ae7c489f314770ea9dc5fbcd5c82`),
+FD2 inside byte-proven, header/gzip/DTB layout verified — flash-ready
+by integrity, with no device boot claimed for FD2.
 No Windows boot was reached and no UEFI UI appeared on either test.
 The FD8 release asset has **not** been device-tested (host-verified only).
 Recovery if hung after flashing (unchanged): force-reboot, then Samsung
@@ -35,15 +58,29 @@ Download Mode + stock boot reflash (exact-variant stock firmware) — see
   no UEFI UI or Windows; nothing in repo or Release assets has
   successfully booted on a real Galaxy A71.
 - Proven host-side: Mu-Silicium FD8 build PASS (`FD8-REPORT.md`,
-  sha256 in Release `SHA256SUMS.txt`), perfected/merged ACPI validator
-  exit 0 (`scripts/check-acpi.py`, `ACPI-CHECK.md`), `boot.img`
-  packed + header verified (`BOOTIMG-AUDIT.md`), GPT/ESP image builder
-  rehearsal without ISO (`IMAGE-REHEARSAL-AUDIT.md`, not bootable).
-- Not proven / missing: no successful device boot yet (FD9 test hung —
-  see above); Windows install still needs
-  user-supplied Win11 ARM ISO/WinPE ESP (`bootmgfw.efi` + BCD absent);
-  UFS driver port incomplete; touch/charger drivers absent; GPU/camera/
-  audio/sensors expected absent even on best sisters.
+  sha256 in Release `SHA256SUMS.txt`), ACPI validator on merged8
+  exit 0 — 74 pass / 0 fail / 45 warn, CAMP PASS (`scripts/check-acpi.py`
+  on `acpi/merged8/a71-merged8.dsl`; `TEST-GUIDE.md` GUIDE2 §5,
+  `acpi/CHECKINT-AUDIT.md`), `boot.img` packed + header verified
+  (`BOOTIMG-AUDIT.md`), FD11 built DWC3-in and `boot11` packed
+  (`FD11IASL-AUDIT.md`, `BOOT11-AUDIT.md` — artifact ready only, NOT a
+  flash-fix), FD2 bisect image integrity verified (`BISECTREADY-AUDIT.md`),
+  Moorea stack complete — `vendor/drivers` populated locally (gitignored):
+  109 INFs, 10 patched, 17 `&SUBSYS_SEC07150` lines,
+  `pil_ext_patch: APPLIED` (`VENDORPOP-AUDIT.md`, `PILEXTRECOVER-AUDIT.md`),
+  WinPE zip usable-with-manual-synthesis with the real-tree builder run
+  rc 0 (`WINPECHK-AUDIT.md`; no `WINPEBUILD-AUDIT.md` at this snapshot),
+  GPT/ESP image builder rehearsal without ISO (`IMAGE-REHEARSAL-AUDIT.md`,
+  not bootable).
+- Not proven / missing: no successful device boot yet (FD9 test hung at
+  DXE Heap, FD10 test hangs at the DxeCore Length ASSERT — cause unknown,
+  GCD NEGATIVE, photo needed, see above); Windows install still needs
+  the user-supplied Win11 ARM ISO / WinPE image built from the local zip
+  (one manual `bootaa64.efi` → `bootmgfw.efi` copy first, `WINPECHK-AUDIT.md`);
+  UFS driver is built on the user's Windows host per
+  `WINDOWS-HOST-GUIDE.md` (pointer in `TEST-GUIDE.md` GUIDE2 §4; staged
+  at `vendor/drivers/Storage/UKEUFS/`); touch/charger drivers absent;
+  GPU/camera/audio/sensors expected absent even on best sisters.
 - Release assets: `Mu-a71-boot.img` (sha256 `f2cd324ddc4b9f31d82a714c1dbb8d537ef8d952a1d4a81a4e3757bf076ef5aa`, host-verified, **NOT device-tested**),
   `SILICIUM_UEFI-windows8.fd`, `SHA256SUMS.txt`. Verify hashes before use.
 
@@ -69,19 +106,27 @@ dev-machine paths) and fill paths. Nothing is downloaded by scripts.
 
 ```bash
 cp config/a71.env.example config/a71.env   # edit paths: MU_SILICIUM_SRC, MU_EDK2_DIR, A71_CLANG_BIN, A71_STOCK_XBL, WIN11ARM_ISO
-bash scripts/fd-build-windows8.sh          # -> out/SILICIUM_UEFI-windows8.fd (FD8)
-python3 scripts/pack-bootimg.py            # FD8 -> out/Mu-a71-boot.img (header v1)
+bash scripts/fd-build-windows11.sh         # -> out/SILICIUM_UEFI-windows11.fd (FD11; same config/a71.env sourcing as fd-build-windows10.sh)
+python3 scripts/pack-bootimg.py --fd out/SILICIUM_UEFI-windows11.fd --out out/Mu-a71-boot11.img  # FD11 -> boot11 (header v1, BOOT11-AUDIT.md)
 python3 scripts/stage-drivers.py --verify  # stage + verify Moorea WOA drivers (see DRIVERS-AUDIT.md)
-python3 scripts/check-acpi.py acpi/merged5/a71-merged5.dsl  # ACPI validator, exit 0 = PASS
+python3 scripts/check-acpi.py acpi/merged8/a71-merged8.dsl  # ACPI validator, exit 0 = PASS
 (cd out && sha256sum -c ../SHA256SUMS.txt) # verify Release assets against SHA256SUMS.txt
 ```
 
-`vendor/` is intentionally empty in git (user-supplied driver clones
-stay local; `DRIVERS_DIR=vendor/drivers` in `config/a71.env.example`).
-Clone Moorea/Mu-Silicium trees yourself per `RESEARCH.md` /
-`MOOREA-AUDIT.md` / `acpi/MU-SISTER-AUDIT.md` and point `config/a71.env`
-at them. `logs/*.log` bulk build logs stay local; only small
-`logs/*.txt` evidence is tracked.
+`vendor/` stays empty in git (gitignored; user-supplied driver clones
+stay local; `DRIVERS_DIR=vendor/drivers` in `config/a71.env.example`),
+but `vendor/drivers` is now populated locally with the complete
+Moorea stack — 109 INFs, 10 patched, 17 `&SUBSYS_SEC07150` lines,
+`pil_ext_patch: APPLIED` (`VENDORPOP-AUDIT.md`); `validate.py` passes
+`drivers-present` and fails only `iso-present` until the user supplies
+the Win11 ARM ISO. Clone Moorea/Mu-Silicium trees yourself per
+`RESEARCH.md` / `MOOREA-AUDIT.md` / `acpi/MU-SISTER-AUDIT.md` and point
+`config/a71.env` at them. Two drivers (UKE UFS storage, TAS256X audio)
+are built on the user's Windows host instead — staged at
+`vendor/drivers/Storage/UKEUFS/` and `vendor/drivers/tas256X_win/`
+per `WINDOWS-HOST-GUIDE.md` (step summary + downloads still needed:
+`TEST-GUIDE.md` GUIDE2 §§3–4). `logs/*.log` bulk build logs stay
+local; only small `logs/*.txt` evidence is tracked.
 
 Verify a published release (repo + assets vs local files):
 
@@ -90,8 +135,11 @@ python3 scripts/test-github-release.py           # PASS/FAIL exit code
 python3 scripts/test-github-release.py --seed    # corrupt expected sha -> FAIL expected
 ```
 
-Next steps / blockers: see `FD8-REPORT.md`, `IMAGE-PRODUCTION-AUDIT.md`,
-`DRIVERS-AUDIT.md`, `RELEASE-AUDIT.md`.
+Next steps / blockers: photograph the frozen ASSERT screen first
+(`TEST-GUIDE.md` GUIDE2 §1), then see `FD8-REPORT.md`,
+`IMAGE-PRODUCTION-AUDIT.md`, `DRIVERS-AUDIT.md`, `RELEASE-AUDIT.md`;
+downloads still needed and the Windows-host driver builds are in
+`TEST-GUIDE.md` GUIDE2 §§3–4 / `WINDOWS-HOST-GUIDE.md`.
 
 ## Verdict
 
@@ -232,10 +280,16 @@ make validate                              # config + GPT self-check, no ISO nee
 make image                                 # needs WIN11ARM_ISO + drivers; fails cleanly otherwise
 ```
 
-No output here has successfully run on hardware (the one FD9 device
-test hangs at DXE Heap — see Device test status above). Do not flash
-`Mu-a71-boot9.img` until the hang is fixed; do not flash any other
-output.
+No output here has successfully run on hardware (the FD9 device test
+hangs at DXE Heap and the FD10 test hangs at the DxeCore Length ASSERT
+— cause unknown, GCD NEGATIVE, photo needed; see Device test status
+above). Do not flash `Mu-a71-boot9.img` until the hang is fixed; do not
+flash any other output expecting a fix. Host-side, FD11/`boot11` is
+packed (DWC3-in, merged8 DSDT, NOT a flash-fix), the FD2 bisect image
+is integrity-verified, the merged8 validator exits 0, the Moorea stack
+is complete in `vendor/drivers`, and the local WinPE zip is usable
+after one manual copy — the next device step is the ASSERT photo in
+`TEST-GUIDE.md` GUIDE2 §1.
 Phase 3 (above) host-built the Windows-variant FD with ACPI wired in
 and Darwin loader DXEs removed from the build lists. Still ahead:
 prove a UEFI→Windows boot on the exact variant (unproven anywhere),

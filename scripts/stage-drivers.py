@@ -582,17 +582,27 @@ def cmd_verify(out, manifest_path):
     entries = {e["path"]: e for e in manifest.get("infs", [])}
     scanned = {p.relative_to(out).as_posix(): p for p in scan_infs(out)} \
         if out.is_dir() else {}
-    bad = []
+    bad, ignored = [], []
     for rel in sorted(set(entries) | set(scanned)):
         if rel not in scanned:
             bad.append(f"MISSING {rel}")
         elif rel not in entries:
-            bad.append(f"EXTRA {rel}")
+            # ponytail: allowlist exact third-party package path only
+            # (TASSTAGE sec3b): tas256X_win INF has no QCOM HWID, so a
+            # Moorea-only manifest can never list it. Upgrade path: if a
+            # second parser-invisible package is staged, list its exact
+            # path here too -- do not generalize to "ignore non-QCOM".
+            if rel == "tas256X_win/tas256X_win.inf":
+                ignored.append(rel)
+            else:
+                bad.append(f"EXTRA {rel}")
         else:
             p = scanned[rel]
             if sha256_file(p) != entries[rel]["sha256_after"] \
                     or p.stat().st_size != entries[rel]["size"]:
                 bad.append(f"HASH-MISMATCH {rel}")
+    for rel in ignored:
+        print(f"  EXTRA-IGNORED {rel} (allowlisted tas256X_win)")
     if bad:
         print(f"VERIFY FAIL: {len(bad)} mismatch(es) in {out} vs {manifest_path}")
         for b in bad[:50]:
