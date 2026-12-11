@@ -78,9 +78,13 @@ SOURCE_TOKENS = [
     ("acpi/ASSERTSCAN-AUDIT.md",
      "ASSERT [DxeCore] MemoryProtectionSupport.c(529): (*Length & 0xFFF) == 0",
      "ASSERTSCAN :529 text"),
+    # ASSERTSCAN screen numbers are binary immediates: Gcd.c(2518),
+    # not FD10-tree source :2791 (ASSERTSCAN §1/§3; GAP529 §5).
+    # DOC_TOKENS above keeps 2791: BISECT-PROTOCOL.md (unchanged here)
+    # still carries the source-numbered candidate text verbatim.
     ("acpi/ASSERTSCAN-AUDIT.md",
-     "ASSERT [DxeCore] Gcd.c(2791): Length >= MinimalMemorySizeNeeded",
-     "ASSERTSCAN Gcd2791 text"),
+     "ASSERT [DxeCore] Gcd.c(2518): Length >= MinimalMemorySizeNeeded",
+     "ASSERTSCAN Gcd2518 text"),
     ("acpi/HOBSRC-AUDIT.md", "Ranked hypotheses", "HOBSRC ranking heading"),
     ("TEST-GUIDE.md", "heimdall flash --BOOT out/Mu-a71-boot10.img",
      "TEST-GUIDE GUIDE2 boot10 flash cmd"),

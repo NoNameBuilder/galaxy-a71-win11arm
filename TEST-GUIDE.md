@@ -317,6 +317,11 @@ supply and on blockers that are still open:
   partition) once you point it at your ISO (`--iso <path>` or the
   `WIN11ARM_ISO` environment variable) and the staged drivers. It
   refuses to fake a Windows apply when tools or drivers are missing.
+  Exact download, placement, and both settings lines — the
+  `export WIN11ARM_ISO=...` line for the builder and the same
+  assignment in `config/a71.env` for `scripts/validate.py`, which
+  does not read the process environment — are in §3 of the
+  2026-12 update below.
 - **Known blockers (honest list):**
   - **UFS storage driver:** the Moorea BSP has no UFS/storage INF for
     this controller (`DRIVERS-AUDIT.md`: no inbox/storahci/UFS driver
@@ -464,12 +469,42 @@ Send that file back. It is read-only: it changes nothing on the phone.
   file in `~/Downloads/` with that exact name. CSC/OJM-only or
   BL-only files cannot restore the boot partition — only this AP file
   can. Tell us "AP here" once it is downloaded.
-- **Windows 11 ARM64 ISO (Step 3 only, not yet usable).** The audits
-  use the placeholder pattern `Win11_ARM64.iso` (e.g.
-  `~/Downloads/Win11_ARM64.iso`, `WINIMG-AUDIT.md`); the exact
-  Microsoft filename is not recorded — record its `sha256sum` when it
-  arrives. It must contain `EFI/Microsoft/Boot/bootmgfw.efi` and
-  `sources/install.wim`.
+- **Windows 11 ARM64 ISO (Step 3 only, not yet usable).** Get it
+  yourself from the official Microsoft download page (no download
+  URL is recorded in this guide). Keep the file **outside this
+  repo**, e.g. in `~/Downloads/`. The audits use the placeholder
+  pattern `Win11_ARM64.iso` (e.g. `~/Downloads/Win11_ARM64.iso`,
+  `WINIMG-AUDIT.md`, `ISOHUNT-AUDIT.md`); the exact Microsoft
+  filename is not recorded — a real Microsoft name containing
+  Win11/Windows + ARM64, e.g. a `26100` build name, also matches
+  the `ISOHUNT-AUDIT.md` hunt filters (`2441`/`26100` build
+  tokens, `>500MiB` class). `scripts/validate.py` makes **no
+  filename, size, or magic check** on the ISO: its `iso-present`
+  check passes for any existing path, so the content itself must
+  be a Windows 11 ARM64 ISO for the later builder stages. It must
+  contain `EFI/Microsoft/Boot/bootmgfw.efi` and
+  `sources/install.wim` (an `.esd`/`.swm` layout fails clean —
+  convert first via `wimlib-imagex export`, per
+  `ISOHUNT-AUDIT.md`). Record its `sha256sum` when it arrives.
+  Point both tools at the file (use your actual downloaded path
+  if the name differs — the placeholder path is only an example):
+
+  ```bash
+  export WIN11ARM_ISO=/home/signalss/Downloads/Win11_ARM64.iso
+  ```
+
+  The export above is for the production builder
+  (`scripts/make-production-image.py`, which also accepts
+  `--iso`). `scripts/validate.py` does **not** read the process
+  environment — it reads `config/a71.env` — so add the same
+  assignment there too (no `export` prefix in that file):
+
+  ```text
+  WIN11ARM_ISO=/home/signalss/Downloads/Win11_ARM64.iso
+  ```
+
+  Then rerun `python3 scripts/validate.py`; the `iso-present`
+  check should now PASS.
 - **WinPE zip.** The local `~/Downloads/winpe_desktop_NODRIVERS.zip`
   is usable after one manual copy in the extracted tree
   (`WINPECHK-AUDIT.md`): `cp <extracted>/efi/boot/bootaa64.efi
