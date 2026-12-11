@@ -37,7 +37,8 @@ def verify(outcome, testguide, bisect, photo, audit):
     # OUTCOME: 1564672 token + 10cd638f-prefix/full tokens (O1/O2/O4/O5/O6/O7)
     check("outcome-1564672", "1564672" in outcome)
     check("outcome-o1-delta", "GUIDE35 fold-in / R09FD4" in outcome and IMG_SHA in outcome and FD_SHA in outcome)
-    check("outcome-o1-decision26", "DECISION-ROWS stays 26" in outcome and "DECISION-ROWS: 26" in outcome)
+    # GUIDE37 R27 bumped live count 26->27; historical GUIDE35 delta text "stays 26" kept verbatim in OUTCOME.
+    check("outcome-o1-decision27", "DECISION-ROWS stays 26" in outcome and "DECISION-ROWS: 27" in outcome)
     o2 = find(outcome, "`R09FD4-AUDIT.md` (sibling)")
     check("outcome-o2-present", "PRESENT PASS" in o2 and "1564672 B" in o2 and IMG_SHA in o2 and FD_SHA in o2 and "3145728 B" in o2)
     r26 = find(outcome, "| R26 |")

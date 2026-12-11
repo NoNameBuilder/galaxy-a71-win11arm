@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """test-photoform4.py — stdlib harness for PHOTO-INTAKE.md R09 pointer.
 
-Asserts: tokens (r09rev, R26, B1-split R09-only, pending-build
-wording from OUTCOME R26, flash-gated-on-B1-photo-sequence),
+Asserts: tokens (r09rev, R26, B1-split R09-only, present wording
+from OUTCOME R26 (GUIDE36 P1), flash-gated-on-B1-photo-sequence),
 r09rev img name verbatim from OUTCOME R26, total lines <= 52.
 --seed strips every r09rev token in a tmp copy (must FAIL rc1);
 production untouched.
@@ -18,8 +18,8 @@ TOKENS = [
     "r09rev",
     "R26",
     "B1-split R09-only",
-    "pending-build",
-    "R09FD3 STOP NEGATIVE, no FD/img; no size/sha claimed",
+    "present 1564672 B sha256 `10cd638f\u202699dd0d`",
+    "(87 desc, Heap 2/1, WLAN present)",
     "flash-gated-on-B1-photo-sequence",
     "out/Mu-a71-boot-r09rev.img",
     "R08→R11→R09",

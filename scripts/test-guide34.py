@@ -41,7 +41,8 @@ def verify(bisect, outcome, audit):
     check("bisect-no-stale-d1", "after r08rev/V-R09only" not in bisect)
     check("bisect-sequence-token", CANON in bisect)
     b25 = find(bisect, "2-B1c")
-    check("bisect-pending-preserved", "pending-build" in b25 and "no size/sha claimed" in b25)
+    check("bisect-present-preserved", "R09FD4 PASS" in b25 and "present, 87 desc, Heap 2/1" in b25
+          and "1564672 B" in b25 and "10cd638f" in b25 and "pending-build" not in b25)
 
     # D3: OUTCOME R25 labelled diagnostic order + canonical token
     r25 = find(outcome, "| R25 |")
@@ -55,8 +56,8 @@ def verify(bisect, outcome, audit):
     check("outcome-r26-diagnostic-label",
           "quoted diagnostic order, distinct from flash sequence" in r26)
     check("outcome-r26-token-preserved", '"moves to V-R09only, then V-R11only"' in r26)
-    check("outcome-r26-pending-preserved",
-          "pending-build" in r26 and "no size/sha claimed" in r26)
+    check("outcome-r26-present-preserved",
+          "present, 1564672 B" in r26 and "10cd638f\u202699dd0d" in r26 and "pending-build" not in r26)
 
     # D4: sequence notes swapped to canonical, stale order gone
     check("outcome-d4-canonical",
