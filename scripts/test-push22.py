@@ -5,8 +5,9 @@ Checks push22 commit (a820da7) tree: all 9 whitelist paths present in
 HEAD/commit tree, commit diff (parent 1faaef4..commit) touches exactly
 the 9 whitelist paths, scripts/check-acpi.py blob sha256 via git show ==
 1a70f677055dacdbd99a2a160966a5c7ab62dd6a5bdefa2aa6061e728579ad48,
-scripts/stage-drivers.py blob sha256 via git show HEAD/commit ==
-070ccd46f3af7bd1695320f2f11d23d7493fad68747a72ad298c2365cd54949d,
+scripts/stage-drivers.py blob sha256 via git show HEAD ==
+7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39
+(live HEAD, DSDTFIX merged8; commit blob retained below),
 scripts/fd-build-windows11.sh blob sha256 via git show ==
 f047066be7d8113c25c04798a2629fb6702e2bdf7ddd30a460d81b17cbc5695e,
 HARD EXCLUDE paths absent from commit diff and never-tracked paths
@@ -27,6 +28,8 @@ ROOT = Path(__file__).resolve().parent.parent
 COMMIT = "a820da747789b6064ec87b3ff04240f983b78a48"
 PARENT = "1faaef4119fc8f52cfdaefd00bb28854ccb31587"
 CHECKACPI_SHA = "1a70f677055dacdbd99a2a160966a5c7ab62dd6a5bdefa2aa6061e728579ad48"
+# Live HEAD blob (DSDTFIX merged8, SHAFIX3/5/6/7); COMMIT blob below is historical.
+STAGE_DRIVERS_HEAD_SHA = "7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39"
 STAGE_DRIVERS_SHA = "070ccd46f3af7bd1695320f2f11d23d7493fad68747a72ad298c2365cd54949d"
 FD11_SHA = "f047066be7d8113c25c04798a2629fb6702e2bdf7ddd30a460d81b17cbc5695e"
 
@@ -116,7 +119,7 @@ def main():
     check("check-acpi-sha-git-show", sha == CHECKACPI_SHA, sha)
 
     sha = blob_sha("HEAD:scripts/stage-drivers.py")
-    check("stage-drivers-sha-git-show-HEAD", sha == STAGE_DRIVERS_SHA, sha)
+    check("stage-drivers-sha-git-show-HEAD", sha == STAGE_DRIVERS_HEAD_SHA, sha)
     sha = blob_sha(f"{COMMIT}:scripts/stage-drivers.py")
     check("stage-drivers-sha-git-show", sha == STAGE_DRIVERS_SHA, sha)
 
@@ -139,7 +142,9 @@ def main():
           f"{len(diff)} files" + (f" extra={sorted(diff - set(EXPECTED_DIFF))} missing={sorted(set(EXPECTED_DIFF) - diff)}"
                                     if diff != set(EXPECTED_DIFF) else ""))
 
-    tree = head_tree
+    # Exclusions held at push time: check COMMIT tree (HEAD tree now
+    # legitimately carries later-pushed lane files, SHAFIX5/6/7).
+    tree = commit_tree
     if seed:
         tree = tree | {seed}  # poison: assert presence => absent-check must FAIL
         print(f"SEED {seed} injected into checked tree (assert-expected-absent)")

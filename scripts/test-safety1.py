@@ -3,15 +3,19 @@
 
 Default: recomputes the token census from the 5 source docs
 (`heimdall|fastboot|flash|Odin` case-insensitive substring OR standalone
-`\\bdd\\b`), asserts the audit's census total / per-file counts / verdict
-counts (SAFE 155 / AMBIGUOUS 18 / CONTRADICTION 0), prohibition-quote
-tokens, `--BOOT`-only heimdall-flash flags, and zero `.lz4` heimdall
-flash images. Creates no scratch. Executes no device commands.
+`\\bdd\\b`), asserts measured post-GUIDE26/GUIDE27 census total /
+per-file counts / verdict counts (SAFE 188 / AMBIGUOUS 2 / CONTRADICTION 0)
+in SHAFIX30-AUDIT.md (superseding census; SAFETY1-AUDIT.md prohibition
+tokens still asserted there), `--BOOT`-only heimdall-flash flags, zero
 
---seed: copies the audit into tmp/phase-safety1/ scratch, flips the
-census-count token (`Census total: 173 lines` -> `...: 999 lines`) in
-the copy; audit-token asserts FAIL -> exit 1 (expected); production
-audit + sources untouched. Seed scratch self-cleans on every exit.
+`.lz4` heimdall flash images, the ±3-line `≤ BOOT` gate rule (remaining
+ungated flash lines == AMBIG below), and absence of the TEST-GUIDE dd
+ESP shorthand (expanded form present). No device commands executed.
+
+--seed: copies SHAFIX30-AUDIT.md into tmp/phase-shafix30/ scratch, flips
+the census-count token in the copy; census-token asserts FAIL -> exit 1
+(expected); production audits + sources untouched. Seed scratch
+self-cleans on every exit.
 
 Exit: 0 PASS, 1 FAIL, 2 BLOCKED (audit/source missing).
 """
@@ -24,24 +28,26 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 AUDIT = ROOT / "SAFETY1-AUDIT.md"
+CENSUS_AUDIT = ROOT / "SHAFIX30-AUDIT.md"
 SOURCES = ["TEST-GUIDE.md", "PHONE-READY.md", "BISECT-PROTOCOL.md",
            "STOCK-READY.md", "PHOTO-INTAKE.md"]
-SCRATCH = ROOT / "tmp" / "phase-safety1"
+SCRATCH = ROOT / "tmp" / "phase-shafix30"
 TOKEN = re.compile(r"heimdall|fastboot|flash|Odin", re.I)
 DD = re.compile(r"\bdd\b")
 FLASH_CMD = re.compile(r"heimdall flash\s+(--[A-Za-z]+)\s+(\S+)")
 
-# AMBIGUOUS lines exactly as classified in SAFETY1-AUDIT.md.
+# Measured post-GUIDE26/GUIDE27(+GUIDE28 PHONE-READY) census.
+EXPECTED_TOTAL = 190
+EXPECTED_PER_FILE = {
+    "TEST-GUIDE.md": 81, "PHONE-READY.md": 14, "BISECT-PROTOCOL.md": 80,
+    "STOCK-READY.md": 5, "PHOTO-INTAKE.md": 10,
+}
+EXPECTED_SAFE, EXPECTED_AMB = 188, 2
+
+# Remaining AMBIGUOUS lines: flash lines lacking a `≤ BOOT` gate within
+# ±3 lines (measured in TEST-GUIDE + BISECT-PROTOCOL + PHONE-READY:
+# none; STOCK-READY:10 and :36 remain ungated).
 AMBIG = {
-    ("TEST-GUIDE.md", 458), ("TEST-GUIDE.md", 462),
-    ("TEST-GUIDE.md", 465), ("TEST-GUIDE.md", 470),
-    ("TEST-GUIDE.md", 473), ("TEST-GUIDE.md", 478),
-    ("TEST-GUIDE.md", 284),
-    ("PHONE-READY.md", 31),
-    ("BISECT-PROTOCOL.md", 276), ("BISECT-PROTOCOL.md", 280),
-    ("BISECT-PROTOCOL.md", 324), ("BISECT-PROTOCOL.md", 327),
-    ("BISECT-PROTOCOL.md", 389), ("BISECT-PROTOCOL.md", 392),
-    ("BISECT-PROTOCOL.md", 439), ("BISECT-PROTOCOL.md", 442),
     ("STOCK-READY.md", 10), ("STOCK-READY.md", 36),
 }
 
@@ -86,26 +92,41 @@ def census():
     return per_file, hits
 
 
-def audit_tokens(total, per_file, safe, amb):
+def ungated_flash_lines():
+    """Flash lines (`heimdall flash --BOOT`) with no `≤ BOOT` within ±3."""
+    out = []
+    for f in SOURCES:
+        lines = (ROOT / f).read_text(errors="replace").splitlines()
+        for idx, l in enumerate(lines):
+            if "heimdall flash --BOOT" in l:
+                window = lines[max(0, idx - 3): idx + 4]
+                if not any("≤ BOOT" in w for w in window):
+                    out.append((f, idx + 1))
+    return sorted(out)
+
+
+def census_tokens(total, per_file, safe, amb):
     toks = [
         f"Census total: {total} lines",
         f"SAFE-CONSISTENT: {safe}",
         f"AMBIGUOUS: {amb}",
         "CONTRADICTION: 0",
-        "**NONE.** Coverage: all 173 censused lines",
+        f"**NONE.** Coverage: all {total} censused lines",
+    ]
+    toks += [f"{f}: {n} token lines" for f, n in per_file.items()]
+    toks += [f"{f}:{n}" for f, n in sorted(AMBIG)]
+    return toks
+
+
+def safety_tokens():
+    toks = [
+        "CONTRADICTION: 0",
         "`--BOOT` spelling variants: none",
         "executable device/flash commands: 0",
         "dd if=out/a71-winpe.img of=<host_pe_slice> bs=512 skip=1638434 count=1638332",
         "dd if=/workspace/pe.fat of=/dev/block/by-name/pe bs=512 count=1638332",
     ]
-    toks += [f"{f}: {n} token lines" for f, n in per_file.items()]
-    toks += PROHIBITION_TOKENS
-    toks += [f"{f}:{n}" for f, n in sorted(AMBIG)]
-    return toks
-
-
-def audit_fails(text, toks):
-    return [t for t in toks if t not in text]
+    return toks + PROHIBITION_TOKENS
 
 
 def main():
@@ -114,9 +135,11 @@ def main():
                     help="flip census-count token in tmp audit copy; must FAIL rc1")
     args = ap.parse_args()
 
-    if not AUDIT.is_file() or any(not (ROOT / f).is_file() for f in SOURCES):
-        missing = [f for f in SOURCES if not (ROOT / f).is_file()]
-        print(f"BLOCKED: audit={AUDIT.is_file()} missing={missing}", file=sys.stderr)
+    audits = [AUDIT, CENSUS_AUDIT]
+    if any(not p.is_file() for p in audits) or any(not (ROOT / f).is_file() for f in SOURCES):
+        missing = [p.name for p in audits if not p.is_file()] + \
+                  [f for f in SOURCES if not (ROOT / f).is_file()]
+        print(f"BLOCKED: missing={missing}", file=sys.stderr)
         return 2
     if ROOT.resolve() not in SCRATCH.resolve().parents:
         print(f"BLOCKED: scratch escapes project: {SCRATCH}", file=sys.stderr)
@@ -126,27 +149,29 @@ def main():
     total = len(hits)
     amb = sum(1 for h in hits if h in AMBIG)
     safe = total - amb
-    toks = audit_tokens(total, per_file, safe, amb)
-    audit_before = sha(AUDIT)
+    toks = census_tokens(total, per_file, safe, amb)
+    stoks = safety_tokens()
+    audits_before = {p: sha(p) for p in audits}
     sources_before = {f: sha(ROOT / f) for f in SOURCES}
 
     if args.seed:
         SCRATCH.mkdir(parents=True, exist_ok=True)
         try:
-            text = AUDIT.read_text(errors="replace")
+            text = CENSUS_AUDIT.read_text(errors="replace")
             needle = f"Census total: {total} lines"
             flipped = text.replace(needle, "Census total: 999 lines")
-            copy = SCRATCH / "SAFETY1-AUDIT-seed.md"
+            copy = SCRATCH / "SHAFIX30-AUDIT-seed.md"
             copy.write_text(flipped)
             print(f"seed copy: {copy} ({needle} -> Census total: 999 lines)")
             check("seed: census-count token flipped in tmp copy",
                   flipped != text and "Census total: 999 lines" in flipped
                   and needle not in flipped)
-            fails = audit_fails(flipped, toks)
+            fails = [t for t in toks if t not in flipped]
             check("seed: audit token asserts FAIL on flipped copy (expected)",
                   len(fails) > 0, f"missing={fails}")
             print(f"seed missing tokens (expected): {fails}")
-            check("seed: production audit untouched", sha(AUDIT) == audit_before)
+            check("seed: production audits untouched",
+                  all(sha(p) == audits_before[p] for p in audits))
             check("seed: sources untouched",
                   all(sha(ROOT / f) == sources_before[f] for f in SOURCES))
             print(f"RESULT {'FAIL' if fails else 'PASS'} (seed): "
@@ -159,15 +184,28 @@ def main():
             print(f"cleaned {SCRATCH} exists={SCRATCH.exists()}")
 
     a = AUDIT.read_text(errors="replace")
+    ca = CENSUS_AUDIT.read_text(errors="replace")
     check("SAFETY1-AUDIT.md present", AUDIT.is_file())
-    check("census: phone-ready 49 lines",
-          len((ROOT / "PHONE-READY.md").read_text(errors="replace").splitlines()) == 49)
+    check("SHAFIX30-AUDIT.md present (superseding census)", CENSUS_AUDIT.is_file())
+    check("census: phone-ready 52 lines",
+          len((ROOT / "PHONE-READY.md").read_text(errors="replace").splitlines()) == 52)
+    check("census total 190", total == EXPECTED_TOTAL, f"total={total}")
+    check("census per-file 81/14/80/5/10", per_file == EXPECTED_PER_FILE,
+          f"per_file={per_file}")
     for t in toks:
-        check(f"audit token {t!r}", t in a)
+        check(f"SHAFIX30 census token {t!r}", t in ca)
+    for t in stoks:
+        check(f"SAFETY1 token {t!r}", t in a)
     check("verdict counts sum to census total", safe + amb == total,
           f"safe={safe} amb={amb} total={total}")
-    check("expected verdict split 155/18/0", (safe, amb) == (155, 18),
+    check("expected verdict split 188/2/0", (safe, amb) == (EXPECTED_SAFE, EXPECTED_AMB),
           f"safe={safe} amb={amb}")
+    check("contradictions 0 asserted", "CONTRADICTION: 0" in a and "CONTRADICTION: 0" in ca)
+
+    # ±3 gate rule: remaining ungated flash lines == AMBIG (STOCK only).
+    ungated = ungated_flash_lines()
+    check("±3 ≤BOOT gate: ungated flash lines == STOCK-READY.md:10,36",
+          ungated == sorted(AMBIG), f"ungated={ungated}")
 
     # Source-level checks: flags and .lz4 images in heimdall flash commands.
     flags, imgs, bad = [], [], []
@@ -192,9 +230,15 @@ def main():
           "Gate: image size must be ≤ BOOT size else STOP — do not flash." in tg)
     check("source prohibition: lz4 unsupported",
           "Heimdall cannot send `.lz4` files directly — UNSUPPORTED direct" in st)
+    # dd ESP shorthand (SAFETY1 A-11) expanded by GUIDE26: shorthand absent.
+    check("dd shorthand absent (A-11 expanded)",
+          "`dd ... bs=512 skip=34 count=1638400`" not in tg)
+    check("dd ESP expanded form present",
+          "dd if=out/a71-winpe.img of=<host_esp_slice> bs=512 skip=34 count=1638400" in tg)
     check("sources untouched during harness",
           all(sha(ROOT / f) == sources_before[f] for f in SOURCES))
-    check("audit untouched during harness", sha(AUDIT) == audit_before)
+    check("audits untouched during harness",
+          all(sha(p) == audits_before[p] for p in audits))
     print(f"RESULT {'PASS' if not FAILS else 'FAIL'}: "
           f"{len(FAILS)} failure(s), {CHECKS} checks")
     return 0 if not FAILS else 1

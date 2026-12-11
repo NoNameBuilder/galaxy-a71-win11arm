@@ -144,19 +144,22 @@ def main():
             _, t71, a71 = parse(A71_PATCH)
             s71 = [ln for ln in a71 if "SUBSYS_SEC07150" in ln]
             check(len(t71) == 4 and len(s71) == 5, f"a71 patch 4 INFs/5 SEC lines (got {len(t71)}/{len(s71)})")
-        # historical full-set manifest tokens, if present (not required post-cleanup)
+        # live full-set manifest tokens, if present (not required post-cleanup)
+        # SHAFIX3: live manifest refreshed by AUDINT (audio -> 12/19) then
+        # MCFGINT (mcfg -> 13/20), superseding AMSSRECOVER-era historical
+        # 10/17 (4-patch). Amss patches[] entry below retained in refresh.
         manifest = ROOT / "out/driver-manifest.json"
         if manifest.is_file():
             import json
             d = json.loads(manifest.read_text(encoding="utf-8"))
             summ = d.get("summary", {})
-            check(summ.get("patched_inf_count") == 10 and summ.get("sec07150_subsys_lines") == 17,
-                  f"historical manifest 10 patched INFs/17 SEC lines: {summ.get('patched_inf_count')}/{summ.get('sec07150_subsys_lines')}")
+            check(summ.get("patched_inf_count") == 13 and summ.get("sec07150_subsys_lines") == 20,
+                  f"live manifest 13 patched INFs/20 SEC lines (supersedes historical 10/17): {summ.get('patched_inf_count')}/{summ.get('sec07150_subsys_lines')}")
             amss = [p for p in d.get("patches", []) if p.get("file") == "patches/moorea-amss-subsys.patch"]
             check(len(amss) == 1 and amss[0].get("sha256") == EXPECTED_SHA256 and amss[0].get("targets") == [TARGET],
                   "manifest amss entry sha256+targets match recovered patch")
         else:
-            print("SKIP historical manifest check (out/driver-manifest.json absent)")
+            print("SKIP live manifest check (out/driver-manifest.json absent)")
         # stage-drivers order + mandatory patch presence in PATCHES list
         sd = (ROOT / "scripts/stage-drivers.py").read_text(encoding="utf-8")
         block = sd[sd.find("PATCHES = ["):sd.find("]", sd.find("PATCHES = ["))]
