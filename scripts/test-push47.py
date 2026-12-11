@@ -141,7 +141,9 @@ def main():
           f"{len(diff)} files" + (f" extra={sorted(diff - set(EXPECTED_DIFF))} missing={sorted(set(EXPECTED_DIFF) - diff)}"
                                     if diff != set(EXPECTED_DIFF) else ""))
 
-    tree = head_tree
+    # Exclusions held at push time: check COMMIT tree (HEAD tree now
+    # legitimately carries later-pushed lane files, SHAFIX5/6/7/8/9/10/11/11F/12/13/14/15/16/17/18).
+    tree = commit_tree
     if seed:
         tree = tree | {seed}
         print(f"SEED {seed} injected into checked tree (assert-expected-absent)")
