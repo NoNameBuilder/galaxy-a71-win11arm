@@ -9,7 +9,12 @@ to an output staging dir, applies the three A71 patches in patches/ plus,
 after moorea-pil-pgm.patch, the PIL-ext patch
 (patches/moorea-pil-ext-subsys.patch by default; --extra-patch overrides
 its path) when that file is present -- if absent the patch is skipped with
-a warning and the manifest records pil_ext_patch: PENDING (no crash), and
+a warning and the manifest records pil_ext_patch: PENDING (no crash).
+After the PIL-ext slot, the audio SUBSYS patch
+(patches/audio-subsys-fix.patch, step 5) is applied the same way --
+absent skips with aud_patch: PENDING. After the audio slot, the
+mcfg SUBSYS patch (patches/mcfg-subsys-fix.patch, step 6) is applied
+the same way -- absent skips with mcfg_patch: PENDING. Staging then
 emits a JSON manifest of every .inf (path/size/sha256, UTF-16LE-decoded
 Models HWIDs + SUBSYS lines, patched flag, patched_by patch list) plus a
 target-device checklist mapping DSDT _HID QCOMxxxx values
@@ -55,6 +60,12 @@ PATCHES = [
 # Applied after PATCHES[2]; graceful PENDING skip when absent (AQ lane owns
 # the patch file -- this lane only integrates its application).
 PIL_EXT_PATCH = "patches/moorea-pil-ext-subsys.patch"
+# Step 5, applied after the PIL-ext slot; same graceful PENDING skip when
+# absent (AUDWIN lane owns the patch file).
+AUD_PATCH = "patches/audio-subsys-fix.patch"
+# Step 6, applied after the audio slot; same graceful PENDING skip when
+# absent (MCFG lane owns the patch file).
+MCFG_PATCH = "patches/mcfg-subsys-fix.patch"
 DEFAULT_SRC = "tmp/phase-drivers2/moorea-pristine"
 DEFAULT_OUT = "tmp/phase-drivers2/staging"
 GAP_HIDS = ("QCOM1409", "QCOM24A5", "QCOM2466")
@@ -488,6 +499,24 @@ def cmd_stage(src, out, manifest_path, dsdt_path, extra_patches=None):
             continue
         record(apply_patch(out, cand_path))
         pil_ext_patch = "APPLIED"
+    # Step 5: audio SUBSYS patch after pil-ext; graceful PENDING skip
+    # like the pil-ext slot above (preceding PATCHES stay mandatory).
+    aud_patch = "PENDING"
+    aud_path = ROOT / AUD_PATCH
+    if not aud_path.is_file():
+        print(f"WARNING: audio patch missing, skipping (aud_patch: PENDING): {AUD_PATCH}")
+    else:
+        record(apply_patch(out, aud_path))
+        aud_patch = "APPLIED"
+    # Step 6: mcfg SUBSYS patch after audio; graceful PENDING skip
+    # like the pil-ext/audio slots above (preceding PATCHES stay mandatory).
+    mcfg_patch = "PENDING"
+    mcfg_path = ROOT / MCFG_PATCH
+    if not mcfg_path.is_file():
+        print(f"WARNING: mcfg patch missing, skipping (mcfg_patch: PENDING): {MCFG_PATCH}")
+    else:
+        record(apply_patch(out, mcfg_path))
+        mcfg_patch = "APPLIED"
     infs = []
     gap_line_counts = {hid[4:]: 0 for hid in GAP_HIDS}
     for p in scan_infs(out):
@@ -523,6 +552,8 @@ def cmd_stage(src, out, manifest_path, dsdt_path, extra_patches=None):
     summary = {
         "inf_total": len(infs),
         "pil_ext_patch": pil_ext_patch,
+        "aud_patch": aud_patch,
+        "mcfg_patch": mcfg_patch,
         "patched_inf_count": sum(e["patched"] for e in infs),
         "sec07150_subsys_lines": sum(
             1 for e in infs for ln in e["subsys_lines"] if "SEC07150" in ln),
@@ -544,6 +575,8 @@ def cmd_stage(src, out, manifest_path, dsdt_path, extra_patches=None):
                  "rule": "perfect2 if exists else merged (or --dsdt)"},
         "patches": patches_done,
         "pil_ext_patch": pil_ext_patch,
+        "aud_patch": aud_patch,
+        "mcfg_patch": mcfg_patch,
         "summary": summary,
         "infs": infs,
         "patched_by_note": "per-INF patched_by lists patch files that changed it",
