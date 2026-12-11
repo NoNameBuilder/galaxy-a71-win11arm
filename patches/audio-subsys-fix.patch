@@ -1,0 +1,20 @@
+--- a/Extensions/Audio/ACDB/qcacsp7150.inf
++++ b/Extensions/Audio/ACDB/qcacsp7150.inf
+@@ -59,6 +59,7 @@ workspaceFile_qsp.qwsp = 1
+ ; ones on XP and later.
+ [Extensions.NTARM64.10.0...16299]
+ %ACSP.DeviceDesc% = Extension_Device_CLS, ADSP\VEN_QCOM&DEV_1424&SUBSYS_CLS07150   ; This is the parent INF that we get installed with
++%ACSP.DeviceDesc% = Extension_Device_CLS, ADSP\VEN_QCOM&DEV_1424&SUBSYS_SEC07150
+ %ACSP.DeviceDesc% = Extension_Device_QSP, ADSP\VEN_QCOM&DEV_1424&SUBSYS_QSIP7150   ; This is the parent INF that we get installed with
+ 
+ [Extension_Device_CLS.HW]
+--- a/Extensions/Audio/AudMiniport/qcaudminiport_Extension7150.inf
++++ b/Extensions/Audio/AudMiniport/qcaudminiport_Extension7150.inf
+@@ -21,6 +21,7 @@ CatalogFile = qcaudminiportCLS_Extension7150.cat
+ 
+ [Extension_Device.NTARM64]
+ %DeviceDesc% = Extension_Device_CLS_Inst, AUDD\VEN_QCOM&DEV_142C&SUBSYS_CLS07150
++%DeviceDesc% = Extension_Device_CLS_Inst, AUDD\VEN_QCOM&DEV_142C&SUBSYS_SEC07150
+ %DeviceDesc% = Extension_Device_CLS_Inst, AUDD\VEN_QCOM&DEV_142C&SUBSYS_CLSA7150
+ %DeviceDesc% = Extension_Device_QSP_Inst, AUDD\VEN_QCOM&DEV_142C&SUBSYS_QSIP7150
+ 
