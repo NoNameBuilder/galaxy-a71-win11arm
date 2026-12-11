@@ -502,7 +502,11 @@ mode):
 ```bash
 heimdall detect
 heimdall print-pit > tmp/phase-flash-pit.txt
+python3 scripts/pit-parse.py tmp/phase-flash-pit.txt
 ```
+
+Parser is entry-aware: multi-entry output, BOOT one entry among many.
+Gate: image size must be ≤ BOOT size else STOP — do not flash.
 
 Send that file back. It is read-only: it changes nothing on the phone.
 
