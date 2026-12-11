@@ -677,11 +677,15 @@ def default_dts(root):
 
 def default_stock_dts(root):
     """Stock (downstream) DT files for 5e preference (v7), auto-located
-    when present. Only the SoC + USB files: they carry the stock glue/dwc3
-    hierarchy the mainline USB node models. Absent at runtime => no stock
-    preference, mainline tags/set apply unchanged."""
+    when present. SoC + USB + camera files: they carry the stock
+    glue/dwc3 hierarchy the mainline USB node models and the stock
+    camera nodes (CPAS at 0xAC40000 SPI459, CCI0/1) mainline lacks
+    (CAMP-AUDIT; sdmmagpie.dtsi's #include of the camera file is not
+    followed by the parser, so it must be listed explicitly). Absent
+    at runtime => no stock preference, mainline tags/set apply."""
     qcom = Path("/home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/qcom")
-    cands = [qcom / "sdmmagpie.dtsi", qcom / "sdmmagpie-usb.dtsi"]
+    cands = [qcom / "sdmmagpie.dtsi", qcom / "sdmmagpie-usb.dtsi",
+             qcom / "sdmmagpie-camera.dtsi"]
     return [str(p) for p in cands if p.exists()]
 
 
@@ -692,8 +696,9 @@ def main(argv=None):
                     help="DTS/DTSI file or dir; repeatable (default: auto-located mainline + overlay r07)")
     ap.add_argument("--stock-dts", action="append", metavar="PATH|DIR|off",
                     help="Stock DTS/DTSI file or dir for 5e completeness preference; repeatable "
-                         "(default: auto-located sdmmagpie.dtsi + sdmmagpie-usb.dtsi in the "
-                         "linux-android tree if present; '--stock-dts off' disables the auto-default)")
+                         "(default: auto-located sdmmagpie.dtsi + sdmmagpie-usb.dtsi + "
+                         "sdmmagpie-camera.dtsi in the linux-android tree if present; "
+                         "'--stock-dts off' disables the auto-default)")
     ap.add_argument("--patch", help="Moorea SUBSYS patch (default: <root>/patches/moorea-a71-subsys.patch)")
     ap.add_argument("--moorea", metavar="DIR",
                     help="Silicium-ACPI Moorea dir (default: <root>/tmp/phase-acpi-check/Silicium-ACPI/Silicon/Qualcomm/Moorea if present)")
@@ -779,7 +784,7 @@ def main(argv=None):
         emit("FAIL", "iasl", "iasl not found on PATH; install acpica-tools (no result is trustworthy without it)")
     else:
         with tempfile.TemporaryDirectory() as td:
-            r = subprocess.run([iasl, "-p", td + "/DSDT", str(dsl_path)],
+            r = subprocess.run([iasl, "-vw", "6035", "-p", td + "/DSDT", str(dsl_path)],
                                capture_output=True, text=True, timeout=300)
             out = r.stdout + r.stderr
         m = re.search(r"Compilation successful\.?\s*(\d+) Errors?, (\d+) Warnings?, (\d+) Remarks?", out)
@@ -1041,6 +1046,14 @@ def main(argv=None):
     #     union is unchanged. No device/IRQ numeral is special-cased.
     #     ponytail: stem pairing is first-token only; upgrade to exact
     #     reg-name==interrupt-name pairing if a node mis-pairs.
+    #     Primary-window matching (CHECKFIX, CAMP-AUDIT spec step 2):
+    #     a matched DT node counts only if one DSL base equals its
+    #     first reg entry (unit-address fallback). Stock cam_vfe0/1
+    #     share 0xAC42000 as a SECOND reg entry (cam_camnoc), so an
+    #     any-reg pool drags their SPIs 465/467 into CAMP's expected
+    #     set; primary filtering keeps CPAS (first 0xAC40000) + the
+    #     CCI nodes only. Fallback: a device whose pool would empty
+    #     keeps the any-reg pool (no new SKIP/FAIL there).
     def _prop_names(body, prop):
         mm = re.search(rf"\b{prop}\s*=\s*((?:\"[^\"]*\"\s*,?\s*)+);", body, re.S)
         return re.findall(r'"([^"]*)"', mm.group(1)) if mm else []
@@ -1088,6 +1101,17 @@ def main(argv=None):
                     exp.setdefault(acpi, n)
         return exp
 
+    def primary_addr(n):
+        regs = _reg_ranges(n["body"])
+        if regs:
+            return regs[0][0]
+        return parse_int(n.get("unit") or "")
+
+    def primary_filter(pool, bases):
+        filt = [n for n in pool
+                if primary_addr(n) is None or primary_addr(n) in bases]
+        return filt or pool  # fallback: keep any-reg pool if filter empties it
+
     stock_by_addr = {}
     for n in stock_nodes:
         for b in n["bases"]:
@@ -1110,6 +1134,8 @@ def main(argv=None):
             for n in stock_by_addr.get(b, []):
                 if n not in stock_matched:
                     stock_matched.append(n)
+        matched = primary_filter(matched, bases)
+        stock_matched = primary_filter(stock_matched, bases)
         if not matched and not stock_matched:
             emit("WARN", "irq-complete",
                  f"SKIP {dev['path']} ACPI={actual_nums}: MMIO {[hex(b) for b in bases]} matches no DT node base; completeness unverified source-set=none")
