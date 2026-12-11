@@ -10,7 +10,8 @@ FD12BUILD/STATUS9/GUIDE35-snapshot tokens, L1-L5 chain tokens
 (335784 token, L4 PRESENT-BUILD token, L5 token as found), plus live rechecks
 (feeds listdir count 2 + symlink lexists/readlink, HEAD via expected, board sha,
 GenFw/GenFds via expected path, L4 r09rev present in out/ listdir + stat+sha,
-L5 no fd12-named out file in boot12-fd12 listdir, git tag list).
+L5 fd12 present in out/ listdir + stat+sha (FD12BUILD-AUDIT.md live token;
+snapshot ABSENT-PASS token unchanged), git tag list).
 --seed flips L5 token as found in a tmp copy (must FAIL rc1); production audit
 untouched (sha256 before/after), seed copy removed.
 Exit: 0 PASS, 1 FAIL, 2 BLOCKED.
@@ -206,10 +207,21 @@ def live_checks(chk):
                 f"live L4 r09rev sha 10cd638f token ({sha!r})")
         except Exception as e:
             chk(False, f"live L4 r09rev sha ({e})")
-    chk(not any("fd12" in n.lower() for n in out_names),
-        "live L5 no fd12-named out file in boot12-fd12 img listdir (L5 token as found)")
-    chk(not os.path.lexists(ROOT / "FD12BUILD-AUDIT.md"),
-        "live L5 FD12BUILD-AUDIT.md ABSENT snapshot-or-absent (pending)")
+    fd12 = ROOT / "out" / "Mu-a71-boot12-fd12.img"
+    chk(fd12.exists() and fd12.stat().st_size == 1564672
+        and hashlib.sha256(fd12.read_bytes()).hexdigest()
+        == "5b82dc2045243305b93114e22672c43c219dbe6ab7360e84c913698d8ae5db15",
+        "live L5 fd12 PRESENT 1564672B sha 5b82dc20 (FD12BUILD-AUDIT.md live token)")
+    chk(any("fd12" in n.lower() for n in out_names),
+        "live L5 fd12-named out file in boot12-fd12 img listdir")
+    fd12audit = ROOT / "FD12BUILD-AUDIT.md"
+    chk(fd12audit.exists(),
+        "live L5 FD12BUILD-AUDIT.md PRESENT (was ABSENT snapshot-or-absent pending)")
+    if fd12audit.exists():
+        at = fd12audit.read_text(errors="replace")
+        chk("853c87cef17bca3aaec0e9a65b028354bd2b01f6b0e0317eceda807fa8bb9dd7" in at
+            and "descriptor count 89" in at,
+            "live L5 FD12BUILD FD sha 853c87ce + descriptor count 89 token")
     if BOARD.exists():
         b = BOARD.read_bytes()
         chk(hashlib.sha256(b).hexdigest() ==
