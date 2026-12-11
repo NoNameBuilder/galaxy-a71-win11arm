@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """VERIFY2 harness (stdlib only): stage-drivers --verify full loop.
 
-Asserts live sha 070ccd46..., all-three allowlist tokens, real vendor
+Asserts live sha 7b45ef9c..., all-three allowlist tokens, real vendor
 --verify PASS 109 + EXTRA-IGNORED fingertips (uke_ufs README-only, no
 INF), validate.py drivers-present PASS / iso FAIL sole, fixture with
 tas+fingertips+uke stubs PASS all EXTRA-IGNORED, unknown-extra FAIL,
@@ -21,7 +21,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / "tmp" / "phase-verify2" / "test"
 LIVE = ROOT / "scripts" / "stage-drivers.py"
-POST_SHA = "070ccd46f3af7bd1695320f2f11d23d7493fad68747a72ad298c2365cd54949d"
+# ponytail: HEAD-blob pin; bump when stage-drivers.py lands a new blob
+POST_SHA = "7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39"
 FAILS = []
 
 QCOM_INF = ("; fixture QCOM\n[Version]\nSignature=\"$Windows NT$\"\n"
@@ -142,7 +143,7 @@ def main():
         print(f"INFO verify2 work={WORK}")
         live_sha0 = sha(LIVE)
         text = LIVE.read_text(encoding="utf-8")
-        check("live-sha-070ccd46", live_sha0 == POST_SHA, f"{live_sha0[:16]}...")
+        check("live-sha-7b45ef9c", live_sha0 == POST_SHA, f"{live_sha0[:16]}...")
         check("live-tokens", all(t in text for t in (
             "HWID_RE", "--verify", "cmd_verify", "EXTRA", "EXTRA-IGNORED",
             PRINT_LINE, REL_TAS, REL_TOUCH, REL_UKE, "UKESTAGE")),

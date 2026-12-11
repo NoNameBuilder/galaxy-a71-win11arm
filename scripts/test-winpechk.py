@@ -9,9 +9,10 @@ member is read for its hash). Tokens recorded absent at media level
 (bootmgfw.efi, winload.efi) are NEGATIVE asserts: PASS means correctly
 absent. If no live zip is found, NEGATIVE asserts record that absence.
 Builder static asserts: scripts/make-winpe-image.py hard-requires
-bootmgfw.efi+BCD+boot.wim, synthesizes only BOOTAA64.EFI from bootmgfw,
-never reverse-synthesizes bootmgfw from bootaa64, and does not require
-media-level winload.efi (winload lives inside boot.wim).
+bootmgfw.efi+BCD+boot.wim, synthesizes BOOTAA64.EFI from bootmgfw and
+(reverse, landed) bootmgfw.efi from BOOTAA64.EFI when the tree lacks
+bootmgfw, and does not require media-level winload.efi (winload lives
+inside boot.wim).
 Seed: tiny tmp zip mirroring live tokens passes inventory; same zip with
 sources/boot.wim member removed must FAIL inventory (SEED-DETECTED).
 Scratch: tmp/phase-winpechk/test, removed by this harness at exit.
@@ -149,8 +150,10 @@ def builder_static_checks():
     check("builder-required-no-winload", "winload" not in req_line, req_line.strip())
     check("builder-synth-bootaa64-from-bootmgfw",
           "shutil.copy2(bootmgfw, dest)" in t and "BOOTAA64.EFI" in t)
-    check("builder-no-reverse-synth-bootmgfw",
-          "copy2(boot_aa64" not in t and "copy2(boot_aa64," not in t.replace(" ", ""))
+    # ponytail: builder now reverse-synthesizes bootmgfw from BOOTAA64.EFI
+    check("builder-reverse-synth-bootmgfw-from-bootaa64",
+          "bootmgfw is None and boot_aa64 is not None" in t
+          and "shutil.copy2(boot_aa64, dest)" in t)
 
 
 def live_checks(cands):

@@ -3,7 +3,7 @@
 
 Mode: EDIT case — OUTCOME3 added dedicated R25 r11rev row (none existed).
 Asserts: r11rev img token, cacbb7ad sha prefix/full, single R25 row,
-DECISION-ROWS 25 count, B1-photo-sequence + SPLITSPEC order wording,
+DECISION-ROWS 26 count, B1-photo-sequence + SPLITSPEC order wording,
 oversize-flag gate style on R25 line, R11FD2 snapshot row, live img size.
 --seed flips sha prefix cacbb7ad->0acbb7ad in tmp copy (must FAIL rc1).
 """
@@ -31,7 +31,7 @@ TOKENS = [
     "oversize-flag `out/Mu-a71-boot-r11rev.img`",
     "R11FD2-AUDIT.md` (sibling) | PRESENT",
     "001cf95b",
-    "DECISION-ROWS: 25",
+    "DECISION-ROWS: 26",
     "Delta 2026-12-12 (OUTCOME3)",
 ]
 
@@ -48,8 +48,8 @@ def check(text, label):
         req(tok in text, f"{label}: token {tok[:70]!r} present")
     req(len(re.findall(r"\| R25 \|", text)) == 1, f"{label}: R25 row single")
     m = re.search(r"DECISION-ROWS: (\d+)", text)
-    req(m is not None and len(re.findall(r"\| R\d\d \|", text)) == int(m.group(1)) == 25,
-        f"{label}: DECISION-ROWS 25 == R-row count")
+    req(m is not None and len(re.findall(r"\| R\d\d \|", text)) == int(m.group(1)) == 26,
+        f"{label}: DECISION-ROWS 26 == R-row count")
     r25 = [ln for ln in text.splitlines() if ln.startswith("| R25 |")]
     req(len(r25) == 1 and "cacbb7ad…0aab4b" in r25[0] and "oversize-flag" in r25[0]
         and "1564672 B (>1533952 B, fit NOT claimed)" in r25[0],
