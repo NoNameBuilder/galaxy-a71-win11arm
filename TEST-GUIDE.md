@@ -148,44 +148,134 @@ not repeatedly flash the same FD9 image.
 > replace the physical `userdata` shrink below, and the whole-disk
 > builder image must **never** be `fastboot flash`ed over the phone;
 > on device you push the *contents* of the WinPE tree into the new
-> `pe` partition.
+> `pe` partition. Whole-image `dd` of `out/a71-winpe.img` to any
+> device block is **prohibited** (it would stamp a foreign
+> PMBR+GPT+ESP at offset 0) — only the exact `pe` partition slice
+> (§5B in `WINPEDEPLOY-AUDIT.md`, step 5 below) may be `dd`ed.
+> The shrink is the exact `pe` slot, 838825984 B (≈800 MiB), not
+> 4 GiB (step 4 below).
 
 1. Finish Step 1 first and confirm UEFI boots. Do not attempt this step
    until Step 1 works.
 2. Download the Driverless WinPE zip (the recommended source in the
    Silicium Guides page `General/OS/Windows-PE/README.md`):
    https://drive.google.com/drive/folders/1-k4LwTuVw48e3Es_CIKPNf68CA9HXYRb
-   Extract it. Verify the tree contains `efi/microsoft/boot/bootmgfw.efi`,
-   `efi/microsoft/boot/bcd`, `sources/boot.wim` (exact contents of the
-   zip are UNKNOWN until downloaded — `WINPE-AUDIT.md` UNKNOWN rows).
-3. Build the host-side carrier image with a size that fits the **real**
-   tree (the 64 MiB default only fits the audit's test fixture):
+   Extract it. Verify the tree contains `efi/microsoft/boot/bcd`,
+   `sources/boot.wim`, and `efi/boot/bootaa64.efi`. The zip tree
+   itself has **no** `efi/microsoft/boot/bootmgfw.efi` — the live
+   builder synthesises it inside the built image (step 3), so for a
+   direct contents-push of the extracted tree you must copy it in
+   yourself (step 5).
+3. Build the host-side carrier image with the proven params for this
+   **real** tree (`WINPEDEPLOY-AUDIT.md` §5.0 / `WINPEBUILD-AUDIT.md`
+   §2 — do not rely on builder defaults, which silently rescale both
+   slots for any other `--size-mib`):
 
    ```bash
-   python3 scripts/make-winpe-image.py --pe-dir <extracted> --out out/a71-winpe.img --size-mib <N> --fd out/SILICIUM_UEFI-windows8.fd
+   python3 scripts/make-winpe-image.py --pe-dir <extracted> --out out/a71-winpe.img --size-mib 1600 --esp-mib 800 --fd out/SILICIUM_UEFI-windows8.fd
    ```
 
-   This produces `out/a71-winpe.img` with the tree on both an ESP slice
-   and a `pe` slice (guide Method-2 layout). It is a carrier/proof —
-   you do not flash it; in step 5 you push the tree contents.
+   Built+verified artifact: `out/a71-winpe.img` 1677721600 B
+   (1600 MiB), sha256
+   `b4147c3cbcd5e5c1099f14823a85ca30ff80771f41951b1df29c448302ff99e7`
+   (`WINPEBUILD-AUDIT.md` §4). Layout: ESP 800 MiB exact
+   (838860800 B, LBA 34–1638433, byte offset 17408) and `pe`
+   838825984 B (799.967 MiB, LBA 1638434–3276765, byte offset
+   838878208). This produces the image with the tree on both slices
+   (guide Method-2 layout). It is a carrier/proof — you do not flash
+   it whole; in step 5 you push the tree contents (or `dd` the `pe`
+   slice only).
 4. In a custom recovery with `adb` (this step needs a recovery that
    provides `adb` and lets you push `parted`/`gdisk` — the stock
    recovery cannot do this): push `parted` and `gdisk` into
    `/workspace`, run `parted /dev/block/by-name/sda`, note the
-   `userdata` partition number/start/end from `print`, delete it
-   (`rm <Number>`), recreate `userdata` smaller, then
-   `mkpart pe fat32 <End - 4GB> <End>`, `quit`. Format the recreated
-   `userdata` as ext4 and `pe` as FAT32 with `mkfs.fat -F32 -s1`.
-   (**MUST-VERIFY ON DEVICE** — exact device path/numbering per
-   `WINPE-AUDIT.md` steps 3–4.)
-5. Mount the new partition and push the tree **contents** (not the
-   folder) so `efi/`, `sources/`, `boot/` sit at the `pe` root:
+   `userdata` partition number/start/end from `print` (twice, before
+   any `rm`) — number `<N>`, start `U0s`, end `U0e` are **UNKNOWN**
+   until that `print`. Shrink `userdata` by the exact `pe` slot:
+   1638332 sectors = 838825984 B (≈800 MiB, 799.967 MiB), **not**
+   4 GiB. Sector-exact (`WINPEDEPLOY-AUDIT.md` §5.1; GPT tail
+   caveat: `<U0e>` must mean the old `userdata` end = last usable
+   LBA, disk-end−34, **not** disk end — `pe` end past `U0e`
+   overlaps the 34-sector backup GPT header; let `parted` itself
+   rewrite primary+backup GPT on `quit`, never hand-`dd` GPT
+   sectors):
+
+   ```text
+   parted /dev/block/by-name/sda
+   print                                  ; confirm N, U0s, U0e twice
+   rm <N>                                 ; deletes old userdata (erase)
+   mkpart userdata ext4 <U0s> <U0e-1638332>
+   mkpart pe fat32 <U0e-1638331> <U0e>    ; 1638332 sectors exactly
+   print                                  ; VERIFY pe = 1638332s / 838825984B, end <= U0e, backup header intact
+   quit                                   ; parted writes primary+backup GPT
+   ```
+
+   If this recovery build forces 1 MiB alignment, the
+   alignment-safe allocation is 1638400 sectors (800 MiB exact,
+   +68 sectors): `userdata` end `<U0e-1638400>`, `pe` start
+   `<U0e-1638399>` — verify the printed `pe` size either way
+   (1638332 sectors puts `pe` at 1980 mod 2048, not 1 MiB-aligned).
+   Format (guide tokens; `<N>` UNKNOWN until `print`, and whether
+   `/dev/block/by-name/pe` / `/dev/block/sda<N+1>` aliases both
+   exist in the recovery build is **MUST-VERIFY ON DEVICE**):
 
    ```bash
+   mke2fs -t ext4 /dev/block/sda<N>
+   mkfs.fat -F32 -s1 /dev/block/sda<N+1>   # push method only; skip for slice-dd (step 5)
+   ```
+5. Deploy by **contents-push** (primary). First ensure the pushed
+   tree carries `bootmgfw.efi` (`WINPEDEPLOY-AUDIT.md` M6): if
+   pushing the extracted zip tree directly, copy it in —
+
+   ```bash
+   cp <extracted>/efi/boot/bootaa64.efi <extracted>/efi/microsoft/boot/bootmgfw.efi
+   ```
+
+   (the builder's synthesis of this file happens only inside the
+   built image, so a literal push of `<extracted>` would lose it;
+   the `pe`-root `EFI/BOOT/BOOTAA64.EFI` fallback path exists either
+   way). Then mount and push the tree **contents** (not the folder)
+   so `efi/`, `sources/`, `boot/` sit at the `pe` root:
+
+   ```bash
+   mount /dev/block/by-name/pe /mnt/pe
    adb push <extracted>/. /mnt/pe/
    ```
 
-   Verify with a directory listing on device.
+   Verify with a directory listing on device (`efi/`, `sources/`,
+   `boot/` at the `pe` root).
+
+   Equivalent alternative — `dd` the `pe` **slice only** (never the
+   whole image; offsets/LBAs from `WINPEDEPLOY-AUDIT.md` §1/§5.2B).
+   On the host, extract the slice (or the tree via `mcopy`):
+
+   ```bash
+   dd if=out/a71-winpe.img of=<host_pe_slice> bs=512 skip=1638434 count=1638332
+   MTOOLS_SKIP_CHECK=1 mcopy -s -i out/a71-winpe.img@@838878208 '::/' <host_pe_tree>/
+   ```
+
+   (`<host_pe_tree>` then feeds the `adb push` above.) On device,
+   with `pe` **not** mounted for the `dd`:
+
+   ```bash
+   adb push <host_pe_slice> /workspace/pe.fat
+   dd if=/workspace/pe.fat of=/dev/block/by-name/pe bs=512 count=1638332
+   ```
+
+   Dest `/dev/block/by-name/pe` is the guide mount token; the
+   alternate `/dev/block/sda<N+1>` (`<N>` UNKNOWN until `print`)
+   may be used only if `print`/recovery shows that is the `pe`
+   device. If this method is used, skip the `mkfs.fat` on `pe`
+   above — the slice is already FAT32.
+
+   ESP slice — **dest UNKNOWN, skip if unknown, do not invent one.**
+   The host extraction exists (`dd if=out/a71-winpe.img
+   of=<host_esp_slice> bs=512 skip=34 count=1638400`, byte offset
+   17408; `mcopy -i out/a71-winpe.img@@17408`), but Step 2 creates
+   no ESP partition and names no ESP block device, and no PIT dump
+   exists — do not deploy the ESP slice anywhere until a real
+   PIT/`print` assigns it a dest. Whole-image `dd` and
+   `fastboot flash out/a71-winpe.img` remain prohibited.
 6. Reboot into UEFI again (`fastboot boot out/Mu-a71-boot.img`) and
    boot Windows PE: either BDS enumerates the ESP
    `\EFI\Microsoft\Boot\bootmgfw.efi`, or the `pe` partition's
@@ -270,6 +360,10 @@ used:
 - `FD8-REPORT.md` — FD8 firmware build (`out/SILICIUM_UEFI-windows8.fd`).
 - `WINPE-AUDIT.md` — WinPE partition/ESP builder, Silicium Guides
   evidence rows, UNKNOWN list, and the exact user steps Step 2 follows.
+- `WINPEBUILD-AUDIT.md` / `WINPEDEPLOY-AUDIT.md` — built+verified
+  `out/a71-winpe.img` (1677721600 B, sha256 above) and the corrected
+  Step 2 deploy spec (exact 838825984 B `pe` slot, contents-push,
+  whole-image `dd` prohibited, ESP dest UNKNOWN).
 - `scripts/pack-bootimg.py`, `scripts/make-winpe-image.py`,
   `scripts/make-production-image.py` — the three host tools named above.
 - `README.md`, `INVENTORY.md` — project status and exact-variant notes.
@@ -279,6 +373,8 @@ used:
 This section consolidates later host-only audits. It **adds to** the
 steps above; it does not replace them. Where an audit supersedes an
 older note, the older row above says so.
+
+Full flash+photo bisect order: BISECT-PROTOCOL.md
 
 ### 1. ASSERT photo step — do this first on a hang
 
@@ -365,9 +461,12 @@ Send that file back. It is read-only: it changes nothing on the phone.
 - **WinPE zip.** The local `~/Downloads/winpe_desktop_NODRIVERS.zip`
   is usable after one manual copy in the extracted tree
   (`WINPECHK-AUDIT.md`): `cp <extracted>/efi/boot/bootaa64.efi
-  <extracted>/efi/microsoft/boot/bootmgfw.efi` — the builder does not
-  do this copy itself. No re-download needed if the local file is
-  intact (Step 2 above).
+  <extracted>/efi/microsoft/boot/bootmgfw.efi`. Corrected
+  (`WINPEDEPLOY-AUDIT.md` M6): the live builder **does** synthesise
+  `bootmgfw.efi` itself inside the built image — the manual copy is
+  needed only when pushing the extracted zip tree directly (Step 2
+  step 5); pushing/`dd`ing the builder `pe` slice needs no copy.
+  No re-download needed if the local file is intact (Step 2 above).
 - **Optional host package:** `sudo pacman -S ntfs-3g` (needed later by
   the production image builder's NTFS finish; not needed for Steps
   1–2).
@@ -399,7 +498,7 @@ signing section before expecting either driver to load.
 |---|---|
 | `out/Mu-a71-boot10.img` (FD10) | 1533952 B, sha256 `ccc3478ce91fc487e284852c04f9644d55fd15ec1e891eeef306ece3a2abc032` — device-flashed; hangs at the DxeCore Length ASSERT above (`FD10-REPORT.md`) |
 | `out/Mu-a71-boot11.img` (FD11) | 1564672 B, sha256 `592331d97f6d4a1786841ba22e7d51cbd58614f8b2250d2ad0594d2db8e94c17`; FD `out/SILICIUM_UEFI-windows11.fd` 3145728 B, sha256 `5989059b2c50f770c6deff5f02b091fe588cfa177bc0598f67d9c99425250da1` — artifact ready only, **NOT a fix**, same ASSERT expected (`BOOT11-AUDIT.md`) |
-| WinPE image | No `WINPEBUILD-AUDIT.md` at this snapshot; per `WINPECHK-AUDIT.md` the local zip is usable-with-manual-synthesis (one-file copy in §3 above) and the real-tree builder run passed rc 0. Current host `out/a71-winpe.img` is 1677721600 B (1600 MiB; the 64 MiB default fits only the audit fixture) |
+| WinPE image | Built+verified (`WINPEBUILD-AUDIT.md` §4): `out/a71-winpe.img` 1677721600 B (1600 MiB), sha256 `b4147c3cbcd5e5c1099f14823a85ca30ff80771f41951b1df29c448302ff99e7`; ESP 838860800 B + `pe` 838825984 B (≈800 MiB) — deploy per Step 2 steps 4–5 as corrected by `WINPEDEPLOY-AUDIT.md` (exact 838825984 B shrink, contents-push, ESP dest UNKNOWN) |
 | ACPI validator (merged8) | `python3 scripts/check-acpi.py acpi/merged8/a71-merged8.dsl` → exit 0, 74 pass / 0 fail / 45 warn, CAMP PASS (`acpi/CHECKINT-AUDIT.md`) |
 | GCD investigation | **Negative:** no memmap patch justified; both ASSERT candidates are unreachable on modelled inputs — modelled Length `0x966000` vs Minimal `0x1D2000`, margin `0x794000` (`acpi/GCD-AUDIT.md`). The photo in §1 is what settles it |
 

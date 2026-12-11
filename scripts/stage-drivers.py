@@ -592,7 +592,9 @@ def cmd_verify(out, manifest_path):
             # Moorea-only manifest can never list it. Upgrade path: if a
             # second parser-invisible package is staged, list its exact
             # path here too -- do not generalize to "ignore non-QCOM".
-            if rel == "tas256X_win/tas256X_win.inf":
+            # UKESTAGE: uke_ufs/uke_ufs.inf (ACPI\QCOM24A5) staged
+            # outside Moorea tree, Moorea manifest never lists it.
+            if rel in ("tas256X_win/tas256X_win.inf", "fingertips556a/FingerTipS556A.inf", "uke_ufs/uke_ufs.inf"):
                 ignored.append(rel)
             else:
                 bad.append(f"EXTRA {rel}")
@@ -602,7 +604,7 @@ def cmd_verify(out, manifest_path):
                     or p.stat().st_size != entries[rel]["size"]:
                 bad.append(f"HASH-MISMATCH {rel}")
     for rel in ignored:
-        print(f"  EXTRA-IGNORED {rel} (allowlisted tas256X_win)")
+        print(f"  EXTRA-IGNORED {rel} (allowlisted tas256X_win/fingertips556a/uke_ufs)")
     if bad:
         print(f"VERIFY FAIL: {len(bad)} mismatch(es) in {out} vs {manifest_path}")
         for b in bad[:50]:
