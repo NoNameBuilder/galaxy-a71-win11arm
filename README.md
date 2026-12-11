@@ -5,10 +5,13 @@ flashing, bootloader/unlock steps, or adb/fastboot writes by this
 project). User device tests of the FD9 and FD10 boot images have since
 run — see Device test status below.
 
-**Git snapshot:** snapshot 23:45, 43 uncommitted lane files at lane
-start; local HEAD `797086d3226352dc66c4d9ce2e0663a824d25669` (snapshot
-only per `PUSH47-AUDIT.md`; `PUSH48` may land mid-lane, no push-state
-claim beyond that snapshot). Prior v4 snapshot: snapshot 23:26, 34
+**Git snapshot:** snapshot 00:11, 69 uncommitted lane files at lane
+start; local HEAD `cfeacfc83f6a43bb1a49687581e8466df8a38c45` (snapshot
+only per `PUSH50-AUDIT.md`; `PUSH51` may land mid-lane, no push-state
+claim beyond that snapshot). Prior v5 snapshot: snapshot 23:45, 43
+uncommitted lane files at lane start; HEAD
+`797086d3226352dc66c4d9ce2e0663a824d25669` (snapshot only per
+`PUSH47-AUDIT.md`; `PUSH48` may land mid-lane). Prior v4 snapshot: snapshot 23:26, 34
 uncommitted lane files at lane start; HEAD
 `ca593b019faab9592979869b2de293ddab2fc382`, also the last known pushed
 sha per `PUSH41-AUDIT.md` (no network check here).
@@ -83,6 +86,7 @@ The FD8 release asset has **not** been device-tested (host-verified only).
 Recovery if hung after flashing (unchanged): force-reboot, then Samsung
 Download Mode + stock boot reflash (exact-variant stock firmware) — see
 `TEST-GUIDE.md` troubleshooting.
+Phone-steps runbook (FD2 first, one page): `PHONE-READY.md`.
 
 ## Release v0.1.0-alpha — status (honest)
 
@@ -106,7 +110,7 @@ Download Mode + stock boot reflash (exact-variant stock firmware) — see
   sha256 `7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39` (pushed in PUSH43, HEAD blob; README4-era `(uncommitted)`)
   (`SHAFIX2-AUDIT.md`, `PUSH43-AUDIT.md`; historical former committed HEAD blob `db6c118eeafac471b33b5e38310cf9ee702f046b34bb7d2f0d7b08a826645831` per `VERIFY3-AUDIT.md` / `PUSH41-AUDIT.md`), and `validate.py` sole FAIL `iso-present`
   (drivers-present PASS),
-  harness health (snapshot): 117/187 pass (`HARNSWEEP-AUDIT.md`, drift noted); SHAFIX3-8 fixed 12 harnesses since (2 per batch), not re-swept — no new pass count claimed,
+  harness health (snapshot): 117/187 pass (`HARNSWEEP-AUDIT.md`, drift noted); SHAFIX3-13 fixed 22 harnesses since (2 per batch; README5-era SHAFIX3-8 fixed 12 harnesses), not re-swept — no new pass count claimed,
   WinPE zip usable-with-manual-synthesis with the real-tree builder run
   rc 0 (`WINPECHK-AUDIT.md`; no `WINPEBUILD-AUDIT.md` at this snapshot),
   GPT/ESP image builder rehearsal without ISO (`IMAGE-REHEARSAL-AUDIT.md`,
@@ -134,14 +138,17 @@ Download Mode + stock boot reflash (exact-variant stock firmware) — see
     `75bfa64ccfa38ca780d7d000f40a3a114162e1b4cef5cac44bc36ddb5dd979e3`,
     embedded FD sha256
     `79db00735d6b34d4ea35e752cf710f84db3410450dafec3e0a48c00d495818ed`,
-    inner FrameBuffer glyph 0 vs canonical 43): A1-branch asset
+    inner FrameBuffer glyph 0 vs canonical 43; ⚠ oversize >1533952 B
+    boot10 class, fit not claimed, `TEST-GUIDE.md` Boot image assets):
+    A1-branch asset
     (`SECLOGFD-AUDIT.md`), flash gated on photo evidence (FD2 class
     A1); kills FB diagnostics — **not a fix**.
   - `Mu-a71-boot-memmaprev.img` (1564672 B, sha256
     `731d8033f04e418cb1a4f73328b027abd5a79d0d06ec2c8b8823d28077fe01d4`,
     embedded FD sha256
     `266fd7480b6fa9230ed2dc47a2c5edb9e2ca768d11c7acf3cb6e5d32af9f3702`,
-    82 descriptors): B-branch asset, outcome-B (`MEMMAPFD-AUDIT.md`),
+    82 descriptors; ⚠ oversize >1533952 B boot10 class, fit not
+    claimed, `TEST-GUIDE.md` Boot image assets): B-branch asset, outcome-B (`MEMMAPFD-AUDIT.md`),
     flash gated on photo — **NOT a fix**.
 
 ## Safety — read before touching a device

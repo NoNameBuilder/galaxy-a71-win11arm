@@ -1,0 +1,48 @@
+# Phone ready — one page, phone steps only
+
+You do the phone steps. The agent does the computer steps.
+Do not run the agent commands yourself. FD2 first.
+Model must be SM-A715F only. Battery at least 50%.
+
+## First check — old FD10 screen (before step 1)
+
+- If the phone still shows the old FD10 assert screen, photograph it
+  now, before rebooting. Do not power-cycle yet.
+- Photograph the **whole screen, top to bottom**, in focus, all lines,
+  no crop. Bottom lines matter most. Send the photo to the agent.
+- Do not press Power, Volume, or any button. Do not unplug/replug.
+- Rule: do not reflash boot10/boot11 just to recreate Stage 0.
+- If off already, write "Stage 0 skipped — phone already off", go step 1.
+
+## Phone steps
+
+1. **Power off phone fully.** Hold **Volume Down + Power** until off.
+   If hung/stuck, hold Volume Down + Power ~10 s (VolDn+Power for
+   10 seconds) until it powers off / force-reboots.
+2. **Download mode, from off.** Hold Volume Down + Power until the
+   warning screen — the blue Download Mode screen showing model
+   SM-A715F. If another screen shows, stop and tell the agent.
+3. **Plug USB, then tell agent "ready".** Use a USB data cable (not
+   charge-only), plugged directly into the computer.
+   Agent commands (agent runs these, 1 line each, not you):
+   - `heimdall detect`
+   - `heimdall print-pit > tmp/phase-flash-pit.txt`
+   - `python3 scripts/pit-parse.py tmp/phase-flash-pit.txt`
+   - `heimdall flash --BOOT out/Mu-a71-boot-bisect.img`
+4. **Phone boots itself after flash.** As soon as it freezes,
+   photograph the FULL screen, top to bottom, all lines, no crop.
+   Send the photo to the agent. Do not power off yet unless told.
+5. **STOP rules — agent stops, you send photos:**
+   - img size must be ≤ BOOT size else STOP — do not flash.
+   - Any heimdall error / non-zero / no `BOOT upload successful`:
+     stop, photograph error text, send photo + exact error text.
+   - No positive `heimdall detect`: stop. Do not retry blindly.
+6. **If hung/stuck after photo:** hold Volume Down + Power ~10 s
+   (VolDn+Power for 10 seconds) until power-off, then tell agent.
+7. **Stock restore needs AP tarball.** Exact file:
+   `AP_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5.zip`
+   It is not present locally yet; until it arrives the phone may not
+   boot Android after a `--BOOT` flash. Recovery and Download Mode
+   remain reachable. CSC/OJM-only or BL-only files cannot restore
+   the boot partition.
+   Do not invent restore steps — ask the agent.
