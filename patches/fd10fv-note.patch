@@ -1,0 +1,36 @@
+NEGATIVE — comment-only note, no FV defect in FD10 (host audit only,
+see acpi/FD10FV-AUDIT.md). This file deliberately contains zero diff
+hunks. Do not apply it.
+
+Why a no-op is correct (numbers recomputed from FD10 bytes by
+scripts/test-fd10fv.py, not copied from build logs):
+
+1. FVMAIN in FD10: FvLength 9093120 B, header 120 B, 95 inner FFS,
+   raw sum 9090361 B, taken 9090768 B, free 2352 B. The 2352 B is
+   only slack to the next 0x1000 block boundary (0..4095): FVMAIN
+   NumBlocks=0 auto-sizes, so the decompressed total simply grows
+   with added modules (FD9 proved this: total auto-grew to 9162752 B).
+   It is not a cap and not an overflow.
+
+2. The binding cap is FVMAIN_COMPACT against the fixed 3 MiB FD.
+   FD10 recomputed: taken 1611232 B, free 1534496 B
+   (outer SEC 499640 B + FV_IMAGE 1107423 B, GUIDED 1107399 B,
+   compressed 1107375 B, LZMA usize 9093128 B).
+   FD9 comparison: compact taken 1611776 B, free 1533952 B, so FD10
+   gained 544 B of compact headroom after dropping
+   DisplayReEnablerDxe (72288 B) and growing the merged7 DSDT.
+
+3. FD11 headroom, DWC3 host pair (acpi/DWC3-AUDIT.md Rennell pair,
+   PE sizes 98304 B + 40960 B = 139264 B): even stored fully
+   uncompressed, 1534496 - 139264 = 1395232 B compact headroom
+   remains. No reclaim is needed or justified; the FVSIZE-AUDIT
+   UNUSED-BLOAT removal stays NEGATIVE (SetupBrowser is consumed by
+   the packaged UiApp, which is present in FD10 at 136288 B).
+
+4. No FV defect proven: DisplayReEnablerDxe is gone by fv-trim-fix,
+   DxeCore (D6A2CB7F-6A18-4E2F-B43B-9920A733700A, 216112 B) present,
+   raw heap descriptors are DXE Heap count 2 and DXE Heap Upper
+   count 0, and the only module size changes vs FD9 are AcpiTables
+   19850 -> 20234 B (merged7 DSDT 16173 B) and the first FFS
+   1180 -> 1164 B. Revisit only if compact free ever falls below
+   the worst-case (uncompressed) size of pending additions.

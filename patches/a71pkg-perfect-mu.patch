@@ -1,0 +1,87 @@
+Mu-perfect SURYA-SYNC sync (proposed, host-audit only; no build in this lane).
+Base: pristine Mu-Silicium tree (/home/signalss/a71/uefi), path vs tree root.
+Stack: apply AFTER patches/a71pkg-windows-acpi.patch (harness-verified rc0
+on tmp copies in that order).
+OVERLAP: hunks restate the two SURYA-SYNC PCD removals already proposed in
+patches/a71pkg-mu-sister-sync.patch (PcdPlatformBootTimeOut,
+PcdImageLargeAddressLoad; acpi/MU-SISTER-AUDIT.md rows 6-7). Apply EITHER
+a71pkg-mu-sister-sync.patch OR this patch for these lines, never both in
+sequence: after mu-sister-sync the BootTimeOut/LargeAddressLoad hunks here
+conflict and must be skipped (harness scripts/test-muperfect.py proves the
+overlap on tmp copies instead of stacking blind). Consolidated FD stack in
+acpi/MUPERFECT-AUDIT.md treats a71pkg-perfect-mu.patch as the superseding
+reissue of those two hunks; drop a71pkg-mu-sister-sync.patch when adopting
+this file.
+GIC ANCHOR NOTE: patches/a71pkg-gic-timer-fix.patch anchors on the
+PcdImageLargeAddressLoad|FALSE line removed here. If perfect-mu lands before
+gic-timer-fix in a build stack, refresh the gic anchor (it re-adds the line
+as context only to insert Virt/Hyp PCDs after it); if gic-timer-fix lands
+first (current FD8 stack order), this patch's trailing context may need
+fuzz/refresh. Device-binary GIC PCDs are owned by the fd gic stack, not here.
+
+Only SURYA-SYNC verdicts are patched (boot-path evidence per hunk citing
+acpi/MUPERFECT-AUDIT.md full PCD table: 69 PCDs compared, 2 SURYA-SYNC,
+9 A71-REQUIRED, 1 DARWIN-LEFTOVER, 57 BENIGN-DIFF):
+- PcdPlatformBootTimeOut|0 -> inherit SiliciumPkg.dsc.inc:89 |3.
+  Evidence: BootManager.c:189 PlatformBootManagerWaitCallback
+  PcdGet16(PcdPlatformBootTimeOut); BdsWait/[Volume Up] prompt path.
+- PcdImageLargeAddressLoad|FALSE -> inherit MdeModulePkg.dec:1366 TRUE.
+  Evidence: DxeCore CoreLoadImage preferred-base-then-relocate fallback
+  (acpi/MU-SISTER-AUDIT.md row 7); hakios rationale names HakiOS loader.
+
+NEGATIVE (checked, deliberately NOT patched here):
+- PcdVideoHorizontal/VerticalResolution 4096/1080 (a71.dsc:116-117):
+  A71-REQUIRED GOP hang fix (stock DisplayDxe MaxMode=0xFFFFFFFF);
+  syncing to surya 0/0 (SiliciumPkg.dsc.inc:108-109) reintroduces hang.
+- PcdDebugPrintErrorLevel 0x80000040 (a71.dsc:43): DARWIN-LEFTOVER but
+  logging-only, no boot-path effect traced (MU-SISTER-AUDIT.md row 8
+  rejects sync). Left as-is.
+- SMBIOS string PCDs + SOC_TYPE processor strings: A71-REQUIRED board IDs.
+- GIC/timer PCDs: excluded, owned by a71pkg-gic-timer-fix.patch (fd stack).
+- DisplayReEnablerDxe / FV module adds: excluded, DG lane owns
+  (patches/a71pkg-fv-trim.patch); not re-adjudicated here.
+- BootManagerLib/DeviceBootManagerLib source: no new hunk; pristine a71
+  DeviceBootManagerLib override already removed by windows-acpi patch,
+  after which a71 chain == surya chain (shared Silicium/Qcom libs).
+
+--- a/Platforms/Samsung/a71Pkg/a71.dsc
++++ b/Platforms/Samsung/a71Pkg/a71.dsc
+@@ -43,24 +43,24 @@
+   gEfiMdePkgTokenSpaceGuid.PcdDebugPrintErrorLevel|0x80000040
+ 
+   #
+-  # Direct boot, no autoboot wait. SiliciumPkg.dsc.inc sets 3, which makes
+-  # BdsDxe BdsWait() stall 3 s showing "[Volume Up] Boot Manager" before
+-  # booting BootOrder[0]. 0 skips the wait loop entirely (BdsEntry.c
+-  # guards the completion callback on nonzero), so HakiShim boots at once.
+-  # The held-Volume-Up Boot Manager check in PriorityBoot still runs.
++  # Boot timeout: no override (Mu-perfect SURYA-SYNC). Surya/sisters inherit
++  # SiliciumPkg.dsc.inc PcdPlatformBootTimeOut|3 (SiliciumPkg.dsc.inc:89).
++  # Boot-path evidence: SiliciumPkg BootManagerLib WaitCallback reads
++  # PcdGet16(PcdPlatformBootTimeOut) (BootManager.c:189) to draw the
++  # "[Volume Up] Boot Manager" prompt during BdsWait. The hakios |0
++  # override existed only so HakiShim booted at once (removed for Windows
++  # by a71pkg-windows-acpi.patch). See acpi/MUPERFECT-AUDIT.md.
+   #
+-  gEfiMdePkgTokenSpaceGuid.PcdPlatformBootTimeOut|0
+ 
+   #
+-  # DxeCore would first ask for the PE image's preferred base (the HakiOS
+-  # loader is linked at 0xA1000000). On this phone that range is the
+-  # bootloader's reserved kernel window and Samsung's sec_log, so the request
+-  # fails inside ConvertPages over reserved memory and the loader never runs
+-  # (sec_log 2026-12-04: "ConvertPages: failed to find range A1000000 -
+-  # A1F99F"). The loader has relocations, so let DxeCore allocate anywhere and
+-  # relocate it instead of trying the preferred base at all.
++  # Image load address: no override (Mu-perfect SURYA-SYNC). Surya/sisters
++  # inherit MdeModulePkg.dec PcdImageLargeAddressLoad|TRUE
++  # (Mu_Basecore/MdeModulePkg/MdeModulePkg.dec:1366): DxeCore tries the PE
++  # preferred base, then falls back to AllocateAnyPages + relocate
++  # (acpi/MU-SISTER-AUDIT.md row 7; acpi/MUPERFECT-AUDIT.md PCD table).
++  # The hakios |FALSE override existed only for the HakiOS loader at
++  # 0xA1000000 (sec_log range).
+   #
+-  gEfiMdeModulePkgTokenSpaceGuid.PcdImageLargeAddressLoad|FALSE
+ 
+   #
+   # DDR Memory

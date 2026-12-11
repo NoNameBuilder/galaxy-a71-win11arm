@@ -1,0 +1,75 @@
+USB DWC3 host DXE for SM7150 (lane DS, host-only; see acpi/DWC3-AUDIT.md).
+Stacks AFTER patches/a71pkg-xhci-input.patch (after a71pkg-fv-trim.patch).
+Base: pristine Mu-Silicium tree (/home/signalss/a71/uefi), -p1. Harness:
+scripts/test-dwc3-hunt.py (rc0 on tmp copies, stacked if the fv-trim /
+xhci-input patch files are present, else rc0 on pristine -- anchors are
+disjoint from both: after UsbfnDwc3Dxe, before UsbBusDxe).
+
+POSITIVE (usable, with FD11 vendoring step below): stock Qcom pair
+XhciPciEmulationDxe (FILE_GUID BEB12BEE-F6E1-11E1-9FB8-6C626DE4AEB1,
+DXE_DRIVER) + XhciDxe (FILE_GUID B7F50E91-A759-412C-ADE4-DCD03E7F7C28,
+DXE_DRIVER), packaged exactly like 49 sister platforms in the Mu tree do
+(e.g. Samsung/a52qPkg DXE.inc:74-75 + APRIORI.inc:65-66, here a71-local
+Binaries/a71 paths matching every other a71 stock driver).
+
+Primary binaries (SM71xx-family native): edk2-porting/edk2-sm7150
+@b8c0f5665c678ca695ccc11f53c4891d585d8e1c, Dxe/all/{XhciDxe.efi 98304 B
+sha256 63cc92a0..., XhciPciEmulation.efi 40960 B sha256 2b6b7290...} --
+build path BOOT.XF.3.1.1-00014-SC7180XWZB-1 (Rennell SM7125), RennellWP_Core.
+INF/depex templates: Project-Aloha/mu_aloha_platforms
+@14ef986c8dd29dd82ef3067a1ebaa9cdd02450c1 Kona qcom-mtp8250 device dirs
+(same GUIDs, DXE_DRIVER; depex 13 GUIDs, byte-identical set to Renegade
+edk2-msm-binary sm8250 pair). Fallbacks if Rennell pair fails on device:
+Renegade sm8250 pair (edk2-msm-binary @d097b8a8bf36..., 94208/45056 B) or
+Mu-Aloha Kona pair, same GUIDs/sizes/depex.
+
+Compatibility (host evidence, device test is arbiter): emulation driver
+does NOT hardcode an MMIO base or PCD -- it opens the Qcom USB Config
+protocol, toggles the DWC3 to host mode, and queries core type + core
+base address from it (strings in all variants: "Unable to get core base
+address" etc.). a71 stock UsbConfigDxe (already in FV) implements
+exactly UsbConfigGetCoreBaseAddr/ConfigUsb/ToggleMode/GetCoreNum, so
+SM7150's 0xA600000 DWC3 base is supplied by a71's own driver. Emulation
+then publishes a fake PCI-IO facade so stock XhciDxe's PCI class check
+passes (mechanism inferred from driver behaviour + Renegade/Mu FDFs).
+Clocks/PHY: existing ClockDxe + UsbPwrCtrlDxe + UsbConfigDxe in FV; no
+BootShim change expected. Mode conflict: emulation toggles DWC3 to host,
+which contends with stock UsbfnDwc3Dxe gadget ownership in the same FV
+-- device test must confirm boot still works (UFP recovery may lose USB;
+ESP boot via UFS unaffected).
+
+FD11 VENDORING REQUIRED (this patch is text-only, like a52q's INF refs to
+the absent Binaries/generic): copy into the Mu tree before building:
+  Binaries/a71/QcomPkg/Drivers/XhciDxe/XhciDxe.inf        (Mu-Aloha Kona INF)
+  Binaries/a71/QcomPkg/Drivers/XhciDxe/XhciDxe.efi        (edk2-sm7150 Dxe/all)
+  Binaries/a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.inf
+  Binaries/a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.efi
+  Binaries/a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.depex
+Without vendoring the build fails at INF resolution (fails loud, never
+silently). No PCD additions needed (base comes from UsbConfig protocol).
+Size: pair = 139264 B uncompressed PE; fits FD9-era compressed headroom
+(1533952 B free in FVMAIN_COMPACT, acpi/FVSIZE-AUDIT.md DE lane) even if
+stored uncompressed. FVMAIN itself auto-sizes (NumBlocks=0).
+
+--- a/Platforms/Samsung/a71Pkg/Include/DXE.inc
++++ b/Platforms/Samsung/a71Pkg/Include/DXE.inc
+@@ -82,6 +82,8 @@
+   INF Binaries/a71/QcomPkg/Drivers/LimitsDxe/LimitsDxe.inf
+   INF Binaries/a71/QcomPkg/Drivers/DDRInfoDxe/DDRInfoDxe.inf
+   INF Binaries/a71/QcomPkg/Drivers/UsbfnDwc3Dxe/UsbfnDwc3Dxe.inf
++  INF Binaries/a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.inf
++  INF Binaries/a71/QcomPkg/Drivers/XhciDxe/XhciDxe.inf
+
+   INF MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe.inf
+   INF MdeModulePkg/Bus/Usb/UsbKbDxe/UsbKbDxe.inf
+--- a/Platforms/Samsung/a71Pkg/Include/APRIORI.inc
++++ b/Platforms/Samsung/a71Pkg/Include/APRIORI.inc
+@@ -67,6 +67,8 @@
+   INF Binaries/a71/QcomPkg/Drivers/QcomChargerDxe/QcomChargerDxeLA.inf
+   INF Binaries/a71/QcomPkg/Drivers/ChargerExDxe/ChargerExDxe.inf
+   INF Binaries/a71/QcomPkg/Drivers/UsbfnDwc3Dxe/UsbfnDwc3Dxe.inf
++  INF Binaries/a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.inf
++  INF Binaries/a71/QcomPkg/Drivers/XhciDxe/XhciDxe.inf
+
+   INF MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe.inf
+   INF MdeModulePkg/Bus/Usb/UsbKbDxe/UsbKbDxe.inf

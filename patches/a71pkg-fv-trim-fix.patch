@@ -1,0 +1,37 @@
+DisplayReEnablerDxe adjudication fix (lane DG, host-audit only; no build).
+Verdict INERT-BLOAT (acpi/DISPDXE-AUDIT.md): DROP the DisplayReEnablerDxe
+hunks from patches/a71pkg-fv-trim.patch (its two @@ hunks, patch lines
+57-82: DXE.inc +3 comment lines +INF, APRIORI.inc +3 comment lines +INF).
+This patch is the corrected final state vs pristine a71Pkg DXE.inc /
+APRIORI.inc: comment-only documented omission, zero INF lines added, so
+applying it instead of the fv-trim hunks leaves the FV unchanged.
+FD9: do NOT stack this patch on top of fv-trim as-is (context would not
+match); either apply fv-trim with the DisplayReEnabler hunks removed and
+then this patch, or apply this patch alone for the a71 Include files.
+fv-trim has no other hunks, so dropping them loses nothing else.
+Base: pristine Mu-Silicium tree (/home/signalss/a71/uefi), paths vs tree
+root, -p1. Also applies after patches/a71pkg-windows-acpi.patch
+(disjoint files). Harness: scripts/test-dispdxe.py (rc0 on tmp copies).
+
+--- a/Platforms/Samsung/a71Pkg/Include/DXE.inc
++++ b/Platforms/Samsung/a71Pkg/Include/DXE.inc
+@@ -65,6 +65,8 @@
+ 
+ !if $(USE_CUSTOM_DISPLAY_DRIVER) == 1
+   INF Binaries/a71/QcomPkg/Drivers/DisplayDxe/DisplayDxe.inf
++  # DisplayReEnablerDxe intentionally not packaged here (INERT-BLOAT,
++  # acpi/DISPDXE-AUDIT.md): panel-neutral protocol toggle, no Samsung pkg uses it.
+ !else
+   INF SiliciumPkg/Drivers/SimpleFbDxe/SimpleFbDxe.inf
+ !endif
+--- a/Platforms/Samsung/a71Pkg/Include/APRIORI.inc
++++ b/Platforms/Samsung/a71Pkg/Include/APRIORI.inc
+@@ -80,6 +80,8 @@
+ 
+ !if $(USE_CUSTOM_DISPLAY_DRIVER) == 1
+   INF Binaries/a71/QcomPkg/Drivers/DisplayDxe/DisplayDxe.inf
++  # DisplayReEnablerDxe intentionally not packaged here (INERT-BLOAT,
++  # acpi/DISPDXE-AUDIT.md): panel-neutral protocol toggle, no Samsung pkg uses it.
+ !else
+   INF SiliciumPkg/Drivers/SimpleFbDxe/SimpleFbDxe.inf
+ !endif

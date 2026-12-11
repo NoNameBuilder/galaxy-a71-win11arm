@@ -1,0 +1,7 @@
+# NEGATIVE (comment-only, no diff): no apply defect proven.
+# port1 rc=0 and stacked port2 rc=0 on MuxYang/uke-woa-repository@7051f4a6b0376fd01fc9b2f9d90ec65c7d826060
+# (logs/phase-ukebuild-apply.log). Nothing to fix.
+# Known gaps deliberately NOT patched here (not apply defects, need device evidence):
+#  - uke_ufs.inf has no SUBSYS_SEC07150 / REV_0001 model line (plain ACPI\QCOM24A5 only).
+#  - W8 TLMM119 pulse is a FALSE stub; BCR/GDSC defines are unused (outside BAR).
+# See acpi/UKEBUILD-AUDIT.md. Do not git-apply this file.

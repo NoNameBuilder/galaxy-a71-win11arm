@@ -1,0 +1,46 @@
+NEGATIVE — no reclaim patch applied (host audit only, see acpi/FVSIZE-AUDIT.md).
+This file deliberately contains zero diff hunks. Do not apply it.
+
+Why a no-op is correct here (all numbers recomputed from FD bytes by
+scripts/test-fvsize.py, not copied from build logs):
+
+1. FVMAIN "1080 B free" (FD8: used 8952776 / total 8953856) is NOT a hard
+   cap. a71.fdf [FV.FvMain] sets BlockSize=0x1000, NumBlocks=0
+   ("This FV gets compressed so make it just big enough"). GenFv
+   (Mu_Basecore/BaseTools/Source/C/GenFv/GenFvInternalLib.c, Size==0
+   branch) auto-sizes: NumBlocks = ceil(CurrentOffset / BlockSize).
+   Reported "free" is only slack to the next 0x1000 boundary (0..4095).
+   Proof: FD9 added DisplayReEnablerDxe (72288 B FFS) + UiApp (136288 B)
+   + merged6 DSDT growth (+294 B); FVMAIN total auto-grew
+   8953856 -> 9162752 B, used 9162688 B, free 64 B. Build rc0.
+
+2. The binding cap is FVMAIN_COMPACT vs the fixed 3 MiB FD
+   (a71.fdf [FD.SILICIUM_UEFI] 0x00000000|$(FD_SIZE), FD_SIZE=3145728).
+   FD8 recomputed: FVMAIN_COMPACT GenFv-taken 1597000 B, free 1548728 B.
+   Worst-case bound for DisplayReEnablerDxe alone, even if stored
+   completely uncompressed: 1548728 - 72288 = 1476440 B headroom left.
+   Adding the merged6 DSDT delta (+294 B) worst-case:
+   1548728 - 72288 - 294 = 1476146 B headroom left. No overflow.
+   Empirical FD9 (DisplayReEnabler + UiApp + DSDT + BdsDxe growth,
+   +209912 B decompressed): compact taken 1611776 B, free 1533952 B.
+
+3. The 5 UNUSED-BLOAT files in FD8 FVMAIN (SetupBrowser 162438 B,
+   UFPLoader 75316 B, ufpdevicefw 443974 B, MassStorage 349752 B,
+   MassStorage.bmp 251144 B; total 1282624 B decompressed, 1282632 B
+   8-aligned) are quantified in acpi/FVSIZE-AUDIT.md as a reclaim
+   option but NOT removed:
+   - not needed for size (points 1-2: >1.47 MB worst-case headroom);
+   - SetupBrowser is no longer orphaned in the FD9 stack: UiApp
+     (patches/a71pkg-xhci-input.patch) consumes the FormBrowser2
+     protocol it produces, so removing it would break UiApp;
+   - the other four arrive via the shared SiliciumPkg/Extra.fdf.inc
+     chain (75+ board FDFs include it); an a71-local inline would be
+     packaging-sister-safe but is a feature removal (UFP flash /
+     mass-storage modes) with no size need. Revisit only if compact
+     headroom approaches zero.
+
+Revisit trigger: recompute with scripts/test-fvsize.py on the then-
+current FD. If FVMAIN_COMPACT free ever falls below the worst-case
+(uncompressed) size of pending additions, remove the UFP trio +
+MassStorage.bmp a71-locally first (1120186 B decompressed), keeping
+SetupBrowser while UiApp is packaged.

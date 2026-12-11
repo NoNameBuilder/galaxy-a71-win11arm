@@ -1,0 +1,36 @@
+# patches/iort-sid-fix.patch — IORT SID adjudication (lane DV)
+# Target (read-only here): acpi/moorea-fixed/IORT.aml (1921 B,
+# sha256 23de5c3c...) + IORT.asl readable record, byte-patch of
+# pristine Silicium-ACPI@d95abf4 Silicon/Qualcomm/Moorea/IORT.aml.
+#
+# VERDICT: NEGATIVE — NO CHANGE, 0 hunks. This file intentionally
+# contains no hunks and no binary patch spec.
+#
+# Why no change (see acpi/IORT-AUDIT.md, 8 groups):
+# - A patch is spec'd ONLY where DT and sister IORT agree against
+#   current moorea-fixed IORT on a different SID for the same master.
+#   No group meets that test:
+#   * G3 UFS0 0xa0 / G4 SDC2 0x80,0x60: DT silent (no iommus in
+#     mainline or stock nodes), sister Rennell identical -> TRUST-IORT.
+#   * G1 adreno SID1, G2 GPU0-apps extras (25 unconfirmed): DT enums
+#     lack them but propose no alternative SID; sister == IORT.
+#   * G5 QUP: 0x4d6/0x4c3 DT-confirm pristine/sister values, but the
+#     QUP node was deliberately dropped (no \_SB.QUP device); 0x203/
+#     0x216 are DT-only with no sister IORT value and no EDK2 input.
+#   * G6 crypto-BAM: mainline 0x504/0x514 vs stock split
+#     qcrypto 0x504/0x514 / qcedev 0x506/0x516; sister silent.
+#   * G7 CDSP 0x1443/0x1444, G8 ADSP 0x1b23-0x1b28: DT-only;
+#     sister == IORT (absent), nodes dropped, inputs unknowable.
+# - Every DT-vs-IORT conflict above has sister == IORT (or sister
+#   silent), never DT+sister against IORT. Inventing an encoded
+#   input from a DT SID alone is expressly not done (SMMU-AUDIT).
+#
+# Precedent followed if a future patch is ever spec'd: moorea-fixed
+# binary-patch method ONLY — byte-patch the pristine .aml (trim /
+# retarget nodes, fix byte-9 checksum), NEVER regenerate IORT.aml
+# from IORT.asl (iasl template truncates Device Names; see
+# MOOREA-AUDIT.md IORT section and IORT.asl header). Output-base
+# field offsets would be cited per mapping; none apply here.
+#
+# Integration: keep acpi/moorea-fixed/IORT.aml byte-identical.
+# Harness: scripts/test-iort-sid.py (PASS normal, FAIL on seed).

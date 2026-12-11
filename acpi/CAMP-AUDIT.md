@@ -1,256 +1,203 @@
-# CAMP camera-platform ACPI audit — Galaxy A71 (SM-A715F, SM7150)
+# CAMP-AUDIT — IRQ-491 adjudication (validator v8, merged7)
 
-Lane scope (proposed fragment only, no base DSL edited):
-`acpi/extra-camp.dsl` + `scripts/test-camp-acpi.py` + this audit.
-Host-only, no device. `merged4` and `extra-vfe.dsl` untouched.
+## Verdict
 
-## Verdict per device
+**Checker mapping/input bug. ACPI is correct; no DSL change.** Fragment
+`acpi/extra-campfix.dsl` is therefore NEGATIVE (zero-scope, comment-only).
 
-| Path | Verdict | One-line reason |
-|---|---|---|
-| \_SB.CAMP | ADD-FRAGMENT | BSP INF `ACPI\QCOM1435` + sister `_CRS` subset of stock DT regs/IRQs (3 exact + 1 contained) + `_DEP {PEP0,PMIC}` verbatim satisfiable in merged4; `_STA` present-form deviation from surya (below) |
-| \_SB.VFE0 | DEFER | ISP INF `ACPI\QCOM1428` exists, but with stock DT regs now re-sourced the verdict is unchanged: sister `_CRS` fails strict subset-DT (9/11 windows exceed DT node regs, table below); DT-clamped `_CRS` remains an unproven driver-contract guess |
+ACPI 491 = SPI 459 is the CPAS interrupt of the stock
+`qcom,cam-cpas@ac40000` node. Mainline `sm7150.dtsi` has no CPAS node at
+all, and the checker's stock auto-default never parses
+`sdmmagpie-camera.dtsi` (its `#include` inside `sdmmagpie.dtsi` is not
+followed), so check 5e builds `expected={492,493}` from mainline CCI
+nodes only and reports 491 as "extra". Merely adding the camera file is
+*not* a sufficient checker fix: 5e's any-reg-base matching then drags
+in `cam_vfe0`/`cam_vfe1` (SPI 465/467) via their shared secondary
+`0xAC42000` reg entry and the FAIL flips to "missing 497, 499"
+(proved in `logs/phase-camp-validator-stockcamera.log`). The full
+checker fix spec is at the end; no checker edit is made by this lane.
 
-Fragment therefore emits **CAMP only**; VFE0 is zero-scope in this lane
-(second re-verdict of the VFE lane deferral, now against a fresh stock
-clone — same basis, same result).
+This is the "DT drift (checker reads wrong dtsi)" case of the brief,
+with one extra twist (secondary-reg matching) documented below.
 
-Proof: `python3 scripts/test-camp-acpi.py` → `logs/phase-camp-harness.log`
-(**PASS**, exit 0; temp merged4+fragment+JPGE-full-`_DEP` iasl 0 errors /
-0 warnings, `logs/phase-camp-iasl.log`).
-Seed `--seed` (JPGE full `_DEP {CAMP,MMU0}` temp copy *without* the CAMP
-fragment → `_DEP` target `\_SB.CAMP` assert FAIL) →
-`logs/phase-camp-seed.log` (**FAIL**, exit 1; detector self-checked in
-normal mode).
-Sister/DT/INF verbatim extracts: `logs/phase-camp-sister-probe.log`,
-`logs/phase-camp-dt-probe.log`, `logs/phase-camp-inf-probe.log`. Clones:
-Silicium-ACPI@d95abf48088db3ee186d9c218d924fdfecd0673d,
-Moorea BSP@3a2f39bc612f648c1e12c6dfa38821229b0e95c7 (sparse
-`Drivers/Camera`), LineageOS `android_kernel_samsung_a71`@lineage-24.0
-`1ba7a90fd164cd9e1137d72e63949178e73afc51` (sparse stock DTs) under
-`tmp/phase-camp/` (removed at lane end; harness falls back to fixture
-constants + manifest, modes stated in output).
+## GSI mapping (checker source)
 
-Context read (unchanged): `acpi/VFE-AUDIT.md` (JPGE ADD-FRAGMENT in
-`extra-vfe.dsl`, `_DEP` trimmed `{CAMP,MMU0}→{MMU0}` because CAMP absent,
-VFE0 DEFER; CAMP INF `QCOM1435` exists, no `1429`),
-`acpi/extra-vfe.dsl` JPGE (current trimmed `_DEP` line 50),
-`acpi/DEVICE-GAP-AUDIT.md` CAMP row (:71: `\_SB.CAMP` =
-**DEFERRED-BY-DESIGN**, one of the 36; rationale "disabled in both
-sisters (`_STA Zero`); enabling on A71 needs sensor/clock retarget
-decision in camera lane; verbatim copy binds nothing"). This lane is
-that camera-lane decision — with one correction to the gap rationale:
-a52q CAMP is **not** `_STA Zero` (probe below); only surya is.
+`scripts/check-acpi.py`:
 
-## Sister ASL (both sisters, Silicium-ACPI@d95abf4)
+- Docstring :5 — "DSL Interrupt() numbers vs DTS GIC_SPI/GIC_PPI
+  (ACPI = SPI+32)".
+- `direct_gic()` :1085 — `acpi = e["num"] + 32` for `gic-spi` entries.
+- 5c table build :949 — same `e["num"] + 32` for `GIC_SPI`.
+- FAIL emission :1160-1163 — `extra … ACPI={extra} SPI={[x-32 …]}`.
 
-| Device | surya (SM7150) | a52q (SM7125) | Difference that matters |
+So **491 = SPI 459**, 492 = SPI 460, 493 = SPI 461. No PDC involvement
+(491 is not in `pdc_acpi`; 5b is clean). Stock numeric form
+`<0 459 0>` parses in the checker as kind `gic-spi` num 459
+(`parse_dt_nodes` :293-295, first cell 0 = SPI); flags 0 =
+`IRQ_TYPE_NONE`, which 5e ignores (kind/num only) and 5c leaves
+unverified (WARN, not FAIL).
+
+## ACPI side (merged7, identical set in merged6)
+
+`acpi/merged7/a71-merged7.dsl`:
+
+| Line | Item |
+|---|---|
+| 3082 `Device (CAMP)` | `\_SB.CAMP`, `_HID "QCOM1435"` :3085 |
+| 3097-3100 | `Memory32Fixed 0x0AC40000 / 0x1000` (CPAS) |
+| 3101-3104 | `Memory32Fixed 0x0AC42000 / 0x5000` (CAMNOC) |
+| 3105-3108 | `Memory32Fixed 0x0AC4A000 / 0x1000` (CCI0) |
+| 3109-3112 | `Memory32Fixed 0x0AC4B000 / 0x1000` (CCI1) |
+| 3113-3116 | `Interrupt (…, Edge, ActiveHigh, …) { 0x000001EC }` = **492** |
+| 3117-3120 | `Interrupt (…, Edge, ActiveHigh, …) { 0x000001ED }` = **493** |
+| 3121-3124 | `Interrupt (…, Edge, ActiveHigh, …) { 0x000001EB }` = **491** |
+
+All three descriptors are `Edge / ActiveHigh` (order in `_CRS` is
+492, 493, 491 — set semantics, order irrelevant).
+
+Merged6 (`acpi/merged6/a71-merged6.dsl`) is identical: `Device (CAMP)`
+:2938, windows :2954/:2958, `0x1EC` :2971, `0x1ED` :2975,
+`0x1EB` :2979. The FAIL is pre-existing on both, as MERGE7-REPORT.md
+records (identical line, validator exit 1, `logs/phase-camp-validator-default.log`:
+`FAIL irq-complete extra-_SB.CAMP ACPI=[491] SPI=[459] expected-n=2
+actual-gic-n=3 source-set=mainline:sm7150.dtsi nodes=[cam_cci0 …
+(sm7150.dtsi:511); cam_cci1 … (sm7150.dtsi:548)]`).
+
+The in-DSL provenance comment (merged7 :3052-3066) already states this
+mapping: CPAS "IRQ SPI459 (:1047) -> ACPI 0x1EB", CCI0 SPI460,
+CCI1 SPI461, sourced from the surya sister table.
+
+## DT side
+
+### Stock (linux-android) — the complete set
+
+`…/linux-android/arch/arm64/boot/dts/qcom/sdmmagpie-camera.dtsi`,
+pulled in by `sdmmagpie.dtsi:3181` and again `:3318`
+(`#include "sdmmagpie-camera.dtsi"`):
+
+| Node | Reg (first entry underlined) | Interrupts | → ACPI |
 |---|---|---|---|
-| CAMP | surya:41421 `QCOM1435` `_UID 0x1B`, `_DEP {PEP0,PMIC}`, `Alias (\_SB.PSUB,_SUB)`, **`_STA Return (Zero)` surya:41431-41434**, `_CRS` AC40000/1000 + AC42000/5000 + AC4A000/1000 + AC4B000/1000, IRQs 0x1EC/0x1ED/0x1EB, PCFG, PERF (CAMP_CLK1/CAMP_CLK2/NRT_UNCOMP_BANDWIDTH) | a52q:52223 `QCOM0835`, `_UID 0x1B`, `_DEP {PEP0,PMIC,PML0}`, **`_STA Return (0x0F)`**, `_CRS` same 4 bases with truncated lengths 0x6C/0x4E8C/0xC1C/0xC1C, IRQs 0x1F4/0x1EE/0x1EB | HID: only surya `1435` has a Moorea INF. `_STA`: surya disabled, a52q present — the enabling choice is real, see fragment note. `_DEP`: a52q `PML0` absent on A71 (merged4 lacks `\_SB.PML0`); surya form taken verbatim, no trim or invention needed |
-| VFE0 (ISP) | surya:41866 `QCOM1428` `_UID 0x16`, `_DEP {MMU0,PEP0,CAMP}`, `_CRS` 11 windows + 10 IRQs (table below), PERF, no `_STA` | a52q:52686 `QCOM0828`, same `_DEP`, `_CRS` window set differs | a52q HID matches no INF; surya windows re-gated below |
+| `qcom,cam-cpas@ac40000` :1036 | `<0xac40000 0x1000>`, `<0xac42000 0x6000>` :1043-1044 (`cam_cpas_top`, `cam_camnoc`) | `<0 459 0>` :1047, names `"cpas_camnoc"` :1046 | **491** |
+| `cam_cci0: qcom,cci@ac4a000` :146 | `<0xac4a000 0x1000>` :151 | `<0 460 0>` :155 | **492** |
+| `cam_cci1: qcom,cci@ac4b000` :241 | `<0xac4b000 0x1000>` :246 | `<0 461 0>` :250 | **493** |
+| `cam_vfe0: qcom,vfe0@acaf000` :592 | `<0xacaf000 0x5200>`, `<0xac42000 0x6000>` :596-597 (`ife`, `cam_camnoc`) | `<0 465 0>` :600 | 497 — **not CAMP** |
+| `cam_vfe1: qcom,vfe1@acb6000` :665 | `<0xacb6000 0x5200>`, `<0xac42000 0x6000>` :669-670 | `<0 467 0>` :673 | 499 — **not CAMP** |
 
-Body scan: CAMP body is `_DEP/_HID/_UID/_SUB`-alias/`_STA`/`_CRS`/
-PCFG/PERF only; the only `\_SB` refs are `_DEP` targets + `PSUB`
-alias. No `_PS0/_PS3`/ABD writers to retarget. PCFG/PERF are
-data-only packages (refs no absent object).
+Stock set for CAMP's windows (primary nodes) = `{459,460,461}` →
+ACPI `{491,492,493}` — **exactly the ACPI set**. Flags cell is 0 on all
+stock camera entries, so trigger/polarity is not decidable from stock;
+ACPI `Edge/ActiveHigh` matches mainline CCI `EDGE_RISING` for
+492/493 (5c PASS) and the surya sister form for 491.
 
-### `_STA` decision (the one intentional non-verbatim choice)
+### Mainline — incomplete modelling (the drift)
 
-surya disables CAMP (`_STA Zero`), so on surya itself the sister
-JPGE/VFE0 `_DEP CAMP` chains are runtime-unsatisfiable — consistent
-with sister camera ❌. Copying surya verbatim would put a
-namespace-present but never-present CAMP in the A71 DSDT and the
-restored JPGE `_DEP` would be nominal-only. a52q shows the present
-form (`Return (0x0F)`). The fragment follows a52q for `_STA` only
-(explicit `Return (0x0F)`, harness-asserted): enabling CAMP with a
-stock-DT-traced `_CRS` and the `1435` platform INF is the lane's
-purpose, and DEVICE-GAP deferred CAMP pending exactly this decision.
-No sensor retarget is needed inside CAMP: sensor bins live in CAMS
-`SCFG` (absent, deferred), not in CAMP `PCFG/PERF`.
+`/home/signalss/a71-mainline/linux-mainline/arch/arm64/boot/dts/qcom/sm7150.dtsi`:
 
-## DT trace (A71 / SM7150, stock source)
-
-There is **no `camss@`/`cam-ss@` aggregate node** in stock
-`sdmmagpie-camera.dtsi` either (1242 lines, fresh sparse clone):
-stock organizes per-IP nodes under `&soc` — `cam_cci0/1`,
-`cam_csiphy0-3`, `cam_csid0/1/lite0`, `cam_vfe0/1/lite0`, `cam-cpas`,
-`cpas-cdm0`, `cam_jpeg_enc/dma`, `cam_a5`, `cam_fd/lrme/bps/ipe0/1`.
-CAMP in ACPI is an aggregate claim over the CPAS + CCI subset of
-those (its Windows-driver contract), not a DT node name. Mainline
-`sm7150.dtsi` has 0 hits for `camss/jpegenc/cam_vfe/csiphy/csid/
-ac40000/ac42000`; its only camera-adjacent nodes are reg-only stubs
-`cam_cci0: cci@ac4a000` / `cam_cci1: cci@ac4b000` (:510-516, no
-interrupts/clocks/compatible) — the DEVICE-GAP row cited those.
-All `_CRS` trace below is against stock `sdmmagpie-camera.dtsi`
-(+ stock `sdmmagpie.dtsi` for the DRAM window).
-
-### CAMP — subset of stock DT (fragment gate)
-
-| Sister window/IRQ (surya) | Stock DT | Result |
+| Node | Line | Interrupts |
 |---|---|---|
-| 0xAC40000/0x1000 | `qcom,cam-cpas@ac40000` reg-names `cam_cpas_top`, reg `<0xac40000 0x1000>` (:1042-1044) | exact |
-| 0xAC42000/0x5000 | same node reg2 `cam_camnoc` `<0xac42000 0x6000>` (:1044); also `cam_vfe0` reg2 (:597) / `cam_vfe1` reg2 (:670) | contained (shorter than DT window) |
-| 0xAC4A000/0x1000 | `cam_cci0: qcom,cci@ac4a000` reg `<0xac4a000 0x1000>` (:151) | exact |
-| 0xAC4B000/0x1000 | `cam_cci1: qcom,cci@ac4b000` reg `<0xac4b000 0x1000>` (:246) | exact |
-| IRQ 0x1EC = SPI460+32 | cci0 `interrupts = <0 460 0>` (:155) | exact |
-| IRQ 0x1ED = SPI461+32 | cci1 `interrupts = <0 461 0>` (:250) | exact |
-| IRQ 0x1EB = SPI459+32 | cam-cpas `interrupts = <0 459 0>` (:1047) | exact |
+| `cam_cci0: cci@ac4a000` | :511, reg :516 | `<GIC_SPI 460 IRQ_TYPE_EDGE_RISING>` :517 → 492 |
+| `cam_cci1: cci@ac4b000` | :548, reg :553 | `<GIC_SPI 461 IRQ_TYPE_EDGE_RISING>` :554 → 493 |
+| CPAS at `0xac40000` | **absent** | no node, no `GIC_SPI 459` anywhere in the file |
+| `camss: camss@acb3000` | :600 | SPIs 464/466/438/477/478/479/607/465/467/434 :625-634 — different bases, not CAMP's windows |
 
-CAMP clocks in DT (`CAM_CC_CPAS_AHB_CLK`/`CAM_CC_CAMNOC_AXI_CLK`
-:1064-1066, `CAM_CC_CCI_0/1_CLK(_SRC)` cci0:159-162/cci1:254-257)
-are represented in ACPI only as PERF PSTATE names
-(`CAMP_CLK1/CAMP_CLK2`) — sister-verbatim, no PEP clock-name
-invention in this lane.
+A71 board file `sm7150-samsung-a71.dts:23` includes `sm7150.dtsi` and
+overrides nothing camera-interrupt-related (only thermal refs :527+).
+So for the A71 mainline chain, **sm7150.dtsi wins and it simply does
+not model CPAS**. The stock A71 overlay
+(`sm7150-sec-a71-eur-overlay-r07.dts`) likewise adds no CPAS/CCI
+interrupt override (only sensor `cci-device/master` refs). Inclusion
+chain conclusion: stock `sdmmagpie-camera.dtsi` is authoritative for
+the hardware; mainline is a subset missing the CPAS node.
 
-### ISP/VFE0 re-verdict with stock regs — stay DEFER (9/11)
+## Why the checker FAILs (mechanism, with file:line)
 
-| Sister window (surya:41880-41923) | Stock DT node/reg | ⊆DT? |
-|---|---|---|
-| 0xAC00000/0x20000 | `cam_a5` :778-780 regs AC00000/6000 + AC10000/8000 + AC18000/3000 | ✗ spans inter-node gaps (AC06000–AC10000, AC1B000–AC20000) |
-| 0xAC48000/0x1000 | `qcom,cpas-cdm0@ac48000` :527 reg :531 | ✓ exact |
-| 0xAC5A000/0x4000 | `cam_fd` :974 regs AC5A000/1000 + AC5B000/400 (:978-979) | ✗ beyond AC5B400 |
-| 0xAC6B000/0x1000 | `cam_lrme` :1010 reg AC6B000/A00 (:1014) | ✗ length |
-| 0xAC6F000/0x8000 (RO) | `cam_bps` :877 reg AC6F000/3000 (:880) | ✗ length |
-| 0xAC87000/0xA000 (RO) | `cam_ipe0` :807 reg AC87000/3000 (:810) | ✗ length |
-| 0xAC91000/0xA000 (RO) | `cam_ipe1` :842 reg AC91000/3000 (:845) | ✗ length |
-| 0xACAF000/0x6200 | `cam_vfe0` :592 regs ACA F000/5200 + AC42000/6000 (:596-597) | ✗ length; 2nd reg (camnoc) is the CAMP-claimed window above |
-| 0xACB6000/0x6200 | `cam_vfe1` :665 regs ACB6000/5200 + AC42000/6000 (:669-670) | ✗ length |
-| 0xACC4000/0x5000 | `cam_vfe_lite0` :735 reg ACC4000/4000 (:739) | ✗ length |
-| 0x8AB00000/0x500000 | stock `pil_camera_mem: camera_region@8ab00000` (sdmmagpie.dtsi:526-529) | ✓ exact vs stock, but mainline `sm7150.dtsi:295-297` says `camera@8cb00000` — source conflict |
+`scripts/check-acpi.py` check 5e:
 
-All 10 sister IRQs trace to stock SPIs+32 (459/463/465/467/434/462/
-476/464/466/438), and all 11 bases trace to DT reg bases — lengths
-and gaps are the failing part, exactly as the VFE lane found against
-the same stock basis. Sourcing stock regs fresh does **not** rescue
-VFE0: its `_CRS` is an aggregate claim over ≥10 DT subdevices whose
-sister lengths systematically exceed the DT node regs (e.g. 0x6200
-vs DT 0x5200 on identical SM7150 silicon). Clamping to DT lengths
-passes the subset gate textually but is a `qccamisp7150.sys`
-driver-contract guess with no host evidence. DEFER stands; the
-fragment emits no VFE0. (Note csid0's window 0xACB3000 :554-558,
-SPI464→0x1F0, is still claimed by no sister `_CRS` window — its IRQ
-is in VFE0's list; MPCS ownership question unchanged.)
+1. **Stock input never sees the camera nodes.**
+   `default_stock_dts()` :683-685 lists only `sdmmagpie.dtsi` +
+   `sdmmagpie-usb.dtsi`. `parse_dt_nodes()` parses file text only and
+   does not follow `#include`, so the `:3181/:3318` include of
+   `sdmmagpie-camera.dtsi` contributes no nodes. Probe
+   (`logs/phase-camp-probe.log`): stock-default nodes at
+   `0xac40000/0xac42000/0xac4a000/0xac4b000` = **none**, so
+   `stock_expected` is empty and :1118-1124 falls back to mainline.
+2. **Mainline expected set = {492, 493}.** CAMP bases
+   `{0xAC40000,0xAC42000,0xAC4A000,0xAC4B000}` match only the two CCI
+   nodes (probe log). Actual (minus PDC) = `{491,492,493}` →
+   `extra=[491]` FAIL :1160-1163. This is precisely the merged6/7
+   baseline FAIL — external DT/checker-input drift (the CCI nodes
+   gained `interrupts` in mainline after the MERGE6-era run, turning
+   a SKIP/WARN into an exact-set FAIL), not a merged7 DSL defect.
+3. **Naive fix regresses differently (secondary-reg drag).**
+   5e matches nodes by *any* reg base (:1105-1112 over `by_addr`,
+   built at :252-272 from unit address **and every reg entry**).
+   With `sdmmagpie-camera.dtsi` supplied as `--stock-dts`, CAMP's
+   `0xAC42000` window also matches `cam_vfe0`/`cam_vfe1`, whose
+   *second* reg entry is the shared `cam_camnoc` window
+   (`:596-597/:669-670`). Expected becomes
+   `{491,492,493,497,499}` →
+   `FAIL … missing-_SB.CAMP ACPI=[497, 499] … source-set=stock:sdmmagpie-camera.dtsi`
+   (`logs/phase-camp-validator-stockcamera.log`, also
+   `-stock3.log`). The v8 split refinement (`split_gic` :1051-1078)
+   does not rescue this: it partitions one node's IRQs across its
+   own named windows, but VFE0/1 are *separate* nodes whose primary
+   window is not in CAMP at all.
 
-## merged4 premise
+## ACPI vs DT table (summary)
 
-Present: `\_SB.PEP0`, `\_SB.PMIC`, `\_SB.MMU0`, `\_SB.PSUB="SEC07150"`.
-Absent (harness-asserted): CAMP, JPGE, VFE0, MPCS, CAMS, CAMF, PML0
-(merged4 was built before `extra-vfe.dsl` landed; JPGE is PENDING
-re-merge there). No merged4 `_CRS` window overlaps CAMP's four
-windows. CAMP `_DEP {PEP0,PMIC}` verbatim needs no trim — both
-targets present. Adding CAMP makes the JPGE sister chain
-`{CAMP,MMU0}` namespace- and `_STA`-satisfiable in merged4+CAMP+JPGE
-(harness temp compile below).
+| ACPI _CRS window | ACPI IRQ | Stock DT node @ window (primary) | Stock SPI → ACPI | Mainline node | Mainline SPI → ACPI |
+|---|---|---|---|---|---|
+| 0xAC40000 | — (see CPAS row) | `qcom,cam-cpas@ac40000` | 459 → **491** | *(none)* | — |
+| 0xAC42000 | — | CPAS reg2 `cam_camnoc` (also VFE0/1 reg2, shared) | (CPAS's 459) | *(none)* | — |
+| 0xAC4A000 | — | `cam_cci0` | 460 → **492** | `cam_cci0` | 460 → 492 |
+| 0xAC4B000 | — | `cam_cci1` | 461 → **493** | `cam_cci1` | 461 → 493 |
+| (interrupts) | **491, 492, 493** all `Edge/ActiveHigh` | set {459,460,461} | **exact match** | set {460,461} | 491 missing from model |
 
-## Moorea BSP INFs (Camera dirs, UTF-16 decoded @3a2f39b)
+## Checker fix spec (deliverable only — no checker edit in this lane)
 
-| INF | Models line | Service / notes |
-|---|---|---|
-| `Drivers/Camera/Platform/qccamplatform7150.inf` | `ACPI\QCOM1435` | Class=Camera `{ca3e7ab9-b4c3-4ae6-8251-579ef933890f}`; service `qcCameraPlatform` (`qccamplatform7150.sys`, demand-start); copies `com.qti.tuned.default.bin`; **no `&SUBSYS_` line** (manifest `subsys_lines=[]`; sister `_SUB` alias inert) |
-| `Drivers/Camera/ISP/qccamisp7150.inf` | `ACPI\QCOM1428` | Class=Camera, SPECTRA 300 ISP, service `qcISP`, copies `qccamisp7150.sys` + `CAMERA_ICP_AAAAAA.elf` |
-| `Drivers/Camera/JPEGEncoder/qccamjpege7150.inf` (+ `_ffu7150` twin) | `ACPI\QCOM1436` | Class=Camera, WIC MFT (`QcWICEncoder7150.dll`) |
-| `Drivers/Camera/MIPICSI/qccammipicsi7150.inf` | `ACPI\QCOM14A4` | Class=Camera, service `qcCameraMipiCsi` (MPCS; context only, not this lane) |
+1. **Stock inputs:** add `sdmmagpie-camera.dtsi` to the
+   `default_stock_dts()` candidate list (`check-acpi.py:683-685`), or
+   generally follow quoted `#include "*.dtsi"` one level when parsing
+   stock files. Alone this flips the CAMP FAIL from
+   `extra 491` to `missing 497,499` (step 3 below) — must land with (2).
+2. **5e primary-window matching:** when building the matched-node pool
+   for a DSL device (:1105-1112), a DT node should count only if at
+   least one DSL base equals the node's **first reg entry address**
+   (equivalently its unit-address name when present). Nodes matched
+   solely through a later/shared reg entry (VFE0/1 through
+   `0xAC42000 = reg[1]`) are excluded from the expected union.
+   Fallback: if this empties the pool for a device that previously
+   matched, keep the current any-reg behaviour for that device (no
+   new SKIP/FAIL regressions elsewhere). Expected result for CAMP:
+   stock pool = {CPAS (first 0xAC40000), CCI0, CCI1} → expected
+   `{491,492,493}` → `PASS irq-complete _SB.CAMP exact gic-n=3
+   source-set=stock:sdmmagpie-camera.dtsi`.
+3. Optional consistency: apply the same primary-window rule in 5c
+   (:934-942) so its per-device narrative matches 5e (5c is WARN-only
+   here and uses mainline nodes; not required to clear the FAIL).
+4. Alternative/complementary: when mainline eventually gains a CPAS
+   node at `0xAC40000` with SPI 459, the mainline fallback would pass
+   without (1); (2) is still needed for the stock path.
 
-All plain-HID matches: no `&SUBSYS_` line on any camera INF.
-Negative facts: `1429` (CAMS) 0 hits, `1406` (CAMF) 0 hits, a52q
-codes `0835/0828/0836` absent. Manifest (`out/driver-manifest.json`)
-independently lists the Platform INF at `hid_codes=["1435"]`,
-`subsys_lines=[]`. Exact CAMP INF filename is therefore
-**`qccamplatform7150.inf`** (not a hypothetical `qccamp7150.inf`).
+Acceptance for the checker lane: default-mode run on
+`acpi/merged7/a71-merged7.dsl` (and merged6) exits 0 with
+`PASS irq-complete _SB.CAMP exact gic-n=3`, and no other device's
+5e verdict changes (compare FAIL/WARN sets before/after).
 
-## Gates
+## Deliverables of this lane
 
-| Gate | CAMP | VFE0 (ISP) |
-|---|---|---|
-| HID ∈ BSP INF | ✓ `QCOM1435` (plain, no SUBSYS) | ✓ `QCOM1428` (plain) |
-| `_CRS` ⊆ stock DT (strict) | ✓ 3 exact + AC42000 contained; all 3 IRQs exact | ✗ 9/11 windows exceed DT regs (bases + IRQs all trace) |
-| `_DEP` satisfiable in merged4+fragment | ✓ verbatim `{PEP0,PMIC}`, both present | would need trimmed `{MMU0,PEP0}` + CAMP present, but moot: `_CRS` gate fails |
-| `_STA` present | ✓ `0x0F` (a52q form; surya `Zero` deviation noted) | no `_STA` in sister (default present) — moot |
-| iasl temp-merged | ✓ 0/0 (harness, with JPGE full `_DEP`) | n/a (not emitted) |
+- `acpi/extra-campfix.dsl` — NEGATIVE zero-scope comment-only fragment
+  (no CAMP change; correct set stays {491,492,493}).
+- `scripts/test-camp.py` — stdlib harness: parses merged7 CAMP IRQs +
+  windows, parses mainline/stock DT camera interrupts by regex,
+  asserts the verdict condition (ACPI == stock-primary set; mainline
+  lacks 459; any-reg stock union includes 497/499), compiles the
+  fragment (wrapped in a scratch `DefinitionBlock`, since a
+  comment-only file cannot iasl standalone) when `iasl` is present,
+  and self-checks the seed (flipped IRQ in a scratch DSL copy must
+  fail the verdict assert). Scratch `tmp/phase-camp/` only, removed
+  on exit.
+- Logs: `logs/phase-camp-*.log` (probe of checker parsers, default
+  validator FAIL, stock-camera validator runs, harness run).
 
-## JPGE `_DEP` restore recipe for merged5 (exact lines, NOT applied here)
-
-`acpi/extra-vfe.dsl` is **not edited** in this lane. At merged5
-integration, change its current line 50:
-
-```asl
-        Name (_DEP, Package (0x01) { \_SB.MMU0 })
-```
-
-to the sister-full form (surya:41784-41788 order CAMP,MMU0):
-
-```asl
-        Name (_DEP, Package (0x02) { \_SB.CAMP, \_SB.MMU0 })
-```
-
-and refresh the stale trim comment block at `extra-vfe.dsl:25-30`
-(trimmed-because-absent → restored-because-CAMP-present, cite this
-audit). Insert `extra-camp.dsl` and the restored `extra-vfe.dsl`
-both under `Scope (\_SB)` in merged5; textual order is irrelevant
-(namespace), but CAMP must be in the same merged image — the
-harness `--seed` proves the JPGE-full-`_DEP`-without-CAMP image
-fails the `_DEP`-target assert (`logs/phase-camp-seed.log`).
-
-## Consequence — acceptable scope, not a camera claim
-
-**No camera in Windows is expected with or without this fragment.**
-CAMP lets `qccamplatform7150.sys` potentially bind/start as the
-camera-platform device and closes the JPGE `_DEP` chain — unproven
-on hardware and not claimed here. The capture chain beyond CAMP is
-still entirely absent on A71: VFE0/ISP (deferred above), MPCS/CSID-
-CPHY (absent; `csid0@acb3000` ownership undecided), CAMS sensor
-module (absent; no `1429` INF, A71 overlay sensors have no traced
-tuned/sensormodule bins), CAMF flash (absent, no INF), AVS0/CHDV
-enumeration via GPU0 `_DOD` (stub `Zero`, DOD-AUDIT), and no
-MHC/FrameServer evidence in BSP text. CAMP is not boot-critical in
-either direction: nothing in merged4 `_DEP`s on CAMP, and a platform
-driver that fails to start degrades to a non-started Camera-class
-device, not a boot failure (host-only claim limit: no device test
-exists in this project for any camera device).
-
-## Exact missing artifacts (to promote VFE0 / full camera)
-
-1. VFE0 `_CRS` contract evidence: `qccamisp7150.sys` resource
-   expectations (which of the 11 sister windows/lengths it maps),
-   or stock A71/QRD SM7150 ACPI showing the A71 VFE0 `_CRS`;
-   resolve stock-vs-mainline pil_camera_mem 0x8AB00000 vs 0x8CB00000.
-2. MPCS ownership decision for CSID/CPHY windows+IRQs
-   (csid0 0xACB3000/0x1F0 currently claimed by no sister `_CRS`
-   window) before any aggregated VFE0 claim overlaps it.
-3. CAMS sensor-module SCFG/tuned bins for the A71 overlay sensors
-   (`qcom,cam-sensor@0/@1/@8/@3/@2/@4`) + a 1429-binding INF or
-   ChiCDK-equivalent evidence; mainline A71 camera GPIOs.
-4. AVS0/CHDV + GPU0 `_DOD` camera-child design (DOD-AUDIT residual)
-   and any MHC/FrameServer BSP artifact naming the camera
-   framework contract. None exists in the decoded camera INFs.
-5. Device test: does `qccamplatform7150.sys` start on CAMP alone
-   (CCI/CPAS windows + PERF votes) or fault without MPCS/CAMS?
-   Host evidence cannot answer this; enumeration ≠ live platform.
-
-## Harness
-
-`python3 scripts/test-camp-acpi.py [--seed]` (stdlib): merged4
-device parse (premise: camera devices absent, PEP0/PMIC/MMU0
-present, PML0 absent); sister ground truth mode 1 tmp-clone live
-parse → mode 2 embedded surya constants; INF HID set modes
-1 tmp-clone (UTF-16 `tmp/phase-camp/moorea/Drivers/Camera/**/*.inf`,
-incl. exact `qccamplatform7150.inf` filename/service/plain-HID
-asserts) → 2 manifest → 3 embedded (mode printed); DT ground truth
-mode 1 tmp-clone parse of stock `sdmmagpie-camera.dtsi` +
-`sdmmagpie.dtsi` regs/SPIs/node lines (+ mainline absence/CCI-stub
-facts when the sibling mainline tree is present) → mode 2 fixture
-constants (embedded stock regs/SPIs, same gate counts; mode
-printed, used post-cleanup); strict `_CRS⊆DT` gates for sister CAMP
-(pass) and sister VFE0 (9/11 fail, asserted); DEVICE-GAP
-classification coverage (CAMP DEFERRED-BY-DESIGN source row);
-CAMP positive asserts (HID∈INF, `_UID`, verbatim `_DEP`, `_STA`
-0x0F, `_CRS`/IRQ ⊆DT, no merged4 window overlap, PCFG/PERF present,
-sister `_SUB` alias x1); JPGE chain: temp-copy `extra-vfe.dsl` with
-full `_DEP {CAMP,MMU0}` — seed-detector self-check (without CAMP
-misses exactly `[CAMP]`) + satisfiable with CAMP; temp
-merged4+fragment+JPGE-full under `tmp/phase-camp/harness-temp/`
-(iasl 0 errors/0 warnings, log `logs/phase-camp-iasl.log`).
-`--seed` runs the no-CAMP chain as the main assert and must FAIL
-(exit 1). Scratch removed; lane clones under `tmp/phase-camp/`
-removed after logs captured (post-cleanup rerun in fixture mode:
-`logs/phase-camp-harness-fixture.log`).
+No merged8 build, no device ops, no git ops, no checker edit.

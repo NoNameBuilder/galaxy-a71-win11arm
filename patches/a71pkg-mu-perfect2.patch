@@ -1,0 +1,56 @@
+NEGATIVE — no Mu perfect2 patch applied (host audit only, see acpi/MUPERFECT2-AUDIT.md).
+This file deliberately contains zero diff hunks. Do not apply it.
+
+Why a no-op is correct here (all evidence from FD10 tree snapshot +
+pristine /home/signalss/a71/uefi + live FD9/FD10 binary parse,
+recomputed by scripts/test-muperfect2.py, not copied from prior audits):
+
+1. Module delta FD10 vs pristine hakios a71Pkg is fully explained by the
+   existing FD10 stack (scripts/fd-build-windows10.sh):
+   ADD AcpiTables + AcpiTableDxe/AcpiPlatformDxe (a71pkg-windows-acpi),
+   ADD UiApp (a71pkg-xhci-input),
+   REMOVE HakiShim DSC+FDF (a71pkg-windows-acpi),
+   REMOVE SecLogSerialPortLib + a71 DeviceBootManagerLib DSC overrides
+   (a71pkg-windows-acpi, sister defaults apply),
+   comment-only DisplayReEnabler omission (a71pkg-fv-trim-fix, DG).
+   No unexplained INF delta in DXE.inc/APRIORI.inc/RAW.inc/a71.fdf.
+
+2. FD9 -> FD10 binary delta is exactly -DisplayReEnablerDxe
+   (BB137A47-96F3-4A7B-BFA3-BDBFF9678076: FD9 FFS 72288 B present,
+   FD10 FFS absent, raw GUID bytes in blob 0). FD10-present=81,
+   FD9-present=82, FD9-only=1, FD10-only=0. Restoring it would
+   reintroduce DG-adjudicated INERT-BLOAT; not a defect.
+
+3. PCDs: the two SURYA-SYNC overrides (PcdPlatformBootTimeOut|0,
+   PcdImageLargeAddressLoad|FALSE) are already removed in FD10 by
+   a71pkg-mu-sister-sync (effective 3 SiliciumPkg.dsc.inc:89 / TRUE
+   MdeModulePkg.dec:1366). Remaining plat diffs vs surya are
+   A71-REQUIRED (GOP 4096/1080 pins, SMBIOS x5, SOC strings),
+   board-correct GIC Virt=19/Hyp=16, and one logging-only
+   DARWIN-LEFTOVER (PcdDebugPrintErrorLevel|0x80000040, a71.dsc:43;
+   MUPERFECT-AUDIT s1 / CO row 8 rejects sync, no boot-path case).
+   No other wrong-vs-sister PCD exists in the FD10 copy.
+
+4. Darwin leftovers are inert source residue (HakiShim source,
+   SecLogSerialPortLib source, a71 DeviceBootManagerLib source:
+   0 active DSC/FDF refs, GUIDs absent from FD binary) plus the
+   shared BootShim.S XNUP copy guarded to _NoPayload for the
+   Windows FD+DTB image. No boot-relevant leftover proven.
+
+5. DWC3 host pair: dry-run of patches/a71pkg-dwc3-host.patch against
+   the FD10 copy is rc0 (2 hunks, DXE.inc offset 2 at line 84,
+   APRIORI.inc clean). It stacks AFTER a71pkg-xhci-input in FD11
+   and needs external binary vendoring (5 files in its header) --
+   a text patch here cannot supply it, and surya lacks the pair
+   too (49 other platforms have it; neither Moorea SM7150 sister
+   does). Known gap, already patched upstream of this lane;
+   not a new perfect2 defect.
+
+6. Surya-only normalized module is DisplayReEnablerDxe alone
+   (intentional DG drop). No other surya module is missing from a71.
+
+Revisit trigger: a future FD build whose live FD parse shows a GUID
+in the surya set (or pristine set) unexpectedly present/absent vs
+scripts/test-muperfect2.py embedded lists, or on-device evidence
+that PcdDebugPrintErrorLevel|0x80000040 / BootShim payload guard /
+UiApp launcher absence harms Windows boot. Until then: no patch.

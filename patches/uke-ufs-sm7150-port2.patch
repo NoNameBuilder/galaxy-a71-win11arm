@@ -1,0 +1,431 @@
+# UKE UFS SM7150 port2 -- stacked diff vs uke source AFTER port1
+# (patches/uke-ufs-sm7150-port.patch). Apply-test: fresh clone
+# MuxYang/uke-woa-repository@7051f4a -> port1 -> port2, both rc=0.
+# Source-only. NO Windows driver compilation performed: no MSVC/WDK on host.
+# Scope (CA audit acpi/UKE-TODO-AUDIT.md, FOUND constants):
+#  W7  PHY/clock: QMPv3 calibrate tables + power-up seq in uke_ufs_hwinit.c
+#      (UkeUfsSm7150PhyPowerUp), constants in uke_ufs_hw.h.
+#  W10 ICE v3: UkeUfsSm7150IceEnable (CCAP-gated); allocator hw>=5 excluded.
+#  W8  reset: TLMM119 constants + stub hook (no GpioIo in UFS0 _CRS -- see
+#      UKEPORT2-AUDIT.md ACPI gap row; DSL untouched).
+#  W2  audit note only (no kernel code). W12 doc only (no code).
+# W14 INF cosmetics are in the SEPARATE FINAL SECTION of this patch,
+# flagged COSMETIC below the marker line; they change display strings only
+# (functional INF values NumLanes/ReadOnlyMode unchanged).
+diff --git a/drivers/uke-ufs/src/uke_ufs_hw.h b/drivers/uke-ufs/src/uke_ufs_hw.h
+index d16e4a3..c3da35b 100644
+--- a/drivers/uke-ufs/src/uke_ufs_hw.h
++++ b/drivers/uke-ufs/src/uke_ufs_hw.h
+@@ -50,9 +50,10 @@ extern "C" {
+ #define UFS_QCOM_HW_VER_MAJOR_SHIFT 28u
+ #define UFS_QCOM_HW_VER_MAJOR_MASK  0xF0000000u
+ 
+-/* CFG0/CFG1 bits (mainline ufs-qcom.h:124,127) */
++/* CFG0/CFG1 bits (mainline ufs-qcom.h:124,127,128) */
+ #define UFS_QCOM_CFG0_G4_SEL       0x00000020u /* BIT(5), CFG0 @0xD8, hw>=5 only */
+ #define UFS_QCOM_CFG1_QUNIPRO_SEL  0x00000001u /* BIT(0), CFG1 @0xDC */
++#define UFS_QCOM_CFG1_PHY_SOFT_RESET 0x00000002u /* BIT(1), CFG1 @0xDC (W7; downstream MASK_UFS_PHY_SOFT_RESET 0x2) */
+ 
+ /* SM7675 / hw>=4 path, retained: 403, verified in UFSDxe.efi and hs-g3-rateb-54 */
+ #define UFS_SM7675_SYS1CLK_1US_VAL 0x00000193u /* 403 */
+@@ -87,6 +88,81 @@ extern "C" {
+ #define UFS_MIB_TX_HS_EQUALIZER          0x0037u
+ #define UFS_TX_HS_EQUALIZER_NO_DEEMPHASIS 0u /* gear != 5 (ufs-qcom.c:38-39,910) */
+ 
++/*
++ * SM7150 port2 (W7/W8/W10; CA audit acpi/UKE-TODO-AUDIT.md). Pre-V4 only.
++ * QMPv3 PHY aperture @0x1D87000 = MmioBase+0x3000, ICE @0x1D90000 = +0xC000;
++ * both inside the perfect3 0x14000 mapping (a71-perfect3.dsl:407-429).
++ * GCC @0x100000 is NOT in that mapping: BCR/GDSC offsets below are
++ * TODO-register notes only -- never poked through this BAR.
++ */
++#define UFS_SM7150_PHY_MMIO_OFF        0x3000u /* 0x1D87000 - 0x1D84000 */
++#define UFS_SM7150_PHY_END_OFF         0x3DDCu /* +0x3000 + PHY size 0xDDC (sm7150.dtsi phy reg) */
++#define UFS_SM7150_PHY_SERDES_START_OFF 0x3C00u /* +0x3000 + PHY_OFF(0x00)=0xC00 (phy-qmp-v3.h:56) */
++#define UFS_SM7150_PHY_PCS_READY_OFF   0x3D60u /* +0x3000 + PHY_OFF(0x160)=0xD60 (phy-qmp-v3.h:70) */
++#define UFS_SM7150_PHY_SERDES_START_MASK 0x1u /* MASK_SERDES_START, bit0 (phy-qcom-ufs-i.h:54) */
++#define UFS_SM7150_PHY_PCS_READY_MASK  0x1u /* MASK_PCS_READY, bit0 (phy-qmp-v3.c:134-145) */
++#define UFS_SM7150_PHY_POLL_STEP_US    10u
++#define UFS_SM7150_PHY_POLL_TIMEOUT_US 1000000u
++/* usleep_range(1000, 1100) around PHY reset deassert (downstream ufs-qcom.c:282,299) */
++#define UFS_SM7150_PHY_RESET_MIN_US    1000u
++#define UFS_SM7150_PHY_RESET_MAX_US    1100u
++/* sm7150_ufsphy_cfg (mainline phy-qcom-qmp-ufs.c:1440-1465): 1 lane, HS-G3 */
++#define UFS_SM7150_LANES               1u /* lanes-per-direction=<1> (sm7150.dtsi:1138) */
++#define UFS_SM7150_MAX_GEAR_HS_G3      3u /* .max_supported_gear = UFS_HS_G3 */
++/* sm7150_ufsphy_vreg_l (phy-qcom-qmp-ufs.c:1198-1200); rails owned by
++ * PMIC/UFSDxe handoff on A71 -- recorded, not re-driven by this driver. */
++#define UFS_SM7150_VDDA_PHY_UA         62900u /* stock overlay 0xf5b4 (=62900) */
++#define UFS_SM7150_VDDA_PLL_UA         18300u /* stock overlay 0x477c (=18300) */
++/* Rate-B override after Rate-A calibrate (phy-qmp-v3.c:20-41; hs_b_serdes) */
++#define UFS_SM7150_PHY_RATEB_VCO_TUNE_MAP_OFF 0x30F0u /* +0x3000 + COM 0x0F0 */
++#define UFS_SM7150_PHY_RATEB_VCO_TUNE_MAP_VAL 0x44u
++/*
++ * HC clocks, downstream sdmmagpie.dtsi @ufshc (8): core_clk, bus_aggr_clk,
++ * iface_clk, core_clk_unipro, core_clk_ice, ref_clk, tx_lane0_sync_clk,
++ * rx_lane0_sync_clk. Freq pairs: core 50/200 MHz, unipro 37.5/150 MHz,
++ * ICE 75/300 MHz, others 0/0. Windows/GCC clock programming mechanism is
++ * absent (see GCC note above); frequencies recorded for the DSDT/GCC lane.
++ */
++#define UFS_SM7150_CORE_CLK_MIN_HZ     50000000u
++#define UFS_SM7150_UNIPRO_CLK_MIN_HZ   37500000u
++#define UFS_SM7150_ICE_CLK_MIN_HZ      75000000u /* core_clk_ice 75 MHz */
++#define UFS_SM7150_ICE_CLK_MAX_HZ      300000000u /* core_clk_ice 300 MHz; op-freq 300 MHz */
++/* GCC registers (mainline gcc-sm7150.c:2672-2678,2914): NOT reachable via
++ * the 0x14000 UFS0 mapping (GCC base 0x100000) -- TODO-register only. */
++#define UFS_SM7150_GCC_UFS_PHY_BCR_OFF 0x77000u /* GCC_UFS_PHY_BCR @0x0177000 */
++#define UFS_SM7150_GCC_UFS_PHY_GDSC_OFF 0x77004u /* ufs_phy_gdsc.gdscr @0x0177004 */
++
++/* W8: device reset TLMM119 ACTIVE_LOW; pulse 10-15 us both edges, suspend
++ * 10 ms (mainline ufs-qcom.c:1940-1959,744-757; sm7150-samsung-a71.dts:1413).
++ * No GpioIo output resource exists in UFS0 _CRS -- constants + stub only. */
++#define UFS_SM7150_DEVICE_RESET_TLMM_PIN 119u
++#define UFS_SM7150_DEVICE_RESET_PULSE_MIN_US 10u
++#define UFS_SM7150_DEVICE_RESET_PULSE_MAX_US 15u
++#define UFS_SM7150_DEVICE_RESET_SUSPEND_MIN_US 10000u
++#define UFS_SM7150_DEVICE_RESET_SUSPEND_MAX_US 11000u
++
++/* W10: ICE v3 at MmioBase+0xC000 (offsets are ICE-relative). */
++#define UFS_SM7150_ICE_MMIO_OFF        0xC000u /* 0x1D90000 - 0x1D84000 */
++#define UFS_SM7150_ICE_END_OFF         0xD004u /* +0xC000 + ADVANCED_CONTROL 0x1000 + 4 */
++#define UFS_REG_CCAP                   0x0100u /* REG_UFS_CCAP (ufshci.h:59) */
++#define UFS_REG_CRYPTOCAP0             0x0104u /* REG_UFS_CRYPTOCAP (ufshci.h:60) */
++#define UFS_CRYPTO_ALG_AES_XTS         0x00u /* cap-entry byte0 (ufshci.h:386) */
++#define UFS_CRYPTO_KEY_SIZE_256        0x03u /* cap-entry byte2 (ufshci.h:381) */
++#define UFS_QCOM_ICE_REG_VERSION       0x0008u /* QCOM_ICE_REG_VERSION (ice.c:33) */
++#define UFS_QCOM_ICE_REG_FUSE_SETTING  0x0010u /* bits0/1/2 must be 0 (ice.c:126-144) */
++#define UFS_QCOM_ICE_REG_BIST_STATUS   0x0070u /* mask GENMASK(31,28) (ice.c:207-210) */
++#define UFS_QCOM_ICE_REG_ADVANCED_CONTROL 0x1000u /* (ice.c:170-188) */
++#define UFS_QCOM_ICE_VERSION_MAJOR_MASK 0xFF000000u /* GENMASK(31,24) */
++#define UFS_QCOM_ICE_VERSION_MAJOR_SHIFT 24u
++#define UFS_QCOM_ICE_EXPECTED_MAJOR    3u /* SM7150 ICE v3 */
++#define UFS_QCOM_ICE_FUSE_MASK         0x00000007u /* BIT(0)|BIT(1)|BIT(2) */
++#define UFS_QCOM_ICE_BIST_STATUS_MASK  0xF0000000u
++#define UFS_QCOM_ICE_BIST_STEP_US      50u
++#define UFS_QCOM_ICE_BIST_TIMEOUT_US   5000u
++#define UFS_QCOM_ICE_ADV_LOW_POWER     0x00007000u /* ADV |= 0x7000 (ice.c:170-174) */
++#define UFS_QCOM_ICE_ADV_OPTIMIZATION  0x0D807100u /* ADV |= 0xd807100 (ice.c:182-188) */
++#define UFS_QCOM_ICE_ADV_DELAY_US      5u
++
+ /* Interrupt status & enable bits */
+ #define UFS_IS_UTRCS   (1u << 0)
+ #define UFS_IS_UDEPRI  (1u << 1)
+diff --git a/drivers/uke-ufs/src/uke_ufs_hwinit.c b/drivers/uke-ufs/src/uke_ufs_hwinit.c
+index 047bc54..1a873fe 100644
+--- a/drivers/uke-ufs/src/uke_ufs_hwinit.c
++++ b/drivers/uke-ufs/src/uke_ufs_hwinit.c
+@@ -669,6 +669,209 @@ static BOOLEAN UkeUfsReadDescriptorRuntime(
+     _Out_ PULONG OutActualLen
+ );
+ 
++/*
++ * W7 (port2): SM7150 QMPv3 PHY calibrate tables, mainline
++ * phy-qcom-qmp-ufs.c -- sdm845 serdes (36) + tx (3), sm7150 rx (16) +
++ * pcs (8); cfg sm7150_ufsphy_cfg lanes=1 / UFS_HS_G3 (:1440-1465).
++ * Offsets are MmioBase-relative: PHY aperture +0x3000, COM +0x0,
++ * TX lane0 +0x400, RX lane0 +0x600, PCS +0xC00 (qmp_ufs_offsets).
++ * Values verbatim; Rate-B override applied separately in power-up.
++ */
++typedef struct _UKE_UFS_PHY_CAL {
++    ULONG Offset;
++    UCHAR Value;
++} UKE_UFS_PHY_CAL;
++
++static const UKE_UFS_PHY_CAL UkeUfsSm7150PhyCal[] = {
++    /* SERDES 36: sdm845_ufsphy_serdes (mainline :353-388) */
++    {0x303Cu, 0x02u}, /* QSERDES_V3_COM_SYS_CLK_CTRL */
++    {0x3034u, 0x04u}, /* QSERDES_V3_COM_BIAS_EN_CLKBUFLR_EN */
++    {0x300Cu, 0x0au}, /* QSERDES_V3_COM_BG_TIMER */
++    {0x3048u, 0x07u}, /* QSERDES_V3_COM_PLL_IVCO */
++    {0x315Cu, 0x06u}, /* QSERDES_V3_COM_CMN_CONFIG */
++    {0x3080u, 0xd5u}, /* QSERDES_V3_COM_SYSCLK_EN_SEL */
++    {0x3088u, 0x20u}, /* QSERDES_V3_COM_RESETSM_CNTRL */
++    {0x3138u, 0x30u}, /* QSERDES_V3_COM_CLK_SELECT */
++    {0x313Cu, 0x00u}, /* QSERDES_V3_COM_HSCLK_SEL */
++    {0x3090u, 0x01u}, /* QSERDES_V3_COM_LOCK_CMP_EN */
++    {0x30ECu, 0x00u}, /* QSERDES_V3_COM_VCO_TUNE_CTRL */
++    {0x3154u, 0x00u}, /* QSERDES_V3_COM_CORE_CLK_EN */
++    {0x30F0u, 0x04u}, /* QSERDES_V3_COM_VCO_TUNE_MAP (Rate-A) */
++    {0x3164u, 0x05u}, /* QSERDES_V3_COM_SVS_MODE_CLK_SEL */
++    {0x3104u, 0xffu}, /* QSERDES_V3_COM_VCO_TUNE_INITVAL1 */
++    {0x3108u, 0x00u}, /* QSERDES_V3_COM_VCO_TUNE_INITVAL2 */
++    {0x30B0u, 0x82u}, /* QSERDES_V3_COM_DEC_START_MODE0 */
++    {0x3060u, 0x06u}, /* QSERDES_V3_COM_CP_CTRL_MODE0 */
++    {0x3068u, 0x16u}, /* QSERDES_V3_COM_PLL_RCTRL_MODE0 */
++    {0x3070u, 0x36u}, /* QSERDES_V3_COM_PLL_CCTRL_MODE0 */
++    {0x30D8u, 0x3fu}, /* QSERDES_V3_COM_INTEGLOOP_GAIN0_MODE0 */
++    {0x30DCu, 0x00u}, /* QSERDES_V3_COM_INTEGLOOP_GAIN1_MODE0 */
++    {0x30F4u, 0xdau}, /* QSERDES_V3_COM_VCO_TUNE1_MODE0 */
++    {0x30F8u, 0x01u}, /* QSERDES_V3_COM_VCO_TUNE2_MODE0 */
++    {0x3098u, 0xffu}, /* QSERDES_V3_COM_LOCK_CMP1_MODE0 */
++    {0x309Cu, 0x0cu}, /* QSERDES_V3_COM_LOCK_CMP2_MODE0 */
++    {0x30B4u, 0x98u}, /* QSERDES_V3_COM_DEC_START_MODE1 */
++    {0x3064u, 0x06u}, /* QSERDES_V3_COM_CP_CTRL_MODE1 */
++    {0x306Cu, 0x16u}, /* QSERDES_V3_COM_PLL_RCTRL_MODE1 */
++    {0x3074u, 0x36u}, /* QSERDES_V3_COM_PLL_CCTRL_MODE1 */
++    {0x30E0u, 0x3fu}, /* QSERDES_V3_COM_INTEGLOOP_GAIN0_MODE1 */
++    {0x30E4u, 0x00u}, /* QSERDES_V3_COM_INTEGLOOP_GAIN1_MODE1 */
++    {0x30FCu, 0xc1u}, /* QSERDES_V3_COM_VCO_TUNE1_MODE1 */
++    {0x3100u, 0x00u}, /* QSERDES_V3_COM_VCO_TUNE2_MODE1 */
++    {0x30A4u, 0x32u}, /* QSERDES_V3_COM_LOCK_CMP1_MODE1 */
++    {0x30A8u, 0x0fu}, /* QSERDES_V3_COM_LOCK_CMP2_MODE1 */
++    /* TX 3: sdm845_ufsphy_tx lane0 (mainline :396-398) */
++    {0x348Cu, 0x06u}, /* QSERDES_V3_TX_LANE_MODE_1 */
++    {0x3444u, 0x04u}, /* QSERDES_V3_TX_RES_CODE_LANE_OFFSET_TX */
++    {0x3448u, 0x07u}, /* QSERDES_V3_TX_RES_CODE_LANE_OFFSET_RX */
++    /* RX 16: sm7150_ufsphy_rx (mainline :432-447) */
++    {0x3708u, 0x24u}, /* QSERDES_V3_RX_SIGDET_LVL */
++    {0x3704u, 0x0fu}, /* QSERDES_V3_RX_SIGDET_CNTRL */
++    {0x370Cu, 0x1eu}, /* QSERDES_V3_RX_SIGDET_DEGLITCH_CNTRL */
++    {0x371Cu, 0x40u}, /* QSERDES_V3_RX_RX_INTERFACE_MODE */
++    {0x3630u, 0x0bu}, /* QSERDES_V3_RX_UCDR_FASTLOCK_FO_GAIN */
++    {0x367Cu, 0x5bu}, /* QSERDES_V3_RX_RX_TERM_BW */
++    {0x36D4u, 0x06u}, /* QSERDES_V3_RX_RX_EQU_ADAPTOR_CNTRL2 */
++    {0x36D8u, 0x04u}, /* QSERDES_V3_RX_RX_EQU_ADAPTOR_CNTRL3 */
++    {0x36DCu, 0x1bu}, /* QSERDES_V3_RX_RX_EQU_ADAPTOR_CNTRL4 */
++    {0x3624u, 0x04u}, /* QSERDES_V3_RX_UCDR_SVS_SO_GAIN_HALF */
++    {0x3628u, 0x04u}, /* QSERDES_V3_RX_UCDR_SVS_SO_GAIN_QUARTER */
++    {0x362Cu, 0x04u}, /* QSERDES_V3_RX_UCDR_SVS_SO_GAIN */
++    {0x3634u, 0x5bu}, /* QSERDES_V3_RX_UCDR_SO_SATURATION_AND_ENABLE */
++    {0x3644u, 0x81u}, /* QSERDES_V3_RX_UCDR_PI_CONTROLS */
++    {0x363Cu, 0x80u}, /* QSERDES_V3_RX_UCDR_FASTLOCK_COUNT_LOW */
++    {0x3764u, 0x59u}, /* QSERDES_V3_RX_RX_MODE_00 */
++    /* PCS 8: sm7150_ufsphy_pcs (mainline :451-458) */
++    {0x3D40u, 0x6fu}, /* QPHY_V3_PCS_UFS_RX_SIGDET_CTRL2 */
++    {0x3C2Cu, 0x0fu}, /* QPHY_V3_PCS_UFS_TX_LARGE_AMP_DRV_LVL */
++    {0x3C34u, 0x02u}, /* QPHY_V3_PCS_UFS_TX_SMALL_AMP_DRV_LVL */
++    {0x3D34u, 0x03u}, /* QPHY_V3_PCS_UFS_RX_SYM_RESYNC_CTRL */
++    {0x3DBCu, 0x43u}, /* QPHY_V3_PCS_UFS_TX_MID_TERM_CTRL1 */
++    {0x3D3Cu, 0x0fu}, /* QPHY_V3_PCS_UFS_RX_SIGDET_CTRL1 */
++    {0x3D38u, 0xffu}, /* QPHY_V3_PCS_UFS_RX_MIN_HIBERN8_TIME */
++    {0x3DC4u, 0x02u}, /* QPHY_V3_PCS_UFS_MULTI_LANE_CTRL1 */
++};
++
++/*
++ * W7: SM7150 PHY power-up (downstream ufs_qcom_power_up_sequence,
++ * ufs-qcom.c:268-315): assert CFG1 bit1, settle 1000-1100 us, calibrate
++ * (Rate-A tables + Rate-B override if HSSeries==2; 1 lane so no 2nd-lane
++ * table), deassert, settle, serdes start @PHY_OFF(0x00), poll PCS ready
++ * @PHY_OFF(0x160) step 10 us / timeout 1000000 us. GCC clocks/BCR/GDSC
++ * (0x77000/0x77004) are outside this BAR -- UFSDxe handoff assumed for
++ * clocks/rails; calibration success on the A71 unit is device-dependent.
++ */
++static BOOLEAN UkeUfsSm7150PhyPowerUp(_In_ PUKE_UFS_EXTENSION Ext) {
++    ULONG cfg1;
++    ULONG tmp;
++    ULONG elapsedUs;
++    ULONG i;
++
++    cfg1 = UkeUfsRegRead(Ext, UFS_QCOM_REG_UFS_CFG1);
++    UkeUfsRegWrite(Ext, UFS_QCOM_REG_UFS_CFG1, cfg1 | UFS_QCOM_CFG1_PHY_SOFT_RESET);
++    StorPortStallExecution(UFS_SM7150_PHY_RESET_MAX_US);
++    for (i = 0u; i < (sizeof(UkeUfsSm7150PhyCal) / sizeof(UkeUfsSm7150PhyCal[0])); ++i) {
++        UkeUfsRegWrite(Ext, UkeUfsSm7150PhyCal[i].Offset, UkeUfsSm7150PhyCal[i].Value);
++    }
++    if (Ext->Config.HSSeries == 2u) { /* Rate-B: hs_b_serdes single write 0x44 */
++        UkeUfsRegWrite(Ext, UFS_SM7150_PHY_RATEB_VCO_TUNE_MAP_OFF,
++                       UFS_SM7150_PHY_RATEB_VCO_TUNE_MAP_VAL);
++    }
++    UkeUfsMemBarrier();
++    cfg1 = UkeUfsRegRead(Ext, UFS_QCOM_REG_UFS_CFG1);
++    UkeUfsRegWrite(Ext, UFS_QCOM_REG_UFS_CFG1, cfg1 & ~UFS_QCOM_CFG1_PHY_SOFT_RESET);
++    StorPortStallExecution(UFS_SM7150_PHY_RESET_MAX_US);
++    tmp = UkeUfsRegRead(Ext, UFS_SM7150_PHY_SERDES_START_OFF);
++    tmp = (tmp & ~UFS_SM7150_PHY_SERDES_START_MASK) | UFS_SM7150_PHY_SERDES_START_MASK;
++    UkeUfsRegWrite(Ext, UFS_SM7150_PHY_SERDES_START_OFF, tmp);
++    UkeUfsMemBarrier();
++    elapsedUs = 0u;
++    while ((UkeUfsRegRead(Ext, UFS_SM7150_PHY_PCS_READY_OFF) &
++            UFS_SM7150_PHY_PCS_READY_MASK) == 0u) {
++        if (elapsedUs >= UFS_SM7150_PHY_POLL_TIMEOUT_US) {
++            return FALSE;
++        }
++        StorPortStallExecution(UFS_SM7150_PHY_POLL_STEP_US);
++        elapsedUs += UFS_SM7150_PHY_POLL_STEP_US;
++    }
++    return TRUE;
++}
++
++/*
++ * W10: ICE v3 enable (mainline qcom_ice_enable, ice.c:270-277 via
++ * ufs_qcom_ice_enable ufs-qcom.c:159-163,611-612), gated on CCAP@0x100:
++ * no crypto-cap entry advertised (or none AES-256-XTS) => skip, uke
++ * programs no keyslots (bypass posture). VERSION major must be 3, FUSE
++ * bits 0/1/2 clear, else fail closed. Allocator excluded: ICE_CONFIG
++ * 0x260C / ICE_NUM_CORE 0x2664 are written only when hw>=5 -- not ported.
++ */
++static BOOLEAN UkeUfsSm7150IceEnable(_In_ PUKE_UFS_EXTENSION Ext) {
++    ULONG ccap;
++    ULONG numCaps;
++    ULONG i;
++    ULONG val;
++    ULONG elapsedUs;
++    BOOLEAN xts256 = FALSE;
++
++    ccap = UkeUfsRegRead(Ext, UFS_REG_CCAP);
++    numCaps = ccap & 0xFFu; /* union ufs_crypto_capabilities.num_crypto_cap */
++    if (numCaps == 0u) {
++        return TRUE;
++    }
++    for (i = 0u; i < numCaps; ++i) {
++        ULONG entry = UkeUfsRegRead(Ext, UFS_REG_CRYPTOCAP0 + i * 4u);
++        if ((entry & 0xFFu) == UFS_CRYPTO_ALG_AES_XTS &&
++            ((entry >> 16) & 0xFFu) == UFS_CRYPTO_KEY_SIZE_256) {
++            xts256 = TRUE;
++            break;
++        }
++    }
++    if (!xts256) {
++        return TRUE;
++    }
++    val = UkeUfsRegRead(Ext, UFS_SM7150_ICE_MMIO_OFF + UFS_QCOM_ICE_REG_VERSION);
++    if (((val & UFS_QCOM_ICE_VERSION_MAJOR_MASK) >> UFS_QCOM_ICE_VERSION_MAJOR_SHIFT) !=
++        UFS_QCOM_ICE_EXPECTED_MAJOR) {
++        return FALSE;
++    }
++    if ((UkeUfsRegRead(Ext, UFS_SM7150_ICE_MMIO_OFF + UFS_QCOM_ICE_REG_FUSE_SETTING) &
++         UFS_QCOM_ICE_FUSE_MASK) != 0u) {
++        return FALSE;
++    }
++    val = UkeUfsRegRead(Ext, UFS_SM7150_ICE_MMIO_OFF + UFS_QCOM_ICE_REG_ADVANCED_CONTROL);
++    UkeUfsRegWrite(Ext, UFS_SM7150_ICE_MMIO_OFF + UFS_QCOM_ICE_REG_ADVANCED_CONTROL,
++                   val | UFS_QCOM_ICE_ADV_LOW_POWER);
++    val = UkeUfsRegRead(Ext, UFS_SM7150_ICE_MMIO_OFF + UFS_QCOM_ICE_REG_ADVANCED_CONTROL);
++    val |= UFS_QCOM_ICE_ADV_OPTIMIZATION;
++    StorPortStallExecution(UFS_QCOM_ICE_ADV_DELAY_US);
++    UkeUfsRegWrite(Ext, UFS_SM7150_ICE_MMIO_OFF + UFS_QCOM_ICE_REG_ADVANCED_CONTROL, val);
++    StorPortStallExecution(UFS_QCOM_ICE_ADV_DELAY_US);
++    elapsedUs = 0u;
++    while ((UkeUfsRegRead(Ext, UFS_SM7150_ICE_MMIO_OFF + UFS_QCOM_ICE_REG_BIST_STATUS) &
++            UFS_QCOM_ICE_BIST_STATUS_MASK) != 0u) {
++        if (elapsedUs >= UFS_QCOM_ICE_BIST_TIMEOUT_US) {
++            return FALSE;
++        }
++        StorPortStallExecution(UFS_QCOM_ICE_BIST_STEP_US);
++        elapsedUs += UFS_QCOM_ICE_BIST_STEP_US;
++    }
++    return TRUE;
++}
++
++/*
++ * W8: device-reset pulse hook. TLMM119 ACTIVE_LOW, assert 10-15 us,
++ * deassert, 10-15 us (suspend variant 10000-11000 us) -- constants in
++ * uke_ufs_hw.h. No GpioIo output resource exists in UFS0 _CRS
++ * (perfect3 UFS0 has no GPIO; _DEP is PEP0 only), so there is no pin to
++ * toggle from this StorPort miniport: stub returns FALSE (unsupported)
++ * and the QUERY DEVICE_INIT path is retained. DSDT lane must add
++ * GpioIo(GPIO119, ActiveLow) + _DEP GIO0 before this can drive the pin.
++ */
++static BOOLEAN UkeUfsSm7150DeviceResetPulse(_In_ PUKE_UFS_EXTENSION Ext) {
++    UNREFERENCED_PARAMETER(Ext);
++    return FALSE;
++}
++
+ BOOLEAN UkeUfsInitController(_In_ PUKE_UFS_EXTENSION Ext, _In_ BOOLEAN AtPassive) {
+     ULONG cfg1;
+     ULONG hcs;
+@@ -702,16 +905,11 @@ BOOLEAN UkeUfsInitController(_In_ PUKE_UFS_EXTENSION Ext, _In_ BOOLEAN AtPassive
+         }
+     }
+ 
+-    /* TODO U1/W7: no PHY/clock/reset/GDSC bring-up. Mainline does host-reset +
+-     * phy_init/power_on/calibrate + lane clocks (ufs-qcom.c:505-540,600-613);
+-     * SM7150 QMP tables exist (phy-qcom-qmp-ufs.c:431,450,1440,2206) but the
+-     * Windows mechanism is NO-SOURCE (perfect3 UFS0 has no GCC/PHY resource,
+-     * only _DEP PEP0; _CRS 0x14000 covers PHY aperture @0x1D87000 but this
+-     * driver maps only the HC). Assumes UFSDxe leaves PHY+clocks live.
+-     * TODO U2/W8: no device-reset GPIO pulse (DT TLMM119 ACTIVE_LOW,
+-     * sm7150-samsung-a71.dts:1413); QUERY DEVICE_INIT path retained.
+-     * TODO U3/W10: no inline-crypto (ICE) handling vs DT ice @0x1D90000
+-     * (sm7150.dtsi:1198-1206); exact reg sequence NO-SOURCE in audit lane. */
++    /* Port2 W7/W8/W10 (CA audit): pre-V4 PHY power-up, ICE v3 enable and
++     * device-reset hook are called below guarded by HwMajor<4 and by
++     * MmioLength covering the PHY (+0x3000) / ICE (+0xC000) apertures in
++     * the 0x14000 mapping. GCC BCR/GDSC (0x77000/0x77004) stay
++     * TODO-register: GCC base 0x100000 is outside this BAR. */
+ 
+     Ext->Telemetry.ConfigFlags =
+         ((Ext->Config.ReadOnlyMode != 0u) ? 1u : 0u) |
+@@ -724,6 +922,21 @@ BOOLEAN UkeUfsInitController(_In_ PUKE_UFS_EXTENSION Ext, _In_ BOOLEAN AtPassive
+         return FALSE;
+     }
+ 
++    /* W7-port2: SM7150 QMPv3 PHY power-up while HC is stopped (before
++     * HCE enable, mirroring downstream HCE PRE_CHANGE). Short BAR =>
++     * skip (UFSDxe-handoff assumption) and mark telemetry 1006. */
++    if (Ext->HwMajor < 4u) {
++        if (Ext->MmioLength >= UFS_SM7150_PHY_END_OFF) {
++            if (!UkeUfsSm7150PhyPowerUp(Ext)) {
++                Ext->Telemetry.Reserved = 1005u;
++                UkeUfsSaveTelemetry(Ext, AtPassive);
++                return FALSE;
++            }
++        } else {
++            Ext->Telemetry.Reserved = 1006u; /* PHY seq skipped: BAR too short */
++        }
++    }
++
+     /* W6/S4: CFG split (mainline ufs-qcom.c:424-430). QUNIPRO_SEL bit0 in
+      * CFG1 @0xDC always; G4_SEL bit5 in CFG0 @0xD8 only if hw>=5.
+      * Never write bit0 to 0xD8. */
+@@ -752,6 +965,22 @@ BOOLEAN UkeUfsInitController(_In_ PUKE_UFS_EXTENSION Ext, _In_ BOOLEAN AtPassive
+         return FALSE;
+     }
+ 
++    /* W10-port2: ICE v3 enable at HCE POST_CHANGE equivalent (mainline
++     * ufs-qcom.c:611-612), CCAP-gated inside the helper. Short BAR =>
++     * skip (bypass assumption) and mark telemetry 1008. */
++    if (Ext->HwMajor < 4u) {
++        if (Ext->MmioLength >= UFS_SM7150_ICE_END_OFF) {
++            if (!UkeUfsSm7150IceEnable(Ext)) {
++                Ext->Telemetry.Reserved = 1007u;
++                (VOID)UkeUfsStopController(Ext);
++                UkeUfsSaveTelemetry(Ext, AtPassive);
++                return FALSE;
++            }
++        } else if (Ext->Telemetry.Reserved == 0u) {
++            Ext->Telemetry.Reserved = 1008u; /* ICE seq skipped: BAR too short */
++        }
++    }
++
+     UkeUfsDisableAhit(Ext);
+     if (UkeUfsRegRead(Ext, UFS_REG_UTRLDBR) != 0u ||
+         UkeUfsRegRead(Ext, UFS_REG_UTMRLDBR) != 0u) {
+@@ -810,6 +1039,13 @@ BOOLEAN UkeUfsInitController(_In_ PUKE_UFS_EXTENSION Ext, _In_ BOOLEAN AtPassive
+ 
+     UkeUfsConfigureVendorClocks(Ext, AtPassive);
+ 
++    /* W8-port2: TLMM119 pulse hook -- currently unsupported (no GpioIo
++     * in UFS0 _CRS), so this is a documented no-op; the QUERY
++     * DEVICE_INIT path in UkeUfsWaitNopAndDeviceInit is retained. */
++    if (Ext->HwMajor < 4u) {
++        (VOID)UkeUfsSm7150DeviceResetPulse(Ext);
++    }
++
+     if (!UkeUfsWaitNopAndDeviceInit(Ext, AtPassive)) {
+         (VOID)UkeUfsStopController(Ext);
+         UkeUfsSaveTelemetry(Ext, AtPassive);
+# ===== W14 COSMETIC ONLY (non-functional INF display strings) =====
+diff --git a/drivers/uke-ufs/uke_ufs.inf b/drivers/uke-ufs/uke_ufs.inf
+index b36c77f..f4f6fec 100644
+--- a/drivers/uke-ufs/uke_ufs.inf
++++ b/drivers/uke-ufs/uke_ufs.inf
+@@ -1,7 +1,7 @@
+ ; SPDX-License-Identifier: MIT
+ ;
+ ; uke_ufs.inf
+-; Clean-room SM7675 UFS StorPort Miniport INF for Xiaomi Pad 7 (xiaomi-uke)
++; Clean-room UFS StorPort Miniport INF (SM7675 Pad 7 / SM7150 Galaxy A71)
+ ;
+ 
+ [Version]
+@@ -75,6 +75,6 @@ HKR, "Parameters\Device", "AutoHibern8IdleMs",0x00010003, 150
+ [Strings]
+ ProviderName       = "UKE WoA Project"
+ ManufacturerName   = "Xiaomi-UKE Community"
+-DiskName           = "UKE SM7675 UFS Driver Disk"
+-UkeUfs.DeviceDesc  = "UKE SM7675 Universal Flash Storage Host Controller"
+-UkeUfs.ServiceDesc = "UKE SM7675 UFS StorPort Miniport"
++DiskName           = "UKE SM7150 UFS Driver Disk"
++UkeUfs.DeviceDesc  = "UKE SM7150 Universal Flash Storage Host Controller"
++UkeUfs.ServiceDesc = "UKE SM7150 UFS StorPort Miniport"

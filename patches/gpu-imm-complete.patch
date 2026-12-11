@@ -1,0 +1,81 @@
+# gpu-imm-complete patch vs acpi/merged5/a71-merged5.dsl (GPUIMM lane DK, proposed only).
+# REAL: ADD \_SB.IMM0/IMM1 header-only (sister surya:30004-30016 exact:
+# HID QCOM149B, _SUB alias, _UID 0/1; no _CRS/_STA/_DEP/_HRV -- sisters
+# have none and DT has no IMM node, only apps_smmu=MMU0 + adreno_smmu=MMU1)
+# + GPU0 _DEP full sister 10-target set (surya:30033-30045). IMM is
+# DISTINCT from MMU0/MMU1 (own HID / own INF qciommu7150.inf plain
+# ACPI\QCOM149B) -- NOT a rename to {MMU0,MMU1}. No other device touched;
+# GPU0.AVS0 deliberately NOT added (needs VFE0 too, still absent).
+# Transplant to merged6/7: same GPU0 shape, apply with offset (see
+# acpi/GPUIMM-AUDIT.md). No _CRS invented for IMM (would duplicate MMU
+# windows).
+diff --git a/acpi/merged5/a71-merged5.dsl b/acpi/merged5/a71-merged5.dsl
+--- a/acpi/merged5/a71-merged5.dsl
++++ b/acpi/merged5/a71-merged5.dsl
+@@ -738,6 +738,29 @@ DefinitionBlock ("", "DSDT", 2, "QCOMM ", "SDM7150 ", 0x00000003)
+             Method (_STA, 0, NotSerialized) { Return (0x0F) }
+         }
+ 
++        // IOMMU companions (GPUIMM lane; sister-exact header-only).
++        // surya:30004-30016 (SM7150): HID QCOM149B, _SUB alias, _UID.
++        // No _CRS/_STA/_DEP/_HRV in either sister (a52q:41589-41601
++        // same shape, SM7125 HID QCOM089B) and no DT node: DT has only
++        // two SMMUs (apps_smmu = MMU0, adreno_smmu = MMU1). Distinct
++        // from MMU0/MMU1 (QCOM1409 / qcsmmu7150.inf): Moorea BSP
++        // qciommu7150.inf binds plain ACPI\QCOM149B (no REV line),
++        // so no _HRV needed. Inventing _CRS here would duplicate the
++        // MMU0/MMU1 windows. See acpi/GPUIMM-AUDIT.md.
++        Device (IMM0)
++        {
++            Name (_HID, "QCOM149B")
++            Alias (\_SB.PSUB, _SUB)
++            Name (_UID, Zero)
++        }
++
++        Device (IMM1)
++        {
++            Name (_HID, "QCOM149B")
++            Alias (\_SB.PSUB, _SUB)
++            Name (_UID, One)
++        }
++
+         // Display/GPU placeholder only (mirror surya GPU0 header). No GPU
+         // acceleration claimed; basic display path is UEFI GOP/simplefb
+         // (framebuffer @0x9C000000 in A71 dts). DXKM INF carries a
+@@ -753,6 +776,23 @@ DefinitionBlock ("", "DSDT", 2, "QCOMM ", "SDM7150 ", 0x00000003)
+             {
+                 Method (_ADR, 0, NotSerialized) { Return (Zero) }
+             }
++            // GPUIMM: sister _DEP restored verbatim (surya:30033-30045
++            // / a52q:41618-41630, 10 targets). All 10 present now:
++            // IMM0/IMM1 added above; MMU0/MMU1/PEP0/PMIC/PILC/RPEN/
++            // TREE/SCM0 already in merged5. See acpi/GPUIMM-AUDIT.md.
++            Name (_DEP, Package (0x0A)
++            {
++                \_SB.MMU0,
++                \_SB.MMU1,
++                \_SB.IMM0,
++                \_SB.IMM1,
++                \_SB.PEP0,
++                \_SB.PMIC,
++                \_SB.PILC,
++                \_SB.RPEN,
++                \_SB.TREE,
++                \_SB.SCM0
++            })
+             // GPU0 MDSS window + _DOD stub (proposed, GPU0CRS lane;
+             // see acpi/GPU0CRS-AUDIT.md). Window/IRQ traced: sisters
+             // surya:30050-30061 / a52q:41635-41646
+@@ -761,9 +801,9 @@ DefinitionBlock ("", "DSDT", 2, "QCOMM ", "SDM7150 ", 0x00000003)
+             // <GIC_SPI 83 IRQ_TYPE_LEVEL_HIGH> (dtsi:1584; GIC_SPI=0,
+             // IRQ_TYPE_LEVEL_HIGH=4) -> ACPI 83+32=115 (0x73)
+             // Level/ActiveHigh. Only this window/IRQ: other sister
+-            // GPU0 windows/IRQs deferred. No _DEP (sister chain needs
+-            // IMM0/IMM1/PILC/RPEN/TREE, absent here) and no GpioIo
+-            // (sister pin 0x21 != A71 panel TLMM11/10; deferred).
++            // GPU0 windows/IRQs deferred. _DEP restored above
++            // (GPUIMM lane); no GpioIo (sister pin 0x21 != A71 panel
++            // TLMM11/10; deferred).
+             Method (_CRS, 0, NotSerialized)
+             {
+                 Name (ABUF, ResourceTemplate ()
