@@ -5,9 +5,13 @@ flashing, bootloader/unlock steps, or adb/fastboot writes by this
 project). User device tests of the FD9 and FD10 boot images have since
 run — see Device test status below.
 
-**Git snapshot:** snapshot 23:26, 34 uncommitted lane files at lane
-start; local HEAD `ca593b019faab9592979869b2de293ddab2fc382`, also the
-last known pushed sha per `PUSH41-AUDIT.md` (no network check here).
+**Git snapshot:** snapshot 23:45, 43 uncommitted lane files at lane
+start; local HEAD `797086d3226352dc66c4d9ce2e0663a824d25669` (snapshot
+only per `PUSH47-AUDIT.md`; `PUSH48` may land mid-lane, no push-state
+claim beyond that snapshot). Prior v4 snapshot: snapshot 23:26, 34
+uncommitted lane files at lane start; HEAD
+`ca593b019faab9592979869b2de293ddab2fc382`, also the last known pushed
+sha per `PUSH41-AUDIT.md` (no network check here).
 
 ## Device test status — FD10 passes memory init, hangs in DxeCore; FD11 packed, hang cause unknown (read first)
 
@@ -99,10 +103,10 @@ Download Mode + stock boot reflash (exact-variant stock firmware) — see
   17 before audio+mcfg integration), `pil_ext_patch: APPLIED`
   (`VENDORPOP-AUDIT.md`, `PILEXTRECOVER-AUDIT.md`); vendor SEC07150=20
   with audio+mcfg integrated live in `scripts/stage-drivers.py`
-  sha256 `7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39` (uncommitted)
-  (`SHAFIX2-AUDIT.md`; committed HEAD blob `db6c118eeafac471b33b5e38310cf9ee702f046b34bb7d2f0d7b08a826645831` per `VERIFY3-AUDIT.md` / `PUSH41-AUDIT.md`), and `validate.py` sole FAIL `iso-present`
+  sha256 `7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39` (pushed in PUSH43, HEAD blob; README4-era `(uncommitted)`)
+  (`SHAFIX2-AUDIT.md`, `PUSH43-AUDIT.md`; historical former committed HEAD blob `db6c118eeafac471b33b5e38310cf9ee702f046b34bb7d2f0d7b08a826645831` per `VERIFY3-AUDIT.md` / `PUSH41-AUDIT.md`), and `validate.py` sole FAIL `iso-present`
   (drivers-present PASS),
-  harness health (snapshot): 117/187 pass (`HARNSWEEP-AUDIT.md`, drift noted); fixes since (SHAFIX lanes, uncommitted) not re-swept — no new pass count claimed,
+  harness health (snapshot): 117/187 pass (`HARNSWEEP-AUDIT.md`, drift noted); SHAFIX3-8 fixed 12 harnesses since (2 per batch), not re-swept — no new pass count claimed,
   WinPE zip usable-with-manual-synthesis with the real-tree builder run
   rc 0 (`WINPECHK-AUDIT.md`; no `WINPEBUILD-AUDIT.md` at this snapshot),
   GPT/ESP image builder rehearsal without ISO (`IMAGE-REHEARSAL-AUDIT.md`,
@@ -126,6 +130,19 @@ Download Mode + stock boot reflash (exact-variant stock firmware) — see
   GPU/camera/audio/sensors expected absent even on best sisters.
 - Release assets: `Mu-a71-boot.img` (sha256 `f2cd324ddc4b9f31d82a714c1dbb8d537ef8d952a1d4a81a4e3757bf076ef5aa`, host-verified, **NOT device-tested**),
   `SILICIUM_UEFI-windows8.fd`, `SHA256SUMS.txt`. Verify hashes before use.
+  - `Mu-a71-boot-seclog.img` (1542144 B, sha256
+    `75bfa64ccfa38ca780d7d000f40a3a114162e1b4cef5cac44bc36ddb5dd979e3`,
+    embedded FD sha256
+    `79db00735d6b34d4ea35e752cf710f84db3410450dafec3e0a48c00d495818ed`,
+    inner FrameBuffer glyph 0 vs canonical 43): A1-branch asset
+    (`SECLOGFD-AUDIT.md`), flash gated on photo evidence (FD2 class
+    A1); kills FB diagnostics — **not a fix**.
+  - `Mu-a71-boot-memmaprev.img` (1564672 B, sha256
+    `731d8033f04e418cb1a4f73328b027abd5a79d0d06ec2c8b8823d28077fe01d4`,
+    embedded FD sha256
+    `266fd7480b6fa9230ed2dc47a2c5edb9e2ca768d11c7acf3cb6e5d32af9f3702`,
+    82 descriptors): B-branch asset, outcome-B (`MEMMAPFD-AUDIT.md`),
+    flash gated on photo — **NOT a fix**.
 
 ## Safety — read before touching a device
 
@@ -162,8 +179,8 @@ but `vendor/drivers` is now populated locally with the complete
 Moorea stack — 109 INFs staged (110 on disk), 13 patched, 20 `&SUBSYS_SEC07150` lines
 (SEC07150=20), `pil_ext_patch: APPLIED` (`VENDORPOP-AUDIT.md`);
 vendor SEC07150=20 (audio+mcfg integrated live, `scripts/stage-drivers.py`
-sha256 `7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39` (uncommitted),
-`SHAFIX2-AUDIT.md`; committed HEAD blob `db6c118eeafac471b33b5e38310cf9ee702f046b34bb7d2f0d7b08a826645831`, `VERIFY3-AUDIT.md` / `PUSH41-AUDIT.md`); `validate.py` passes `drivers-present` and its sole
+sha256 `7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39` (pushed in PUSH43, HEAD blob; README4-era `(uncommitted)`),
+`SHAFIX2-AUDIT.md`, `PUSH43-AUDIT.md`; historical former committed HEAD blob `db6c118eeafac471b33b5e38310cf9ee702f046b34bb7d2f0d7b08a826645831`, `VERIFY3-AUDIT.md` / `PUSH41-AUDIT.md`); `validate.py` passes `drivers-present` and its sole
 FAIL is `iso-present` until the user supplies the Win11 ARM ISO.
 Build status: FD11 canonical defaults (no env overrides — no
 `MERGED8_DSDT`, no `FD11_ALLOW_NO_HEAP2`; `FD11BUILD2-AUDIT.md`), FD
@@ -345,7 +362,7 @@ is FLASH-READY integrity-verified, the pristine control
 on FD2 outcome-A, Stage 1.5 A1/A2), the merged8 validator exits 0, the
 Moorea stack
 is complete in `vendor/drivers` (109 INFs staged, SEC07150=20, live
-`7b45ef9c…` (uncommitted); `validate.py` sole FAIL `iso-present`), and the local
+`7b45ef9c…` (pushed in PUSH43, HEAD blob; README4-era `(uncommitted)`); `validate.py` sole FAIL `iso-present`), and the local
 WinPE zip is usable
 after one manual copy — the next device step is the ASSERT photo in
 `TEST-GUIDE.md` GUIDE2 §1 / `BISECT-PROTOCOL.md` (FD2 first, phone
