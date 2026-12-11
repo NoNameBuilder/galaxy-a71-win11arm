@@ -2,7 +2,9 @@
 """Stdlib harness: README6 status-refresh tokens (count, snapshot, assets).
 
 Asserts README.md carries:
-- SHAFIX3-13 fixed 22 harnesses (README5-era SHAFIX3-8 fixed 12 kept)
+- SHAFIX3-27 fixed 48 harnesses (39+2+2+2+1+2=48; README8-era
+  SHAFIX3-22 fixed 39, README6-era SHAFIX3-13 fixed 22 and
+  README5-era SHAFIX3-8 fixed 12 kept)
 - git snapshot 00:11, 69 lane-start files, HEAD cfeacfc8 (PUSH50-AUDIT.md,
   PUSH51 may land, snapshot wording only); prior v5/v4 snapshots retained
 - seclog/memmaprev assets with oversize >1533952 B fit-not-claimed flags
@@ -21,7 +23,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-NEW_COUNT = "SHAFIX3-13 fixed 22 harnesses"
+NEW_COUNT = "SHAFIX3-27 fixed 48 harnesses"
 SECLOG_SHA = "75bfa64ccfa38ca780d7d000f40a3a114162e1b4cef5cac44bc36ddb5dd979e3"
 MEMMAP_SHA = "731d8033f04e418cb1a4f73328b027abd5a79d0d06ec2c8b8823d28077fe01d4"
 HEAD_SHA = "cfeacfc83f6a43bb1a49687581e8466df8a38c45"
@@ -29,7 +31,9 @@ HEAD_SHA = "cfeacfc83f6a43bb1a49687581e8466df8a38c45"
 TOKENS = [
     ("new fixed count", NEW_COUNT),
     ("README5-era count kept", "SHAFIX3-8 fixed 12 harnesses"),
-    ("2 per batch", "2 per batch"),
+    ("README6-era count kept", "SHAFIX3-13 fixed 22 harnesses"),
+    ("SHAFIX3-22 fixed 39 harnesses", "SHAFIX3-22 fixed 39 harnesses"),
+    ("48-count arithmetic", "39+2+2+2+1+2=48"),
     ("no new pass count", "no new pass count claimed"),
     ("sweep 117/187", "117/187"),
     ("HARNSWEEP audit", "HARNSWEEP-AUDIT.md"),

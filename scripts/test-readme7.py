@@ -2,16 +2,19 @@
 """Stdlib harness: README7 status-refresh tokens (count, snapshot, stock, r08rev).
 
 Asserts README.md carries:
-- SHAFIX3-20 fixed 36 harnesses (README6-era SHAFIX3-13 fixed 22 and
-  README5-era SHAFIX3-8 fixed 12 kept as prior-era history)
+- SHAFIX3-27 fixed 48 harnesses (39+2+2+2+1+2=48; README8-era
+  SHAFIX3-22 fixed 39, README7-era SHAFIX3-20 fixed 36, README6-era
+  SHAFIX3-13 fixed 22 and README5-era SHAFIX3-8 fixed 12 kept as
+  prior-era history)
 - git snapshot 00:21, 90 lane-start files, HEAD 99327f32 (PUSH53-AUDIT.md,
   PUSH54 may land, snapshot wording only); prior v6/v5/v4 snapshots retained
 - STOCK-READY.md stock pointer: AP+BL on disk in ~/Downloads/, AP sha256
   pending APVERIFY, no sha claimed
-- seclog/memmaprev/r08rev assets with oversize >1533952 B fit-not-claimed
-  flags; r08rev present host-side, B1-split, NOT a fix, GUIDE13 audit
-  absent (TEST-GUIDE row not claimed landed)
-- PHONE-READY.md phone-steps runbook pointer, stage pushed label, regressions
+- seclog/memmaprev/r08rev/r11rev assets with oversize >1533952 B
+  fit-not-claimed flags; r08rev/r11rev present host-side, B1-split,
+  NOT a fix, GUIDE13 row landed pushed in PUSH57
+- PHONE-READY.md phone-steps runbook pointer + PHOTO-INTAKE pointer
+  landed per RUNBOOK4-AUDIT.md, stage pushed label, regressions
 
 --seed: writes a tmp copy of README with the new fixed-count token
 stripped -> FAIL. Exit: 0 PASS, 1 FAIL, 2 BLOCKED.
@@ -24,7 +27,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-NEW_COUNT = "SHAFIX3-20 fixed 36 harnesses"
+NEW_COUNT = "SHAFIX3-27 fixed 48 harnesses"
 SECLOG_SHA = "75bfa64ccfa38ca780d7d000f40a3a114162e1b4cef5cac44bc36ddb5dd979e3"
 MEMMAP_SHA = "731d8033f04e418cb1a4f73328b027abd5a79d0d06ec2c8b8823d28077fe01d4"
 R08REV_SHA = "7518706f2aa0f37b9c621c200c73b690012f67a622a68dd500bfb5793f1868bb"
@@ -32,9 +35,11 @@ HEAD_SHA = "99327f32d3b22ee8fb933e1d7406d0814140bbd0"
 
 TOKENS = [
     ("new fixed count", NEW_COUNT),
+    ("README8-era count kept", "SHAFIX3-22 fixed 39 harnesses"),
+    ("README7-era count kept", "SHAFIX3-20 fixed 36 harnesses"),
     ("README6-era count kept", "SHAFIX3-13 fixed 22 harnesses"),
     ("README5-era count kept", "SHAFIX3-8 fixed 12 harnesses"),
-    ("2 per batch", "2 per batch"),
+    ("count arithmetic 48", "39+2+2+2+1+2=48"),
     ("no new pass count", "no new pass count claimed"),
     ("sweep 117/187", "117/187"),
     ("HARNSWEEP audit", "HARNSWEEP-AUDIT.md"),
@@ -66,11 +71,14 @@ TOKENS = [
     ("r08rev B1-split label", "B1-split R08-only asset"),
     ("r08rev present host-side", "present host-side"),
     ("r08rev audit", "R08FD2-AUDIT.md"),
-    ("guide13 row not claimed landed", "GUIDE13 audit absent"),
+    ("r11rev full sha", "cacbb7ada8c5fc520590552e9ce1ca9a6bf5fc97223b200af189038e110aab4b"),
+    ("r11rev artifact", "Mu-a71-boot-r11rev.img"),
+    ("guide13 row landed pushed PUSH57", "GUIDE13-AUDIT.md` (pushed in PUSH57"),
     ("oversize flag", "oversize >1533952 B"),
     ("fit not claimed", "fit not claimed"),
     ("TEST-GUIDE assets section", "Boot image assets"),
     ("PHONE-READY pointer", "PHONE-READY.md"),
+    ("PHONE-READY PHOTO-INTAKE pointer landed", "PHOTO-INTAKE pointer landed per `RUNBOOK4-AUDIT.md`"),
     ("phone-steps runbook label", "Phone-steps runbook"),
     ("stage pushed label", "pushed in PUSH43"),
     ("regression pristine sha", "d6fb941a"),
