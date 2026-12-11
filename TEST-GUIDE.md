@@ -184,14 +184,15 @@ not repeatedly flash the same FD9 image.
    838878208). This produces the image with the tree on both slices
    (guide Method-2 layout). It is a carrier/proof — you do not flash
    it whole; in step 5 you push the tree contents (or `dd` the `pe`
-   slice only).
+   slice only; the ESP slice is not deployed anywhere — step 5).
 4. In a custom recovery with `adb` (this step needs a recovery that
    provides `adb` and lets you push `parted`/`gdisk` — the stock
    recovery cannot do this): push `parted` and `gdisk` into
    `/workspace`, run `parted /dev/block/by-name/sda`, note the
    `userdata` partition number/start/end from `print` (twice, before
    any `rm`) — number `<N>`, start `U0s`, end `U0e` are **UNKNOWN**
-   until that `print`. Shrink `userdata` by the exact `pe` slot:
+   until that `print`. Shrink `userdata` by the exact `pe` slot —
+   create `pe` only, no ESP partition in the primary deploy:
    1638332 sectors = 838825984 B (≈800 MiB, 799.967 MiB), **not**
    4 GiB. Sector-exact (`WINPEDEPLOY-AUDIT.md` §5.1; GPT tail
    caveat: `<U0e>` must mean the old `userdata` end = last usable
@@ -268,21 +269,30 @@ not repeatedly flash the same FD9 image.
    device. If this method is used, skip the `mkfs.fat` on `pe`
    above — the slice is already FAT32.
 
-   ESP slice — **dest UNKNOWN, skip if unknown, do not invent one.**
-   The host extraction exists (`dd if=out/a71-winpe.img
-   of=<host_esp_slice> bs=512 skip=34 count=1638400`, byte offset
-   17408; `mcopy -i out/a71-winpe.img@@17408`), but Step 2 creates
-   no ESP partition and names no ESP block device, and no PIT dump
-   exists — do not deploy the ESP slice anywhere until a real
-   PIT/`print` assigns it a dest. Whole-image `dd` and
+   ESP slice — **not deployed anywhere.** `pe` already carries the
+   identical boot content (`EFI/BOOT/BOOTAA64.EFI` and
+   `EFI/Microsoft/Boot/bootmgfw.efi`+BCD), so the primary deploy
+   creates/tests `pe` only (1638332 sectors = 838825984 B,
+   `skip=1638434 count=1638332` above). Whole-image `dd` and
    `fastboot flash out/a71-winpe.img` remain prohibited.
+
+   <details><summary>Contingency only — ESP partition if BDS ignores `pe`</summary>
+   Only if BDS does not find the `pe` files: shrink 3276732s,
+   `userdata [U0s, U0e-3276732]`, ESP `[U0e-3276731, U0e-1638332]`
+   (`dd ... bs=512 skip=34 count=1638400`), `pe [U0e-1638331, U0e]`
+   (`skip=1638434 count=1638332`);
+   ESP device token UNKNOWN until `print` — MUST-VERIFY ON DEVICE.
+   </details>
 6. Reboot into UEFI again (`fastboot boot out/Mu-a71-boot.img`) and
-   boot Windows PE: either BDS enumerates the ESP
-   `\EFI\Microsoft\Boot\bootmgfw.efi`, or the `pe` partition's
-   `\EFI\BOOT\BOOTAA64.EFI` fallback, or you create a Boot#### entry in
-   the EDK2 Boot Manager pointing at `\EFI\BOOT\BOOTAA64.EFI` on the
-   `pe` volume. Whether Mu's BDS auto-enumerates the `pe` fallback
-   without a Boot#### entry is **UNKNOWN until tested on device**.
+   boot Windows PE from `pe`: BDS → `\EFI\Microsoft\Boot\bootmgfw.efi`
+   on `pe`, or the `pe` `\EFI\BOOT\BOOTAA64.EFI` fallback, or you
+   create a Boot#### entry in the EDK2 Boot Manager pointing at
+   `\EFI\BOOT\BOOTAA64.EFI` on the `pe` volume. BootOrder persistence
+   across a temp boot, and whether BDS auto-enumerates the `pe`
+   fallback without a Boot#### entry, are **UNKNOWN until tested on
+   device**. Photo/success criteria per the `BISECT-PROTOCOL.md`
+   pointer in the 2026-12 update below — keep that pointer, no
+   second criteria set here.
 
 **Expected if it works:** the Windows Boot Manager / WinPE boot menu,
 then the WinPE desktop or command prompt, with `sources\boot.wim`
@@ -333,7 +343,7 @@ user ISO exist. Until then, Step 2 is the ceiling.
 | Hang at DXE Heap memory-region message (early UEFI console, no UEFI UI) | Known FD9 issue: `Mu-a71-boot9.img` device-tested 2026 on SM-A715F hangs at DXE Heap; memmap patch stack suspected, fix in progress | Do **not** repeatedly flash the same FD9 image. Force-reboot (Volume Down + Power held 10–20 s), then recover via Samsung Download Mode + exact-variant stock boot reflash (see reboot-loop row below). FD8 `Mu-a71-boot.img` is host-verified, not device-tested |
 | DxeCore assert / Length hang (after DXE Heap line, no UEFI UI) | Known FD10 result: `out/Mu-a71-boot10.img` passes memory init, then hangs at a DxeCore Length ASSERT; exact screen text **unproven** (paraphrase only). Two binary-proven candidates, neither reachable on modelled inputs (`acpi/GCD-AUDIT.md` NEGATIVE, `acpi/ASSERTSCAN-AUDIT.md`): `ASSERT [DxeCore] MemoryProtectionSupport.c(529): (*Length & 0xFFF) == 0` or `ASSERT [DxeCore] Gcd.c(2791): Length >= MinimalMemorySizeNeeded` (FD10 line; pristine 2518) | **Photograph the screen first** — see "ASSERT photo step" in the 2026-12 update below; the photo decides which candidate it is. Hold **Volume Down + Power ~10 s** until the phone powers off / force-reboots. Do **not** repeatedly flash the same image. Then recover via Samsung Download Mode + exact-variant stock boot reflash (see reboot-loop row below) |
 | Phone hangs at the Samsung logo / black screen after `fastboot boot` | Wrong-variant DTB, or a firmware (XBL) version mismatch — this build is based on stock firmware `DXB1` (`BL_A715FXXSBDXB1...`, see `README.md` Phase 3) | Abort with Volume Down + Power held 10–20 s. Confirm the model really is SM-A715F (not SM-A716*). Do not retry flashing anything — report back (below) with your exact stock firmware/build |
-| UEFI/Boot Manager shows no boot entry for Windows/WinPE | ESP/`pe` files missing, or BDS did not enumerate the partition | In Step 2 terms: verify `efi/`, `sources/`, `boot/` are at the `pe` root and `EFI/BOOT/BOOTAA64.EFI` exists; check whether Mu needs a manual Boot#### entry (UNKNOWN — `WINPE-AUDIT.md`). Note the temp-boot image alone contains no Windows files |
+| UEFI/Boot Manager shows no boot entry for Windows/WinPE | `pe` files missing, or BDS did not enumerate the partition | In Step 2 terms: verify `efi/`, `sources/`, `boot/` are at the `pe` root and `EFI/BOOT/BOOTAA64.EFI` exists; check whether Mu needs a manual Boot#### entry (UNKNOWN — `WINPE-AUDIT.md`), and only then the step-5 ESP contingency. Note the temp-boot image alone contains no Windows files |
 | Reboot loop / phone will not boot Android | A Step 2 partition change went wrong, or a temp boot left the bootloader waiting | Force-reboot (Volume Down + Power). If Android still will not boot, recovery is Samsung Download Mode + Odin with the **exact-variant stock firmware** (same model, region/CSC and binary-revision family — a mismatched package may refuse to flash). Example stock BL package on this host (example only, not a download link): `/home/signalss/Downloads/BL_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5.zip` |
 | `fastboot boot` errors immediately (e.g. "Failed to boot") | Bootloader locked, or AVB/vbmeta rejects the custom image | Confirm the bootloader is unlocked and the screen shows fastboot mode. AVB acceptance is unproven (`BOOTIMG-AUDIT.md`) — report the exact error text back |
 
@@ -363,7 +373,9 @@ used:
 - `WINPEBUILD-AUDIT.md` / `WINPEDEPLOY-AUDIT.md` — built+verified
   `out/a71-winpe.img` (1677721600 B, sha256 above) and the corrected
   Step 2 deploy spec (exact 838825984 B `pe` slot, contents-push,
-  whole-image `dd` prohibited, ESP dest UNKNOWN).
+  whole-image `dd` prohibited, ESP slice not deployed anywhere —
+  identical boot content on `pe`; ESP-partition contingency only if
+  BDS ignores `pe`).
 - `scripts/pack-bootimg.py`, `scripts/make-winpe-image.py`,
   `scripts/make-production-image.py` — the three host tools named above.
 - `README.md`, `INVENTORY.md` — project status and exact-variant notes.
@@ -498,7 +510,7 @@ signing section before expecting either driver to load.
 |---|---|
 | `out/Mu-a71-boot10.img` (FD10) | 1533952 B, sha256 `ccc3478ce91fc487e284852c04f9644d55fd15ec1e891eeef306ece3a2abc032` — device-flashed; hangs at the DxeCore Length ASSERT above (`FD10-REPORT.md`) |
 | `out/Mu-a71-boot11.img` (FD11) | 1564672 B, sha256 `592331d97f6d4a1786841ba22e7d51cbd58614f8b2250d2ad0594d2db8e94c17`; FD `out/SILICIUM_UEFI-windows11.fd` 3145728 B, sha256 `5989059b2c50f770c6deff5f02b091fe588cfa177bc0598f67d9c99425250da1` — artifact ready only, **NOT a fix**, same ASSERT expected (`BOOT11-AUDIT.md`) |
-| WinPE image | Built+verified (`WINPEBUILD-AUDIT.md` §4): `out/a71-winpe.img` 1677721600 B (1600 MiB), sha256 `b4147c3cbcd5e5c1099f14823a85ca30ff80771f41951b1df29c448302ff99e7`; ESP 838860800 B + `pe` 838825984 B (≈800 MiB) — deploy per Step 2 steps 4–5 as corrected by `WINPEDEPLOY-AUDIT.md` (exact 838825984 B shrink, contents-push, ESP dest UNKNOWN) |
+| WinPE image | Built+verified (`WINPEBUILD-AUDIT.md` §4): `out/a71-winpe.img` 1677721600 B (1600 MiB), sha256 `b4147c3cbcd5e5c1099f14823a85ca30ff80771f41951b1df29c448302ff99e7`; ESP 838860800 B + `pe` 838825984 B (≈800 MiB) — deploy per Step 2 steps 4–5 as corrected by `WINPEDEPLOY-AUDIT.md`/`ESPDEST-AUDIT.md` (exact 838825984 B shrink, contents-push, `pe` only — ESP slice not deployed anywhere, identical boot content on `pe`; contingency ESP partition only if BDS ignores `pe`) |
 | ACPI validator (merged8) | `python3 scripts/check-acpi.py acpi/merged8/a71-merged8.dsl` → exit 0, 74 pass / 0 fail / 45 warn, CAMP PASS (`acpi/CHECKINT-AUDIT.md`) |
 | GCD investigation | **Negative:** no memmap patch justified; both ASSERT candidates are unreachable on modelled inputs — modelled Length `0x966000` vs Minimal `0x1D2000`, margin `0x794000` (`acpi/GCD-AUDIT.md`). The photo in §1 is what settles it |
 
