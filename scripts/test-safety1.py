@@ -3,16 +3,16 @@
 
 Default: recomputes the token census from the 5 source docs
 (`heimdall|fastboot|flash|Odin` case-insensitive substring OR standalone
-`\\bdd\\b`), asserts measured post-GUIDE26/GUIDE27 census total /
-per-file counts / verdict counts (SAFE 188 / AMBIGUOUS 2 / CONTRADICTION 0)
-in SHAFIX30-AUDIT.md (superseding census; SAFETY1-AUDIT.md prohibition
+`\\bdd\\b`), asserts measured post-GUIDE30/GUIDE31 census total /
+per-file counts / verdict counts (SAFE 195 / AMBIGUOUS 0 / CONTRADICTION 0)
+in SHAFIX32-AUDIT.md (superseding census; SAFETY1-AUDIT.md prohibition
 tokens still asserted there), `--BOOT`-only heimdall-flash flags, zero
 
 `.lz4` heimdall flash images, the ±3-line `≤ BOOT` gate rule (remaining
 ungated flash lines == AMBIG below), and absence of the TEST-GUIDE dd
 ESP shorthand (expanded form present). No device commands executed.
 
---seed: copies SHAFIX30-AUDIT.md into tmp/phase-shafix30/ scratch, flips
+--seed: copies SHAFIX32-AUDIT.md into tmp/phase-shafix32/ scratch, flips
 the census-count token in the copy; census-token asserts FAIL -> exit 1
 (expected); production audits + sources untouched. Seed scratch
 self-cleans on every exit.
@@ -28,28 +28,26 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 AUDIT = ROOT / "SAFETY1-AUDIT.md"
-CENSUS_AUDIT = ROOT / "SHAFIX30-AUDIT.md"
+CENSUS_AUDIT = ROOT / "SHAFIX32-AUDIT.md"
 SOURCES = ["TEST-GUIDE.md", "PHONE-READY.md", "BISECT-PROTOCOL.md",
            "STOCK-READY.md", "PHOTO-INTAKE.md"]
-SCRATCH = ROOT / "tmp" / "phase-shafix30"
+SCRATCH = ROOT / "tmp" / "phase-shafix32"
 TOKEN = re.compile(r"heimdall|fastboot|flash|Odin", re.I)
 DD = re.compile(r"\bdd\b")
 FLASH_CMD = re.compile(r"heimdall flash\s+(--[A-Za-z]+)\s+(\S+)")
 
-# Measured post-GUIDE26/GUIDE27(+GUIDE28 PHONE-READY) census.
-EXPECTED_TOTAL = 190
+# Measured post-GUIDE30/GUIDE31 census (SHAFIX32-AUDIT.md snapshot).
+EXPECTED_TOTAL = 195
 EXPECTED_PER_FILE = {
-    "TEST-GUIDE.md": 81, "PHONE-READY.md": 14, "BISECT-PROTOCOL.md": 80,
-    "STOCK-READY.md": 5, "PHOTO-INTAKE.md": 10,
+    "TEST-GUIDE.md": 81, "PHONE-READY.md": 14, "BISECT-PROTOCOL.md": 83,
+    "STOCK-READY.md": 7, "PHOTO-INTAKE.md": 10,
 }
-EXPECTED_SAFE, EXPECTED_AMB = 188, 2
+EXPECTED_SAFE, EXPECTED_AMB = 195, 0
 
 # Remaining AMBIGUOUS lines: flash lines lacking a `≤ BOOT` gate within
-# ±3 lines (measured in TEST-GUIDE + BISECT-PROTOCOL + PHONE-READY:
-# none; STOCK-READY:10 and :36 remain ungated).
-AMBIG = {
-    ("STOCK-READY.md", 10), ("STOCK-READY.md", 36),
-}
+# ±3 lines (measured: none; GUIDE31 gated former STOCK-READY:10/:36,
+# now gates :10/:37 above flash :11/:38).
+AMBIG = set()
 
 PROHIBITION_TOKENS = [
     "Never run `fastboot flash`",
@@ -160,7 +158,7 @@ def main():
             text = CENSUS_AUDIT.read_text(errors="replace")
             needle = f"Census total: {total} lines"
             flipped = text.replace(needle, "Census total: 999 lines")
-            copy = SCRATCH / "SHAFIX30-AUDIT-seed.md"
+            copy = SCRATCH / "SHAFIX32-AUDIT-seed.md"
             copy.write_text(flipped)
             print(f"seed copy: {copy} ({needle} -> Census total: 999 lines)")
             check("seed: census-count token flipped in tmp copy",
@@ -186,25 +184,25 @@ def main():
     a = AUDIT.read_text(errors="replace")
     ca = CENSUS_AUDIT.read_text(errors="replace")
     check("SAFETY1-AUDIT.md present", AUDIT.is_file())
-    check("SHAFIX30-AUDIT.md present (superseding census)", CENSUS_AUDIT.is_file())
+    check("SHAFIX32-AUDIT.md present (superseding census)", CENSUS_AUDIT.is_file())
     check("census: phone-ready 52 lines",
           len((ROOT / "PHONE-READY.md").read_text(errors="replace").splitlines()) == 52)
-    check("census total 190", total == EXPECTED_TOTAL, f"total={total}")
-    check("census per-file 81/14/80/5/10", per_file == EXPECTED_PER_FILE,
+    check("census total 195", total == EXPECTED_TOTAL, f"total={total}")
+    check("census per-file 81/14/83/7/10", per_file == EXPECTED_PER_FILE,
           f"per_file={per_file}")
     for t in toks:
-        check(f"SHAFIX30 census token {t!r}", t in ca)
+        check(f"SHAFIX32 census token {t!r}", t in ca)
     for t in stoks:
         check(f"SAFETY1 token {t!r}", t in a)
     check("verdict counts sum to census total", safe + amb == total,
           f"safe={safe} amb={amb} total={total}")
-    check("expected verdict split 188/2/0", (safe, amb) == (EXPECTED_SAFE, EXPECTED_AMB),
+    check("expected verdict split 195/0/0", (safe, amb) == (EXPECTED_SAFE, EXPECTED_AMB),
           f"safe={safe} amb={amb}")
     check("contradictions 0 asserted", "CONTRADICTION: 0" in a and "CONTRADICTION: 0" in ca)
 
-    # ±3 gate rule: remaining ungated flash lines == AMBIG (STOCK only).
+    # ±3 gate rule: remaining ungated flash lines == AMBIG (none).
     ungated = ungated_flash_lines()
-    check("±3 ≤BOOT gate: ungated flash lines == STOCK-READY.md:10,36",
+    check("±3 ≤BOOT gate: ungated flash lines == []",
           ungated == sorted(AMBIG), f"ungated={ungated}")
 
     # Source-level checks: flags and .lz4 images in heimdall flash commands.
