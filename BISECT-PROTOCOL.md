@@ -56,6 +56,16 @@ differs, stop and report — do not flash.
   flash `out/Mu-a71-boot9.img` in this protocol (known DXE Heap
   hang; it masks the DxeCore stage and has zero bisect value here).
 
+### Readback note — heimdall cannot verify BOOT content
+
+heimdall cannot read BOOT content: its action list
+(`close-pc-screen, detect, download-pit, flash, help, info, print-pit, version`)
+has no partition-content read — `print-pit`/`download-pit` give the PIT
+table only (`READBACK-AUDIT.md` §1). Corruption check = prefix-compare of
+an independently obtained readback vs the packed image (`READBACK-AUDIT.md`
+§2 rank 1 `fastboot fetch` UNPROVEN, §3 compare spec); a successful flash
+alone verifies no bytes.
+
 ## Photo rule (every stage — consolidated from GUIDE2 §1)
 
 The firmware debug screen is 90 columns × 100 rows with **no
@@ -97,6 +107,11 @@ What the intermediate lines prove (`acpi/DXESEQ-AUDIT.md` §2/§4):
   MemoryProtection never registered.
 - No new line at all after the SEC banner ⇒ window is only
   `Sec.c:62` → `Gcd.c:2512`; a photo alone cannot narrow it further.
+- GCD DEBUG lines are visible because the SecLog override was dropped
+  (R01 → FrameBufferSerialPortLib, FB routing; `acpi/R01TRACE-AUDIT.md`).
+  If a future build restores the SecLog serial log, those lines vanish
+  ≠ not reached — absence then proves a routing change, not a skipped
+  stage (`SECLOG-AUDIT.md`).
 
 ## Stage 0 — photograph the current FD10 screen (before any power cycle)
 
@@ -146,10 +161,12 @@ splits the pre-FD3 base stack from the FD3+ memmap window.
    ```
 
    Continue only on a positive detect — stop if it does not detect
-   the phone (GUIDE2 §2 detect-first rule). While in Download Mode
-   you may also capture the read-only PIT dump for later
-   (`heimdall print-pit > tmp/phase-flash-pit.txt`) and send that
-   file back; it changes nothing on the phone.
+   the phone (GUIDE2 §2 detect-first rule). **Same session, before
+   the flash:** capture the read-only PIT dump and record the BOOT
+   partition size line from its output for the report
+   (`heimdall print-pit > tmp/phase-flash-pit.txt`; same-session
+   bonus per `READBACK-AUDIT.md` §4); it changes nothing on the
+   phone. Send that file back with the report.
 5. Flash the bisect image (exact FD10-REPORT pattern, bisect file):
 
    ```bash
@@ -250,14 +267,15 @@ evidence owners, not new guesses.
 |---|---|---|---|
 | Stage 0 / (A) with `Gcd.c(2791)` last | GCD calc assert fired; MemoryProtection never registered (`acpi/DXESEQ-AUDIT.md` row 2) | `acpi/GCD-AUDIT.md` + `FDMEMMAP-AUDIT.md` reading | Photo Length vs Minimal hex decides: Length < `0x1D2000` falsifies the GCD model. On FD2 (A) the fault is pre-FD3 base/pristine (`BISECT-AUDIT.md`: stage-0 pristine build unavailable) |
 | Stage 0 / (A) with `MemoryProtectionSupport.c(529)` last | GCD passed necessarily; notify fired in CpuDxe dispatch (`acpi/DXESEQ-AUDIT.md` row 9) | `acpi/MEMPROT-AUDIT.md`, `acpi/HOBSRC-AUDIT.md` §4 ranking #1/#2 | Descriptor-only HOB source stands (`acpi/HOBSRC-AUDIT.md` verdict); unaligned-Length source outside the descriptor table is the MEMPROT lane's hunt. Photo file:line settles paraphrase-vs-real |
-| (B) FD2 passes (MemoryBaseAddress line) | Fault entered after FD2: FD3+ memmap window | `FDMEMMAP-AUDIT.md` ranked candidates; then Stage 2 | Ranked suspects: 1) `memmap-fwregions`+`memmap-reserved` residual shrink (HIGH), 2) `memmap-reserved2` HOB growth (HIGH, tiny), 3) `mu-sister-sync` LargeAddressLoad (MED). No existing artifact covers FD3–FD8 at the DxeCore stage (boot9 masks it) — next step is a fresh FD5- or FD8-stack boot image build (host lane, not this protocol) |
+| (B) FD2 passes (MemoryBaseAddress line) | Fault entered after FD2: FD3+ memmap window (`acpi/ROWSTRIAGE-AUDIT.md` outcome-B order) | `acpi/ROWSTRIAGE-AUDIT.md`, `acpi/R0911TRACE-AUDIT.md`, `FDMEMMAP-AUDIT.md`; then Stage 2 | B order: 1) **R08+R09+R11 joint** residual shrink (R09+R11 rank 1, explicitly with R08 joint — FD10 `DXE Heap 0x9A917000+0x12E9000`), 2) R12 `memmap-reserved2` HOB growth (HIGH, tiny), 3) R14 `mu-sister-sync` LargeAddressLoad (MED), 4) R17+R16 FV-size side effects; exonerated: R10/R19 no-op, R13 AP9, R20 FD11-only, whole ≤FD2 stack. No existing artifact covers FD3–FD8 at the DxeCore stage (boot9 masks it) — next step is a fresh FD5- or FD8-stack boot image build (host lane, not this protocol) |
+| (A) any — suspect order | FD2 fails same text: fault is ≤FD2 (`acpi/ROWSTRIAGE-AUDIT.md` outcome-A order) | `acpi/ROWSTRIAGE-AUDIT.md`, `acpi/R01TRACE-AUDIT.md` | A order: 1) **R01-first** — R01 SerialPortLib (SecLog override) drop, sole PRE-capable ≤FD2 patch row (mechanism-weak per R01TRACE §4), 2) outside the patch stack (pristine-base/build delta; GAP529 residuals), 3) R05+R07+R06 FV-placement only, 4) R02, R03/R04 timing-exonerated |
 | (C) `Failed to Locate "DXE Heap" Memory Region!` last | SEC lookup failed; DxeCore never reached (`acpi/DXESEQ-AUDIT.md` row 1) | `acpi/HANG-AUDIT.md`, `FD9-REPORT.md` cause | `memmap-fwregions` rename mode (FD9-proven). Unexpected on FD2 — report verbatim, do not reflash |
 | (C) `MemoryProfileInit …` last, nothing after | `:2518` passed; hang in silent Handle/Image init or GCD priming (`acpi/DXESEQ-AUDIT.md` row 4) | `acpi/DXESEQ-AUDIT.md` §1c D4/D5, GCD priming lane | Priming (`CoreInitializeGcdServices`, silent DEBUG_GCD dumps suppressed on FD10) |
 | (C) `DxeMain: MemoryBaseAddress=…` last, nothing after | Full GCD passed; hang in silent D8–D13 middle (`acpi/DXESEQ-AUDIT.md` row 5) | `acpi/DXESEQ-AUDIT.md` §1c–1d | Config tables/HOB dump/Event/MemProt-register/FwVol/Dispatcher init, before first driver load |
 | (C) `Loading driver <GUID>` / `Loading driver at … <name>.efi` last | Hang in `CoreLoadImage` for that GUID / in that driver's entry (`acpi/DXESEQ-AUDIT.md` rows 7–8) | `acpi/DXESEQ-AUDIT.md` §3 FV order (GUID → driver name) | Name the driver from the GUID (`B8D9777E-…` = CpuDxe per audit); that driver's lane owns it |
 | (C) Other-module ASSERT / deadloop, no DxeCore text | Ranked misread hypotheses (`acpi/HOBSRC-AUDIT.md` §4: #1 misread assert line, #2 non-assert deadloop, #3 wrong-module attribution) | `acpi/ASSERTSCAN-AUDIT.md` candidate list + `acpi/HOBSRC-AUDIT.md` §4 | Exact module token in the photo discriminates; no descriptor patch is justified by any of the three |
 | (C) No text after SEC banner | Window only `Sec.c:62` → `Gcd.c:2512`, all silent (`acpi/DXESEQ-AUDIT.md` §4 end) | `acpi/SECPHIT-AUDIT.md` | SEC MMU/FV-decompress/DxeCore-load window; photo alone cannot narrow it |
-| (D) boot11 repeats FD10 assert, same location | DWC3 pair + merged8 exonerated for the pre-DxeCore hang (both post-DxeCore) | `BOOT11-AUDIT.md`, `FDMEMMAP-AUDIT.md` | Back to FD3+ memmap suspects (row (B)); boot11 was never a fix |
+| (D) boot11 repeats FD10 assert, same location | DWC3 pair + merged8 exonerated for the pre-DxeCore hang (both post-DxeCore) | `BOOT11-AUDIT.md`, `FDMEMMAP-AUDIT.md`, `acpi/ROWSTRIAGE-AUDIT.md` | Back to FD3+ suspects in outcome-B order (row (B): R08+R09+R11 joint first); boot11 was never a fix |
 | (D-later) boot11 passes DxeCore, hangs at/after DWC3 dispatch | DWC3 DXE dispatch is now a live suspect; merged8 ACPI still later | `FD11IASL-AUDIT.md` (DWC3 pair in FV), `acpi/DXESEQ-AUDIT.md` §3 | Last `Loading driver` line names the dispatch stage; DWC3/FV lane owns it |
 | (D-different) | Treat as (C) by last line | Rows (C) above | Record verbatim; do not relabel as (D) |
 
