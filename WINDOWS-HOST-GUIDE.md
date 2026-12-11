@@ -20,7 +20,11 @@ Sources (shallow clones, own scratch, deleted after extraction):
 - Project: `acpi/UKEWINBUILD-AUDIT.md`, `acpi/UKEREBASE-AUDIT.md`,
   `acpi/TASADAPT-AUDIT.md`, `acpi/TASSTAGE-AUDIT.md`,
   `acpi/Q6AFE-AUDIT.md`, `acpi/PPC3-AUDIT.md`,
-  `acpi/TASDEFAULTS-AUDIT.md`, `scripts/stage-drivers.py`.
+  `acpi/TASDEFAULTS-AUDIT.md`, `acpi/UKESTAGE-AUDIT.md`,
+  `acpi/UKEINT-AUDIT.md`, `acpi/TASWIMINT-AUDIT.md`,
+  `DSDTFIX-AUDIT.md`, `scripts/stage-drivers.py`.
+  (No UKEWINBUILD2 audit exists in-tree at guide time; uke strings
+  above are UKEWINBUILD §3 verbatim.)
 
 Canonical patch stacks applied clean (`git apply --check` + `git apply`,
 rc=0 each step, `logs/phase-winhostspec-apply.log`):
@@ -72,12 +76,19 @@ Visual Studio year/workloads: **not stated anywhere in the uke files**
 UKEWINBUILD-AUDIT §3). `INFERENCE` (marked, not quoted): install a
 current Visual Studio providing the quoted MSVC toolset directory
 `14.51.36231`, with the Windows 11 SDK / WDK `10.0.26100.0` and the
-ARM64 (Hostx64/arm64 cross) compiler tools enabled — lane-spec
-minimum: VS2022 + WDK `10.0.26100.0`. Which VS release ships toolset
-`14.51.36231`: **UNKNOWN** from sources alone; the binding requirement
-is the toolset directory path itself (`UKE_MSVC_DIR`), not the VS year
-name. Workload names: **UNKNOWN** in uke sources (general-knowledge:
-"C++ Desktop development" + WDK/SDK components supply these paths).
+ARM64 (Hostx64/arm64 cross) compiler tools enabled. Which VS release
+ships toolset `14.51.36231`: **UNKNOWN** from sources alone (do NOT
+assume VS2022 provides it — UKEWINBUILD-AUDIT §3 claims no VS year);
+the binding requirement is the toolset directory path itself
+(`UKE_MSVC_DIR`). Verify first:
+`Test-Path "$env:UKE_MSVC_DIR\Hostx64\arm64\cl.exe"` must be `True`.
+Workload names: **UNKNOWN** in uke sources. `UKE_WDK_ROOT` must be an
+*extracted* WDK toolchain root containing
+`microsoft.windows.wdk.arm64/c` + `microsoft.windows.wdk.x64/c`
+(NuGet layout, build.py:20-21) — a default `Windows Kits\10` MSI
+install alone does NOT satisfy it. Obtain/extract that layout and
+verify both subdirs exist before building. (tas §1b instead uses
+the VS-installed `WindowsKernelModeDriver10.0` toolset.)
 Disk sizes: **UNKNOWN** (above).
 
 ### 1b. tas256X_win KMDF audio driver (+ optional AudFilter)
@@ -123,12 +134,16 @@ Clone (URL + full SHA quoted from UKEWINBUILD/UKEREBASE audits), then
 apply the canonical stack in order (exact filenames, rc=0 proven):
 
 ```powershell
-git clone --depth 1 https://github.com/MuxYang/uke-woa-repository
+$repo = "<absolute path to your galaxy-a71-win11arm clone>"  # e.g. C:\src\galaxy-a71-win11arm
+git clone https://github.com/MuxYang/uke-woa-repository
 git -C uke-woa-repository checkout 7051f4a6b0376fd01fc9b2f9d90ec65c7d826060
-git -C uke-woa-repository apply <galaxy-a71-win11arm>\patches\uke-ufs-sm7150-port.patch
-git -C uke-woa-repository apply <galaxy-a71-win11arm>\patches\uke-ufs-sm7150-port2.patch
-git -C uke-woa-repository apply <galaxy-a71-win11arm>\patches\uke-wiring-fix.patch
-git -C uke-woa-repository apply <galaxy-a71-win11arm>\patches\uke-gccbcr-fix2.patch
+# shallow alternative: git clone --depth 1 … then
+# git -C uke-woa-repository fetch --depth 1 origin 7051f4a6b0376fd01fc9b2f9d90ec65c7d826060
+# git -C uke-woa-repository checkout FETCH_HEAD
+git -C uke-woa-repository apply $repo\patches\uke-ufs-sm7150-port.patch
+git -C uke-woa-repository apply $repo\patches\uke-ufs-sm7150-port2.patch
+git -C uke-woa-repository apply $repo\patches\uke-wiring-fix.patch
+git -C uke-woa-repository apply $repo\patches\uke-gccbcr-fix2.patch
 ```
 
 Stack order: port1 → port2 → wiring → gccbcr-fix2, i.e.
@@ -188,12 +203,13 @@ Clone (URL + full SHA quoted from TASADAPT-AUDIT), then apply the
 canonical stack in order (exact filenames, rc=0 proven):
 
 ```powershell
+$repo = "<absolute path to your galaxy-a71-win11arm clone>"  # e.g. C:\src\galaxy-a71-win11arm
 git clone https://github.com/woa-miatoll/tas256X_win.git
 git -C tas256X_win checkout f195c267f47cefc3c554bc14de00ee6f35b3f064
-git -C tas256X_win apply <galaxy-a71-win11arm>\patches\tas256x-adapt-draft.patch
-git -C tas256X_win apply <galaxy-a71-win11arm>\patches\tas256x-mono-fix.patch
-git -C tas256X_win apply <galaxy-a71-win11arm>\patches\tas256x-ppc3-fix.patch
-git -C tas256X_win apply <galaxy-a71-win11arm>\patches\tas256x-defaults-fix.patch
+git -C tas256X_win apply $repo\patches\tas256x-adapt-draft.patch
+git -C tas256X_win apply $repo\patches\tas256x-mono-fix.patch
+git -C tas256X_win apply $repo\patches\tas256x-ppc3-fix.patch
+git -C tas256X_win apply $repo\patches\tas256x-defaults-fix.patch
 ```
 
 Stack order: draft → mono → ppc3 → defaults, i.e.
@@ -220,7 +236,11 @@ namespace URIs). The command below is the standard MSBuild form
 `tas256X_win.sln` (`Debug|ARM64` / `Release|ARM64`):
 
 ```powershell
-msbuild tas256X_win.sln /p:Configuration=Release /p:Platform=ARM64
+# Run inside a "Developer Command Prompt for VS 2022" (puts msbuild
+# on PATH) — short form there: msbuild tas256X_win.sln /p:Configuration=Release /p:Platform=ARM64
+# OR call it by full path from plain PowerShell:
+& "C:\Program Files\Microsoft Visual Studio\2022\<edition>\MSBuild\Current\Bin\MSBuild.exe" `
+  tas256X_win.sln /p:Configuration=Release /p:Platform=ARM64
 ```
 
 (or open `tas256X_win.sln` in Visual Studio 2022 and build
@@ -281,15 +301,22 @@ state above and, for TASADAPT, "WDK test-sign + `bcdedit /set
 testsign on`"):
 
 ```powershell
-# 1. Create/find a test certificate (on YOUR Windows host only):
-#    VS/WDK DriverSign test-signs automatically when a test cert is
-#    configured in the project; otherwise sign manually:
-signtool sign /fd sha256 /a /s My /n "<test-cert-name>" tas256X_win.sys
-signtool sign /fd sha256 /a /s My /n "<test-cert-name>" tas256X_win.cat
-signtool sign /fd sha256 /a /s My /n "<test-cert-name>" uke_ufs.sys
-signtool sign /fd sha256 /a /s My /n "<test-cert-name>" uke_ufs.cat
-# 2. Enable test-signing on the TEST device being booted (user PC only,
-#    never a production/Secure-Boot-only machine):
+# 0. Create a test certificate (admin PowerShell, YOUR host):
+$cert = New-SelfSignedCertificate -Type CodeSigningCert `
+  -Subject "CN=A71 Test Code Signing" -CertStoreLocation Cert:\CurrentUser\My `
+  -KeyUsage DigitalSignature -NotAfter (Get-Date).AddYears(2)
+#    Export + trust it on the TEST device (import .cer into
+#    Trusted Publishers / Local Machine root per your test setup).
+#    signtool.exe lives under the WDK: Windows Kits\10\bin\<ver>\x64\
+# 1. Sign .sys FIRST, then regenerate + sign .cat (catalog hashes .sys):
+signtool sign /fd sha256 /sha1 $cert.Thumbprint out\pkg\uke_ufs.sys
+#    then re-run Inf2Cat over the uke INF to regenerate uke_ufs.cat,
+#    then: signtool sign /fd sha256 /sha1 $cert.Thumbprint out\pkg\uke_ufs.cat
+#    (tas: prefer the build's own WDK DriverSign order; do not
+#    re-sign tas256X_win.sys after tas256X_win.cat exists.)
+signtool verify /pa /v out\pkg\uke_ufs.sys   # repeat per signed file
+# 2. Admin PowerShell on the TEST device only; Secure Boot must be
+#    off for test-signing to take effect:
 bcdedit /set testsigning on
 # 3. Reboot the test device, then install the signed package.
 ```
@@ -301,17 +328,28 @@ accordingly.
 
 ## 4. Staging
 
-Project layout (`vendor/drivers`): `scripts/stage-drivers.py` stages
-**only** the Moorea BSP tree — it has no uke handling and tas is
-invisible to its QCOM-only HWID parser (TASSTAGE §3b; no filter drop,
-no code change). The Moorea tree is staged in `tmp/` first
+Project layout (`vendor/drivers`): `scripts/stage-drivers.py`
+`cmd_stage` stages **only** the Moorea BSP tree — no uke/tas input;
+tas is invisible to its QCOM-only HWID parser (TASSTAGE §3b; no
+filter drop, no code change). `cmd_verify` allowlists the exact
+third-party INF paths `tas256X_win/tas256X_win.inf`,
+`uke_ufs/uke_ufs.inf`, `fingertips556a/FingerTipS556A.inf`
+(EXTRA-IGNORED), so `--verify` may run before or after adding
+those trios. The Moorea tree is staged in `tmp/` first
 (`fresh_tree` refuses existing out outside `tmp/`), then copied:
+
+Staging runs on the Linux host (Moorea stage, §4a); the Windows
+build host (§4b, PowerShell block below) returns the built trios
+to the Linux host first (copy/transfer them into the repo tree),
+then §4a copies them under vendor/drivers/. Run each block with
+cwd = galaxy-a71-win11arm repo root on its own host.
 
 ```sh
 python3 scripts/stage-drivers.py --src tmp/phase-drivers2/moorea-pristine \
+    --dsdt acpi/merged8/a71-merged8.dsl \
     --out tmp/phase-drivers2/staging --manifest out/driver-manifest.json
 python3 scripts/stage-drivers.py --verify --out tmp/phase-drivers2/staging \
-    --manifest out/driver-manifest.json        # verify BEFORE adding tas (EXTRA trap, TASSTAGE §3b)
+    --manifest out/driver-manifest.json        # verify Moorea tree (allowlisted trios EXTRA-IGNORED)
 mkdir -p vendor/drivers
 cp -a tmp/phase-drivers2/staging/. vendor/drivers/
 ```
@@ -320,20 +358,22 @@ Then add each Windows-built trio as its own co-located package dir
 under `vendor/drivers/` (never at the `vendor/drivers/` root — the
 root would become one giant package, TASSTAGE §3a):
 
-- uke: `vendor/drivers/Storage/UKEUFS/` holding `uke_ufs.inf` +
-  `uke_ufs.sys` + `uke_ufs.cat` (subdir name `Storage/UKEUFS/` is the
-  UKEWINBUILD-AUDIT §4 proposed path — **no in-tree code defines it**;
-  exact subdir is UNKNOWN until an integrator defines it). Add a
-  `driver-manifest.json` entry for the INF by hand (stage-drivers.py
-  will not generate one for uke) if manifest-tree consistency is
-  required. `QCOM24A5` is `NO-INF-INBOX-STORAGE`/`INBOX_HIDS` in
-  stage-drivers.py until this trio lands there.
+- uke: `vendor/drivers/uke_ufs/` holding `uke_ufs.inf` +
+  `uke_ufs.sys` + `uke_ufs.cat` (subdir defined by UKESTAGE-AUDIT;
+  placeholder `vendor/drivers/uke_ufs/README-STAGING.txt` present).
+  `vendor/drivers/Storage/UKEUFS/` is superseded (former
+  UKEWINBUILD-AUDIT §4 proposed path) — do not use it. No hand manifest
+  entry needed: `--verify` EXTRA-IGNOREDs the exact path
+  `uke_ufs/uke_ufs.inf` (stage-drivers.py allowlist).
+  `QCOM24A5` checklist verdict stays `NO-INF-INBOX-STORAGE` until
+  the trio lands there.
 - tas: `vendor/drivers/tas256X_win/` holding exactly
   `tas256X_win.inf` + `tas256X_win.sys` + `tas256X_win.cat`
   (TASSTAGE §3a, the landed staging spec; extension `.inf` stays
   lowercase — validate.py/build.sh glob case-sensitively). Copy with:
 
 ```powershell
+$out = "<dir holding tas256X_win.inf/.sys/.cat from the WDK build>"  # e.g. tas256X_win\x64\Release or ARM64\Release — find by filename
 New-Item -ItemType Directory -Force vendor\drivers\tas256X_win | Out-Null
 Copy-Item $out\tas256X_win.inf  vendor\drivers\tas256X_win\
 Copy-Item $out\tas256X_win.sys  vendor\drivers\tas256X_win\
