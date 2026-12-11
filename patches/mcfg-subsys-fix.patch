@@ -1,0 +1,7 @@
+--- a/Extensions/Subsystems/ModemConfig/mcfg_subsys_ext7150.inf
++++ b/Extensions/Subsystems/ModemConfig/mcfg_subsys_ext7150.inf
+@@ -286,3 +286,4 @@
+ [Standard.NTARM64]
+ %AMSS.DeviceDesc% = SUBSYS_Device_AMSS_NON_QSIP_Ext, ACPI\VEN_QCOM&DEV_141E&SUBSYS_IDP07150
++%AMSS.DeviceDesc% = SUBSYS_Device_AMSS_NON_QSIP_Ext, ACPI\VEN_QCOM&DEV_141E&SUBSYS_SEC07150
+ %AMSS.DeviceDesc% = SUBSYS_Device_AMSS_NON_QSIP_Ext, ACPI\VEN_QCOM&DEV_141E&SUBSYS_QRD07150

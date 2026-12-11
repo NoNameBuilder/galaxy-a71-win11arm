@@ -1,0 +1,55 @@
+--- a/scripts/stage-drivers.py
++++ b/scripts/stage-drivers.py
+@@ -12,7 +12,9 @@
+ a warning and the manifest records pil_ext_patch: PENDING (no crash).
+ After the PIL-ext slot, the audio SUBSYS patch
+ (patches/audio-subsys-fix.patch, step 5) is applied the same way --
+-absent skips with aud_patch: PENDING. Staging then
++absent skips with aud_patch: PENDING. After the audio slot, the
++mcfg SUBSYS patch (patches/mcfg-subsys-fix.patch, step 6) is applied
++the same way -- absent skips with mcfg_patch: PENDING. Staging then
+ emits a JSON manifest of every .inf (path/size/sha256, UTF-16LE-decoded
+ Models HWIDs + SUBSYS lines, patched flag, patched_by patch list) plus a
+ target-device checklist mapping DSDT _HID QCOMxxxx values
+@@ -61,6 +63,9 @@
+ # Step 5, applied after the PIL-ext slot; same graceful PENDING skip when
+ # absent (AUDWIN lane owns the patch file).
+ AUD_PATCH = "patches/audio-subsys-fix.patch"
++# Step 6, applied after the audio slot; same graceful PENDING skip when
++# absent (MCFG lane owns the patch file).
++MCFG_PATCH = "patches/mcfg-subsys-fix.patch"
+ DEFAULT_SRC = "tmp/phase-drivers2/moorea-pristine"
+ DEFAULT_OUT = "tmp/phase-drivers2/staging"
+ GAP_HIDS = ("QCOM1409", "QCOM24A5", "QCOM2466")
+@@ -503,6 +508,15 @@
+     else:
+         record(apply_patch(out, aud_path))
+         aud_patch = "APPLIED"
++    # Step 6: mcfg SUBSYS patch after audio; graceful PENDING skip
++    # like the pil-ext/audio slots above (preceding PATCHES stay mandatory).
++    mcfg_patch = "PENDING"
++    mcfg_path = ROOT / MCFG_PATCH
++    if not mcfg_path.is_file():
++        print(f"WARNING: mcfg patch missing, skipping (mcfg_patch: PENDING): {MCFG_PATCH}")
++    else:
++        record(apply_patch(out, mcfg_path))
++        mcfg_patch = "APPLIED"
+     infs = []
+     gap_line_counts = {hid[4:]: 0 for hid in GAP_HIDS}
+     for p in scan_infs(out):
+@@ -539,6 +553,7 @@
+         "inf_total": len(infs),
+         "pil_ext_patch": pil_ext_patch,
+         "aud_patch": aud_patch,
++        "mcfg_patch": mcfg_patch,
+         "patched_inf_count": sum(e["patched"] for e in infs),
+         "sec07150_subsys_lines": sum(
+             1 for e in infs for ln in e["subsys_lines"] if "SEC07150" in ln),
+@@ -561,6 +576,7 @@
+         "patches": patches_done,
+         "pil_ext_patch": pil_ext_patch,
+         "aud_patch": aud_patch,
++        "mcfg_patch": mcfg_patch,
+         "summary": summary,
+         "infs": infs,
+         "patched_by_note": "per-INF patched_by lists patch files that changed it",
