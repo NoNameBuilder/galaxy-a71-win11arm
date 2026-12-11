@@ -252,7 +252,9 @@ rm -f "$MOOREA_DIR/CSRT.aml" "$MOOREA_DIR/MCFG.aml"
 
 # Merged8/7/6 (MERGED8_DSDT > MERGED7_DSDT > MERGED6_DSDT > default
 # merged6) DSDT candidate replaces the old acpi/DSDT.aml at the v1 path.
-iasl -p "$SCRATCH/DSDT" "$MERGED6_DSL" || fail "iasl failed on MERGED8_DSDT/MERGED7_DSDT/MERGED6_DSDT=$MERGED6_DSL"
+# -vw 6035: narrow suppression of Error 6035 (_HID suffix must be all hex
+# digits) from merged8 TAS256X HID (non-hex suffix X, MERGE8-REPORT.md).
+iasl -vw 6035 -p "$SCRATCH/DSDT" "$MERGED6_DSL" || fail "iasl failed on MERGED8_DSDT/MERGED7_DSDT/MERGED6_DSDT=$MERGED6_DSL"
 [ -f "$SCRATCH/DSDT.aml" ] || fail "merged6 DSDT.aml not produced at $SCRATCH/DSDT.aml"
 mkdir -p "$UEFI/Silicium-ACPI/Platforms/Samsung/a71"
 cp "$SCRATCH/DSDT.aml" "$UEFI/Silicium-ACPI/Platforms/Samsung/a71/DSDT.aml"
