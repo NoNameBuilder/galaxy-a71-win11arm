@@ -26,6 +26,15 @@ Asserts (measured live in ASSERTSCAN lane, acpi/ASSERTSCAN-AUDIT.md):
   to FD10; FD11-only modules exactly XhciDxe + XhciPciEmulation; all
   FD11-only Length strings belong to those two modules (BaseLib
   boilerplate + XhciDxe DEBUG print '(Xhc->CapLength != 0)').
+- Other-module specific (non-boilerplate) Length asserts, revised ranking
+  (acpi/ASSERTSCAN-AUDIT.md SS3-5; :529 demoted per acpi/MEMPROT-AUDIT.md):
+  CheckSum16 '(Length & 0x1) == 0' x2 (DxeCore+PILDxe), PILDxe-only
+  '(Length & 0x3) == 0'/'(Length & 0x7) == 0' x1 each,
+  AcpiTableDxe '(NameLength != 0) && (NameLength <= 4)' x1,
+  HiiDatabase 'Package->ImagePkgHdr.Header.Length == ...' x1,
+  UiApp 'MaxLength != 0' x1 (word-boundary); boilerplate
+  '(DestinationLength != ((void *) 0))' in 42 modules (FD10) / 44 (FD11).
+  Inner FV HeaderLength (blob+8, offset 0x30) == 0x48 (even).
 
 Seed: --seed (or ASSERTSCAN_SEED=1) copies FD10 to
 tmp/phase-assertscan/seed.fd, decompresses the inner blob, zeroes the
@@ -54,7 +63,7 @@ DXECORE_GUID = "D6A2CB7F-6A18-4E2F-B43B-9920A733700A"
 SEC_GUID = "9AFFB503-E643-4141-8B90-17E8588B1D35"
 
 FD10_SHA = "11e997300a25db0125d674b1c28aaaa0837b322ad62689d631f56730d73ed1dd"
-FD11_SHA = "5989059b2c50f770c6deff5f02b091fe588cfa177bc0598f67d9c99425250da1"
+FD11_SHA = "b6444567515dec196b9ff4b470385e938053e1e95f454dacd1640df720132a82"
 FD_SIZE = 3145728
 DXECORE_SIZE = 216112
 
@@ -66,7 +75,7 @@ FD11_ONLY_MODULES = {"XhciDxe", "XhciPciEmulation"}
 # Top candidates: (binary literal, FD10 blob offset, source file:line)
 TOP = [
     (b"(*Length & 0xFFF) == 0",          0x1E314, "MemoryProtectionSupport.c:529"),
-    (b"Length >= MinimalMemorySizeNeeded", 0x1DBC4, "Gcd.c:2791 (FD10 tree)"),
+    (b"Length >= MinimalMemorySizeNeeded", 0x1DBC4, "Gcd.c:2518 (binary immediate; 2791 = FD10-tree source numbering)"),
     (b"(Length & 0x1) == 0",             0x1E36C, "CheckSum.c:118 (BaseLib)"),
 ]
 FILE_LITS = [(b"Gcd.c", 0x1D1B0), (b"MemoryProtectionSupport.c", 0x1DCC4),
@@ -74,6 +83,22 @@ FILE_LITS = [(b"Gcd.c", 0x1D1B0), (b"MemoryProtectionSupport.c", 0x1DCC4),
 DEBUG_FMT = b"  BaseAddress - 0x%lx Length - 0x%lx MinimalMemorySizeNeeded - 0x%lx"
 ASSERT_FMT = b"ASSERT [%a] %a(%d): %a"
 CAPLEN_DEBUG = b"(Xhc->CapLength != 0)"  # FD11 XhciDxe DEBUG print, not ASSERT macro
+
+# Other-module specific (non-boilerplate) Length asserts (pass-3 enumeration,
+# acpi/ASSERTSCAN-AUDIT.md SS2-3): (literal, expected modules, FD10 blob offs)
+HII_LIT = (b"Package->ImagePkgHdr.Header.Length == sizeof "
+           b"(EFI_HII_IMAGE_PACKAGE_HDR) + Package->ImageBlockSize "
+           b"+ Package->PaletteInfoSize")
+SPECIFIC = [
+    (b"(Length & 0x1) == 0", {"DxeCore", "PILDxe"}, [0x1E36C, 0x62AE03]),
+    (b"(Length & 0x3) == 0", {"PILDxe"}, [0x62AE33]),
+    (b"(Length & 0x7) == 0", {"PILDxe"}, [0x62AE63]),
+    (b"(NameLength != 0) && (NameLength <= 4)", {"AcpiTableDxe"}, [0x683E44]),
+    (HII_LIT, {"HiiDatabase"}, [0x1EFA8C]),
+    (b"MaxLength != 0", {"UiApp"}, [0x604B28]),
+]
+DESTLEN_LIT = b"(DestinationLength != ((void *) 0))"  # boilerplate, 42 mods FD10 / 44 FD11
+FV_HEADERLEN = 0x48  # inner FVMAIN HeaderLength (even), blob base 8 + 0x30
 
 RE_ASCII = re.compile(rb"[ -~]{4,}")
 RE_UTF16 = re.compile(rb"(?:[ -~]\x00){4,}")
@@ -280,7 +305,42 @@ def check_fd(tag, a, sha, inner_ascii, inner_utf16, inner_n, is10):
         st = j + 1
     check(f"{tag} DxeCore word-boundary 'Length != 0' count == 0 (GCD #2/#3 dead)",
           wb == 0, f"count={wb}")
+    check_other_modules(tag, a, is10)
     return assertlike_strings(reg)
+
+
+def occ_offsets(blob, lit):
+    out, st = [], 0
+    while True:
+        i = blob.find(lit, st)
+        if i < 0:
+            return out
+        out.append(i)
+        st = i + 1
+
+
+def check_other_modules(tag, a, is10):
+    """Pass-3 other-module enumeration: specific Length asserts + boilerplate
+    DestinationLength count + inner FV HeaderLength (even -> CheckSum #1 input)."""
+    blob = a["blob"]
+    print(f"--- {tag} other-module specific Length asserts ---")
+    for lit, mods, offs10 in SPECIFIC:
+        occ = occ_offsets(blob, lit)
+        got_mods = {(module_of(a["irows"], o) or {}).get("name", "?") for o in occ}
+        check(f"{tag} {lit[:40]!r}... x{len(offs10)} in {sorted(mods)}",
+              len(occ) == len(offs10) and got_mods == mods,
+              f"count={len(occ)} mods={sorted(got_mods)}")
+        if is10:
+            check(f"FD10 offsets {lit[:24]!r}... == {[hex(x) for x in offs10]}",
+                  occ == offs10, f"got {[hex(x) for x in occ]}")
+    n_dest = len(occ_offsets(blob, DESTLEN_LIT))
+    exp_dest = 42 if is10 else 44
+    check(f"{tag} boilerplate '(DestinationLength != ((void *) 0))' x{exp_dest}",
+          n_dest == exp_dest, f"count={n_dest}")
+    hlen, = struct.unpack_from("<H", blob, 8 + 0x30)
+    check(f"{tag} inner FV HeaderLength == 0x{FV_HEADERLEN:x} (even; DxeCore "
+          f"CheckSum16 input is this flash field)", hlen == FV_HEADERLEN,
+          f"got 0x{hlen:x}")
 
 
 def check_diff(a10, a11, set10, set11):
@@ -315,8 +375,10 @@ def apply_seed(args):
     seed_path = Path(args.seed_fd)
     if not seed_path.is_absolute():
         seed_path = ROOT / seed_path
-    allowed = (ROOT / "tmp/phase-assertscan").resolve()
-    if allowed not in seed_path.resolve().parents and seed_path.resolve() != allowed:
+    allowed_roots = [(ROOT / "tmp/phase-assertscan").resolve(),
+                     (ROOT / "tmp/phase-assertscanfix").resolve()]
+    if not any(a in seed_path.resolve().parents or seed_path.resolve() == a
+               for a in allowed_roots):
         block(f"seed path must be under tmp/phase-assertscan/: {seed_path}")
         return None
     fd = bytearray(src.read_bytes())

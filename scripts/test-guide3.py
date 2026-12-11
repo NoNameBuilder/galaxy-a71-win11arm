@@ -43,8 +43,9 @@ CHECKS = [
     ("pe slice device dd",
      "dd if=/workspace/pe.fat of=/dev/block/by-name/pe bs=512 count=1638332"),
     ("ESP slice host offset", "skip=34 count=1638400"),
-    ("ESP dest UNKNOWN skip",
-     "ESP slice — **dest UNKNOWN, skip if unknown, do not invent one.**"),
+    # GUIDE4 superseded GUIDE3 ESP-dest-UNKNOWN line: pe-only primary.
+    ("ESP not deployed anywhere",
+     "ESP slice — **not deployed anywhere.**"),
     ("status row corrected", "deploy per Step 2 steps 4–5 as corrected by `WINPEDEPLOY-AUDIT.md`"),
     # Obsolete tokens must be ABSENT:
     ("absent: 4GB mkpart", ("<End - 4GB>", False)),
