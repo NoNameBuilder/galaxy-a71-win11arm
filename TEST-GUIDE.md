@@ -8,7 +8,9 @@ later full-Windows step that is not ready yet.
 Honest status first. Everything in this project was built and checked
 on a computer only (`FD8-REPORT.md`, `BOOTIMG-AUDIT.md`,
 `RELEASE-AUDIT.md`). No Windows boot has been proven on a real Galaxy
-A71 yet. Even if Step 2 works, that means the WinPE installer
+A71 yet (boot10 was later device-flashed and hangs at the DxeCore
+Length ASSERT — see the 2026-12 update §5; that is still not a
+Windows boot). Even if Step 2 works, that means the WinPE installer
 environment boots — it does **not** mean full Windows installs or runs
 yet on this phone (see Step 3). Mu-Silicium's own status table marks
 its SM7150 sister (phoenix) as Windows Boot ❌, and its surya sister is
@@ -330,10 +332,12 @@ supply and on blockers that are still open:
     A71 hardware — driver signing and actual boot-from-UFS behaviour
     are not established. Without a working storage driver, Windows
     cannot see its own disk after setup starts.
-  - **Touch driver: absent.** No Windows touch driver for the A71's
-    touch controller exists in this project (the touch patch is
-    comment-only, documenting the absence). Expect keyboard/mouse-class
-    input only, if that.
+  - **Touch driver: absent (staged/proven).** No staged/proven Windows
+    touch driver for the A71's touch controller exists in this project
+    (vendor holds an un-staged, allowlist-ignored `fingertips556a`
+    trio; the touch patch is comment-only, documenting the absence of
+    a staged/proven driver). Expect keyboard/mouse-class input only,
+    if that.
   - **Charger/battery drivers absent;** GPU/camera/audio/sensors are
     expected absent even on the best sister ports (`README.md`).
 
@@ -345,11 +349,11 @@ user ISO exist. Until then, Step 2 is the ceiling.
 | Symptom | Likely cause | What to do |
 |---|---|---|
 | `fastboot devices` shows nothing | Wrong cable (charge-only), missing platform-tools on PATH, or phone not actually in fastboot mode | Use a known data cable in a rear USB port; re-check `fastboot --version`; re-enter fastboot (Volume Down + Power from off); on Windows install Google's USB drivers from the same platform-tools page above |
-| Hang at DXE Heap memory-region message (early UEFI console, no UEFI UI) | Known FD9 issue: `Mu-a71-boot9.img` device-tested 2026 on SM-A715F hangs at DXE Heap; memmap patch stack suspected, fix in progress | Do **not** repeatedly flash the same FD9 image. Force-reboot (Volume Down + Power held 10–20 s), then recover via Samsung Download Mode + exact-variant stock boot reflash (see reboot-loop row below). FD8 `Mu-a71-boot.img` is host-verified, not device-tested |
-| DxeCore assert / Length hang (after DXE Heap line, no UEFI UI) | Known FD10 result: `out/Mu-a71-boot10.img` passes memory init, then hangs at a DxeCore Length ASSERT; exact screen text **unproven** (paraphrase only). Two binary-proven candidates, neither reachable on modelled inputs (`acpi/GCD-AUDIT.md` NEGATIVE, `acpi/ASSERTSCAN-AUDIT.md`): `ASSERT [DxeCore] MemoryProtectionSupport.c(529): (*Length & 0xFFF) == 0` or `ASSERT [DxeCore] Gcd.c(2791): Length >= MinimalMemorySizeNeeded` (FD10 line; pristine 2518) | **Photograph the screen first** — see "ASSERT photo step" in the 2026-12 update below; the photo decides which candidate it is. Hold **Volume Down + Power ~10 s** until the phone powers off / force-reboots. Do **not** repeatedly flash the same image. Then recover via Samsung Download Mode + exact-variant stock boot reflash (see reboot-loop row below) |
+| Hang at DXE Heap memory-region message (early UEFI console, no UEFI UI) | Known FD9 issue: `Mu-a71-boot9.img` device-tested 2026 on SM-A715F hangs at DXE Heap; memmap patch stack suspected, fix in progress | Do **not** repeatedly flash the same FD9 image. Force-reboot (Volume Down + Power held 10–20 s), then recover via Samsung Download Mode + exact-variant stock boot reflash (exact AP tarball named in §3 below must be downloaded first — it is not present on this host yet; until it arrives the phone may not boot Android after a `--BOOT` flash, recovery/Download Mode remain reachable) (see reboot-loop row below). FD8 `Mu-a71-boot.img` is host-verified, not device-tested |
+| DxeCore assert / Length hang (after DXE Heap line, no UEFI UI) | Known FD10 result: `out/Mu-a71-boot10.img` passes memory init, then hangs at a DxeCore Length ASSERT; exact screen text **unproven** (paraphrase only). Two binary-proven candidates, neither reachable on modelled inputs (`acpi/GCD-AUDIT.md` NEGATIVE, `acpi/ASSERTSCAN-AUDIT.md`): `ASSERT [DxeCore] MemoryProtectionSupport.c(529): (*Length & 0xFFF) == 0` or `ASSERT [DxeCore] Gcd.c(2791): Length >= MinimalMemorySizeNeeded` (FD10 line; pristine 2518) | **Photograph the screen first** — see "ASSERT photo step" in the 2026-12 update below; the photo decides which candidate it is. Hold **Volume Down + Power ~10 s** until the phone powers off / force-reboots. Do **not** repeatedly flash the same image. Then recover via Samsung Download Mode + exact-variant stock boot reflash (exact AP tarball named in §3 below must be downloaded first — it is not present on this host yet; until it arrives the phone may not boot Android after a `--BOOT` flash, recovery/Download Mode remain reachable) (see reboot-loop row below) |
 | Phone hangs at the Samsung logo / black screen after `fastboot boot` | Wrong-variant DTB, or a firmware (XBL) version mismatch — this build is based on stock firmware `DXB1` (`BL_A715FXXSBDXB1...`, see `README.md` Phase 3) | Abort with Volume Down + Power held 10–20 s. Confirm the model really is SM-A715F (not SM-A716*). Do not retry flashing anything — report back (below) with your exact stock firmware/build |
 | UEFI/Boot Manager shows no boot entry for Windows/WinPE | `pe` files missing, or BDS did not enumerate the partition | In Step 2 terms: verify `efi/`, `sources/`, `boot/` are at the `pe` root and `EFI/BOOT/BOOTAA64.EFI` exists; check whether Mu needs a manual Boot#### entry (UNKNOWN — `WINPE-AUDIT.md`), and only then the step-5 ESP contingency. Note the temp-boot image alone contains no Windows files |
-| Reboot loop / phone will not boot Android | A Step 2 partition change went wrong, or a temp boot left the bootloader waiting | Force-reboot (Volume Down + Power). If Android still will not boot, recovery is Samsung Download Mode + Odin with the **exact-variant stock firmware** (same model, region/CSC and binary-revision family — a mismatched package may refuse to flash). Example stock BL package on this host (example only, not a download link): `/home/signalss/Downloads/BL_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5.zip` |
+| Reboot loop / phone will not boot Android | A Step 2 partition change went wrong, or a temp boot left the bootloader waiting | Force-reboot (Volume Down + Power). If Android still will not boot, recovery is Samsung Download Mode + Odin with the **exact-variant stock firmware** (same model, region/CSC and binary-revision family — a mismatched package may refuse to flash) (exact AP tarball named in §3 below must be downloaded first — it is not present on this host yet; until it arrives the phone may not boot Android after a `--BOOT` flash, recovery/Download Mode remain reachable). Example stock BL package on this host (example only, not a download link): `/home/signalss/Downloads/BL_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5.zip` |
 | `fastboot boot` errors immediately (e.g. "Failed to boot") | Bootloader locked, or AVB/vbmeta rejects the custom image | Confirm the bootloader is unlocked and the screen shows fastboot mode. AVB acceptance is unproven (`BOOTIMG-AUDIT.md`) — report the exact error text back |
 
 ## What to report back
@@ -391,7 +395,9 @@ This section consolidates later host-only audits. It **adds to** the
 steps above; it does not replace them. Where an audit supersedes an
 older note, the older row above says so.
 
-Full flash+photo bisect order: BISECT-PROTOCOL.md
+Full flash+photo bisect order: BISECT-PROTOCOL.md (Stages
+0-3 incl. 1.5 pristine control; boot12 supersedes boot11 pending
+protocol update — see §1 equivalence note)
 
 ### 1. ASSERT photo step — do this first on a hang
 
@@ -422,22 +428,65 @@ ASSERT [DxeCore] Gcd.c(2791): Length >= MinimalMemorySizeNeeded
 Send that photo back with your report. The hex values on the
 `BaseAddress` line settle which candidate fired.
 
-If the phone is already off (you rebooted or it powered down):
-flashing again is only useful **to get the photo** — a photo of the
-**same hang is expected**. `boot11` is built and hash-checked but is
-**NOT a fix** (see the status table below, `BOOT11-AUDIT.md`
-FLASH-GATE): flash it (or `boot10`) only to reproduce the frozen
-screen for the photo, not expecting it to boot further. With the
-phone in Samsung Download Mode, USB connected, from the project root:
+If the phone is already off (you rebooted or it powered down), write
+"Stage 0 skipped — phone already off" and go to Stage 1 below:
+do not reflash boot10/boot11 just to recreate Stage 0
+(`BISECT-PROTOCOL.md` Stage 0). Do not run
+`heimdall flash --BOOT out/Mu-a71-boot10.img` or
+`heimdall flash --BOOT out/Mu-a71-boot11.img` to reproduce the frozen
+screen for the photo.
+
+**BISECT order — FD2 first.** Verify the shas from the
+`BISECT-PROTOCOL.md` artifacts table first (stop on mismatch):
 
 ```bash
-heimdall flash --BOOT out/Mu-a71-boot10.img
-heimdall flash --BOOT out/Mu-a71-boot11.img
+sha256sum out/Mu-a71-boot-bisect.img out/Mu-a71-boot-pristine.img out/Mu-a71-boot12.img
+heimdall detect
 ```
+
+Continue only on a positive `heimdall detect` (stop if it does not
+detect the phone). **BOOT overwrite risk — stock AP is absent:**
+every `--BOOT` flash overwrites the phone's BOOT partition, the
+exact-variant stock AP tarball (§3 below) is **not present locally
+yet**, and until it arrives the phone may not boot Android after a
+bisect flash (recovery partition untouched, Download Mode remains
+reachable; `BISECT-PROTOCOL.md` Safety).
+
+1. **Stage 1 — FD2 bisect first (always).** With the phone in Samsung
+   Download Mode showing SM-A715F, USB connected, from the project
+   root, flash the bisect image, then photograph and classify the
+   outcome (A)/(B)/(C) per `BISECT-PROTOCOL.md` Stage 1:
+
+   ```bash
+   heimdall flash --BOOT out/Mu-a71-boot-bisect.img
+   ```
+
+2. **Stage 1.5 — pristine control only on class (A).** Flash the
+   pristine control **only if FD2 class A** (same hang text as FD10);
+   it is discrimination only, **NOT a fix**:
+
+   ```bash
+   heimdall flash --BOOT out/Mu-a71-boot-pristine.img
+   ```
+
+3. **Stage 2 — boot12 only on class (B).** Flash boot12 **only if
+   FD2 passes DxeCore** (Stage 1 class (B), MemoryBaseAddress line
+   present); it is **NOT a hang-fix**, **NOT a fix**:
+
+   ```bash
+   heimdall flash --BOOT out/Mu-a71-boot12.img
+   ```
+
+   Equivalence note: `BISECT-PROTOCOL.md` Stage 2 still names boot11
+   (gate: flash boot11 **only if FD2 passes DxeCore**) — boot12 is
+   the canonical repack of that boot11-class image, functionally the
+   same, delta = embedded FD only (`BOOT12PACK-AUDIT.md`); do not
+   flash either as a fix or for a Stage 0 photo.
 
 Photograph the screen as soon as it freezes, then force-reboot
 (Volume Down + Power ~10 s) and recover as in the troubleshooting
-table.
+table. Stop and report after each stage before flashing the next
+(`BISECT-PROTOCOL.md` order above).
 
 ### 2. PIT capture — when the phone is in Download mode
 
@@ -528,10 +577,13 @@ do not improvise from this summary.
 - **uke UFS storage driver** (the Step 3 storage blocker): build
   outputs staged under `vendor/drivers/Storage/UKEUFS/` per
   `WINDOWS-HOST-GUIDE.md` §4 (guide-proposed subdir; the package is
-  `uke_ufs.inf` + `uke_ufs.sys` + `uke_ufs.cat` together).
-- **tas256X audio driver:** staged at `vendor/drivers/tas256X_win/`
-  holding exactly `tas256X_win.inf` + `tas256X_win.sys` +
-  `tas256X_win.cat`.
+  `uke_ufs.inf` + `uke_ufs.sys` + `uke_ufs.cat` together) (this host
+  currently has only `vendor/drivers/uke_ufs/README-STAGING.txt`, no
+  uke INF staged; reconcile the subdir name with `WINDOWS-HOST-GUIDE`
+  before staging).
+- **tas256X audio driver:** build on the Windows host, then stage at
+  `vendor/drivers/tas256X_win/` (not present on this host yet) holding
+  exactly `tas256X_win.inf` + `tas256X_win.sys` + `tas256X_win.cat`.
 
 Both packages must be passed explicitly (`--drivers-dir
 vendor/drivers`) or the image builder silently omits them
@@ -544,7 +596,10 @@ signing section before expecting either driver to load.
 | Item | State |
 |---|---|
 | `out/Mu-a71-boot10.img` (FD10) | 1533952 B, sha256 `ccc3478ce91fc487e284852c04f9644d55fd15ec1e891eeef306ece3a2abc032` — device-flashed; hangs at the DxeCore Length ASSERT above (`FD10-REPORT.md`) |
-| `out/Mu-a71-boot11.img` (FD11) | 1564672 B, sha256 `592331d97f6d4a1786841ba22e7d51cbd58614f8b2250d2ad0594d2db8e94c17`; FD `out/SILICIUM_UEFI-windows11.fd` 3145728 B, sha256 `5989059b2c50f770c6deff5f02b091fe588cfa177bc0598f67d9c99425250da1` — artifact ready only, **NOT a fix**, same ASSERT expected (`BOOT11-AUDIT.md`) |
+| `out/Mu-a71-boot11.img` (FD11) | 1564672 B, sha256 `592331d97f6d4a1786841ba22e7d51cbd58614f8b2250d2ad0594d2db8e94c17` — superseded/historical: superseded by boot12 canonical repack (same size, embedded FD only differs); prior FD sha256 `5989059b2c50f770c6deff5f02b091fe588cfa177bc0598f67d9c99425250da1` is **not** the live FD (standalone old FD unavailable). Artifact ready only, **NOT a fix**, same ASSERT expected (`BOOT11-AUDIT.md`, `BOOT12PACK-AUDIT.md`) |
+| `out/Mu-a71-boot12.img` (FD11 canonical repack) | 1564672 B, sha256 `81fbd008fac58be1043b2341cadedaba874f5ffa4cd1ff581fcb6a274982e3e5`; FD `out/SILICIUM_UEFI-windows11.fd` 3145728 B, sha256 `b6444567515dec196b9ff4b470385e938053e1e95f454dacd1640df720132a82` — canonical repack, **NOT a hang-fix**, flash gated on FD2 bisect (`BOOT12PACK-AUDIT.md`) |
+| `out/Mu-a71-boot-bisect.img` (FD2 bisect) | 1517568 B, sha256 `c4ff708b7f6a5de6fd764cf42b9462c72225ae7c489f314770ea9dc5fbcd5c82` — Stage 1 first, FD2 bisect (`BISECT-PROTOCOL.md`) |
+| `out/Mu-a71-boot-pristine.img` (pristine control) | 1488896 B, sha256 `d6fb941a83ac7f2c514bee1e0ecab78f6ae880239723d9f3ad11494720923be7` — Stage 1.5 only if FD2 class (A), discrimination only, **not a fix** (`PRISTINEBUILD-AUDIT.md`) |
 | WinPE image | Built+verified (`WINPEBUILD-AUDIT.md` §4): `out/a71-winpe.img` 1677721600 B (1600 MiB), sha256 `b4147c3cbcd5e5c1099f14823a85ca30ff80771f41951b1df29c448302ff99e7`; ESP 838860800 B + `pe` 838825984 B (≈800 MiB) — deploy per Step 2 steps 4–5 as corrected by `WINPEDEPLOY-AUDIT.md`/`ESPDEST-AUDIT.md` (exact 838825984 B shrink, contents-push, `pe` only — ESP slice not deployed anywhere, identical boot content on `pe`; contingency ESP partition only if BDS ignores `pe`) |
 | ACPI validator (merged8) | `python3 scripts/check-acpi.py acpi/merged8/a71-merged8.dsl` → exit 0, 74 pass / 0 fail / 45 warn, CAMP PASS (`acpi/CHECKINT-AUDIT.md`) |
 | GCD investigation | **Negative:** no memmap patch justified; both ASSERT candidates are unreachable on modelled inputs — modelled Length `0x966000` vs Minimal `0x1D2000`, margin `0x794000` (`acpi/GCD-AUDIT.md`). The photo in §1 is what settles it |
