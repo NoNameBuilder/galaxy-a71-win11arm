@@ -270,3 +270,92 @@ the frozen ASSERT decides.
 - Built-binary strings evidence: `logs/phase-memprot-strings.log`.
 - Cleanup: `logs/phase-memprot-cleanup.log` (scratch removed, harness
   re-run PASS after cleanup).
+
+## 6. Addendum: DXEPOST / CPUDXE lane split + final ranking
+
+### 6.1 Lane split (binding)
+
+- **DXEPOST** (`acpi/DXEPOST-AUDIT.md`, FD11 binary): AP6 identity is
+  cited from there, not re-derived. APRIORI AP1–8 after DxeCore =
+  PcdDxe, EnvDxe, ReportStatusCodeRouterRuntimeDxe,
+  StatusCodeHandlerRuntimeDxe, RuntimeDxe, **ArmCpuDxe (AP6, GUID
+  `B8D9777E-D72A-451F-9BDB-BAFB52A68415`)**, ArmGicDxe, MetronomeDxe;
+  ArmCpuDxe's designed DEPEX `PUSH(Pcd) END` is bypassed by APRIORI
+  (DXEPOST §DEPEX layers). Consistent with §1 step 3 (FD10
+  `APRIORI.inc:10`). DXEPOST length scan: ArmCpuDxe binary has only
+  4 assert-like Length strings but 10 GCD-region Length DEBUG strings
+  (`CpuMmuCommon.c` region messages) — those belong to CPUDXE below.
+- **CPUDXE** (new sibling): owns ArmCpuDxe-internal attribute
+  computation — `CpuDxeInitialize` pre-install work
+  (`InitializeExceptions` `CpuDxe.c:413`, `InitializeDma` `:415`,
+  policy-gated `RemapUnusedMemoryNx` `:427-429`), post-install
+  `SyncCacheConfig` `:467`, `CpuSetMemoryAttributes` →
+  `CpuMmuCommon.c` GCD-region handling, and the attribute-population
+  steps of `GetMemoryMapWithPopulatedAccessAttributes` as consumed/
+  produced on the ArmCpuDxe side (STEP 11–19). Correction for the
+  record: `GetMemoryMapWithPopulatedAccessAttributes` itself is
+  DxeCore code (`MemoryProtectionSupport.c:1233`); CPUDXE audits the
+  ArmCpuDxe side of it, this lane keeps the DxeCore gap-fill side.
+- **MEMPROT** (this lane): `FillInMemoryMap` split logic (§6.2),
+  policy-OFF nuance (§2, §6.1), final 3-candidate ranking (§6.3).
+  Descriptor model remains FD10 (§3); DXEPOST is cited for FD11
+  dispatch identity only, no FD11 descriptor re-model here.
+
+Policy-OFF nuance, restated with the ArmCpuDxe side: with no settings
+HOB, `gDxeMps` is all-zero (§2), so `RemapUnusedMemoryNx` early-returns
+(`CpuDxe.c:319-322`, conventional-memory NX bit clear) and the
+MemoryAttribute protocol is not installed (`CpuDxe.c:447` gate) — yet
+the MemProt notify still runs `FillInMemoryMap` (STEP 3 + STEP 10)
+unconditionally; policy only makes STEP 18
+`SetAccessAttributesInMemoryMap` apply nothing. The `:529` assert is a
+precondition of the gap-fill mechanics, not of policy application.
+Timing discriminator: the notify fires synchronously inside
+`InstallMultipleProtocolInterfaces` (`CpuDxe.c:433-440`), before
+`SyncCacheConfig` (`:467`); ArmCpuDxe-internal GCD updates therefore
+cannot be inputs to `:529` in this call. GCD/EFI state at `:529` =
+DxeCore init + AP1–AP5 drivers only.
+
+### 6.2 `FillInMemoryMap` split logic (this lane)
+
+`FillInMemoryMap` (`MemoryProtectionSupport.c:592-754`) runs twice per
+`GetMemoryMapWithPopulatedAccessAttributes`: STEP 3
+`DetermineSize=TRUE` (`:1320-1330`) and STEP 10 `FALSE` (`:1473-1483`),
+with identical gap expressions — `:529` would fire on the STEP 3 pass
+first. It sorts both maps (`:633-634`; GCD sort has the count-as-size
+quirk, §3, so envelope trust rests on GCD list order), takes the
+envelope unclamped from `MemorySpaceMap[0].BaseAddress` /
+last-entry end (`:640-642`), then walks three gap loops, each a
+`do { OverlapLength = gapEnd − gapStart; Remaining = GetOverlapping…;
+advance start = gapEnd − Remaining } while (Remaining > 0)`:
+leading `:648-673`, middle `:683-707`, tail `:719-743` (advance
+`:672/:706/:742`). The callee aligns map-entry start/end and the
+physical end before computing `RemainingLength` (`:539-550`), so
+interior split points are aligned by construction; only each gap's
+**first iteration** exposes caller endpoints to `:528/:529`.
+NonExistent-GCD gaps emit no descriptor (`:657/:692/:728` type check)
+but still advance the loop.
+
+### 6.3 Final 3-candidate ranking
+
+Which gap's first-iteration endpoint was unaligned, if a device photo
+shows `:529` despite the §3 model (ranked by exposure to state outside
+the 89-descriptor model, then absence of in-code alignment):
+
+| Rank | Site | Why |
+|---|---|---|
+| 1 | Middle `:685` | Fed by the live EFI map (`CoreGetMemoryMap`, STEP 1/9): prev-end + next-start per descriptor, including AP1–AP5/DxeCore allocations not in the descriptor model; largest endpoint surface. 2nd+ iterations safe (aligned `RemainingLength`, `:706`). |
+| 2 | Tail `:721` | Single unclamped value `EndOfAddressSpace` = last GCD entry end (`:641-642`); modelled `1<<SizeOfMemorySpace`, but rests on tail=NonExistent + GCD list order (sort quirk). One bad envelope fires; if the end were unaligned, iteration 2 would trip the `:528` sibling instead (`LastEntryEnd = End − Remaining`, `:742`). §3 fix #1 floors exactly this envelope. |
+| 3 | Leading `:650` | `MemorySpaceMap[0].BaseAddress` modelled 0 (initial NonExistent, splits at aligned bases); site skipped entirely when first EFI `PhysicalStart == 0`. Needs lowest-GCD-base or first-EFI-start unaligned — least exposed. |
+
+Overall screen-text ranking ("DxeCore assert mentioning Length"):
+
+1. `[DxeCore] MemoryProtectionSupport.c(529): (*Length & 0xFFF) == 0`
+   — only AP6-stage path (DXEPOST photo-match S6 neighbours).
+2. `[DxeCore] Gcd.c(2791): Length >= MinimalMemorySizeNeeded` —
+   ruled out modelled (GCD lane, margin ≥ `0x794000`); photographed
+   DEBUG values above it would settle.
+3. `[ArmCpuDxe]` `CpuMmuCommon.c` GCD-region Length DEBUG /
+   `Mmu.c:544` pointer-null — CPUDXE lane; wrong base name and DEBUG
+   (not DeadLoop ASSERT) form, cannot match the paraphrase.
+   (`Gcd.c:463/:633` `Length != 0` already ruled out: absent from
+   the FD10 binary, GCD lane.)

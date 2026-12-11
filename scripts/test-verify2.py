@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""VERIFY2 harness (stdlib only): stage-drivers --verify full loop.
+
+Asserts live sha 070ccd46..., all-three allowlist tokens, real vendor
+--verify PASS 109 + EXTRA-IGNORED fingertips (uke_ufs README-only, no
+INF), validate.py drivers-present PASS / iso FAIL sole, fixture with
+tas+fingertips+uke stubs PASS all EXTRA-IGNORED, unknown-extra FAIL,
+seed (uke entry reverted to 2-entry line) -> uke fixture FAILs.
+Normal mode: seed is sub-check, overall PASS rc0.
+--seed-only: seeded script expected to PASS uke fixture -> FAILs rc1.
+Scratch tmp/phase-verify2/test recreated per run, removed on exit.
+Fixtures never touch vendor/drivers (real --verify read-only).
+"""
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+WORK = ROOT / "tmp" / "phase-verify2" / "test"
+LIVE = ROOT / "scripts" / "stage-drivers.py"
+POST_SHA = "070ccd46f3af7bd1695320f2f11d23d7493fad68747a72ad298c2365cd54949d"
+FAILS = []
+
+QCOM_INF = ("; fixture QCOM\n[Version]\nSignature=\"$Windows NT$\"\n"
+            "[Standard.NT$ARCH$]\n%Dev% = Dev, ACPI\\QCOM00AB\n")
+UKE_INF = ("; uke_ufs stub\n[Version]\nSignature=\"$Windows NT$\"\n"
+           "CatalogFile = uke_ufs.cat\nPnpLockdown = 1\n"
+           "Class = SCSIAdapter\n"
+           "[Standard.NT$ARCH$.10.0...22000]\n"
+           "%DeviceDesc% = uke_ufs, ACPI\\QCOM24A5\n")
+TOUCH_INF = ("; fingertips556a stub\n[Version]\nSignature=\"$Windows NT$\"\n"
+             "CatalogFile = FingerTipS556A.cat\n"
+             "[Standard.NT$ARCH$.10.0...22000]\n"
+             "%DeviceDesc% = FingerTipS556A, ACPI\\STFT556A\n")
+TAS_INF = ("; tas256X_win stub\n[Version]\nSignature=\"$Windows NT$\"\n"
+           "CatalogFile = tas256X_win.cat\n"
+           "[Standard.NT$ARCH$.10.0...16299]\n"
+           "%tas256X_win.DeviceDesc% = tas256X_win_Device, ACPI\\TAS256X\n")
+UNKNOWN_INF = ("; unknown fixture\n[Version]\nSignature=\"$Windows NT$\"\n"
+               "[Standard.NT$ARCH$]\n%Dev% = Dev, ACPI\\QCOM9999\n")
+
+ALLOW_LINE = ('            if rel in ("tas256X_win/tas256X_win.inf", '
+              '"fingertips556a/FingerTipS556A.inf", '
+              '"uke_ufs/uke_ufs.inf"):\n')
+OLD_LINE = ('            if rel in ("tas256X_win/tas256X_win.inf", '
+            '"fingertips556a/FingerTipS556A.inf"):\n')
+PRINT_LINE = 'allowlisted tas256X_win/fingertips556a/uke_ufs'
+REL_TAS = "tas256X_win/tas256X_win.inf"
+REL_TOUCH = "fingertips556a/FingerTipS556A.inf"
+REL_UKE = "uke_ufs/uke_ufs.inf"
+
+
+def check(name, ok, detail=""):
+    print(f"{'PASS' if ok else 'FAIL'}  {name}  {detail}", flush=True)
+    if not ok:
+        FAILS.append(name)
+    return ok
+
+
+def sha(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def verify(script, tree, manifest):
+    cmd = [sys.executable, str(script), "--verify", str(tree),
+           "--manifest", str(manifest)]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    out = (r.stdout or "") + (r.stderr or "")
+    print(f"+ rc={r.returncode} verify {tree}")
+    for ln in out.splitlines():
+        if ln.strip():
+            print("  | " + ln)
+    return r.returncode, out
+
+
+def build_tree(tree, manifest, with_uke=False, with_touch=False,
+               with_tas=False, with_unknown=False):
+    if tree.exists():
+        shutil.rmtree(tree)
+    q = tree / "QcomPkg" / "qcomtest.inf"
+    q.parent.mkdir(parents=True)
+    q.write_text(QCOM_INF, encoding="utf-8")
+    for flag, rel, text in ((with_uke, REL_UKE, UKE_INF),
+                            (with_touch, REL_TOUCH, TOUCH_INF),
+                            (with_tas, REL_TAS, TAS_INF)):
+        if flag:
+            p = tree / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(text, encoding="utf-8")
+    if with_unknown:
+        u = tree / "UnknownPkg" / "unknown.inf"
+        u.parent.mkdir(parents=True)
+        u.write_text(UNKNOWN_INF, encoding="utf-8")
+    man = {"schema": 1, "infs": [{"path": "QcomPkg/qcomtest.inf",
+                                   "size": q.stat().st_size,
+                                   "sha256_after": sha(q)}]}
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    manifest.write_text(json.dumps(man, indent=2) + "\n", encoding="utf-8")
+
+
+def cleanup():
+    shutil.rmtree(WORK, ignore_errors=True)
+    try:
+        WORK.parent.rmdir()
+    except OSError:
+        pass
+
+
+def seed_script(text):
+    seeded = WORK / "seeded-stage-drivers.py"
+    seeded.parent.mkdir(parents=True, exist_ok=True)
+    seeded.write_text(text.replace(ALLOW_LINE, OLD_LINE), encoding="utf-8")
+    return seeded
+
+
+def seed_only():
+    try:
+        text = LIVE.read_text(encoding="utf-8")
+        assert ALLOW_LINE in text, "3-entry allowlist line not in live text"
+        seeded = seed_script(text)
+        tree, man = WORK / "tree", WORK / "manifest.json"
+        build_tree(tree, man, with_uke=True)
+        rc, out = verify(seeded, tree, man)
+        assert rc == 0 and "VERIFY PASS" in out, \
+            f"seeded verify rc={rc}, expected seeded PASS in seed-only mode"
+        print("SEED-ONLY RESULT: PASS (unexpected)")
+        return 0
+    except AssertionError as e:
+        print(f"SEED-ONLY RESULT: FAIL (expected: {e})")
+        return 1
+    finally:
+        cleanup()
+
+
+def main():
+    if "--seed-only" in sys.argv[1:]:
+        return seed_only()
+    try:
+        print(f"INFO verify2 work={WORK}")
+        live_sha0 = sha(LIVE)
+        text = LIVE.read_text(encoding="utf-8")
+        check("live-sha-070ccd46", live_sha0 == POST_SHA, f"{live_sha0[:16]}...")
+        check("live-tokens", all(t in text for t in (
+            "HWID_RE", "--verify", "cmd_verify", "EXTRA", "EXTRA-IGNORED",
+            PRINT_LINE, REL_TAS, REL_TOUCH, REL_UKE, "UKESTAGE")),
+            "all-three allowlist")
+        check("live-allowlist-line", ALLOW_LINE in text, "3-entry line present")
+        check("live-old-2entry-line-absent", OLD_LINE not in text)
+        try:
+            compile(text, str(LIVE), "exec")
+            comp = True
+        except SyntaxError:
+            comp = False
+        check("live-compiles", comp)
+
+        # Real vendor state (read-only): uke README-only, no INF.
+        uke_dir = ROOT / "vendor" / "drivers" / "uke_ufs"
+        uke_infs = [p for p in uke_dir.rglob("*")
+                    if p.is_file() and p.suffix.lower() == ".inf"] \
+            if uke_dir.is_dir() else []
+        check("vendor-uke-no-inf", uke_dir.is_dir() and not uke_infs
+              and (uke_dir / "README-STAGING.txt").is_file(),
+              f"uke_infs={len(uke_infs)}")
+        check("vendor-fingertips-inf-present",
+              (ROOT / "vendor/drivers" / REL_TOUCH).is_file())
+
+        # Real vendor --verify (exact CLI from UKEINT).
+        rc, out = verify(LIVE, ROOT / "vendor" / "drivers",
+                         ROOT / "out" / "driver-manifest.json")
+        check("real-verify-pass-109", rc == 0
+              and "VERIFY PASS: 109 INFs match" in out, f"rc={rc}")
+        check("real-verify-fingertips-ignored",
+              f"EXTRA-IGNORED {REL_TOUCH}" in out)
+        check("real-verify-no-bare-extra", "\n  EXTRA " not in out
+              and f"EXTRA-IGNORED {REL_UKE}" not in out,
+              "uke has no INF, so not ignored-listed")
+
+        # validate.py tokens.
+        proc = subprocess.run([sys.executable,
+                               str(ROOT / "scripts" / "validate.py")],
+                              cwd=ROOT, capture_output=True, text=True)
+        vout = (proc.stdout or "") + (proc.stderr or "")
+        print(vout.rstrip())
+        # validate counts rglob("*.inf") over vendor tree: 109 manifest
+        # INFs + ignored fingertips INF = 110 (not the manifest's 109).
+        n_lower = len(list((ROOT / "vendor" / "drivers").rglob("*.inf")))
+        check("validate-drivers-present-pass",
+              "PASS  drivers-present" in vout and f"{n_lower} INFs" in vout
+              and n_lower == 110
+              and "FAIL  drivers-present" not in vout,
+              f"rc={proc.returncode} lowercase_infs={n_lower}")
+        check("validate-iso-fail-sole",
+              "FAIL  iso-present" in vout
+              and (proc.returncode == 0
+                   or "FAILURES: iso-present" in vout),
+              f"rc={proc.returncode}")
+
+        shutil.rmtree(WORK, ignore_errors=True)
+        WORK.mkdir(parents=True)
+        tree, man = WORK / "tree", WORK / "manifest.json"
+
+        # Fixture: all three stubs -> PASS, each EXTRA-IGNORED quoted.
+        build_tree(tree, man, with_uke=True, with_touch=True, with_tas=True)
+        rc, out = verify(LIVE, tree, man)
+        check("fixture-all3-pass", rc == 0 and "VERIFY PASS" in out, f"rc={rc}")
+        for rel in (REL_TAS, REL_TOUCH, REL_UKE):
+            check(f"fixture-ignored-{rel.split('/')[0]}",
+                  f"EXTRA-IGNORED {rel}" in out)
+        check("fixture-all3-no-bare-extra", "\n  EXTRA " not in out)
+
+        # Negative control: unknown extra -> FAIL EXTRA.
+        build_tree(tree, man, with_uke=True, with_touch=True, with_tas=True,
+                   with_unknown=True)
+        rc, out = verify(LIVE, tree, man)
+        check("control-unknown-extra-fails", rc == 1
+              and "VERIFY FAIL" in out
+              and "EXTRA UnknownPkg/unknown.inf" in out, f"rc={rc}")
+
+        # Seed sub-check: uke entry reverted -> uke fixture FAILs.
+        if ALLOW_LINE not in text:
+            check("seed-line-found", False, "3-entry line not in live text")
+        else:
+            seeded = seed_script(text)
+            seeded_text = seeded.read_text(encoding="utf-8")
+            check("seed-uke-entry-removed",
+                  ALLOW_LINE not in seeded_text and OLD_LINE in seeded_text)
+            try:
+                compile(seeded_text, str(seeded), "exec")
+                scomp = True
+            except SyntaxError:
+                scomp = False
+            check("seed-compiles", scomp)
+            build_tree(tree, man, with_uke=True)
+            rc, out = verify(seeded, tree, man)
+            check("seed-fixture-fails", rc == 1
+                  and f"EXTRA {REL_UKE}" in out, f"rc={rc}")
+
+        check("live-untouched", sha(LIVE) == live_sha0,
+              f"{sha(LIVE)[:16]}...")
+        print(f"\n{'ALL PASS' if not FAILS else 'FAILURES: ' + ', '.join(FAILS)}")
+        return 1 if FAILS else 0
+    finally:
+        cleanup()
+
+
+if __name__ == "__main__":
+    sys.exit(main())
