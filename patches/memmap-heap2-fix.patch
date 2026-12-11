@@ -1,0 +1,20 @@
+# NEGATIVE (comment-only): no memmap defect proven. GCD lane; see acpi/GCD-AUDIT.md.
+# Stack order: fwregions -> reserved -> reserved2 -> modem -> heap-fix -> this note.
+# Size assert (Gcd.c:2791 FD10 / 2518 pristine) cannot fire modelled:
+# MinimalMemorySizeNeeded = 0x1D2000, PHIT-free Length modelled 0x966000
+# (SECPHIT file-pages model 0x9C5730). All Length-word asserts enumerated;
+# none reachable with FD10 HOBs. Do NOT resize DXE Heap for this assert.
+--- a/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
++++ b/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+@@ -106,6 +106,12 @@
+   // Name this Conv segment "DXE Heap" (no code looks up
+   // "DXE Heap Upper"). Reserv carves above unchanged.
++  // GCD-AUDIT (heap2 NEGATIVE): segment size 0x12E9000 is NOT the
++  // cause of the reported DxeCore Length assert. Modelled PHIT-free
++  // Length (0x966000, SizeOfImage model) clears MinimalMemorySizeNeeded
++  // (0x1D2000) by 0x794000; every DxeCore Length-word assert is either
++  // guarded or has only page-aligned modelled inputs. Resize only on
++  // photo evidence of actual BaseAddress/Length/Minimal values.
+   {"DXE Heap", 0x9A917000, 0x012E9000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+   {"Sched Heap", 0x9BC00000, 0x00400000, AddMem, SYS_MEM, SYS_MEM_CAP, BsData, WRITE_BACK_XN},
+   {"Display Reserved", 0x9C000000, 0x01800000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_THROUGH_XN},
