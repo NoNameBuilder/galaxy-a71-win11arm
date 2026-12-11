@@ -107,5 +107,17 @@ python3 scripts/test-github-release.py && python3 scripts/test-github-release.py
 
 ## Post-release addendum (filled after tagging/push/release)
 
-- Release tag target sha: see harness output in `logs/phase-ghrel-*.log`.
-- Harness normal/seed results: see same logs + final lane brief.
+Local addendum only — committing it would move `HEAD` past the tag.
+Tagged tree contains the audit version above; this section records
+the verified remote state for the tagged tree.
+
+- Release: https://github.com/NoNameBuilder/galaxy-a71-win11arm/releases/tag/v0.1.0-alpha
+- Release tag target sha (== `HEAD` at tagging): `e5b8ea1226a9188d2f65f9e3c7e83b5927e053bb`
+- Code commit (parent, FD8/ACPI/boot.img snapshot): `483dc51bccd6bad254c25f024a79c6362d2d6b3a`
+- Remote assets verified (`gh release view` digest+size == local): both match;
+  `SHA256SUMS.txt` remote digest `sha256:7a0d1da8b655e19fdbf0751cfadb98c8e82498c337c9069d219ded6c461498d3`, size 347.
+- Harness: normal `RESULT PASS` exit 0; `--seed` `RESULT FAIL` exit 1
+  (expected; corrupt expected sha256 for `Mu-a71-boot.img` detected).
+  Full output: `logs/phase-ghrel-harness.log` (local, gitignored bulk log).
+- `gh release view` reports `targetCommitish: main` (branch name); peeled
+  local tag `v0.1.0-alpha^{commit}` == `HEAD` == sha above (harness asserts).

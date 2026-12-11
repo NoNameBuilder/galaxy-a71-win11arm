@@ -1,0 +1,264 @@
+# Galaxy A71 (SM-A715F) — end-user device test guide
+
+This guide is for the phone owner. It takes you through three tests, in
+order of risk: a temporary UEFI boot that writes nothing to the phone,
+a Windows PE (WinPE) test that repartitions your phone storage, and a
+later full-Windows step that is not ready yet.
+
+Honest status first. Everything in this project was built and checked
+on a computer only (`FD8-REPORT.md`, `BOOTIMG-AUDIT.md`,
+`RELEASE-AUDIT.md`). No Windows boot has been proven on a real Galaxy
+A71 yet. Even if Step 2 works, that means the WinPE installer
+environment boots — it does **not** mean full Windows installs or runs
+yet on this phone (see Step 3). Mu-Silicium's own status table marks
+its SM7150 sister (phoenix) as Windows Boot ❌, and its surya sister is
+Windows-PE/UEFI-only in the same sense.
+
+Snapshot note: the WinPE step below follows `WINPE-AUDIT.md` (lane DC),
+which had landed when this guide was written. That audit is host-side
+proof only — every on-device command is still marked MUST-VERIFY
+ON DEVICE below.
+
+## Safety rules — read before touching the phone
+
+1. **Unlocking the bootloader wipes the phone and trips Knox.**
+   Unlocking an already-locked bootloader erases all user data, and
+   Samsung's Knox e-fuse is blown permanently — re-locking or flashing
+   stock firmware does not undo it. Samsung Pay and Secure Folder stop
+   working for good. This guide assumes your bootloader is **already
+   unlocked**; it contains no unlock steps. If it is not unlocked, stop
+   here and back up first.
+2. **Step 1 writes nothing. Do not flash anything.** `fastboot boot`
+   loads the image into RAM for one boot only; the phone's own boot
+   partition is untouched and the phone returns to stock Android on the
+   next reboot. Never run `fastboot flash`, and never flash the
+   whole-disk images mentioned in Step 2 to the phone.
+3. **Step 2 erases Android userdata. Back up everything first** —
+   photos, messages, authenticator codes, everything. There is no undo.
+
+## Prerequisites
+
+- **Exact model: SM-A715F only.** Check Settings → About phone → Model
+  name, or the Download Mode screen, which shows the model. The Galaxy
+  A71 5G phones (SM-A716*) are different phones (different chip) and
+  are excluded entirely — the image in this guide has the wrong device
+  tree for them and can brick them. DS (dual-SIM) and regional SM-A715F
+  variants of the same board are the target (`INVENTORY.md`).
+- **Already-unlocked bootloader** (see safety rule 1). This project
+  provides no unlock or exploit steps.
+- **A USB data cable** (not charge-only), plugged directly into the
+  computer. Try a second cable if the phone is not detected.
+- **`fastboot` and `adb` from Android platform-tools.** Install source:
+  Google's official platform-tools package at
+  https://developer.android.com/tools/releases/platform-tools
+  (zip for Linux/Windows/macOS; on Linux, your distro package
+  `android-tools-fastboot` / `android-tools-adb` provides the same
+  binaries). Unzip it and put the folder on your PATH, or run the tools
+  from inside the folder. Check with `fastboot --version` and
+  `adb --version`.
+- **Battery charged to at least 50%.** Do not start a test on a low
+  battery.
+- **The release files, hash-checked.** From the GitHub release
+  `v0.1.0-alpha` (`RELEASE-AUDIT.md`): `Mu-a71-boot.img`,
+  `SILICIUM_UEFI-windows8.fd`, `SHA256SUMS.txt`. On this development
+  host they are at `out/Mu-a71-boot.img` and
+  `out/SILICIUM_UEFI-windows8.fd`. Verify before use:
+  `(cd out && sha256sum -c ../SHA256SUMS.txt)` — both lines must say OK.
+  If anything else differs from the table in `RELEASE-AUDIT.md`, stop.
+
+## Step 1 (safe): temporary UEFI boot — nothing is written
+
+This step only proves that the Mu-Silicium UEFI firmware starts on your
+phone. It does not boot Windows and it writes nothing to the phone.
+
+1. Power the phone off. Enter fastboot mode: hold **Volume Down +
+   Power** until the fastboot screen appears. (If instead the blue
+   Download Mode screen appears, that is Samsung's own flashing mode —
+   note it, and see the troubleshooting table; on an unlocked
+   bootloader the fastboot screen is the one `fastboot boot` needs.)
+2. Connect the USB cable. On the computer, confirm the phone is seen:
+
+   ```bash
+   fastboot devices
+   ```
+
+   You should see one line with your serial number and the word
+   `fastboot`. If nothing appears, see the troubleshooting table —
+   do not continue.
+3. Boot the image temporarily:
+
+   ```bash
+   fastboot boot out/Mu-a71-boot.img
+   ```
+
+   (`out/Mu-a71-boot.img` is the release boot image packed by
+   `scripts/pack-bootimg.py` from the FD8 firmware
+   `out/SILICIUM_UEFI-windows8.fd`; see `BOOTIMG-AUDIT.md`. If you
+   downloaded the release asset, use that copy of the same file.)
+
+4. **Expected:** the Mu-Silicium UEFI console and/or the EDK2 Boot
+   Manager menu appears (this firmware has no Setup screen — on module
+   evidence it enumerates boot options and falls back to
+   `\EFI\BOOT\BOOTAA64.EFI` / the Windows Boot Manager path). Navigation
+   uses the phone's own buttons via A71KeysDxe — verified in that
+   driver's source (`A71KeysCore.c`, mKeyFor table):
+   **Volume Up = previous entry, Volume Down = next entry, Power =
+   Enter (select).** There is no touchscreen input in UEFI and no USB
+   keyboard (no USB host driver exists in this firmware), so the
+   buttons are the only input.
+5. **Leaving Step 1:** reboot. The temporary boot changed nothing on
+   disk, so the phone returns to stock Android. From fastboot,
+   `fastboot reboot` works; from a hung UEFI screen, use the recovery
+   below.
+
+Black screen / hung screen recovery: hold **Volume Down + Power for
+10–20 seconds** until the phone force-reboots. Then boot Android
+normally (or re-enter fastboot/Download Mode as needed). A failed temp
+boot cannot erase your data because nothing was written.
+
+Two honest caveats for Step 1: whether Samsung's bootloader (ABL)
+accepts this custom boot image via `fastboot boot` on your unit
+(vbmeta/AVB state) is **unproven** (`BOOTIMG-AUDIT.md`), and if the
+image loads but the display stays black, that is a firmware/display
+result to report back — not something to fix by flashing.
+
+## Step 2: WinPE test path — repartitions userdata, back up first
+
+> **DANGER — this step erases Android userdata.**
+> The WinPE test needs its own partition on the phone's storage.
+> Creating it shrinks `userdata`, and Android data on `userdata` is
+> **erased in the process** (the Silicium guide says so itself).
+> Back up everything first (safety rule 3). Check `(parted) print`
+> twice before `rm`. Wrong partition numbers or wrong start/end values
+> can wipe the phone's storage or leave it unbootable. The commands
+> below are from `WINPE-AUDIT.md` ("Exact user steps AFTER UEFI boot is
+> proven", lane DC, host-only proof). They were **not** executed by any
+> host lane, so every on-device command here is **MUST-VERIFY ON
+> DEVICE**. Note the correction to common advice: a `fastbootd`
+> session only resizes *logical* (super) partitions — it does **not**
+> replace the physical `userdata` shrink below, and the whole-disk
+> builder image must **never** be `fastboot flash`ed over the phone;
+> on device you push the *contents* of the WinPE tree into the new
+> `pe` partition.
+
+1. Finish Step 1 first and confirm UEFI boots. Do not attempt this step
+   until Step 1 works.
+2. Download the Driverless WinPE zip (the recommended source in the
+   Silicium Guides page `General/OS/Windows-PE/README.md`):
+   https://drive.google.com/drive/folders/1-k4LwTuVw48e3Es_CIKPNf68CA9HXYRb
+   Extract it. Verify the tree contains `efi/microsoft/boot/bootmgfw.efi`,
+   `efi/microsoft/boot/bcd`, `sources/boot.wim` (exact contents of the
+   zip are UNKNOWN until downloaded — `WINPE-AUDIT.md` UNKNOWN rows).
+3. Build the host-side carrier image with a size that fits the **real**
+   tree (the 64 MiB default only fits the audit's test fixture):
+
+   ```bash
+   python3 scripts/make-winpe-image.py --pe-dir <extracted> --out out/a71-winpe.img --size-mib <N> --fd out/SILICIUM_UEFI-windows8.fd
+   ```
+
+   This produces `out/a71-winpe.img` with the tree on both an ESP slice
+   and a `pe` slice (guide Method-2 layout). It is a carrier/proof —
+   you do not flash it; in step 5 you push the tree contents.
+4. In a custom recovery with `adb` (this step needs a recovery that
+   provides `adb` and lets you push `parted`/`gdisk` — the stock
+   recovery cannot do this): push `parted` and `gdisk` into
+   `/workspace`, run `parted /dev/block/by-name/sda`, note the
+   `userdata` partition number/start/end from `print`, delete it
+   (`rm <Number>`), recreate `userdata` smaller, then
+   `mkpart pe fat32 <End - 4GB> <End>`, `quit`. Format the recreated
+   `userdata` as ext4 and `pe` as FAT32 with `mkfs.fat -F32 -s1`.
+   (**MUST-VERIFY ON DEVICE** — exact device path/numbering per
+   `WINPE-AUDIT.md` steps 3–4.)
+5. Mount the new partition and push the tree **contents** (not the
+   folder) so `efi/`, `sources/`, `boot/` sit at the `pe` root:
+
+   ```bash
+   adb push <extracted>/. /mnt/pe/
+   ```
+
+   Verify with a directory listing on device.
+6. Reboot into UEFI again (`fastboot boot out/Mu-a71-boot.img`) and
+   boot Windows PE: either BDS enumerates the ESP
+   `\EFI\Microsoft\Boot\bootmgfw.efi`, or the `pe` partition's
+   `\EFI\BOOT\BOOTAA64.EFI` fallback, or you create a Boot#### entry in
+   the EDK2 Boot Manager pointing at `\EFI\BOOT\BOOTAA64.EFI` on the
+   `pe` volume. Whether Mu's BDS auto-enumerates the `pe` fallback
+   without a Boot#### entry is **UNKNOWN until tested on device**.
+
+**Expected if it works:** the Windows Boot Manager / WinPE boot menu,
+then the WinPE desktop or command prompt, with `sources\boot.wim`
+loaded. If bootmgfw fails or the BCD points at install media, the BCD
+device path may need an offline fix (`bcdedit /store <BCD>` on a
+Windows host) — status UNKNOWN in `WINPE-AUDIT.md`.
+
+What Step 2 success means — and does not mean: WinPE booting proves
+UEFI → Windows loader → WinPE on this exact phone. It does not prove
+a full Windows install (Step 3), because the storage, touch and other
+drivers Windows needs after boot are still missing (below). Set
+expectations accordingly.
+
+## Step 3 (later, gated): full Windows image — not ready
+
+Do not attempt this step yet. It is gated on two things you must
+supply and on blockers that are still open:
+
+- **You must supply a Windows 11 ARM64 ISO** yourself. The image
+  builder is `scripts/make-production-image.py`: it builds a GPT disk
+  image (ESP with `bootmgfw.efi` + BCD from your ISO, plus a Windows
+  partition) once you point it at your ISO (`--iso <path>` or the
+  `WIN11ARM_ISO` environment variable) and the staged drivers. It
+  refuses to fake a Windows apply when tools or drivers are missing.
+- **Known blockers (honest list):**
+  - **UFS storage driver:** the Moorea BSP has no UFS/storage INF for
+    this controller (`DRIVERS-AUDIT.md`: no inbox/storahci/UFS driver
+    found in the BSP). A source port exists as
+    `patches/uke-ufs-sm7150-port.patch`, but it is **unproven** on
+    A71 hardware — driver signing and actual boot-from-UFS behaviour
+    are not established. Without a working storage driver, Windows
+    cannot see its own disk after setup starts.
+  - **Touch driver: absent.** No Windows touch driver for the A71's
+    touch controller exists in this project (the touch patch is
+    comment-only, documenting the absence). Expect keyboard/mouse-class
+    input only, if that.
+  - **Charger/battery drivers absent;** GPU/camera/audio/sensors are
+    expected absent even on the best sister ports (`README.md`).
+
+Step 3 becomes attemptable only when a device-tested UFS driver and a
+user ISO exist. Until then, Step 2 is the ceiling.
+
+## Troubleshooting
+
+| Symptom | Likely cause | What to do |
+|---|---|---|
+| `fastboot devices` shows nothing | Wrong cable (charge-only), missing platform-tools on PATH, or phone not actually in fastboot mode | Use a known data cable in a rear USB port; re-check `fastboot --version`; re-enter fastboot (Volume Down + Power from off); on Windows install Google's USB drivers from the same platform-tools page above |
+| Phone hangs at the Samsung logo / black screen after `fastboot boot` | Wrong-variant DTB, or a firmware (XBL) version mismatch — this build is based on stock firmware `DXB1` (`BL_A715FXXSBDXB1...`, see `README.md` Phase 3) | Abort with Volume Down + Power held 10–20 s. Confirm the model really is SM-A715F (not SM-A716*). Do not retry flashing anything — report back (below) with your exact stock firmware/build |
+| UEFI/Boot Manager shows no boot entry for Windows/WinPE | ESP/`pe` files missing, or BDS did not enumerate the partition | In Step 2 terms: verify `efi/`, `sources/`, `boot/` are at the `pe` root and `EFI/BOOT/BOOTAA64.EFI` exists; check whether Mu needs a manual Boot#### entry (UNKNOWN — `WINPE-AUDIT.md`). Note the temp-boot image alone contains no Windows files |
+| Reboot loop / phone will not boot Android | A Step 2 partition change went wrong, or a temp boot left the bootloader waiting | Force-reboot (Volume Down + Power). If Android still will not boot, recovery is Samsung Download Mode + Odin with the **exact-variant stock firmware** (same model, region/CSC and binary-revision family — a mismatched package may refuse to flash). Example stock BL package on this host (example only, not a download link): `/home/signalss/Downloads/BL_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5.zip` |
+| `fastboot boot` errors immediately (e.g. "Failed to boot") | Bootloader locked, or AVB/vbmeta rejects the custom image | Confirm the bootloader is unlocked and the screen shows fastboot mode. AVB acceptance is unproven (`BOOTIMG-AUDIT.md`) — report the exact error text back |
+
+## What to report back
+
+For every attempt, report all of this — a result without it cannot be
+used:
+
+- **A photo of the phone screen** at the point of success or failure
+  (UEFI menu, black screen, logo — whatever it shows).
+- **The exact command output lines** from your computer (copy-paste,
+  not a summary), including `fastboot devices` output and any error
+  text.
+- **Which step failed** (Step 1 temp boot, Step 2 partition/pe push,
+  Step 2 WinPE boot, or Step 3) and what the screen showed.
+- Your exact model (`SM-A715F` + regional suffix), stock firmware
+  build string, and whether the bootloader was already unlocked.
+
+## References
+
+- `RELEASE-AUDIT.md` — release v0.1.0-alpha assets, sizes, hashes.
+- `BOOTIMG-AUDIT.md` — how `out/Mu-a71-boot.img` is packed (header v1,
+  BootShim + FD8 + A71 DTB) and its AVB caveat.
+- `FD8-REPORT.md` — FD8 firmware build (`out/SILICIUM_UEFI-windows8.fd`).
+- `WINPE-AUDIT.md` — WinPE partition/ESP builder, Silicium Guides
+  evidence rows, UNKNOWN list, and the exact user steps Step 2 follows.
+- `scripts/pack-bootimg.py`, `scripts/make-winpe-image.py`,
+  `scripts/make-production-image.py` — the three host tools named above.
+- `README.md`, `INVENTORY.md` — project status and exact-variant notes.
