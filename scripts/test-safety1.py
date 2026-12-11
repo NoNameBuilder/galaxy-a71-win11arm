@@ -3,16 +3,16 @@
 
 Default: recomputes the token census from the 5 source docs
 (`heimdall|fastboot|flash|Odin` case-insensitive substring OR standalone
-`\\bdd\\b`), asserts measured post-GUIDE32 census total /
-per-file counts / verdict counts (SAFE 198 / AMBIGUOUS 0 / CONTRADICTION 0)
-in SHAFIX34-AUDIT.md (superseding census; SAFETY1-AUDIT.md prohibition
+`\\bdd\\b`), asserts measured post-GUIDE37 census total /
+per-file counts / verdict counts (SAFE 200 / AMBIGUOUS 0 / CONTRADICTION 0)
+in SHAFIX43-AUDIT.md (superseding census; SAFETY1-AUDIT.md prohibition
 tokens still asserted there), `--BOOT`-only heimdall-flash flags, zero
 
 `.lz4` heimdall flash images, the ±3-line `≤ BOOT` gate rule (remaining
 ungated flash lines == AMBIG below), and absence of the TEST-GUIDE dd
 ESP shorthand (expanded form present). No device commands executed.
 
---seed: copies SHAFIX34-AUDIT.md into tmp/phase-shafix34/ scratch, flips
+--seed: copies SHAFIX43-AUDIT.md into tmp/phase-shafix43/ scratch, flips
 the census-count token in the copy; census-token asserts FAIL -> exit 1
 (expected); production audits + sources untouched. Seed scratch
 self-cleans on every exit.
@@ -28,21 +28,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 AUDIT = ROOT / "SAFETY1-AUDIT.md"
-CENSUS_AUDIT = ROOT / "SHAFIX34-AUDIT.md"
+CENSUS_AUDIT = ROOT / "SHAFIX43-AUDIT.md"
 SOURCES = ["TEST-GUIDE.md", "PHONE-READY.md", "BISECT-PROTOCOL.md",
            "STOCK-READY.md", "PHOTO-INTAKE.md"]
-SCRATCH = ROOT / "tmp" / "phase-shafix34"
+SCRATCH = ROOT / "tmp" / "phase-shafix43"
 TOKEN = re.compile(r"heimdall|fastboot|flash|Odin", re.I)
 DD = re.compile(r"\bdd\b")
 FLASH_CMD = re.compile(r"heimdall flash\s+(--[A-Za-z]+)\s+(\S+)")
 
-# Measured post-GUIDE32 census (SHAFIX34-AUDIT.md snapshot).
-EXPECTED_TOTAL = 198
+# Measured post-GUIDE37 census (SHAFIX43-AUDIT.md snapshot).
+EXPECTED_TOTAL = 200
 EXPECTED_PER_FILE = {
-    "TEST-GUIDE.md": 81, "PHONE-READY.md": 17, "BISECT-PROTOCOL.md": 83,
+    "TEST-GUIDE.md": 82, "PHONE-READY.md": 17, "BISECT-PROTOCOL.md": 84,
     "STOCK-READY.md": 7, "PHOTO-INTAKE.md": 10,
 }
-EXPECTED_SAFE, EXPECTED_AMB = 198, 0
+EXPECTED_SAFE, EXPECTED_AMB = 200, 0
 
 # Remaining AMBIGUOUS lines: flash lines lacking a `≤ BOOT` gate within
 # ±3 lines (measured: none; GUIDE31 gated former STOCK-READY:10/:36,
@@ -158,7 +158,7 @@ def main():
             text = CENSUS_AUDIT.read_text(errors="replace")
             needle = f"Census total: {total} lines"
             flipped = text.replace(needle, "Census total: 999 lines")
-            copy = SCRATCH / "SHAFIX34-AUDIT-seed.md"
+            copy = SCRATCH / "SHAFIX43-AUDIT-seed.md"
             copy.write_text(flipped)
             print(f"seed copy: {copy} ({needle} -> Census total: 999 lines)")
             check("seed: census-count token flipped in tmp copy",
@@ -184,19 +184,19 @@ def main():
     a = AUDIT.read_text(errors="replace")
     ca = CENSUS_AUDIT.read_text(errors="replace")
     check("SAFETY1-AUDIT.md present", AUDIT.is_file())
-    check("SHAFIX34-AUDIT.md present (superseding census)", CENSUS_AUDIT.is_file())
+    check("SHAFIX43-AUDIT.md present (superseding census)", CENSUS_AUDIT.is_file())
     check("census: phone-ready 52 lines",
           len((ROOT / "PHONE-READY.md").read_text(errors="replace").splitlines()) == 52)
-    check("census total 198", total == EXPECTED_TOTAL, f"total={total}")
-    check("census per-file 81/17/83/7/10", per_file == EXPECTED_PER_FILE,
+    check("census total 200", total == EXPECTED_TOTAL, f"total={total}")
+    check("census per-file 82/17/84/7/10", per_file == EXPECTED_PER_FILE,
           f"per_file={per_file}")
     for t in toks:
-        check(f"SHAFIX34 census token {t!r}", t in ca)
+        check(f"SHAFIX43 census token {t!r}", t in ca)
     for t in stoks:
         check(f"SAFETY1 token {t!r}", t in a)
     check("verdict counts sum to census total", safe + amb == total,
           f"safe={safe} amb={amb} total={total}")
-    check("expected verdict split 198/0/0", (safe, amb) == (EXPECTED_SAFE, EXPECTED_AMB),
+    check("expected verdict split 200/0/0", (safe, amb) == (EXPECTED_SAFE, EXPECTED_AMB),
           f"safe={safe} amb={amb}")
     check("contradictions 0 asserted", "CONTRADICTION: 0" in a and "CONTRADICTION: 0" in ca)
 
