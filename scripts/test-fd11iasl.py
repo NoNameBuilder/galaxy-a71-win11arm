@@ -7,12 +7,14 @@ Asserts:
   site; neighbouring comment cites TAS256X/HID 6035; `bash -n` rc0.
   Line 126 `command -v iasl` is a presence check, not a compile site.
 - out/SILICIUM_UEFI-windows11.fd (live, else embedded constants):
-  size 3145728, sha 5989059b..., outer/inner _FVH, XhciDxe B7F50E91
+  size 3145728, sha b6444567... (FD11BUILD2 canonical-defaults rebuild;
+  prior FD11IASL sha 5989059b... survives only embedded in boot11, see
+  BOOT11/BOOT12PACK audits), outer/inner _FVH, XhciDxe B7F50E91
   98352 B and XhciPciEmulationDxe BEB12BEE 41266 B FFS present, UiApp
   present, DisplayReEnabler absent (GUID+UI string), DSDT in AcpiTables
   16357 B sha 76b4f20f... (merged8), raw DXE Heap\\0==2 / Upper==0,
-  FVMAIN free 1776, FVMAIN_COMPACT free 1504392 (recomputed, test-fd10fv
-  GenFv accounting), inner FFS count 97.
+  FVMAIN free 1776, FVMAIN_COMPACT free 1504608 (recomputed, test-fd10fv
+  GenFv accounting; +216 vs prior 1504392 per FD11BUILD2), inner FFS count 97.
 - Build log BUILD_RC=0 + dwc3-host applied + heap2 WARN tokens.
 
 Seed: --seed strips `-vw 6035` from a tmp copy of the script under
@@ -30,10 +32,11 @@ XHCI_PCIE_GUID = "BEB12BEE-F6E1-11E1-9FB8-6C626DE4AEB1"
 UIAPP_GUID = "462CAA21-7614-4503-836E-8AB6F4662331"
 DISPLAY_GUID = "BB137A47-96F3-4A7B-BFA3-BDBFF9678076"
 ACPI_GUID = "7E374E25-8E01-4FEE-87F2-390C23C606CD"
-FD11_SHA = "5989059b2c50f770c6deff5f02b091fe588cfa177bc0598f67d9c99425250da1"
+# FD11BUILD2 rebuild (canonical defaults); prior FD11IASL 5989059b... in boot11 only.
+FD11_SHA = "b6444567515dec196b9ff4b470385e938053e1e95f454dacd1640df720132a82"
 FD11_SIZE = 3145728
 XHCI_SIZE, XHCI_PCIE_SIZE, UIAPP_SIZE, ACPI_FFS_SIZE = 98352, 41266, 136288, 20418
-INNER_FREE, COMPACT_FREE, INNER_FVLEN, INNER_N = 1776, 1504392, 9232384, 97
+INNER_FREE, COMPACT_FREE, INNER_FVLEN, INNER_N = 1776, 1504608, 9232384, 97  # COMPACT: FD11BUILD2 (was 1504392)
 DSDT_SIZE = 16357
 DSDT_SHA = "76b4f20fedc3b950a08fdddec544acc7397a7f6a841b3471f7a0dcd66dc9e68b"
 
@@ -149,7 +152,7 @@ def check_artifact(path):
     if not path.is_file():
         # Embedded fallback constants stand (DSDT/size/sha from rc0 build);
         # absence is a FAIL, never a PASS on constants alone.
-        check("embedded FD11 size/sha constants (3145728 / 5989059b...)", FD11_SIZE == 3145728 and FD11_SHA.startswith("5989059b"))
+        check("embedded FD11 size/sha constants (3145728 / b6444567...)", FD11_SIZE == 3145728 and FD11_SHA.startswith("b6444567"))
         return
     fd = path.read_bytes()
     try:
@@ -164,7 +167,7 @@ def check_artifact(path):
     compact_taken = ostart + sum(a8(r["size"]) for r in orows) + 4096
     inner_free, compact_free = ifvlen - inner_taken, ofvlen - compact_taken
     check("FD size == 3145728 (embedded)", len(fd) == FD11_SIZE, f"got {len(fd)}")
-    check("FD sha256 == embedded 5989059b...", sha256(fd) == FD11_SHA, sha256(fd))
+    check("FD sha256 == embedded b6444567... (FD11BUILD2 live)", sha256(fd) == FD11_SHA, sha256(fd))
     check("outer FV _FVH signature intact", fd[0x28:0x2C] == b"_FVH", f"{fd[0x28:0x2C]!r}")
     check("inner FV _FVH signature intact", blob[base + 0x28:base + 0x2C] == b"_FVH")
     check("inner FvLength == 9232384", ifvlen == INNER_FVLEN, f"got {ifvlen}")
@@ -187,7 +190,7 @@ def check_artifact(path):
     check('raw b"DXE Heap Upper" count == 0', fd.count(b"DXE Heap Upper") == 0, f"got {fd.count(b'DXE Heap Upper')}")
     print(f"FVMAIN free={inner_free} FVMAIN_COMPACT free={compact_free}")
     check("FVMAIN free == 1776 (>=0)", inner_free == INNER_FREE and inner_free >= 0, f"got {inner_free}")
-    check("FVMAIN_COMPACT free == 1504392 (>=0)", compact_free == COMPACT_FREE and compact_free >= 0, f"got {compact_free}")
+    check("FVMAIN_COMPACT free == 1504608 (>=0)", compact_free == COMPACT_FREE and compact_free >= 0, f"got {compact_free}")
 
 
 def check_build_log(path):

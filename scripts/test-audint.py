@@ -2,9 +2,11 @@
 """AUDINT harness: patched stage-drivers + restaged vendor/drivers (stdlib only).
 
 Asserts post-restage live state (post-cleanup safe, no manifest/scratch needed):
-- scripts/stage-drivers.py sha == patched sha (step-5 audio integrated)
+- scripts/stage-drivers.py sha == pinned live snapshot sha (SHAFIX2: snapshot at
+  lane start; DSDTFIX merged8 candidate had already landed, superseding the
+  AUDINT 269a2ea5 / MCFGINT db6c118e pins)
 - vendor INF (lowercase glob, validate-style) 110 on disk = 109 staged + 1 trio INF
-- &SUBSYS_SEC07150 decoded lines == 19 (17 baseline + 2 audio)
+- &SUBSYS_SEC07150 decoded lines == 20 (19 AUDINT-era + 1 mcfg per MCFGINT-AUDIT)
 - delta INFs qcacsp7150 / qcaudminiport_Extension7150 each carry 1 SEC07150 line
 - fingertips556a trio sha256 verbatim (TOUCHVENDOR) + uke_ufs/ placeholder verbatim
 
@@ -19,8 +21,10 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VENDOR = ROOT / "vendor" / "drivers"
 SCRIPT = ROOT / "scripts" / "stage-drivers.py"
-SCRATCH = ROOT / "tmp" / "phase-audint" / "seed"
-PATCHED_SHA = "269a2ea556143ff50493ba3e0ae6bbf390a45f3eb24b89d1bf7046b4a8ed157a"
+SCRATCH = ROOT / "tmp" / "phase-shafix2" / "seed"
+# SHAFIX2 snapshot (lane start, rechecked at final run): DSDTFIX had already
+# landed (merged8 candidate in DSDT_CANDIDATES), so live sha != MCFGINT db6c118e.
+PATCHED_SHA = "7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39"
 TRIO_SHA = {
     "fingertips556a/FingerTipS556A.inf": "9a13578d526205a1ea85c194dbd7b8af11926780264ffdf2a0e4e68626d536d9",
     "fingertips556a/FingerTipS556A.sys": "6cabb7809953165dc712f2ac283d0b570ddc88430582c60136286b06661985f7",
@@ -73,8 +77,8 @@ def live():
         fails.append(f"INF on disk {len(infs)} != 110 (109 staged + 1 trio)")
     if staged != 109:
         fails.append(f"staged INFs {staged} != 109")
-    if sec != 19:
-        fails.append(f"SEC07150 lines {sec} != 19 (17+2 audio)")
+    if sec != 20:  # MCFGINT-AUDIT: 19 (AUDINT) + 1 mcfg = 20 live
+        fails.append(f"SEC07150 lines {sec} != 20 (17+2 audio+1 mcfg, MCFGINT)")
     for rel, want in DELTA.items():
         p = VENDOR / rel
         if not p.exists():

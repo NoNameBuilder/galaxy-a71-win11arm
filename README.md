@@ -5,6 +5,10 @@ flashing, bootloader/unlock steps, or adb/fastboot writes by this
 project). User device tests of the FD9 and FD10 boot images have since
 run — see Device test status below.
 
+**Git snapshot:** snapshot 23:26, 34 uncommitted lane files at lane
+start; local HEAD `ca593b019faab9592979869b2de293ddab2fc382`, also the
+last known pushed sha per `PUSH41-AUDIT.md` (no network check here).
+
 ## Device test status — FD10 passes memory init, hangs in DxeCore; FD11 packed, hang cause unknown (read first)
 
 FD9 hang cause proven: `a71pkg-memmap-fwregions` renamed the only
@@ -60,9 +64,15 @@ FD2 bisect is ready host-side (integrity only, `BISECTREADY-AUDIT.md`):
 `out/Mu-a71-boot-bisect.img` (1517568 B, sha256
 `c4ff708b7f6a5de6fd764cf42b9462c72225ae7c489f314770ea9dc5fbcd5c82`),
 FD2 inside byte-proven, header/gzip/DTB layout verified — FLASH-READY
-by integrity, with no device boot claimed for FD2. Next device step
+by integrity, with no device boot claimed for FD2. Pristine control
+`out/Mu-a71-boot-pristine.img` (1488896 B, sha256
+`d6fb941a83ac7f2c514bee1e0ecab78f6ae880239723d9f3ad11494720923be7`,
+`PRISTINEBUILD-AUDIT.md`) is control only, **not a fix** — flash gated
+on FD2 outcome-A only (Stage 1.5 in `BISECT-PROTOCOL.md`; outcomes
+A1/A2). Next device step
 is that FD2 image first (phone pending download mode, then photograph
-+ classify) per `BISECT-PROTOCOL.md` — photo needed before any
++ classify; pristine Stage 1.5 only on outcome-A) per
+`BISECT-PROTOCOL.md` — photo needed before any
 boot11/boot12 flash.
 No Windows boot was reached and no UEFI UI appeared on either test.
 The FD8 release asset has **not** been device-tested (host-verified only).
@@ -85,13 +95,14 @@ Download Mode + stock boot reflash (exact-variant stock firmware) — see
   (`FD11IASL-AUDIT.md`, `BOOT11-AUDIT.md` — artifact ready only, NOT a
   flash-fix), FD2 bisect image integrity verified (`BISECTREADY-AUDIT.md`),
   Moorea stack complete — `vendor/drivers` populated locally (gitignored):
-  109 INFs, 10 patched, 20 `&SUBSYS_SEC07150` lines (SEC07150=20; was
+  109 INFs staged (110 on disk), 13 patched, 20 `&SUBSYS_SEC07150` lines (SEC07150=20; was
   17 before audio+mcfg integration), `pil_ext_patch: APPLIED`
   (`VENDORPOP-AUDIT.md`, `PILEXTRECOVER-AUDIT.md`); vendor SEC07150=20
   with audio+mcfg integrated live in `scripts/stage-drivers.py`
-  sha256 `db6c118eeafac471b33b5e38310cf9ee702f046b34bb7d2f0d7b08a826645831`
-  (`VERIFY3-AUDIT.md`), and `validate.py` sole FAIL `iso-present`
+  sha256 `7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39` (uncommitted)
+  (`SHAFIX2-AUDIT.md`; committed HEAD blob `db6c118eeafac471b33b5e38310cf9ee702f046b34bb7d2f0d7b08a826645831` per `VERIFY3-AUDIT.md` / `PUSH41-AUDIT.md`), and `validate.py` sole FAIL `iso-present`
   (drivers-present PASS),
+  harness health (snapshot): 117/187 pass (`HARNSWEEP-AUDIT.md`, drift noted); fixes since (SHAFIX lanes, uncommitted) not re-swept — no new pass count claimed,
   WinPE zip usable-with-manual-synthesis with the real-tree builder run
   rc 0 (`WINPECHK-AUDIT.md`; no `WINPEBUILD-AUDIT.md` at this snapshot),
   GPT/ESP image builder rehearsal without ISO (`IMAGE-REHEARSAL-AUDIT.md`,
@@ -148,11 +159,11 @@ python3 scripts/check-acpi.py acpi/merged8/a71-merged8.dsl  # ACPI validator, ex
 `vendor/` stays empty in git (gitignored; user-supplied driver clones
 stay local; `DRIVERS_DIR=vendor/drivers` in `config/a71.env.example`),
 but `vendor/drivers` is now populated locally with the complete
-Moorea stack — 109 INFs, 10 patched, 20 `&SUBSYS_SEC07150` lines
+Moorea stack — 109 INFs staged (110 on disk), 13 patched, 20 `&SUBSYS_SEC07150` lines
 (SEC07150=20), `pil_ext_patch: APPLIED` (`VENDORPOP-AUDIT.md`);
 vendor SEC07150=20 (audio+mcfg integrated live, `scripts/stage-drivers.py`
-sha256 `db6c118eeafac471b33b5e38310cf9ee702f046b34bb7d2f0d7b08a826645831`,
-`VERIFY3-AUDIT.md`); `validate.py` passes `drivers-present` and its sole
+sha256 `7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39` (uncommitted),
+`SHAFIX2-AUDIT.md`; committed HEAD blob `db6c118eeafac471b33b5e38310cf9ee702f046b34bb7d2f0d7b08a826645831`, `VERIFY3-AUDIT.md` / `PUSH41-AUDIT.md`); `validate.py` passes `drivers-present` and its sole
 FAIL is `iso-present` until the user supplies the Win11 ARM ISO.
 Build status: FD11 canonical defaults (no env overrides — no
 `MERGED8_DSDT`, no `FD11_ALLOW_NO_HEAP2`; `FD11BUILD2-AUDIT.md`), FD
@@ -329,14 +340,16 @@ pending; see Device test status above). Do not flash
 flash any other output expecting a fix. Host-side, FD11/`boot11` is
 packed (DWC3-in, merged8 DSDT, NOT a flash-fix; canonical FD11/build
 `b6444567…`, boot12 repack `81fbd008…` NOT a fix), the FD2 bisect image
-is FLASH-READY integrity-verified, the merged8 validator exits 0, the
+is FLASH-READY integrity-verified, the pristine control
+`Mu-a71-boot-pristine.img` (`d6fb941a…`) is control-only (flash gated
+on FD2 outcome-A, Stage 1.5 A1/A2), the merged8 validator exits 0, the
 Moorea stack
-is complete in `vendor/drivers` (109 INFs, SEC07150=20, live
-`db6c118e…`; `validate.py` sole FAIL `iso-present`), and the local
+is complete in `vendor/drivers` (109 INFs staged, SEC07150=20, live
+`7b45ef9c…` (uncommitted); `validate.py` sole FAIL `iso-present`), and the local
 WinPE zip is usable
 after one manual copy — the next device step is the ASSERT photo in
 `TEST-GUIDE.md` GUIDE2 §1 / `BISECT-PROTOCOL.md` (FD2 first, phone
-pending download mode). ISO remains the production blocker.
+pending download mode; pristine only on outcome-A). ISO remains the production blocker.
 Phase 3 (above) host-built the Windows-variant FD with ACPI wired in
 and Darwin loader DXEs removed from the build lists. Still ahead:
 prove a UEFI→Windows boot on the exact variant (unproven anywhere),

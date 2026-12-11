@@ -2,7 +2,12 @@
 """Parse-verify Mu-a71-boot11.img (Android header v1) packed from FD11 (windows11, DWC3-in-FV, merged8 DSDT).
 
 Stdlib only. Exit: 0 PASS, 1 FAIL, 2 BLOCKED (missing input).
-Normal mode verifies out/Mu-a71-boot11.img against out/SILICIUM_UEFI-windows11.fd.
+Normal mode verifies out/Mu-a71-boot11.img against its historical embedded
+FD11 SHA (FD11_SHA below), not the live out/SILICIUM_UEFI-windows11.fd:
+that file was overwritten by the FD11BUILD2 rebuild (b6444567..., now
+embedded in boot12), while boot11 still embeds the prior FD11 (5989059b...).
+--fd is accepted for compatibility/info only; byte-equality against it is
+asserted only when the caller supplies a file whose sha256 == FD11_SHA.
 
 Kernel blob layout (derived, not assumed): gzip stream decompresses to
 EOF; bytes after the gzip stream are the DTB (magic d00dfeed).
@@ -24,6 +29,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 HDR = struct.Struct("<8sIIIIIIIIII16s512s32s1024sIQI")  # v1, 1648 B
 BOOT11_SHA = "592331d97f6d4a1786841ba22e7d51cbd58614f8b2250d2ad0594d2db8e94c17"
+# Historical boot11-embedded FD (FD11IASL); live windows11.fd is now the
+# FD11BUILD2 rebuild b6444567... (embedded in boot12), see BOOT12PACK-AUDIT.md.
 FD11_SHA = "5989059b2c50f770c6deff5f02b091fe588cfa177bc0598f67d9c99425250da1"
 BOOTSHIM_SHA = "3346506092b16984854fcb17d74b91ce76384a5507597e07ae0cef2803ce4bfd"
 BOOTSHIM_LEN = 464
@@ -63,15 +70,18 @@ def read_or_none(p):
 def verify(bootimg: Path, fd_bytes: bytes, shim_live, dtb_live, ram_live):
     data = bootimg.read_bytes()
     print(f"bootimg: {bootimg} size={len(data)} sha256={sha256_bytes(data)}")
-    print(f"expected FD11: size={len(fd_bytes)} sha256={sha256_bytes(fd_bytes)}")
+    print(f"expected FD11 (boot11-embedded, historical): size={FD11_LEN} sha256={FD11_SHA}")
+    print(f"--fd/live file (info only unless sha==FD11_SHA): size={len(fd_bytes)} sha256={sha256_bytes(fd_bytes)}")
     if shim_live is None:
         print(f"BootShim live file missing; fallback embedded sha256={BOOTSHIM_SHA}")
     else:
         print(f"expected BootShim (live): size={len(shim_live)} sha256={sha256_bytes(shim_live)}")
     check("boot11 image sha256 == expected", sha256_bytes(data) == BOOT11_SHA,
           sha256_bytes(data))
-    check("chosen FD file sha256 == FD11 expected", sha256_bytes(fd_bytes) == FD11_SHA,
-          sha256_bytes(fd_bytes))
+    if sha256_bytes(fd_bytes) != FD11_SHA:
+        print(f"note: live/--fd sha256={sha256_bytes(fd_bytes)} != boot11 embedded FD11_SHA={FD11_SHA} "
+              "(FD11BUILD2 rebuild overwrote live windows11.fd; boot11 is historical) -- "
+              "verifying embedded payload sha only, not live equality")
     if shim_live is not None:
         check("live BootShim sha256 == embedded expected", sha256_bytes(shim_live) == BOOTSHIM_SHA,
               sha256_bytes(shim_live))
@@ -165,10 +175,14 @@ def verify(bootimg: Path, fd_bytes: bytes, shim_live, dtb_live, ram_live):
     fd_in_payload = plain[BOOTSHIM_LEN:]
     payload_sha = sha256_bytes(fd_in_payload)
     print(f"payload FD sha256={payload_sha}")
-    check("FD bytes after BootShim prefix == chosen FD (windows11.fd)",
-          fd_in_payload == fd_bytes,
-          f"payload_fd_sha={payload_sha} expected_fd_sha={sha256_bytes(fd_bytes)}")
-    check("payload FD sha256 == FD11 expected", payload_sha == FD11_SHA, payload_sha)
+    # Artifact truth (SHAFIX1): boot11 embedded == its historical embedded sha.
+    check("payload FD sha256 == boot11 embedded FD11 expected (historical)",
+          payload_sha == FD11_SHA,
+          f"payload_fd_sha={payload_sha} expected_fd_sha={FD11_SHA}")
+    if sha256_bytes(fd_bytes) == FD11_SHA:
+        check("FD bytes after BootShim prefix == chosen FD (windows11.fd)",
+              fd_in_payload == fd_bytes,
+              f"payload_fd_sha={payload_sha} expected_fd_sha={sha256_bytes(fd_bytes)}")
     check("DXE Heap\\0 count in FD inside == 2", fd_in_payload.count(b"DXE Heap\x00") == 2,
           str(fd_in_payload.count(b"DXE Heap\x00")))
     check("DXE Heap Upper count in FD inside == 0", fd_in_payload.count(b"DXE Heap Upper") == 0,

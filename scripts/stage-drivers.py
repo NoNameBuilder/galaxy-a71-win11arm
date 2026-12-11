@@ -90,7 +90,7 @@ GAP_HID_META = {
     },
 }
 DEFAULT_MANIFEST = "out/driver-manifest.json"
-DSDT_CANDIDATES = ["acpi/perfect2/a71-perfect2.dsl", "acpi/merged/a71-merged.dsl"]
+DSDT_CANDIDATES = ["acpi/perfect2/a71-perfect2.dsl", "acpi/merged/a71-merged.dsl", "acpi/merged8/a71-merged8.dsl"]
 # Storage controllers ship no Moorea BSP INF; in-box Windows drivers bind
 # these HIDs on sisters (scripts/audit-infs.py STORAGE_NOTE).
 INBOX_HIDS = {"QCOM24A5", "QCOM2466"}
