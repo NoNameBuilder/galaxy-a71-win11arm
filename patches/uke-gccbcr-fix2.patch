@@ -1,0 +1,52 @@
+# UKE SM7150 GCC BCR/GDSC fix2 -- REBASED vs uke source AFTER
+# port1+port2+wiring (patches/uke-ufs-sm7150-port.patch ->
+# patches/uke-ufs-sm7150-port2.patch -> patches/uke-wiring-fix.patch
+# -> this patch). Supersedes patches/uke-gccbcr-fix.patch in the
+# combined stack (old patch kept, not deleted; push lane territory).
+# Lane UKEREBASE (acpi/UKEREBASE-AUDIT.md). Verdict B (firmware-owned,
+# REMOVE): deletes wrong-address defines
+# UFS_SM7150_GCC_UFS_PHY_BCR_OFF 0x77000u / _GDSC_OFF 0x77004u
+# (GCC-relative, PA 0x177000/0x177004, NOT 0x14000 BAR offsets;
+# RegWrite(0x77000) would hit PA 0x1DFB000) and replaces wiring's
+# expanded GCC comment block with the verdict-B comment. No other
+# change vs wiring tree: hw.h only, no code path changes (defines
+# were unused), INF/TLMM wiring hunks untouched.
+# Apply-test: fresh clone
+# MuxYang/uke-woa-repository@7051f4a6b0376fd01fc9b2f9d90ec65c7d826060
+# -> port1 rc=0 -> port2 rc=0 -> wiring rc=0 -> this patch rc=0
+# (logs/phase-ukerebase-apply-fix2.log).
+# Source-only. NO Windows driver compilation performed: no MSVC/WDK on host.
+# Apply: git apply patches/uke-gccbcr-fix2.patch inside uke clone AFTER port1+port2+wiring.
+diff --git a/drivers/uke-ufs/src/uke_ufs_hw.h b/drivers/uke-ufs/src/uke_ufs_hw.h
+index 887eece..10dcea6 100644
+--- a/drivers/uke-ufs/src/uke_ufs_hw.h
++++ b/drivers/uke-ufs/src/uke_ufs_hw.h
+@@ -127,14 +127,20 @@
+ #define UFS_SM7150_UNIPRO_CLK_MIN_HZ   37500000u
+ #define UFS_SM7150_ICE_CLK_MIN_HZ      75000000u /* core_clk_ice 75 MHz */
+ #define UFS_SM7150_ICE_CLK_MAX_HZ      300000000u /* core_clk_ice 300 MHz; op-freq 300 MHz */
+-/* GCC registers (mainline gcc-sm7150.c:2672-2678,2914): NOT reachable via
+- * the 0x14000 UFS0 mapping (GCC base 0x100000) -- TODO-register only.
+- * UKEFIX NEGATIVE: no GCC resource/second mapping exists, and
+- * UkeUfsRegWrite(0x77000) would hit MmioBase+0x77000 (0x1DFB000), not
+- * GCC 0x0177000. Wiring needs a GCC _CRS resource + second mapped base
+- * plus sourced BCR/GDSC bit sequences (none in this header today). */
+-#define UFS_SM7150_GCC_UFS_PHY_BCR_OFF 0x77000u /* GCC_UFS_PHY_BCR @0x0177000 */
+-#define UFS_SM7150_GCC_UFS_PHY_GDSC_OFF 0x77004u /* ufs_phy_gdsc.gdscr @0x0177004 */
++/*
++ * GCCBCR verdict B (acpi/GCCBCR-AUDIT.md, rebased UKEREBASE):
++ * UFS_SM7150_GCC_UFS_PHY_BCR_OFF (0x77000) / _GDSC_OFF (0x77004)
++ * are REMOVED. Those are GCC-relative offsets (GCC base 0x100000,
++ * PA 0x177000/0x177004), not offsets in the 0x14000 UFS0 BAR.
++ * UkeUfsRegWrite(Ext, 0x77000) would hit MmioBase+0x77000
++ * (PA 0x1DFB000), a wrong-peripheral poke past the BAR. This
++ * StorPort miniport has one mapped base, no GCC _CRS resource,
++ * no MmMapIoSpace, and per ADR-003 never calls uke-soc-arb.
++ * Firmware (XBL/UFSDxe) owns UFS/PHY clocks and the GDSC before
++ * Windows loads from UFS; PhyPowerUp assumes that handoff.
++ * Wiring BCR/GDSC would need a GCC _CRS resource + second mapped
++ * base + a sourced bit/poll sequence (none exists today).
++ */
+ 
+ /* W8: device reset TLMM119 ACTIVE_LOW; pulse 10-15 us both edges, suspend
+  * 10 ms (mainline ufs-qcom.c:1940-1959,744-757; sm7150-samsung-a71.dts:1413).
