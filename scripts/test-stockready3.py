@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""STOCKREADY3 harness. Stdlib only, text tokens only (no zip/tar reads).
+
+default   validate STOCK-READY.md APENTRIES census notables + <=44 lines.
+<path>    validate that file instead (seed copy must FAIL rc1).
+Exit 0=PASS 1=FAIL.
+"""
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+NEEDLES = [
+    "recovery.img.lz4",
+    "super.img.lz4",
+    "vbmeta.img.lz4",
+    "vbmeta_samsung.img.lz4",
+    "boot.img.lz4",
+    "Plain `boot.img`: ABSENT",
+    "No `system.img.lz4`-named entry",
+    "No `modem`-named entry",
+    "UNKNOWN — not claimed here",
+    "12/12",
+]
+
+
+def validate(text):
+    fails = []
+    for n in NEEDLES:
+        if n not in text:
+            fails.append(f"missing token: {n[:80]}")
+    if len(text.splitlines()) > 44:
+        fails.append(f"too many lines: {len(text.splitlines())} > 44")
+    return fails
+
+
+def main():
+    arg = sys.argv[1] if len(sys.argv) > 1 else None
+    path = Path(arg) if arg else ROOT / "STOCK-READY.md"
+    try:
+        text = path.read_text(errors="replace")
+    except Exception as e:
+        print(f"FAIL cannot read {path}: {e}")
+        return 1
+    print(f"file {path} lines={len(text.splitlines())}")
+    fails = validate(text)
+    for n in NEEDLES:
+        print(("ok  " if n in text else "FAIL") + f" token {n[:80]}")
+    print(f"ok   lines <= 44 ({len(text.splitlines())})"
+          if len(text.splitlines()) <= 44 else "FAIL lines > 44")
+    flipped = text.replace("super.img.lz4", "super.img.lz5")
+    if validate(flipped):
+        print("ok   seed: flipped token super.img.lz4->super.img.lz5 rejected")
+    else:
+        print("FAIL seed: flipped token super.img.lz4 accepted")
+        fails.append("seed")
+    print("PASS" if not fails else "FAIL")
+    return 0 if not fails else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

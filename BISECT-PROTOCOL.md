@@ -196,6 +196,9 @@ splits the pre-FD3 base stack from the FD3+ memmap window.
    python3 scripts/pit-parse.py tmp/phase-flash-pit.txt
    ```
 
+   Upstream shape (`PITWEB-AUDIT.md`): multi-entry print-pit, each entry starts `--- Entry #N ---` boundary, `Partition Block Count:` before `Partition Name:`; BOOT one entry among many.
+   Parser now entry-aware (fixed per PITWEB). Example only — PITWEB synthetic, not device value: `BOOT raw_token=32768 parsed_int=32768`.
+
    Record its output line (`BOOT raw_token=... parsed_int=...` on
    success). If it prints `BOOT-SIZE-NOT-FOUND` (exit 2): fallback —
    record the raw `tmp/phase-flash-pit.txt` file and eyeball the BOOT
