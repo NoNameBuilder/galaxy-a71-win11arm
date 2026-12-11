@@ -1,0 +1,21 @@
+Q6AFE mono/format adjudication (stacked AFTER patches/tas256x-adapt-draft.patch)
+Slot verdict: LEFT confirmed, draft TAS256X_A71_SINGLE_RX_CFG=MONO_LEFT unchanged (no flip).
+Evidence: stock overlay r07 tas2562@4c ti,left-channel=<0x4c> + ti,channels=<1> + ti,port_id=<0x1002>,
+no ti,right-channel; mainline speaker link q6afedai SECONDARY_MI2S_RX -> tas2562.
+Format verdict: fork hardcoded 24-bit word / 16-bit slot @48kHz mismatches A71 stock Q6AFE
+SECONDARY MI2S RX config in techpack sm6150.c (CONFIG_SND_SOC_SM6150=y for sm7150_a71):
+SEC_MI2S RX = 48kHz S16_LE 2ch, BE fixup pins format/rate/channels. Stock codec maps
+S16_LE -> 16-bit word / 16-bit slot. Fix: word 24 -> 16. Rate 48000 and slot 16 unchanged.
+Apply from tas256X_win repo root AFTER tas256x-adapt-draft.patch: patch -p1 < tas256x-mono-fix.patch
+Audit: acpi/Q6AFE-AUDIT.md. Harness: scripts/test-q6afe.py
+--- a/tas256X_win/Device.c
++++ b/tas256X_win/Device.c
+@@ -879,7 +879,7 @@
+      * are hardcoded per device). Must match the A71 Q6AFE SECONDARY
+      * MI2S config; values unknown here and NOT invented in this draft. */
+     result |= tas256x_rx_set_fmt(pDevice, FALSE, 1);
+-    result |= tas256x_set_bitwidth_slotwidth(pDevice, 24, 16);
++    result |= tas256x_set_bitwidth_slotwidth(pDevice, 16, 16); // A71 Q6AFE: stock sm6150 SEC_MI2S_RX S16_LE @48kHz (see mono-fix header)
+     result |= tas256x_set_samplerate(pDevice, 48000);
+     result |= tas256x_set_power_state(pDevice, TAS256X_POWER_ACTIVE);
+ 

@@ -1,0 +1,19 @@
+# NEGATIVE (comment-only): no bad FD10 descriptor proven. HOBZERO lane;
+# see acpi/HOBZERO-AUDIT.md. All 89 descriptors nonzero, >=0x1000,
+# 4K-aligned base+size, zero AddMem overlaps, max end == DRAM end
+# 0x1FCB00000. SEC AddHob has no zero-length filter (verbatim copy),
+# so a future zero descriptor would emit a zero HOB -- keep sizes >0.
+--- a/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
++++ b/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+@@ -167,6 +167,11 @@
+   {"APSS_ACTPM_WRAP", 0x18300000, 0x000B0000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE},
+   {"MDSS", 0x0AE00000, 0x00134000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE},
+   {"SMMU", 0x15000000, 0x000D0000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE},
++  // HOBZERO audit (acpi/HOBZERO-AUDIT.md): all 89 FD10 descriptors are
++  // nonzero, >=0x1000 and 4K-aligned in base and size; no AddMem pair
++  // overlaps. SEC AddHob emits zero lengths verbatim if one ever
++  // appears (no Length==0 filter), so keep it that way. The 4 known
++  // all-pairs overlaps are stock MMIO below 0x80000000, unchanged.
+ 
+   // Device Regions (AddDev entries above)
+ 

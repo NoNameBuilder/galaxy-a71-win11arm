@@ -1,0 +1,15 @@
+# UFSWIN NEGATIVE (comment-only, no hunks) -- Moorea UFS Windows coverage.
+# Lane UFSWIN (acpi/UFSWIN-AUDIT.md). Verdict: NO BSP INF exists that binds
+# merged8 UFS0 (ACPI QCOM24A5), so there is no BSP INF to add a
+# SUBSYS_SEC07150 Models line to. Condition for a POSITIVE patch fails on
+# both halves: (a) no BSP INF must-bind UFS0 (109 decoded INFs
+# @3a2f39bc612f648c1e12c6dfa38821229b0e95c7: QCOM24A5/24A5 hits = 0,
+# filename *ufs*/*uke*/*stor* hits = 0, storport/ufshc/UfsUcode hits = 0);
+# (b) no sister SECxxxx SUBSYS pattern exists in any BSP file family
+# (SEC07150 hits = 0 in all 109 INFs; sister SUBSYS models use
+# IDP07150/QRD07150/IDPA7150/QRDA7150 etc., 90 lines, 0 SEC).
+# The sole UFS0 binder is uke_ufs.inf (MuxYang/uke-woa-repository, outside
+# the BSP), already SUBSYS-wired by patches/uke-wiring-fix.patch
+# (ACPI\VEN_QCOM&DEV_24A5&SUBSYS_SEC07150 + &REV_0001, plain lines kept).
+# Per lane rules the uke INF is NOT patched here. Applying this file is a
+# no-op by design; do not git-apply it as a change.
