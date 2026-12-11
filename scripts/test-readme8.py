@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Stdlib harness: README8 status-refresh tokens (count 39, snapshot, r11rev).
+"""Stdlib harness: README8 status-refresh tokens (count 48, snapshot, r11rev).
 
 Asserts README.md carries:
-- SHAFIX3-22 fixed 39 harnesses (36+1+2=39; README7-era SHAFIX3-20
-  fixed 36, README6-era 22, README5-era 12 kept as prior-era history)
+- SHAFIX3-27 fixed 48 harnesses (39+2+2+2+1+2=48; README8-era SHAFIX3-22
+  fixed 39, README7-era SHAFIX3-20 fixed 36, README6-era 22, README5-era
+  12 kept as prior-era history)
 - git snapshot 00:31, 100 lane-start files, HEAD cfb1c885 (PUSH57-AUDIT.md,
   PUSH58 may land, snapshot wording only); prior v7/v6/v5/v4 retained
 - STOCK-READY.md stock pointer (kept)
@@ -24,18 +25,22 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-NEW_COUNT = "SHAFIX3-22 fixed 39 harnesses"
+NEW_COUNT = "SHAFIX3-27 fixed 48 harnesses"
 R11REV_SHA = "cacbb7ada8c5fc520590552e9ce1ca9a6bf5fc97223b200af189038e110aab4b"
 HEAD_SHA = "cfb1c885ba6c5656ffa72f89949d4736fdfb9f8b"
 
 TOKENS = [
-    ("new fixed count 39", NEW_COUNT),
-    ("count arithmetic 36+1+2=39", "36+1+2=39"),
+    ("new fixed count 48", NEW_COUNT),
+    ("count arithmetic 39+2+2+2+1+2=48", "39+2+2+2+1+2=48"),
+    ("SHAFIX23 +2", "SHAFIX23 +2"),
+    ("SHAFIX24 +2", "SHAFIX24 +2"),
+    ("SHAFIX25 +2", "SHAFIX25 +2"),
+    ("SHAFIX26 +1", "SHAFIX26 +1"),
+    ("SHAFIX27 +2", "SHAFIX27 +2"),
+    ("README8-era count kept", "SHAFIX3-22 fixed 39 harnesses"),
     ("README7-era count kept", "SHAFIX3-20 fixed 36 harnesses"),
     ("README6-era count kept", "SHAFIX3-13 fixed 22 harnesses"),
     ("README5-era count kept", "SHAFIX3-8 fixed 12 harnesses"),
-    ("SHAFIX21 +1", "SHAFIX21 +1"),
-    ("SHAFIX22 +2", "SHAFIX22 +2"),
     ("no new pass count", "no new pass count claimed"),
     ("sweep 117/187", "117/187"),
     ("HARNSWEEP audit", "HARNSWEEP-AUDIT.md"),
