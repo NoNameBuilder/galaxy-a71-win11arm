@@ -8,7 +8,9 @@ matching summary tokens, verbatim RELEASE7 evidence tokens,
 GENFW3/STATUS6/R09FD4-snapshot tokens, L1-L5 chain tokens
 (335784 token, L4 token as found), plus live rechecks (feeds listdir count 2 +
 symlink lexists/readlink, HEAD via expected, board sha, GenFw/GenFds via
-expected path, L4 r09rev absent in out/ listdir, L5 absent, git tag list).
+expected path, L4 r09rev present in out/ listdir (live 1564672B sha
+10cd638f per R09FD4-AUDIT.md; audit snapshot ABSENT-BUILD token unchanged),
+L5 absent, git tag list).
 --seed flips L4 token in a tmp copy (must FAIL rc1); production audit
 untouched (sha256 before/after), seed copy removed.
 Exit: 0 PASS, 1 FAIL, 2 BLOCKED.
@@ -185,10 +187,13 @@ def live_checks(chk):
         "live L3 Section PRESENT-VIA-SYMLINK 6664B via expected")
     out_names = os.listdir(ROOT / "out") if (ROOT / "out").exists() else []
     print(f"info live out listdir r09-named: {[n for n in out_names if 'r09' in n.lower()]!r}")
-    chk(not os.path.lexists(ROOT / "out" / "Mu-a71-boot-r09rev.img"),
-        "live L4 r09rev ABSENT-BUILD (token as found)")
-    chk(not any("r09" in n.lower() for n in out_names),
-        "live L4 no r09-named out file in listdir")
+    r09 = ROOT / "out" / "Mu-a71-boot-r09rev.img"
+    chk(r09.exists() and r09.stat().st_size == 1564672
+        and hashlib.sha256(r09.read_bytes()).hexdigest()
+        == "10cd638f06e752286a80b03b6876df42b1b00ee26a00d0da84fec43b7699dd0d",
+        "live L4 r09rev PRESENT 1564672B sha 10cd638f (R09FD4-AUDIT.md live token)")
+    chk(any("r09" in n.lower() for n in out_names),
+        "live L4 r09-named out file in listdir")
     chk(not any("fd12" in n.lower() for n in out_names),
         "live L5 no fd12-named out file")
     if BOARD.exists():

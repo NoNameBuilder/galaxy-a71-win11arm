@@ -11,7 +11,8 @@ scripts/stage-drivers.py via git show HEAD ==
 scripts/fd-build-windows11.sh via git show ==
 f047066be7d8113c25c04798a2629fb6702e2bdf7ddd30a460d81b17cbc5695e,
 hard exclusions absent from commit diff and in-flight exclusions
-absent from HEAD tree.
+absent from COMMIT tree (snapshot-scoped; HEAD-tree landed later in
+descendants).
 Excluded: HEALTH14/RELEASE8/ASSETS6/R09FD4/GUIDE33/STATUS7/SHAFIX36
 lane files, SHAFIX36-edited scripts (scripts/test-feedrestore7.py,
 scripts/test-release6.py, scripts/test-push78.py; diff only),
@@ -159,7 +160,7 @@ def main():
     check("shafix36-edited-not-in-diff",
           all(p not in diff for p in SHAFIX36_EDITED), "")
 
-    tree = head_tree
+    tree = commit_tree  # snapshot-scoped: absent at COMMIT (SHAFIX26 precedent)
     if seed:
         tree = tree | {seed}
         print(f"SEED {seed} injected into checked tree (assert-expected-absent)")
