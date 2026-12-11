@@ -15,13 +15,14 @@ candidate texts per `acpi/ASSERTSCAN-AUDIT.md`, ranking per
 | Stage | File | Size | sha256 |
 |---|---|---|---|
 | 1 — FD2 bisect (test first) | `out/Mu-a71-boot-bisect.img` | 1517568 B | `c4ff708b7f6a5de6fd764cf42b9462c72225ae7c489f314770ea9dc5fbcd5c82` |
+| 1.5 — pristine control (only if FD2 class A; **not a fix**) | `out/Mu-a71-boot-pristine.img` | 1488896 B | `d6fb941a83ac7f2c514bee1e0ecab78f6ae880239723d9f3ad11494720923be7` |
 | 2 — boot11 (only if FD2 passes; **not a fix**) | `out/Mu-a71-boot11.img` | 1564672 B | `592331d97f6d4a1786841ba22e7d51cbd58614f8b2250d2ad0594d2db8e94c17` |
 | 0 — current FD10 (context only, do not reflash for Stage 0) | `out/Mu-a71-boot10.img` | 1533952 B | `ccc3478ce91fc487e284852c04f9644d55fd15ec1e891eeef306ece3a2abc032` |
 
 From the project root:
 
 ```bash
-sha256sum out/Mu-a71-boot-bisect.img out/Mu-a71-boot11.img
+sha256sum out/Mu-a71-boot-bisect.img out/Mu-a71-boot-pristine.img out/Mu-a71-boot11.img
 ```
 
 Both hashes/sizes must match the table exactly (`BISECTREADY-AUDIT.md`
@@ -48,6 +49,7 @@ differs, stop and report — do not flash.
   stage or a later stock restore — but do not start Stage 1 unless
   you accept the phone staying unbootable-to-Android until the AP
   file is downloaded and stock BOOT is restored.
+- **Pristine control flash (Stage 1.5) overwrites BOOT same as others; recovery path unchanged** (recovery partition untouched, Download Mode entry unchanged).
 - **Stop conditions (stop, photograph, report — do not improvise):**
   sha256 mismatch; `heimdall detect` shows no device; flash command
   returns non-zero or no `BOOT upload successful`; Download Mode
@@ -204,8 +206,61 @@ splits the pre-FD3 base stack from the FD3+ memmap window.
      Stage 3 maps (C) by its last line.
 8. After the photo, power off with VolDn+Power for 10 s. **Stop
    here and report** (photo + transcription + outcome letter +
-   exact flash output). Do not continue to Stage 2 unless the
-   outcome is (B).
+   exact flash output), except: on outcome (A) continue to
+   Stage 1.5 (pristine control) below before reporting. Do not
+   continue to Stage 2 unless the outcome is (B) — Stage 2 gate
+   unchanged by Stage 1.5.
+
+## Stage 1.5 — pristine control (ONLY if Stage 1 outcome is (A))
+
+Gate: flash the pristine control **only if FD2 class A** (same hang
+text as FD10). Purpose here is discrimination only, not a fix
+(`PRISTINEBUILD-AUDIT.md`: pristine hakios control FD sha256
+`ad1800f0a052f72f994a5410308a1f13b42e3b608007ad4b4750f5b367ad8b5e`,
+3145728 B, 71 descriptors, no patches applied; image sha256
+`d6fb941a83ac7f2c514bee1e0ecab78f6ae880239723d9f3ad11494720923be7`,
+1488896 B). It separates pristine-base/build-environment failure
+from FD2-era patch-stack failure. Stage 2 gate unchanged: boot11
+still only if FD2 passes (Stage 1 outcome (B)); this branch does
+not unlock Stage 2.
+
+1. Verify the pristine sha/size (table above; sha256 prefix
+   `d6fb941a`). Stop on mismatch. Confirm battery ≥50% and the
+   BOOT-overwrite warning above (Stage 1.5 overwrites BOOT same
+   as others; recovery path unchanged).
+2. Power off (VolDn+Power, 10 s). Enter Download Mode exactly as
+   Stage 1 step 3 (`adb reboot download` from recovery, or the
+   buttons fallback onto the blue SM-A715F Download screen).
+3. `heimdall detect` — continue only on a positive detect.
+4. Flash the pristine control (exact `FLASHREADY-AUDIT.md` pattern,
+   from the project root):
+
+   ```bash
+   heimdall flash --BOOT out/Mu-a71-boot-pristine.img
+   ```
+
+   Require rc 0 / `BOOT upload successful`. On failure: stop,
+   photograph, report exact output. Do not retry blindly.
+5. Boot, photograph the whole screen when it freezes, transcribe
+   all visible lines (Photo rule; last lines matter most).
+6. Record exactly one pristine outcome class:
+   - **(A1) Pristine passes DxeCore lines** — the photo shows
+     `DxeMain: MemoryBaseAddress=0x... MemoryLength=0x...`
+     transcribed (full GCD passed). Cause: **in the FD2-era
+     stack** — `windows-acpi` patch / R01 SerialPortLib
+     (SecLog override) drop first per `acpi/ROWSTRIAGE-AUDIT.md`
+     outcome-A order; pristine base exonerated.
+   - **(A2) Pristine same hang text** — last line is either
+     candidate ASSERT verbatim (record which, plus the
+     BaseAddress/Length hex values if shown). Cause:
+     **outside-stack** — pristine hakios itself hangs there;
+     the photo text is new prime evidence, and all
+     FD10-modelled-dead audits apply to pristine too
+     (`acpi/GAP529-AUDIT.md` residuals).
+   - Different hang text — record verbatim; map by last line in
+     Stage 3 as outcome (C), do not force it into (A1)/(A2).
+7. Power off (VolDn+Power, 10 s). Stop and report with the class
+   letter (A1/A2). Do not flash boot11 under this branch.
 
 ## Stage 2 — boot11 image (ONLY if Stage 1 outcome is (B))
 
@@ -268,7 +323,9 @@ evidence owners, not new guesses.
 | Stage 0 / (A) with `Gcd.c(2791)` last | GCD calc assert fired; MemoryProtection never registered (`acpi/DXESEQ-AUDIT.md` row 2) | `acpi/GCD-AUDIT.md` + `FDMEMMAP-AUDIT.md` reading | Photo Length vs Minimal hex decides: Length < `0x1D2000` falsifies the GCD model. On FD2 (A) the fault is pre-FD3 base/pristine (`BISECT-AUDIT.md`: stage-0 pristine build unavailable) |
 | Stage 0 / (A) with `MemoryProtectionSupport.c(529)` last | GCD passed necessarily; notify fired in CpuDxe dispatch (`acpi/DXESEQ-AUDIT.md` row 9) | `acpi/MEMPROT-AUDIT.md`, `acpi/HOBSRC-AUDIT.md` §4 ranking #1/#2 | Descriptor-only HOB source stands (`acpi/HOBSRC-AUDIT.md` verdict); unaligned-Length source outside the descriptor table is the MEMPROT lane's hunt. Photo file:line settles paraphrase-vs-real |
 | (B) FD2 passes (MemoryBaseAddress line) | Fault entered after FD2: FD3+ memmap window (`acpi/ROWSTRIAGE-AUDIT.md` outcome-B order) | `acpi/ROWSTRIAGE-AUDIT.md`, `acpi/R0911TRACE-AUDIT.md`, `FDMEMMAP-AUDIT.md`; then Stage 2 | B order: 1) **R08+R09+R11 joint** residual shrink (R09+R11 rank 1, explicitly with R08 joint — FD10 `DXE Heap 0x9A917000+0x12E9000`), 2) R12 `memmap-reserved2` HOB growth (HIGH, tiny), 3) R14 `mu-sister-sync` LargeAddressLoad (MED), 4) R17+R16 FV-size side effects; exonerated: R10/R19 no-op, R13 AP9, R20 FD11-only, whole ≤FD2 stack. No existing artifact covers FD3–FD8 at the DxeCore stage (boot9 masks it) — next step is a fresh FD5- or FD8-stack boot image build (host lane, not this protocol) |
-| (A) any — suspect order | FD2 fails same text: fault is ≤FD2 (`acpi/ROWSTRIAGE-AUDIT.md` outcome-A order) | `acpi/ROWSTRIAGE-AUDIT.md`, `acpi/R01TRACE-AUDIT.md` | A order: 1) **R01-first** — R01 SerialPortLib (SecLog override) drop, sole PRE-capable ≤FD2 patch row (mechanism-weak per R01TRACE §4), 2) outside the patch stack (pristine-base/build delta; GAP529 residuals), 3) R05+R07+R06 FV-placement only, 4) R02, R03/R04 timing-exonerated |
+| (A) any — suspect order | FD2 fails same text: fault is ≤FD2 (`acpi/ROWSTRIAGE-AUDIT.md` outcome-A order); discriminated by Stage 1.5 pristine control `(A1)`/`(A2)` below | `acpi/ROWSTRIAGE-AUDIT.md`, `acpi/R01TRACE-AUDIT.md`, `PRISTINEBUILD-AUDIT.md` | First run Stage 1.5. A order: 1) **R01-first** — R01 SerialPortLib (SecLog override) drop, sole PRE-capable ≤FD2 patch row (mechanism-weak per R01TRACE §4), 2) outside the patch stack (pristine-base/build delta; GAP529 residuals), 3) R05+R07+R06 FV-placement only, 4) R02, R03/R04 timing-exonerated |
+| (A1) pristine passes DxeCore lines (MemoryBaseAddress) | Pristine base passes where FD2 hangs: cause in FD2-era stack, `windows-acpi` patch / R01 seclog-drop first per ROWSTRIAGE outcome-A order | `acpi/ROWSTRIAGE-AUDIT.md`, `acpi/R01TRACE-AUDIT.md`, `PRISTINEBUILD-AUDIT.md` | Single out the R01 SerialPortLib (SecLog override) drop first; pristine base/build exonerated |
+| (A2) pristine same hang text | **Outside-stack**: pristine hakios itself hangs there; photo text = new prime evidence; all FD10-modelled-dead audits apply to pristine too | `acpi/GAP529-AUDIT.md`, `PRISTINEBUILD-AUDIT.md` | Pristine-base/build-environment lane; GAP529 residuals (EnvDxe binary-only driver, arbitrary corruption, paraphrase-error/non-assert deadloop) are the prime suspects — do not re-rank FD10-modelled-dead mechanisms |
 | (C) `Failed to Locate "DXE Heap" Memory Region!` last | SEC lookup failed; DxeCore never reached (`acpi/DXESEQ-AUDIT.md` row 1) | `acpi/HANG-AUDIT.md`, `FD9-REPORT.md` cause | `memmap-fwregions` rename mode (FD9-proven). Unexpected on FD2 — report verbatim, do not reflash |
 | (C) `MemoryProfileInit …` last, nothing after | `:2518` passed; hang in silent Handle/Image init or GCD priming (`acpi/DXESEQ-AUDIT.md` row 4) | `acpi/DXESEQ-AUDIT.md` §1c D4/D5, GCD priming lane | Priming (`CoreInitializeGcdServices`, silent DEBUG_GCD dumps suppressed on FD10) |
 | (C) `DxeMain: MemoryBaseAddress=…` last, nothing after | Full GCD passed; hang in silent D8–D13 middle (`acpi/DXESEQ-AUDIT.md` row 5) | `acpi/DXESEQ-AUDIT.md` §1c–1d | Config tables/HOB dump/Event/MemProt-register/FwVol/Dispatcher init, before first driver load |
@@ -282,7 +339,7 @@ evidence owners, not new guesses.
 ## After the protocol — recovery and report
 
 1. Final state: BOOT contains the last flashed custom image
-   (bisect or boot11). Android will not boot normally until stock
+   (bisect, pristine control, or boot11). Android will not boot normally until stock
    BOOT is restored from the exact AP file named in Safety
    (`TEST-GUIDE.md` GUIDE2 §3 download spec). Recovery remains
    reachable and Download Mode remains the entry point; nothing in
@@ -290,8 +347,8 @@ evidence owners, not new guesses.
 2. Power off with VolDn+Power for 10 s when done photographing.
    Do not lock the bootloader. Do not flash boot9.
 3. Report back, per stage reached:
-   - outcome class letter ((A) / (B) / (C) / (D) / (D-later) /
-     (D-different)), Stage 0 result or "skipped — already off";
+   - outcome class letter ((A) / (A1) / (A2) / (B) / (C) / (D) /
+     (D-later) / (D-different)), Stage 0 result or "skipped — already off";
    - the full-screen photo(s) plus a transcription of **all**
      visible lines, hex values verbatim, last line first;
    - exact host outputs: `sha256sum` lines, `heimdall detect`
@@ -300,7 +357,10 @@ evidence owners, not new guesses.
      battery %, exact model string from the Download screen.
 
 Sources consolidated: `FDMEMMAP-AUDIT.md` (order, FD2-first,
-boot11-only-if-FD2-passes, ranked suspects), `BISECTREADY-AUDIT.md`
+boot11-only-if-FD2-passes, ranked suspects), `PRISTINEBUILD-AUDIT.md`
+(pristine control FD/image sha+size, Stage 1.5 gate),
+`acpi/ROWSTRIAGE-AUDIT.md` outcome-A order (R01 > outside-stack),
+`acpi/GAP529-AUDIT.md` (residuals for (A2)), `BISECTREADY-AUDIT.md`
 (bisect sha/size, FLASH-READY), `BOOT11-AUDIT.md` (boot11 sha/size,
 not a fix), `acpi/DXESEQ-AUDIT.md` (MemoryProfileInit assert-passed,
 DxeMain MemoryBaseAddress full-GCD-passed, `:529` ⇒ GCD passed,
