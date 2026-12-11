@@ -194,20 +194,24 @@ def main():
               f"dry-run delta SEC07150: {PILPGM_BASELINE_SEC} -> {DRYRUN_SEC07150} (+7)")
         check(DRYRUN_INF == 109 and DRYRUN_CHECKLIST == 59,
               f"dry-run embedded: {DRYRUN_INF} INFs, checklist {DRYRUN_CHECKLIST} (ready55/gap1/no-inf3)")
-        # historical / fresh-manifest tokens, if present (not required post-cleanup)
+        # live manifest tokens, if present (not required post-cleanup)
+        # SHAFIX4: live manifest refreshed by AUDINT (audio -> 12/19) then
+        # MCFGINT (mcfg -> 13/20), superseding PILEXTRECOVER-era historical
+        # 10/17 (4-patch). DRYRUN_* above retained as historical dry-run
+        # delta baseline (7/10 -> 10/17); pil-ext patches[] entry retained.
         manifest = ROOT / "out/driver-manifest.json"
         if manifest.is_file():
             import json
             d = json.loads(manifest.read_text(encoding="utf-8"))
             summ = d.get("summary", {})
-            check(summ.get("patched_inf_count") == DRYRUN_PATCHED and summ.get("sec07150_subsys_lines") == DRYRUN_SEC07150
+            check(summ.get("patched_inf_count") == 13 and summ.get("sec07150_subsys_lines") == 20
                   and summ.get("inf_total") == DRYRUN_INF and d.get("pil_ext_patch") == "APPLIED",
-                  f"historical manifest 10 patched/17 SEC/109 INF APPLIED: {summ}")
+                  f"live manifest 13 patched/20 SEC/109 INF APPLIED (supersedes historical 10/17): {summ}")
             ext = [p for p in d.get("patches", []) if p.get("file") == "patches/moorea-pil-ext-subsys.patch"]
             check(len(ext) == 1 and ext[0].get("sha256") == EXPECTED_SHA256 and ext[0].get("targets") == TARGETS,
                   "manifest pil-ext entry sha256+targets match recovered patch")
         else:
-            print("SKIP historical manifest check (out/driver-manifest.json absent)")
+            print("SKIP live manifest check (out/driver-manifest.json absent)")
         # stage-drivers order + pil-ext slot PENDING/APPLIED semantics
         sd = (ROOT / "scripts/stage-drivers.py").read_text(encoding="utf-8")
         block = sd[sd.find("PATCHES = ["):sd.find("]", sd.find("PATCHES = ["))]
