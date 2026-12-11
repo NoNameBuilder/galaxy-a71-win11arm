@@ -1,0 +1,294 @@
+# Device bisect + photo protocol — FD2 first, boot11 only if FD2 passes
+
+Plain steps for the phone owner / main agent. Host-only document: this
+file flashes nothing by itself. One flash at a time, photograph after
+each flash, classify the outcome letter, then stop and report before
+the next stage. Bisect order per `FDMEMMAP-AUDIT.md` (FD2 first,
+boot11 only if FD2 passes DxeCore). Photo/flash steps consolidated
+from `TEST-GUIDE.md` GUIDE2 §1–§3 and the flash pattern in
+`FD10-REPORT.md`; line meanings per `acpi/DXESEQ-AUDIT.md` §4,
+candidate texts per `acpi/ASSERTSCAN-AUDIT.md`, ranking per
+`acpi/HOBSRC-AUDIT.md` §4.
+
+## Artifacts (verify before any flash — stop on mismatch)
+
+| Stage | File | Size | sha256 |
+|---|---|---|---|
+| 1 — FD2 bisect (test first) | `out/Mu-a71-boot-bisect.img` | 1517568 B | `c4ff708b7f6a5de6fd764cf42b9462c72225ae7c489f314770ea9dc5fbcd5c82` |
+| 2 — boot11 (only if FD2 passes; **not a fix**) | `out/Mu-a71-boot11.img` | 1564672 B | `592331d97f6d4a1786841ba22e7d51cbd58614f8b2250d2ad0594d2db8e94c17` |
+| 0 — current FD10 (context only, do not reflash for Stage 0) | `out/Mu-a71-boot10.img` | 1533952 B | `ccc3478ce91fc487e284852c04f9644d55fd15ec1e891eeef306ece3a2abc032` |
+
+From the project root:
+
+```bash
+sha256sum out/Mu-a71-boot-bisect.img out/Mu-a71-boot11.img
+```
+
+Both hashes/sizes must match the table exactly (`BISECTREADY-AUDIT.md`
+FLASH-READY for the bisect image; `BOOT11-AUDIT.md` FLASH-GATE:
+boot11 artifact ready only, do not flash as a fix). If anything
+differs, stop and report — do not flash.
+
+## Safety — read before Stage 1
+
+- **Model/battery/cable:** SM-A715F only (not SM-A716*), bootloader
+  already unlocked (no unlock steps here), battery at least 50%,
+  USB data cable (not charge-only) directly into the computer.
+  Check `adb --version` and `heimdall version` answer first.
+- **BOOT overwrite risk — stock AP is absent.** Every flash below is
+  `heimdall flash --BOOT ...`: it overwrites the phone's BOOT
+  partition. The exact-variant stock AP tarball that can restore
+  stock BOOT,
+  `AP_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5.zip`
+  (`TEST-GUIDE.md` GUIDE2 §3, `RECOVERYALT-AUDIT.md`), is **not
+  present locally yet**. Until it arrives, the phone may not boot
+  Android after a bisect flash. The recovery partition is not
+  touched by a `--BOOT` flash and Download Mode entry remains
+  available, so you can always re-enter Download Mode for the next
+  stage or a later stock restore — but do not start Stage 1 unless
+  you accept the phone staying unbootable-to-Android until the AP
+  file is downloaded and stock BOOT is restored.
+- **Stop conditions (stop, photograph, report — do not improvise):**
+  sha256 mismatch; `heimdall detect` shows no device; flash command
+  returns non-zero or no `BOOT upload successful`; Download Mode
+  screen does not show SM-A715F; battery under 50%. Never flash the
+  same image repeatedly hoping for a different result, and never
+  flash `out/Mu-a71-boot9.img` in this protocol (known DXE Heap
+  hang; it masks the DxeCore stage and has zero bisect value here).
+
+## Photo rule (every stage — consolidated from GUIDE2 §1)
+
+The firmware debug screen is 90 columns × 100 rows with **no
+scrollback**: only the last ~100 printed rows are on screen, older
+lines are erased. Photograph the **whole screen, top to bottom, in
+focus, as soon as it freezes** — the last lines at the bottom matter
+most. Then transcribe **all visible text lines** in your report,
+hex values verbatim, last line first. A cropped bottom edge can
+fake a missing ASSERT line; if the bottom line is cut off, note
+that in the report.
+
+Two exact FD10-binary candidate end states (match the photo's last
+ASSERT line verbatim; `acpi/ASSERTSCAN-AUDIT.md`):
+
+```
+ASSERT [DxeCore] MemoryProtectionSupport.c(529): (*Length & 0xFFF) == 0
+```
+
+```
+CoreInitializeMemoryServices:
+BaseAddress - 0x<BASE> Length - 0x<LENGTH> MinimalMemorySizeNeeded - 0x<MINNEEDED>
+ASSERT [DxeCore] Gcd.c(2791): Length >= MinimalMemorySizeNeeded
+```
+
+What the intermediate lines prove (`acpi/DXESEQ-AUDIT.md` §2/§4):
+
+- `MemoryProfileInit MemoryProfileContext - 0x...` visible ⇒ the
+  `Gcd.c:2518` (FD10-tree `:2791`) assert **passed** and
+  `CoreInitializeMemoryServices` returned. GCD priming may still hang.
+- `DxeMain: MemoryBaseAddress=0x... MemoryLength=0x...` visible ⇒
+  **both** GCD stages passed (full GCD passed). This is the
+  MemoryBaseAddress line; it is the earliest full-pass proof.
+- A `:529` ASSERT on screen ⇒ GCD necessarily passed (the
+  MemoryProtection notify is registered after both GCD stages and
+  fires during CpuDxe dispatch).
+- The `BaseAddress … Length … MinimalMemorySizeNeeded …` line alone
+  proves nothing — it prints before the assert. Paired with the
+  `Gcd.c(2791)` ASSERT it proves the opposite: hang at the GCD calc,
+  MemoryProtection never registered.
+- No new line at all after the SEC banner ⇒ window is only
+  `Sec.c:62` → `Gcd.c:2512`; a photo alone cannot narrow it further.
+
+## Stage 0 — photograph the current FD10 screen (before any power cycle)
+
+Do this first, only if the phone is still showing the frozen FD10
+assert screen from the boot10 flash.
+
+1. Do not press Power, Volume, or any button. Do not unplug/replug
+   anything the screen depends on. The text stays frozen because
+   the firmware stopped there.
+2. Photograph the whole screen per the Photo rule. Transcribe all
+   visible lines, especially: which of the two candidate ASSERT
+   texts is last (verbatim, with file and line number), whether
+   `MemoryProfileInit MemoryProfileContext - 0x...` is present,
+   whether `DxeMain: MemoryBaseAddress=0x... MemoryLength=0x...`
+   is present, and the `BaseAddress/Length/MinimalMemorySizeNeeded`
+   hex values if shown.
+3. Classify the Stage 0 photo with the line meanings above
+   (`:529` ⇒ GCD passed; `Gcd.c(2791)` ⇒ GCD calc hang) and include
+   it in the report. If the phone is already off, write
+   "Stage 0 skipped — phone already off" and go to Stage 1; do not
+   reflash boot10/boot11 just to recreate Stage 0.
+
+## Stage 1 — FD2 bisect image (always first)
+
+FD2 stack is `windows-acpi` → `moorea-fixed-acpi` only: no memmap
+patch, 71 descriptors, pristine `DXE Heap 0x97700000+0x4500000`
+(`FDMEMMAP-AUDIT.md` FD2 row, `BISECTREADY-AUDIT.md`). One flash
+splits the pre-FD3 base stack from the FD3+ memmap window.
+
+1. Verify the bisect sha/size (table above). Stop on mismatch.
+   Confirm battery ≥50% and the BOOT-overwrite warning above.
+2. Power the phone off: hold **Volume Down + Power (VolDn+Power)
+   for 10 seconds** until it turns off / force-reboots
+   (`TEST-GUIDE.md` hang recovery uses 10–20 s; 10 s minimum here).
+3. Enter Samsung Download Mode:
+   - Proven FD10 path: boot into recovery, connect USB, then run
+     `adb reboot download` (`FD10-REPORT.md`: phone found in
+     recovery via adb, then `adb reboot download`).
+   - Buttons fallback (from powered-off): hold Volume Down + Power
+     per the `TEST-GUIDE.md` Step 1 note. Continue only on the blue
+     Download Mode screen showing model SM-A715F. If you land
+     somewhere else (fastboot/black screen/other), stop and report.
+4. From the project root, USB connected:
+
+   ```bash
+   heimdall detect
+   ```
+
+   Continue only on a positive detect — stop if it does not detect
+   the phone (GUIDE2 §2 detect-first rule). While in Download Mode
+   you may also capture the read-only PIT dump for later
+   (`heimdall print-pit > tmp/phase-flash-pit.txt`) and send that
+   file back; it changes nothing on the phone.
+5. Flash the bisect image (exact FD10-REPORT pattern, bisect file):
+
+   ```bash
+   heimdall flash --BOOT out/Mu-a71-boot-bisect.img
+   ```
+
+   Require rc 0 / `BOOT upload successful` (device reboots after,
+   per the FD10 flash). On any failure: stop, photograph whatever
+   the phone shows, report the exact host output. Do not retry
+   blindly.
+6. Let the phone boot and run to a freeze or UI. Photograph the
+   whole screen immediately when it freezes (Photo rule) and
+   transcribe all visible lines.
+7. Record exactly one Stage 1 outcome class:
+   - **(A) Same Length assert text as FD10** — last line is either
+     `ASSERT [DxeCore] MemoryProtectionSupport.c(529): (*Length & 0xFFF) == 0`
+     or `ASSERT [DxeCore] Gcd.c(2791): Length >= MinimalMemorySizeNeeded`
+     (record which, plus the BaseAddress/Length hex values if
+     shown). Cause: **pre-FD3** — fault is in the FD2 base stack
+     (`windows-acpi`/`moorea-fixed-acpi`/merged DSDT) or the
+     pristine base itself, not the memmap patches.
+   - **(B) Passes DxeCore lines** — the photo shows
+     `DxeMain: MemoryBaseAddress=0x... MemoryLength=0x...`
+     transcribed (full GCD passed; `MemoryProfileInit ...` above
+     it confirms the assert passed), and boot proceeds past
+     DxeCore init. Cause window: **FD3+ fwregions/memmap path**
+     (first memmap change is FD3; FD5 in the ranked FD2/FD5/FD8/FD9/
+     FD10/FD11 table). `MemoryProfileInit` alone with nothing
+     after it is **not** (B) — that is outcome (C), priming window.
+   - **(C) Different hang text** — record verbatim: transcribe every
+     visible line and name the last line exactly (e.g.
+     `Failed to Locate "DXE Heap" Memory Region!`, a
+     `Loading driver <GUID>` line, another module's ASSERT, or
+     "no text after SEC banner"). Do not force it into (A) or (B);
+     Stage 3 maps (C) by its last line.
+8. After the photo, power off with VolDn+Power for 10 s. **Stop
+   here and report** (photo + transcription + outcome letter +
+   exact flash output). Do not continue to Stage 2 unless the
+   outcome is (B).
+
+## Stage 2 — boot11 image (ONLY if Stage 1 outcome is (B))
+
+Gate: flash boot11 **only if FD2 passes DxeCore** (Stage 1 class
+(B) with the MemoryBaseAddress line). On (A) or (C), stop after
+Stage 1 and report — boot11 is expected to show the same assert and
+is not a fix (`BOOT11-AUDIT.md` FLASH-GATE; `FDMEMMAP-AUDIT.md`
+order row 2). Purpose here is discrimination only: FD11 = FD10
+memmap stack + `dwc3-host` pair + merged8 DSDT. The DWC3 DXE
+drivers (`XhciDxe`, `XhciPciEmulation`) dispatch after DxeCore init
+and merged8 ACPI is read even later (by `AcpiTableDxe`, a DXE
+driver), so neither can cause a pre-DxeCore hang — the hang text
+location discriminates.
+
+1. Verify the boot11 sha/size (table above). Stop on mismatch.
+2. Power off (VolDn+Power, 10 s). Enter Download Mode exactly as
+   Stage 1 step 3 (`adb reboot download` from recovery, or the
+   buttons fallback onto the blue SM-A715F Download screen).
+3. `heimdall detect` — continue only on a positive detect.
+4. Flash boot11:
+
+   ```bash
+   heimdall flash --BOOT out/Mu-a71-boot11.img
+   ```
+
+   Require rc 0 / `BOOT upload successful`. On failure: stop,
+   photograph, report exact output.
+5. Boot, photograph the whole screen when it freezes, transcribe
+   all visible lines (last lines matter most).
+6. Record the Stage 2 outcome class:
+   - **(D) Same Length assert at the same location as FD10** —
+     either candidate text verbatim, with the same preceding
+     lines (`BaseAddress …` pair for `Gcd.c(2791)`, or
+     MemoryBaseAddress/MemoryProfileInit lines above `:529`).
+     Meaning: the FD11 delta (DWC3 pair, merged8) did **not**
+     cause the FD10 hang; it is post-DxeCore for ACPI and the DWC3
+     DXE drivers dispatch later, so a pre-DxeCore hang here
+     exonerates them for this hang. Suspects remain the FD3+
+     memmap window (Stage 3).
+   - **(D-later) Passes DxeCore, hangs/fails later** — MemoryBaseAddress
+     line present, then a later last line (e.g. a
+     `Loading driver …` line naming XhciDxe/XhciPciEmulation, or
+     post-DxeCore driver text). Only now is a DWC3-dispatch suspect
+     live; the last `Loading driver` GUID/name discriminates.
+     Record it verbatim.
+   - **(D-different) Different pre-DxeCore text / no text** —
+     record verbatim and map by last line in Stage 3 as outcome
+     (C); do not call it (D).
+7. Power off (VolDn+Power, 10 s). Stop and report with the class
+   letter. Do not flash anything further under this protocol.
+
+## Stage 3 — decision table (outcome → next investigation lane)
+
+Send the photo + transcription + outcome letter to the main agent;
+the next lane is chosen from this table. Audits named are the
+evidence owners, not new guesses.
+
+| Outcome | What it proves | Next lane (audit file) | Suspect / next step |
+|---|---|---|---|
+| Stage 0 / (A) with `Gcd.c(2791)` last | GCD calc assert fired; MemoryProtection never registered (`acpi/DXESEQ-AUDIT.md` row 2) | `acpi/GCD-AUDIT.md` + `FDMEMMAP-AUDIT.md` reading | Photo Length vs Minimal hex decides: Length < `0x1D2000` falsifies the GCD model. On FD2 (A) the fault is pre-FD3 base/pristine (`BISECT-AUDIT.md`: stage-0 pristine build unavailable) |
+| Stage 0 / (A) with `MemoryProtectionSupport.c(529)` last | GCD passed necessarily; notify fired in CpuDxe dispatch (`acpi/DXESEQ-AUDIT.md` row 9) | `acpi/MEMPROT-AUDIT.md`, `acpi/HOBSRC-AUDIT.md` §4 ranking #1/#2 | Descriptor-only HOB source stands (`acpi/HOBSRC-AUDIT.md` verdict); unaligned-Length source outside the descriptor table is the MEMPROT lane's hunt. Photo file:line settles paraphrase-vs-real |
+| (B) FD2 passes (MemoryBaseAddress line) | Fault entered after FD2: FD3+ memmap window | `FDMEMMAP-AUDIT.md` ranked candidates; then Stage 2 | Ranked suspects: 1) `memmap-fwregions`+`memmap-reserved` residual shrink (HIGH), 2) `memmap-reserved2` HOB growth (HIGH, tiny), 3) `mu-sister-sync` LargeAddressLoad (MED). No existing artifact covers FD3–FD8 at the DxeCore stage (boot9 masks it) — next step is a fresh FD5- or FD8-stack boot image build (host lane, not this protocol) |
+| (C) `Failed to Locate "DXE Heap" Memory Region!` last | SEC lookup failed; DxeCore never reached (`acpi/DXESEQ-AUDIT.md` row 1) | `acpi/HANG-AUDIT.md`, `FD9-REPORT.md` cause | `memmap-fwregions` rename mode (FD9-proven). Unexpected on FD2 — report verbatim, do not reflash |
+| (C) `MemoryProfileInit …` last, nothing after | `:2518` passed; hang in silent Handle/Image init or GCD priming (`acpi/DXESEQ-AUDIT.md` row 4) | `acpi/DXESEQ-AUDIT.md` §1c D4/D5, GCD priming lane | Priming (`CoreInitializeGcdServices`, silent DEBUG_GCD dumps suppressed on FD10) |
+| (C) `DxeMain: MemoryBaseAddress=…` last, nothing after | Full GCD passed; hang in silent D8–D13 middle (`acpi/DXESEQ-AUDIT.md` row 5) | `acpi/DXESEQ-AUDIT.md` §1c–1d | Config tables/HOB dump/Event/MemProt-register/FwVol/Dispatcher init, before first driver load |
+| (C) `Loading driver <GUID>` / `Loading driver at … <name>.efi` last | Hang in `CoreLoadImage` for that GUID / in that driver's entry (`acpi/DXESEQ-AUDIT.md` rows 7–8) | `acpi/DXESEQ-AUDIT.md` §3 FV order (GUID → driver name) | Name the driver from the GUID (`B8D9777E-…` = CpuDxe per audit); that driver's lane owns it |
+| (C) Other-module ASSERT / deadloop, no DxeCore text | Ranked misread hypotheses (`acpi/HOBSRC-AUDIT.md` §4: #1 misread assert line, #2 non-assert deadloop, #3 wrong-module attribution) | `acpi/ASSERTSCAN-AUDIT.md` candidate list + `acpi/HOBSRC-AUDIT.md` §4 | Exact module token in the photo discriminates; no descriptor patch is justified by any of the three |
+| (C) No text after SEC banner | Window only `Sec.c:62` → `Gcd.c:2512`, all silent (`acpi/DXESEQ-AUDIT.md` §4 end) | `acpi/SECPHIT-AUDIT.md` | SEC MMU/FV-decompress/DxeCore-load window; photo alone cannot narrow it |
+| (D) boot11 repeats FD10 assert, same location | DWC3 pair + merged8 exonerated for the pre-DxeCore hang (both post-DxeCore) | `BOOT11-AUDIT.md`, `FDMEMMAP-AUDIT.md` | Back to FD3+ memmap suspects (row (B)); boot11 was never a fix |
+| (D-later) boot11 passes DxeCore, hangs at/after DWC3 dispatch | DWC3 DXE dispatch is now a live suspect; merged8 ACPI still later | `FD11IASL-AUDIT.md` (DWC3 pair in FV), `acpi/DXESEQ-AUDIT.md` §3 | Last `Loading driver` line names the dispatch stage; DWC3/FV lane owns it |
+| (D-different) | Treat as (C) by last line | Rows (C) above | Record verbatim; do not relabel as (D) |
+
+## After the protocol — recovery and report
+
+1. Final state: BOOT contains the last flashed custom image
+   (bisect or boot11). Android will not boot normally until stock
+   BOOT is restored from the exact AP file named in Safety
+   (`TEST-GUIDE.md` GUIDE2 §3 download spec). Recovery remains
+   reachable and Download Mode remains the entry point; nothing in
+   this protocol touches recovery.
+2. Power off with VolDn+Power for 10 s when done photographing.
+   Do not lock the bootloader. Do not flash boot9.
+3. Report back, per stage reached:
+   - outcome class letter ((A) / (B) / (C) / (D) / (D-later) /
+     (D-different)), Stage 0 result or "skipped — already off";
+   - the full-screen photo(s) plus a transcription of **all**
+     visible lines, hex values verbatim, last line first;
+   - exact host outputs: `sha256sum` lines, `heimdall detect`
+     output, flash command output/rc;
+   - how Download Mode was entered (adb from recovery vs buttons),
+     battery %, exact model string from the Download screen.
+
+Sources consolidated: `FDMEMMAP-AUDIT.md` (order, FD2-first,
+boot11-only-if-FD2-passes, ranked suspects), `BISECTREADY-AUDIT.md`
+(bisect sha/size, FLASH-READY), `BOOT11-AUDIT.md` (boot11 sha/size,
+not a fix), `acpi/DXESEQ-AUDIT.md` (MemoryProfileInit assert-passed,
+DxeMain MemoryBaseAddress full-GCD-passed, `:529` ⇒ GCD passed,
+photo-match rows), `acpi/ASSERTSCAN-AUDIT.md` (two candidate screen
+texts), `acpi/HOBSRC-AUDIT.md` (descriptor-only verdict, §4
+ranking), `TEST-GUIDE.md` GUIDE2 (photo rule, detect-first flash,
+PIT capture, AP filename), `FD10-REPORT.md`
+(`adb reboot download` → `heimdall flash --BOOT ...` pattern,
+`BOOT upload successful`).
