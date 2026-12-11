@@ -1,0 +1,17 @@
+# NEGATIVE (comment-only): no SEC code defect. SECPHIT lane; see acpi/SECPHIT-AUDIT.md.
+--- a/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
++++ b/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+@@ -72,6 +72,13 @@
+     return EFI_NOT_FOUND;
+   }
+ 
++  // PHIT arena is exactly the segment named above: HobConstructor sets
++  // EfiMemoryTop/EfiFreeMemoryTop to base+length, and the HOB list grows
++  // in at EfiFreeMemoryBottom (PrePiHobLib). The decompressed FVMAIN,
++  // DxeCore image and MMU tables are then allocated down from
++  // EfiFreeMemoryTop. Renaming/shrinking the named segment therefore
++  // shrinks the free range DxeCore GCD measures against
++  // MinimalMemorySizeNeeded; SEC itself only consumes the segment given.
+   // Initialize HOB List
+   HobList = HobConstructor ((VOID *)UefiMemoryBase, UefiMemorySize, (VOID *)UefiMemoryBase, (VOID *)(UefiMemoryBase + UefiMemorySize));
+   PrePeiSetHobList (HobList);

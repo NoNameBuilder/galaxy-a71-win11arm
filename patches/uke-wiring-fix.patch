@@ -1,0 +1,102 @@
+# UKE SM7150 wiring-fix -- stacked diff vs uke source AFTER port1+port2
+# (patches/uke-ufs-sm7150-port.patch -> patches/uke-ufs-sm7150-port2.patch
+# -> this patch). Apply-test: fresh clone
+# MuxYang/uke-woa-repository@7051f4a6b0376fd01fc9b2f9d90ec65c7d826060
+# -> port1 rc=0 -> port2 rc=0 -> this patch rc=0 (logs/phase-ukefix-apply.log).
+# Source-only. NO Windows driver compilation performed: no MSVC/WDK on host.
+# Lane UKEFIX (acpi/UKEFIX-AUDIT.md). Verdicts:
+#  INF    POSITIVE: ACPI\VEN_QCOM&DEV_24A5&SUBSYS_SEC07150 + &REV_0001 model
+#         lines, sister-Moorea pattern (qcdx7150.inf:104-107 VEN_QCOM&DEV_143A
+#         &REV_*/&SUBSYS_* separate lines; qcsmmu7150.inf:44 exact &REV_0001).
+#         Plain ACPI\QCOM24A5 + ACPI\UKE0001 retained. REV match unproven:
+#         UFS0 has _SUB=SEC07150 but no _HRV (merged7 UFS0) -- see audit.
+#  BCR/GDSC NEGATIVE (comment-only): defines kept unused. GCC @0x100000 is
+#         outside the 0x14000 UFS0 BAR; UkeUfsRegWrite(0x77000) would hit
+#         MmioBase+0x77000=0x1DFB000, not 0x0177000. No GCC _CRS resource,
+#         second mapping, or sourced BCR/GDSC bit sequence in tree.
+#  TLMM119 NEGATIVE (comment-only): stub stays return FALSE. merged7 UFS0
+#         _CRS has GpioIo{119}+_DEP GIO0, but this StorPort miniport has no
+#         GPIO client path (repo GPIO clients are KMDF WdfIoTarget+IOCTL_GPIO_*;
+#         build.py asserts imports==['storport.sys']). Delay primitive
+#         StorPortStallExecution exists but has nothing safe to toggle.
+# Apply: git apply patches/uke-wiring-fix.patch inside uke clone AFTER port1+port2.
+diff --git a/drivers/uke-ufs/src/uke_ufs_hw.h b/drivers/uke-ufs/src/uke_ufs_hw.h
+index c3da35b..887eece 100644
+--- a/drivers/uke-ufs/src/uke_ufs_hw.h
++++ b/drivers/uke-ufs/src/uke_ufs_hw.h
+@@ -128,13 +128,20 @@ extern "C" {
+ #define UFS_SM7150_ICE_CLK_MIN_HZ      75000000u /* core_clk_ice 75 MHz */
+ #define UFS_SM7150_ICE_CLK_MAX_HZ      300000000u /* core_clk_ice 300 MHz; op-freq 300 MHz */
+ /* GCC registers (mainline gcc-sm7150.c:2672-2678,2914): NOT reachable via
+- * the 0x14000 UFS0 mapping (GCC base 0x100000) -- TODO-register only. */
++ * the 0x14000 UFS0 mapping (GCC base 0x100000) -- TODO-register only.
++ * UKEFIX NEGATIVE: no GCC resource/second mapping exists, and
++ * UkeUfsRegWrite(0x77000) would hit MmioBase+0x77000 (0x1DFB000), not
++ * GCC 0x0177000. Wiring needs a GCC _CRS resource + second mapped base
++ * plus sourced BCR/GDSC bit sequences (none in this header today). */
+ #define UFS_SM7150_GCC_UFS_PHY_BCR_OFF 0x77000u /* GCC_UFS_PHY_BCR @0x0177000 */
+ #define UFS_SM7150_GCC_UFS_PHY_GDSC_OFF 0x77004u /* ufs_phy_gdsc.gdscr @0x0177004 */
+ 
+ /* W8: device reset TLMM119 ACTIVE_LOW; pulse 10-15 us both edges, suspend
+  * 10 ms (mainline ufs-qcom.c:1940-1959,744-757; sm7150-samsung-a71.dts:1413).
+- * No GpioIo output resource exists in UFS0 _CRS -- constants + stub only. */
++ * UKEFIX NEGATIVE: merged7 UFS0 _CRS now has GpioIo{119}+_DEP GIO0, but
++ * this StorPort miniport has no GPIO client path/handle (repo GPIO use is
++ * KMDF-only, e.g. uke-kbd IOCTL_GPIO_WRITE_PINS; build.py asserts imports
++ * == ['storport.sys']). Stub stays FALSE pending a proven mechanism. */
+ #define UFS_SM7150_DEVICE_RESET_TLMM_PIN 119u
+ #define UFS_SM7150_DEVICE_RESET_PULSE_MIN_US 10u
+ #define UFS_SM7150_DEVICE_RESET_PULSE_MAX_US 15u
+diff --git a/drivers/uke-ufs/src/uke_ufs_hwinit.c b/drivers/uke-ufs/src/uke_ufs_hwinit.c
+index 1a873fe..220c4d7 100644
+--- a/drivers/uke-ufs/src/uke_ufs_hwinit.c
++++ b/drivers/uke-ufs/src/uke_ufs_hwinit.c
+@@ -861,11 +861,16 @@ static BOOLEAN UkeUfsSm7150IceEnable(_In_ PUKE_UFS_EXTENSION Ext) {
+ /*
+  * W8: device-reset pulse hook. TLMM119 ACTIVE_LOW, assert 10-15 us,
+  * deassert, 10-15 us (suspend variant 10000-11000 us) -- constants in
+- * uke_ufs_hw.h. No GpioIo output resource exists in UFS0 _CRS
+- * (perfect3 UFS0 has no GPIO; _DEP is PEP0 only), so there is no pin to
+- * toggle from this StorPort miniport: stub returns FALSE (unsupported)
+- * and the QUERY DEVICE_INIT path is retained. DSDT lane must add
+- * GpioIo(GPIO119, ActiveLow) + _DEP GIO0 before this can drive the pin.
++ * uke_ufs_hw.h. UKEFIX NEGATIVE: merged7 UFS0 _CRS has GpioIo{119} +
++ * _DEP GIO0, but this StorPort miniport (StorPortInitialize only, no
++ * WDFDEVICE/GPIO handle in UKE_UFS_EXTENSION) cannot drive the pin:
++ * in-repo GPIO clients are KMDF (uke-kbd/uke-hall WdfIoTarget +
++ * IOCTL_GPIO_*), and build.py asserts storport.sys-only imports for
++ * boot/dump compliance. Delay primitive exists (StorPortStallExecution,
++ * used above at PHY_RESET_MAX_US) but has nothing to toggle safely.
++ * Stub returns FALSE (unsupported); QUERY DEVICE_INIT path retained.
++ * Windows-side proof needed: a StorPort-reachable GPIO/TLMM-MMIO
++ * mechanism (or KMDF companion) demonstrated on a Windows ARM64 build.
+  */
+ static BOOLEAN UkeUfsSm7150DeviceResetPulse(_In_ PUKE_UFS_EXTENSION Ext) {
+     UNREFERENCED_PARAMETER(Ext);
+@@ -1039,9 +1044,10 @@ BOOLEAN UkeUfsInitController(_In_ PUKE_UFS_EXTENSION Ext, _In_ BOOLEAN AtPassive
+ 
+     UkeUfsConfigureVendorClocks(Ext, AtPassive);
+ 
+-    /* W8-port2: TLMM119 pulse hook -- currently unsupported (no GpioIo
+-     * in UFS0 _CRS), so this is a documented no-op; the QUERY
+-     * DEVICE_INIT path in UkeUfsWaitNopAndDeviceInit is retained. */
++    /* W8-port2/UKEFIX: TLMM119 pulse hook -- unsupported from this
++     * StorPort miniport (see stub comment; merged7 GpioIo{119} exists
++     * but no GPIO client path), so this is a documented no-op; the
++     * QUERY DEVICE_INIT path in UkeUfsWaitNopAndDeviceInit is retained. */
+     if (Ext->HwMajor < 4u) {
+         (VOID)UkeUfsSm7150DeviceResetPulse(Ext);
+     }
+diff --git a/drivers/uke-ufs/uke_ufs.inf b/drivers/uke-ufs/uke_ufs.inf
+index f4f6fec..7fb949d 100644
+--- a/drivers/uke-ufs/uke_ufs.inf
++++ b/drivers/uke-ufs/uke_ufs.inf
+@@ -31,6 +31,8 @@ ExcludeFromSelect = *
+ [UkeUfsModels.NTarm64.10.0...16299]
+ %UkeUfs.DeviceDesc% = UkeUfs_Inst, ACPI\UKE0001
+ %UkeUfs.DeviceDesc% = UkeUfs_Inst, ACPI\QCOM24A5
++%UkeUfs.DeviceDesc% = UkeUfs_Inst, ACPI\VEN_QCOM&DEV_24A5&SUBSYS_SEC07150
++%UkeUfs.DeviceDesc% = UkeUfs_Inst, ACPI\VEN_QCOM&DEV_24A5&REV_0001
+ 
+ [UkeUfs_Inst.NT]
+ CopyFiles = UkeUfs_CopyFiles

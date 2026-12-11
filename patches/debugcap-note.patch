@@ -1,0 +1,49 @@
+NEGATIVE — comment-only note, no DEBUG console defect in FD10 (host
+audit only, see acpi/DEBUGCAP-AUDIT.md). This file deliberately
+contains zero diff hunks. Do not apply it.
+
+Why a no-op is correct (proven from the FD10 build3 tree + sources,
+not from logs alone):
+
+1. FD10 is a DEBUG build by default
+   (scripts/fd-build-windows10.sh:214, "-b ${FD_BUILD_TYPE:-DEBUG}";
+   logs/phase-fd10fix-build3.log:409 "Build target = DEBUG").
+
+2. DEBUG_INFO is enabled: a71Pkg/a71.dsc:43 sets
+   PcdDebugPrintErrorLevel|0x80000040 (DEBUG_INFO 0x40 |
+   DEBUG_ERROR 0x80000000, MdePkg/Include/Library/DebugLib.h:45,59),
+   overriding the SiliciumPkg default 0x8007EE0F which lacks the 0x40
+   bit. Built-tree proof:
+   Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Core/Dxe/DxeMain/
+   DEBUG/AutoGen.c:194 _PCD_VALUE_PcdDebugPrintErrorLevel 0x80000040U.
+   PcdDebugPropertyMask is 0x2F (SiliciumPkg.dsc.inc:69, AutoGen.c:248):
+   ASSERT+PRINT+CODE+CLEAR_MEMORY+DEADLOOP enabled, BREAKPOINT clear
+   (0x2F = 0x20|0x0F).
+
+3. Routing to the phone screen: SiliciumPkg.dsc.inc:162-163 (DEBUG)
+   maps SerialPortLib to FrameBufferSerialPortLib and DebugLib to
+   BaseDebugLibSerialPort. BaseDebugLibSerialPort DebugAssert prints
+   "ASSERT [%a] %a(%d): %a" via SerialPortWrite, i.e. raw framebuffer
+   glyphs, then CpuDeadLoop (breakpoint bit clear, deadloop bit set).
+   No ConOut/ConSplitter/
+   REPORT_STATUS path is involved (PcdReportStatusCodePropertyMask=0).
+   The a71.dsc SecLogSerialPortLib naming is not built into FD10
+   (0 hits in build3 log; FrameBufferSerialPortLib built at line 456).
+
+4. Expected screen tail (Gcd.c:2512-2518):
+     CoreInitializeMemoryServices:
+     BaseAddress - 0x<BASE> Length - 0x<LEN> MinimalMemorySizeNeeded - 0x<MIN>
+     ASSERT [DxeCore] Gcd.c(2518): Length >= MinimalMemorySizeNeeded
+   Framebuffer console is 90 cols x 100 rows with NO scrollback:
+   overflow ZeroMems the whole FB. Photograph the full frozen screen.
+
+5. No serial gadget tap exists in FD10 (no SerialDxe/Cdc serial
+   binding; UsbDeviceDxe is stock QCOM download/mass-storage;
+   SimpleTextInOutSerial has no host-visible UART). Not a defect to
+   patch here.
+
+Conditional fix recorded for completeness (only if a future tree
+loses it): ensure a71.dsc carries
+gEfiMdePkgTokenSpaceGuid.PcdDebugPrintErrorLevel|0x80000040
+(INFO bit 0x40 must survive; Silicium default 0x8007EE0F lacks it).
+FD10 already has it, so no patch is applied.
