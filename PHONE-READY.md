@@ -32,6 +32,7 @@ Model must be SM-A715F only. Battery at least 50%.
 4. **Phone boots itself after flash.** As soon as it freezes,
    photograph the FULL screen, top to bottom, all lines, no crop.
    Send the photo to the agent. Do not power off yet unless told.
+   Fill PHOTO-INTAKE.md (one form per flash + boot) and send it with the photo.
 5. **STOP rules — agent stops, you send photos:**
    - img size must be ≤ BOOT size else STOP — do not flash.
    - Any heimdall error / non-zero / no `BOOT upload successful`:

@@ -427,6 +427,7 @@ ASSERT [DxeCore] Gcd.c(2791): Length >= MinimalMemorySizeNeeded
 
 Send that photo back with your report. The hex values on the
 `BaseAddress` line settle which candidate fired.
+Fill PHOTO-INTAKE.md (one form per flash + boot) and send it with the photo.
 
 If the phone is already off (you rebooted or it powered down), write
 "Stage 0 skipped — phone already off" and go to Stage 1 below:
