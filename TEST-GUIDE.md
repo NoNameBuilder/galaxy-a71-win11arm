@@ -122,6 +122,15 @@ accepts this custom boot image via `fastboot boot` on your unit
 image loads but the display stays black, that is a firmware/display
 result to report back — not something to fix by flashing.
 
+**Known FD9 hang (device-tested 2026):** the FD9 image
+`out/Mu-a71-boot9.img` was flashed with heimdall on an SM-A715F,
+reached the early UEFI memory-init console, printed a DXE Heap
+memory-region message, then hung with no UEFI UI. That hang is a
+known FD9 issue — it is not a Step 1 result for the FD8 release
+image above (`Mu-a71-boot.img` is host-verified, **not
+device-tested**). See the DXE Heap row in Troubleshooting below; do
+not repeatedly flash the same FD9 image.
+
 ## Step 2: WinPE test path — repartitions userdata, back up first
 
 > **DANGER — this step erases Android userdata.**
@@ -231,6 +240,8 @@ user ISO exist. Until then, Step 2 is the ceiling.
 | Symptom | Likely cause | What to do |
 |---|---|---|
 | `fastboot devices` shows nothing | Wrong cable (charge-only), missing platform-tools on PATH, or phone not actually in fastboot mode | Use a known data cable in a rear USB port; re-check `fastboot --version`; re-enter fastboot (Volume Down + Power from off); on Windows install Google's USB drivers from the same platform-tools page above |
+| Hang at DXE Heap memory-region message (early UEFI console, no UEFI UI) | Known FD9 issue: `Mu-a71-boot9.img` device-tested 2026 on SM-A715F hangs at DXE Heap; memmap patch stack suspected, fix in progress | Do **not** repeatedly flash the same FD9 image. Force-reboot (Volume Down + Power held 10–20 s), then recover via Samsung Download Mode + exact-variant stock boot reflash (see reboot-loop row below). FD8 `Mu-a71-boot.img` is host-verified, not device-tested |
+| DxeCore assert / Length hang (after DXE Heap line, no UEFI UI) | Known FD10 result: `out/Mu-a71-boot10.img` passes memory init, then hangs at DxeCore ASSERT Length; Gcd.c:2518 suspect, GCD cause under investigation (not proven beyond the assert text) | Hold **Volume Down + Power ~10 s** until the phone powers off / force-reboots. Do **not** repeatedly flash the same image. Then recover via Samsung Download Mode + exact-variant stock boot reflash (see reboot-loop row below) |
 | Phone hangs at the Samsung logo / black screen after `fastboot boot` | Wrong-variant DTB, or a firmware (XBL) version mismatch — this build is based on stock firmware `DXB1` (`BL_A715FXXSBDXB1...`, see `README.md` Phase 3) | Abort with Volume Down + Power held 10–20 s. Confirm the model really is SM-A715F (not SM-A716*). Do not retry flashing anything — report back (below) with your exact stock firmware/build |
 | UEFI/Boot Manager shows no boot entry for Windows/WinPE | ESP/`pe` files missing, or BDS did not enumerate the partition | In Step 2 terms: verify `efi/`, `sources/`, `boot/` are at the `pe` root and `EFI/BOOT/BOOTAA64.EFI` exists; check whether Mu needs a manual Boot#### entry (UNKNOWN — `WINPE-AUDIT.md`). Note the temp-boot image alone contains no Windows files |
 | Reboot loop / phone will not boot Android | A Step 2 partition change went wrong, or a temp boot left the bootloader waiting | Force-reboot (Volume Down + Power). If Android still will not boot, recovery is Samsung Download Mode + Odin with the **exact-variant stock firmware** (same model, region/CSC and binary-revision family — a mismatched package may refuse to flash). Example stock BL package on this host (example only, not a download link): `/home/signalss/Downloads/BL_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5.zip` |

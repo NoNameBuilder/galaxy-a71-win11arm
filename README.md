@@ -1,22 +1,50 @@
 # Galaxy A71 (SM-A715F) — Windows 11 ARM port scaffold
 
-Host-side research scaffold only. No device was touched: no flashing,
-no bootloader/unlock steps, no adb/fastboot writes.
+Host-side research scaffold. Project lanes made no device writes (no
+flashing, bootloader/unlock steps, or adb/fastboot writes by this
+project). One user device test of the FD9 boot image has since run —
+see Device test status below.
+
+## Device test status — FD10 passes memory init, hangs in DxeCore (read first)
+
+FD9 hang cause proven: `a71pkg-memmap-fwregions` renamed the only
+remaining Conventional heap descriptor `DXE Heap` → `DXE Heap Upper`,
+and SEC memory init looks the heap up by exact name `DXE Heap`, so the
+lookup failed and FD9 hung after the DXE Heap line (first device test
+2026, user, SM-A715F, `heimdall flash --BOOT out/Mu-a71-boot9.img`).
+**Do not flash `Mu-a71-boot9.img` expecting a boot.**
+FD10 fix (rename that segment back to exact `DXE Heap`) was flashed
+with heimdall `--BOOT out/Mu-a71-boot10.img` (1533952 B, sha256
+`ccc3478ce91fc487e284852c04f9644d55fd15ec1e891eeef306ece3a2abc032`,
+BOOT rc=0; FD inside `out/SILICIUM_UEFI-windows10.fd`, sha256
+`11e997300a25db0125d674b1c28aaaa0837b322ad62689d631f56730d73ed1dd`).
+Device result: the phone passes memory init and the DXE Heap line,
+then hangs at a DxeCore ASSERT Length. `Gcd.c:2518` is the suspect
+line; the GCD cause is under investigation, not proven beyond the
+assert text. **Do not flash `Mu-a71-boot10.img` expecting a boot until a GCD fix lands.**
+No Windows boot was reached and no UEFI UI appeared on either test.
+The FD8 release asset has **not** been device-tested (host-verified only).
+Recovery if hung after flashing (unchanged): force-reboot, then Samsung
+Download Mode + stock boot reflash (exact-variant stock firmware) — see
+`TEST-GUIDE.md` troubleshooting.
 
 ## Release v0.1.0-alpha — status (honest)
 
-- **Host-built only. No Windows boot proof on SM7150-A71 yet.** Nothing
-  in repo or Release assets has been boot-tested on a real Galaxy A71.
+- **No Windows boot proof on SM7150-A71 yet.** FD9 `boot9.img` was
+  device-tested once (2026, hangs at DXE Heap — see above) and reached
+  no UEFI UI or Windows; nothing in repo or Release assets has
+  successfully booted on a real Galaxy A71.
 - Proven host-side: Mu-Silicium FD8 build PASS (`FD8-REPORT.md`,
   sha256 in Release `SHA256SUMS.txt`), perfected/merged ACPI validator
   exit 0 (`scripts/check-acpi.py`, `ACPI-CHECK.md`), `boot.img`
   packed + header verified (`BOOTIMG-AUDIT.md`), GPT/ESP image builder
   rehearsal without ISO (`IMAGE-REHEARSAL-AUDIT.md`, not bootable).
-- Not proven / missing: no device boot yet; Windows install still needs
+- Not proven / missing: no successful device boot yet (FD9 test hung —
+  see above); Windows install still needs
   user-supplied Win11 ARM ISO/WinPE ESP (`bootmgfw.efi` + BCD absent);
   UFS driver port incomplete; touch/charger drivers absent; GPU/camera/
   audio/sensors expected absent even on best sisters.
-- Release assets: `Mu-a71-boot.img` (testable via `fastboot boot`),
+- Release assets: `Mu-a71-boot.img` (sha256 `f2cd324ddc4b9f31d82a714c1dbb8d537ef8d952a1d4a81a4e3757bf076ef5aa`, host-verified, **NOT device-tested**),
   `SILICIUM_UEFI-windows8.fd`, `SHA256SUMS.txt`. Verify hashes before use.
 
 ## Safety — read before touching a device
@@ -204,7 +232,10 @@ make validate                              # config + GPT self-check, no ISO nee
 make image                                 # needs WIN11ARM_ISO + drivers; fails cleanly otherwise
 ```
 
-Nothing here has been run on hardware. Do not flash any output.
+No output here has successfully run on hardware (the one FD9 device
+test hangs at DXE Heap — see Device test status above). Do not flash
+`Mu-a71-boot9.img` until the hang is fixed; do not flash any other
+output.
 Phase 3 (above) host-built the Windows-variant FD with ACPI wired in
 and Darwin loader DXEs removed from the build lists. Still ahead:
 prove a UEFI→Windows boot on the exact variant (unproven anywhere),
