@@ -29,7 +29,7 @@ from pathlib import Path
 LARGE = 1000  # ponytail: skips ids/block-size 512; labelled counts bypass
 TOKEN_RE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_,]*")
 NAME_RE = re.compile(r"(?i)\b(?:partition\s+)?name\s*:\s*([A-Za-z0-9_\-]+)")
-ENTRY_RE = re.compile(r"(?i)\s*entry\s*#\d+\b")
+ENTRY_RE = re.compile(r"(?i)^[\s\-]*entry\s*#\d+\b")  # upstream: --- Entry #N ---
 BLOCK_COUNT_RE = re.compile(r"(?i)\bblock\s*count\b")
 SIZE_COUNT_RE = re.compile(r"(?i)\bpartition\s+block\s+size\s*/\s*count\b")
 OTHER_PARTS = {"recovery", "system", "userdata", "bootloader"}
@@ -57,6 +57,8 @@ def first_large_int(text, start=0):
 def labelled_int(line):
     """Int from a labelled count/size line, else None. For
     'Partition Block Size/Count: <bs> / <bc>' return the 2nd int."""
+    if re.search(r"(?i)\bobsolete\b", line):
+        return None  # upstream File Size/Offset (Obsolete) is not size
     if SIZE_COUNT_RE.search(line):
         ints = [t.group(0) for t in TOKEN_RE.finditer(line.split(":", 1)[-1])
                 if token_value(t.group(0)) is not None]
