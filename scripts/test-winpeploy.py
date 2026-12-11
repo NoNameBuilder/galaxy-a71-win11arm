@@ -198,14 +198,15 @@ def main():
         check("gpt-structure-clean", errs == [], f"errors={errs}")
         check("esp-pe-layout-exact", compare_parts(parts) == [],
               f"parts={parts}")
+        # ponytail: live TEST-GUIDE uses computed U0s/U0e mkpart + concrete --size-mib 1600
         check_tokens(GUIDE, [
             "parted /dev/block/by-name/sda",
             "`(parted) print`",
             "twice before `rm`",
-            "mkpart pe fat32 <End - 4GB> <End>",
+            "mkpart pe fat32 <U0e-1638331> <U0e>",
             "mkfs.fat -F32 -s1",
             "adb push <extracted>/. /mnt/pe/",
-            "--size-mib <N>",
+            "--size-mib 1600",
             "be `fastboot flash`ed",
             "push the *contents* of the WinPE tree",
             "heimdall print-pit > tmp/phase-flash-pit.txt",
