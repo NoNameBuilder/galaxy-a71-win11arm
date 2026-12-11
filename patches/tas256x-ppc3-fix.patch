@@ -1,0 +1,68 @@
+PPC3 calibration disposition for Galaxy A71 (stacked AFTER tas256x-adapt-draft.patch + tas256x-mono-fix.patch)
+Chosen option A: disable miatoll PPC3 ctrl path for A71, gate-off only, no invented values, no Linux reg-default table inserted.
+Evidence: repo Readme targets Xiaomi Redmi Note 9 / POCO X3 (all settings hardcoded); PPC3 defines tas256x.h:425-458 (31) + tables dvc_pcm[57][4]/bsd_thd[16][4]/bop_thd[16][4]/ICN in Device.c are miatoll-profile. No Speaker_cal/firmware loader in tree (embedded constants only).
+Linux table NOT inserted: /home/signalss/a71-mainline/linux-android/sound/soc/codecs/tas2562* absent (glob []); linux-mainline tas2562.c:649-660 reg_defaults are regcache defaults (regmap_config .reg_defaults, no regmap_sync in file), not a fork init sequence.
+Gate: TAS256X_A71_DISABLE_PPC3=1 early-returns tas256x_load_ctrl_values, tas256x_icn_data, tas256x_icn_config. Remaining reachable: reset, load_init misc/clock/HPF, rx mono-left, tas2562_specific amp-level 0x20 (=mainline PB_CFG1 default), format 16/16@48k (mono-fix), POWER_ACTIVE (icn_data gated).
+Apply from tas256X_win repo root AFTER draft+mono: patch -p1 < tas256x-ppc3-fix.patch
+Audit: acpi/PPC3-AUDIT.md. Harness: scripts/test-ppc3.py
+--- a/tas256X_win/Device.c
++++ b/tas256X_win/Device.c
+@@ -6,6 +6,25 @@
+ #include "tas2562.h"
+ #include "tas2564.h"
+ 
++/*
++ * A71 PPC3 disposition (see acpi/PPC3-AUDIT.md): the fork's PPC3
++ * ctrl values + cookbook tables (tas256x_load_ctrl_values, ICN
++ * data/config) are miatoll-profile constants for Xiaomi Redmi Note 9 /
++ * POCO X3 speakers (repo Readme: "mainly applicable to Xiaomi devices
++ * that use TAS2562 or TAS2564, specifically Redmi Note 9 Series and
++ * POCO X3 series"; "all settings are hardcoded inside driver").
++ * A71 uses a different Samsung speaker unit; stock A71 calibration
++ * lives in tas25xx-calib / ACDB Speaker_cal.acdb, which this fork
++ * never reads (no firmware/file loader in tree). Keeping miatoll
++ * boost/limiter/BOP/BOSD/DVC values risks over-excursion at volume.
++ * Option A chosen: gate the PPC3 paths off (chip reset defaults),
++ * no invented values. Flip to 0 only with A71-derived calibration.
++ * Not gated: tas2562_specific amp level 0x20 (PLAYBACKCFG, matches
++ * mainline tas2562 reg_default PB_CFG1 0x20), load_init misc/clock/
++ * HPF bypass, rx/format/sample-rate/power paths.
++ */
++#define TAS256X_A71_DISABLE_PPC3 1
++
+ #ifdef ALLOC_PRAGMA
+ #pragma alloc_text (PAGE, Tas2562CreateDevice)
+ #endif
+@@ -640,7 +659,9 @@
+ NTSTATUS tas256x_icn_data(PDEVICE_CONTEXT pDevice)
+ {
+     NTSTATUS result;
+-
++#if TAS256X_A71_DISABLE_PPC3
++    return STATUS_SUCCESS; /* A71: miatoll ICN tables gated off, see define at top */
++#endif
+     result = tas256x_reg_bulk_write_shared(pDevice, TAS256X_ICN_THRESHOLD_REG, p_icn_threshold, sizeof(p_icn_threshold));
+     result |= tas256x_reg_bulk_write_shared(pDevice, TAS256X_ICN_HYSTERESIS_REG, p_icn_hysteresis, sizeof(p_icn_hysteresis));
+ 
+@@ -745,7 +766,9 @@
+ 
+ NTSTATUS tas256x_icn_config(PDEVICE_CONTEXT pDevice) {
+     NTSTATUS result;
+-
++#if TAS256X_A71_DISABLE_PPC3
++    return STATUS_SUCCESS; /* A71: miatoll ICN config gated off, see define at top */
++#endif
+     result  = tas256x_reg_write_shared(pDevice, TAS256X_REG(0, 253, 13), 0x0d);
+     result |= tas256x_reg_write_shared(pDevice, TAS256X_REG(0, 253, 25), 0x80);
+ 
+@@ -768,7 +791,9 @@
+ NTSTATUS tas256x_load_ctrl_values(PDEVICE_CONTEXT pDevice)
+ {
+     NTSTATUS result = 0;
+-
++#if TAS256X_A71_DISABLE_PPC3
++    return STATUS_SUCCESS; /* A71: miatoll PPC3 ctrl values gated off, see define at top */
++#endif
+     result = tas256x_update_playback_volume(&pDevice->SpbContextA, pDevice->SpbContextA_ID);
+     if (pDevice->TwoSpeakers)
+         result |= tas256x_update_playback_volume(&pDevice->SpbContextB, pDevice->SpbContextB_ID);
