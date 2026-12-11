@@ -519,6 +519,11 @@ python3 scripts/pit-parse.py tmp/phase-flash-pit.txt
 Parser is entry-aware: multi-entry output, BOOT one entry among many.
 Record BOOT size with its unit exactly as printed in the raw `tmp/phase-flash-pit.txt` BOOT entry; state the conversion used to bytes (if any) next to `parsed_int` before the ≤ compare. If unit is unclear, eyeball the raw BOOT size line and record both numbers; do not flash on an unstated conversion.
 Gate: image size must be ≤ BOOT size else STOP — do not flash.
+BOOT_bytes = parsed_int × F (F = stated unit→bytes factor; parser does no multiplication/conversion).
+Decision: `BOOT_bytes` unknown → STOP all — do not flash.
+`BOOT_bytes < 1564672` → STOP oversize class (`PIT-BOOT-OVERSIZE`) for 1564672 B images; smaller candidates GO* only iff `BOOT_bytes ≥ <img size>` (bisect 1517568 B, smallest Stage-1 candidate; pristine 1488896 B class-A only; boot10 1533952 B proven-fit class).
+`BOOT_bytes ≥ 1564672` → size-GO only (GO*).
+GO* alone never unlocks a branch; branch/photo gate still required — one flash, then stop and report.
 
 Send that file back. It is read-only: it changes nothing on the phone.
 
