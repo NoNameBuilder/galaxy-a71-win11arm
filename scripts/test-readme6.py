@@ -80,8 +80,8 @@ def run_checks(readme_path):
     for label, token in TOKENS:
         check(f"README contains {label} {token!r}", token in norm or token.lower() in low,
               f"missing {token!r}")
-    check("no r08rev asset claim", "Mu-a71-boot-r08rev.img" not in norm,
-          "found r08rev asset claim")
+    check("r08rev asset present", "Mu-a71-boot-r08rev.img" in norm and "1564672 B" in norm and "7518706f" in norm,
+          "missing r08rev asset claim")
     bad_live = [ln.strip()[:120] for ln in text.splitlines()
                 if "7b45ef9c" in ln and "pushed in PUSH43" not in ln]
     check("every 7b45ef9c line labelled pushed in PUSH43", not bad_live,

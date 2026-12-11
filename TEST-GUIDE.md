@@ -608,3 +608,26 @@ New audit sources for this section: `acpi/DEBUGCAP-AUDIT.md`,
 `acpi/GCD-AUDIT.md`, `acpi/ASSERTSCAN-AUDIT.md`, `RECOVERYALT-AUDIT.md`,
 `PIT-AUDIT.md`, `WINIMG-AUDIT.md`, `WINPECHK-AUDIT.md`, `BOOT11-AUDIT.md`,
 `FD11IASL-AUDIT.md`, `WINDOWS-HOST-GUIDE.md`, `acpi/CHECKINT-AUDIT.md`.
+
+## Boot image assets
+
+| Image | Size | sha256 | Embedded FD | Branch / status |
+|---|---:|---|---|---|
+| `out/Mu-a71-boot-bisect.img` | 1517568 B | `c4ff708b7f6a5de6fd764cf42b9462c72225ae7c489f314770ea9dc5fbcd5c82` | windows2 `0c30ac8a31ef3a4b5460fd7c67fec76bea1ac57c1745c0d3abbe377d40a0c82f` | Stage 1 bisect (FD2) |
+| `out/Mu-a71-boot-pristine.img` | 1488896 B | `d6fb941a83ac7f2c514bee1e0ecab78f6ae880239723d9f3ad11494720923be7` | pristine `ad1800f0a052f72f994a5410308a1f13b42e3b608007ad4b4750f5b367ad8b5e` (embedded only) | Branch A pristine (control) |
+| `out/Mu-a71-boot-seclog.img` | 1542144 B ⚠ oversize | `75bfa64ccfa38ca780d7d000f40a3a114162e1b4cef5cac44bc36ddb5dd979e3` | seclog `79db00735d6b34d4ea35e752cf710f84db3410450dafec3e0a48c00d495818ed` (embedded only) | Branch A1 seclog |
+| `out/Mu-a71-boot-memmaprev.img` | 1564672 B ⚠ oversize | `731d8033f04e418cb1a4f73328b027abd5a79d0d06ec2c8b8823d28077fe01d4` | memmaprev `266fd7480b6fa9230ed2dc47a2c5edb9e2ca768d11c7acf3cb6e5d32af9f3702` (embedded only) | Branch B memmaprev / outcome-B |
+| `out/Mu-a71-boot12.img` | 1564672 B ⚠ oversize | `81fbd008fac58be1043b2341cadedaba874f5ffa4cd1ff581fcb6a274982e3e5` | windows11 `b6444567515dec196b9ff4b470385e938053e1e95f454dacd1640df720132a82` | Stage 2 boot12, NOT a hang-fix |
+| `out/Mu-a71-boot11.img` | 1564672 B ⚠ oversize | `592331d97f6d4a1786841ba22e7d51cbd58614f8b2250d2ad0594d2db8e94c17` | prior windows11 `5989059b2c50f770c6deff5f02b091fe588cfa177bc0598f67d9c99425250da1` (embedded only) | superseded boot11 |
+| `out/Mu-a71-boot10.img` | 1533952 B | `ccc3478ce91fc487e284852c04f9644d55fd15ec1e891eeef306ece3a2abc032` | windows10 `11e997300a25db0125d674b1c28aaaa0837b322ad62689d631f56730d73ed1dd` | superseded boot10 (proven-fit size class) |
+| `out/Mu-a71-boot9.img` | 1533952 B | `4e8d31c83ecf82762b187b8b5994f28ac8a2de16e4f4fa0c457a0aa0d39c4143` | windows9 `4a52da9aa3e4d8cfcb19296153f43ed456759303e28e8299e9f4fe1646f794fc` | superseded historical |
+| `out/Mu-a71-boot.img` | 1519616 B | `f2cd324ddc4b9f31d82a714c1dbb8d537ef8d952a1d4a81a4e3757bf076ef5aa` | windows8 `eb07c96378856d172b328c18327e4616b4c59ca19b0aa9b6ce6ef7c51a3987e4` | superseded historical (boot8) |
+| `out/Mu-a71-boot-r08rev.img` | 1564672 B ⚠ oversize | `7518706f2aa0f37b9c621c200c73b690012f67a622a68dd500bfb5793f1868bb` | r08rev `676167cc503ae2de423cfbf50302fa9979af5c93dbee4821c0c2d0b3e680a1a3` (embedded only) | B1-split R08-only gated-on-photo (V-R08only, NOT a fix) |
+| `out/Mu-a71-boot-r11rev.img` | 1564672 B ⚠ oversize | `cacbb7ada8c5fc520590552e9ce1ca9a6bf5fc97223b200af189038e110aab4b` | r11rev `001cf95bd2ed1cbc4c4d69ad8ae94a3b0e1aa736720daad37a90a4346d25753e` (embedded only) | B1-split R11-only gated-on-photo (V-R11only, NOT a fix) |
+| `out/a71-winpe.img` | 1677721600 B | `b4147c3cbcd5e5c1099f14823a85ca30ff80771f41951b1df29c448302ff99e7` | carrier (ESP+pe slices), not a boot pack | WinPE carrier — never flashed whole |
+
+⚠ oversize = larger than boot10 1533952 B proven-fit class; BOOT
+partition size UNKNOWN (no real print-pit sample), margin uncomputable
+— fit not claimed. Same-session print-pit at flash time decides.
+
+Gate: image size must be ≤ BOOT size else STOP — do not flash (`BISECT-PROTOCOL.md` Stage 1 pit-parse compare).
