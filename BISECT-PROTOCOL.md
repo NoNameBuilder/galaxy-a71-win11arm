@@ -22,6 +22,7 @@ candidate texts per `acpi/ASSERTSCAN-AUDIT.md`, ranking per
 | 2-B — memmaprev outcome-B branch (only if FD2 class B; **asset only, not a fix**; 82 descriptors, R08+R09+R11 omitted) | `out/Mu-a71-boot-memmaprev.img` | 1564672 B | `731d8033f04e418cb1a4f73328b027abd5a79d0d06ec2c8b8823d28077fe01d4` |
 | 2-B1a — r08rev B1-split R08-only (only after memmaprev (B1) pass photo; **asset only, not a fix**; flash gated on B1 photo only, first single-revert) | `out/Mu-a71-boot-r08rev.img` | 1564672 B | `7518706f2aa0f37b9c621c200c73b690012f67a622a68dd500bfb5793f1868bb` |
 | 2-B1b — r11rev B1-split R11-only (only on B1 photo sequence after r08rev split; **asset only, not a fix**; flash gated on B1 photo sequence only, sequence-gated after r08rev/V-R09only, not immediate next flash) | `out/Mu-a71-boot-r11rev.img` | 1564672 B | `cacbb7ada8c5fc520590552e9ce1ca9a6bf5fc97223b200af189038e110aab4b` |
+| 2-B1c — r09rev B1-split R09-only (only on B1 photo sequence after r11rev split; **asset only, not a fix**; pending-build/feed-blocked — R09FD3 STOP NEGATIVE, no FD/img, no size/sha claimed; flash gated on B1 photo sequence only, flash-gated-on-B1-photo-sequence (R08→R11→R09), sequence-gated after r11rev, not immediate next flash) | `out/Mu-a71-boot-r09rev.img` | pending-build | pending-build (no sha claimed) |
 | 0 — current FD10 (context only, do not reflash for Stage 0) | `out/Mu-a71-boot10.img` | 1533952 B | `ccc3478ce91fc487e284852c04f9644d55fd15ec1e891eeef306ece3a2abc032` |
 
 From the project root:
@@ -198,6 +199,7 @@ splits the pre-FD3 base stack from the FD3+ memmap window.
 
    Upstream shape (`PITWEB-AUDIT.md`): multi-entry print-pit, each entry starts `--- Entry #N ---` boundary, `Partition Block Count:` before `Partition Name:`; BOOT one entry among many.
    Parser now entry-aware (fixed per PITWEB). Example only — PITWEB synthetic, not device value: `BOOT raw_token=32768 parsed_int=32768`.
+   Local binary confirmed (`HEIMBIN-AUDIT.md`): `/usr/bin/heimdall` v2.2.2 contains `--- Entry #%d ---`, `Partition Block Count: %d` before `Partition Name: %s` (MATCHES-MASTER).
 
    Record its output line (`BOOT raw_token=... parsed_int=...` on
    success). If it prints `BOOT-SIZE-NOT-FOUND` (exit 2): fallback —

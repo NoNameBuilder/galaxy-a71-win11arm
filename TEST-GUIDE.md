@@ -629,6 +629,7 @@ New audit sources for this section: `acpi/DEBUGCAP-AUDIT.md`,
 | `out/Mu-a71-boot.img` | 1519616 B | `f2cd324ddc4b9f31d82a714c1dbb8d537ef8d952a1d4a81a4e3757bf076ef5aa` | windows8 `eb07c96378856d172b328c18327e4616b4c59ca19b0aa9b6ce6ef7c51a3987e4` | superseded historical (boot8) |
 | `out/Mu-a71-boot-r08rev.img` | 1564672 B ⚠ oversize | `7518706f2aa0f37b9c621c200c73b690012f67a622a68dd500bfb5793f1868bb` | r08rev `676167cc503ae2de423cfbf50302fa9979af5c93dbee4821c0c2d0b3e680a1a3` (embedded only) | B1-split R08-only gated-on-photo (V-R08only, NOT a fix) |
 | `out/Mu-a71-boot-r11rev.img` | 1564672 B ⚠ oversize | `cacbb7ada8c5fc520590552e9ce1ca9a6bf5fc97223b200af189038e110aab4b` | r11rev `001cf95bd2ed1cbc4c4d69ad8ae94a3b0e1aa736720daad37a90a4346d25753e` (embedded only) | B1-split R11-only gated-on-photo (V-R11only, NOT a fix) |
+| `out/Mu-a71-boot-r09rev.img` | pending-build | pending-build (no sha claimed) | pending-build (no FD claimed) | B1-split R09-only gated-on-B1-photo-sequence (R08→R11→R09) (V-R09only, NOT a fix); pending-build/feed-blocked — R09FD3 STOP NEGATIVE, no FD/img, no size/sha claimed; flash-gated-on-B1-photo-sequence only |
 | `out/a71-winpe.img` | 1677721600 B | `b4147c3cbcd5e5c1099f14823a85ca30ff80771f41951b1df29c448302ff99e7` | carrier (ESP+pe slices), not a boot pack | WinPE carrier — never flashed whole |
 
 ⚠ oversize = larger than boot10 1533952 B proven-fit class; BOOT
