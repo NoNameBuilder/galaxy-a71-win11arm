@@ -59,6 +59,7 @@ differs, stop and report — do not flash.
   USB data cable (not charge-only) directly into the computer.
   Check `adb --version` and `heimdall version` answer first.
 - **BOOT overwrite risk — stock AP is absent.** Every flash below is
+  Gate for any `--BOOT` flash: image size must be ≤ BOOT size else STOP — do not flash.
   `heimdall flash --BOOT ...`: it overwrites the phone's BOOT
   partition. The exact-variant stock AP tarball that can restore
   stock BOOT,
@@ -192,6 +193,7 @@ splits the pre-FD3 base stack from the FD3+ memmap window.
    bonus per `READBACK-AUDIT.md` §4); it changes nothing on the
    phone. Send that file back with the report. Then parse it and
    record the parser output line for the report:
+   Require print-pit rc 0 and non-empty `tmp/phase-flash-pit.txt` containing `--- Entry #` lines before pit-parse. On rc≠0 or empty file: stop, report exact heimdall output, do not flash.
 
    ```bash
    python3 scripts/pit-parse.py tmp/phase-flash-pit.txt
@@ -200,6 +202,7 @@ splits the pre-FD3 base stack from the FD3+ memmap window.
    Upstream shape (`PITWEB-AUDIT.md`): multi-entry print-pit, each entry starts `--- Entry #N ---` boundary, `Partition Block Count:` before `Partition Name:`; BOOT one entry among many.
    Parser now entry-aware (fixed per PITWEB). Example only — PITWEB synthetic, not device value: `BOOT raw_token=32768 parsed_int=32768`.
    Local binary confirmed (`HEIMBIN-AUDIT.md`): `/usr/bin/heimdall` v2.2.2 contains `--- Entry #%d ---`, `Partition Block Count: %d` before `Partition Name: %s` (MATCHES-MASTER).
+   Record BOOT size with its unit exactly as printed in the raw `tmp/phase-flash-pit.txt` BOOT entry; state the conversion used to bytes (if any) next to `parsed_int` before the ≤ compare. If unit is unclear, eyeball the raw BOOT size line and record both numbers; do not flash on an unstated conversion.
 
    Record its output line (`BOOT raw_token=... parsed_int=...` on
    success). If it prints `BOOT-SIZE-NOT-FOUND` (exit 2): fallback —
@@ -212,6 +215,7 @@ splits the pre-FD3 base stack from the FD3+ memmap window.
    fallback): img size must be ≤ BOOT size else STOP — do not flash.
 5. Flash the bisect image (exact FD10-REPORT pattern, bisect file):
 
+   Gate: bisect img 1517568 B must be ≤ BOOT size else STOP — do not flash (same-session print-pit/pit-parse).
    ```bash
    heimdall flash --BOOT out/Mu-a71-boot-bisect.img
    ```
@@ -220,6 +224,7 @@ splits the pre-FD3 base stack from the FD3+ memmap window.
    per the FD10 flash). On any failure: stop, photograph whatever
    the phone shows, report the exact host output. Do not retry
    blindly.
+   After `BOOT upload successful`, run no reboot command: the phone reboots itself. Wait for freeze or UI; if neither appears within <TIMEOUT TBD by protocol owner>, stop, photograph whatever is on screen, report 'no freeze/UI within timeout' + exact flash output. Do not unplug/replug before the photo unless told.
 6. Let the phone boot and run to a freeze or UI. Photograph the
    whole screen immediately when it freezes (Photo rule) and
    transcribe all visible lines.
@@ -276,6 +281,7 @@ not unlock Stage 2.
 4. Flash the pristine control (exact `FLASHREADY-AUDIT.md` pattern,
    from the project root):
 
+   Gate: pristine img 1488896 B must be ≤ BOOT size else STOP — do not flash (same-session print-pit/pit-parse).
    ```bash
    heimdall flash --BOOT out/Mu-a71-boot-pristine.img
    ```
@@ -323,6 +329,7 @@ location discriminates.
 3. `heimdall detect` — continue only on a positive detect.
 4. Flash boot11:
 
+   Gate: boot11 img 1564672 B must be ≤ BOOT size else STOP — do not flash (same-session print-pit/pit-parse).
    ```bash
    heimdall flash --BOOT out/Mu-a71-boot11.img
    ```
@@ -388,6 +395,7 @@ the SEC `LocateMemoryRegionByName` lookup; heap2 is comment-only
 3. `heimdall detect` — continue only on a positive detect.
 4. Flash memmaprev (from the project root):
 
+   Gate: memmaprev img 1564672 B must be ≤ BOOT size else STOP — do not flash (same-session print-pit/pit-parse).
    ```bash
    heimdall flash --BOOT out/Mu-a71-boot-memmaprev.img
    ```
@@ -438,6 +446,7 @@ required instead; an ASSERT text still displays and discriminates.
 3. `heimdall detect` — continue only on a positive detect.
 4. Flash seclog (from the project root):
 
+   Gate: seclog img 1542144 B must be ≤ BOOT size else STOP — do not flash (same-session print-pit/pit-parse).
    ```bash
    heimdall flash --BOOT out/Mu-a71-boot-seclog.img
    ```
@@ -528,5 +537,6 @@ photo-match rows), `acpi/ASSERTSCAN-AUDIT.md` (two candidate screen
 texts), `acpi/HOBSRC-AUDIT.md` (descriptor-only verdict, §4
 ranking), `TEST-GUIDE.md` GUIDE2 (photo rule, detect-first flash,
 PIT capture, AP filename), `FD10-REPORT.md`
+Gate for any `--BOOT` flash: image size must be ≤ BOOT size else STOP — do not flash.
 (`adb reboot download` → `heimdall flash --BOOT ...` pattern,
 `BOOT upload successful`).

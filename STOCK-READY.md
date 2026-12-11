@@ -7,6 +7,7 @@ Model must be `SM-A715F` only. No other model.
 1. **Stock restore needs the AP file.** Full stock restore
    needs that exact AP file (below). It is here now.
 2. **Without it, recovery = our boot images only.**
+   Gate: bisect img 1517568 B must be ≤ BOOT size else STOP — do not flash (same-session print-pit/pit-parse).
    Only: `heimdall flash --BOOT out/Mu-a71-boot-bisect.img` (agent-run).
    Phone may not boot Android after a `--BOOT` flash
    without stock AP restore. Recovery / Download Mode remain reachable.
@@ -33,6 +34,7 @@ Already in `~/Downloads/` at full path on line 17. You do not need to fetch or m
 
 ## What agent does next
 Agent verifies name tokens only + records exact size/sha256 on check. No new flash instructions here.
+Gate: decompressed stock boot.img size must be ≤ BOOT size else STOP — do not flash (after external decompression; same-session print-pit/pit-parse).
 Heimdall fact: no `--AP` token / AP slot; STOCKAP proven pattern is boot-only: `heimdall flash --BOOT out/stock-boot-DXB1.img`. AP tar itself is not heimdall-flashed. Boot in AP tar: previously pending APVERIFY — not claimed here; now verified `boot.img.lz4` (17972985 bytes) present, plain `boot.img` absent. Heimdall cannot send `.lz4` files directly — UNSUPPORTED direct (LZ4WEB-AUDIT.md; https://github.com/Benjamin-Dobell/Heimdall/issues/502; maintainer: "You can't send the compressed file to the device"): decompress `boot.img.lz4` externally first for the boot-only pattern above, or full stock AP restore via Odin on Windows consuming the AP tar as packaged (LZ4WEB-AUDIT §4-§5). Odin's internal `.lz4` mechanics: UNKNOWN — not claimed here (LZ4WEB-AUDIT §3-§4).
 AP tar census (12/12) notables: `recovery.img.lz4`, `vbmeta.img.lz4`, `vbmeta_samsung.img.lz4`, `super.img.lz4`. Plain `boot.img`: ABSENT. No `system.img.lz4`-named entry. No `modem`-named entry.
 Odin fact (Windows): load each file to slot matching its filename prefix — BL file to BL slot, AP file to AP slot, CP file to CP slot, CSC/HOME_CSC file to CSC slot — exact-variant files only, then use Odin's flash control. No temporal slot order asserted.
