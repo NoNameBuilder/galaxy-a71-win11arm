@@ -13,7 +13,8 @@ scripts/stage-drivers.py via git show HEAD ==
 scripts/fd-build-windows11.sh via git show ==
 f047066be7d8113c25c04798a2629fb6702e2bdf7ddd30a460d81b17cbc5695e,
 hard exclusions absent from commit diff and never-tracked/in-flight
-exclusions absent from HEAD tree. PUSH70's 13 pre-existing modified
+exclusions absent from COMMIT tree (snapshot-scoped; HEAD-tree landed
+later in descendants). PUSH70's 13 pre-existing modified
 names are absent from this commit diff (TRIAGE1 in flight).
 Excluded from diff (PUSH73/in-flight): BISECT-PROTOCOL.md, GUIDE27
 pair, GUIDE30 files, SHAFIX30 pair, STATUS2 pair, RELEASE3 pair,
@@ -167,7 +168,7 @@ def main():
                                   f" missing={sorted(set(EXPECTED_DIFF) - diff)}"
                                   if diff != set(EXPECTED_DIFF) else ""))
 
-    tree = head_tree
+    tree = commit_tree  # snapshot-scoped: absent at COMMIT (SHAFIX26 precedent)
     if seed:
         tree = tree | {seed}
         print(f"SEED {seed} injected into checked tree (assert-expected-absent)")
