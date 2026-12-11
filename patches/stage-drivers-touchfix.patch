@@ -1,0 +1,11 @@
+--- a/scripts/stage-drivers.py
++++ b/scripts/stage-drivers.py
+@@ -592,7 +592,7 @@
+             # Moorea-only manifest can never list it. Upgrade path: if a
+             # second parser-invisible package is staged, list its exact
+             # path here too -- do not generalize to "ignore non-QCOM".
+-            if rel == "tas256X_win/tas256X_win.inf":
++            if rel in ("tas256X_win/tas256X_win.inf", "fingertips556a/FingerTipS556A.inf"):
+                 ignored.append(rel)
+             else:
+                 bad.append(f"EXTRA {rel}")
