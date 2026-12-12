@@ -15,8 +15,11 @@ def crc(b):
     return zlib.crc32(b) & 0xFFFFFFFF
 
 def entry(typ, uniq, first, last, name):
+    enc = name.encode("utf-16-le")
+    if len(enc) > 72 or "\0" in name:
+        raise ValueError(f"GPT entry name too long (>36 UTF-16 code units) or contains NUL: {name!r}")
     e = struct.pack("<16s16sQQQ", typ.bytes_le, uniq.bytes_le, first, last, 0)
-    return e + name.encode("utf-16-le")[:72].ljust(72, b"\0")
+    return e + enc.ljust(72, b"\0")
 
 def header(my_lba, alt_lba, ent_lba, disk_guid, ent_crc, total):
     h = struct.pack("<8sIIIIQQQQ16sQIII", b"EFI PART", 0x00010000, 92, 0, 0,
@@ -31,8 +34,8 @@ def main():
     ap.add_argument("--size-mib", type=int, required=True)
     ap.add_argument("--esp-mib", type=int, default=512)
     a = ap.parse_args()
-    if a.esp_mib < 0:
-        raise SystemExit(f"esp-mib must be >= 0: {a.esp_mib}")
+    if a.esp_mib < 1:
+        raise SystemExit(f"esp-mib must be >= 1: {a.esp_mib}")
     if a.size_mib < 0:
         raise SystemExit(f"image too small: {a.size_mib} MiB")
     total = a.size_mib * 1024 * 1024 // SECTOR

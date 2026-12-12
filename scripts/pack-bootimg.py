@@ -80,6 +80,31 @@ def main():
     else:
         fd_src = ROOT / "out" / "SILICIUM_UEFI-windows8.fd"  # named in missing list below
 
+    # Refuse --out aliasing any input file (FUZZFIX5 pattern: resolved path
+    # catches ./../symlink aliases, dev+inode catches hardlinks).
+    out_resolved = args.out if args.out.is_absolute() else (Path.cwd() / args.out)
+    try:
+        out_canon = out_resolved.resolve()
+    except (OSError, RuntimeError):
+        out_canon = out_resolved
+    for inp in (fd_src, toml_src, dtb_src, ramdisk_src, mkbootimg_src,
+                bootshim_prebuilt):
+        try:
+            same = inp.resolve() == out_canon
+        except (OSError, RuntimeError):
+            same = False
+        if not same:
+            try:
+                si = inp.stat()
+                so = out_resolved.stat()
+                same = (si.st_dev, si.st_ino) == (so.st_dev, so.st_ino)
+            except OSError:
+                same = False
+        if same:
+            print(f"ERROR: --out is the same file as input {inp}: {out_resolved}; "
+                  f"refusing to overwrite input", file=sys.stderr)
+            sys.exit(1)
+
     work = args.work_dir.resolve()
     scratch_root = (ROOT / "tmp").resolve()
     if not str(work).startswith(str(scratch_root) + "/") and work != scratch_root:
@@ -144,22 +169,30 @@ def main():
               f"kernel_compression={kernel_compression} append_dtb={append_dtb} in {toml_src}",
               file=sys.stderr)
         sys.exit(2)
-    print(f"FD chosen: {fd_src} sha256={sha256(fd_src)} size={fd_src.stat().st_size}")
+    if fd_src.stat().st_size != fd_size:
+        print(f"ERROR: FD size {fd_src.stat().st_size} != toml uefi_fd.size {fd_size}: {fd_src}",
+              file=sys.stderr)
+        sys.exit(1)
+    try:
+        fd_sha = sha256(fd_src)
+    except OSError as e:
+        print(f"ERROR: cannot read FD {fd_src}: {e}", file=sys.stderr)
+        sys.exit(1)
+    print(f"FD chosen: {fd_src} sha256={fd_sha} size={fd_src.stat().st_size}")
     print(f"model: {model} (a71.toml status.model_count={model_count}, "
           f"build_uefi.py -m default 0) toml_sha256={sha256(toml_copy)}")
     print(f"toml params: uefi_fd.base={fd_base:#x} uefi_fd.size={fd_size:#x} "
           f"header_version={header_version} kernel_compression={kernel_compression} "
           f"append_dtb={append_dtb} requires_kernel_header={requires_khdr}")
 
-    if fd_src.stat().st_size != fd_size:
-        print(f"ERROR: FD size {fd_src.stat().st_size} != toml uefi_fd.size {fd_size}: {fd_src}",
-              file=sys.stderr)
-        sys.exit(1)
-
     # --- BootShim.bin: copy prebuilt, else build from tmp copy per audit ---
     if bootshim_prebuilt.is_file():
         bootshim_copy = inputs / "BootShim.bin"
-        shutil.copyfile(bootshim_prebuilt, bootshim_copy)
+        try:
+            shutil.copyfile(bootshim_prebuilt, bootshim_copy)
+        except OSError as e:
+            print(f"ERROR: cannot copy BootShim.bin {bootshim_prebuilt}: {e}", file=sys.stderr)
+            sys.exit(1)
         print(f"BootShim.bin: prebuilt {bootshim_prebuilt} "
               f"sha256={sha256(bootshim_copy)} size={bootshim_copy.stat().st_size}")
     else:
@@ -201,22 +234,30 @@ def main():
     dtb_copy = inputs / "a71.dtb"
     ramdisk_copy = inputs / "ramdisk"
     mkbootimg_copy = inputs / "mkbootimg.py"
-    shutil.copyfile(dtb_src, dtb_copy)
-    shutil.copyfile(ramdisk_src, ramdisk_copy)
-    shutil.copyfile(mkbootimg_src, mkbootimg_copy)
+    try:
+        shutil.copyfile(dtb_src, dtb_copy)
+        shutil.copyfile(ramdisk_src, ramdisk_copy)
+        shutil.copyfile(mkbootimg_src, mkbootimg_copy)
+    except OSError as e:
+        print(f"ERROR: cannot copy pack inputs (dtb/ramdisk/mkbootimg) from {mu}: {e}", file=sys.stderr)
+        sys.exit(1)
     print(f"DTB: {dtb_src} sha256={sha256(dtb_copy)} size={dtb_copy.stat().st_size}")
     print(f"ramdisk: {ramdisk_src} sha256={sha256(ramdisk_copy)} size={ramdisk_copy.stat().st_size}")
     print(f"mkbootimg.py: {mkbootimg_src} sha256={sha256(mkbootimg_copy)}")
 
     # --- Steps per audit: concat -> gzip(mtime=0) -> +DTB -> mkbootimg v1 ---
     combined = work / "SILICIUM_UEFI.fd-bootshim"
-    combined.write_bytes(bootshim_copy.read_bytes() + fd_src.read_bytes())
     gz = work / "SILICIUM_UEFI.fd-bootshim.gz"
-    with gz.open("wb") as raw, gzip.GzipFile(filename="", mode="wb", compresslevel=9,
-                                              mtime=0, fileobj=raw) as g:
-        g.write(combined.read_bytes())
     kernel = work / "a71-kernel"
-    kernel.write_bytes(gz.read_bytes() + dtb_copy.read_bytes())
+    try:
+        combined.write_bytes(bootshim_copy.read_bytes() + fd_src.read_bytes())
+        with gz.open("wb") as raw, gzip.GzipFile(filename="", mode="wb", compresslevel=9,
+                                                  mtime=0, fileobj=raw) as g:
+            g.write(combined.read_bytes())
+        kernel.write_bytes(gz.read_bytes() + dtb_copy.read_bytes())
+    except OSError as e:
+        print(f"ERROR: cannot build kernel blob in {work}: {e}", file=sys.stderr)
+        sys.exit(1)
     print(f"combined={combined.stat().st_size} gzip={gz.stat().st_size} (mtime=0) "
           f"kernel(gzip+dtb)={kernel.stat().st_size}")
 

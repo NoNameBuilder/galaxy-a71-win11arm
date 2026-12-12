@@ -18,15 +18,23 @@ Rules (priority order):
      never match) + first large-int token after it on same line.
 Large-int: pure digit/comma token (optional letter suffix kept in raw
 token) with value >= 1000. Labelled Block Count accepts any value.
+Strict token edges (adjacent, no space): a token touching `-`/`+`, a
+decimal point, or a non-ASCII alnum is skipped, so `-16384`, `+16384`,
+`16384.0` never GO; digit runs over 20 digits are skipped (PIT counts
+are u32-sized; fail-closed). Scan bounded: first 100k lines, 16-line
+forward/backward windows, so repeated-BOOT hostile files end rc2 fast.
 Success prints raw token, parsed int, boot line verbatim.
 Absent/unreadable: `BOOT-SIZE-NOT-FOUND`, exit 2. Binary junk safe.
 Exit: 0 found, 2 not found.
 """
 import re
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 LARGE = 1000  # ponytail: skips ids/block-size 512; labelled counts bypass
+MAX_DIGITS = 20  # ponytail: PIT counts are u32; >20 digits = lie, fail-closed rc2
+MAX_LINES = 100000  # ponytail: real dumps are tens of entries; cap keeps hostile files fast, overflow lines fail-closed
 TOKEN_RE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_,]*")
 NAME_RE = re.compile(r"(?i)\b(?:partition\s+)?name\s*:\s*([A-Za-z0-9_\-]+)")
 ENTRY_RE = re.compile(r"(?i)^[\s\-]*entry\s*#\d+\b")  # upstream: --- Entry #N ---
@@ -36,34 +44,57 @@ OTHER_PARTS = {"recovery", "system", "userdata", "bootloader"}
 
 
 def token_value(tok):
-    m = re.match(r"^(\d[\d,]*)([A-Za-z]*)$", tok)
+    if not tok or not "0" <= tok[0] <= "9":
+        return None
+    m = re.match(r"^([0-9][0-9,]*)([A-Za-z]*)$", tok)
     if not m:
         return None
-    try:
-        return int(m.group(1).replace(",", ""))
-    except ValueError:
+    digits = m.group(1).replace(",", "")
+    if len(digits) > MAX_DIGITS:
         return None
+    return int(digits)
 
 
+def _bad_edge(text, m):
+    """True if token at m touches a sign/decimal/non-ASCII-alnum edge,
+    e.g. `-16384`, `16384.0`, `16384<fullwidth-digit>` (tokenizer splits)."""
+    s, e = m.start(), m.end()
+    if s > 0 and (text[s - 1] in "-+." or text[s - 1].isalnum()):
+        return True
+    if e < len(text):
+        c = text[e]
+        if c in "-+" or c.isalnum():
+            return True
+        if c == "." and e + 1 < len(text) and text[e + 1].isdigit():
+            return True
+    return False
+
+
+@lru_cache(maxsize=8192)
 def first_large_int(text, start=0):
     """(raw_token, int) of first token at/after start with value>=LARGE."""
     for m in TOKEN_RE.finditer(text, start):
         v = token_value(m.group(0))
-        if v is not None and v >= LARGE:
+        if v is not None and v >= LARGE and not _bad_edge(text, m):
             return m.group(0), v
     return None
 
 
+@lru_cache(maxsize=8192)
 def labelled_int(line):
     """Int from a labelled count/size line, else None. For
     'Partition Block Size/Count: <bs> / <bc>' return the 2nd int."""
     if re.search(r"(?i)\bobsolete\b", line):
         return None  # upstream File Size/Offset (Obsolete) is not size
     if SIZE_COUNT_RE.search(line):
-        ints = [t.group(0) for t in TOKEN_RE.finditer(line.split(":", 1)[-1])
-                if token_value(t.group(0)) is not None]
-        if len(ints) >= 2:
-            return ints[1], int(ints[1].replace(",", ""))
+        tail = line.split(":", 1)[-1]
+        vals = []
+        for m in TOKEN_RE.finditer(tail):
+            v = token_value(m.group(0))
+            if v is not None and not _bad_edge(tail, m):
+                vals.append((m.group(0), v))
+        if len(vals) >= 2:
+            return vals[1]
         return None
     if re.search(r"(?i)\bblock\s*size\b", line):
         return None  # block size (e.g. 512) is not partition size
@@ -72,7 +103,7 @@ def labelled_int(line):
         tail = line.split(":", 1)[-1] if ":" in line else line
         for m in TOKEN_RE.finditer(tail):
             v = token_value(m.group(0))
-            if v is not None:
+            if v is not None and not _bad_edge(tail, m):
                 return m.group(0), v
     return None
 
@@ -96,9 +127,9 @@ def forward_size(lines, idx, limit=16):
     return None
 
 
-def backward_labelled(lines, idx):
+def backward_labelled(lines, idx, limit=16):
     """Last-resort: labelled count since last Entry # before idx."""
-    for j in range(idx - 1, -1, -1):
+    for j in range(idx - 1, max(-1, idx - 1 - limit), -1):
         if ENTRY_RE.match(lines[j]):
             break
         lab = labelled_int(lines[j])
@@ -108,7 +139,7 @@ def backward_labelled(lines, idx):
 
 
 def find_boot(text):
-    lines = text.splitlines()
+    lines = text.splitlines()[:MAX_LINES]
     # Pass 1: exact name-field match (BOOT_0/BOOTLOADER excluded).
     for i, line in enumerate(lines):
         m = NAME_RE.search(line)
@@ -126,8 +157,7 @@ def find_boot(text):
     # Pass 2: standalone `boot` token, int after it on same line;
     # bare `boot` line may use next labelled/large line (not other part).
     for i, line in enumerate(lines):
-        toks = list(TOKEN_RE.finditer(line))
-        pos = next((t.end() for t in toks
+        pos = next((t.end() for t in TOKEN_RE.finditer(line)
                     if t.group(0).casefold() == "boot"), None)
         if pos is None:
             continue

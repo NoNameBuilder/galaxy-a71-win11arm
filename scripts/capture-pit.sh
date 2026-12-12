@@ -16,13 +16,22 @@
 # Overwrite behaviour: ALWAYS writes a fresh capture (no refuse-on-
 # existing), so a same-session dump replaces the stale 389B junk dump at
 # the default path. Prints both old_size and new_size every run.
+# Capture goes to a temp file in the out dir, capped at 1048576 bytes,
+# then installed. A failed heimdall (rc!=0) whose temp nevertheless
+# parses as a PIT is NOT installed (previous dump preserved/absent):
+# that dump was never validated in this session, yet a later session
+# would trust it as same-session. Unparseable/empty failure output is
+# installed as before, for diagnosis. Invalid OUT (empty, trailing
+# slash, existing non-regular, read-only, overlong basename) and empty
+# IMG refuse rc1 before heimdall runs.
 #
-# Exit: 0 PIT-GO; 2 PIT-STOP rc2 (parser); 3 PIT-STOP-TOO-SMALL (or
-# img missing); 4 PIT-STOP-HEIMDALL rc=<n> (heimdall missing/rc!=0/
-# no output — dump file still written for diagnosis).
+# Exit: 0 PIT-GO; 1 REFUSE (CLI/collision/invalid out); 2 PIT-STOP rc2
+# (parser); 3 PIT-STOP-TOO-SMALL (or img missing); 4 PIT-STOP-HEIMDALL
+# rc=<n> (heimdall missing/rc!=0/no output/over-cap — dump file still
+# written for diagnosis unless it parses or exceeds the cap).
 set -u
 
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+ROOT="$({ cd "$(dirname "$0")/.." && pwd; } 2>/dev/null)"
 OUT="$ROOT/tmp/phase-flash-pit.txt"
 IMG="$ROOT/out/Mu-a71-boot-bisect.img"
 
@@ -39,6 +48,11 @@ while [ $# -gt 0 ]; do
     *) echo "REFUSE: unexpected argument $1" >&2; usage; exit 1 ;;
   esac
 done
+
+if [ -z "$OUT" ] || [ -z "$IMG" ]; then
+  echo "REFUSE rc1: --out and --img must be non-empty (out=$OUT img=$IMG)" >&2
+  exit 1
+fi
 
 # Refuse --out == --img before any write: the redirect below truncates OUT,
 # so a same-file IMG (same path, alias, symlink, or hardlink) would be
@@ -61,29 +75,105 @@ if [ "$SAME_FILE" -eq 1 ]; then
   exit 1
 fi
 
+# Refuse OUT forms a bare redirect would mishandle (bash dump, hang, or
+# truncation): trailing slash, existing non-regular (dir/fifo/device incl.
+# /dev/null and symlinks to them), symlink loop / broken symlink whose
+# target parent is missing, basename >255 chars, existing read-only file.
+case "$OUT" in
+  */) echo "REFUSE rc1: --out has a trailing slash (out=$OUT)" >&2; exit 1 ;;
+esac
+if [ -e "$OUT" ] && [ ! -f "$OUT" ]; then
+  echo "REFUSE rc1: --out exists and is not a regular file (out=$OUT)" >&2
+  exit 1
+fi
+if [ -L "$OUT" ] && [ ! -e "$OUT" ]; then
+  _tgt="$(readlink -- "$OUT" 2>/dev/null || true)"
+  case "$_tgt" in
+    /*) _tpath="$_tgt" ;;
+    *) _tpath="$(dirname -- "$OUT")/$_tgt" ;;
+  esac
+  if [ -e "$_tpath" ] || [ -L "$_tpath" ]; then
+    echo "REFUSE rc1: --out is a symbolic link loop or chain to a missing target (out=$OUT)" >&2
+    exit 1
+  fi
+  if [ ! -d "$(dirname -- "$_tpath")" ]; then
+    echo "REFUSE rc1: --out symbolic link target parent does not exist (out=$OUT)" >&2
+    exit 1
+  fi
+fi
+_out_base="${OUT##*/}"
+if [ "${#_out_base}" -gt 255 ]; then
+  echo "REFUSE rc1: --out basename exceeds 255 chars (out=$OUT)" >&2
+  exit 1
+fi
+if [ -f "$OUT" ] && [ ! -w "$OUT" ]; then
+  echo "REFUSE rc1: --out exists and is not writable (out=$OUT)" >&2
+  exit 1
+fi
+
 OLD_SIZE=0
 if [ -f "$OUT" ]; then
   OLD_SIZE="$(stat -c%s -- "$OUT" 2>/dev/null || echo 0)"
 fi
 
 OUT_DIR="$(dirname -- "$OUT")"
-if ! mkdir -p -- "$OUT_DIR"; then
+if ! mkdir -p -- "$OUT_DIR" 2>/dev/null; then
   echo "PIT-STOP-HEIMDALL rc=1 out=$OUT old_size=$OLD_SIZE new_size=0 (cannot create out dir: $OUT_DIR)"
   exit 4
 fi
 
-# Fresh capture: stdout+stderr to OUT (redirect creates/truncates the
-# dump even when heimdall is missing or fails, for diagnosis).
-heimdall print-pit >"$OUT" 2>&1
-HEIM_RC=$?
-NEW_SIZE=0
-if [ -f "$OUT" ]; then
-  NEW_SIZE="$(stat -c%s -- "$OUT" 2>/dev/null || echo 0)"
+# Fresh capture to a temp file in OUT_DIR, capped at 1048576 bytes (+1
+# sentinel byte from head), then installed. See header: a failed
+# heimdall whose temp parses is not installed; unparseable/empty
+# failure output is installed for diagnosis as before.
+TMP_OUT=""
+if command -v mktemp >/dev/null 2>&1; then
+  TMP_OUT="$(mktemp -- "$OUT_DIR/.capture-pit.XXXXXX" 2>/dev/null)" || {
+    echo "PIT-STOP-HEIMDALL rc=1 out=$OUT old_size=$OLD_SIZE new_size=0 (cannot create temp capture in: $OUT_DIR)"
+    exit 4
+  }
+else
+  TMP_OUT="$OUT_DIR/.capture-pit.$$"
+  printf '' 2>/dev/null >"$TMP_OUT" || {
+    echo "PIT-STOP-HEIMDALL rc=1 out=$OUT old_size=$OLD_SIZE new_size=0 (cannot create temp capture in: $OUT_DIR)"
+    exit 4
+  }
 fi
+trap 'rm -f -- "$TMP_OUT" 2>/dev/null' EXIT
+heimdall print-pit 2>&1 | head -c 1048577 >"$TMP_OUT"
+HEIM_RC=${PIPESTATUS[0]}
+NEW_SIZE="$(stat -c%s -- "$TMP_OUT" 2>/dev/null || echo 0)"
 echo "pit_capture out=$OUT old_size=$OLD_SIZE new_size=$NEW_SIZE heimdall_rc=$HEIM_RC"
 
+install_tmp() {
+  CAP_TMP="$TMP_OUT" CAP_OUT="$OUT" python3 -c 'import os,shutil,sys
+try:
+    shutil.copyfile(os.environ["CAP_TMP"], os.environ["CAP_OUT"])
+except Exception:
+    sys.exit(1)' 2>/dev/null
+}
+
+if [ "$NEW_SIZE" -gt 1048576 ]; then
+  echo "PIT-STOP-HEIMDALL rc=$HEIM_RC out=$OUT old_size=$OLD_SIZE new_size=$NEW_SIZE (capture exceeds 1048576-byte cap; not installed)"
+  exit 4
+fi
 if [ "$HEIM_RC" -ne 0 ] || [ "$NEW_SIZE" -eq 0 ]; then
+  if [ "$HEIM_RC" -ne 0 ] && [ "$NEW_SIZE" -gt 0 ]; then
+    python3 "$ROOT/scripts/pit-parse.py" "$TMP_OUT" >/dev/null 2>&1
+    if [ "$?" -eq 0 ]; then
+      echo "PIT-STOP-HEIMDALL rc=$HEIM_RC out=$OUT old_size=$OLD_SIZE new_size=$NEW_SIZE (failed capture parses as PIT; not installed)"
+      exit 4
+    fi
+  fi
+  if ! install_tmp; then
+    echo "PIT-STOP-HEIMDALL rc=1 out=$OUT old_size=$OLD_SIZE new_size=$NEW_SIZE (cannot install capture)"
+    exit 4
+  fi
   echo "PIT-STOP-HEIMDALL rc=$HEIM_RC out=$OUT old_size=$OLD_SIZE new_size=$NEW_SIZE"
+  exit 4
+fi
+if ! install_tmp; then
+  echo "PIT-STOP-HEIMDALL rc=1 out=$OUT old_size=$OLD_SIZE new_size=$NEW_SIZE (cannot install capture)"
   exit 4
 fi
 
