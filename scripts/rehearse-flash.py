@@ -8,6 +8,8 @@ Exit: 0 REHEARSAL-PASS, 1 REHEARSAL-FAIL / REFUSE (clean, no traceback).
 """
 import argparse
 import os
+import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -21,7 +23,7 @@ BOOT_COUNT = "16384"  # appears once, in stub canned PIT; seed flips it there
 BOOT_BYTES = "67108864"  # 16384 * 4096 per pit-parse contract
 
 STUB = r"""#!/usr/bin/env bash
-LOG="__LOG__"
+LOG=__LOG__
 kind=other
 case "${1:-}" in
   print-pit) kind=print-pit ;;
@@ -88,6 +90,16 @@ def delta(a, b):
     return {k: b[k] - a[k] for k in a}
 
 
+def _bad_link(p):
+    # Symlink/hardlink at a write target: following it writes outside workdir.
+    if p.is_symlink():
+        return True
+    try:
+        return p.is_file() and p.stat().st_nlink > 1
+    except OSError:
+        return False
+
+
 def run(cmd, env, leg):
     prefix = ["nice", "-n", "10"] if shutil.which("nice") else []
     try:
@@ -109,26 +121,35 @@ def main():
     ap.add_argument("--workdir", required=True)
     args = ap.parse_args()
 
-    workdir = Path(args.workdir).resolve()
-    if workdir == TMP.resolve() or TMP.resolve() not in workdir.parents:
+    img_arg = args.img
+    try:
+        workdir = Path(args.workdir).resolve()
+        tmp_r = TMP.resolve()
+        img = Path(img_arg)
+        img_ok = img.is_file()
+    except (OSError, ValueError, RuntimeError) as e:
+        print(f"REFUSE rc1: {e}")
+        return 1
+    if workdir == tmp_r or tmp_r not in workdir.parents:
         print(f"REFUSE rc1: workdir must be under project tmp/ ({TMP}): {args.workdir}")
         return 1
-    img_arg = args.img
-    img = Path(img_arg)
-    if not img.is_file():
+    if not img_ok:
         print(f"REFUSE rc1: image not found: {img_arg}")
         return 1
 
     try:
         workdir.mkdir(parents=True, exist_ok=True)
         bindir = workdir / "bin"
-        bindir.mkdir(parents=True, exist_ok=True)
         stub = bindir / "heimdall"
         stublog = workdir / "stub.log"
+        if _bad_link(bindir) or _bad_link(stub) or _bad_link(stublog):
+            print(f"REFUSE rc1: workdir symlink/hardlink escape refused: {bindir.parent}")
+            return 1
+        bindir.mkdir(parents=True, exist_ok=True)
         # Build stub only if absent: a pre-seeded stub copy in workdir is
         # reused verbatim (harness seed mechanism); fresh workdir gets this.
         if not stub.exists():
-            stub.write_text(STUB.replace("__LOG__", str(stublog))
+            stub.write_text(STUB.replace("__LOG__", shlex.quote(str(stublog)))
                             .replace("__COUNT__", BOOT_COUNT))
             stub.chmod(0o755)
             stublog.write_text("")
@@ -148,13 +169,18 @@ def main():
 
         # Leg 2: capture-pit via stub print-pit.
         pit = workdir / "pit.txt"
+        if _bad_link(pit):
+            print(f"REFUSE rc1: pit.txt symlink/hardlink escape refused: {pit}")
+            return 1
         before = counts(stublog)
         rc, out = run(["bash", str(CAPTURE), "--out", str(pit),
                        "--img", img_arg], env, 2)
         d = delta(before, counts(stublog))
         print(f"leg2 capture rc={rc} delta={d}")
         print(out.rstrip())
-        if rc != 0 or "PIT-GO" not in out or f"BOOT_bytes={BOOT_BYTES}" not in out:
+        if (rc != 0
+                or not re.search(rf"(?m)^BOOT_bytes=parsed_int\*4096={BOOT_BYTES}$", out)
+                or not re.search(rf"(?m)^PIT-GO BOOT_bytes={BOOT_BYTES} img=\d+$", out)):
             return fail(2, rc, out, f"want rc0 PIT-GO BOOT_bytes={BOOT_BYTES}")
         if d["print-pit"] != 1 or d["flash"] != 0:
             return fail(2, rc, out, f"want print-pit delta1 flash0, got {d}")
@@ -176,6 +202,9 @@ def main():
 
         # Leg 4: junk PIT (389B text) -> flash dry-run rc2.
         junk = workdir / "junk-pit.txt"
+        if _bad_link(junk):
+            print(f"REFUSE rc1: junk-pit.txt symlink/hardlink escape refused: {junk}")
+            return 1
         base = ("Heimdall v2.2.2\nERROR: Protocol initialisation failed!\n"
                 "ERROR: Failed to detect compatible device.\n")
         junk.write_text(base + "." * (389 - len(base)))
@@ -191,8 +220,11 @@ def main():
 
         # Leg 5: flipped-byte copy, basename not in known table -> rc1.
         flipdir = workdir / "flipped"
-        flipdir.mkdir(parents=True, exist_ok=True)
         copy = flipdir / (img.stem + "-flipped" + (img.suffix or ".img"))
+        if _bad_link(flipdir) or _bad_link(copy):
+            print(f"REFUSE rc1: flipped symlink/hardlink escape refused: {flipdir}")
+            return 1
+        flipdir.mkdir(parents=True, exist_ok=True)
         data = bytearray(img.read_bytes())
         if data: data[0] ^= 0xFF
         copy.write_bytes(bytes(data))
@@ -213,7 +245,7 @@ def main():
               f"stub_detect={total['detect']} stub_flash={total['flash']} "
               f"stub_other={total['other']}")
         return 0
-    except OSError as e:
+    except (OSError, UnicodeError, ValueError, RuntimeError) as e:
         print(f"REFUSE rc1: {e}")
         return 1
 

@@ -19,7 +19,7 @@ chain, at 40 MiB cost. push-winpe-contents.py accepts any regular file.
 ISO floor: 524288001 B (MIN_ISO_BYTES in make-production-image.py /
 PRODIMG1-AUDIT.md: >524288000 B ISOHUNT class). Synthetic ISO is sparse.
 """
-import argparse, hashlib, importlib.util, struct, subprocess, sys, zlib
+import argparse, hashlib, importlib.util, os, struct, subprocess, sys, zlib
 from pathlib import Path
 
 PE_IMAGE_BYTES = 65536
@@ -61,7 +61,9 @@ def fail(msg, rc=1):
 def run(cmd):
     print(f"STEP{STEP} RUN " + " ".join(str(c) for c in cmd), flush=True)
     try:
-        r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, timeout=55)
+        r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, timeout=55,
+                           errors="backslashreplace",
+                           env={**os.environ, "PYTHONIOENCODING": "utf-8:backslashreplace"})
     except (OSError, subprocess.TimeoutExpired) as e:
         fail(f"cannot run {cmd[1] if len(cmd) > 1 else cmd}: {e}")
     for ln in (r.stdout + r.stderr).splitlines():
@@ -124,13 +126,20 @@ def main(argv=None):
     ap.add_argument("--workdir", default=str(SCRATCH / "run1"),
                     help="scratch workdir (default tmp/phase-rehearse1/run1)")
     a = ap.parse_args(argv)
-    workdir = Path(a.workdir).expanduser().resolve()
+    try:
+        workdir = Path(a.workdir).expanduser().resolve()
+    except Exception as e:
+        print(f"REHEARSAL-FAIL step0 rc=1 workdir refused: {a.workdir!r} ({e})")
+        return 1
     # Refusal BEFORE any creation: '/', ROOT/out/**, or outside scratch tree.
+    # Line-break chars in the resolved path would let a path print forge a
+    # col0 REHEARSAL-PASS line; refuse them (repr in the refuse line escapes).
+    bad_break = any(c in "\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029" for c in str(workdir))
     out_root = (ROOT / "out").resolve()
     try: inside = workdir.is_relative_to(SCRATCH)
     except AttributeError: inside = str(workdir).startswith(str(SCRATCH) + "/") or workdir == SCRATCH
-    if workdir == Path("/") or workdir == out_root or out_root in workdir.parents or not inside:
-        print(f"REHEARSAL-FAIL step0 rc=1 workdir refused: {workdir} "
+    if bad_break or workdir == Path("/") or workdir == out_root or out_root in workdir.parents or not inside:
+        print(f"REHEARSAL-FAIL step0 rc=1 workdir refused: {workdir!r} "
               f"(rule: must be under {SCRATCH}, never '/' or ROOT/out/)")
         return 1
     sentinels = {}
@@ -141,6 +150,14 @@ def main(argv=None):
         # STEP1: synthetic GPT via make-gpt.py subprocess. 1024MiB/128MiB ESP:
         # ESP [34,262177], Windows/userdata [262178,2097117].
         STEP = 1
+        if os.path.lexists(image):
+            _res = image.resolve()
+            if image.is_symlink() and not (str(_res).startswith(str(workdir) + "/") or _res == workdir):
+                fail(f"image symlink escapes workdir: {image!r}")
+            try: _nl = image.stat().st_nlink
+            except OSError: _nl = 1
+            if _nl > 1:
+                fail(f"image has {_nl} links (inode shared beyond this file): {image!r}")
         if image.exists():
             print(f"INFO image exists, not rebuilding: {image} (deploy step will judge it)")
         else:
@@ -158,6 +175,15 @@ def main(argv=None):
 
         # STEP2: deploy pe partition (shrink 1638332 sectors = 838825984 B).
         STEP = 2
+        _bak0 = Path(str(image) + ".bak-gpt")
+        if os.path.lexists(_bak0):
+            _bres = _bak0.resolve()
+            if _bak0.is_symlink() and not (str(_bres).startswith(str(workdir) + "/") or _bres == workdir):
+                fail(f"GPT backup symlink escapes workdir: {_bak0!r}")
+            try: _bnl = _bak0.stat().st_nlink
+            except OSError: _bnl = 1
+            if _bnl > 1:
+                fail(f"GPT backup has {_bnl} links (inode shared beyond this file): {_bak0!r}")
         run([sys.executable, SCRIPTS / "deploy-winpe-pe.py", image, "--execute"])
         bak = Path(str(image) + ".bak-gpt")
         if not bak.is_file() or bak.stat().st_size == 0:
@@ -188,7 +214,7 @@ def main(argv=None):
         parts = {e["name"].lower(): e for e in g["entries"] if e}
         canon = []
         for e in sorted((e for e in g["entries"] if e), key=lambda x: x["idx"]):
-            print(f"ENTRY idx={e['idx']} name={e['name']} first={e['first']} last={e['last']} "
+            print(f"ENTRY idx={e['idx']} name={e['name'].encode('unicode_escape', 'backslashreplace').decode('ascii', 'backslashreplace')} first={e['first']} last={e['last']} "
                   f"sectors={e['last'] - e['first'] + 1}")
             canon.append(f"{e['idx']}:{e['name']}:{e['first']}:{e['last']}")
         for name, (idx, first, last) in EXPECTED.items():

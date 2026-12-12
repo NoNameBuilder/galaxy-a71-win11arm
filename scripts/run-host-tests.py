@@ -11,8 +11,9 @@ Excluded (never run, always listed):
 
 Report rule: no report file by default (stdout only). --report PATH
 only on explicit request, and only under repo root (resolved); outside,
-empty, a directory, a .py file, an over-long component, or a parent
-chain blocked by a non-directory -> clean rc2 before any test runs.
+empty, a directory, a .py file, an over-long component, a parent
+chain blocked by a non-directory, a non-regular/unwritable target, or
+an unwritable/inaccessible parent -> clean rc2 before any test runs.
 Harness reports go in tmp/phase-runner1/.
 
 Exit: 0 iff FAIL+TIMEOUT==0 else 1. Runner-own errors: clean rc2,
@@ -24,6 +25,7 @@ Default unchanged: plain run = all non-EXCLUDED tests.
 """
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -102,6 +104,43 @@ def _validate_report(raw):
             raise ValueError(
                 f"--report parent is not a directory refused: {raw} "
                 f"(rule: explicit --report only, under repo root)")
+    # ponytail: shape/writability pre-run guard (FUZZFIX37): existing
+    # target must be a writable regular file, nearest existing ancestor
+    # a writable directory; symlink loops (stat ELOOP) refuse here,
+    # not after tests already ran.
+    try:
+        resolved.stat()  # follows links: ELOOP on symlink loop -> refuse
+    except FileNotFoundError:
+        pass  # absent/dangling: the write at the end creates it
+    except OSError as exc:
+        raise ValueError(
+            f"--report path inaccessible refused: {raw} "
+            f"(rule: explicit --report only, under repo root)") from exc
+    if resolved.exists() and not resolved.is_file():
+        raise ValueError(
+            f"--report path is not a regular file refused: {raw} "
+            f"(rule: explicit --report only, under repo root)")
+    if resolved.exists() and not os.access(resolved, os.W_OK):
+        raise ValueError(
+            f"--report path is not writable refused: {raw} "
+            f"(rule: explicit --report only, under repo root)")
+    anc = resolved.parent
+    while True:
+        try:
+            os.lstat(anc)
+            break
+        except FileNotFoundError:
+            if anc.parent == anc:
+                break
+            anc = anc.parent
+        except OSError as exc:
+            raise ValueError(
+                f"--report path inaccessible refused: {raw} "
+                f"(rule: explicit --report only, under repo root)") from exc
+    if not anc.is_dir() or not os.access(anc, os.W_OK | os.X_OK):
+        raise ValueError(
+            f"--report parent directory not writable refused: {raw} "
+            f"(rule: explicit --report only, under repo root)")
     return resolved
 
 

@@ -14,11 +14,13 @@ is the file's "Photo taken whole top to bottom" label). Criticals
 (a) Img flashed, (b) Exact last line + Any line with ASSERT, and
 (d) `MemoryBaseAddress=` line already exist as file labels.
 
-A field is filled iff its label is present and the captured value is
-non-empty, contains no ____ blank and no unresolved yes/no choice, and
-is not a placeholder token (see PLACEHOLDERS). ASSERT additionally
-accepts a bare "none"; MemoryBaseAddress=/Exception-at accept a bare
-"no". Outcome class is filled iff at least one §3 box is [x].
+A field is filled iff its label is present at its template position
+(line-start, or the template's mid-line separator for second slots)
+and the captured value is on the same line, non-empty, contains no
+____ blank and no unresolved yes/no choice, and is not a placeholder
+token (see PLACEHOLDERS). ASSERT additionally accepts a bare "none";
+MemoryBaseAddress=/Exception-at accept a bare "no". Outcome class is
+filled iff exactly one §3 A/B/C/D box is [x] (tick one, §3 heading).
 
 rc0 INTAKE-COMPLETE (all filled), rc1 INTAKE-INCOMPLETE (MISSING: list),
 rc2 INTAKE-ERROR (missing/unreadable/oversize file or bad usage). No traceback.
@@ -33,38 +35,48 @@ from stat import S_ISREG
 MAX_FILE_BYTES = 2 * 1024 * 1024
 MAX_LINE_CHARS = 1024
 
-PLACEHOLDERS = {"", "tbd", "todo", "t.b.d.", "—", "-", "____", "pending", "xxx"}
+PLACEHOLDERS = {"", "tbd", "todo", "t.b.d.", "t.b.d", "—", "-", "--", "–",
+                "____", "pending", "xxx", "xx", "xxxx", "x", "n/a", "na",
+                "n.a.", "n.a", "unknown", "not-checked", "unchecked", "y/n"}
+
+# ponytail: labels anchored at template positions (line-start, or the
+# template separator for second slots on a shared line); values same-line
+# ([ \t]* not \s*) so an EOL blank cannot capture the next line.
+_LS = r"^[ \t\ufeff]*-?[ \t]*"
+_MID_SLASH = r"(?:^[ \t\ufeff]*-?[ \t]*|/[ \t]+)"
+_MID_SEMI = r"(?:^[ \t\ufeff]*-?[ \t]*|;[ \t]*)"
+_MID_DASH = r"(?:^[ \t\ufeff]*-?[ \t]*|—[ \t]+)"
 
 # (name, regex, mode) — mode: plain | pair | assert | noyes | ticked
 FIELDS = [
-    ("Date/time", r"Date/time:\s*([^\n]+)", "plain"),
-    ("Img flashed (name)", r"Img flashed \(name \+ sha-prefix, ASSETS table\):\s*([^\n]+?)(?:\s*/\s*sha256 prefix:|\n|$)", "plain"),
-    ("sha256 prefix", r"sha256 prefix:\s*([^\n]+)", "plain"),
-    ("BOOT size from pit-parse", r"BOOT size from pit-parse:\s*([^\n(]+)", "plain"),
-    ("heimdall rc", r"heimdall rc:\s*([^\n(]+)", "plain"),
-    ("BOOT upload successful", r"`BOOT upload successful`:\s*([^\n)]+)", "plain"),
-    ("img size ≤ BOOT size checked", r"img size ≤ BOOT size checked:\s*([^\n—]+)", "plain"),
-    ("Exact first line", r"Exact first line:\s*([^\n]+)", "plain"),
-    ("Exact last line", r"Exact last line:\s*([^\n]+)", "plain"),
-    ("Any line with ASSERT", r"Any line with ASSERT:\s*([^\n]+)", "assert"),
-    ("MemoryBaseAddress= line", r"`MemoryBaseAddress=` line:\s*([^\n]+)", "noyes"),
-    ("Exception at line", r"`Exception at` line:\s*([^\n]+)", "noyes"),
-    ("Screen blank or frozen", r"Screen blank or frozen:\s*([^\n—]+)", "plain"),
-    ("blank lines before last line", r"blank lines before last line:\s*([^\n]+)", "plain"),
+    ("Date/time", _LS + r"Date/time:[ \t]*([^\n]+)", "plain"),
+    ("Img flashed (name)", _LS + r"Img flashed \(name \+ sha-prefix, ASSETS table\):[ \t]*([^\n]+?)(?:[ \t]*/[ \t]*sha256 prefix:)", "plain"),
+    ("sha256 prefix", _MID_SLASH + r"sha256 prefix:[ \t]*([^\n]+)", "plain"),
+    ("BOOT size from pit-parse", _LS + r"BOOT size from pit-parse:[ \t]*([^\n(]+)", "plain"),
+    ("heimdall rc", _LS + r"heimdall rc:[ \t]*([^\n(]+)", "plain"),
+    ("BOOT upload successful", _MID_SEMI + r"`BOOT upload successful`:[ \t]*([^\n)]+)", "plain"),
+    ("img size ≤ BOOT size checked", _LS + r"img size ≤ BOOT size checked:[ \t]*([^\n—]+)", "plain"),
+    ("Exact first line", _LS + r"Exact first line:[ \t]*([^\n]+)", "plain"),
+    ("Exact last line", _LS + r"Exact last line:[ \t]*([^\n]+)", "plain"),
+    ("Any line with ASSERT", _LS + r"Any line with ASSERT:[ \t]*([^\n]+)", "assert"),
+    ("MemoryBaseAddress= line", _LS + r"`MemoryBaseAddress=` line:[ \t]*([^\n]+)", "noyes"),
+    ("Exception at line", _LS + r"`Exception at` line:[ \t]*([^\n]+)", "noyes"),
+    ("Screen blank or frozen", _LS + r"Screen blank or frozen:[ \t]*([^\n—]+)", "plain"),
+    ("blank lines before last line", _MID_DASH + r"blank lines before last line:[ \t]*([^\n]+)", "plain"),
     ("Outcome class ticked (§3 A/B/C/D)", r"", "ticked"),
-    ("Photo taken whole top to bottom", r"Photo taken whole top to bottom:\s*([^\n—]+)", "plain"),
-    ("bottom line cut off", r"bottom line cut off:\s*([^\n]+)", "plain"),
-    ("Transcribed all visible lines", r"Transcribed all visible lines:\s*([^\n]+)", "plain"),
-    ("A2 pristine same-hang", r"A2 pristine same-hang:\s*([^\n—]+?) —.*?candidate ASSERT verbatim:\s*([^\n]+)", "pair"),
-    ("A1a seclog pass", r"A1a seclog pass:\s*([^\n—]+?) —.*?present:\s*([^\n]+)", "pair"),
-    ("A1b seclog same-hang", r"A1b seclog same-hang:\s*([^\n—]+?) —.*?verbatim \+ sec_log:\s*([^\n]+)", "pair"),
-    ("B1 memmaprev pass", r"B1 memmaprev pass:\s*([^\n—]+?) —.*?present:\s*([^\n]+)", "pair"),
-    ("B2 memmaprev same-hang", r"B2 memmaprev same-hang:\s*([^\n—]+?) —.*?candidate ASSERT verbatim:\s*([^\n]+)", "pair"),
-    ("R08-split next-step record", r"R08-split next-step.*?record:\s*([^\n]+)", "plain"),
-    ("R11-split next-step record", r"R11-split next-step.*?record:\s*([^\n]+)", "plain"),
-    ("R09-split next-step record", r"R09-split next-step.*?record:\s*([^\n]+)", "plain"),
-    ("DXE Heap line seen? [critical (c), no file label]", r"DXE Heap[^\n]*?:\s*([^\n]+)", "plain"),
-    ("Photo file ref [critical (e), no file label]", r"(?i)photo file(?: ref)?[^\n]*?:\s*([^\n]+)", "plain"),
+    ("Photo taken whole top to bottom", _LS + r"Photo taken whole top to bottom:[ \t]*([^\n—]+)", "plain"),
+    ("bottom line cut off", _MID_DASH + r"bottom line cut off:[ \t]*([^\n]+)", "plain"),
+    ("Transcribed all visible lines", _LS + r"Transcribed all visible lines:[ \t]*([^\n]+)", "plain"),
+    ("A2 pristine same-hang", _LS + r"A2 pristine same-hang:[ \t]*([^\n—]+?) —.*?candidate ASSERT verbatim:[ \t]*([^\n]+)", "pair"),
+    ("A1a seclog pass", _LS + r"A1a seclog pass:[ \t]*([^\n—]+?) —.*?present:[ \t]*([^\n]+)", "pair"),
+    ("A1b seclog same-hang", _LS + r"A1b seclog same-hang:[ \t]*([^\n—]+?) —.*?verbatim \+ sec_log:[ \t]*([^\n]+)", "pair"),
+    ("B1 memmaprev pass", _LS + r"B1 memmaprev pass:[ \t]*([^\n—]+?) —.*?present:[ \t]*([^\n]+)", "pair"),
+    ("B2 memmaprev same-hang", _LS + r"B2 memmaprev same-hang:[ \t]*([^\n—]+?) —.*?candidate ASSERT verbatim:[ \t]*([^\n]+)", "pair"),
+    ("R08-split next-step record", _LS + r"R08-split next-step.*?record:[ \t]*([^\n]+)", "plain"),
+    ("R11-split next-step record", _LS + r"R11-split next-step.*?record:[ \t]*([^\n]+)", "plain"),
+    ("R09-split next-step record", _LS + r"R09-split next-step.*?record:[ \t]*([^\n]+)", "plain"),
+    ("DXE Heap line seen? [critical (c), no file label]", r"DXE Heap[^\n]*?:[ \t]*([^\n]+)", "plain"),
+    ("Photo file ref [critical (e), no file label]", r"(?i)photo file(?: ref)?[^\n]*?:[ \t]*([^\n]+)", "plain"),
 ]
 
 # label-presence anchors for the outcome-critical coverage report
@@ -81,7 +93,9 @@ def is_filled(value):
     v = (value or "").strip().strip("`").strip()
     if not v or "____" in v or re.search(r"_{3,}", v):
         return False
-    if re.search(r"\byes/no\b", v, re.I):
+    if not re.search(r"[0-9A-Za-z]", v):
+        return False
+    if re.search(r"\byes(?:\s*/\s*|\s+or\s+)no\b", v, re.I):
         return False
     toks = [t.strip("`,;:.()") for t in v.lower().split()]
     toks = [t for t in toks if t]
@@ -90,10 +104,22 @@ def is_filled(value):
     return v.lower() not in PLACEHOLDERS
 
 
+def ticked_ok(text):
+    starts = [m.start() for m in re.finditer(
+        r"^(?:#{1,6}\s*\*{0,2}\s*3[.)]|\*\*§\s*3\*\*|§\s*3[.)])", text, re.M)]
+    if not starts:
+        return False
+    s = starts[0]
+    m4 = re.search(r"^(?:#{1,6}\s*\*{0,2}\s*4[.)]|\*\*§\s*4\*\*|§\s*4[.)])",
+                   text[s:], re.M)
+    section = text[s:s + m4.start()] if m4 else text[s:]
+    return len(re.findall(r"^- \[[xX]\]\s*\([A-D]\)", section, re.M)) == 1
+
+
 def field_filled(text, pat, mode):
     if mode == "ticked":
-        return bool(re.search(r"^- \[[xX]\]", text, re.M))
-    m = re.search(pat, text)
+        return ticked_ok(text)
+    m = re.search(pat, text, re.M)
     if not m:
         return False
     if mode == "plain":
@@ -155,6 +181,13 @@ def main(argv):
     if longest > MAX_LINE_CHARS:
         print(f"INTAKE-ERROR: line too long: {path} ({longest} chars > {MAX_LINE_CHARS})")
         return 2
+
+    # ponytail: first form block wins; a second ## 1 heading starts a
+    # duplicate copy — ignore everything from there on.
+    starts1 = [m.start() for m in re.finditer(
+        r"^(?:#{1,6}\s*\*{0,2}\s*1[.)]|\*\*§\s*1\*\*)", text, re.M)]
+    if len(starts1) > 1:
+        text = text[:starts1[1]]
 
     missing = [name for name, pat, mode in FIELDS if not field_filled(text, pat, mode)]
     cov = "; ".join(f"{name}={'label-present' if re.search(p, text) else 'label-absent'}"

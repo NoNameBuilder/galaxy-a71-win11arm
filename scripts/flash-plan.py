@@ -21,7 +21,7 @@ TABLE_FILE = ROOT / "scripts" / "flash-a71-boot.sh"
 TABLE_RE = re.compile(r'^\s*([A-Za-z0-9_.-]+\.img)\)\s*EXPECTED="([0-9a-f]{64})"\s*;;\s*$')
 TABLE_CASE_RE = re.compile(r'^\s*case\s+"\$BASE"\s+in\b')
 TABLE_ESAC_RE = re.compile(r'^\s*esac\b')
-TABLE_CAND_RE = re.compile(r'\.img\)\s*EXPECTED=')
+TABLE_CAND_RE = re.compile(r'(?i)\.img|expected')  # any .img/EXPECTED mention, any spacing/case: entry attempt
 MAX_IMG_BYTES = 8 * 1024 * 1024  # known imgs <=1564672B; >5x headroom — refuse huge/sparse before hashing
 WEB_HINT_BOOT_BYTES = 67108864  # 16384*4096, labelled WEB-EVIDENCE-NOT-DUMP everywhere used
 
@@ -31,8 +31,9 @@ def parse_table():
 
     Reads only the case "$BASE" in ... esac block. Non-comment lines in the
     block that name a .img) EXPECTED= entry but fail the strict anchored
-    form (bad sha length/case, missing quotes/;;, trailing junk) raise
-    ValueError (fail closed rc2) instead of being silently dropped.
+    form (bad sha length/case, missing quotes/;;, trailing junk, or any
+    spacing/case variant of the .img/EXPECTED tokens) raise ValueError
+    (fail closed rc2) instead of being silently dropped.
     """
     lines = TABLE_FILE.read_text(errors="strict").splitlines()
     start = next((i for i, ln in enumerate(lines) if TABLE_CASE_RE.match(ln)), None)
