@@ -40,6 +40,27 @@ while [ $# -gt 0 ]; do
   esac
 done
 
+# Refuse --out == --img before any write: the redirect below truncates OUT,
+# so a same-file IMG (same path, alias, symlink, or hardlink) would be
+# destroyed before the parser/size gate ever reads it.
+canon_same_file() {
+  realpath -m -- "$1" 2>/dev/null || readlink -f -- "$1" 2>/dev/null || printf '%s\n' "$1"
+}
+OUT_CANON="$(canon_same_file "$OUT")"
+IMG_CANON="$(canon_same_file "$IMG")"
+SAME_FILE=0
+if [ -n "$OUT_CANON" ] && [ "$OUT_CANON" = "$IMG_CANON" ]; then
+  SAME_FILE=1
+elif [ -e "$OUT" ] && [ -e "$IMG" ]; then
+  OUT_ID="$(stat -c '%d:%i' -- "$OUT" 2>/dev/null || true)"
+  IMG_ID="$(stat -c '%d:%i' -- "$IMG" 2>/dev/null || true)"
+  if [ -n "$OUT_ID" ] && [ "$OUT_ID" = "$IMG_ID" ]; then SAME_FILE=1; fi
+fi
+if [ "$SAME_FILE" -eq 1 ]; then
+  echo "REFUSE rc1: --out and --img are the same file (out=$OUT img=$IMG); refusing to overwrite image" >&2
+  exit 1
+fi
+
 OLD_SIZE=0
 if [ -f "$OUT" ]; then
   OLD_SIZE="$(stat -c%s -- "$OUT" 2>/dev/null || echo 0)"

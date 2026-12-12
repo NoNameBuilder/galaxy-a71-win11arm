@@ -33,6 +33,7 @@ DRAM-open tuple removed, kernel reserve deliberately not added (see
 RESERVED below).
 """
 import argparse
+import atexit
 import re
 import shutil
 import subprocess
@@ -701,7 +702,7 @@ def default_stock_dts(root):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("dsl", nargs="?", help="DSL path (default: <root>/acpi/a71.dsl)")
+    ap.add_argument("dsl", nargs="?", help="DSL or AML path (default: <root>/acpi/a71.dsl); .aml is disassembled via iasl -d then checked as DSL")
     ap.add_argument("--dts", action="append", metavar="PATH|DIR",
                     help="DTS/DTSI file or dir; repeatable (default: auto-located mainline + overlay r07)")
     ap.add_argument("--stock-dts", action="append", metavar="PATH|DIR|off",
@@ -727,8 +728,33 @@ def main(argv=None):
     if not dsl_path.exists():
         emit("FAIL", "input", f"dsl not found: {dsl_path}")
         return 1
-    dsl_text = dsl_path.read_text(errors="ignore")
-    print(f"INFO input dsl={dsl_path}")
+    compile_path = dsl_path
+    if dsl_path.suffix.lower() == ".aml":
+        iasl_bin = shutil.which("iasl")
+        if not iasl_bin:
+            emit("FAIL", "aml", "iasl not found on PATH; cannot disassemble .aml input (install acpica-tools)")
+            return 1
+        aml_td = tempfile.mkdtemp(prefix="check-acpi-aml-")
+        atexit.register(shutil.rmtree, aml_td, ignore_errors=True)
+        print(f"INFO input aml={dsl_path}")
+        try:
+            r = subprocess.run([iasl_bin, "-d", "-p", aml_td + "/out", str(dsl_path)],
+                               capture_output=True, text=True, timeout=60)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            emit("FAIL", "aml", f"iasl -d failed to run on {dsl_path}: {e}")
+            return 1
+        dis = Path(aml_td) / "out.dsl"
+        if r.returncode != 0 or not dis.exists():
+            out = ((r.stdout or "") + (r.stderr or "")).strip().splitlines()
+            tail = out[-1] if out else "no output"
+            emit("FAIL", "aml", f"iasl -d could not disassemble AML input rc={r.returncode}: {tail}")
+            return 1
+        dsl_text = dis.read_text(errors="ignore")
+        compile_path = dis
+        print(f"INFO input aml-disassembled={dis} bytes={len(dsl_text)}")
+    else:
+        dsl_text = dsl_path.read_text(errors="ignore")
+        print(f"INFO input dsl={dsl_path}")
 
     # DTS inputs
     dts_files = []
@@ -794,7 +820,7 @@ def main(argv=None):
         emit("FAIL", "iasl", "iasl not found on PATH; install acpica-tools (no result is trustworthy without it)")
     else:
         with tempfile.TemporaryDirectory() as td:
-            r = subprocess.run([iasl, "-vw", "6035", "-p", td + "/DSDT", str(dsl_path)],
+            r = subprocess.run([iasl, "-vw", "6035", "-p", td + "/DSDT", str(compile_path)],
                                capture_output=True, text=True, timeout=300)
             out = r.stdout + r.stderr
         m = re.search(r"Compilation successful\.?\s*(\d+) Errors?, (\d+) Warnings?, (\d+) Remarks?", out)
