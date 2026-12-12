@@ -524,6 +524,10 @@ Decision: `BOOT_bytes` unknown → STOP all — do not flash.
 `BOOT_bytes < 1564672` → STOP oversize class (`PIT-BOOT-OVERSIZE`) for 1564672 B images; smaller candidates GO* only iff `BOOT_bytes ≥ <img size>` (bisect 1517568 B, smallest Stage-1 candidate; pristine 1488896 B class-A only; boot10 1533952 B proven-fit class).
 `BOOT_bytes ≥ 1564672` → size-GO only (GO*).
 GO* alone never unlocks a branch; branch/photo gate still required — one flash, then stop and report.
+Web PIT (WEBPIT1/WEBPIT2): exact-device SM-A715F BOOT `16384` blocks (wrong-device SM-A716 excluded).
+`FACTOR-CONFLICT` (no pick): 16384×512=8388608 B vs 16384×4096=67108864 B — 512 B Samsung S-LK pit_format.h vs 4096 B DeviceType8 samloader-rs; heimdall/samsung docs state no factor.
+All listed thresholds (1488896/1517568/1533952/1542144/1564672) size-GO under BOTH factors — size-GO only, not flash-GO.
+Flash gate STOP pending same-session device print-pit: `heimdall print-pit > tmp/phase-flash-pit.txt` + pit-parse rc0 + stated F; web PIT is not a device dump.
 
 Send that file back. It is read-only: it changes nothing on the phone.
 
