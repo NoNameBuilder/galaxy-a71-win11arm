@@ -49,7 +49,7 @@ NOFLASH-ROWS: 6
 |---|---|
 | `BISECT-PROTOCOL.md` | PRESENT — Stages 0/1/1.5/2/3, classes A/B/C/D, sub-branches A1/A2, B1/B2, A1a/A1b, D-later/D-different, pit gate Stage 1 step 4 |
 | `acpi/HANGSYNTH4-AUDIT.md` | PRESENT — `TREE-LEAVES: 14` (DT-01..DT-14 unchanged), `LIVE-RESIDUALS-V4: 4` ranked (i) unmodelled photo text > (ii) EL3 CNTVCR freeze > (iii) live corruption > (iv) joint memmap interaction; §3 SEC 1-line vs DXE 47-line `Exception at` forms |
-| `PHOTO-INTAKE.md` | PRESENT (landed, 37 lines) — intake fields §1 img/sha/BOOT/heimdall/gate, §2 first/last/ASSERT/`MemoryBaseAddress=`/`Exception at`/blank-frozen, §3 classes A–D, §4 next-step lines; used as the intake-field source |
+| `PHOTO-INTAKE.md` | PRESENT (landed, 48 lines) — intake fields §1 img/sha/BOOT/heimdall/gate, §2 first/last/ASSERT/`MemoryBaseAddress=`/`Exception at`/blank-frozen, §3 classes A–D, §4 next-step lines; used as the intake-field source |
 | `PHOTOFORM-AUDIT.md` (sibling) | PRESENT — field→source mapping only; this spec keys off landed `PHOTO-INTAKE.md`, not off the sibling audit |
 | `ASSETS-AUDIT.md` | PRESENT — live img names/sha256/sizes, oversize flags > boot10 1533952 B class (§2 below) |
 | `SPLITSPEC-AUDIT.md` | PRESENT — B1-gated single-reverts V-R08only/V-R09only/V-R11only; §4 order: **revert R08 first** (only PRE-DxeCore-RED row of R08/R09/R11), flash V-R08only first |
@@ -139,6 +139,7 @@ tokens.
 | `out/Mu-a71-boot-r08rev.img` | 1564672 | `7518706f2aa0f37b9c621c200c73b690012f67a622a68dd500bfb5793f1868bb` | ⚠ oversize-flag (>1533952 B, fit NOT claimed); flash-gated-on-B1-photo; pit gate still required |
 | `out/Mu-a71-boot-r11rev.img` | 1564672 | `cacbb7ada8c5fc520590552e9ce1ca9a6bf5fc97223b200af189038e110aab4b` | ⚠ oversize-flag (>1533952 B, fit NOT claimed); flash-gated-on-B1-photo-sequence; pit gate still required |
 | `out/Mu-a71-boot-r09rev.img` | 1564672 | `10cd638f06e752286a80b03b6876df42b1b00ee26a00d0da84fec43b7699dd0d` | ⚠ oversize-flag (>1533952 B, fit NOT claimed); flash-gated-on-B1-photo-sequence; pit gate still required |
+| `out/Mu-a71-boot12-fd12.img` | 1564672 | `5b82dc2045243305b93114e22672c43c219dbe6ab7360e84c913698d8ae5db15` | ⚠ oversize-flag (>1533952 B, fit NOT claimed); Stage 3 late flash candidate, device-gated; pit gate still required |
 
 Oversize-flag imgs named verbatim from ASSETS §3: `Mu-a71-boot11.img`,
 `Mu-a71-boot12.img`, `Mu-a71-boot-memmaprev.img` at 1564672 B (+30720 B

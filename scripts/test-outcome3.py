@@ -1,85 +1,128 @@
 #!/usr/bin/env python3
-"""test-outcome3.py — stdlib harness for OUTCOME3 r11rev delta in OUTCOME-AUDIT.md.
+"""test-outcome3.py — stdlib harness for OUTCOME3-AUDIT.md.
 
-Mode: EDIT case — OUTCOME3 added dedicated R25 r11rev row (none existed).
-Asserts: r11rev img token, cacbb7ad sha prefix/full, single R25 row,
-DECISION-ROWS 27 count, B1-photo-sequence + SPLITSPEC order wording,
-oversize-flag gate style on R25 line, R11FD2 snapshot row, live img size.
---seed flips sha prefix cacbb7ad->0acbb7ad and DECISION-ROWS: 27->26
-in tmp copy (must FAIL rc1).
+Asserts OUTCOME3-AUDIT.md tokens (OUTCOME-CURRENT verdict, 67108864,
+BOOT-SIZE-NOT-FOUND, boot12-fd12 sha-short token 5b82dc20…ae5db15,
+full fd12 sha, DECISION-ROWS: 27, PRESENT (landed, 48 lines),
+SPEC-CURRENT) plus live checks: OUTCOME-AUDIT.md DECISION-ROWS == R01-R27
+sequential count == 27, AM 8 / NF 6, 37-lines absent, 67108864 absent
+(web-only, correctly absent), §2 boot12-fd12 row (1564672 + full sha +
+Stage 3 gate wording), PHOTO-INTAKE.md == 48 lines, FD12BUILD token.
+--seed: copies OUTCOME3-AUDIT.md to tmp/phase-outcome3/, flips
+OUTCOME-CURRENT -> OUTCOME-STALE in copy, validates copy -> FAIL rc1
+expected; production audit untouched; scratch self-cleaned every exit.
+Exit: 0 PASS, 1 FAIL, 2 BLOCKED.
 """
+import hashlib
+import pathlib
 import re
+import shutil
 import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-AUDIT = ROOT / "OUTCOME-AUDIT.md"
-IMG = ROOT / "out" / "Mu-a71-boot-r11rev.img"
-TMP = ROOT / "tmp" / "phase-outcome3"
-FULL_SHA = "cacbb7ada8c5fc520590552e9ce1ca9a6bf5fc97223b200af189038e110aab4b"
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SCRATCH = ROOT / "tmp" / "phase-outcome3"
+AUDIT_PATH = ROOT / "OUTCOME3-AUDIT.md"
+OUTCOME_PATH = ROOT / "OUTCOME-AUDIT.md"
+PHOTO_PATH = ROOT / "PHOTO-INTAKE.md"
+FD12BUILD_PATH = ROOT / "FD12BUILD-AUDIT.md"
+FD12_SHA = "5b82dc2045243305b93114e22672c43c219dbe6ab7360e84c913698d8ae5db15"
+FD12_SHORT = "5b82dc20…ae5db15"
 
-TOKENS = [
-    "out/Mu-a71-boot-r11rev.img",
-    "cacbb7ad",
-    FULL_SHA,
-    "cacbb7ad…0aab4b",
-    "(B1-split R11-only)",
-    "flash-gated-on-B1-photo-sequence",
-    "revert R08 first, then R11/R09",
-    "moves to V-R09only, then V-R11only",
-    "R08 only PRE-DxeCore-RED row of R08/R09/R11",
-    "1564672 B (>1533952 B, fit NOT claimed)",
-    "oversize-flag `out/Mu-a71-boot-r11rev.img`",
-    "R11FD2-AUDIT.md` (sibling) | PRESENT",
-    "001cf95b",
+AUDIT_TOKENS = [
+    "OUTCOME-CURRENT",
+    "67108864",
+    "BOOT-SIZE-NOT-FOUND",
+    FD12_SHORT,
+    "out/Mu-a71-boot12-fd12.img",
+    FD12_SHA,
     "DECISION-ROWS: 27",
-    "Delta 2026-12-12 (OUTCOME3)",
+    "PRESENT (landed, 48 lines)",
+    "SPEC-CURRENT",
+    "Stage 3 late flash candidate, device-gated; pit gate still required",
+    "tmp/phase-outcome3/",
+    "test-outcome3",
 ]
 
+fails = []
+passes = 0
 
-def check(text, label):
-    fails = []
 
-    def req(cond, msg):
-        print(f"{'ok  ' if cond else 'FAIL'}  {msg}")
-        if not cond:
-            fails.append(msg)
+def check(cond, label):
+    global passes
+    if cond:
+        passes += 1
+        print(f"PASS {label}")
+    else:
+        fails.append(label)
+        print(f"FAIL {label}")
 
-    for tok in TOKENS:
-        req(tok in text, f"{label}: token {tok[:70]!r} present")
-    req(len(re.findall(r"\| R25 \|", text)) == 1, f"{label}: R25 row single")
-    m = re.search(r"DECISION-ROWS: (\d+)", text)
-    req(m is not None and len(re.findall(r"\| R\d\d \|", text)) == int(m.group(1)) == 27,
-        f"{label}: DECISION-ROWS 27 == R-row count")
-    r25 = [ln for ln in text.splitlines() if ln.startswith("| R25 |")]
-    req(len(r25) == 1 and "cacbb7ad…0aab4b" in r25[0] and "oversize-flag" in r25[0]
-        and "1564672 B (>1533952 B, fit NOT claimed)" in r25[0],
-        f"{label}: R25 line sha-prefix + oversize gate")
-    req("r11rev.img` | ABSENT" not in text and "r11rev ABSENT" not in text
-        and "Mu-a71-boot-r11rev.img` — **ABSENT" not in text,
-        f"{label}: no stale r11rev ABSENT claim")
-    req(IMG.exists() and IMG.stat().st_size == 1564672,
-        f"{label}: live img size 1564672")
-    return fails
+
+def validate_audit(text, prefix=""):
+    for tok in AUDIT_TOKENS:
+        check(tok in text, f"{prefix}audit token: {tok[:60]}")
+
+
+def validate_live():
+    out = OUTCOME_PATH.read_text(errors="replace")
+    m = re.search(r"DECISION-ROWS: (\d+)", out)
+    rows = re.findall(r"\| (R\d\d) \|", out)
+    check(m is not None and int(m.group(1)) == 27, "live DECISION-ROWS: 27 token")
+    check(rows == [f"R{i:02d}" for i in range(1, 28)],
+          f"live R01-R27 intact sequential count {len(rows)}")
+    check(len(re.findall(r"\| AM\d \|", out)) == 8, "live AM rows == 8")
+    check(len(re.findall(r"\| NF\d \|", out)) == 6, "live NF rows == 6")
+    check("PRESENT (landed, 48 lines)" in out, "live OUTCOME §0 48-line token")
+    check("37 lines" not in out, "live OUTCOME stale 37-lines token absent")
+    check(FD12_SHORT in out, "live OUTCOME R27 sha-short token 5b82dc20…ae5db15")
+    sec2 = f"`out/Mu-a71-boot12-fd12.img` | 1564672 | `{FD12_SHA}`"
+    check(sec2 in out, "live OUTCOME §2 boot12-fd12 row sha+size")
+    check("Stage 3 late flash candidate, device-gated; pit gate still required" in out,
+          "live OUTCOME §2 boot12-fd12 gate wording")
+    check("67108864" not in out, "live OUTCOME 67108864 absent (web-only, correctly absent)")
+    pho = PHOTO_PATH.read_text(errors="replace")
+    check(len(pho.splitlines()) == 48, f"live PHOTO lines ==48 (got {len(pho.splitlines())})")
+    fd12 = FD12BUILD_PATH.read_text(errors="replace")
+    check(FD12_SHA in fd12 and "1564672" in fd12,
+          "live FD12BUILD boot12-fd12 sha+1564672 token present")
+
+
+def cleanup():
+    if SCRATCH.exists():
+        shutil.rmtree(SCRATCH)
 
 
 def main():
-    text = AUDIT.read_text()
-    if "--seed" in sys.argv:
-        TMP.mkdir(parents=True, exist_ok=True)
-        seed = TMP / "seed-OUTCOME-AUDIT.md"
-        seed.write_text(text.replace("cacbb7ad", "0acbb7ad")
-                        .replace("DECISION-ROWS: 27", "DECISION-ROWS: 26"))
-        print(f"seed: flipped cacbb7ad->0acbb7ad + DECISION-ROWS: 27->26 in {seed}")
-        fails = check(seed.read_text(), "seed")
-        if fails:
-            print(f"RESULT FAIL (seed expected): {len(fails)} checks failed")
-            return 1
-        print("RESULT PASS (seed UNEXPECTED)")
-        return 0
-    fails = check(text, "audit")
-    print("RESULT PASS" if not fails else f"RESULT FAIL: {len(fails)} checks failed")
-    return 1 if fails else 0
+    seed = "--seed" in sys.argv[1:]
+    needed = [AUDIT_PATH, OUTCOME_PATH, PHOTO_PATH, FD12BUILD_PATH]
+    if not all(p.exists() for p in needed):
+        print(f"BLOCKED missing inputs: {[str(p) for p in needed if not p.exists()]}")
+        return 2
+    try:
+        audit_text = AUDIT_PATH.read_text(errors="replace")
+        if seed:
+            if "OUTCOME-CURRENT" not in audit_text:
+                print("FAIL seed token OUTCOME-CURRENT not in OUTCOME3-AUDIT")
+                return 1
+            before = hashlib.sha256(AUDIT_PATH.read_bytes()).hexdigest()
+            SCRATCH.mkdir(parents=True, exist_ok=True)
+            copy_path = SCRATCH / "OUTCOME3-AUDIT.md"
+            flipped = audit_text.replace("OUTCOME-CURRENT", "OUTCOME-STALE")
+            copy_path.write_text(flipped)
+            print(f"seed: flipped OUTCOME-CURRENT -> OUTCOME-STALE in {copy_path.relative_to(ROOT)}")
+            validate_audit(flipped, prefix="seed ")
+            check(hashlib.sha256(AUDIT_PATH.read_bytes()).hexdigest() == before,
+                  "seed production OUTCOME3-AUDIT untouched")
+        else:
+            validate_audit(audit_text)
+            validate_live()
+    finally:
+        cleanup()
+    print(f"RESULT passes={passes} fails={len(fails)} scratch_absent={not SCRATCH.exists()}")
+    if fails:
+        print("OVERALL FAIL")
+        return 1
+    print("OVERALL PASS")
+    return 0
 
 
 if __name__ == "__main__":
