@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""test-hangsynth39.py — stdlib harness for acpi/HANGSYNTH39-AUDIT.md.
+Usage: nice -n 10 python3 scripts/test-hangsynth39.py [--seed]
+--seed flips PASS-L5 -> PASS-L9 in tmp copy (must FAIL rc1)."""
+import hashlib, os, re, sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+AUDIT = ROOT/"acpi/HANGSYNTH39-AUDIT.md"; V38 = ROOT/"acpi/HANGSYNTH38-AUDIT.md"
+TMP = ROOT/"tmp/phase-hangsynth39"
+HEAD99="99f10af58291a209d548079b0be723a8c8e86e9a"; HEAD3E="3e1bd6fa3311565dfdea996cb86f5771c17e11ce"
+HEAD36="d588535fab70649c2aecb8de506a7b6cf8a80d44"
+PITPARSE_SHA="d3ed18c89c1a7d74db42a33df319368edc69b17f398a007ed116186be271b572"
+FD_SHA="853c87cef17bca3aaec0e9a65b028354bd2b01f6b0e0317eceda807fa8bb9dd7"
+PHONE_SHA="651c755cec6e71caea4188c460d966e09af1c0d259d7e6a577defbe66fa90ebe"
+AP_META="AP_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT_meta_OS13.tar.md5.zip"
+AP_NONMETA="AP_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5.zip"
+AP_FORM="stock AP present (`AP-PRESENT: YES`)"
+GATE_LINE="Gate for any `--BOOT` flash: image size must be ≤ BOOT size else STOP — do not flash."
+CP_TOK="CP_A715FXXSBDXB1_CP26043001_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5"
+EXPECTED=[
+ ("D39-01","DEVSESS1 `SPEC-CURRENT` at HEAD `d588535fab70649c2aecb8de506a7b6cf8a80d44` (DEVSESS3 D36-01, carried) with BISECT Safety context stale then since closed by GUIDE45 D37-01/BISECT3 D38-01 and no DEVSESS1 revalidation at current HEAD","DEVSESS4-SPEC-CURRENT-0-STALE-99F10AF-FLASH-STOP-UNCHANGED"),
+ ("D39-02","OUTCOME decision rows R01–R27 dispositioned via GUIDE36/37 folds (TRIAGE2 fixed-3, carried) with no OUTCOME-vs-live-BISECT/PHOTO revalidation verdict since","OUTCOME2-ROWS-MATCH-27/27-NARROW-STALE-FLASH-STOP-UNCHANGED"),
+]
+TOKENS=["READINESS-CHAIN: PASS-L5","PASS-L5","67108864","snapshot-or-absent","boot-cause NONE",
+ "device effect: none","harness effect:","device-gate effect:","REGISTRY-CARRIED: 29 DEAD=27 LIVE=2","DELTA-ROWS: 2",
+ "DEVSESS4-AUDIT.md","DEVSESS4-SPEC-CURRENT-0-STALE-99F10AF-FLASH-STOP-UNCHANGED","SPEC-CURRENT","0 stale DEVSESS1 core tokens",
+ HEAD99,HEAD3E,HEAD36,"spec-ready ≠ executed","spec-current ≠ flash GO","present locally yet","RESOLVED",
+ "OUTCOME2-AUDIT.md","OUTCOME2-ROWS-MATCH-27/27-NARROW-STALE-FLASH-STOP-UNCHANGED","OUTCOME-STALE","27/27",
+ "DECISION-ROWS: 27","AMBIGUITY-ROWS: 8","NOFLASH-ROWS: 6","37 lines","48 lines","out/Mu-a71-boot12-fd12.img",
+ "RELEASE34-AUDIT.md","PASS: 0 BLOCKED: 7","CHANGED: 0","UNCHANGED: 7","BLOCKER-REFINED: 0",
+ "READINESS-CHAIN: PRESENT-L1-L5","CHAIN-STATE-CHANGED: 0","flash STOP unchanged","size=389","389 B junk",
+ "BOOT-SIZE-NOT-FOUND","no `parsed_int`",PITPARSE_SHA,"APPLICABLE-4096","PIT-BOOT-OVERSIZE","AP-PRESENT: YES",
+ AP_FORM,AP_META,"5853721210","TEST-GUIDE context carried","543 lines",GATE_LINE,"BOOT `67108864` size-GO all",
+ "flash STOP pending","device print-pit+photo","BOOT_bytes = parsed_int × F","BOOT_bytes=67108864","16384×4096","8388608",
+ FD_SHA,"descriptor count 89","img-alone ≠ PASS","PRESENT-UNVERIFIED","FD12BUILD-AUDIT.md",
+ "L1 exact-name dir PRESENT-SYMLINK","L2 GenFw binary PRESENT","L3 feed GenFds PRESENT-VIA-SYMLINK",
+ "L4 R09 retry PASS","L5 FD12 PASS","335784","no PIT dump on host","no device photo evidence","MemoryBaseAddress=",
+ "fit UNKNOWN","+30720","protocol order, not pure size order","SUPPLY-SOURCE-FOUND",CP_TOK,"slot readiness 2/4",
+ "CP-PRESENT: NO","STOP-until-CP/CSC-supplied","Odin on Windows only","#502","NO-EVIDENCE","RUNBOOK-CURRENT",
+ "STALE list: empty","OBSOLETE-BY-DESIGN","FAIL-by-design","scripts/test-guide36.py","scripts/test-guide34.py",
+ "scripts/test-photoform4.py","scripts/test-guide35.py","scripts/test-outcome4.py","scripts/test-specx2.py",
+ "scripts/test-guide33.py","LIVE-RESIDUALS-V39: 4","CONFIRMED same as v38","Unmodelled photo text","EL3 CNTVCR freeze",
+ "Live corruption","Joint memmap interaction outside modelled margins","DISK-RECLAIM-TOKEN","HOLD-now reclaimable 0 B",
+ "1366644356","Download mode","print-pit","pit-parse","PHOTO-INTAKE","heimdall detect",
+ "heimdall flash --BOOT out/Mu-a71-boot-bisect.img","BOOT upload successful","no reboot command","adb absent expected",
+ "STALE: 0","F = 4096","measured-dump-governs","Measured dump governs","flash STOP unchanged if junk dump"]
+LINKS=["L1 exact-name dir PRESENT-SYMLINK","L2 GenFw binary PRESENT","L3 feed GenFds PRESENT-VIA-SYMLINK","L4 R09 retry PASS","L5 FD12 PASS"]
+RANKS=["Unmodelled photo text","EL3 CNTVCR freeze","Live corruption","Joint memmap interaction outside modelled margins"]
+FIXED3=["scripts/test-guide36.py","scripts/test-guide34.py","scripts/test-photoform4.py"]
+OBSOLETE4=["scripts/test-guide35.py","scripts/test-outcome4.py","scripts/test-specx2.py","scripts/test-guide33.py"]
+def sec(t,a,b): return t.split(a,1)[1].split(b,1)[0] if a in t else ""
+def check(text,label):
+    fails=[]
+    def req(c,m):
+        print(f"{'ok  ' if c else 'FAIL'}  {m}")
+        if not c: fails.append(m)
+    pairs=[]; dlines=[]
+    for line in text.splitlines():
+        if re.match(r"\| D39-\d+ \|",line):
+            c=[x.strip() for x in line.split("|")]; pairs.append((c[1],c[3],c[4])); dlines.append(line)
+    m=re.search(r"DELTA-ROWS: (\d+)",text); req(m is not None,f"{label}: DELTA-ROWS token")
+    if m: req(len(pairs)==int(m.group(1)),f"{label}: delta rows {len(pairs)} == token {m.group(1)}")
+    req(pairs==EXPECTED,f"{label}: old/new verdict pairs match expected")
+    if pairs!=EXPECTED: print(f"  got:{pairs}\n  exp:{EXPECTED}")
+    req(len(dlines)==2 and all("boot-cause none" in d.lower() for d in dlines),f"{label}: boot-cause NONE every D39 row")
+    req(len(dlines)==2 and all("device effect: none" in d for d in dlines),f"{label}: device effect none")
+    req(len(dlines)==2 and all("harness effect:" in d and "device-gate effect:" in d for d in dlines),f"{label}: harness/device-gate effect stated")
+    r=dlines[0] if dlines else ""
+    req(all(x in r for x in ["DEVSESS4-AUDIT.md","SPEC-CURRENT","0 stale DEVSESS1 core tokens",HEAD99,HEAD3E,
+        "spec-ready ≠ executed","present locally yet","RESOLVED",AP_FORM,"MULTI_CERT.tar.md5.zip","TEST-GUIDE","67108864",
+        "flash STOP unchanged","size 389","BOOT-SIZE-NOT-FOUND",PITPARSE_SHA]),f"{label}: D39-01 DEVSESS4 token")
+    r2=dlines[1] if len(dlines)>1 else ""
+    req(all(x in r2 for x in ["OUTCOME2-AUDIT.md","OUTCOME-STALE","27/27","DECISION-ROWS: 27","37 lines","48 lines",
+        "out/Mu-a71-boot12-fd12.img","67108864","MISSING","boot-cause NONE","flash STOP unchanged","test-outcome2.py",
+        "test-outcome4.py"]),f"{label}: D39-02 OUTCOME2 token")
+    for tok in TOKENS: req(tok in text,f"{label}: token {tok[:60]!r}")
+    fixed=[]; obsolete=[]
+    for line in text.splitlines():
+        mm=re.match(r"\| `(scripts/test-[^`]+)` \| ([A-Z][^|]*) \|",line)
+        if mm: (fixed if mm.group(2).strip().startswith("FIXED") else obsolete if "OBSOLETE-BY-DESIGN" in mm.group(2) else []).append(mm.group(1))
+    req(fixed==FIXED3,f"{label}: fixed exact3 {fixed}"); req(obsolete==OBSOLETE4,f"{label}: obsolete exact4 {obsolete}")
+    req(text.count("OBSOLETE-BY-DESIGN")>=4 and "exact 4" in text and "unchanged by DEVSESS4" in text,f"{label}: obsolete unchanged exact4")
+    if "| L5 FD12 PASS |" in text:
+        t=""; ok=False
+        p=ROOT/"FD12BUILD-AUDIT.md"
+        if p.is_file():
+            t=p.read_text(errors="replace"); ok=bool(re.search(r"\b[0-9a-f]{64}\b",t) and re.search(r"(descriptor|desc)\D{0,20}\d+",t,re.I))
+        req(ok,f"{label}: L5 PASS only with FD12BUILD sha+desc"); req(FD_SHA in text and "descriptor count 89" in text,f"{label}: FD sha+desc89 quoted")
+    s2=sec(text,"## 2.","## 3."); pos=[s2.find(x) for x in LINKS]
+    req(all(p>=0 for p in pos) and pos==sorted(pos),f"{label}: chain L1..L5 order")
+    s3=sec(text,"## 3.","## 4.")
+    for tok in ["BOOT-SIZE-NOT-FOUND","BOOT_bytes = parsed_int × F","PIT-BOOT-OVERSIZE","fit UNKNOWN","8388608","67108864",
+                "APPLICABLE-4096","BOOT_bytes=67108864","web PIT is not a device dump","flash STOP pending",
+                "no PIT dump on host","no device photo evidence","MemoryBaseAddress=","Measured dump governs",
+                "size=389","DEVSESS4","SPEC-CURRENT","OUTCOME2","OUTCOME-STALE","RELEASE34","BLOCKER-REFINED: 0",
+                "1488896","1517568","1533952","1542144","1564672"]:
+        req(tok in s3,f"{label}: §3 gate token {tok[:50]!r}")
+    dtok=[l for l in s3.splitlines() if l.startswith("DISK-RECLAIM-TOKEN:")]
+    req(len(dtok)==1 and "HOLD" in dtok[0] and "1366644356" in dtok[0],f"{label}: reclaim HOLD one line §3")
+    req("CONFIRMED same as v38" in text and "LIVE-RESIDUALS-V39: 4" in text,f"{label}: residuals confirm/no-reorder vs v38")
+    s4=sec(text,"## 4.","## 5."); pos=[s4.find(r) for r in RANKS]
+    req(all(p>=0 for p in pos) and pos==sorted(pos) and len(set(pos))==4,f"{label}: residual rank order")
+    req(re.search(r"TREE-LEAVES: (\d+)",text).group(1)=="14" if re.search(r"TREE-LEAVES: (\d+)",text) else False,f"{label}: TREE-LEAVES 14")
+    leaves=re.findall(r"^\| DT-(\d+) \|",text,re.M)
+    req(leaves==[f"{i:02d}" for i in range(1,15)],f"{label}: DT-01..14 ({leaves})")
+    req("Tree-leaf count statement: TREE-LEAVES: 14" in text and "14 leaves unchanged" in text,f"{label}: tree count statement")
+    dt=[l for l in text.splitlines() if re.match(r"\| DT-\d+ \|",l)]
+    try:
+        v=[l for l in V38.read_text().splitlines() if re.match(r"\| DT-\d+ \|",l)]
+        req(dt==v,f"{label}: DT verbatim vs HANGSYNTH38 ({len(dt)}=={len(v)})")
+        if dt!=v:
+            for a,b in zip(dt,v):
+                if a!=b: print(f"  DT got:{a}\n  DT exp:{b}"); break
+    except OSError as e: req(False,f"{label}: DT vs v38 read ({e})")
+    s6=sec(text,"## 6.","## 7.")
+    for tok in ["Download mode","print-pit","pit-parse","R08→R11→R09","PHOTO-INTAKE","heimdall detect",
+                "Measured dump governs","adb absent expected","SPEC-CURRENT","67108864","STOP-until-CP/CSC-supplied",
+                "Odin on Windows only","#502","slot readiness 2/4","STALE: 0","rollback STOP unchanged",
+                "SUPPLY-SOURCE-FOUND",CP_TOK,"user download same-package needed","GUIDE44-AUDIT.md",
+                "PHONE-READY.md:48-52","SHAFIX51-AUDIT.md","passes=100","DEVSESS3-AUDIT.md","PHONEREADY3-AUDIT.md",
+                "RUNBOOK-CURRENT","BISECT3-AUDIT.md","spec-current ≠ flash GO","SHAFIX52-AUDIT.md","passes=53",
+                "SHAFIX53-AUDIT.md","ALREADY-RESOLVED","NO EDIT","DEVSESS4-AUDIT.md",HEAD99,"0 stale",
+                "OUTCOME2-AUDIT.md","27/27","DECISION-ROWS: 27","OUTCOME-STALE"]:
+        req(tok in s6,f"{label}: §6 token {tok!r}")
+    return fails
+def tok(p,*xs):
+    try: t=p.read_text(errors="replace")
+    except OSError: return False
+    return all(x in t for x in xs)
+def live():
+    fails=[]
+    def req(c,m):
+        print(f"{'ok  ' if c else 'FAIL'}  live: {m}")
+        if not c: fails.append(m)
+    try:
+        b=(ROOT/"BISECT-PROTOCOL.md").read_text(errors="replace"); bl=b.splitlines()
+        req(len(bl)==543 and b.count(AP_FORM)==1 and b.count(AP_META)==1 and b.count("locally now (5853721210 B)")==1
+            and b.count("stock AP is absent")==0 and b.count("present locally yet")==0 and b.count("Until it arrives")==0
+            and b.count(AP_NONMETA)==0 and b.count("67108864")==0 and GATE_LINE in b,"BISECT post-GUID45 live 543L stale0 gate")
+    except OSError as e: req(False,f"BISECT read ({e})")
+    req(tok(ROOT/"TEST-GUIDE.md",AP_NONMETA),"TEST-GUIDE non-meta carried live")
+    try: req(len((ROOT/"PHOTO-INTAKE.md").read_text(errors="replace").splitlines())==48,"PHOTO-INTAKE live 48 lines")
+    except OSError as e: req(False,f"PHOTO read ({e})")
+    req(tok(ROOT/"DEVSESS4-AUDIT.md","SPEC-CURRENT","0 stale DEVSESS1 core tokens",HEAD99,HEAD3E,"present locally yet","RESOLVED","67108864"),"DEVSESS4 landed tokens live")
+    req((ROOT/"scripts/test-devsess4.py").is_file(),"test-devsess4.py present")
+    req(tok(ROOT/"OUTCOME2-AUDIT.md","OUTCOME-STALE","27/27","DECISION-ROWS: 27","37 lines","67108864","out/Mu-a71-boot12-fd12.img"),"OUTCOME2 landed tokens live")
+    req((ROOT/"scripts/test-outcome2.py").is_file(),"test-outcome2.py present")
+    req(tok(ROOT/"OUTCOME-AUDIT.md","DECISION-ROWS: 27","67108864")==False or "DECISION-ROWS: 27" in (ROOT/"OUTCOME-AUDIT.md").read_text(errors="replace"),"OUTCOME-AUDIT DECISION-ROWS live (snapshot-or-absent print only)")
+    req(tok(ROOT/"RELEASE34-AUDIT.md","PASS: 0 BLOCKED: 7","CHANGED: 0","UNCHANGED: 7","BLOCKER-REFINED: 0","READINESS-CHAIN: PRESENT-L1-L5","CHAIN-STATE-CHANGED: 0"),"RELEASE34 landed tokens live (carried §0)")
+    req(tok(ROOT/"DEVSESS3-AUDIT.md","SPEC-CURRENT","0 stale",HEAD36,"present locally yet"),"DEVSESS3 carried tokens live")
+    req(tok(ROOT/"FD12BUILD-AUDIT.md",FD_SHA,"89"),"FD12BUILD sha/desc89 live")
+    try:
+        ptxt=(ROOT/"PHONE-READY.md").read_text(errors="replace")
+        req(len(ptxt.splitlines())==52 and hashlib.sha256((ROOT/"PHONE-READY.md").read_bytes()).hexdigest()==PHONE_SHA
+            and "SUPPLY-SOURCE-FOUND" in ptxt and "AP-PRESENT: YES" in ptxt and "It is not present locally yet" not in ptxt
+            and ptxt.count("67108864")==0,"PHONE-READY post-GUID44 live 52L sha SUPPLY stale0")
+    except OSError as e: req(False,f"PHONE read ({e})")
+    try:
+        d=ROOT/"tmp/phase-flash-pit.txt"; data=d.read_text(errors="replace")
+        req(d.stat().st_size==389 and data.count("Entry #")==0,"live dump 389B 0 Entry #")
+    except OSError as e: req(False,f"dump ({e})")
+    try: req(hashlib.sha256((ROOT/"scripts/pit-parse.py").read_bytes()).hexdigest()==PITPARSE_SHA,"pit-parse sha MATCH")
+    except OSError as e: req(False,f"pit-parse ({e})")
+    req(tok(V38,"READINESS-CHAIN: PASS-L5","67108864","LIVE-RESIDUALS-V38: 4"),"HANGSYNTH38 base PASS-L5 live")
+    try:
+        dl=Path.home()/"Downloads"; names=os.listdir(dl) if dl.is_dir() else []
+        req(len([n for n in names if "DXB1" in n and (n.startswith("CP_") or n.startswith("CSC") or n.startswith("HOME_CSC"))])==0,"Downloads CP/CSC DXB1 0 live")
+    except OSError as e: req(False,f"Downloads ({e})")
+    print(f"snapshot-only: DEVSESS4={os.path.lexists(ROOT/'DEVSESS4-AUDIT.md')} tmp-devsess4={os.path.lexists(ROOT/'tmp/phase-devsess4')} "
+          f"OUTCOME2={os.path.lexists(ROOT/'OUTCOME2-AUDIT.md')} tmp-outcome2={os.path.lexists(ROOT/'tmp/phase-outcome2')} "
+          f"RELEASE34={os.path.lexists(ROOT/'RELEASE34-AUDIT.md')} tmp-release34={os.path.lexists(ROOT/'tmp/phase-release34')}")
+    return fails
+def main():
+    text=AUDIT.read_text()
+    if "--seed" in sys.argv:
+        before=hashlib.sha256(AUDIT.read_bytes()).hexdigest(); TMP.mkdir(parents=True,exist_ok=True)
+        seed=TMP/"seed-HANGSYNTH39-AUDIT.md"; seeded=text.replace("PASS-L5","PASS-L9"); flipped=seeded!=text
+        seed.write_text(seeded); print(f"seed: flipped PASS-L5->PASS-L9 in {seed} flipped={flipped}")
+        fails=check(seeded,"seed")
+        try: seed.unlink()
+        except OSError: pass
+        try: TMP.rmdir()
+        except OSError: pass
+        after=hashlib.sha256(AUDIT.read_bytes()).hexdigest(); print(f"seed: production sha unchanged={before==after}")
+        if fails: print(f"RESULT FAIL (seed expected): {len(fails)}"); return 1
+        print("RESULT PASS (seed UNEXPECTED)"); return 0
+    fails=check(text,"audit")+live()
+    print("RESULT PASS" if not fails else f"RESULT FAIL: {len(fails)}"); return 1 if fails else 0
+if __name__=="__main__": sys.exit(main())
