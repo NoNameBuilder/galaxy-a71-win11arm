@@ -11,7 +11,7 @@ TRIAGE2 fixed3/obsolete4 restated (obsolete exact4 unchanged), DEVICE-GATE
 quotes + thresholds + BOOT 67108864 size-GO all / flash STOP pending device
 dump+photo, residual confirm/no-reorder vs v24, tree 14 verbatim vs
 HANGSYNTH24 §5, §6 tokens, reclaim HOLD token.
-Live: TEST-GUIDE :527-530 exact (working + git show HEAD:), GUIDE41 /
+Live: TEST-GUIDE :527-530 exact (working + git show HEAD:), GUIDE42 /
 STOCK-READY L40 + 42 lines, WEBSTOCK1 / RELEASE22 / FD12BUILD tokens;
 STOCKZIP1 snapshot-or-absent print.
 --seed flips 67108864 -> 67108865 in a tmp copy (must FAIL rc1).
@@ -51,7 +51,7 @@ TG_LINES = {
     529: "BOOT_bytes=67108864 (16384×4096=67108864 B); rejected 512B candidate 8388608 B (16384×512) noted as rejected, not applicable.",
     530: "Flash gate STOP pending same-session device print-pit: `heimdall print-pit > tmp/phase-flash-pit.txt` + pit-parse rc0 + stated F; web PIT is not a device dump.",
 }
-L40 = "Odin fact (Windows only, SLOT-ORDER-PROVEN assignment map, WEBSTOCK1): load each file to slot matching its filename prefix — BL file to BL slot, AP file to AP slot, CP file to CP slot, CSC/HOME_CSC file to CSC slot — exact-variant files only, then use Odin's flash control. CSC erases the phone, HOME_CSC keeps your data. No temporal slot order asserted."
+L40 = "Odin fact (Windows only, SLOT-ORDER-PROVEN assignment map, WEBSTOCK1): load each file to slot matching its filename prefix — BL file to BL slot, AP file to AP slot, CP file to CP slot, CSC/HOME_CSC file to CSC slot — exact-variant files only, then use Odin's flash control. CSC erases the phone, HOME_CSC keeps your data. On disk now: BL-PRESENT: YES, AP-PRESENT: YES, CP-PRESENT: NO, CSC-PRESENT: NO, HOME_CSC-PRESENT: NO, slot readiness 2/4 — need same-package CP+CSC files for 4-slot load. No temporal slot order asserted."
 TOKENS = [
     "READINESS-CHAIN: PASS-L5", "PASS-L5", "HOME_CSC", "8388608", "67108864", "16384",
     "TEST-GUIDE.md:527-530", "snapshot-or-absent", "boot-cause NONE",
@@ -249,11 +249,11 @@ def live_check():
             "git show HEAD:TEST-GUIDE.md :527-530 exact lines (GUIDE40@HEAD)")
     except Exception as e:
         req(False, f"git show HEAD check ({e})")
-    # GUIDE41 fold live: STOCK-READY L40 verbatim + 42-line cap + ≤BOOT gates
+    # GUIDE42 fold live: STOCK-READY L40 verbatim + 42-line cap + ≤BOOT gates
     try:
         sl = STOCKREADY.read_text(errors="replace").splitlines()
         req(len(sl) == 42 and len(sl) <= 42, f"STOCK-READY live 42 lines (42/42) got {len(sl)}")
-        req(len(sl) >= 40 and sl[39] == L40, "STOCK-READY.md:40 GUIDE41 L40 verbatim live")
+        req(len(sl) >= 40 and sl[39] == L40, "STOCK-READY.md:40 GUIDE42 L40 verbatim live")
         req(tok(STOCKREADY, "Gate: bisect img 1517568 B must be ≤ BOOT size else STOP",
                 "Gate: decompressed stock boot.img size must be ≤ BOOT size else STOP",
                 "HOME_CSC", "SLOT-ORDER-PROVEN"),
