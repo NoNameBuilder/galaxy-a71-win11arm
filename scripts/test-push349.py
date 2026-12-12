@@ -1,0 +1,131 @@
+"""PUSH349 harness (stdlib): verify PUSH349 commit since PUSH348 (STEP0 actual).
+
+COMMIT b6a00157a9720a323ca964eb41cf1b3e84b12ef3 parent
+b1f256994c4e1958ab804ff083ebc0df3f71a582 subject "work: push348, fdscript1, fd11, check-acpi, fuzz23, suiterun2".
+STEP0: HEAD matched expected b1f256994c4e1958ab804ff083ebc0df3f71a582.
+Candidate universe 35 lane-expected paths; derived = present-on-disk AND
+untracked-or-modified vs HEAD minus HARD EXCLUDE, stable all 5 polls (12s)
+= 12 files, 171711 B:
+PUSH348-AUDIT.md, scripts/test-push348.py, FDSCRIPT1-AUDIT.md,
+scripts/test-fdscript1.py, scripts/fd-build-windows11.sh,
+scripts/check-acpi.py, FUZZ23-AUDIT.md, FUZZFIX23-AUDIT.md,
+scripts/test-fuzzfix23.py, scripts/extract-stock-drivers.py,
+SUITERUN2-AUDIT.md, scripts/test-suiterun2.py.
+Polls 1-2: 12 files 171711 B. scripts/test-fdfix1.py appeared poll 3
+(9561 B), stable polls 3-5, companion FDFIX1-AUDIT.md absent throughout:
+excluded in-flight unstable (not stable all 5 polls, lane incomplete).
+Polls 4-5: 13 files 181272 B incl in-flight; stable freeze = 12 files
+identical (size+sha256) in all 5 polls, HEAD unchanged.
+Clean-tracked already in HEAD (not in diff): FUZZ21-AUDIT.md,
+FUZZFIX21-AUDIT.md, scripts/test-fuzzfix21.py, scripts/make-gpt.py,
+FUZZ22-AUDIT.md, FUZZFIX22-AUDIT.md, scripts/test-fuzzfix22.py,
+scripts/pack-bootimg.py.
+Absent at STEP0-final, excluded per file: FDFIX1-AUDIT.md, FUZZ20-AUDIT.md,
+FUZZFIX20-AUDIT.md, scripts/test-fuzzfix20.py, FUZZ24-AUDIT.md,
+FUZZFIX24-AUDIT.md, scripts/test-fuzzfix24.py, FUZZ25-AUDIT.md,
+FUZZFIX25-AUDIT.md, scripts/test-fuzzfix25.py, SUITERUN3-AUDIT.md,
+scripts/test-suiterun3.py, SUITETRIAGE2-AUDIT.md, scripts/test-suitetriage2.py.
+Hard exclusions present but not staged: config/a71.env,
+acpi/ASSERTSCAN-AUDIT.md (M), scripts/fd-build-windows9.sh (M),
+scripts/test-winpe-image.py (M); always excluded out/**, tmp/**, logs/**,
+vendor/**, Downloads, gitignored acpi/*.aml.
+LIVE sha256 pins COMPUTED at STEP0 (freeze polls), asserted == HEAD+COMMIT
+blobs, quoted actual:
+scripts/pack-bootimg.py a024c9fa1476e9c0047d72d6c3f6793104a37944252caa460a0733c5cdbabe91,
+scripts/make-gpt.py 8bd7f07505481ae7422f8a3ea341ba1c40a41e3055a0e971e1715229e12579ff,
+scripts/fd-build-windows11.sh ecb0eca0fb01dff766ec30494d3d30b3d902245025b3ceff953085daff1ea8f8,
+scripts/check-acpi.py c7033f547f950b272eccb1b36b7f212162e19aee07817ca74849b136bebd304f,
+scripts/run-host-tests.py e40540853c0f08c428ae4c98618516b04281d79417373f0df68dd6710757a538,
+scripts/suite-report.py 81ce0b56f7a5e208cb8ab44902b9c2f820d0c25a2d0bd140a678cef40a79b24f.
+pack-bootimg/make-gpt/run-host-tests/suite-report clean vs HEAD at STEP0;
+fd-build-windows11 + check-acpi modified and in whitelist.
+LIVE mismatch (post-STEP0 edit by an in-flight lane) is NOTE only.
+Remote ls-remote==HEAD (retried <=3).
+--seed [path] (default config/a71.env; bare "config" maps to it) injects
+path into checked tree so excluded-absent must FAIL.
+"""
+import hashlib, subprocess, sys, time
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+COMMIT = "b6a00157a9720a323ca964eb41cf1b3e84b12ef3"
+PARENT = "b1f256994c4e1958ab804ff083ebc0df3f71a582"
+SUBJECT = "work: push348, fdscript1, fd11, check-acpi, fuzz23, suiterun2"
+WHITELIST = ["PUSH348-AUDIT.md","scripts/test-push348.py","FDSCRIPT1-AUDIT.md","scripts/test-fdscript1.py","scripts/fd-build-windows11.sh","scripts/check-acpi.py","FUZZ23-AUDIT.md","FUZZFIX23-AUDIT.md","scripts/test-fuzzfix23.py","scripts/extract-stock-drivers.py","SUITERUN2-AUDIT.md","scripts/test-suiterun2.py"]
+PINS = {
+ "scripts/pack-bootimg.py": "a024c9fa1476e9c0047d72d6c3f6793104a37944252caa460a0733c5cdbabe91",
+ "scripts/make-gpt.py": "8bd7f07505481ae7422f8a3ea341ba1c40a41e3055a0e971e1715229e12579ff",
+ "scripts/fd-build-windows11.sh": "ecb0eca0fb01dff766ec30494d3d30b3d902245025b3ceff953085daff1ea8f8",
+ "scripts/check-acpi.py": "c7033f547f950b272eccb1b36b7f212162e19aee07817ca74849b136bebd304f",
+ "scripts/run-host-tests.py": "e40540853c0f08c428ae4c98618516b04281d79417373f0df68dd6710757a538",
+ "scripts/suite-report.py": "81ce0b56f7a5e208cb8ab44902b9c2f820d0c25a2d0bd140a678cef40a79b24f",
+}
+CLEAN_STEP0 = ["FUZZ21-AUDIT.md","FUZZFIX21-AUDIT.md","scripts/test-fuzzfix21.py","scripts/make-gpt.py","FUZZ22-AUDIT.md","FUZZFIX22-AUDIT.md","scripts/test-fuzzfix22.py","scripts/pack-bootimg.py"]
+ABSENT_STEP0 = ["FDFIX1-AUDIT.md","FUZZ20-AUDIT.md","FUZZFIX20-AUDIT.md","scripts/test-fuzzfix20.py","FUZZ24-AUDIT.md","FUZZFIX24-AUDIT.md","scripts/test-fuzzfix24.py","FUZZ25-AUDIT.md","FUZZFIX25-AUDIT.md","scripts/test-fuzzfix25.py","SUITERUN3-AUDIT.md","scripts/test-suiterun3.py","SUITETRIAGE2-AUDIT.md","scripts/test-suitetriage2.py"]
+INFLIGHT = ["scripts/test-fdfix1.py"]
+EXCLUDED_TREE_EXACT = {"config/a71.env"}
+EXCLUDED_TREE_PREFIXES = ("vendor/", "out/", "tmp/")
+EXCLUDED_DIFF_EXACT = EXCLUDED_TREE_EXACT | set(CLEAN_STEP0) | set(ABSENT_STEP0) | set(INFLIGHT) | {"acpi/ASSERTSCAN-AUDIT.md","scripts/fd-build-windows9.sh","scripts/test-winpe-image.py"}
+EXCLUDED_DIFF_PREFIXES = ("vendor/", "out/", "tmp/", "logs/")
+fails = []
+def check(name, ok, detail=""):
+    print(f"{'PASS' if ok else 'FAIL'} {name} {detail}".rstrip())
+    if not ok: fails.append(name)
+def git(*args, timeout=60, binary=False):
+    r = subprocess.run(["git","-C",str(ROOT),*args], capture_output=True, timeout=timeout)
+    return r.returncode, (r.stdout if binary else r.stdout.decode("utf-8","replace")), r.stderr.decode("utf-8","replace")
+def seed_path_from(argv):
+    for i,a in enumerate(argv):
+        seed=None
+        if a.startswith("--seed="): seed=a.split("=",1)[1]
+        elif a=="--seed":
+            nxt=argv[i+1] if i+1<len(argv) else ""
+            seed=nxt if nxt and not nxt.startswith("--") else "config/a71.env"
+        if seed is not None: return "config/a71.env" if seed in ("","config") else seed
+    return None
+def is_excluded_tree(p): return p in EXCLUDED_TREE_EXACT or p.startswith(EXCLUDED_TREE_PREFIXES)
+def is_excluded_diff(p): return p in EXCLUDED_DIFF_EXACT or p.startswith(EXCLUDED_DIFF_PREFIXES) or "ASSERTSCAN" in p.upper()
+def blob_sha(rp):
+    rc,blob,_=git("show",rp,binary=True); return hashlib.sha256(blob).hexdigest() if rc==0 else ""
+def main():
+    seed=seed_path_from(sys.argv[1:])
+    head=git("rev-parse","HEAD")[1].strip()
+    check("commit-exists", git("cat-file","-e",COMMIT+"^{commit}")[0]==0, COMMIT)
+    check("commit-parent", git("rev-parse",COMMIT+"^")[1].strip()==PARENT, PARENT[:12])
+    check("commit-subject", git("log","-1","--format=%s",COMMIT)[1].strip()==SUBJECT, SUBJECT)
+    check("commit-ancestor-of-HEAD", git("merge-base","--is-ancestor",COMMIT,head)[0]==0, head[:12])
+    for path,want in PINS.items():
+        for rev in ("HEAD",COMMIT):
+            sha=blob_sha(f"{rev}:{path}"); check(f"{path}-sha-{rev}", sha==want, sha)
+        livep=ROOT/path; live=hashlib.sha256(livep.read_bytes()).hexdigest() if livep.exists() else ""
+        print(f"NOTE {path} LIVE={live} pin={want}")
+        check(f"{path}-live-note", True, live[:12])
+    commit_tree=set(git("ls-tree","-r","--name-only",COMMIT)[1].splitlines())
+    head_tree=set(git("ls-tree","-r","--name-only",head)[1].splitlines())
+    for label,tree in (("commit-tree",commit_tree),("head-tree",head_tree)):
+        missing=[p for p in WHITELIST if p not in tree]
+        check(f"whitelist-in-{label}", not missing, f"{len(WHITELIST)-len(missing)}/{len(WHITELIST)}"+(f" missing={missing}" if missing else ""))
+    shown=set(git("show","--name-only","--format=",COMMIT)[1].splitlines())
+    check("show-eq-whitelist", shown==set(WHITELIST), f"{len(shown)} files")
+    diff=set(git("diff","--name-only",PARENT,COMMIT)[1].splitlines())
+    check("diff-eq-whitelist", diff==set(WHITELIST), f"{len(diff)} files"+(f" extra={sorted(diff-set(WHITELIST))} missing={sorted(set(WHITELIST)-diff)}" if diff!=set(WHITELIST) else ""))
+    for p in CLEAN_STEP0: check(f"clean-step0-not-in-diff:{p}", p not in diff, "")
+    for p in ABSENT_STEP0+INFLIGHT: check(f"absent/inflight-not-in-diff:{p}", p not in diff, "")
+    tree=commit_tree
+    if seed: tree=tree|{seed}; print(f"SEED {seed} injected")
+    bad=sorted(p for p in tree if is_excluded_tree(p)); check("excluded-absent-tree", not bad, f"bad={bad}" if bad else "")
+    bad=sorted(p for p in diff if is_excluded_diff(p)); check("excluded-absent-diff", not bad, f"bad={bad}" if bad else "")
+    oversize=[]; total=0
+    for p in sorted(diff):
+        rc,sz,_=git("cat-file","-s",f"{COMMIT}:{p}"); size=int((sz or "0").strip() or 0) if rc==0 else 0; total+=size
+        if rc!=0 or size>1024*1024: oversize.append(p)
+    check("commit-blobs-le-1mib", not oversize, f"total={total}B oversize={oversize}" if oversize else f"total={total}B")
+    check("commit-blobs-total-171711B", total==171711, f"total={total}B")
+    remote=""; err=""
+    for _ in range(3):
+        rc,ls,err=git("ls-remote","origin","HEAD"); remote=ls.split()[0] if rc==0 and ls.split() else ""
+        if remote: break
+        time.sleep(2)
+    check("remote-eq-HEAD", remote==head, f"remote={remote} HEAD={head} COMMIT={COMMIT} {err.strip()[:80]}".strip())
+    print("OVERALL","FAIL" if fails else "PASS",f"({len(fails)} fail)")
+    return 1 if fails else 0
+if __name__=="__main__": sys.exit(main())
