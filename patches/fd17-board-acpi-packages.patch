@@ -1,0 +1,14 @@
+diff --git a/a71/board.toml b/a71/board.toml
+index 95062cd7..c646af49 100644
+--- a/a71/board.toml
++++ b/a71/board.toml
+@@ -38,6 +38,9 @@ packages = [
+   "{edk2}",
+   "{uefi}/Silicon/Qualcomm",
+   "{uefi}/Silicon/Silicium",
++  "{uefi}/Silicium-ACPI",
++  "{uefi}/Silicium-ACPI/Platforms/Samsung",
++  "{uefi}/Silicium-ACPI/Silicon/Qualcomm",
+   "{tree}/package",
+   "{tree}/drivers/DarwinBoot",
+ ]

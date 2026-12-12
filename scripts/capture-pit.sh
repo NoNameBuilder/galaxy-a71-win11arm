@@ -127,6 +127,7 @@ fi
 # heimdall whose temp parses is not installed; unparseable/empty
 # failure output is installed for diagnosis as before.
 TMP_OUT=""
+PIT_TMP=""
 if command -v mktemp >/dev/null 2>&1; then
   TMP_OUT="$(mktemp -- "$OUT_DIR/.capture-pit.XXXXXX" 2>/dev/null)" || {
     echo "PIT-STOP-HEIMDALL rc=1 out=$OUT old_size=$OLD_SIZE new_size=0 (cannot create temp capture in: $OUT_DIR)"
@@ -139,7 +140,7 @@ else
     exit 4
   }
 fi
-trap 'rm -f -- "$TMP_OUT" 2>/dev/null' EXIT
+trap 'rm -f -- "$TMP_OUT" 2>/dev/null; if [ -n "$PIT_TMP" ]; then rm -f -- "$PIT_TMP" 2>/dev/null; fi' EXIT
 heimdall print-pit 2>&1 | head -c 1048577 >"$TMP_OUT"
 HEIM_RC=${PIPESTATUS[0]}
 NEW_SIZE="$(stat -c%s -- "$TMP_OUT" 2>/dev/null || echo 0)"
@@ -178,18 +179,32 @@ if ! install_tmp; then
 fi
 
 # PIT parse. Parser rc2 (BOOT-SIZE-NOT-FOUND) -> PIT-STOP rc2, exit 2.
-PIT_OUT="$(python3 "$ROOT/scripts/pit-parse.py" "$OUT" 2>&1)"
+# Parser output goes to a temp file, never a $() capture: the verbatim
+# BOOT line may contain NUL bytes, which make bash warn on stderr.
+if command -v mktemp >/dev/null 2>&1; then
+  PIT_TMP="$(mktemp -- "$OUT_DIR/.pit-parse.XXXXXX" 2>/dev/null)" || PIT_TMP=""
+fi
+if [ -z "$PIT_TMP" ]; then
+  PIT_TMP="$OUT_DIR/.pit-parse.$$"
+  : >"$PIT_TMP" 2>/dev/null || { echo "PIT-STOP rc2 (no parsed_int in parser output)"; exit 2; }
+fi
+python3 "$ROOT/scripts/pit-parse.py" "$OUT" >"$PIT_TMP" 2>&1
 PIT_RC=$?
-printf '%s\n' "$PIT_OUT"
+cat -- "$PIT_TMP"
 if [ "$PIT_RC" -ne 0 ]; then
   echo "PIT-STOP rc$PIT_RC"
   exit 2
 fi
-PARSED_INT="$(printf '%s\n' "$PIT_OUT" | sed -n 's/.*parsed_int=\([0-9][0-9]*\).*/\1/p' | head -n 1)"
+PARSED_INT="$(sed -n 's/.*parsed_int=\([0-9][0-9]*\).*/\1/p' -- "$PIT_TMP" | head -n 1)"
 case "$PARSED_INT" in
   ''|*[!0-9]*) echo "PIT-STOP rc2 (no parsed_int in parser output)"; exit 2 ;;
 esac
-BOOT_BYTES=$((PARSED_INT * 4096))
+# Exact product: parser accepts up to 20-digit counts that overflow
+# bash int64 arithmetic; python3 big ints cannot wrap.
+BOOT_BYTES="$(CAP_N="$PARSED_INT" python3 -c 'import os; print(int(os.environ["CAP_N"]) * 4096)' 2>/dev/null)"
+case "$BOOT_BYTES" in
+  ''|*[!0-9]*) echo "PIT-STOP rc2 (no parsed_int in parser output)"; exit 2 ;;
+esac
 echo "BOOT_bytes=parsed_int*4096=$BOOT_BYTES"
 
 # Size gate: BOOT_bytes >= img size -> PIT-GO, else PIT-STOP-TOO-SMALL.
@@ -201,7 +216,7 @@ IMG_SIZE="$(stat -c%s -- "$IMG")" || {
   echo "PIT-STOP-IMG-MISSING BOOT_bytes=$BOOT_BYTES img=$IMG (cannot stat)"
   exit 3
 }
-if [ "$BOOT_BYTES" -ge "$IMG_SIZE" ]; then
+if CAP_BB="$BOOT_BYTES" CAP_IS="$IMG_SIZE" python3 -c 'import os,sys; sys.exit(0 if int(os.environ["CAP_BB"]) >= int(os.environ["CAP_IS"]) else 1)' 2>/dev/null; then
   echo "PIT-GO BOOT_bytes=$BOOT_BYTES img=$IMG_SIZE"
   exit 0
 fi

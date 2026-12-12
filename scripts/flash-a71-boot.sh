@@ -44,7 +44,7 @@ if [ ! -f "$IMG" ]; then
   echo "REFUSE rc1: image not found: $IMG"
   exit 1
 fi
-IMG_SIZE="$(stat -c%s -- "$IMG")" || { echo "REFUSE rc1: cannot stat $IMG"; exit 1; }
+IMG_SIZE="$(stat -L -c%s -- "$IMG")" || { echo "REFUSE rc1: cannot stat $IMG"; exit 1; }
 
 # Gate 2: PIT parse. Parser rc2 (BOOT-SIZE-NOT-FOUND) -> refuse rc2.
 PIT_OUT="$(python3 "$ROOT/scripts/pit-parse.py" "$PIT_FILE" 2>&1)"
