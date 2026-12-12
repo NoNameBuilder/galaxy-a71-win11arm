@@ -50,8 +50,8 @@ SOURCES = [
     ("PITGATE1-AUDIT.md", "PIT-BOOT-OVERSIZE"),
     ("PITGATE1-AUDIT.md", "BOOT-SIZE-NOT-FOUND"),
     ("TEST-GUIDE.md", "BOOT_bytes = parsed_int × F"),
-    ("TEST-GUIDE.md", "16384×512=8388608"),
-    ("TEST-GUIDE.md", "size-GO under BOTH factors"),
+    ("TEST-GUIDE.md", "16384×4096=67108864"),
+    ("TEST-GUIDE.md", "APPLICABLE-4096"),
     ("TEST-GUIDE.md", "Flash gate STOP pending same-session device print-pit"),
     ("FD12BUILD-AUDIT.md", "BUILD PASS"),
     ("PIT-AUDIT.md", "no usable PIT dump on host"),
@@ -301,7 +301,7 @@ def live_checks():
         if pit_size != 389 or pit_entries != 0:
             fails.append(f"live PIT gate expected size=389 entry_count=0 got size={pit_size} entry_count={pit_entries}")
         for tok in ("BOOT_bytes = parsed_int × F", "STOP all", "PIT-BOOT-OVERSIZE",
-                    "16384×512=8388608", "size-GO under BOTH factors",
+                    "16384×4096=67108864", "APPLICABLE-4096",
                     "Flash gate STOP pending same-session device print-pit"):
             if tok not in tg_text:
                 fails.append(f"live TEST-GUIDE gate token missing: {tok!r}")

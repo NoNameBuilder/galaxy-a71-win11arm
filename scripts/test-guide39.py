@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """GUIDE39 harness (host-only, stdlib, static text asserts).
 
-Asserts WEBPIT2 factor-conflict arithmetic folded into TEST-GUIDE.md
-(immediately after GUIDE38 lines 522-526): exact-device SM-A715F web
-PIT BOOT 16384 blocks, both-factor products 8388608 / 67108864,
-size-GO under BOTH, flash STOP pending same-session device print-pit.
-Scratch: tmp/phase-guide39/ (own subdir, self-cleans every exit).
+Live guard on TEST-GUIDE.md (reads live doc, not GUIDE39-AUDIT.md):
+exact-device SM-A715F web PIT BOOT 16384 blocks and the APPLICABLE-4096
+arithmetic folded by GUIDE40 (replacing GUIDE39 both-factor block at
+527-530): BOOT_bytes 67108864, rejected 512B candidate 8388608 still
+noted as rejected, flash STOP pending same-session device print-pit.
+Scratch: tmp/phase-shafix47/ (own subdir, self-cleans every exit).
 --seed: copies TEST-GUIDE.md to scratch, flips token
-`16384×512=8388608` -> `16384×512=8388609` in the copy -> asserts
+`16384×4096=67108864` -> `16384×4096=67108865` in the copy -> asserts
 FAIL rc1 expected; production doc untouched.
 Exit: 0 PASS, 1 FAIL, 2 BLOCKED (doc missing / scratch escapes).
 No heimdall execution, no builds, no device ops.
@@ -20,25 +21,25 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOC = ROOT / "TEST-GUIDE.md"
-SCRATCH = ROOT / "tmp" / "phase-guide39"
+SCRATCH = ROOT / "tmp" / "phase-shafix47"
 
 TOKENS = [
     "16384",
     "SM-A715F",
-    "FACTOR-CONFLICT",
-    "16384×512=8388608",
+    "APPLICABLE-4096",
+    "rejected 512B candidate 8388608 B",
     "16384×4096=67108864",
-    "512 B Samsung S-LK pit_format.h",
-    "4096 B DeviceType8 samloader-rs",
-    "heimdall/samsung docs state no factor",
+    "S-LK 512B Exynos lk3rd context not SM7150",
+    "samloader-rs type8=UFS/4096B",
+    "heimdall libpit no block-size field",
     "SM-A716 excluded",
-    "size-GO under BOTH factors",
+    "BOOT_bytes=67108864",
     "Flash gate STOP pending same-session device print-pit",
     "heimdall print-pit > tmp/phase-flash-pit.txt",
 ]
 
 ANCHOR = "GO* alone never unlocks a branch"
-WEB = "Web PIT (WEBPIT1/WEBPIT2): exact-device SM-A715F BOOT `16384` blocks"
+WEB = "Web PIT (WEBPIT1/WEBPIT2/WEBPIT3): exact-device SM-A715F BOOT `16384` blocks"
 FLASH = "Flash gate STOP pending same-session device print-pit"
 
 fails = []
@@ -84,7 +85,7 @@ def verify(text, label):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--seed", action="store_true",
-                    help="flip 8388608 token in tmp copy; asserts must FAIL rc1")
+                    help="flip 67108864 product token in tmp copy; asserts must FAIL rc1")
     args = ap.parse_args()
     if not DOC.is_file():
         print(f"BLOCKED: doc missing {DOC}", file=sys.stderr)
@@ -96,13 +97,13 @@ def main():
     try:
         SCRATCH.mkdir(parents=True, exist_ok=True)
         if args.seed:
-            needle = "16384×512=8388608"
+            needle = "16384×4096=67108864"
             seeded = prod_before.decode(errors="replace").replace(
-                needle, "16384×512=8388609")
+                needle, "16384×4096=67108865")
             copy = SCRATCH / "TEST-GUIDE-seed.md"
             copy.write_text(seeded)
             check("seed: flip applied in tmp copy",
-                  "16384×512=8388609" in seeded and needle not in seeded)
+                  "16384×4096=67108865" in seeded and needle not in seeded)
             verify(copy.read_text(errors="replace"), "seed")
             check("seed: production doc untouched", DOC.read_bytes() == prod_before)
             print(f"RESULT {'FAIL' if fails else 'PASS'} (seed): "

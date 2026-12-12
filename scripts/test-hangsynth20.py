@@ -3,15 +3,15 @@
 
 Asserts: delta-row count vs token (3) + sequential D20 numbering, old/new
 verdict pairs, per-row boot-cause NONE + harness/device-gate/device effect
-(D20-01 GUIDE39 TEST-GUIDE:527-530 live lines + 8388608/67108864 both-factor
-size-GO + flash STOP; D20-02 WEBPIT3 landed APPLICABLE-4096 quoted,
+(D20-01 GUIDE39 row (audit) + 8388608/67108864 both-factor tokens;
+live TEST-GUIDE:527-530 GUIDE40 APPLICABLE-4096 lines + flash STOP; D20-02 WEBPIT3 landed APPLICABLE-4096 quoted,
 gate STOP regardless; D20-03 RELEASE18 landed PASS0 BLOCKED7 CHANGED0), tokens
 (8388608 token, PASS-L5 token, READINESS-CHAIN: PASS-L5, 16384, FACTOR-CONFLICT,
 1517568, 1564672, FD12 FD sha 853c87ce..., desc 89; L5 PASS only with landed
 FD12BUILD sha+desc — img-alone never suffices), TRIAGE2 fixed3/obsolete4
 restated, DEVICE-GATE quotes + thresholds, residual confirm/no-reorder vs
 v19, tree 14 verbatim vs HANGSYNTH19 §5, §6 tokens, reclaim HOLD token.
-Live: TEST-GUIDE :527-530 exact, GUIDE39/WEBPIT2/WEBPIT3/FD12BUILD tokens;
+Live: TEST-GUIDE :527-530 exact (GUIDE40 wording, SHAFIX48), GUIDE39/WEBPIT2/WEBPIT3/FD12BUILD tokens;
 RELEASE18 tokens live (landed at recheck2 this lane).
 --seed flips 8388608 -> 8388609 in a tmp copy (must FAIL rc1).
 Run: nice -n 10 python3 scripts/test-hangsynth20.py [--seed]
@@ -44,9 +44,9 @@ OBSOLETE4 = ["scripts/test-guide35.py", "scripts/test-outcome4.py",
              "scripts/test-specx2.py", "scripts/test-guide33.py"]
 FD12_FD_SHA = "853c87cef17bca3aaec0e9a65b028354bd2b01f6b0e0317eceda807fa8bb9dd7"
 TG_LINES = {
-    527: "Web PIT (WEBPIT1/WEBPIT2): exact-device SM-A715F BOOT `16384` blocks (wrong-device SM-A716 excluded).",
-    528: "`FACTOR-CONFLICT` (no pick): 16384×512=8388608 B vs 16384×4096=67108864 B — 512 B Samsung S-LK pit_format.h vs 4096 B DeviceType8 samloader-rs; heimdall/samsung docs state no factor.",
-    529: "All listed thresholds (1488896/1517568/1533952/1542144/1564672) size-GO under BOTH factors — size-GO only, not flash-GO.",
+    527: "Web PIT (WEBPIT1/WEBPIT2/WEBPIT3): exact-device SM-A715F BOOT `16384` blocks (wrong-device SM-A716 excluded).",
+    528: "`APPLICABLE-4096` (type8 UFS sourced): samloader-rs type8=UFS/4096B, SM-A715F UFS2.1 + S1 BOOT DeviceType 8; S-LK 512B Exynos lk3rd context not SM7150; heimdall libpit no block-size field.",
+    529: "BOOT_bytes=67108864 (16384×4096=67108864 B); rejected 512B candidate 8388608 B (16384×512) noted as rejected, not applicable.",
     530: "Flash gate STOP pending same-session device print-pit: `heimdall print-pit > tmp/phase-flash-pit.txt` + pit-parse rc0 + stated F; web PIT is not a device dump.",
 }
 TOKENS = [
