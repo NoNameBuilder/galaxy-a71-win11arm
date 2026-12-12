@@ -26,6 +26,11 @@ BOOT11_SHA = "592331d97f6d4a1786841ba22e7d51cbd58614f8b2250d2ad0594d2db8e94c17"
 BOOT10_SHA = "ccc3478ce91fc487e284852c04f9644d55fd15ec1e891eeef306ece3a2abc032"
 AP_NAME = ("AP_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_"
            "REV00_user_low_ship_MULTI_CERT.tar.md5.zip")
+# GUIDE45 fold: BISECT-PROTOCOL.md:67 live is the meta name; AP_NAME
+# above kept only for SOURCE_TOKENS vs TEST-GUIDE.md GUIDE2 (:540,
+# still non-meta live).
+AP_META = ("AP_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_"
+           "REV00_user_low_ship_MULTI_CERT_meta_OS13.tar.md5.zip")
 
 # (token, label) — checked against raw text or whitespace-normalized text
 DOC_TOKENS = [
@@ -56,11 +61,12 @@ DOC_TOKENS = [
     ("VolDn+Power", "VolDn+Power power-off"),
     ("10 s", "10 s hold"),
     ("heimdall detect", "heimdall detect gate"),
-    (AP_NAME, "stock AP filename"),
+    (AP_META, "stock AP filename (GUIDE45 meta)"),
     ("only if FD2 passes", "FD2-first gate"),
     ("not a fix", "boot11 not-a-fix"),
     ("no scrollback", "FB no scrollback"),
-    ("stock AP is absent", "stock AP absent warning"),
+    ("stock AP present (`AP-PRESENT: YES`)", "stock AP present warning (GUIDE45)"),
+    ("present locally now (5853721210 B)", "stock AP present locally size (GUIDE45)"),
 ]
 
 # (relpath, token, label) cross-source token checks
