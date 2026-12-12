@@ -1,0 +1,41 @@
+INF /home/signalss/galaxy-a71-win11arm/vendor/drivers/Drivers/Graphics/DXKM/qcdx7150.inf size=77110 sha256=f8c319e4dead69aa015257cf3c17576ddb7834c0c2eb630de45730c241b3e15b lines=369
+TOKEN .mbn count=4 hitlines=4
+  :60 qcvss7150.mbn              = 0,,
+  :61 qcdxkmsuc7150.mbn          = 0,,
+  :310 qcvss7150.mbn,,,            0x00004000
+  :311 qcdxkmsuc7150.mbn,,,        0x00004000
+TOKEN qcvss count=2 hitlines=2
+  :60 qcvss7150.mbn              = 0,,
+  :310 qcvss7150.mbn,,,            0x00004000
+TOKEN suc count=2 hitlines=2
+  :61 qcdxkmsuc7150.mbn          = 0,,
+  :311 qcdxkmsuc7150.mbn,,,        0x00004000
+TOKEN firmware count=0 hitlines=0
+TOKEN copyfiles count=5 hitlines=5
+  :112 CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10, QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3
+  :118 CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10,    QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3
+  :124 CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10,    QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3
+  :130 CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10,    QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3
+  :136 CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10,    QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3
+SECTION :23 [DestinationDirs]
+SECTION :38 [SourceDisksFiles]
+:23 [DestinationDirs]
+:24 ; 12 = drivers
+:25 ; 11 = system32
+:26 ; 10 = SysWow64
+:27 ; 13 = system32\FileRepository\DriverStore
+:29 QCDX.Files.NTarm_13   = 13
+:30 QCDX.Files.NTarm_11   = 11
+:31 QCDX.Files.NTarm_10   = 10, SysWow64
+:32 QCDX.Files.NTarm_10_2 = 10, SysArm32
+:33 QCDX.Files.NTarm_10_3 = 10, SyChpe32
+:60 qcvss7150.mbn              = 0,,
+:61 qcdxkmsuc7150.mbn          = 0,,
+:112 CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10, QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3
+:243 AddService = QCDX, 0x00000002, QCDX_Service,
+:262 ServiceBinary = %13%\qcdxkm7150.sys
+:307 [QCDX.Files.NTarm_11]
+:310 qcvss7150.mbn,,,            0x00004000
+:311 qcdxkmsuc7150.mbn,,,        0x00004000
+STAGED qcvss7150.mbn size=1159200 sha256=da69392bbbb13acb6bb1cf339a449a04f23341cbdf841b3c681ee00adebcaf1d
+STAGED qcdxkmsuc7150.mbn size=14272 sha256=7f0744e28c89aaaa27d02c5314ceb7555d080cdc5a3a1e9183f62285a4734771

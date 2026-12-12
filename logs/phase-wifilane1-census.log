@@ -1,0 +1,547 @@
+SYS vendor/drivers/Drivers/WLAN/qcwlan7150.sys size=2604808 sha=d0633f09a647274126d325a5b3d71d1ec248baa9f20fcf23c78f248a43cc3c16
+
+EXT .bin ASCII count=12 dots=['0x1df8bf', '0x1f74d8', '0x1f7633', '0x1f7644', '0x1f765c', '0x1f7672', '0x1f771c', '0x1f772b', '0x1f7894', '0x1f78d1', '0x1f78fc', '0x1f792d']
+  name='bdwlctl.bin' start=0x1df8b8 dot=0x1df8bf full@0x1df8b8='bdwlctl.bin'
+  name='codeswap.bin' start=0x1f74d0 dot=0x1f74d8 full@0x1f74d0='codeswap.bin'
+  name='otp.bin' start=0x1f7630 dot=0x1f7633 full@0x1f7630='otp.bin'
+  name='otp_AR9888v1.bin' start=0x1f7638 dot=0x1f7644 full@0x1f7638='otp_AR9888v1.bin'
+  name='otp_AR9888v2.bin' start=0x1f7650 dot=0x1f765c full@0x1f7650='otp_AR9888v2.bin'
+  name='otp_AR6320.bin' start=0x1f7668 dot=0x1f7672 full@0x1f7668='otp_AR6320.bin'
+  name='utf_4100016c.bin' start=0x1f7710 dot=0x1f771c full@0x1f7710='utf_4100016c.bin'
+  name='utf.bin' start=0x1f7728 dot=0x1f772b full@0x1f7728='utf.bin'
+  name='qca61x4.bin' start=0x1f788d dot=0x1f7894 full@0x1f7870='\\SystemRoot\\System32\\drivers\\qca61x4.bin'
+  name='fakeBoardData_AR6320.bin' start=0x1f78bd dot=0x1f78d1 full@0x1f78a0='\\SystemRoot\\System32\\drivers\\fakeBoardData_AR6320.bin'
+  name='qwlan30.bin' start=0x1f78f5 dot=0x1f78fc full@0x1f78d8='\\SystemRoot\\System32\\DRIVERS\\qwlan30.bin'
+  name='bdwlan30.bin' start=0x1f7925 dot=0x1f792d full@0x1f7908='\\SystemRoot\\System32\\DRIVERS\\bdwlan30.bin'
+  distinct=12 ['bdwlan30.bin', 'bdwlctl.bin', 'codeswap.bin', 'fakeBoardData_AR6320.bin', 'otp.bin', 'otp_AR6320.bin', 'otp_AR9888v1.bin', 'otp_AR9888v2.bin', 'qca61x4.bin', 'qwlan30.bin', 'utf.bin', 'utf_4100016c.bin']
+
+EXT .bin UTF16LE count=1 dots=['0x1cdc9e']
+  name='%swlfw_cal_%02d.bin' start=0x1cdc80 dot=0x1cdc9e full@0x1cdc80='%swlfw_cal_%02d.bin'
+  distinct=1 ['%swlfw_cal_%02d.bin']
+
+EXT .mbn ASCII count=0 dots=[]
+  distinct=0 []
+
+EXT .mbn UTF16LE count=0 dots=[]
+  distinct=0 []
+
+EXT .dat ASCII count=2 dots=['0x250', '0x224c7c']
+  name='H.dat' start=0x24f dot=0x250 full@0x24f='H.data'
+  name='.dat' start=0x224c7c dot=0x224c7c full@0x224c7c='.data'
+  distinct=2 ['.dat', 'H.dat']
+
+EXT .dat UTF16LE count=0 dots=[]
+  distinct=0 []
+
+EXT .msc ASCII count=2 dots=['0x1df964', '0x206418']
+  name='data.msc' start=0x1df960 dot=0x1df964 full@0x1df960='data.msc'
+  name='Data.msc' start=0x206414 dot=0x206418 full@0x206410="%s: Data.msc Version %d doesn't match with Firmware version %d"
+  distinct=2 ['Data.msc', 'data.msc']
+
+EXT .msc UTF16LE count=1 dots=['0x206084']
+  name='%sData.msc' start=0x206078 dot=0x206084 full@0x206078='%sData.msc'
+  distinct=1 ['%sData.msc']
+
+EXT .txt ASCII count=1 dots=['0x1f6652']
+  name='macaddress.txt' start=0x1f6648 dot=0x1f6652 full@0x1f6648='macaddress.txt'
+  distinct=1 ['macaddress.txt']
+
+EXT .txt UTF16LE count=3 dots=['0x1f13c0', '0x1f6bac', '0x1f6c4e']
+  name='ce-patch.txt' start=0x1f13b0 dot=0x1f13c0 full@0x1f13b0='ce-patch.txt'
+  name='macaddress.txt' start=0x1f6b98 dot=0x1f6bac full@0x1f6b98='macaddress.txt'
+  name='macaddress.txt' start=0x1f6c3a dot=0x1f6c4e full@0x1f6c00='\\SystemRoot\\System32\\drivers\\macaddress.txt'
+  distinct=2 ['ce-patch.txt', 'macaddress.txt']
+
+== TOKENS ==
+TOK FWFileName ASCII x2 ['0x1f6531', '0x1f6561'] cases=['FWFileName', 'FWFileName']
+TOK FWFileName UTF16LE x1 ['0x1df870'] cases=['FWFileName']
+TOK DBFileName ASCII x2 ['0x1f66e1', '0x1f6711'] cases=['DBFileName', 'DBFileName']
+TOK DBFileName UTF16LE x1 ['0x1df948'] cases=['DBFileName']
+TOK BoardDataFileName ASCII x2 ['0x1f65dd', '0x1f7838'] cases=['BoardDataFileName', 'BoarddataFileName']
+TOK BoardDataFileName UTF16LE x1 ['0x1df8c8'] cases=['BoardDataFileName']
+TOK BoardDataFilePath ASCII x1 ['0x1f65a5'] cases=['BoardDataFilePath']
+TOK BoardDataFilePath UTF16LE x1 ['0x1df8f0'] cases=['BoardDataFilePath']
+TOK BoardDataCtlFileName UTF16LE x1 ['0x1df888'] cases=['BoardDataCtlFileName']
+TOK MacLocation ASCII x3 ['0x1f6615', '0x1f6664', '0x1f668c'] cases=['MacLocation', 'MacLocation', 'MacLocation']
+TOK MacLocation UTF16LE x1 ['0x1df930'] cases=['MacLocation']
+TOK LoadDppBDF UTF16LE x1 ['0x1df918'] cases=['LoadDppBDF']
+TOK bdwlan ASCII x1 ['0x1f7925'] cases=['bdwlan']
+TOK bdwlan UTF16LE x2 ['0x1cdf1c', '0x1cdf3c'] cases=['bdwlan', 'bdwlan']
+TOK data.msc ASCII x2 ['0x1df960', '0x206414'] cases=['data.msc', 'Data.msc']
+TOK data.msc UTF16LE x1 ['0x20607c'] cases=['Data.msc']
+TOK Data.msc ASCII x2 ['0x1df960', '0x206414'] cases=['data.msc', 'Data.msc']
+TOK Data.msc UTF16LE x1 ['0x20607c'] cases=['Data.msc']
+TOK %sbdwlan UTF16LE x2 ['0x1cdf18', '0x1cdf38'] cases=['%sbdwlan', '%sbdwlan']
+TOK bdwlan30.bin ASCII x1 ['0x1f7925'] cases=['bdwlan30.bin']
+
+== PATH RUNS containing .bin/.mbn/.msc/.dat (full printable) ==
+A @0x1f7870 '\\SystemRoot\\System32\\drivers\\qca61x4.bin'
+A @0x1f78a0 '\\SystemRoot\\System32\\drivers\\fakeBoardData_AR6320.bin'
+A @0x1f78d8 '\\SystemRoot\\System32\\DRIVERS\\qwlan30.bin'
+A @0x1f7908 '\\SystemRoot\\System32\\DRIVERS\\bdwlan30.bin'
+A @0x206410 "%s: Data.msc Version %d doesn't match with Firmware version %d"
+U @0x1cdc80 '%swlfw_cal_%02d.bin'
+U @0x206078 '%sData.msc'
+
+== INF DUMP relevant ==
+
+INF vendor/drivers/Drivers/WLAN/qcwlan7150.inf size=28484 sha=2749edfca75f481fd2851aaf9249c0cf703fb02efe4d1fc2e16b0040fdc591fe bom=fffe
+ lines=344
+ sections: [(11, '[version]'), (20, '[ControlFlags]'), (23, '[Manufacturer]'), (27, '[QUALCOMM.NTARM64.10.0...16299]'), (38, '[QcWlan.ndi.NTARM64]'), (51, '[WDTFSOCDeviceCategory]'), (54, '[QcWlan.ndi.NTARM64.Services]'), (59, '[QcWlan.ndi.NTARM64.HW]'), (63, '[QcWlan.NMODEM.ndi.NTARM64]'), (75, '[QcWlan.NMODEM.ndi.NTARM64.Services]'), (80, '[QcWlan.NMODEM.ndi.NTARM64.HW]'), (87, '[QcWlan.ndi.NTARM64.Interfaces]'), (90, '[QcWlan.NMODEM.ndi.NTARM64.Interfaces]'), (93, '[QcWlan.I.addPath]'), (96, '[QcWlan.addPath.AddReg]'), (102, '[QcWlan.Reg]'), (112, '[SourceDisksNames]'), (119, '[SourceDisksFiles]'), (129, '[SourceDisksFiles.ARM64]'), (135, '[DestinationDirs]'), (140, '[QcWlan.CopyFiles]'), (143, '[WlanFWFiles]'), (148, '[bdwlanFiles]'), (160, '[QcWlan.Service]'), (169, '[QcWlan11n.reg]'), (223, '[D0PC.reg]'), (230, '[wowenable.reg]'), (234, '[TxBf.reg]'), (237, '[MAS.reg]'), (245, '[DriverMode.Reg]'), (248, '[enableVht2G.reg]'), (252, '[rsc.reg]'), (265, '[lso.reg]'), (278, '[QcWlan.EventLog]'), (281, '[QcWlan.AddEventLog.reg]'), (285, '[fwVersion.reg]'), (292, '[caps.reg]'), (308, '[Autologger.reg]'), (319, '[modemconcern.reg]'), (327, '[Strings]')]
+ --SECTION 54:[QcWlan.ndi.NTARM64.Services] span 54-58
+  54: '[QcWlan.ndi.NTARM64.Services]'
+  55: 'Include    = netvwifibus.inf'
+  56: 'Needs      = VWiFiBus.Services'
+  57: 'AddService = qcwlan, 2, QcWlan.Service, QcWlan.EventLog'
+  58: ''
+ --SECTION 75:[QcWlan.NMODEM.ndi.NTARM64.Services] span 75-79
+  75: '[QcWlan.NMODEM.ndi.NTARM64.Services]'
+  76: 'Include    = netvwifibus.inf'
+  77: 'Needs      = VWiFiBus.Services'
+  78: 'AddService = qcwlan, 2, QcWlan.Service, QcWlan.EventLog'
+  79: ''
+ --SECTION 119:[SourceDisksFiles] span 119-128
+  119: '[SourceDisksFiles]'
+  120: ''
+  121: 'wlanmdsp.mbn = 1,'
+  122: ''
+  123: ''
+  124: 'data.msc   = 1,'
+  125: 'bdwlan.bin = 1,'
+  126: ''
+  127: 'qcwlan7150.sys = 1'
+  128: ''
+ --SECTION 129:[SourceDisksFiles.ARM64] span 129-134
+  129: '[SourceDisksFiles.ARM64]'
+  130: 'qcwlan7150.sys = 1'
+  131: ''
+  132: ';-----------------------------------------------------------------------------'
+  133: '; DestinationDirs'
+  134: ';-----------------------------------------------------------------------------'
+ --SECTION 135:[DestinationDirs] span 135-139
+  135: '[DestinationDirs]'
+  136: 'QcWlan.CopyFiles = 13'
+  137: 'bdwlanFiles      = 13'
+  138: 'WlanFWFiles      = 13'
+  139: ''
+ --SECTION 140:[QcWlan.CopyFiles] span 140-142
+  140: '[QcWlan.CopyFiles]'
+  141: 'qcwlan7150.sys,,, 2'
+  142: ''
+ --SECTION 143:[WlanFWFiles] span 143-147
+  143: '[WlanFWFiles]'
+  144: ''
+  145: 'wlanmdsp.mbn'
+  146: ''
+  147: ''
+ --SECTION 148:[bdwlanFiles] span 148-159
+  148: '[bdwlanFiles]'
+  149: ''
+  150: 'data.msc'
+  151: 'bdwlan.bin'
+  152: ''
+  153: ''
+  154: ''
+  155: ''
+  156: ';-----------------------------------------------------------------------------'
+  157: '; Driver and Service Section'
+  158: ';-----------------------------------------------------------------------------'
+  159: ''
+ CopyFiles= lines:
+  40: 'Needs              = VWiFiBus.CopyFiles'
+  47: 'CopyFiles          = QcWlan.CopyFiles, bdwlanFiles,   WlanFWFiles'
+  65: 'Needs              = VWiFiBus.CopyFiles'
+  72: 'CopyFiles          = QcWlan.CopyFiles, bdwlanFiles,   WlanFWFiles'
+  136: 'QcWlan.CopyFiles = 13'
+ DIRID-ish Dest lines containing '= 13' or DIRID:
+  133: '; DestinationDirs'
+  135: '[DestinationDirs]'
+  136: 'QcWlan.CopyFiles = 13'
+  137: 'bdwlanFiles      = 13'
+  138: 'WlanFWFiles      = 13'
+ firmware-class lines (.bin/.mbn/.dat/.msc CI):
+  97: 'HKR,, Local,, %13%\\WLANMDSP.MBN'
+  121: 'wlanmdsp.mbn = 1,'
+  124: 'data.msc   = 1,'
+  125: 'bdwlan.bin = 1,'
+  145: 'wlanmdsp.mbn'
+  150: 'data.msc'
+  151: 'bdwlan.bin'
+ hash/path/service-ish lines (wlanpathmapping|hashmapping|remote|qcpil|qcsubsys|wlan_pd|rfs\\msm):
+
+INF vendor/drivers/Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.inf size=41340 sha=e1f7c4035c8b4cf99abf53dee4f94765f2d99b93be6053b4ef232863827c26ab bom=fffe
+ lines=509
+ sections: [(13, '[Version]'), (22, '[DestinationDirs]'), (25, '[SourceDisksNames]'), (28, '[SourceDisksFiles]'), (32, '[ControlFlags]'), (39, '[Manufacturer]'), (42, '[WDTFSOCDeviceCategory]'), (45, '[Standard.NTARM64.10.0...16299]'), (64, '[Standard.NTARM64.10.0...18912]'), (83, '[SUBSYS_TI_Device.NT]'), (88, '[SUBSYS_TI_Device.NT.HW]'), (91, '[SUBSYS_Device.NT]'), (96, '[SUBSYS_Device.NT.HW]'), (99, '[SUBSYS_TI_Device_ADSP.NT]'), (104, '[SUBSYS_TI_Device_ADSP.NT.HW]'), (107, '[SUBSYS_Device_ADSP.NT]'), (112, '[SUBSYS_Device_ADSP.NT.HW]'), (116, '[SUBSYS_TI_Device.NT.Services]'), (119, '[SUBSYS_Device.NT.Services]'), (122, '[SUBSYS_TI_Device_ADSP.NT.Services]'), (125, '[SUBSYS_Device_ADSP.NT.Services]'), (128, '[SUBSYS_Device_AMSS_MSM.NT]'), (133, '[SUBSYS_Device_AMSS_MSM.NT.HW]'), (136, '[SUBSYS_Device_AMSS_MSM_MQBI.NT]'), (141, '[SUBSYS_Device_AMSS_MSM_MQBI.NT.HW]'), (144, '[SUBSYS_Device_AMSS_APQ_A.NT]'), (149, '[SUBSYS_Device_AMSS_APQ_A.NT.HW]'), (152, '[SUBSYS_TI_Device_AMSS_MPTM.NT]'), (155, '[SUBSYS_TI_Device_AMSS_MPTM.NT.HW]'), (158, '[SUBSYS_Device_AMSS_MPTM.NT]'), (161, '[SUBSYS_Device_AMSS_MPTM.NT.HW]'), (165, '[SUBSYS_Device_AMSS_MSM.NT.Services]'), (168, '[SUBSYS_Device_AMSS_MSM_MQBI.NT.Services]'), (171, '[SUBSYS_Device_AMSS_APQ_A.NT.Services]'), (174, '[SUBSYS_TI_Device_AMSS_MPTM.NT.Services]'), (177, '[SUBSYS_Device_AMSS_MPTM.NT.Services]'), (180, '[SUBSYSACL]'), (183, '[Drivers_Dir]'), (188, '[AMSS_PDInfo]'), (193, '[AMSS_Children_MSM]'), (250, '[AMSS_Children_MSM_MQBI]'), (291, '[AMSS_Children_APQ_A]'), (304, '[ADSP_PDInfo]'), (309, '[ADSP_Children]'), (368, '[SUBSYSReg]'), (402, '[SUBSYSReg_AMSS_COMMON]'), (417, '[SUBSYSReg_AMSS_MSM]'), (420, '[SUBSYSReg_AMSS_APQ_A]'), (424, '[SUBSYSReg_AMSS_MPTM]'), (435, '[SUBSYS_TI_Service_Inst]'), (442, '[SUBSYS_Service_Inst]'), (450, '[SUBSYSINST]'), (460, '[SUBSYS_Device.NT.Wdf]'), (462, '[SUBSYS_wdfsect]'), (465, '[WLAN_Hashmapping]'), (474, '[Strings]')]
+ --SECTION 22:[DestinationDirs] span 22-24
+  22: '[DestinationDirs]'
+  23: 'Drivers_Dir = 13'
+  24: ''
+ --SECTION 28:[SourceDisksFiles] span 28-31
+  28: '[SourceDisksFiles]'
+  29: 'qcsubsys7150.sys   = 1'
+  30: 'qcsubsysti7150.sys = 1'
+  31: ''
+ --SECTION 116:[SUBSYS_TI_Device.NT.Services] span 116-118
+  116: '[SUBSYS_TI_Device.NT.Services]'
+  117: 'AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_TI_Service_Inst'
+  118: ''
+ --SECTION 119:[SUBSYS_Device.NT.Services] span 119-121
+  119: '[SUBSYS_Device.NT.Services]'
+  120: 'AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_Service_Inst'
+  121: ''
+ --SECTION 122:[SUBSYS_TI_Device_ADSP.NT.Services] span 122-124
+  122: '[SUBSYS_TI_Device_ADSP.NT.Services]'
+  123: 'AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_TI_Service_Inst'
+  124: ''
+ --SECTION 125:[SUBSYS_Device_ADSP.NT.Services] span 125-127
+  125: '[SUBSYS_Device_ADSP.NT.Services]'
+  126: 'AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_Service_Inst'
+  127: ''
+ --SECTION 165:[SUBSYS_Device_AMSS_MSM.NT.Services] span 165-167
+  165: '[SUBSYS_Device_AMSS_MSM.NT.Services]'
+  166: 'AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_TI_Service_Inst'
+  167: ''
+ --SECTION 168:[SUBSYS_Device_AMSS_MSM_MQBI.NT.Services] span 168-170
+  168: '[SUBSYS_Device_AMSS_MSM_MQBI.NT.Services]'
+  169: 'AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_Service_Inst'
+  170: ''
+ --SECTION 171:[SUBSYS_Device_AMSS_APQ_A.NT.Services] span 171-173
+  171: '[SUBSYS_Device_AMSS_APQ_A.NT.Services]'
+  172: 'AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_Service_Inst'
+  173: ''
+ --SECTION 174:[SUBSYS_TI_Device_AMSS_MPTM.NT.Services] span 174-176
+  174: '[SUBSYS_TI_Device_AMSS_MPTM.NT.Services]'
+  175: 'AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_TI_Service_Inst'
+  176: ''
+ --SECTION 177:[SUBSYS_Device_AMSS_MPTM.NT.Services] span 177-179
+  177: '[SUBSYS_Device_AMSS_MPTM.NT.Services]'
+  178: 'AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_Service_Inst'
+  179: ''
+ --SECTION 465:[WLAN_Hashmapping] span 465-473
+  465: '[WLAN_Hashmapping]'
+  466: 'HKR, WlanPathMapping, Remote, %REG_SZ%, \\rfs\\msm\\mpss\\readonly\\firmware\\image\\wlanmdsp.mbn'
+  467: ''
+  468: ';***************************************************************************************************************************'
+  469: ';    DONOT DELETE THE EMPTY PLACEHOLDERS BELOW. THEY WILL BE AUTOPOPULATED DURING BUILD TIME'
+  470: ';***************************************************************************************************************************'
+  471: ''
+  472: ''
+  473: ''
+ CopyFiles= lines:
+  84: 'CopyFiles   = Drivers_Dir'
+  92: 'CopyFiles   = Drivers_Dir'
+  100: 'CopyFiles   = Drivers_Dir'
+  108: 'CopyFiles   = Drivers_Dir'
+  129: 'CopyFiles   = Drivers_Dir'
+  137: 'CopyFiles   = Drivers_Dir'
+  145: 'CopyFiles   = Drivers_Dir'
+ DIRID-ish Dest lines containing '= 13' or DIRID:
+  22: '[DestinationDirs]'
+  23: 'Drivers_Dir = 13'
+ firmware-class lines (.bin/.mbn/.dat/.msc CI):
+  466: 'HKR, WlanPathMapping, Remote, %REG_SZ%, \\rfs\\msm\\mpss\\readonly\\firmware\\image\\wlanmdsp.mbn'
+ hash/path/service-ish lines (wlanpathmapping|hashmapping|remote|qcpil|qcsubsys|wlan_pd|rfs\\msm):
+  6: ';    QCSUBSYS.INX '
+  19: 'CatalogFile = qcsubsys7150.cat'
+  29: 'qcsubsys7150.sys   = 1'
+  30: 'qcsubsysti7150.sys = 1'
+  117: 'AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_TI_Service_Inst'
+  120: 'AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_Service_Inst'
+  123: 'AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_TI_Service_Inst'
+  126: 'AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_Service_Inst'
+  134: 'AddReg = SUBSYSACL, AMSS_Children_MSM, WLAN_Hashmapping, AMSS_PDInfo'
+  142: 'AddReg = SUBSYSACL, AMSS_Children_MSM_MQBI, WLAN_Hashmapping, AMSS_PDInfo'
+  150: 'AddReg = SUBSYSACL, AMSS_Children_APQ_A, WLAN_Hashmapping, AMSS_PDInfo'
+  166: 'AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_TI_Service_Inst'
+  169: 'AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_Service_Inst'
+  172: 'AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_Service_Inst'
+  175: 'AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_TI_Service_Inst'
+  178: 'AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_Service_Inst'
+  184: 'qcsubsys7150.sys'
+  185: 'qcsubsysti7150.sys'
+  190: 'HKR, PDInfo\\0, "PDName", %REG_SZ%,    %WLAN_PD_NAME%'
+  191: 'HKR, PDInfo\\0, "GUID",   %REG_SZ%,    %GUID_WLAN_PD%'
+  203: 'HKR, Desktop\\0, "SurpriseRemovePD", %REG_SZ%,    %GUID_WLAN_PD%'
+  231: 'HKR, Mobile\\0, "SurpriseRemovePD", %REG_SZ%,    %GUID_WLAN_PD%'
+  260: 'HKR, Desktop\\0, "SurpriseRemovePD", %REG_SZ%,    %GUID_WLAN_PD%'
+  280: 'HKR, Mobile\\0, "SurpriseRemovePD", %REG_SZ%,    %GUID_WLAN_PD%'
+  301: 'HKR, Desktop\\0, "SurpriseRemovePD", %REG_SZ%,    %GUID_WLAN_PD%'
+  440: 'ServiceBinary = %13%\\qcsubsysti7150.sys'
+  447: 'ServiceBinary = %13%\\qcsubsys7150.sys'
+  461: 'KmdfService = qcsubsys, SUBSYS_wdfsect'
+  465: '[WLAN_Hashmapping]'
+  466: 'HKR, WlanPathMapping, Remote, %REG_SZ%, \\rfs\\msm\\mpss\\readonly\\firmware\\image\\wlanmdsp.mbn'
+  506: 'GUID_WLAN_PD  = "{AAC57310-BE12-4727-8523-76C215D1EC39}"'
+  507: 'WLAN_PD_NAME  = "msm/modem/wlan_pd"'
+
+== DISK WALK 4 dirs ==
+vendor/drivers/Drivers/WLAN 6 ['vendor/drivers/Drivers/WLAN/Data.msc', 'vendor/drivers/Drivers/WLAN/WLANMDSP.MBN', 'vendor/drivers/Drivers/WLAN/bdwlan.bin', 'vendor/drivers/Drivers/WLAN/qcwlan7150.cat', 'vendor/drivers/Drivers/WLAN/qcwlan7150.inf', 'vendor/drivers/Drivers/WLAN/qcwlan7150.sys']
+vendor/drivers/Drivers/Subsystems/CombinedSubsystem 4 ['vendor/drivers/Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.cat', 'vendor/drivers/Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.inf', 'vendor/drivers/Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.sys', 'vendor/drivers/Drivers/Subsystems/CombinedSubsystem/qcsubsysti7150.sys']
+vendor/drivers/Extensions/HexagonLoader 2 ['vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf', 'vendor/drivers/Extensions/HexagonLoader/qcpilext7150.cat']
+vendor/drivers/Drivers/SOC/HexagonLoader 4 ['vendor/drivers/Drivers/SOC/HexagonLoader/QcSkExt7150.exe', 'vendor/drivers/Drivers/SOC/HexagonLoader/qcpil7150.cat', 'vendor/drivers/Drivers/SOC/HexagonLoader/qcpil7150.inf', 'vendor/drivers/Drivers/SOC/HexagonLoader/qcpil7150.sys']
+total4 16
+DEMAND4 'bdwlctl.bin' x0 []
+DEMAND4 'codeswap.bin' x0 []
+DEMAND4 'otp.bin' x0 []
+DEMAND4 'otp_AR9888v1.bin' x0 []
+DEMAND4 'otp_AR9888v2.bin' x0 []
+DEMAND4 'otp_AR6320.bin' x0 []
+DEMAND4 'utf_4100016c.bin' x0 []
+DEMAND4 'utf.bin' x0 []
+DEMAND4 'qca61x4.bin' x0 []
+DEMAND4 'fakeBoardData_AR6320.bin' x0 []
+DEMAND4 'qwlan30.bin' x0 []
+DEMAND4 'bdwlan30.bin' x0 []
+DEMAND4 'wlanmdsp.mbn' x1 [('vendor/drivers/Drivers/WLAN/WLANMDSP.MBN', 3983056, '74a3040c1399b99abeed4b60e87af72682c3395f29fb1c2155e930d655bfcd8e')]
+DEMAND4 'bdwlan.bin' x1 [('vendor/drivers/Drivers/WLAN/bdwlan.bin', 26328, '902d380c3a59f5af480d5e4f748a5b577dadcb99b602d27a54ddc88724fe8fd9')]
+DEMAND4 'Data.msc' x1 [('vendor/drivers/Drivers/WLAN/Data.msc', 648168, 'cb869f99c7fac713d4b271c4ca656f32338347e18c2668714523bf8a97578e5b')]
+DEMAND4 '%swlfw_cal_%02d.bin' x0 []
+DEMAND4 'regdb.bin' x0 []
+
+== DISK WALK project (exclude .git) name only ==
+project files excl .git (incl tmp/out/vendor...) 32692
+PROJ 'bdwlctl.bin' x0 []
+PROJ 'codeswap.bin' x0 []
+PROJ 'otp.bin' x0 []
+PROJ 'otp_AR9888v1.bin' x0 []
+PROJ 'otp_AR9888v2.bin' x0 []
+PROJ 'otp_AR6320.bin' x0 []
+PROJ 'utf_4100016c.bin' x0 []
+PROJ 'utf.bin' x0 []
+PROJ 'qca61x4.bin' x0 []
+PROJ 'fakeBoardData_AR6320.bin' x0 []
+PROJ 'qwlan30.bin' x0 []
+PROJ 'bdwlan30.bin' x0 []
+PROJ 'wlanmdsp.mbn' x2 ['vendor/drivers/Drivers/WLAN/WLANMDSP.MBN', 'tmp/phase-drivers2/moorea-pristine/Drivers/WLAN/WLANMDSP.MBN']
+PROJ 'bdwlan.bin' x2 ['vendor/drivers/Drivers/WLAN/bdwlan.bin', 'tmp/phase-drivers2/moorea-pristine/Drivers/WLAN/bdwlan.bin']
+PROJ 'Data.msc' x2 ['vendor/drivers/Drivers/WLAN/Data.msc', 'tmp/phase-drivers2/moorea-pristine/Drivers/WLAN/Data.msc']
+PROJ '%swlfw_cal_%02d.bin' x0 []
+PROJ 'regdb.bin' x0 []
+
+== ARCHIVES in 4 dirs ==
+archive scan done (none listed = none in 4 dirs)
+
+== ARCHIVES project-wide by suffix (name walk only, count) ==
+
+== Data.msc head ==
+size 648168 sha cb869f99c7fac713d4b271c4ca656f32338347e18c2668714523bf8a97578e5b
+1 'VERSION:841122739'
+2 ''
+3 '5,IIII,COEX_MWS_ANT_DIVERSITY: chnmsk completed Rx:0x%x, Tx:0x%x, Cal:%d, ReqId:%d '
+
+== EXTRA1 windows/runs ==
+-- window centre 0x1cdf18 [0x1cde78,0x1cdfb8)
+ A @0x1cde78 'BDF file : %ls '
+ A @0x1cde90 '%s: GetDPP_KMDF Failed! dppDataSize %d'
+ A @0x1cdeb8 '%s: Try BDF file fail : %ls '
+ A @0x1cded8 'no dpp bdf, try OS folder'
+ A @0x1cdf58 '%s: BDF file : %ls '
+ A @0x1cdf70 '%s: Fail to open BDF file'
+ A @0x1cdf90 'wlfw_send_bdf_download_req'
+ A @0x1cdfb0 '%s: get '
+ U @0x1cdef8 '%02X'
+ U @0x1cdf18 '%sbdwlanu.b%s'
+ U @0x1cdf38 '%sbdwlan.b%s'
+-- window centre 0x1f6508 [0x1f6468,0x1f65a8)
+ A @0x1f6468 'locate device object.'
+ A @0x1f6480 'ath: Cannot allocate softc'
+ A @0x1f64a0 'adf_nbuf pool allcation failed!'
+ A @0x1f64c0 'hif_open failed!'
+ A @0x1f6508 '\\SystemRoot\\System32\\drivers\\'
+ A @0x1f6528 '%s: scn->FWFileName add default PATH %s'
+ A @0x1f6558 '%s: scn->FWFileName path+nameFromRegKey %s'
+ A @0x1f6588 '%s: len=%d pMpRegParameters->Boa'
+ U @0x1f64d8 'IoGetDriverDirectory'
+-- window centre 0x206078 [0x205fd8,0x206118)
+ A @0x205fd8 'mystrdup'
+ A @0x205fe8 '%s: Fail to allocate %d bytes memory.'
+ A @0x206010 'dbglog_read_database'
+ A @0x206030 '%s: ZwCreateFile failed Status = 0x%X, trying to read default db file'
+ A @0x206090 '%s: DB file : %ls '
+ A @0x2060a8 '%s: read default db file failed Status = 0x%X'
+ A @0x2060d8 '%s: ZwQueryInformationFile failed Status = 0x%X'
+ A @0x206110 '%s: file'
+ U @0x206078 '%sData.msc'
+-- window centre 0x1f7908 [0x1f7868,0x1f79a8)
+ A @0x1f7868 'om DPP'
+ A @0x1f7870 '\\SystemRoot\\System32\\drivers\\qca61x4.bin'
+ A @0x1f78a0 '\\SystemRoot\\System32\\drivers\\fakeBoardData_AR6320.bin'
+ A @0x1f78d8 '\\SystemRoot\\System32\\DRIVERS\\qwlan30.bin'
+ A @0x1f7908 '\\SystemRoot\\System32\\DRIVERS\\bdwlan30.bin'
+ A @0x1f7938 '%s: Eeprom memory allocation failed'
+ A @0x1f7960 '%s: BMI operation failed: %d'
+ A @0x1f7980 'Board extended Data download address: 0x'
+-- window centre 0x1df960 [0x1df8c0,0x1dfa00)
+ A @0x1df960 'data.msc'
+ U @0x1df8c8 'BoardDataFileName'
+ U @0x1df8f0 'BoardDataFilePath'
+ U @0x1df918 'LoadDppBDF'
+ U @0x1df930 'MacLocation'
+ U @0x1df948 'DBFileName'
+ U @0x1df970 'D3TimingOpEnable'
+ U @0x1df998 'RxFullOffloadEnable'
+ U @0x1df9c0 'enableDMAv3'
+ U @0x1df9d8 'NumOfMapRegisters'
+
+== EXTRA2 .data context ==
+0x250 b'\x1c\xe6\x04\x00\x00\xc0\x1d\x00\x00\xe8\x04\x00\x00\xae\x1d\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00@\x00\x00H.data\x00\x00\x00 \xa7\n\x00\x00\xb0"\x00\x00\x00\x04\x00\x00\x96"\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+ run 0x24f b'H.data'
+0x224c7c b'zzdbg\x00\x00\x00\xd0_"\x00LF\x00\x00.xdata\x00\x00\x00\xb0"\x00\xd0\xfe\x03\x00.data\x00\x00\x00\xd0\xae&\x00\x10\x00\x00\x00.kmdfclassbind$a'
+ run 0x224c7c b'.data'
+
+== EXTRA3 INF extra sections ==
+INF vendor/drivers/Drivers/WLAN/qcwlan7150.inf
+ --38-50
+ 38: '[QcWlan.ndi.NTARM64]'
+ 39: 'Include            = netvwifibus.inf'
+ 40: 'Needs              = VWiFiBus.CopyFiles'
+ 41: '*IfType            = 71\t\t; IF_TYPE_IEEE80211'
+ 42: '*MediaType         = 16\t\t; NdisMediumNative802_11'
+ 43: '*PhysicalMediaType = 9\t\t; NdisPhysicalMediumNative802_11'
+ 44: 'Characteristics    = 0x84    ; NCF_PHYSICAL | NCF_HAS_UI'
+ 45: 'BusType            = 15        ; PnP Bus'
+ 46: 'AddReg             = QcWlan.Reg,       QcWlan11n.reg, D0PC.reg,    wowenable.reg, TxBf.reg, MAS.reg, DriverMode.Reg, enableVht2G.reg, rsc.reg, lso.reg, fwVersion.Reg, caps.Reg, Autologger.reg'
+ 47: 'CopyFiles          = QcWlan.CopyFiles, bdwlanFiles,   WlanFWFiles'
+ 48: 'AddProperty        = WDTFSOCDeviceCategory'
+ 49: ''
+ 50: '; WLAN Device category for SoCs (WLAN is of type NORMAL = 0)'
+ --54-58
+ 54: '[QcWlan.ndi.NTARM64.Services]'
+ 55: 'Include    = netvwifibus.inf'
+ 56: 'Needs      = VWiFiBus.Services'
+ 57: 'AddService = qcwlan, 2, QcWlan.Service, QcWlan.EventLog'
+ 58: ''
+ --63-79
+ 63: '[QcWlan.NMODEM.ndi.NTARM64]'
+ 64: 'Include            = netvwifibus.inf'
+ 65: 'Needs              = VWiFiBus.CopyFiles'
+ 66: '*IfType            = 71\t\t; IF_TYPE_IEEE80211'
+ 67: '*MediaType         = 16\t\t; NdisMediumNative802_11'
+ 68: '*PhysicalMediaType = 9\t\t; NdisPhysicalMediumNative802_11'
+ 69: 'Characteristics    = 0x84    ; NCF_PHYSICAL | NCF_HAS_UI'
+ 70: 'BusType            = 15        ; PnP Bus'
+ 71: 'AddReg             = QcWlan.Reg,       QcWlan11n.reg, D0PC.reg,    wowenable.reg, TxBf.reg, MAS.reg, DriverMode.Reg, enableVht2G.reg, rsc.reg, lso.reg, fwVersion.Reg, caps.Reg, Autologger.reg, modemconcern.reg'
+ 72: 'CopyFiles          = QcWlan.CopyFiles, bdwlanFiles,   WlanFWFiles'
+ 73: 'AddProperty        = WDTFSOCDeviceCategory'
+ 74: ''
+ 75: '[QcWlan.NMODEM.ndi.NTARM64.Services]'
+ 76: 'Include    = netvwifibus.inf'
+ 77: 'Needs      = VWiFiBus.Services'
+ 78: 'AddService = qcwlan, 2, QcWlan.Service, QcWlan.EventLog'
+ 79: ''
+ --87-101
+ 87: '[QcWlan.ndi.NTARM64.Interfaces]'
+ 88: 'AddInterface = %wlanInterfaceGuid%,, QcWlan.I.addPath'
+ 89: ''
+ 90: '[QcWlan.NMODEM.ndi.NTARM64.Interfaces]'
+ 91: 'AddInterface = %wlanInterfaceGuid%,, QcWlan.I.addPath'
+ 92: ''
+ 93: '[QcWlan.I.addPath]'
+ 94: 'AddReg = QcWlan.addPath.AddReg'
+ 95: ''
+ 96: '[QcWlan.addPath.AddReg]'
+ 97: 'HKR,, Local,, %13%\\WLANMDSP.MBN'
+ 98: ''
+ 99: ';-----------------------------------------------------------------------------'
+ 100: '; Wireless Local Area Network Adaptor Common'
+ 101: ';-----------------------------------------------------------------------------'
+ --159-168
+ 159: ''
+ 160: '[QcWlan.Service]'
+ 161: 'DisplayName    = %QcWlan.Service.DispName%'
+ 162: 'ServiceType    = 1 ;%SERVICE_KERNEL_DRIVER%'
+ 163: 'StartType      = 3 ;%SERVICE_DEMAND_START%'
+ 164: 'ErrorControl   = 1 ;%SERVICE_ERROR_NORMAL%'
+ 165: 'ServiceBinary  = %13%\\qcwlan7150.sys'
+ 166: 'LoadOrderGroup = NDIS'
+ 167: ''
+ 168: ''
+INF vendor/drivers/Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.inf
+ --22-31
+ 22: '[DestinationDirs]'
+ 23: 'Drivers_Dir = 13'
+ 24: ''
+ 25: '[SourceDisksNames]'
+ 26: '1 = %DiskId1%'
+ 27: ''
+ 28: '[SourceDisksFiles]'
+ 29: 'qcsubsys7150.sys   = 1'
+ 30: 'qcsubsysti7150.sys = 1'
+ 31: ''
+ --83-92
+ 83: '[SUBSYS_TI_Device.NT]'
+ 84: 'CopyFiles   = Drivers_Dir'
+ 85: 'AddProperty = WDTFSOCDeviceCategory'
+ 86: 'AddReg      = SUBSYSReg'
+ 87: ''
+ 88: '[SUBSYS_TI_Device.NT.HW]'
+ 89: 'AddReg = SUBSYSACL'
+ 90: ''
+ 91: '[SUBSYS_Device.NT]'
+ 92: 'CopyFiles   = Drivers_Dir'
+ --180-192
+ 180: '[SUBSYSACL]'
+ 181: 'HKR,, Security,, "D:P(A;;GA;;;BA)(A;;GA;;;SY)(A;;GA;;;S-1-5-84-0-0-0-0-0)"'
+ 182: ''
+ 183: '[Drivers_Dir]'
+ 184: 'qcsubsys7150.sys'
+ 185: 'qcsubsysti7150.sys'
+ 186: ''
+ 187: ''
+ 188: '[AMSS_PDInfo]'
+ 189: 'HKR, PDInfo,   "NumPDs", %REG_DWORD%, 0x00000001'
+ 190: 'HKR, PDInfo\\0, "PDName", %REG_SZ%,    %WLAN_PD_NAME%'
+ 191: 'HKR, PDInfo\\0, "GUID",   %REG_SZ%,    %GUID_WLAN_PD%'
+ 192: ''
+ --435-461
+ 435: '[SUBSYS_TI_Service_Inst]'
+ 436: 'DisplayName   = %SUBSYS.SVCDESC%'
+ 437: 'ServiceType   = 1               ; SERVICE_KERNEL_DRIVER'
+ 438: 'StartType     = 3               ; SERVICE_DEMAND_START (3) SERVICE_SYSTEM_START (1)'
+ 439: 'ErrorControl  = 1               ; SERVICE_ERROR_NORMAL'
+ 440: 'ServiceBinary = %13%\\qcsubsysti7150.sys'
+ 441: 'AddReg        = SUBSYSINST'
+ 442: '[SUBSYS_Service_Inst]'
+ 443: 'DisplayName   = %SUBSYS.SVCDESC%'
+ 444: 'ServiceType   = 1               ; SERVICE_KERNEL_DRIVER'
+ 445: 'StartType     = 3               ; SERVICE_DEMAND_START (3) SERVICE_SYSTEM_START (1)'
+ 446: 'ErrorControl  = 1               ; SERVICE_ERROR_NORMAL'
+ 447: 'ServiceBinary = %13%\\qcsubsys7150.sys'
+ 448: 'AddReg        = SUBSYSINST'
+ 449: ''
+ 450: '[SUBSYSINST]'
+ 451: 'HKR, Parameters\\DIAG, "FreeReservedMemory",    %REG_DWORD%, 1'
+ 452: 'HKR, Parameters,      "DogBiteRegDump",        %REG_DWORD%, 1'
+ 453: 'HKR, Parameters,      "DebugSmp2pTimeout",     %REG_DWORD%, 1'
+ 454: 'HKR, Parameters,      "ADSPRestartEnabled",    %REG_DWORD%, 0'
+ 455: 'HKR, Parameters,      "AMSSRestartEnabled",    %REG_DWORD%, 1'
+ 456: 'HKR, Parameters,      "CdspRestartEnabled",    %REG_DWORD%, 0'
+ 457: 'HKR, Parameters,      "SpssRestartEnabled",    %REG_DWORD%, 0'
+ 458: 'HKR, Parameters,      "AMSSIgnoreWdogEnabled", %REG_DWORD%, 1'
+ 459: ''
+ 460: '[SUBSYS_Device.NT.Wdf]'
+ 461: 'KmdfService = qcsubsys, SUBSYS_wdfsect'
+
+== EXTRA4 archives/extensions project ==
+arch-like name hits 0 []
+top suffixes [('.log', 24220), ('.md', 3268), ('.py', 3138), ('.inf', 244), ('.cat', 224), ('.sys', 178), ('.dll', 122), ('.efi', 111), ('.txt', 80), ('.so', 72), ('.patch', 66), ('.1', 56), ('', 46), ('.acdb', 32), ('.img', 30), ('.inc', 25), ('.bin', 23), ('.mbn', 22), ('.exe', 20), ('.json', 18)]
+zip/tar/lz4 counts {'.zip': 0, '.tar': 0, '.lz4': 0, '.tgz': 0, '.7z': 0, '.gz': 0}
+
+== EXTRA5 pristine duplicate shas ==
+tmp/phase-drivers2/moorea-pristine/Drivers/WLAN/WLANMDSP.MBN True 3983056 74a3040c1399b99abeed4b60e87af72682c3395f29fb1c2155e930d655bfcd8e
+tmp/phase-drivers2/moorea-pristine/Drivers/WLAN/bdwlan.bin True 26328 902d380c3a59f5af480d5e4f748a5b577dadcb99b602d27a54ddc88724fe8fd9
+tmp/phase-drivers2/moorea-pristine/Drivers/WLAN/Data.msc True 648168 cb869f99c7fac713d4b271c4ca656f32338347e18c2668714523bf8a97578e5b
+INFCTX vendor/drivers/Drivers/SOC/HexagonLoader/qcpil7150.inf size=12706 sha=e4bcfe880e71adaf6d1b76f69cf2a8eb26ef035ffc9ea6ee684d9fd5615ea8bc lines=148
+ 6: ';    qcpil7150.INF'
+ 19: 'CatalogFile = qcpil7150.cat'
+ 22: '[DestinationDirs]'
+ 29: '[SourceDisksFiles]'
+ 30: 'qcpil7150.sys   = 1'
+ 47: 'CopyFiles   = Drivers_Dir'
+ 57: 'qcpil7150.sys'
+ 119: 'AddService = qcPILC, %SPSVCINST_ASSOCSERVICE%, PIL_Service_Inst'
+ 129: 'ServiceBinary  = %13%\\qcpil7150.sys'
+ 133: 'KmdfService = qcPILC, PIL_wdfsect'
+INFCTX vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf size=4360 sha=5d7ddf99c18c01806873065518505d0d9755cc9883379fbd5274e4c102c4915a lines=69
+ 6: ';    qcpilext.INX'
+ 20: 'CatalogFile = qcpilext7150.cat'

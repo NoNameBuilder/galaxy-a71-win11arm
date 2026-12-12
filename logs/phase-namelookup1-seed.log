@@ -1,0 +1,6 @@
+SEED scan consumers=1 locate_dram=1 counts={'"DRAM Above Kernel"': 1, '"DRAM Above Payload"': 0, '"DRAM Above Kernel 2"': 0, '"DRAM Above Kernel 3"': 0, '"DRAM Above Kernel 4"': 0, '"DRAM Above Kernel 5"': 0, '"DRAM Above Payload 2"': 0}
+PASS  seeded copy: consumer x1 classified (discriminates vs expected 0)
+SEED discriminates=True (expected consumer=0 verdict would FAIL on this tree)
+PASS  seed production trees untouched
+PASS  seed scratch removed
+RESULT FAIL (seeded copy, rc=1 as required)

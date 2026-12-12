@@ -1,0 +1,5 @@
+scratch_absent=True path=/home/signalss/galaxy-a71-win11arm/tmp/phase-validmap1
+/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c dced274a5e31484b647e643fa255439a9a6f6eb5fc210671233614ed80ef2edb MATCH
+/home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/a71.dsc ed82f9d778b5f1686f38a1ba926e68d7c3c4a7bc169d48863dc750f11f58cc53 MATCH
+/home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/a71.dec e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 MATCH
+/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Sec/Sec.c 9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754 MATCH

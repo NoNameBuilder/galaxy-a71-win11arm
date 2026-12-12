@@ -1,0 +1,41 @@
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS census lcd_id count=4 offsets [196397, 198136, 198249, 198269]
+PASS census samsung_panel_select_xml_data count=1 offsets [196532]
+PASS census Selected - Panel ID count=1 offsets [196566]
+PASS census Selected-Panel-ID count=0 offsets []
+PASS census Selected count=1 offsets [196566]
+PASS census Panel ID count=1 offsets [196577]
+PASS census PanelId count=1 offsets [255742]
+PASS census matched count=1 offsets [196374]
+PASS census NEXT count=1 offsets [196479]
+PASS census choose last count=1 offsets [196495]
+PASS win counts lcd196397=19 samsung196532=23 selected196566=24 (19, 23, 24)
+PASS combined span [196141,196822) 681B <=8KiB exact 29 runs span=681 runs=29
+PASS primary window runs subset of union
+PASS second union [197880,198525) 645B exact 20 runs span=645 runs=20
+PASS ID subset exact (gap4+second7)
+PASS gap [196822,197880) quoted 4 in no token window
+PASS second omitted 13 offsets exact [197898, 197952, 197979, 198008, 198047, 198300, 198322, 198349, 198370, 198441, 198462, 198473, 198513]
+PASS total quoted runs 40 <=40
+PASS 0x list exact 15 in quoted runs [(196310, '0x%x'), (196406, '0x%06x'), (196652, '0x%02x'), (196810, '0x%02x'), (196839, '0x%02x'), (197708, '0x%02x'), (197721, '0x%02x'), (197734, '0x%02x'), (197747, '0x%02x'), (197761, '0x%02x'), (197843, '0x%02x'), (197856, '0x%02x'), (197869, '0x%02x'), (198256, '0x'), (198277, '0x')]
+PASS concrete 0x constants x0 in quoted runs []
+PASS opens/xmls [213822, 228737, 234218, 239219, 244143, 249037] / [211892, 224460, 230033, 235034, 239958, 244854]
+PASS PanelId=0 in all headers
+PASS audit token LCDSEL-SEQUENCE-NAMED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token LCDSEL_OFFS=lcd_id=196397,198136,198249,198269;samsung_panel_select_xml_data=196532;Selected=196566;PanelId=255742
+PASS audit token LCDSEL_SPAN=196141-196822:681B:runs29
+PASS audit token LCDSEL_QUOTED=29+11=40
+PASS audit token LCDSEL_0X=0x%x:1,0x%06x:1,0x%02x:11,0xbare:2,total15,concrete0
+PASS audit token LCDSEL_SECOND_UNION=197880-198525:645B:runs20:quoted7:omitted13
+PASS audit token LCDSEL_GAP=196822-197880:1058B
+PASS audit token 196532 samsung_panel_select_xml_data
+PASS audit token 196393 %a: lcd_id : 0x%06x
+PASS audit token 196361 %a: panel is matched : num(%d)
+PASS audit token 196302 ddi_id: 0x%x
+PASS audit token 197686 read_ddi_id[%d]: id1: 0x%02x, id2: 0x%02x, id3: 0x%02x type: 0x%02x color: 0x%02x
+PASS audit token 198248  lcd_id=0x
+PASS audit token 198117 %a: ndx=%d, Append lcd_id :%a
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-lcdsel1
+RESULT PASS checks=40 failed=0 []

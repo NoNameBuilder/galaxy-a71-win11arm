@@ -1,0 +1,34 @@
+HASH /home/signalss/a71/uefi/Mu_Basecore/ArmPlatformPkg/MemoryInitPei/MemoryInitPeiLib.c 7325 dc5e6ff9d3ae922d1e3b26daee38a4bbab7065754de791232090f13a4ed97af2
+PASS  sha MATCH dc5e6ff9..af2
+PASS  bytes 7325  7325
+PASS  segment :195-215 verbatim incl blanks (21 lines)  diff=[]
+PASS  segment nonblank 15 / blank 6  15/6
+PASS  :207 MATCH ARMPLATMMU1 token  '  InitMmu (MemoryTable);'
+PASS  InitMmu call count in segment ==1
+PASS  InitMmu call arg lines ==1 verbatim ['MemoryTable']  ['MemoryTable']
+PASS  MemoryPeim signature :58-64 verbatim  'MemoryPeim ('
+PASS  MemoryPeim open :64 { close :215 } span :58-215 (prior :60-215)
+PASS  while :106 verbatim MATCH  '  while ((NextHob.Raw = GetNextResourceHob (NextHob.Raw)) != NULL) {'
+PASS  while :142 verbatim MATCH  '    while ((NextHob.Raw = GetNextResourceHob (NextHob.Raw)) != NULL) {'
+PASS  EOF last line :215 } verbatim  '}'
+PASS  total lines 215 arithmetic  215
+PASS  audit exists  /home/signalss/galaxy-a71-win11arm/INITMMUCALL1-AUDIT.md
+PASS  audit token 'INITMMUCALL-SEGMENT-NAMED'
+PASS  audit token 'dc5e6ff9d3ae'
+PASS  audit token 'InitMmu (MemoryTable);'
+PASS  audit token 'Found = TRUE;'
+PASS  audit token 'BuildMemoryTypeInformationHob ();'
+PASS  audit token 'return EFI_SUCCESS;'
+PASS  audit token 'MemoryPeim ('
+PASS  audit token 'while ((NextHob.Raw = GetNextResourceHob (NextHob.Raw)) != N'
+PASS  audit token 'while ((NextHob.Raw = GetNextResourceHob (NextHob.Raw)) != N'
+PASS  prior ARMPLATMMU1-AUDIT.md exists
+PASS  prior ARMPLATMMU1-AUDIT.md token 'InitMmu (MemoryTable);'
+PASS  prior ARMPLATMMU1-AUDIT.md token 'MemoryPeim'
+PASS  prior ARMPLATMMU1-AUDIT.md token 'dc5e6ff9d3ae922d'
+PASS  prior ARMPLATMMU1-AUDIT.md token 'while ((NextHob.Raw = GetNextResourceHob (NextHob.'
+PASS  prior ARMMMU1-AUDIT.md exists
+PASS  prior ARMMMU1-AUDIT.md token 'MemoryInitPeiLib.c:36'
+PASS  prior ARMMMU1-AUDIT.md token 'ArmConfigureMmu (MemoryTable, &TranslationTableBas'
+PASS  prior ARMMMU1-AUDIT.md token 'dc5e6ff9'
+RESULT PASS

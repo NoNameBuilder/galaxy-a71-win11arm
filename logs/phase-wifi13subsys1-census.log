@@ -1,0 +1,21 @@
+vendor/drivers/Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.sys 784600 ec282849a4fced122f8ec006db1871e88d2ce9b9ac763602a65be2efcd358ceb
+vendor/drivers/Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.inf 41340 e1f7c4035c8b4cf99abf53dee4f94765f2d99b93be6053b4ef232863827c26ab
+vendor/drivers/Drivers/SOC/HexagonLoader/qcpil7150.inf 12706 e4bcfe880e71adaf6d1b76f69cf2a8eb26ef035ffc9ea6ee684d9fd5615ea8bc
+ascii runs 4317 utf16 runs 201
+wcnss A 3 U 0
+modem A 10 U 3
+mpss A 3 U 1
+adsp A 9 U 7
+image A 17 U 4
+%s A 70 U 0
+share A 0 U 0
+subsystem A 12 U 8
+PIL A 1 U 1
+wlanmdsp A 0 U 0
+for image A 0 U 0
+wlan A 10 U 3
+wlan_pd A 2 U 0
+.mbn A 0 U 4
+first modem A 0x36d58
+first wcnss A 0x481d0
+first mpss A 0x47388 U 0x36e50

@@ -1,0 +1,2 @@
+live OK: scope 8 files; qcwlan7150.inf ascii0 utf16x2 total2; qcwlan7150.sys ascii2 utf16x1 total3 @0x1df960,0x206414,0x20607c; other 6 x0; INF L124/L137/L150 exact; Data.msc 648168 sha MATCH self x0/x0
+FAIL: audit token missing: 'DATAMSCREF-REFS-NAMED'

@@ -1,0 +1,15 @@
+ZIP_SIZE=5853721210 elapsed=0.00
+FIRSTBLOCK1M_SHA256=397f6d44995db9d364ca82c729c0961e3c29ff81bccbb76ff25f2d3b00ee12b0 elapsed=0.00
+INNER file_size=7367731322 compress_size=5853720324 compress_type=8
+MEMBER 1 boot.img.lz4 size=17972985 elapsed=0.00
+MEMBER 2 recovery.img.lz4 size=31707720 elapsed=0.04
+MEMBER 3 dtbo.img.lz4 size=870998 elapsed=0.11
+MEMBER 4 userdata.img.lz4 size=1568179110 elapsed=0.12
+MEMBER 5 persist.img.lz4 size=1651 elapsed=9.23
+MEMBER 6 misc.bin.lz4 size=2530 elapsed=9.23
+MEMBER 7 vbmeta.img.lz4 size=3339 elapsed=9.23
+MEMBER 8 vbmeta_samsung.img.lz4 size=2588 elapsed=9.23
+MEMBER 9 metadata.img.lz4 size=1287 elapsed=9.23
+MEMBER 10 super.img.lz4 size=4963065115 elapsed=9.23
+MEMBER 11 meta-data size=0 elapsed=40.87
+MEMBER 12 meta-data/fota.zip size=785908564 elapsed=40.87

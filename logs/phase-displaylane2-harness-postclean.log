@@ -1,0 +1,103 @@
+PASS  DEC GUID lines pinned
+PASS  GUID bytes_le patterns pinned
+PASS  FD17 img size+sha
+PASS  FD sha/size + gzip EOF
+PASS  inner FV len+sha
+PASS  inner FFS=97  97
+PASS  GC FD17 PE no-drift (guid/type/FFS/PE/sha MATCH PCDGUID1)  7c050fe967e9
+PASS  DisplayDxe tree size+sha + FD17 identical
+PASS  Build DEBUG pin GraphicsConsoleDxe.efi@AARCH64  1704bd7bc68f
+PASS  Build DEBUG pin GraphicsConsoleDxe.efi@DEBUG  1704bd7bc68f
+PASS  Build DEBUG pin GraphicsConsoleDxe.efi@OUTPUT  1704bd7bc68f
+PASS  Build RELEASE pin GraphicsConsoleDxe.efi@AARCH64  e8847fa197e0
+PASS  Build RELEASE pin GraphicsConsoleDxe.efi@DEBUG  e8847fa197e0
+PASS  Build RELEASE pin GraphicsConsoleDxe.efi@OUTPUT  e8847fa197e0
+PASS  FD17-GC-PE H=MdeLE=0
+PASS  FD17-GC-PE V=MdeLE=0
+PASS  FD17-GC-PE SIL_LE=0
+PASS  FD17-GC-PE MdeBE=0
+PASS  FD17-GC-PE SilBE=0
+PASS  FD17-GC-PE name PcdVideoHorizontalResolution ASCII/UTF16=0
+PASS  FD17-GC-PE name PcdVideoVerticalResolution ASCII/UTF16=0
+PASS  FD17-GC-PE name PcdVideo ASCII/UTF16=0
+PASS  FD17-GC-FFS H=MdeLE=0
+PASS  FD17-GC-FFS V=MdeLE=0
+PASS  FD17-GC-FFS SIL_LE=0
+PASS  FD17-GC-FFS MdeBE=0
+PASS  FD17-GC-FFS SilBE=0
+PASS  FD17-GC-FFS name PcdVideoHorizontalResolution ASCII/UTF16=0
+PASS  FD17-GC-FFS name PcdVideoVerticalResolution ASCII/UTF16=0
+PASS  FD17-GC-FFS name PcdVideo ASCII/UTF16=0
+PASS  Build-DEBUG H=MdeLE=0
+PASS  Build-DEBUG V=MdeLE=0
+PASS  Build-DEBUG SIL_LE=0
+PASS  Build-DEBUG MdeBE=0
+PASS  Build-DEBUG SilBE=0
+PASS  Build-DEBUG name PcdVideoHorizontalResolution ASCII/UTF16=0
+PASS  Build-DEBUG name PcdVideoVerticalResolution ASCII/UTF16=0
+PASS  Build-DEBUG name PcdVideo ASCII/UTF16=0
+PASS  Build-RELEASE H=MdeLE=0
+PASS  Build-RELEASE V=MdeLE=0
+PASS  Build-RELEASE SIL_LE=0
+PASS  Build-RELEASE MdeBE=0
+PASS  Build-RELEASE SilBE=0
+PASS  Build-RELEASE name PcdVideoHorizontalResolution ASCII/UTF16=0
+PASS  Build-RELEASE name PcdVideoVerticalResolution ASCII/UTF16=0
+PASS  Build-RELEASE name PcdVideo ASCII/UTF16=0
+PASS  DisplayDxe-tree H=MdeLE=0
+PASS  DisplayDxe-tree V=MdeLE=0
+PASS  DisplayDxe-tree SIL_LE=0
+PASS  DisplayDxe-tree MdeBE=0
+PASS  DisplayDxe-tree SilBE=0
+PASS  DisplayDxe-tree name PcdVideoHorizontalResolution ASCII/UTF16=0
+PASS  DisplayDxe-tree name PcdVideoVerticalResolution ASCII/UTF16=0
+PASS  DisplayDxe-tree name PcdVideo ASCII/UTF16=0
+PASS  FD17 GC PE token u32 0x40000009/0a =0
+PASS  FD17 GC PE GraphicsConsole x6 offsets
+PASS  FD17 GC PE GraphicsConsoleDxe x4 offsets
+PASS  Build DEBUG GraphicsConsole x6 offsets
+PASS  Build RELEASE module string stripped=0
+PASS  inner MdeLE=3 / SilLE=1 offsets
+PASS  PcdDxe PE MdeLE @0x9390
+PASS  source hashes pinned
+PASS  GraphicsConsole.c :417-418 pinned
+PASS  GraphicsConsole.c :721-722 pinned
+PASS  DSC :116-117 pinned 4096/1080
+PASS  board DTS size/sha/lines
+PASS  panel@0 block lines pinned
+PASS  panel_default +-12 lines pinned
+PASS  pin10 tlmm exactly1 @2212 HIGH
+PASS  pin10 pin-state  [1541]
+PASS  pin11 tlmm exactly1 @2211 HIGH
+PASS  pin11 pin-state  [1548]
+PASS  pin64 tlmm exactly1 @789 HIGH
+PASS  pin64 pin-state  []
+PASS  pin69 tlmm exactly1 @781 HIGH
+PASS  pin69 pin-state  []
+PASS  octa :778/:786 nodes pinned
+PASS  octa voltages NONE in :778-792
+PASS  dtsi size/sha/lines
+PASS  dtsi mdss/dsi0 lines pinned
+PASS  reg vs descriptor arithmetic (base delta0, size delta 0x133000, dsi0 off 0x94000)
+PASS  read_ddi_id offsets pinned
+PASS  ddi_id offsets pinned
+PASS  DDI window @196204 total0
+PASS  DDI window @196302 total0
+PASS  DDI window @196316 total0
+PASS  DDI window @196361 total0
+PASS  DDI window @196393 total0
+PASS  DDI window @196414 total0
+PASS  DDI window @196445 total0
+PASS  DDI window @196491 total0
+PASS  DDI window @196532 total0
+PASS  DDI window @196562 total0
+PASS  DDI window @197656 total0
+PASS  DDI window @197686 total0
+PASS  DDI window @197785 total0
+PASS  DDI window @197820 total0
+PASS  DDI window @198148 total10 counts/longest5  {0: 6, 1: 3, 2: 1} best=[(198280, 0), (198284, 0), (198288, 2), (198292, 1), (198296, 0)]
+PASS  DDI union census total10 longest5 structured=N  {0: 6, 1: 3, 2: 1}
+PASS  audit tokens present  missing:
+PASS  audit quotes DTS lines
+PASS  scratch absent (clean)
+RESULT PASS

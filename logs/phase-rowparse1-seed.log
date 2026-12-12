@@ -1,0 +1,28 @@
+SEED flipped ROWPARSE-FIRSTBYTES-NAMED in /home/signalss/galaxy-a71-win11arm/tmp/phase-rowparse1/seed/ROWPARSE1-AUDIT.md
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS opens/closes/xmls [213822, 228737, 234218, 239219, 244143, 249037]
+PASS body3 rows 23 MATCH audit rows=23
+PASS body3 first-byte counts {'05': 1, 'FF': 2, '29': 19, 'FE': 1}
+PASS body3 second-bytes spot
+PASS body3 lens sum
+PASS body3 bounds+accounting
+PASS post-close499 is not rows
+PASS body4 open/close/inner close=239461
+PASS body4 first5 rows [(239236, '05', '11', 3), (239245, 'FF', '0A', 2), (239251, '29', 'F0', 4), (239263, '29', '35', 3), (239272, '29', 'F0', 4)]
+PASS body4 first5 == body3 first5 (first/second/len)
+PASS body4 first5 first-bytes
+FAIL audit token ROWPARSE-FIRSTBYTES-NAMED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token ROWPARSE_BODY3_OPEN=234218
+PASS audit token ROWPARSE_BODY3_CLOSE=234517
+PASS audit token ROWPARSE_BODY3_INNER=282
+PASS audit token ROWPARSE_BODY3_ROWS=23
+PASS audit token ROWPARSE_BODY3_HEXBYTES=94
+PASS audit token ROWPARSE_FIRST_29=19
+PASS audit token ROWPARSE_FIRST_FF=2
+PASS audit token ROWPARSE_BODY4_OPEN=239219
+PASS audit token ROWPARSE_BODY4_FIRST5=05,FF,29,29,29
+PASS audit token 17+282+18+499+4185=5001
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-rowparse1
+RESULT FAIL checks=26 failed=1 ['audit token ROWPARSE-FIRSTBYTES-NAMED']

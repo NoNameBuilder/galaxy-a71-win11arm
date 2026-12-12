@@ -1,0 +1,38 @@
+PASS Graphics *.sys/*.dll count=27 alphabetical (got 27)
+PASS Graphics total_bytes=106515064
+PASS qcdx11arm32um7150.dll size=2003280 hash=full:bc89636220ad A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcdx11arm64xum7150.dll size=6601256 hash=full:502b74ab64f0 A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcdx11chpeum7150.dll size=3649088 hash=full:8d2d7c5fa0b4 A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcdx11x86um7150.dll size=2759432 hash=first4k:36b8931dfeea A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcdx12arm32um7185.dll size=2811032 hash=first4k:0883f10d5f0e A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcdx12arm64xum7150.dll size=8472512 hash=first4k:5fce13269839 A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcdx12chpeum7150.dll size=4532280 hash=first4k:5bf5853b86bf A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcdx12x86um7150.dll size=3703544 hash=first4k:1462f0f794a5 A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcdxarm32compiler7150.dll size=8122248 hash=first4k:5ff50e13dc8a A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcdxarm64xcompiler7150.dll size=23046080 hash=first4k:f8a458ecc7b6 A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcdxchpecompiler7150.dll size=13517904 hash=first4k:b707d866b0d8 A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcdxkm7150.sys size=2875504 hash=first4k:cb37b79c9e82 A=[0, 0, 2, 1] U=[0, 0, 0, 18] (got A=[0, 0, 2, 1] U=[0, 0, 0, 18])
+PASS qcdxsdarm32.dll size=912432 hash=first4k:bad71f21834f A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcdxsdarm64x.dll size=5016600 hash=first4k:bea4415f81ef A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcdxsdchpe.dll size=2920216 hash=first4k:310eb0e0447b A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcdxsdx86.dll size=1278608 hash=first4k:ee8d13ac34a3 A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcdxx86compiler7150.dll size=10083888 hash=first4k:ff9e28fbaae7 A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qchdcpumd7150.dll size=72920 hash=first4k:b7b148e4d46e A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcvidencarm64xmfth2647150.dll size=1018584 hash=first4k:fdafd8e893c5 A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcvidencarm64xmfthevc7150.dll size=1018584 hash=first4k:e810b9aac0f5 A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcvidencarm64xum7150.dll size=202352 hash=first4k:43b2b25c96e4 A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcvidencmfth2647150.dll size=404696 hash=first4k:16acac3b4221 A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcvidencmfthevc7150.dll size=404696 hash=first4k:5af2a4faac9c A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcvidencum7150.dll size=89816 hash=first4k:0a0d26bb1396 A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcvidencx86mfth2647150.dll size=449752 hash=first4k:d40f7a29bf2b A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcvidencx86mfthevc7150.dll size=449752 hash=first4k:1c7bfac0e6c8 A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS qcvidencx86um7150.dll size=98008 hash=first4k:9cf210855ca4 A=[0, 0, 0, 0] U=[0, 0, 0, 0] (got A=[0, 0, 0, 0] U=[0, 0, 0, 0])
+PASS DXKM control full sha256 matches GPU4SUC1 (2875504 B)
+PASS DXKM SecureUcodeLoad x1 @0x2a3ec8 Authenticate x1 @0x2a3ed8 SecureUcode x2 (GPU4 match)
+PASS DXKM 7150 filenames x0/x0, .mbn A1/U18, suc850 U@0x2a3e28 qcvss8974 U@0x2b6090
+PASS INF qcdx7150.inf size=77110 sha256 matches GPU12 (dests :310/:311)
+PASS supplemental SOC qciommu7150.sys all-token counts zero A/U
+PASS supplemental SOC qcsmmu7150.sys all-token counts zero A/U
+PASS supplemental SOC qcsmmuti7150.sys all-token counts zero A/U
+PASS GPU13SUCALL1-AUDIT.md tokens+all table hashes present (missing=[])
+HARNESS_PASS

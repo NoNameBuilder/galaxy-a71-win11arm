@@ -1,0 +1,61 @@
+PASS board dts exists
+PASS size 59218 got=59218
+PASS sha256 MATCH got=a3375aa9b2d19e5b420b477076a49300528b7ba117c9ff8d90bb3fd534060bed
+PASS total lines 2454 got=2454
+PASS panel@0 span 2207-2224 got='panel@0 {'..'};'
+PASS line2211 verbatim 'reset-gpios = <&tlmm 11 GPIO_ACTIVE_HIGH>;' got='reset-gpios = <&tlmm 11 GPIO_ACTIVE_HIGH>;'
+PASS line2212 verbatim 'te-gpios = <&tlmm 10 GPIO_ACTIVE_HIGH>;' got='te-gpios = <&tlmm 10 GPIO_ACTIVE_HIGH>;'
+PASS line2213 verbatim 'vddi-supply = <&panel_vddi>;' got='vddi-supply = <&panel_vddi>;'
+PASS line2214 verbatim 'vddr-supply = <&panel_vddr>;' got='vddr-supply = <&panel_vddr>;'
+PASS line1568 verbatim 'reset-gpios = <&tlmm 119 GPIO_ACTIVE_LOW>;' got='reset-gpios = <&tlmm 119 GPIO_ACTIVE_LOW>;'
+PASS line1937 verbatim 'reset-gpios = <&tlmm 58 GPIO_ACTIVE_HIGH>;' got='reset-gpios = <&tlmm 58 GPIO_ACTIVE_HIGH>;'
+PASS line1959 verbatim 'reset-gpios = <&tlmm 8 GPIO_ACTIVE_HIGH>;' got='reset-gpios = <&tlmm 8 GPIO_ACTIVE_HIGH>;'
+PASS line2085 verbatim 'enable-gpios = <&tlmm 12 GPIO_ACTIVE_HIGH>;' got='enable-gpios = <&tlmm 12 GPIO_ACTIVE_HIGH>;'
+PASS line2285 verbatim 'reset-gpios = <&lpass_tlmm 24 GPIO_ACTIVE_LOW>;' got='reset-gpios = <&lpass_tlmm 24 GPIO_ACTIVE_LOW>;'
+PASS whole 'reset-gpios' lines=5 occ=5 block=1/1 exp=5/5 block=1/1 else=4
+PASS whole 'enable-gpios' lines=1 occ=1 block=0/0 exp=1/1 block=0/0 else=1
+PASS whole 'en-gpios' lines=0 occ=0 block=0/0 exp=0/0 block=0/0 else=0
+PASS whole 'supply' lines=35 occ=35 block=2/2 exp=35/35 block=2/2 else=33
+PASS whole 'backlight' lines=0 occ=0 block=0/0 exp=0/0 block=0/0 else=0
+PASS whole 'reset' lines=40 occ=43 block=1/1 exp=40/43 block=1/1 else=39
+PASS whole 'enable' lines=19 occ=19 block=0/0 exp=19/19 block=0/0 else=19
+PASS whole 'vdd' lines=46 occ=55 block=2/4 exp=46/55 block=2/4 else=44
+PASS whole 'vcc' lines=2 occ=2 block=0/0 exp=2/2 block=0/0 else=2
+PASS whole 'gpio' lines=141 occ=202 block=2/4 exp=141/202 block=2/4 else=139
+PASS whole 'te-gpios' lines=1 occ=1 block=1/1 exp=1/1 block=1/1 else=0
+PASS whole 'power' lines=5 occ=5 block=0/0 exp=5/5 block=0/0 else=5
+PASS combined en/enable-gpios whole=1 block=0 got_block=0
+PASS timing 'panel-width' in block 0/0 got=0/0
+PASS timing 'panel-height' in block 0/0 got=0/0
+PASS timing 'width' in block 0/0 got=0/0
+PASS timing 'height' in block 0/0 got=0/0
+PASS timing 'refresh' in block 0/0 got=0/0
+PASS timing 'hfp' in block 0/0 got=0/0
+PASS timing 'porch' in block 0/0 got=0/0
+PASS timing 'pulse' in block 0/0 got=0/0
+PASS timing 'clock' in block 0/0 got=0/0
+PASS whole width/height 1/1 each, elsewhere only
+FAIL audit token 'PANELGPIO-LINES-NAMED'
+PASS audit token 'a3375aa9b2d19e5b420b477076a49300528b7ba117c9ff8d90bb3fd534060bed'
+PASS audit token '59218'
+PASS audit token '/home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a71.dts'
+PASS audit token '2454'
+PASS audit token 'BLOCK-NO-TIMING'
+PASS audit token 'WG_RESETGPIOS=5/5 BLOCK=1/1 ELSE=4 WG_ENABLEGPIOS=1/1 BLOCK=0/0 ELSE=1 WG_ENGPIOS=0/0'
+PASS audit token 'WG_SUPPLY=35/35 BLOCK=2/2 ELSE=33 WG_BACKLIGHT=0/0 WG_RESET=40/43 WG_ENABLE=19/19'
+PASS audit token 'WG_VDD=46/55 WG_VCC=2/2'
+PASS audit token '2207-2224'
+PASS audit token '/home/signalss/a71-mainline/linux-android/drivers/gpu/drm/msm/samsung/S6E3FA9_AMB667UM06/dsi_panel_S6E3FA9_AMB667UM06_fhd_octa_cmd.dtsi'
+PASS audit token 'PRESENT'
+PASS audit token 'ABSENT'
+PASS audit quotes line2211 'reset-gpios = <&tlmm 11 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes line2212 'te-gpios = <&tlmm 10 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes line2213 'vddi-supply = <&panel_vddi>;'
+PASS audit quotes line2214 'vddr-supply = <&panel_vddr>;'
+PASS audit quotes line1568 'reset-gpios = <&tlmm 119 GPIO_ACTIVE_LOW>;'
+PASS audit quotes line1937 'reset-gpios = <&tlmm 58 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes line1959 'reset-gpios = <&tlmm 8 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes line2085 'enable-gpios = <&tlmm 12 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes line2285 'reset-gpios = <&lpass_tlmm 24 GPIO_ACTIVE_LOW>;'
+seed scratch removed: True
+SEED FAIL

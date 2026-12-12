@@ -1,0 +1,6 @@
+scratch existed_before_cleanup=False
+scratch=/home/signalss/galaxy-a71-win11arm/tmp/phase-secmem1
+absent_after=True
+Sec.c sha256 after=9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+Sec.c sha256 before=9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+match=True

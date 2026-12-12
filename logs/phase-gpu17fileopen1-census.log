@@ -1,0 +1,22 @@
+qcdxkm7150.sys size=2875504 sha256=02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c
+'CreateFile' A x1 ['0x2b7080'] U x0 []
+'ZwCreateFile' A x1 ['0x2b707e'] U x0 []
+'NtCreateFile' A x0 [] U x0 []
+'ZwOpenFile' A x0 [] U x0 []
+'OpenFile' A x0 [] U x0 []
+'\\SystemRoot' A x1 ['0x13da30'] U x5 ['0x142fd0', '0x143030', '0x18a7c0', '0x18b270', '0x18b330']
+'\\\\SystemRoot' A x0 [] U x0 []
+'System32' A x0 [] U x3 ['0x18a7d8', '0x18b288', '0x18b348']
+'Drivers\\' A x2 ['0x2a2a28', '0x2a38b0'] U x4 ['0x13e320', '0x142cd6', '0x2a2ce0', '0x2a2d40']
+'Drivers\\\\' A x0 [] U x0 []
+'SecureUcodeLoad' A x1 ['0x2a3ec8'] U x0 []
+supplemental-lowercase 'system32' U x2 ['0x142fe8', '0x143048']
+supplemental-lowercase 'drivers\\' U x3 ['0x18a7ea', '0x18b29a', '0x18b35a']
+first3 merged hits: [('0x13da30', '\\SystemRoot', 'A'), ('0x13e320', 'Drivers\\', 'U'), ('0x142cd6', 'Drivers\\', 'U')]
+dist 'CreateFile' A first 0x2b7080 delta +0x131b8 (+78264)
+dist 'ZwCreateFile' A first 0x2b707e delta +0x131b6 (+78262)
+dist '\\SystemRoot' A first 0x13da30 delta -0x166498 (-1467544)
+dist '\\SystemRoot' U first 0x142fd0 delta -0x160ef8 (-1445624)
+dist 'System32' U first 0x18a7d8 delta -0x1196f0 (-1152752)
+dist 'Drivers\\' A first 0x2a2a28 delta -0x14a0 (-5280)
+dist 'Drivers\\' U first 0x13e320 delta -0x165ba8 (-1465256)

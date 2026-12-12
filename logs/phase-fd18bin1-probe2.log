@@ -1,0 +1,129 @@
+changed=45
+A71KeysDxe PEsha18=0e0045abb189 PEsha17=fc8cd465e748 secdiff={'.rdata': 115, '.data': 11} normD3eq=True
+AcpiPlatform PEsha18=a90d4f1f3838 PEsha17=7da5ab39b129 secdiff={'.pdata': 12, '.rdata': 353, '.data': 11} normD3eq=True
+AcpiTableDxe PEsha18=9aa130ebe807 PEsha17=2ceaf3ba5510 secdiff={'.rdata': 134, '.data': 11} normD3eq=True
+NOPE AcpiTables size 20482->20386
+ArmCpuDxe PEsha18=092a936b8a8e PEsha17=08aee60ce81e secdiff={'.rdata': 106, '.data': 11} normD3eq=True
+ArmGicDxe PEsha18=a98841621ec5 PEsha17=722195dd418f secdiff={'.pdata': 52, '.rdata': 777, '.data': 11} normD3eq=True
+ArmTimerDxe PEsha18=87b0248e859d PEsha17=784dece65d00 secdiff={'.pdata': 13, '.rdata': 329, '.data': 11} normD3eq=True
+BdsDxe PEsha18=bfce4643f4a8 PEsha17=b07c33a0ba1a secdiff={'.rdata': 279, '.data': 11} normD3eq=True
+BootGraphicsResourceTableDxe PEsha18=145d8b886a23 PEsha17=bd7cc1fa6d68 secdiff={'.rdata': 179, '.data': 11} normD3eq=True
+BootManagerMenuApp PEsha18=ffeb0b4c95b7 PEsha17=0893e5afc655 secdiff={'.rdata': 222, '.data': 11} normD3eq=True
+CapsuleRuntimeDxe PEsha18=8941b7121d68 PEsha17=c0e128ff37a4 secdiff={'.pdata': 15, '.rdata': 396, '.data': 11} normD3eq=True
+ConPlatformDxe PEsha18=c65e7c5c65ae PEsha17=596368d6d702 secdiff={'.rdata': 143, '.data': 11} normD3eq=True
+ConSplitterDxe PEsha18=46edd162942d PEsha17=60dc10b01294 secdiff={'.rdata': 140, '.data': 11} normD3eq=True
+DevicePathDxe PEsha18=c695890e95d9 PEsha17=e44f0d631a53 secdiff={'.pdata': 168, '.rdata': 2038, '.data': 11} normD3eq=True
+DiskIoDxe PEsha18=fb447a037334 PEsha17=fd24d860d5c0 secdiff={'.rdata': 124, '.data': 11} normD3eq=True
+DxeCore PEsha18=41f4fe3e526a PEsha17=2b6973995b5c secdiff={'.rdata': 105, '.data': 11} normD3eq=True
+EmbeddedMonotonicCounter PEsha18=130f96553321 PEsha17=88803cc9082b secdiff={'.rdata': 150, '.data': 11} normD3eq=True
+EnglishDxe PEsha18=ea237e4cda3b PEsha17=38f41b903616 secdiff={'.rdata': 144, '.data': 11} normD3eq=True
+Fat PEsha18=865da9958ee4 PEsha17=f96983237671 secdiff={'.rdata': 177, '.data': 11} normD3eq=True
+GraphicsConsoleDxe PEsha18=3633b208494f PEsha17=7c050fe967e9 secdiff={'.rdata': 155, '.data': 11} normD3eq=True
+HiiDatabase PEsha18=a2249e5bcf5e PEsha17=ebb8cce3bfff secdiff={'.pdata': 178, '.rdata': 3112, '.data': 11} normD3eq=True
+MassStorage PEsha18=e2d483573d58 PEsha17=348a371b7671 secdiff={'.pdata': 31, '.rdata': 710, '.data': 11} normD3eq=True
+MetronomeDxe PEsha18=be70054d8d05 PEsha17=4e73dc1934ca secdiff={'.rdata': 117, '.data': 11} normD3eq=True
+MsBootPolicy PEsha18=5d0a777db244 PEsha17=75945f9edc0c secdiff={'.rdata': 280, '.data': 11} normD3eq=True
+PartitionDxe PEsha18=7174cab2c9d5 PEsha17=889df5136072 secdiff={'.rdata': 134, '.data': 11} normD3eq=True
+PcdDxe PEsha18=827556a59a2f PEsha17=88ac42a3ad2d secdiff={'.rdata': 189, '.data': 11} normD3eq=True
+PrintDxe PEsha18=4499d2fe7977 PEsha17=8de446d18ad1 secdiff={'.rdata': 117, '.data': 11} normD3eq=True
+RamManagerDxe PEsha18=b2c90101b038 PEsha17=648e6f810dcb secdiff={'.rdata': 129, '.data': 11} normD3eq=True
+RealTimeClock PEsha18=7dcffd36b03e PEsha17=6eb3d2045479 secdiff={'.rdata': 140, '.data': 11} normD3eq=True
+ReportStatusCodeRouterRuntimeDxe PEsha18=d985053c1edf PEsha17=e50eed7b4854 secdiff={'.rdata': 190} normD3eq=True
+ResetSystemRuntimeDxe PEsha18=a252ce1442e5 PEsha17=4c90d306c4ae secdiff={'.pdata': 25, '.rdata': 523, '.data': 11} normD3eq=True
+RuntimeDxe PEsha18=8088700b5657 PEsha17=164a8ea8ae2f secdiff={'.rdata': 118, '.data': 11} normD3eq=True
+SecurityStubDxe PEsha18=5f999159ae89 PEsha17=cc2dc724a40f secdiff={'.rdata': 138, '.data': 11} normD3eq=True
+SetupBrowser PEsha18=e28266c554e4 PEsha17=a193e9516d3d secdiff={'.rdata': 215, '.data': 11} normD3eq=True
+SimpleTextInOutSerial PEsha18=e0d1b5b47712 PEsha17=6b89c4552fb7 secdiff={'.rdata': 144, '.data': 11} normD3eq=True
+SmBiosTableDxe PEsha18=fc765b67bf4e PEsha17=d8766c0319a5 secdiff={'.pdata': 23, '.rdata': 501, '.data': 11} normD3eq=True
+SmbiosDxe PEsha18=af0279b8a22e PEsha17=74a38f37a5b7 secdiff={'.pdata': 38, '.rdata': 798, '.data': 11} normD3eq=True
+StatusCodeHandlerRuntimeDxe PEsha18=b9ee8afea889 PEsha17=213f59b637cd secdiff={'.rdata': 175, '.data': 11} normD3eq=True
+UFPLoader PEsha18=6d41d0c26d93 PEsha17=8093df9781a7 secdiff={'.rdata': 121, '.data': 11} normD3eq=True
+UiApp PEsha18=a2a6a416be12 PEsha17=aa833731fba4 secdiff={'.rdata': 185, '.data': 11} normD3eq=True
+UsbBusDxe PEsha18=f711854642b7 PEsha17=6d1579f96406 secdiff={'.rdata': 118, '.data': 11} normD3eq=True
+UsbKbDxe PEsha18=f69c754d2550 PEsha17=3d93b50e3716 secdiff={'.rdata': 115, '.data': 11} normD3eq=True
+UsbMassStorageDxe PEsha18=895b6c0a7f91 PEsha17=b119d91ca97b secdiff={'.rdata': 139, '.data': 11} normD3eq=True
+VariableRuntimeDxe PEsha18=3fd9ee7d678a PEsha17=17159bd32979 secdiff={'.pdata': 101, '.rdata': 1712, '.data': 11} normD3eq=True
+WatchdogTimer PEsha18=fa4c81ea1e21 PEsha17=04a7105030cd secdiff={'.rdata': 135, '.data': 11} normD3eq=True
+bad_after_D3norm= []
+fd18 b'phase-fd18build1' 2 58
+fd18 b'phase-fd17hakios1' 0 0
+fd18 b'phase-fd16build' 0 0
+fd17 b'phase-fd18build1' 0 0
+fd17 b'phase-fd17hakios1' 2 58
+fd17 b'phase-fd16build' 0 0
+TE normD3eq ascii=True u16=True only18=[] only17=[]
+TE diff runs=1966 total=29109
+TE clusters(gap64)=32
+ cluster 0x30-0x31 span=1 diffbytes=1
+ cluster 0x1f3c-0x2061 span=293 diffbytes=13
+ cluster 0x20bc-0x20cd span=17 diffbytes=2
+ cluster 0x213c-0x9aa4 span=31080 diffbytes=28626
+ cluster 0xb3b8-0xb40a span=82 diffbytes=80
+ cluster 0xb770-0xb81d span=173 diffbytes=93
+ cluster 0xb894-0xb94a span=182 diffbytes=140
+ cluster 0xbeb0-0xbf11 span=97 diffbytes=14
+ cluster 0xc091-0xc093 span=2 diffbytes=2
+ cluster 0xc169-0xc16b span=2 diffbytes=2
+ cluster 0xc1f9-0xc1fb span=2 diffbytes=2
+ cluster 0xc289-0xc28b span=2 diffbytes=2
+ cluster 0xc3aa-0xc3ac span=2 diffbytes=2
+ cluster 0xd6e2-0xd6e3 span=1 diffbytes=1
+ cluster 0xe1f8-0xe201 span=9 diffbytes=2
+ cluster 0xeeb0-0xf0d2 span=546 diffbytes=109
+ cluster 0x75ed0-0x75ed1 span=1 diffbytes=1
+ cluster 0x75f50-0x75f51 span=1 diffbytes=1
+ cluster 0x75fd0-0x75fd1 span=1 diffbytes=1
+ cluster 0x76050-0x76052 span=2 diffbytes=2
+ cluster 0x760d0-0x760d1 span=1 diffbytes=1
+ cluster 0x76150-0x76151 span=1 diffbytes=1
+ cluster 0x761d0-0x761d1 span=1 diffbytes=1
+ cluster 0x76250-0x76251 span=1 diffbytes=1
+ cluster 0x762d0-0x762d1 span=1 diffbytes=1
+ cluster 0x76350-0x76351 span=1 diffbytes=1
+ cluster 0x763d0-0x763d1 span=1 diffbytes=1
+ cluster 0x76450-0x76452 span=2 diffbytes=2
+ cluster 0x764d0-0x764d1 span=1 diffbytes=1
+ cluster 0x76550-0x76551 span=1 diffbytes=1
+ cluster 0x765d0-0x765d1 span=1 diffbytes=1
+ cluster 0x76650-0x76651 span=1 diffbytes=1
+ TE4k block0 off=0x0 diff=1
+ TE4k block1 off=0x1000 diff=10
+ TE4k block2 off=0x2000 diff=3265
+ TE4k block3 off=0x3000 diff=3771
+ TE4k block4 off=0x4000 diff=3777
+ TE4k block5 off=0x5000 diff=3785
+ TE4k block6 off=0x6000 diff=3850
+ TE4k block7 off=0x7000 diff=3798
+ TE4k block8 off=0x8000 diff=3863
+ TE4k block9 off=0x9000 diff=2522
+ TE4k block11 off=0xb000 diff=327
+ TE4k block12 off=0xc000 diff=10
+ TE4k block13 off=0xd000 diff=1
+ TE4k block14 off=0xe000 diff=76
+ TE4k block15 off=0xf000 diff=35
+ TE4k block117 off=0x75000 diff=3
+ TE4k block118 off=0x76000 diff=15
+desc idx diffs:
+ idx5 fd18 'DRAM Above Kernel 2' 0xa4c00000+0xb500000 | fd17 'DRAM Above Kernel' 0xa4c00000+0xb500000 diffbytes=2
+ idx8 fd18 'DRAM Above Kernel 3' 0xb0400000+0x9c00000 | fd17 'DRAM Above Kernel' 0xb0400000+0x9c00000 diffbytes=2
+ idx10 fd18 'DRAM Above Kernel 4' 0xc0000000+0x2000000 | fd17 'DRAM Above Kernel' 0xc0000000+0x2000000 diffbytes=2
+ idx12 fd18 'DRAM Above Kernel 5' 0xe7800000+0x8800000 | fd17 'DRAM Above Kernel' 0xe7800000+0x8800000 diffbytes=2
+ idx16 fd18 'DRAM Above Payload 2' 0x105900000+0xf7200000 | fd17 'DRAM Above Payload' 0x105900000+0xf7200000 diffbytes=2
+ idx84 fd18 'QTIMER' 0x17c00000+0x100000 | fd17 'QTIMER' 0x17c00000+0x110000 diffbytes=1
+A71KeysDxe SECDEBUG count 1 1 DRAMAboveK2 1 0
+AcpiPlatform SECDEBUG count 1 1 DRAMAboveK2 1 0
+AcpiTableDxe SECDEBUG count 1 1 DRAMAboveK2 1 0
+ArmCpuDxe SECDEBUG count 1 1 DRAMAboveK2 1 0
+changed PE with SECDEBUG/LOG copy fd18: 43
+changed PE with SECDEBUG/LOG copy fd17: 43
+fd18 AcpiTables [('SSDT', 61, 'b388c764d05d5f964757f9397ea463e305d88688dd0fa0b4cc4f6ac58fe68079'), ('DSDT', 16422, 'b1ba38cf1b79e382d66f05332980021aacc940928a0a8deda329f93cc82e19b7'), ('APIC', 724, '93bafa3b9318910ee53f4435bf9b01923cfb447484536a57b9bb8577ed774036'), ('DBG2', 348, '91ec9472366047a6489a6209218826b5fe29e20e7284d37010cc817590bcee1b'), ('FACP', 276, 'e5e1cad2b6b350074ed9228e1ae0c7fdbd99fd27dc2f5fffb74e75740acec062'), ('FACS', 64, '8a2f3c6d08a637005f7be37885075749128a34fb49e941a47c82848fcd15fdda'), ('GTDT', 156, '723f7568abd1aa7e5e6e0f944210a3a65eb3c64a96c012f490ebff5a1def1b7a'), ('IORT', 1921, '23de5c3c4bc10441e246313397348754b0e8bcd01e5876d7a42dac739c8f1ecc'), ('PPTT', 414, 'b95192141c85a8502f4ccfe1664fbef778ab9911e883a2a4e07bb66910269eba')]
+fd17 AcpiTables [('SSDT', 61, 'b388c764d05d5f964757f9397ea463e305d88688dd0fa0b4cc4f6ac58fe68079'), ('DSDT', 16327, '801873cae236f0475ebfafe332b08dfb33829aab3751806ee5c92b81cdaa23dc'), ('APIC', 724, '93bafa3b9318910ee53f4435bf9b01923cfb447484536a57b9bb8577ed774036'), ('DBG2', 348, '91ec9472366047a6489a6209218826b5fe29e20e7284d37010cc817590bcee1b'), ('FACP', 276, 'e5e1cad2b6b350074ed9228e1ae0c7fdbd99fd27dc2f5fffb74e75740acec062'), ('FACS', 64, '8a2f3c6d08a637005f7be37885075749128a34fb49e941a47c82848fcd15fdda'), ('GTDT', 156, '723f7568abd1aa7e5e6e0f944210a3a65eb3c64a96c012f490ebff5a1def1b7a'), ('IORT', 1921, '23de5c3c4bc10441e246313397348754b0e8bcd01e5876d7a42dac739c8f1ecc'), ('PPTT', 414, 'b95192141c85a8502f4ccfe1664fbef778ab9911e883a2a4e07bb66910269eba')]
+VERSION sec equal True 7e9cd99f327c35acc2622af533b8e15fc0f99005e16fd3f2486983c9c73a71da 240
+b'T01 SEC heap-found' 0 0 0 0
+b'T02 SEC DxeCore-load start' 0 0 0 0
+b'T03 SEC DxeCore-load end' 0 0 0 0
+b'T04 DxeCore entry' 0 0 0 0
+b'T05 GCD init start' 0 0 0 0
+b'T06 GCD add-loop end' 0 0 0 0
+b'T07 pre-MemoryBaseAddress' 0 0 0 0
+DXE Heap\0 inner 43 43

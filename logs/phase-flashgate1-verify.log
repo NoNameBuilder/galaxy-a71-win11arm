@@ -1,0 +1,8 @@
+script_sha256:
+f94d20ee2c32472d3728c81a8bff916562c42c96bf29914bf8eecb3166ef4b3d  scripts/flash-a71-boot.sh
+expected_prefix=f94d20ee match=Y
+pit_stat_size_mtime_only:
+exists=Y size=23324 mtime=2026-12-12 17:38:59.740772156 +0200
+img:
+size=1564672
+f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56  out/Mu-hakios-fd17.img

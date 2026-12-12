@@ -1,0 +1,6 @@
+SEED APSS_WDT_TMR1=0 APSS_WDT_TMRx=1 idx85='APSS_WDT_TMRx' seeded_bad=True
+PASS  seeded copy: QTIMER pair absent (name flip) + fd/table sha differ
+PASS  seed production img untouched
+PASS  seed tmp copy removed
+seeded verify FAILed as required (rc1 by design)
+RESULT FAIL (seeded copy, rc=1 as required)

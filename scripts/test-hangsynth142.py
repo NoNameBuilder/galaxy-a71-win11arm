@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""test-hangsynth142.py — stdlib harness for acpi/HANGSYNTH142-AUDIT.md.
+Usage: nice -n 10 python3 scripts/test-hangsynth142.py [--seed]
+--seed flips PASS-L5 -> PASS-L9 in tmp copy (must FAIL rc1)."""
+import hashlib, os, re, shutil, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+AUDIT = Path(os.environ.get("HANGSYNTH142_AUDIT", ROOT/"acpi/HANGSYNTH142-AUDIT.md"))
+BASE = ROOT/"acpi/HANGSYNTH141-AUDIT.md"
+SCRATCH = ROOT/"tmp/phase-hangsynth142"
+
+TOKENS = [
+ "READINESS-CHAIN: PASS-L5","PASS-L5","SPEC-CURRENT","RUNBOOK-CURRENT","BOOT-SIZE-NOT-FOUND","flash STOP unchanged","boot-cause NONE","device effect: none",
+ "versions folded (DEVSESS34 as present; flash STOP unchanged","fold newest devsess closure words",
+ "DEVSESS34-FOLDED-V142-CLOSURE-WORDS-FLASH-STOP-UNCHANGED","version folded DEVSESS34 at v142","version folded DEVSESS34-at-v142",
+ "DEVSESS34-AUDIT.md","test-devsess34.py","19588 B","160 lines","6959 B","D142-01","DEVSESS33-carried",
+ "ceb62d36a35f3e13f57d17ab534cae2bcde97ac4","ceb62d3","0 stale DEVSESS1 core tokens","count 4 `STALE`","count 5 `stale`","No `STALE` DEVSESS1 token to list",
+ "49b2ba07352a89f295970abaac9808fe93c69c1d","49b2ba0","43511cb63f493157bea60e95539d6c957073e8ad","43511cb","d7cae828732e1e0595b637fa171eeadd80a7375a","d7cae82",
+ "67108864","16384 \u00d7 4096 = 67108864","APPLICABLE-4096","measured-dump-governs","1488896","1517568","1533952","1542144","1564672","size=389","mtime_ns=1797012606081462440","389B",
+ "d3ed18c89c1a7d74db42a33df319368edc69b17f398a007ed116186be271b572","rc=2",
+ "PHOTOREC32-AUDIT.md","test-photorec32.py","12253 B","133 lines","7383 B","PHOTO-CURRENT","3ea90e22e6d55bf6548c9183e02132251f44fdc17884ca46a986da09047156cb","48 lines","PHOTOREC32 effect","snapshot-or-absent PRESENT",
+ "RELEASE169-AUDIT.md","test-release169.py","29989 B","162 lines","15834 B","PASS: 0 BLOCKED: 7","READINESS-CHAIN: PRESENT-L1-L5","RELEASE169 effect",
+ "STOCKSESS34-AUDIT.md","test-stocksess34.py","14860 B","192 lines","12171 B","D141-01","49b2ba0","STALE: 0","CP-PRESENT: NO","slot readiness 2/4","50958440","5853721210","count 7 `STALE`","count 1 `stale`","No STALE token found","nothing to quote verbatim as stale",
+ "PITGATE31-AUDIT.md","test-pitgate31.py","8761 B","177 lines","7735 B","D141-02","PITGATE30-carried","Flash STOP unchanged:","count 0 `STALE`","count 0 `stale`",
+ "DEVSESS33-AUDIT.md","test-devsess33.py","19296 B","155 lines","6757 B","D139-01",
+ "PHONEREADY33-AUDIT.md","test-phoneready33.py","10698 B","130 lines","9536 B","43511cb","D140-01","AP-PRESENT: YES",
+ "STOCKREADY36-AUDIT.md","test-stockready36.py","11127 B","153 lines","9582 B","D140-02","count 11 `STALE`",
+ "STOCKSESS33-AUDIT.md","test-stocksess33.py","14610 B","188 lines","11186 B","D139-03","1697f04ed7f02a5a87d6e59b9d61bb4053fa67a1",
+ "PITGATE30-AUDIT.md","test-pitgate30.py","8782 B","7672 B","D139-02",
+ "RELEASE168-AUDIT.md","test-release168.py","30748 B","163 lines","15914 B","RELEASE168 effect","tmp/phase-release168",
+ "RELEASE167-AUDIT.md","test-release167.py","30526 B","15962 B","RELEASE167 effect","tmp/phase-release167",
+ "54444 B","372 lines","13192 B","HANGSYNTH141-AUDIT.md","HANGSYNTH142-AUDIT.md","test-hangsynth141.py","test-hangsynth142.py",
+ "REGISTRY-CARRIED: 29 DEAD=27 LIVE=2","DELTA-ROWS: 1","LIVE-RESIDUALS-V142: 4","LIVE-RESIDUALS-V141: 4","TREE-LEAVES: 14",
+ "D142-01","D141-01","D141-02","D140-01","D140-02","D139-01","D139-02","D139-03","D136-01","D135-01","D134-01","D133-01","D132-01","D131-01","D130-01","D129-01","D128-01","D127-01","D126-01","D125-01","D124-01","D123-01","D122-01","D121-01","D119-01","D112-01",
+ "Gate: image size must be \u2264 BOOT size else STOP \u2014 do not flash.","BOOT_bytes = parsed_int \u00d7 F","PIT-BOOT-OVERSIZE","BOOT_bytes` unknown \u2192 STOP all",
+ "OBSOLETE-BY-DESIGN","scripts/test-guide35.py","scripts/test-outcome4.py","scripts/test-specx2.py","scripts/test-guide33.py",
+ "scripts/test-guide36.py","scripts/test-guide34.py","scripts/test-photoform4.py",
+ "853c87cef17bca3aaec0e9a65b028354bd2b01f6b0e0317eceda807fa8bb9dd7","descriptor count 89","img-alone \u2260 PASS",
+ "36a8fc07720956b809b2832f6426d87af631755b707ea7a6ce421eef04f333fa","GENFW_SIZE=335784",
+ "L1 exact-name dir PRESENT-SYMLINK","L2 GenFw binary PRESENT","L3 feed GenFds PRESENT-VIA-SYMLINK","L4 R09 retry PASS","L5 FD12 PASS",
+ "Unmodelled photo text \u2014 RANK 1","EL3 CNTVCR freeze \u2014 RANK 2","Live corruption \u2014 RANK 3","Joint memmap interaction outside modelled margins \u2014 RANK 4",
+ "MemoryBaseAddress=","no device photo evidence","tmp/phase-hangsynth142","logs/phase-hangsynth142-*.log","logs/phase-hangsynth142-probe.log",
+ "tree 14 verbatim-or-noted","confirm/no-reorder","Confirm/no-reorder",
+] + [f"DT-{i:02d}" for i in range(1,15)]
+
+def dt_lines(text):
+    return [ln for ln in text.splitlines() if re.match(r"\| DT-\d\d \|", ln)]
+
+def validate(path):
+    errs = []
+    t = path.read_text(encoding="utf-8", errors="replace")
+    for tok in TOKENS:
+        if tok not in t: errs.append(f"MISSING token: {tok}")
+    if "PHOTOREC32-FOLDED" in t: errs.append("BAD photorec32 folded token at v142 (snapshot only)")
+    if "RELEASE169-FOLDED" in t: errs.append("BAD release169 folded token at v142 (snapshot only)")
+    if "DEVSESS34-ABSENT-at-v142" in t: errs.append("BAD absent token at v142")
+    if t.count("| D142-01 |") != 1: errs.append(f"D142-01 rows={t.count('| D142-01 |')} want 1")
+    m = re.search(r"DELTA-ROWS: (\d+)", t)
+    if not m or m.group(1) != "1": errs.append("DELTA-ROWS != 1")
+    if "READINESS-CHAIN: PASS-L5" not in t: errs.append("chain PASS-L5 missing")
+    if "PASS-L5" not in t: errs.append("PASS-L5 token missing")
+    if "SPEC-CURRENT" not in t: errs.append("SPEC-CURRENT token missing")
+    if "BOOT-SIZE-NOT-FOUND" not in t: errs.append("BOOT-SIZE-NOT-FOUND missing")
+    order = ["Unmodelled photo text \u2014 RANK 1","EL3 CNTVCR freeze \u2014 RANK 2","Live corruption \u2014 RANK 3","Joint memmap interaction outside modelled margins \u2014 RANK 4"]
+    pos = [t.find(o) for o in order]
+    if -1 in pos or pos != sorted(pos): errs.append(f"residual order bad {pos}")
+    if BASE.exists():
+        basedt = dt_lines(BASE.read_text(encoding="utf-8", errors="replace"))
+        mydt = dt_lines(t)
+        if len(mydt) != 14: errs.append(f"DT lines={len(mydt)} want 14")
+        if basedt != mydt: errs.append("DT lines differ from v141 \u00a75 verbatim")
+    seg = t.split("## 1a.",1)[1].split("## 2.",1)[0] if "## 1a." in t else ""
+    for h in ["test-guide35.py","test-outcome4.py","test-specx2.py","test-guide33.py"]:
+        if f"scripts/{h}" not in seg: errs.append(f"obsolete missing in 1a: {h}")
+    if seg.count("OBSOLETE-BY-DESIGN") < 4: errs.append("obsolete rows <4")
+    def live(name, toks, required=True):
+        p = ROOT/name
+        if not p.exists():
+            print(f"snapshot-or-absent: {name} ABSENT")
+            if required: errs.append(f"live absent: {name}")
+            return None
+        s = p.read_text(encoding="utf-8", errors="replace"); print(f"present: {name} {p.stat().st_size} B")
+        for tok in toks:
+            if tok not in s: errs.append(f"live {name} missing: {tok}")
+        return s
+    print(f"snapshot-or-absent: acpi/DEVSESS34-AUDIT.md {'PRESENT' if (ROOT/'acpi/DEVSESS34-AUDIT.md').exists() else 'ABSENT'}")
+    print(f"snapshot-or-absent: DEVSESS34 logs count={len(list((ROOT/'logs').glob('phase-devsess34-*.log')))} tmp={'PRESENT' if (ROOT/'tmp/phase-devsess34').exists() else 'ABSENT'}")
+    d34 = live("DEVSESS34-AUDIT.md", ["SPEC-CURRENT","ceb62d36a35f3e13f57d17ab534cae2bcde97ac4","ceb62d3","0 stale DEVSESS1 core tokens","No `STALE` DEVSESS1 token to list","67108864","16384 \u00d7 4096 = 67108864","APPLICABLE-4096","1488896","1517568","1533952","1542144","1564672","size=389","mtime_ns=1797012606081462440","389B","d3ed18c89c1a7d74db42a33df319368edc69b17f398a007ed116186be271b572","BOOT-SIZE-NOT-FOUND","49b2ba07352a89f295970abaac9808fe93c69c1d","43511cb63f493157bea60e95539d6c957073e8ad","d7cae828732e1e0595b637fa171eeadd80a7375a"])
+    if d34 is not None:
+        if d34.count("STALE") != 4: errs.append(f"live DEVSESS34 STALE count={d34.count('STALE')} want 4")
+        if d34.count("stale") != 5: errs.append(f"live DEVSESS34 stale count={d34.count('stale')} want 5")
+    print(f"snapshot-or-absent: PHOTOREC32-AUDIT.md {'PRESENT '+str((ROOT/'PHOTOREC32-AUDIT.md').stat().st_size)+' B' if (ROOT/'PHOTOREC32-AUDIT.md').exists() else 'ABSENT'}")
+    print(f"snapshot-or-absent: PHOTOREC32 logs count={len(list((ROOT/'logs').glob('phase-photorec32-*.log')))} tmp={'PRESENT' if (ROOT/'tmp/phase-photorec32').exists() else 'ABSENT'}")
+    live("PHOTOREC32-AUDIT.md", ["PHOTO-CURRENT","3ea90e22e6d55bf6548c9183e02132251f44fdc17884ca46a986da09047156cb","48 lines","SPEC-CURRENT","ceb62d36a35f3e13f57d17ab534cae2bcde97ac4","BOOT-SIZE-NOT-FOUND","67108864"], required=False)
+    print(f"snapshot-or-absent: RELEASE169-AUDIT.md {'PRESENT '+str((ROOT/'RELEASE169-AUDIT.md').stat().st_size)+' B' if (ROOT/'RELEASE169-AUDIT.md').exists() else 'ABSENT'}")
+    print(f"snapshot-or-absent: RELEASE169 logs count={len(list((ROOT/'logs').glob('phase-release169-*.log')))} tmp={'PRESENT' if (ROOT/'tmp/phase-release169').exists() else 'ABSENT'}")
+    live("RELEASE169-AUDIT.md", ["PASS: 0 BLOCKED: 7","READINESS-CHAIN: PRESENT-L1-L5","Flash STOP unchanged","BOOT-SIZE-NOT-FOUND","67108864","SPEC-CURRENT","ceb62d36a35f3e13f57d17ab534cae2bcde97ac4"], required=False)
+    live("STOCKSESS34-AUDIT.md", ["SPEC-CURRENT","STALE: 0","49b2ba07352a89f295970abaac9808fe93c69c1d","CP-PRESENT: NO","slot readiness 2/4","SUPPLY-SOURCE-FOUND"])
+    print(f"snapshot-or-absent: acpi/PITGATE31-AUDIT.md {'PRESENT' if (ROOT/'acpi/PITGATE31-AUDIT.md').exists() else 'ABSENT'}")
+    live("PITGATE31-AUDIT.md", ["Flash STOP unchanged","BOOT-SIZE-NOT-FOUND","rc=2","size=389","mtime_ns=1797012606081462440","67108864","16384 \u00d7 4096 = 67108864","APPLICABLE-4096","1517568","SPEC-CURRENT"])
+    live("DEVSESS33-AUDIT.md", ["SPEC-CURRENT","d7cae828732e1e0595b637fa171eeadd80a7375a","size=389","BOOT-SIZE-NOT-FOUND","67108864"])
+    print(f"snapshot-or-absent: RELEASE168-AUDIT.md {'PRESENT '+str((ROOT/'RELEASE168-AUDIT.md').stat().st_size)+' B' if (ROOT/'RELEASE168-AUDIT.md').exists() else 'ABSENT'}")
+    print(f"snapshot-or-absent: RELEASE167-AUDIT.md {'PRESENT '+str((ROOT/'RELEASE167-AUDIT.md').stat().st_size)+' B' if (ROOT/'RELEASE167-AUDIT.md').exists() else 'ABSENT'}")
+    for s in ["test-devsess34.py","test-stocksess34.py","test-pitgate31.py","test-devsess33.py","test-hangsynth141.py"]:
+        p = ROOT/"scripts"/s
+        print(f"harness {s}: {'PRESENT '+str(p.stat().st_size)+' B' if p.exists() else 'ABSENT'}")
+        if not p.exists(): errs.append(f"harness absent: {s}")
+    for s in ["test-photorec32.py","test-release169.py","test-release168.py","test-release167.py"]:
+        p = ROOT/"scripts"/s
+        print(f"harness {s}: {'PRESENT '+str(p.stat().st_size)+' B' if p.exists() else 'ABSENT'} (snapshot-or-absent, not required)")
+    dump = ROOT/"tmp/phase-flash-pit.txt"
+    if dump.exists() and dump.stat().st_size <= 10000000:
+        ds = dump.read_text(encoding="utf-8", errors="replace")
+        print(f"dump: {dump.stat().st_size} B Entry#={ds.count('Entry #')}")
+        if dump.stat().st_size != 389: errs.append(f"dump size={dump.stat().st_size} want 389")
+        if ds.count("Entry #") != 0: errs.append("dump Entry # nonzero")
+    return errs
+
+def main():
+    if "--seed" in sys.argv:
+        before = hashlib.sha256(AUDIT.read_bytes()).hexdigest()
+        SCRATCH.mkdir(parents=True, exist_ok=True)
+        copy = SCRATCH/"HANGSYNTH142-AUDIT.md"
+        copy.write_text(AUDIT.read_text(encoding="utf-8").replace("PASS-L5","PASS-L9"), encoding="utf-8")
+        errs = validate(copy)
+        after = hashlib.sha256(AUDIT.read_bytes()).hexdigest()
+        shutil.rmtree(SCRATCH, ignore_errors=True)
+        if before != after: print("FAIL production audit mutated"); return 1
+        if errs:
+            print(f"SEED FAIL rc1 as expected: seeded copy FAIL ({len(errs)} errs); first: {errs[0]}"); return 1
+        print("SEED BAD: seeded copy unexpectedly passed"); return 1
+    errs = validate(AUDIT)
+    if errs:
+        print("FAIL"); [print(" -", e) for e in errs]; return 1
+    print("PASS hangsynth142: chain PASS-L5, DEVSESS34 folded (DELTA-ROWS 1) closure words flash STOP unchanged, SPEC-CURRENT, residuals/tree/obsolete confirmed")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

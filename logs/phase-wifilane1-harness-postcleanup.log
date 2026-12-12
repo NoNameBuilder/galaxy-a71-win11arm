@@ -1,0 +1,4 @@
+driver OK: sys MATCH; .bin 12+1 exact; .mbn x0; .dat=.data x2; .msc 2+1; hardcoded x4; patterns x4; bare prefix @0x1f6508; FW/DB/BoardData census exact
+INF OK: pins MATCH; qcwlan fw lines [97,121,124,125,145,150,151]; DIRID13 x3+x1; qcsubsys fw=[466] Remote; AddService qcsubsys x9/qcwlan x2; 12 names x0 in 4 INFs
+disk OK: scopes 6+4+2+4=16 exact; 12+format x0/16 and x0 project; 3 FOUND staged sha/size MATCH; archives x0; Data.msc head3 debug-text MATCH
+PASS

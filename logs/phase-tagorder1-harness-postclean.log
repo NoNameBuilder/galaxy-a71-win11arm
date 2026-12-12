@@ -1,0 +1,31 @@
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS live slots 53-78 x26 == TAGDSI1 strings, offsets 254776+46*slot 26
+PASS slots 53-78 non-empty unique printable NUL-terminated
+PASS audit S1 slot table == live x26 26
+PASS hdr3 live DSITiming open tags x26 exact XML order 26
+PASS live positional matches x3 pos 6,11,13 slots 59,64,66 prefix 0 matches=[6, 11, 13] prefix=0
+PASS audit S2 positional table == live compare x26 26
+PASS first divergence pos0 slot53 verbatim (0, 53, 'DSITimingHSZeroOverride', 'DSITimingCLKZeroOverride', 232406, 'differ')
+PASS sorted-set equal 26/26 unique each unmatched 0
+PASS source TAGDSI1 method + flagged slots 53-78 present
+PASS source HDR3TIMING1 token + 13 Value names + TAGDSI1 XML order names present
+PASS audit token TAGORDER-ORDER-NAMED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token TAGORDER_SHA=MATCH
+PASS audit token TAGORDER_STRIDE=46
+PASS audit token TAGORDER_FIRST=254776
+PASS audit token TAGORDER_SLOTS=53-78
+PASS audit token TAGORDER_SLOT_COUNT=26
+PASS audit token TAGORDER_SLOTS_MATCH_TAGDSI1=MATCH
+PASS audit token TAGORDER_PREFIX_IDENTICAL=0
+PASS audit token TAGORDER_POSITIONAL_MATCHES=3
+PASS audit token TAGORDER_POSITIONAL_MATCH_POSITIONS=6,11,13
+PASS audit token TAGORDER_POSITIONAL_MATCH_SLOTS=59,64,66
+PASS audit token TAGORDER_FIRST_DIVERGENCE_POS=0
+PASS audit token TAGORDER_FIRST_DIVERGENCE_SLOT=53
+PASS audit token TAGORDER_SORTED_SET_EQUAL=26/26
+PASS audit token TAGORDER_SET_COUNTS=26,26
+PASS audit token TAGORDER_HDR3_DSITIMING=26
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-tagorder1
+RESULT PASS checks=30 failed=0 []

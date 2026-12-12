@@ -1,0 +1,56 @@
+PASS board dts exists
+PASS size 59218 got=59218
+PASS sha256 MATCH got=a3375aa9b2d19e5b420b477076a49300528b7ba117c9ff8d90bb3fd534060bed
+PASS total lines 2454 got=2454
+PASS line2211 verbatim 'reset-gpios = <&tlmm 11 GPIO_ACTIVE_HIGH>;' got='reset-gpios = <&tlmm 11 GPIO_ACTIVE_HIGH>;'
+PASS line2211 ref-token (<...> first, & stripped) exp='tlmm' got='tlmm'
+PASS line2212 verbatim 'te-gpios = <&tlmm 10 GPIO_ACTIVE_HIGH>;' got='te-gpios = <&tlmm 10 GPIO_ACTIVE_HIGH>;'
+PASS line2212 ref-token (<...> first, & stripped) exp='tlmm' got='tlmm'
+PASS line2213 verbatim 'vddi-supply = <&panel_vddi>;' got='vddi-supply = <&panel_vddi>;'
+PASS line2213 ref-token (<...> first, & stripped) exp='panel_vddi' got='panel_vddi'
+PASS line2214 verbatim 'vddr-supply = <&panel_vddr>;' got='vddr-supply = <&panel_vddr>;'
+PASS line2214 ref-token (<...> first, & stripped) exp='panel_vddr' got='panel_vddr'
+PASS dir /home/signalss/a71-mainline/arch/arm64/boot/dts/qcom files .dts/.dtsi=300/209 got=300/209
+PASS def-count 'tlmm' exp=43 got=43
+PASS tlmm def sm7150.dtsi:1299 verbatim 'tlmm: pinctrl@3500000 {' got='tlmm: pinctrl@3500000 {'
+PASS tlmm selected def present in dir grep
+PASS tlmm compatible within+5 exp=:1300 'compatible = "qcom,sm7150-tlmm";' got=[(1300, 'compatible = "qcom,sm7150-tlmm";')]
+PASS tlmm compat verbatim got='compatible = "qcom,sm7150-tlmm";'
+PASS def-count 'panel_vddi' exp=1 got=1
+PASS panel_vddi def sm7150-samsung-a71.dts:778 verbatim 'panel_vddi: fixed_reg_octa_vddi {' got='panel_vddi: fixed_reg_octa_vddi {'
+PASS panel_vddi selected def present in dir grep
+PASS panel_vddi compatible within+5 exp=:779 'compatible = "regulator-fixed";' got=[(779, 'compatible = "regulator-fixed";')]
+PASS panel_vddi compat verbatim got='compatible = "regulator-fixed";'
+PASS def-count 'panel_vddr' exp=1 got=1
+PASS panel_vddr def sm7150-samsung-a71.dts:786 verbatim 'panel_vddr: fixed_reg_octa_vddr {' got='panel_vddr: fixed_reg_octa_vddr {'
+PASS panel_vddr selected def present in dir grep
+PASS panel_vddr compatible within+5 exp=:787 'compatible = "regulator-fixed";' got=[(787, 'compatible = "regulator-fixed";')]
+PASS panel_vddr compat verbatim got='compatible = "regulator-fixed";'
+PASS board include sm7150.dtsi :23 got='#include "sm7150.dtsi"'
+PASS board compatible :27 got='compatible = "samsung,a71", "qcom,sm7150";'
+PASS audit token 'PANELSUPPLY-REFS-NAMED'
+PASS audit token 'a3375aa9b2d19e5b420b477076a49300528b7ba117c9ff8d90bb3fd534060bed'
+PASS audit token '59218'
+PASS audit token '/home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a71.dts'
+PASS audit token '2454'
+PASS audit token 'sm7150.dtsi'
+PASS audit token 'FILES=300/209 DEF_TLMM=43 DEF_PANEL_VDDI=1 DEF_PANEL_VDDR=1 RESOLVED=3/3 UNRESOLVED=NONE'
+PASS audit token 'Unresolved labels: NONE'
+PASS audit token 'fixed_reg_octa_vddi'
+PASS audit token 'fixed_reg_octa_vddr'
+PASS audit token 'regulator-fixed'
+PASS audit token 'pinctrl@3500000'
+PASS audit token 'qcom,sm7150-tlmm'
+PASS audit token 'first whitespace-separated token inside `<...>`'
+PASS audit quotes line2211 'reset-gpios = <&tlmm 11 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes line2212 'te-gpios = <&tlmm 10 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes line2213 'vddi-supply = <&panel_vddi>;'
+PASS audit quotes line2214 'vddr-supply = <&panel_vddr>;'
+PASS audit quotes def tlmm 'tlmm: pinctrl@3500000 {'
+PASS audit quotes compat tlmm 'compatible = "qcom,sm7150-tlmm";'
+PASS audit quotes def panel_vddi 'panel_vddi: fixed_reg_octa_vddi {'
+PASS audit quotes compat panel_vddi 'compatible = "regulator-fixed";'
+PASS audit quotes def panel_vddr 'panel_vddr: fixed_reg_octa_vddr {'
+PASS audit quotes compat panel_vddr 'compatible = "regulator-fixed";'
+PASS scratch absent
+RESULT PASS

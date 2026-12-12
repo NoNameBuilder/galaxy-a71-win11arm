@@ -1,0 +1,3 @@
+scratch_before_cleanup_exists=False
+cleanup_action=removed_if_present
+tmp/phase-secdef1_absent=True

@@ -1,0 +1,19 @@
+b'DSDT' count=7
+b'APIC' count=1
+b'DBG2' count=1
+b'FACP' count=1
+b'FACS' count=6
+b'GTDT' count=1
+b'IORT' count=11
+b'PPTT' count=1
+b'SSDT' count=1
+APIC.aml in_inner=True len=724
+DBG2.aml in_inner=True len=348
+FACP.aml in_inner=True len=276
+FACS.aml in_inner=True len=64
+GTDT.aml in_inner=True len=156
+IORT.aml in_inner=True len=1921
+PPTT.aml in_inner=True len=414
+CommonSSDT_exists=False in_inner=False
+CSRT fixed_exists=False MCFG fixed_exists=False
+patched_DSDT_in_inner True

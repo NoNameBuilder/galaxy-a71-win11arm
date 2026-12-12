@@ -1,0 +1,50 @@
+SEED scratch /home/signalss/galaxy-a71-win11arm/tmp/phase-armplatmmu1/seed-MemoryInitPeiLib.c ArmConfigureMmu->ArmConfigureMmuX at :36 FAIL-by-design
+HASH /home/signalss/a71/uefi/Mu_Basecore/ArmPlatformPkg/MemoryInitPei/MemoryInitPeiLib.c 7325 dc5e6ff9d3ae922d1e3b26daee38a4bbab7065754de791232090f13a4ed97af2
+PASS  sha MemoryInitPeiLib.c MATCH
+PASS  bytes/lines MemoryInitPeiLib.c 7325/215  7325/215
+HASH /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c 4891 dced274a5e31484b647e643fa255439a9a6f6eb5fc210671233614ed80ef2edb
+PASS  sha MemoryInitPei.c MATCH
+PASS  bytes/lines MemoryInitPei.c 4891/158  4891/158
+FAIL  segment :20-45 verbatim (incl blanks)  diff=[(36, '  Status = ArmConfigureMmuX (MemoryTable, &TranslationTableBase, &TranslationTableSize);', '  Status = ArmConfigureMmu (MemoryTable, &TranslationTableBase, &TranslationTableSize);')]
+FAIL  segment :36 MATCH ARMMMU1 token line  '  Status = ArmConfigureMmuX (MemoryTable, &TranslationTableBase, &TranslationTableSize);'
+PASS  InitMmu sig :24-29 STATIC/VOID/InitMmu/MemoryTable  'InitMmu ('
+PASS  InitMmu open :29 {  '{'
+PASS  InitMmu close :40 }  '}'
+PASS  InitMmu :24-36 for/while x0  for=0 while=0
+PASS  InitMmu :24-40 for/while x0
+PASS  InitMmu guard after :37-39 DEBUG only  '  if (EFI_ERROR (Status)) {'
+PASS  MemoryPeim sig :60-63 (same file)  'MemoryPeim ('
+PASS  MemoryPeim while :106 verbatim  '  while ((NextHob.Raw = GetNextResourceHob (NextHob.Raw)) != NULL) {'
+PASS  MemoryPeim while :142 verbatim  '    while ((NextHob.Raw = GetNextResourceHob (NextHob.Raw)) != NULL) {'
+PASS  MemoryPeim InitMmu call :207  '  InitMmu (MemoryTable);'
+PASS  include :12 ArmMmuLib.h  '#include <Library/ArmMmuLib.h>'
+PASS  silicium :146 verbatim (ARMMMU1)  '  Status = ArmConfigureMmu (MemoryTable, &TranslationTableBase, &TranslationTableSize);'
+PASS  silicium loop :126 (HOBADD1 contrast)  '  for (UINT8 i = 0; i < MemoryDescriptorCount; i++) {'
+PASS  args target ['MemoryTable', '&TranslationTableBase', '&TranslationTableSize']  ['MemoryTable', '&TranslationTableBase', '&TranslationTableSize']
+PASS  args silicium ['MemoryTable', '&TranslationTableBase', '&TranslationTableSize']  ['MemoryTable', '&TranslationTableBase', '&TranslationTableSize']
+PASS  arg1 SAME 'MemoryTable'=='MemoryTable'
+PASS  arg2 SAME '&TranslationTableBase'=='&TranslationTableBase'
+PASS  arg3 SAME '&TranslationTableSize'=='&TranslationTableSize'
+FAIL  full call lines identical
+PASS  audit exists  /home/signalss/galaxy-a71-win11arm/ARMPLATMMU1-AUDIT.md
+PASS  audit token 'ARMPLATMMU-CALLER-NAMED'
+PASS  audit token 'dc5e6ff9d3ae'
+PASS  audit token 'dced274a5e31'
+PASS  audit token 'InitMmu'
+PASS  audit token 'Status = ArmConfigureMmu (MemoryTable, &TranslationTableBase'
+PASS  audit token 'for/while x0'
+PASS  audit token 'MemoryTable'
+PASS  audit token '&TranslationTableBase'
+PASS  audit token '&TranslationTableSize'
+PASS  prior ARMMMU1-AUDIT.md exists
+PASS  prior ARMMMU1-AUDIT.md token 'MemoryInitPeiLib.c:36'
+PASS  prior ARMMMU1-AUDIT.md token 'ArmConfigureMmu (MemoryTable, &TranslationTableBas'
+PASS  prior ARMMMU1-AUDIT.md token 'dc5e6ff9'
+PASS  prior ARMMMU1-AUDIT.md token 'dced274a'
+PASS  prior HOBADD1-AUDIT.md exists
+PASS  prior HOBADD1-AUDIT.md token 'MemoryInitPei.c:102-158'
+PASS  prior HOBADD1-AUDIT.md token 'for (UINT8 i = 0; i < MemoryDescriptorCount; i++)'
+PASS  prior HOBADD1-AUDIT.md token 'ArmConfigureMmu'
+SEED-CLEANUP /home/signalss/galaxy-a71-win11arm/tmp/phase-armplatmmu1/seed-MemoryInitPeiLib.c
+RESULT FAIL n=3 ['segment :20-45 verbatim (incl blanks)', 'segment :36 MATCH ARMMMU1 token line', 'full call lines identical']
+rc=1

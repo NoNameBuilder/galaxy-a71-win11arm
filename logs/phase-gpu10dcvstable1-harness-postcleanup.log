@@ -1,0 +1,10 @@
+PASS qcdxkm7150.sys size=2875504 sha256=02b3e5ab121a MATCH (no mismatch headline)
+PASS DCVS A x25/U x1 @0x13d666; PILRegistration/PILActivation A x1 each, U x0
+PASS extent [0x2a39c8,0x2a3de8) x52 exact (A x50/U x2, got 52)
+PASS PIL indices exact #39 @0x2a3cc0 / #40 @0x2a3cd0 (got [(39, 2768064, 'PILRegistration'), (40, 2768080, 'PILActivation')])
+PASS 8-aligned; align8(len+1) mismatches exactly #22 FlushTLB/#24 Address/#41 SleepMode (A6x); #52 slot->end 0x18 ([(22, 2767680, 'FlushTLBOnEverySubmit', 40, 24), (24, 2767736, 'Address', 32, 16), (41, 2768096, 'SleepMode', 24, 16)])
+PASS GPU8 overlap anchor exact: #20 VertexFetch..#52 ICBID_SLAVE (= GPU8 rows 1-33)
+PASS boundary 2 before (JpegClient/CryptoClient U) + 2 after (GraphicsClientRegisterConfig/suc850 U); suc gap 0x40
+PASS break bytes: 00x8 @0x2a39c0->I @0x2a39c8 (U->A); 00x8 @0x2a3de0->G\x00 @0x2a3de8 (A->U)
+PASS GPU10DCVSTABLE1-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

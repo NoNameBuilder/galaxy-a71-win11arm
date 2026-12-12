@@ -1,0 +1,5 @@
+scratch=/home/signalss/galaxy-a71-win11arm/tmp/phase-hobchain1
+absent=True
+Sec.c_sha256_after=9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+Sec.c_sha256_pin=9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+match=True

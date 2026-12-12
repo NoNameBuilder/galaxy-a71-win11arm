@@ -1,0 +1,449 @@
+
+== INF vendor/drivers/Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.inf size=41340 sha=e1f7c4035c8b4cf99abf53dee4f94765f2d99b93be6053b4ef232863827c26ab bom=fffe
+lines=509
+sections=56
+SEC 13:[Version]
+SEC 22:[DestinationDirs]
+SEC 25:[SourceDisksNames]
+SEC 28:[SourceDisksFiles]
+SEC 32:[ControlFlags]
+SEC 39:[Manufacturer]
+SEC 42:[WDTFSOCDeviceCategory]
+SEC 45:[Standard.NTARM64.10.0...16299]
+SEC 64:[Standard.NTARM64.10.0...18912]
+SEC 83:[SUBSYS_TI_Device.NT]
+SEC 88:[SUBSYS_TI_Device.NT.HW]
+SEC 91:[SUBSYS_Device.NT]
+SEC 96:[SUBSYS_Device.NT.HW]
+SEC 99:[SUBSYS_TI_Device_ADSP.NT]
+SEC 104:[SUBSYS_TI_Device_ADSP.NT.HW]
+SEC 107:[SUBSYS_Device_ADSP.NT]
+SEC 112:[SUBSYS_Device_ADSP.NT.HW]
+SEC 116:[SUBSYS_TI_Device.NT.Services]
+SEC 119:[SUBSYS_Device.NT.Services]
+SEC 122:[SUBSYS_TI_Device_ADSP.NT.Services]
+SEC 125:[SUBSYS_Device_ADSP.NT.Services]
+SEC 128:[SUBSYS_Device_AMSS_MSM.NT]
+SEC 133:[SUBSYS_Device_AMSS_MSM.NT.HW]
+SEC 136:[SUBSYS_Device_AMSS_MSM_MQBI.NT]
+SEC 141:[SUBSYS_Device_AMSS_MSM_MQBI.NT.HW]
+SEC 144:[SUBSYS_Device_AMSS_APQ_A.NT]
+SEC 149:[SUBSYS_Device_AMSS_APQ_A.NT.HW]
+SEC 152:[SUBSYS_TI_Device_AMSS_MPTM.NT]
+SEC 155:[SUBSYS_TI_Device_AMSS_MPTM.NT.HW]
+SEC 158:[SUBSYS_Device_AMSS_MPTM.NT]
+SEC 161:[SUBSYS_Device_AMSS_MPTM.NT.HW]
+SEC 165:[SUBSYS_Device_AMSS_MSM.NT.Services]
+SEC 168:[SUBSYS_Device_AMSS_MSM_MQBI.NT.Services]
+SEC 171:[SUBSYS_Device_AMSS_APQ_A.NT.Services]
+SEC 174:[SUBSYS_TI_Device_AMSS_MPTM.NT.Services]
+SEC 177:[SUBSYS_Device_AMSS_MPTM.NT.Services]
+SEC 180:[SUBSYSACL]
+SEC 183:[Drivers_Dir]
+SEC 188:[AMSS_PDInfo]
+SEC 193:[AMSS_Children_MSM]
+SEC 250:[AMSS_Children_MSM_MQBI]
+SEC 291:[AMSS_Children_APQ_A]
+SEC 304:[ADSP_PDInfo]
+SEC 309:[ADSP_Children]
+SEC 368:[SUBSYSReg]
+SEC 402:[SUBSYSReg_AMSS_COMMON]
+SEC 417:[SUBSYSReg_AMSS_MSM]
+SEC 420:[SUBSYSReg_AMSS_APQ_A]
+SEC 424:[SUBSYSReg_AMSS_MPTM]
+SEC 435:[SUBSYS_TI_Service_Inst]
+SEC 442:[SUBSYS_Service_Inst]
+SEC 450:[SUBSYSINST]
+SEC 460:[SUBSYS_Device.NT.Wdf]
+SEC 462:[SUBSYS_wdfsect]
+SEC 465:[WLAN_Hashmapping]
+SEC 474:[Strings]
+-- AddService/ServiceBinary/StartType --
+117:AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_TI_Service_Inst
+120:AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_Service_Inst
+123:AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_TI_Service_Inst
+126:AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_Service_Inst
+166:AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_TI_Service_Inst
+169:AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_Service_Inst
+172:AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_Service_Inst
+175:AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_TI_Service_Inst
+178:AddService = qcsubsys, %SPSVCINST_ASSOCSERVICE%, SUBSYS_Service_Inst
+438:StartType     = 3               ; SERVICE_DEMAND_START (3) SERVICE_SYSTEM_START (1)
+440:ServiceBinary = %13%\qcsubsysti7150.sys
+445:StartType     = 3               ; SERVICE_DEMAND_START (3) SERVICE_SYSTEM_START (1)
+447:ServiceBinary = %13%\qcsubsys7150.sys
+-- WlanPathMapping/Remote/Local --
+466:HKR, WlanPathMapping, Remote, %REG_SZ%, \rfs\msm\mpss\readonly\firmware\image\wlanmdsp.mbn
+-- PIL/image load keys --
+374:HKR, 0\ADSP, "Interfaces", %REG_MULTI_SZ%, %GUID_DEVINTERFACE_PIL_TZ%,               %GUID_DEVINTERFACE_FASTRPC%, %GUID_DEVINTERFACE_GLINK%
+377:HKR, 0\CDSP, "Interfaces", %REG_MULTI_SZ%, %GUID_DEVINTERFACE_PIL_TZ%,               %GUID_DEVINTERFACE_FASTRPC%, %GUID_DEVINTERFACE_GLINK%
+380:HKR, 0\SPSS, "Interfaces", %REG_MULTI_SZ%, %GUID_DEVINTERFACE_PIL_TZ%
+403:;Interfaces needed for AMSS Image
+404:HKR, 0\AMSS, "Interfaces", %REG_MULTI_SZ%, %GUID_TFTP_INTERFACE%, %GUID_DEVINTERFACE_PIL_TZ%, %GUID_DEVINTERFACE_GLINK%
+466:HKR, WlanPathMapping, Remote, %REG_SZ%, \rfs\msm\mpss\readonly\firmware\image\wlanmdsp.mbn
+499:;The GUIDs are as defined in QCDK header files- pilapi.h, tftp_api.h, and fastrpc_api.h in order listed
+500:GUID_DEVINTERFACE_PIL_TZ  = "{E2EB84C1-4068-4994-A48F-F3AC0D38DC29}"
+
+== INF vendor/drivers/Drivers/SOC/HexagonLoader/qcpil7150.inf size=12706 sha=e4bcfe880e71adaf6d1b76f69cf2a8eb26ef035ffc9ea6ee684d9fd5615ea8bc bom=fffe
+lines=148
+sections=19
+SEC 13:[Version]
+SEC 22:[DestinationDirs]
+SEC 26:[SourceDisksNames]
+SEC 29:[SourceDisksFiles]
+SEC 33:[ControlFlags]
+SEC 40:[Manufacturer]
+SEC 43:[QC.NTARM64.10.0...16299]
+SEC 46:[PIL_Device.NT]
+SEC 50:[PIL_Device.NT.HW]
+SEC 53:[PILACL]
+SEC 56:[Drivers_Dir]
+SEC 61:[WDTFSOCDeviceCategory]
+SEC 66:[SubsysReg_common]
+SEC 98:[SubsysReg_7150]
+SEC 118:[PIL_Device.NT.Services]
+SEC 122:[PIL_Service_Inst]
+SEC 132:[PIL_Device.NT.Wdf]
+SEC 134:[PIL_wdfsect]
+SEC 137:[Strings]
+-- AddService/ServiceBinary/StartType --
+119:AddService = qcPILC, %SPSVCINST_ASSOCSERVICE%, PIL_Service_Inst
+125:StartType      = 3               ; SERVICE_DEMAND_START(3)
+129:ServiceBinary  = %13%\qcpil7150.sys
+-- WlanPathMapping/Remote/Local --
+-- PIL/image load keys --
+6:;    qcpil7150.INF
+9:;    Installs the Peripheral Image Loader (PIL) driver.
+19:CatalogFile = qcpil7150.cat
+30:qcpil7150.sys   = 1
+37:; PIL  Install Section
+44:%PIL.DeviceDesc% = PIL_Device, ACPI\QCOM14DF
+46:[PIL_Device.NT]
+50:[PIL_Device.NT.HW]
+51:Addreg = PILACL, SubsysReg_common, SubsysReg_7150
+53:[PILACL]
+57:qcpil7150.sys
+64:;Below registry keys controls Subsystem image Memory Alignement, Memory Reservation & Memory Address.
+79:;PIL and ELf Parser WPP logging
+80:HKLM, SYSTEM\CurrentControlSet\Control\WMI\Autologger\PIL, BufferSize,     %REG_DWORD%, 0x4
+81:HKLM, SYSTEM\CurrentControlSet\Control\WMI\Autologger\PIL, Guid,           %REG_SZ%,    "{4b2ae6cb-2afc-4251-8df6-55939744250e}"
+82:HKLM, SYSTEM\CurrentControlSet\Control\WMI\Autologger\PIL, MinimumBuffers, %REG_DWORD%, 0x4
+83:HKLM, SYSTEM\CurrentControlSet\Control\WMI\Autologger\PIL, LogFileMode,    %REG_DWORD%, 0x400
+84:HKLM, SYSTEM\CurrentControlSet\Control\WMI\Autologger\PIL, Start,          %REG_DWORD%, 0x00000001
+85:HKLM, SYSTEM\CurrentControlSet\Control\WMI\Autologger\PIL, Status,         %REG_DWORD%, 0x0
+87:HKLM, SYSTEM\CurrentControlSet\Control\WMI\Autologger\PIL\{4b2ae6cb-2afc-4251-8df6-55939744250f}, Enabled,         %REG_DWORD%, 1
+88:HKLM, SYSTEM\CurrentControlSet\Control\WMI\Autologger\PIL\{4b2ae6cb-2afc-4251-8df6-55939744250f}, EnableFlags,     %REG_DWORD%, 0xFFFFFFFF
+89:HKLM, SYSTEM\CurrentControlSet\Control\WMI\Autologger\PIL\{4b2ae6cb-2afc-4251-8df6-55939744250f}, EnableLevel,     %REG_DWORD%, 2
+90:HKLM, SYSTEM\CurrentControlSet\Control\WMI\Autologger\PIL\{4b2ae6cb-2afc-4251-8df6-55939744250f}, MatchAnyKeyword, %REG_QWORD%, 0xFFFFFFFF
+92:HKLM, SYSTEM\CurrentControlSet\Control\WMI\Autologger\PIL\{C1FE9AE2-F88D-443F-B40C-1BB32AE012A2}, Enabled,         %REG_DWORD%, 1
+93:HKLM, SYSTEM\CurrentControlSet\Control\WMI\Autologger\PIL\{C1FE9AE2-F88D-443F-B40C-1BB32AE012A2}, EnableFlags,     %REG_DWORD%, 0xFFFFFFFF
+94:HKLM, SYSTEM\CurrentControlSet\Control\WMI\Autologger\PIL\{C1FE9AE2-F88D-443F-B40C-1BB32AE012A2}, EnableLevel,     %REG_DWORD%, 2
+95:HKLM, SYSTEM\CurrentControlSet\Control\WMI\Autologger\PIL\{C1FE9AE2-F88D-443F-B40C-1BB32AE012A2}, MatchAnyKeyword, %REG_QWORD%, 0xFFFFFFFF
+100:HKR, PilConfig, CryptoClockAddress,    %REG_DWORD%, 0
+101:HKR, PilConfig, CryptoClockEnableMask, %REG_DWORD%, 0
+102:HKR, PilConfig, DisableMasterMPU,      %REG_DWORD%, 0
+103:HKR, PilConfig, HypProtectionEnabled,  %REG_DWORD%, 1
+118:[PIL_Device.NT.Services]
+119:AddService = qcPILC, %SPSVCINST_ASSOCSERVICE%, PIL_Service_Inst
+121:; -------------- PIL driver install sections
+122:[PIL_Service_Inst]
+123:DisplayName    = %PIL.SVCDESC%
+129:ServiceBinary  = %13%\qcpil7150.sys
+132:[PIL_Device.NT.Wdf]
+133:KmdfService = qcPILC, PIL_wdfsect
+134:[PIL_wdfsect]
+140:DiskId1        = "Qualcomm Peripheral Image Loader (PIL) Driver Installation Disk #1"
+141:PIL.DeviceDesc = "Qualcomm(R) Peripheral Image Loader Device"
+142:PIL.SVCDESC    = "Qualcomm(R) Peripheral Image Loader Device"
+
+== INF vendor/drivers/Drivers/WLAN/qcwlan7150.inf size=28484 sha=2749edfca75f481fd2851aaf9249c0cf703fb02efe4d1fc2e16b0040fdc591fe bom=fffe
+lines=344
+sections=40
+SEC 11:[version]
+SEC 20:[ControlFlags]
+SEC 23:[Manufacturer]
+SEC 27:[QUALCOMM.NTARM64.10.0...16299]
+SEC 38:[QcWlan.ndi.NTARM64]
+SEC 51:[WDTFSOCDeviceCategory]
+SEC 54:[QcWlan.ndi.NTARM64.Services]
+SEC 59:[QcWlan.ndi.NTARM64.HW]
+SEC 63:[QcWlan.NMODEM.ndi.NTARM64]
+SEC 75:[QcWlan.NMODEM.ndi.NTARM64.Services]
+SEC 80:[QcWlan.NMODEM.ndi.NTARM64.HW]
+SEC 87:[QcWlan.ndi.NTARM64.Interfaces]
+SEC 90:[QcWlan.NMODEM.ndi.NTARM64.Interfaces]
+SEC 93:[QcWlan.I.addPath]
+SEC 96:[QcWlan.addPath.AddReg]
+SEC 102:[QcWlan.Reg]
+SEC 112:[SourceDisksNames]
+SEC 119:[SourceDisksFiles]
+SEC 129:[SourceDisksFiles.ARM64]
+SEC 135:[DestinationDirs]
+SEC 140:[QcWlan.CopyFiles]
+SEC 143:[WlanFWFiles]
+SEC 148:[bdwlanFiles]
+SEC 160:[QcWlan.Service]
+SEC 169:[QcWlan11n.reg]
+SEC 223:[D0PC.reg]
+SEC 230:[wowenable.reg]
+SEC 234:[TxBf.reg]
+SEC 237:[MAS.reg]
+SEC 245:[DriverMode.Reg]
+SEC 248:[enableVht2G.reg]
+SEC 252:[rsc.reg]
+SEC 265:[lso.reg]
+SEC 278:[QcWlan.EventLog]
+SEC 281:[QcWlan.AddEventLog.reg]
+SEC 285:[fwVersion.reg]
+SEC 292:[caps.reg]
+SEC 308:[Autologger.reg]
+SEC 319:[modemconcern.reg]
+SEC 327:[Strings]
+-- AddService/ServiceBinary/StartType --
+57:AddService = qcwlan, 2, QcWlan.Service, QcWlan.EventLog
+78:AddService = qcwlan, 2, QcWlan.Service, QcWlan.EventLog
+163:StartType      = 3 ;%SERVICE_DEMAND_START%
+165:ServiceBinary  = %13%\qcwlan7150.sys
+-- WlanPathMapping/Remote/Local --
+97:HKR,, Local,, %13%\WLANMDSP.MBN
+-- PIL/image load keys --
+
+== qcwlan service section context ==
+155:
+156:;-----------------------------------------------------------------------------
+157:; Driver and Service Section
+158:;-----------------------------------------------------------------------------
+159:
+160:[QcWlan.Service]
+161:DisplayName    = %QcWlan.Service.DispName%
+162:ServiceType    = 1 ;%SERVICE_KERNEL_DRIVER%
+163:StartType      = 3 ;%SERVICE_DEMAND_START%
+164:ErrorControl   = 1 ;%SERVICE_ERROR_NORMAL%
+165:ServiceBinary  = %13%\qcwlan7150.sys
+166:LoadOrderGroup = NDIS
+167:
+168:
+169:[QcWlan11n.reg]
+170:HKR, Ndi\params\*ReceiveBuffers,       ParamDesc, 0, "Receive Buffers"
+171:HKR, Ndi\params\*ReceiveBuffers,       default,   0, "256"
+172:HKR, Ndi\params\*ReceiveBuffers,       min,       0, "1"
+173:HKR, Ndi\params\*ReceiveBuffers,       max,       0, "00000512"
+174:HKR, Ndi\params\*ReceiveBuffers,       step,      0, "1"
+175:HKR, Ndi\params\*ReceiveBuffers,       Base,      0, "10"
+176:HKR, Ndi\params\*ReceiveBuffers,       type,      0, "int"
+177:HKR, Ndi\params\*TransmitBuffers,      ParamDesc, 0, "Transmit Buffers"
+178:HKR, Ndi\params\*TransmitBuffers,      default,   0, "896"
+179:HKR, Ndi\params\*TransmitBuffers,      min,       0, "1"
+
+== qcpil service section context 115-140 ==
+115:
+116:
+117:;-------------- Service installation
+118:[PIL_Device.NT.Services]
+119:AddService = qcPILC, %SPSVCINST_ASSOCSERVICE%, PIL_Service_Inst
+120:
+121:; -------------- PIL driver install sections
+122:[PIL_Service_Inst]
+123:DisplayName    = %PIL.SVCDESC%
+124:ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+125:StartType      = 3               ; SERVICE_DEMAND_START(3)
+126:ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+127:LoadOrderGroup = Base            ; First of all driver groups to load
+128:Tag            = 1               ; First to load within the "Base" driver group
+129:ServiceBinary  = %13%\qcpil7150.sys
+130:
+131:
+132:[PIL_Device.NT.Wdf]
+133:KmdfService = qcPILC, PIL_wdfsect
+134:[PIL_wdfsect]
+135:KmdfLibraryVersion = 1.25
+136:
+137:[Strings]
+138:;Localizable Strings
+139:QUALCOMM       = "Qualcomm Incorporated"
+140:DiskId1        = "Qualcomm Peripheral Image Loader (PIL) Driver Installation Disk #1"
+
+== qcsubsys service inst sections 435-475 ==
+435:[SUBSYS_TI_Service_Inst]
+436:DisplayName   = %SUBSYS.SVCDESC%
+437:ServiceType   = 1               ; SERVICE_KERNEL_DRIVER
+438:StartType     = 3               ; SERVICE_DEMAND_START (3) SERVICE_SYSTEM_START (1)
+439:ErrorControl  = 1               ; SERVICE_ERROR_NORMAL
+440:ServiceBinary = %13%\qcsubsysti7150.sys
+441:AddReg        = SUBSYSINST
+442:[SUBSYS_Service_Inst]
+443:DisplayName   = %SUBSYS.SVCDESC%
+444:ServiceType   = 1               ; SERVICE_KERNEL_DRIVER
+445:StartType     = 3               ; SERVICE_DEMAND_START (3) SERVICE_SYSTEM_START (1)
+446:ErrorControl  = 1               ; SERVICE_ERROR_NORMAL
+447:ServiceBinary = %13%\qcsubsys7150.sys
+448:AddReg        = SUBSYSINST
+449:
+450:[SUBSYSINST]
+451:HKR, Parameters\DIAG, "FreeReservedMemory",    %REG_DWORD%, 1
+452:HKR, Parameters,      "DogBiteRegDump",        %REG_DWORD%, 1
+453:HKR, Parameters,      "DebugSmp2pTimeout",     %REG_DWORD%, 1
+454:HKR, Parameters,      "ADSPRestartEnabled",    %REG_DWORD%, 0
+455:HKR, Parameters,      "AMSSRestartEnabled",    %REG_DWORD%, 1
+456:HKR, Parameters,      "CdspRestartEnabled",    %REG_DWORD%, 0
+457:HKR, Parameters,      "SpssRestartEnabled",    %REG_DWORD%, 0
+458:HKR, Parameters,      "AMSSIgnoreWdogEnabled", %REG_DWORD%, 1
+459:
+460:[SUBSYS_Device.NT.Wdf]
+461:KmdfService = qcsubsys, SUBSYS_wdfsect
+462:[SUBSYS_wdfsect]
+463:KmdfLibraryVersion = 1.25
+464:
+465:[WLAN_Hashmapping]
+466:HKR, WlanPathMapping, Remote, %REG_SZ%, \rfs\msm\mpss\readonly\firmware\image\wlanmdsp.mbn
+467:
+468:;***************************************************************************************************************************
+469:;    DONOT DELETE THE EMPTY PLACEHOLDERS BELOW. THEY WILL BE AUTOPOPULATED DURING BUILD TIME
+470:;***************************************************************************************************************************
+471:
+472:
+473:
+474:[Strings]
+475:; non localizable
+
+== driver windows ==
+sys size=2604808 sha=d0633f09a647274126d325a5b3d71d1ec248baa9f20fcf23c78f248a43cc3c16
+-- center 0x1f7870 range [0x1f77d0,0x1f7910]
+0x1f77d8 A verbs=['%s', '%p', '%d'] %s_count=1 %ls_count=0 :: '%s: Cached board data file found! Buffer = %p, Len = %d'
+0x1f7818 A verbs=['%s'] %s_count=1 %ls_count=0 :: '%s: no Board data file defined'
+0x1f7838 A verbs=[] %s_count=0 %ls_count=0 :: 'BoarddataFileName registry exist failed,  get from DPP'
+0x1f7870 A verbs=[] %s_count=0 %ls_count=0 :: '\\SystemRoot\\System32\\drivers\\qca61x4.bin'
+0x1f78a0 A verbs=[] %s_count=0 %ls_count=0 :: '\\SystemRoot\\System32\\drivers\\fakeBoardData_AR6320.bin'
+0x1f78d8 A verbs=[] %s_count=0 %ls_count=0 :: '\\SystemRoot\\System32\\DRIVERS\\qwlan30.bin'
+0x1f7908 A verbs=[] %s_count=0 %ls_count=0 :: '\\SystemRoot\\System32\\DRIVERS\\bdwlan30.bin'
+-- center 0x1f78a0 range [0x1f7800,0x1f7940]
+0x1f7818 A verbs=['%s'] %s_count=1 %ls_count=0 :: '%s: no Board data file defined'
+0x1f7838 A verbs=[] %s_count=0 %ls_count=0 :: 'BoarddataFileName registry exist failed,  get from DPP'
+0x1f7870 A verbs=[] %s_count=0 %ls_count=0 :: '\\SystemRoot\\System32\\drivers\\qca61x4.bin'
+0x1f78a0 A verbs=[] %s_count=0 %ls_count=0 :: '\\SystemRoot\\System32\\drivers\\fakeBoardData_AR6320.bin'
+0x1f78d8 A verbs=[] %s_count=0 %ls_count=0 :: '\\SystemRoot\\System32\\DRIVERS\\qwlan30.bin'
+0x1f7908 A verbs=[] %s_count=0 %ls_count=0 :: '\\SystemRoot\\System32\\DRIVERS\\bdwlan30.bin'
+0x1f7938 A verbs=['%s'] %s_count=1 %ls_count=0 :: '%s: Eeprom memory allocation failed'
+-- center 0x1f78d8 range [0x1f7838,0x1f7978]
+0x1f7838 A verbs=[] %s_count=0 %ls_count=0 :: 'BoarddataFileName registry exist failed,  get from DPP'
+0x1f7870 A verbs=[] %s_count=0 %ls_count=0 :: '\\SystemRoot\\System32\\drivers\\qca61x4.bin'
+0x1f78a0 A verbs=[] %s_count=0 %ls_count=0 :: '\\SystemRoot\\System32\\drivers\\fakeBoardData_AR6320.bin'
+0x1f78d8 A verbs=[] %s_count=0 %ls_count=0 :: '\\SystemRoot\\System32\\DRIVERS\\qwlan30.bin'
+0x1f7908 A verbs=[] %s_count=0 %ls_count=0 :: '\\SystemRoot\\System32\\DRIVERS\\bdwlan30.bin'
+0x1f7938 A verbs=['%s'] %s_count=1 %ls_count=0 :: '%s: Eeprom memory allocation failed'
+0x1f7960 A verbs=['%s', '%d'] %s_count=1 %ls_count=0 :: '%s: BMI operation failed: %d'
+-- center 0x1f7908 range [0x1f7868,0x1f79a8]
+0x1f7870 A verbs=[] %s_count=0 %ls_count=0 :: '\\SystemRoot\\System32\\drivers\\qca61x4.bin'
+0x1f78a0 A verbs=[] %s_count=0 %ls_count=0 :: '\\SystemRoot\\System32\\drivers\\fakeBoardData_AR6320.bin'
+0x1f78d8 A verbs=[] %s_count=0 %ls_count=0 :: '\\SystemRoot\\System32\\DRIVERS\\qwlan30.bin'
+0x1f7908 A verbs=[] %s_count=0 %ls_count=0 :: '\\SystemRoot\\System32\\DRIVERS\\bdwlan30.bin'
+0x1f7938 A verbs=['%s'] %s_count=1 %ls_count=0 :: '%s: Eeprom memory allocation failed'
+0x1f7960 A verbs=['%s', '%d'] %s_count=1 %ls_count=0 :: '%s: BMI operation failed: %d'
+0x1f7980 A verbs=['%x'] %s_count=0 %ls_count=0 :: 'Board extended Data download address: 0x%x'
+union runs in any window: 10
+-- union range 0x1f77d0..0x1f79a8 --
+0x1f77d8 A :: '%s: Cached board data file found! Buffer = %p, Len = %d'
+0x1f7818 A :: '%s: no Board data file defined'
+0x1f7838 A :: 'BoarddataFileName registry exist failed,  get from DPP'
+0x1f7870 A :: '\\SystemRoot\\System32\\drivers\\qca61x4.bin'
+0x1f78a0 A :: '\\SystemRoot\\System32\\drivers\\fakeBoardData_AR6320.bin'
+0x1f78d8 A :: '\\SystemRoot\\System32\\DRIVERS\\qwlan30.bin'
+0x1f7908 A :: '\\SystemRoot\\System32\\DRIVERS\\bdwlan30.bin'
+0x1f7938 A :: '%s: Eeprom memory allocation failed'
+0x1f7960 A :: '%s: BMI operation failed: %d'
+0x1f7980 A :: 'Board extended Data download address: 0x%x'
+-- broader ascii runs 0x1f7700-0x1f7a00 --
+0x1f7710 A :: 'utf_4100016c.bin'
+0x1f7728 A :: 'utf.bin'
+0x1f7730 A :: '%s: no UTF firmware file defined'
+0x1f7758 A :: '%s: no firmware file defined'
+0x1f7778 A :: '%s: Firmware file %wZ'
+0x1f7790 A :: '%s: no Patch file defined'
+0x1f77b0 A :: '%s: Configured board data file %s'
+0x1f77d8 A :: '%s: Cached board data file found! Buffer = %p, Len = %d'
+0x1f7818 A :: '%s: no Board data file defined'
+0x1f7838 A :: 'BoarddataFileName registry exist failed,  get from DPP'
+0x1f7870 A :: '\\SystemRoot\\System32\\drivers\\qca61x4.bin'
+0x1f78a0 A :: '\\SystemRoot\\System32\\drivers\\fakeBoardData_AR6320.bin'
+0x1f78d8 A :: '\\SystemRoot\\System32\\DRIVERS\\qwlan30.bin'
+0x1f7908 A :: '\\SystemRoot\\System32\\DRIVERS\\bdwlan30.bin'
+0x1f7938 A :: '%s: Eeprom memory allocation failed'
+0x1f7960 A :: '%s: BMI operation failed: %d'
+0x1f7980 A :: 'Board extended Data download address: 0x%x'
+0x1f79b0 A :: '%s: file size error!'
+0x1f79c8 A :: '%s: one binary magic num is error: %d'
+0x1f79f0 A :: '%s: one binary first tag offset is error: %d'
+
+== archive hunt ==
+SCOPE /home/signalss/galaxy-a71-win11arm {}
+SCOPE /home/signalss/a71-mainline {'lz4': 25}
+SCOPE /home/signalss/a71/uefi {}
+SCOPE /home/signalss/a71/hakios {}
+SCOPE /home/signalss/a71/hakios-devices {}
+SCOPE /home/signalss/a71/artifacts {'tar': 1}
+SCOPE /home/signalss/a71/UniXNU {'zip': 6, 'tar': 2}
+SCOPE /home/signalss/a71/UniXNU-sweet {}
+SCOPE /home/signalss/a71/xnu-12377-hakios {}
+SCOPE /home/signalss/a71/xnu-12377-hakios-deps {}
+total_files_walked=296125 elapsed=7.35s
+archives_non_lz4=9 lz4=25
+ARCH tar 2877440 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/BaseTools/Source/C/BrotliCompress/brotli/js/test_data.tar
+ARCH tar 2877440 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli/js/test_data.tar
+ARCH tar 22504960 /home/signalss/a71/artifacts/android/dt.tar
+ARCH zip 23854 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/BaseTools/Source/C/BrotliCompress/brotli/java/org/brotli/integration/fuzz_data.zip
+ARCH zip 3587214 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/BaseTools/Source/C/BrotliCompress/brotli/java/org/brotli/integration/test_corpus.zip
+ARCH zip 2857520 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/BaseTools/Source/C/BrotliCompress/brotli/java/org/brotli/integration/test_data.zip
+ARCH zip 23854 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli/java/org/brotli/integration/fuzz_data.zip
+ARCH zip 3587214 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli/java/org/brotli/integration/test_corpus.zip
+ARCH zip 2857520 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli/java/org/brotli/integration/test_data.zip
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_12cbus_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_12cpinctrl_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_abl_dup_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_base_12c_scratch/boot.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_battery_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_dsisupply_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_dtbo_entry4_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_dtbo_idx_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_dtbo_merge_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_dtbo_variant_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_etspi_full_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_fled_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_fp_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_offcmd_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_panel136_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_panelnode_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_rstpin_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_s2mpb03pins_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_secdirect_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_tepin_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_timing136_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_uk01off_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_uk01oncmd_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_uk01timing_scratch/dtbo.img.lz4
+LZ4FILE /home/signalss/a71-mainline/tmp/stock_um06oncmd_scratch/dtbo.img.lz4
+LISTED tar entries=19 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/BaseTools/Source/C/BrotliCompress/brotli/js/test_data.tar
+LISTED tar entries=19 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli/js/test_data.tar
+LISTED tar entries=22700 /home/signalss/a71/artifacts/android/dt.tar
+LISTED zip entries=59 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/BaseTools/Source/C/BrotliCompress/brotli/java/org/brotli/integration/fuzz_data.zip
+LISTED zip entries=18 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/BaseTools/Source/C/BrotliCompress/brotli/java/org/brotli/integration/test_corpus.zip
+LISTED zip entries=19 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/BaseTools/Source/C/BrotliCompress/brotli/java/org/brotli/integration/test_data.zip
+LISTED zip entries=59 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli/java/org/brotli/integration/fuzz_data.zip
+LISTED zip entries=18 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli/java/org/brotli/integration/test_corpus.zip
+LISTED zip entries=19 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli/java/org/brotli/integration/test_data.zip
+HITS12:
+bdwlctl.bin ZERO
+codeswap.bin ZERO
+otp.bin ZERO
+otp_AR9888v1.bin ZERO
+otp_AR9888v2.bin ZERO
+otp_AR6320.bin ZERO
+utf_4100016c.bin ZERO
+utf.bin ZERO
+qca61x4.bin ZERO
+fakeBoardData_AR6320.bin ZERO
+qwlan30.bin ZERO
+bdwlan30.bin ZERO
+STEMHITS:
+wlfw ZERO count 0
+otp_ ZERO count 0
+entries total zip=192 tar-ish=22738

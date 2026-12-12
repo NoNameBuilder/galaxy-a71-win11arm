@@ -1,0 +1,91 @@
+PASS  orig img size+sha pinned  1488896 82aad9fb61a6
+PASS  orig BootShim sha + gzip EOF + unused 388050
+PASS  orig FD sha+size pinned  b908c6658121
+PASS  orig inner len+sha pinned  6664200 665ba6c76afb
+PASS  orig inner FFS count=92  92
+PASS  orig BdsDxe present type 0x07
+PASS  orig BdsDxe PE sha pinned  len=415744
+PASS  orig BdsPE ascii SCMx0 utf16 SCMx0 ascii/utf16 Scmx0  SCM=0
+PASS  orig BdsPE phrase x0 at pinned off  phrase=[]
+PASS  orig BdsPE HakiShim ascii x2 (contrast)  2
+PASS  orig BdsPE MsBootPolicy literal x0 ascii+utf16
+PASS  orig BdsPE MsBootPolicy GUID bytes_le x1 at 0x5c420  [377888]
+PASS  orig BdsPE ScmProtocol GUID bytes_le x0  []
+PASS  orig BdsPE utf16 Internal Storage x1 at 0x578e8
+PASS  orig BdsPE Qcom fragments x0ea  ExitBootServicesCallback=0,DeviceBootManagerAfterConsole=0,RegisterEBSCallback=0,ProtectRfsSharedArea=0
+PASS  orig ScmDxe UI row type0x07 size49222 off376160  376160
+PASS  fd2 img size+sha pinned  1517568 c4ff708b7f6a
+PASS  fd2 BootShim sha + gzip EOF + unused 388050
+PASS  fd2 FD sha+size pinned  0c30ac8a31ef
+PASS  fd2 inner len+sha pinned  8896520 3e985b629a2a
+PASS  fd2 inner FFS count=94  94
+PASS  fd2 BdsDxe present type 0x07
+PASS  fd2 BdsDxe PE sha pinned  len=435200
+PASS  fd2 BdsPE ascii SCMx1 utf16 SCMx0 ascii/utf16 Scmx0  SCM=1
+PASS  fd2 BdsPE phrase x1 at pinned off  phrase=[354724]
+PASS  fd2 BdsPE HakiShim ascii x0 (contrast)  0
+PASS  fd2 BdsPE MsBootPolicy literal x0 ascii+utf16
+PASS  fd2 BdsPE MsBootPolicy GUID bytes_le x1 at 0x5d040  [380992]
+PASS  fd2 BdsPE ScmProtocol GUID bytes_le x1  [381040]
+PASS  fd2 BdsPE utf16 Internal Storage x1 at 0x583e8
+PASS  fd2 BdsPE Qcom fragments x1ea  ExitBootServicesCallback=1,DeviceBootManagerAfterConsole=1,RegisterEBSCallback=1,ProtectRfsSharedArea=1
+PASS  fd2 ScmDxe UI row type0x07 size49222 off568672  568672
+PASS  fd16 img size+sha pinned  1564672 daf48e92b02f
+PASS  fd16 BootShim sha + gzip EOF + unused 388050
+PASS  fd16 FD sha+size pinned  1b12a6d27987
+PASS  fd16 inner len+sha pinned  9232392 a6a29c24b164
+PASS  fd16 inner FFS count=97  97
+PASS  fd16 BdsDxe present type 0x07
+PASS  fd16 BdsDxe PE sha pinned  len=437760
+PASS  fd16 BdsPE ascii SCMx1 utf16 SCMx0 ascii/utf16 Scmx0  SCM=1
+PASS  fd16 BdsPE phrase x1 at pinned off  phrase=[355836]
+PASS  fd16 BdsPE HakiShim ascii x0 (contrast)  0
+PASS  fd16 BdsPE MsBootPolicy literal x0 ascii+utf16
+PASS  fd16 BdsPE MsBootPolicy GUID bytes_le x1 at 0x5d950  [383312]
+PASS  fd16 BdsPE ScmProtocol GUID bytes_le x1  [383360]
+PASS  fd16 BdsPE utf16 Internal Storage x1 at 0x58860
+PASS  fd16 BdsPE Qcom fragments x1ea  ExitBootServicesCallback=1,DeviceBootManagerAfterConsole=1,RegisterEBSCallback=1,ProtectRfsSharedArea=1
+PASS  fd16 ScmDxe UI row type0x07 size49222 off575360  575360
+PASS  fd17 img size+sha pinned  1564672 f155fde385ac
+PASS  fd17 BootShim sha + gzip EOF + unused 388050
+PASS  fd17 FD sha+size pinned  1521ec9d51ec
+PASS  fd17 inner len+sha pinned  9232392 060d51b06c20
+PASS  fd17 inner FFS count=97  97
+PASS  fd17 BdsDxe present type 0x07
+PASS  fd17 BdsDxe PE sha pinned  len=437760
+PASS  fd17 BdsPE ascii SCMx1 utf16 SCMx0 ascii/utf16 Scmx0  SCM=1
+PASS  fd17 BdsPE phrase x1 at pinned off  phrase=[355836]
+PASS  fd17 BdsPE HakiShim ascii x0 (contrast)  0
+PASS  fd17 BdsPE MsBootPolicy literal x0 ascii+utf16
+PASS  fd17 BdsPE MsBootPolicy GUID bytes_le x1 at 0x5d950  [383312]
+PASS  fd17 BdsPE ScmProtocol GUID bytes_le x1  [383360]
+PASS  fd17 BdsPE utf16 Internal Storage x1 at 0x58860
+PASS  fd17 BdsPE Qcom fragments x1ea  ExitBootServicesCallback=1,DeviceBootManagerAfterConsole=1,RegisterEBSCallback=1,ProtectRfsSharedArea=1
+PASS  fd17 ScmDxe UI row type0x07 size49222 off575360  575360
+PASS  fd2 SCM window run @0x56940 %a: Failed to get SFS Protocol! Status =
+PASS  fd2 SCM window run @0x56970 %a: Failed to Locate GOP Protocol! Statu
+PASS  fd2 SCM window run @0x569a0 %a: Failed to Locate SCM Protocol! Statu
+PASS  fd2 SCM window run @0x569d0 %a: Failed to Locate FV2 Protocol! Statu
+PASS  fd2 Internal Storage window neighbours UsbMassStorage/USB Storage
+PASS  EFIScm.h:372 expansion Secure Channel Messaging (SCM)
+PASS  EFIScm.h:377-384 QCOM_SCM_PROTOCOL struct + ScmExitBootServicesHandler field
+PASS  QcomPkg.dec:66 gQcomScmProtocolGuid 77ED108D-8524-4B8B-9D2E-34987AECB9C1
+PASS  PlatformBootManager.c:5 include EFIScm.h; :81 ScmProtocol decl; :84 LocateProtocol
+PASS  PlatformBootManager.c:86 Failed-to-Locate debug == PE phrase (with ! Status = %r)
+PASS  PlatformBootManager.c:76 ExitBootServicesCallback fn; :91 ScmExitBootServicesHandler call
+PASS  PlatformBootManager.c:109 EBS event reg; :119-125 DeviceBootManagerBdsEntry registers it
+PASS  PlatformBootManager.c:18-22 BeforeConsole no-op return NULL (SCM not in boot-order path)
+PASS  RfsProtection.c secondary SCM consumer (same LocateProtocol + debug literal :118-120)
+PASS  scope QcomPlatformBootManagerLib SCM-substring=3 SCM-word=2  got 3/2
+PASS  scope SiliciumBootManagerLib SCM-substring=0 SCM-word=0  got 0/0
+PASS  scope MsBootOptionsLib SCM-substring=0 SCM-word=0  got 0/0
+PASS  scope BdsDxeSrc SCM-substring=0 SCM-word=0  got 0/0
+PASS  BootManager.c:48 MsBootOptionsLibRegisterDefaultBootOptions()
+PASS  MsBootOptionsLib.c:246 Internal Storage first via gMsBootPolicyFileGuid SSD (UINTN)-1  line=246
+PASS  a71.dsc:143 DeviceBootManagerLib override (orig HakiShim registrar)
+PASS  audit tokens present
+PASS  seed precondition: phrase present in tmp copy source  0x5d8f10
+FAIL  FD2 inner sha pinned (seed copy)  20ec635926f0
+PASS  seed copy SCM phrase count 0 (tampered)  0
+PASS  production fd2 img untouched by seed
+RESULT FAIL (1): ['FD2 inner sha pinned (seed copy)']

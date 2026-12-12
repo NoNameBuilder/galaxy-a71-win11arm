@@ -1,0 +1,10 @@
+vendor/drivers/Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.inf 41340 e1f7c4035c8b4cf99abf53dee4f94765f2d99b93be6053b4ef232863827c26ab lines 509
+wlan_pd lines [190, 191, 203, 231, 260, 280, 301, 506, 507] occ 10
+msm/modem lines [507] occ 1
+rfs lines [466] occ 1
+DriverData lines [] occ 0
+WlanPathMapping lines [466] occ 1
+ramdumps lines [] occ 0
+465 [WLAN_Hashmapping]
+466 HKR, WlanPathMapping, Remote, %REG_SZ%, \rfs\msm\mpss\readonly\firmware\image\wlanmdsp.mbn
+507 WLAN_PD_NAME  = "msm/modem/wlan_pd"

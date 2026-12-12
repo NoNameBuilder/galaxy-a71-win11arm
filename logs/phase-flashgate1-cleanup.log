@@ -1,0 +1,11 @@
+scratch_absent=Y
+ls: cannot access 'tmp/phase-flashgate1': No such file or directory
+delivered_logs:
+-rw-r--r-- 1 signalss signalss 101 Dec 12 18:37 logs/phase-flashgate1-cleanup.log
+-rw-r--r-- 1 signalss signalss 429 Dec 12 18:30 logs/phase-flashgate1-dryrun.log
+-rw-r--r-- 1 signalss signalss 813 Dec 12 18:37 logs/phase-flashgate1-harness.log
+-rw-r--r-- 1 signalss signalss 813 Dec 12 18:37 logs/phase-flashgate1-harness-postcleanup.log
+-rw-r--r-- 1 signalss signalss 328 Dec 12 18:37 logs/phase-flashgate1-seed.log
+-rw-r--r-- 1 signalss signalss 335 Dec 12 18:30 logs/phase-flashgate1-verify.log
+pit_lines_in_audit=0
+pit_lines_in_logs=0

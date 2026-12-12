@@ -1,0 +1,10 @@
+scratch absent: tmp/phase-regset1 ABSENT
+-rw-r--r-- 1 signalss signalss   41 Dec 12 18:58 logs/phase-regset1-cleanup.log
+-rw-r--r-- 1 signalss signalss 3241 Dec 12 18:57 logs/phase-regset1-harness.log
+-rw-r--r-- 1 signalss signalss 3241 Dec 12 18:58 logs/phase-regset1-harness-postclean.log
+-rw-r--r-- 1 signalss signalss 3389 Dec 12 18:57 logs/phase-regset1-seed.log
+-rw-r--r-- 1 signalss signalss 7632 Dec 12 18:57 REGSET1-AUDIT.md
+-rw-r--r-- 1 signalss signalss 7780 Dec 12 18:57 scripts/test-regset1.py
+seed_rc=1
+postclean_rc=0
+scratch absent verified

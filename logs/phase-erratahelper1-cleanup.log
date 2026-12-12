@@ -1,0 +1,2 @@
+PASS scratch_absent tmp/phase-erratahelper1
+PASS scratch_absent_after_postclean tmp/phase-erratahelper1

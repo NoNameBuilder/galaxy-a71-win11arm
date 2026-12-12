@@ -1,0 +1,2 @@
+scratch tmp/phase-fd18desc1 absent=True
+removed: rm -rf tmp/phase-fd18desc1

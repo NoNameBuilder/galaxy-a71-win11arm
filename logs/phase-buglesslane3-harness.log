@@ -1,0 +1,84 @@
+SCRATCH /home/signalss/galaxy-a71-win11arm/tmp/phase-buglesslane3
+PATCHES-DIR count=66
+PATCHES-DIR a71pkg-memmap-fwregions.patch size=2363 sha256=f288505573cb79b05a948d78c46617f43ca21d975e408e97eff9a006e35bb16a
+PATCHES-DIR a71pkg-memmap-modem.patch size=1108 sha256=b4226ed27318134ddcd1d597660526bcf5c6d68efb505b1baa902c1b44f34fcd
+PATCHES-DIR a71pkg-memmap-msa.patch size=1523 sha256=2e08f24a0113d4b3f183e98ace2e413960dcd1137bde4e82b3f0432e1e9016ef
+PATCHES-DIR a71pkg-memmap-reserved.patch size=1715 sha256=8c76122e3894f82930642e41c1e4389038ede05fef61deac47ef8c1381308dfd
+PATCHES-DIR a71pkg-memmap-reserved2.patch size=3579 sha256=9a560660440c4405f981ab30332422380862f248073d2899990722028f380b67
+PATCHES-DIR memmap-heap-fix.patch size=1282 sha256=aefa63a1627be680f698fa01b7ec878b886b55d5fa3b4535e153b56a7d187975
+PATCHES-DIR memmap-heap2-fix.patch size=1445 sha256=490c5228162deac24f9289ba11ea617d21ef2dba57f5c84418aa42480510777f
+PATCHES-DIR sec-heap-lookup-fix.patch size=1777 sha256=daa822eb96f2035963734a04c401fb6e7537928941bbb0278b25f6ac79a574df
+PATCH-SHA msa a71pkg-memmap-msa.patch size=1523 sha=2e08f24a0113d4b3f183e98ace2e413960dcd1137bde4e82b3f0432e1e9016ef
+PATCH-SHA fwregions a71pkg-memmap-fwregions.patch size=2363 sha=f288505573cb79b05a948d78c46617f43ca21d975e408e97eff9a006e35bb16a
+PATCH-SHA reserved a71pkg-memmap-reserved.patch size=1715 sha=8c76122e3894f82930642e41c1e4389038ede05fef61deac47ef8c1381308dfd
+PATCH-SHA reserved2 a71pkg-memmap-reserved2.patch size=3579 sha=9a560660440c4405f981ab30332422380862f248073d2899990722028f380b67
+PATCH-SHA modem a71pkg-memmap-modem.patch size=1108 sha=b4226ed27318134ddcd1d597660526bcf5c6d68efb505b1baa902c1b44f34fcd
+PATCH-SHA heap-fix memmap-heap-fix.patch size=1282 sha=aefa63a1627be680f698fa01b7ec878b886b55d5fa3b4535e153b56a7d187975
+PATCH-SHA heap2 memmap-heap2-fix.patch size=1445 sha=490c5228162deac24f9289ba11ea617d21ef2dba57f5c84418aa42480510777f
+SOURCE-SHA Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c size=9123 sha=3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99
+APPLY A/fwregions rc=1 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 FAILED at 45.
+  | 1 out of 1 hunk FAILED -- saving rejects to file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c.rej
+APPLY A/reserved2 rc=0 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+APPLY A/heap-fix rc=1 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 FAILED at 94.
+  | 1 out of 1 hunk FAILED -- saving rejects to file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c.rej
+APPLY B/fwregions rc=1 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 FAILED at 45.
+  | 1 out of 1 hunk FAILED -- saving rejects to file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c.rej
+APPLY B/heap-fix rc=1 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 FAILED at 94.
+  | 1 out of 1 hunk FAILED -- saving rejects to file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c.rej
+APPLY C/msa rc=0 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+APPLY C/fwregions rc=0 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+APPLY C/reserved rc=0 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 succeeded at 57 (offset -6 lines).
+APPLY C/reserved2 rc=0 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+APPLY C/modem rc=0 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 succeeded at 70 (offset 26 lines).
+APPLY C/heap-fix rc=0 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 succeeded at 100 (offset 6 lines).
+APPLY D/msa rc=0 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+APPLY D/fwregions rc=0 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+APPLY D/reserved rc=0 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 succeeded at 57 (offset -6 lines).
+APPLY D/heap-fix rc=0 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 succeeded at 68 (offset -26 lines).
+APPLY E/msa rc=0 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+APPLY E/fwregions rc=0 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+HEAP E-after-fwregions: lines=['  {"DXE Heap Upper", 0x9A900000, 0x01300000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},']
+APPLY E/reserved rc=0 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 succeeded at 57 (offset -6 lines).
+POST-SHA A size=11104 sha=62df5db0e18d89e54fe8b4d3662945ebcf14d6ea28383f47a12a415d70108020
+POST-SHA B size=9123 sha=3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99
+POST-SHA C size=13521 sha=9854437d23ee07c35adeb43a134c3b96fffaca91c0fb83aee9903cc1e2a45d3b
+POST-SHA D size=11167 sha=d7bc0ee20e1984a82add5605596a2f92cd5d00e6c077a74124ede257e9fe5233
+POST-SHA E size=10822 sha=a8081afe77f34ef46d5426ace840f9b75246d664d47a7d1de088a59272972926
+REJ {'A': ['Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c.rej'], 'B': ['Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c.rej'], 'C': [], 'D': [], 'E': []}
+HEAP A-end: lines=['  {"DXE Heap", 0x97700000, 0x04500000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},']
+HEAP E-after-reserved: lines=['  {"DXE Heap Upper", 0x9A917000, 0x012E9000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},']
+HEAP C-end: lines=['  {"DXE Heap", 0x9A917000, 0x012E9000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},']
+HEAP D-end: lines=['  {"DXE Heap", 0x9A917000, 0x012E9000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},']
+SCRATCH-CLEANED present=False
+checks: live patches listing+pins/headers (6 applied + heap2), source/hakios pin, static preimage (fwregions Upper 0x9A900 != heap-fix 0x9A917; reserved adds exact line; fwregions removals == msa additions), A rcs[1,0,1] B[1,1] C/D canonical rc0 offsets, E stage heap lines, rej sets, post shas A-E, heap-name sole-site C/D, audit tokens
+RESULT PASS
+
+HARNESS_RC=0

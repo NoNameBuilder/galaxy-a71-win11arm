@@ -1,0 +1,43 @@
+PASS sha pin Silicon/Silicium/SiliciumPkg/Sec/Sec.c == 9977edb13aeb..
+PASS sha pin Silicon/Silicium/SiliciumPkg/Drivers/SimpleFbDxe/SimpleFb.c == 926136fbf45a..
+PASS sha pin Silicon/Silicium/SiliciumPkg/Library/FrameBufferSerialPortLib/FrameBufferSerialPortLib.c == 85e7dba58a10..
+PASS sha pin Silicon/Silicium/SiliciumPkg/Library/MemoryMapHelperLib/MemoryMapHelper.c == ec9c5e0f7b9a..
+PASS sha pin Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c == 3f4872e58797..
+PASS sha pin Silicon/Silicium/SiliciumPkg/Sec/Sec.inf == 0d4a9f6a1896..
+PASS sha pin Silicon/Silicium/SiliciumPkg/Drivers/SimpleFbDxe/SimpleFbDxe.inf == 46a6ebe23cd5..
+PASS sha pin Silicon/Silicium/SiliciumPkg/Library/FrameBufferSerialPortLib/FrameBufferSerialPortLib.inf == 1f396141743f..
+PASS sha pin Silicon/Silicium/SiliciumPkg/SiliciumPkg.dsc.inc == 8938eec290b9..
+SEED flipped copy at /home/signalss/galaxy-a71-win11arm/tmp/phase-fblocatel1/seedtree/Sec.c (Display Reserved->Display Reserveq L29)
+FAIL [seed] Sec.c:29 space literal: 'LocateMemoryRegionByName ("Display Reserveq", &FrameBufferRegion);'
+PASS [seed] Sec.c:30 underscore literal: 'LocateMemoryRegionByName ("Display_Reserved", &FrameBufferRegion);'
+PASS [seed] SimpleFb.c:97 space literal: 'LocateMemoryRegionByName ("Display Reserved", &FrameBufferRegion);'
+PASS [seed] SimpleFb.c:98 underscore literal: 'LocateMemoryRegionByName ("Display_Reserved", &FrameBufferRegion);'
+PASS [seed] FrameBufferSerialPortLib.c:228 space literal: 'LocateMemoryRegionByName ("Display Reserved", &FbRegion);'
+PASS [seed] FrameBufferSerialPortLib.c:229 underscore literal: 'LocateMemoryRegionByName ("Display_Reserved", &FbRegion);'
+PASS [seed] line 29 return discarded: 'LocateMemoryRegionByName ("Display Reserveq", &FrameBufferRegion);'
+PASS [seed] line 30 return discarded: 'LocateMemoryRegionByName ("Display_Reserved", &FrameBufferRegion);'
+PASS [seed] line 97 return discarded: 'LocateMemoryRegionByName ("Display Reserved", &FrameBufferRegion);'
+PASS [seed] line 98 return discarded: 'LocateMemoryRegionByName ("Display_Reserved", &FrameBufferRegion);'
+PASS [seed] line 228 return discarded: 'LocateMemoryRegionByName ("Display Reserved", &FbRegion);'
+PASS [seed] line 229 return discarded: 'LocateMemoryRegionByName ("Display_Reserved", &FbRegion);'
+PASS [seed] Sec.c:33 guard: 'if (FrameBufferRegion.Address != 0 && FrameBufferRegion.Length != 0) {'
+PASS [seed] Sec.c:34 ZeroMem full length: 'ZeroMem ((VOID *)FrameBufferRegion.Address, FrameBufferRegion.Length);'
+PASS [seed] Sec.c:26 uninit decl: 'EFI_MEMORY_REGION_DESCRIPTOR FrameBufferRegion;'
+PASS [seed] Sec.c:21 debug-only gate: '#ifndef MDEPKG_NDEBUG'
+PASS [seed] SimpleFb.c:101 Address-only guard: 'if (!FrameBufferRegion.Address) {'
+PASS [seed] SimpleFb.c:103 return NOT_FOUND: 'return EFI_NOT_FOUND;'
+PASS [seed] SimpleFb.c:120 base pass, Length unused: '*BaseAddress = FrameBufferRegion.Address;'
+PASS [seed] SimpleFb.c Length never read (count=0)
+PASS [seed] SimpleFb.c:168 GOP FrameBufferBase: 'mFrameBuffer.Mode->FrameBufferBase = BaseAddress;'
+PASS [seed] SimpleFb.c:169 GOP size from PCDs not descriptor: 'mFrameBuffer.Mode->FrameBufferSize = Width * Height * (ColorDepth / 8);'
+PASS [seed] SimpleFb.c:270-271 caller propagates: 'if (EFI_ERROR (Status)) {' / 'return Status;'
+PASS [seed] FrameBufferSerialPortLib.c:230 both-zero guard: 'if (!FbRegion.Address && !FbRegion.Length) {'
+PASS [seed] FrameBufferSerialPortLib.c:231 return NOT_FOUND: 'return EFI_NOT_FOUND;'
+PASS [seed] 235-236 base+length pass: '*Base   = FbRegion.Address;' / '*Length = FbRegion.Length;'
+PASS [seed] 253-254 SerialPortWrite drops output: 'if (EFI_ERROR (Status)) {' / 'return 0;'
+PASS [seed] :146 Length only as cursor offset base: '*CurrentPosition = (EFI_FRAME_BUFFER_POSITION *)(FbBase + FbLength - sizeof (EFI_FRAME_BUFFER_POSITION));'
+PASS [seed] Sec Length count==2
+PASS [seed] FbRegion.Length count==2
+SEED scratch removed; exists=False
+PASS seed prod hashes untouched
+RESULT FAIL (seed, as required)

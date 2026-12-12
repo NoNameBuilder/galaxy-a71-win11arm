@@ -1,0 +1,39 @@
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS strict <261262 slots x141 vs claim 142 drift -1 141
+PASS inclusive <=261262 slots x142 142
+PASS slot141 at end bound [(141, 261262, 'EDPMaxAuxRetry ')]
+PASS first/last-lt exact ((0, 254776, 'InterfaceType'), (140, 261216, 'EDPPowerUpWaitInMs'))
+PASS all incl non-empty unique printable NUL-terminated
+PASS max len 27 none >40 capped 27
+PASS HorizontalActive slot0=7 (1-based #8) @255098 7
+PASS audit named row HorizontalActive
+PASS DSIRefreshRate slot0=22 (1-based #23) @255788 22
+PASS audit named row DSIRefreshRate
+PASS DSIBitClockFrequency slot0=24 (1-based #25) @255880 24
+PASS audit named row DSIBitClockFrequency
+PASS audit table rows == live inclusive x142 rows=142
+PASS boundary @254684 == '' ''
+PASS boundary @254730 == '' ''
+PASS boundary @261262 == 'EDPMaxAuxRetry ' 'EDPMaxAuxRetry '
+PASS boundary @261308 == '' ''
+PASS boundary @261354 == 'sp_cc_mdss_esc0_clk' 'sp_cc_mdss_esc0_clk'
+PASS empty boundary slots start NUL
+PASS 261354 is suffix of disp_cc run @261352 b'di'
+PASS audit token TAGTABLE-SLOTS-NAMED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token TAGTABLE_SHA=MATCH
+PASS audit token TAGTABLE_STRIDE=46
+PASS audit token TAGTABLE_FIRST=254776
+PASS audit token TAGTABLE_END_EXCL=261262
+PASS audit token TAGTABLE_SLOTS_LT_END=141
+PASS audit token TAGTABLE_SLOTS_INCLUSIVE=142
+PASS audit token TAGTABLE_CLAIM=142
+PASS audit token TAGTABLE_DRIFT_STRICT=-1
+PASS audit token TAGTABLE_HORIZONTAL_SLOT0=7
+PASS audit token TAGTABLE_REFRESH_SLOT0=22
+PASS audit token TAGTABLE_BITCLOCK_SLOT0=24
+PASS audit token TAGTABLE_FIRST_STR=InterfaceType
+PASS audit token TAGTABLE_LAST_LT_STR=EDPPowerUpWaitInMs
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-tagtable1
+RESULT PASS checks=38 failed=0 []

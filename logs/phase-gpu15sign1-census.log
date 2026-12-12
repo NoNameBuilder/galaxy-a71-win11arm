@@ -1,0 +1,75 @@
+size 2875504 sha 02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c
+b'Certificate' 2 ['0x2bc144', '0x2bd2b1']
+b'certificate' 0 []
+b'CERTIFICATE' 0 []
+b'Sign' 8 ['0x1b53c4', '0x2a9fd4', '0x2b9fd6', '0x2baccc', '0x2bb0dc', '0x2bb131', '0x2bb207', '0x2bb4a1']
+b'sign' 0 []
+b'SIGN' 0 []
+b'SecureUcodeLoad' 1 ['0x2a3ec8']
+ci certificate ['0x2bc144', '0x2bd2b1']
+U certificate 0 0
+ci sign ['0x1b53c4', '0x2a9fd4', '0x2b9fd6', '0x2baccc', '0x2bb0dc', '0x2bb131', '0x2bb207', '0x2bb4a1']
+U sign 0 0
+U exactcase Certificate 0
+U exactcase Sign 0
+cert deltas SC [('0x2bc144', '0x1827c', 98940), ('0x2bd2b1', '0x193e9', 103401)]
+cert deltas END [('0x2bc144', '0x1835c', 99164), ('0x2bd2b1', '0x194c9', 103625)]
+sign deltas SC [('0x1b53c4', '-0xeeb04', -977668), ('0x2a9fd4', '0x610c', 24844), ('0x2b9fd6', '0x1610e', 90382), ('0x2baccc', '0x16e04', 93700), ('0x2bb0dc', '0x17214', 94740), ('0x2bb131', '0x17269', 94825), ('0x2bb207', '0x1733f', 95039), ('0x2bb4a1', '0x175d9', 95705)]
+sign deltas END [('0x1b53c4', '-0xeea24', -977444), ('0x2a9fd4', '0x61ec', 25068), ('0x2b9fd6', '0x161ee', 90606), ('0x2baccc', '0x16ee4', 93924), ('0x2bb0dc', '0x172f4', 94964), ('0x2bb131', '0x17349', 95049), ('0x2bb207', '0x1741f', 95263), ('0x2bb4a1', '0x176b9', 95929)]
+
+== Certificate1 hit 0x2bc144 window 0x2bc0c4..0x2bc1c4 runs x9
+0x2bc0ee A 'Washington1'
+0x2bc103 A 'Redmond1'
+0x2bc115 A 'Microsoft Corporation1200'
+0x2bc134 A ')Microsoft Root Certificate Authority 20100'
+0x2bc162 A '120418234838Z'
+0x2bc171 A '270418235838Z0'
+0x2bc199 A 'Washington1'
+0x2bc1ae A 'Redmond1'
+0x2bc1c0 A 'Micr'
+
+== Certificate2 hit 0x2bd2b1 window 0x2bd231..0x2bd331 runs x9
+0x2bd25b A 'Washington1'
+0x2bd270 A 'Redmond1'
+0x2bd282 A 'Microsoft Corporation1200'
+0x2bd2a1 A ')Microsoft Root Certificate Authority 20100'
+0x2bd2cf A '210930182225Z'
+0x2bd2de A '300930183225Z0|1'
+0x2bd305 A 'Washington1'
+0x2bd31a A 'Redmond1'
+0x2bd32c A 'Micro'
+
+== Sign1 hit 0x1b53c4 window 0x1b5344..0x1b5444 runs x4
+0x1b5344 A 'dardTimings7'
+0x1b5382 A 'StandardTimings8'
+0x1b53c4 A 'SignalTimingInterface'
+0x1b5406 A 'HorizontalScreenSizeMM'
+
+== Sign2 hit 0x2a9fd4 window 0x2a9f54..0x2aa054 runs x6
+0x2a9f54 A 'CONFIG: IRMode IRMbs'
+0x2a9f70 A 'Enc CONFIG: PrefixSeqHdr FrameRateBasedRC'
+0x2a9fa0 A 'Enc CONFIG: RotationType FlipType'
+0x2a9fc8 A 'Enc CONFIG: SignalTypePresent NominalRange'
+0x2a9ff8 A 'Enc CONFIG: ColourDescriptionPresent ColourPrimaries'
+0x2aa030 A 'Enc CONFIG: TransferFunction Transfe'
+TOTAL runs 4 windows 28
+overlap Certificate1 Certificate2 False
+overlap Certificate1 Sign1 False
+overlap Certificate1 Sign2 False
+overlap Certificate2 Sign1 False
+overlap Certificate2 Sign2 False
+overlap Sign1 Sign2 False
+Certificate1 cert-in-win ['0x2bc144'] sign-in-win []
+Certificate2 cert-in-win ['0x2bd2b1'] sign-in-win []
+Sign1 cert-in-win [] sign-in-win ['0x1b53c4']
+Sign2 cert-in-win [] sign-in-win ['0x2a9fd4']
+0x2bc144 b'Certificate '
+0x2bd2b1 b'Certificate '
+0x1b53c4 b'SignalTiming'
+0x2a9fd4 b'SignalTypePr'
+0x2b9fd6 b'Signing RSA4'
+0x2baccc b'Signing RSA4'
+0x2bb0dc b'SigningRSA40'
+0x2bb131 b'SigningRSA40'
+0x2bb207 b'SigningRSA40'
+0x2bb4a1 b'Signing RSA4'

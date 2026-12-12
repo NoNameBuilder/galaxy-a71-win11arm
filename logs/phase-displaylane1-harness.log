@@ -1,0 +1,70 @@
+PASS binary size 323584
+PASS binary sha256 MATCH
+PASS xml offsets x6
+PASS open offsets x6
+PASS close offsets x6
+PASS xml hex offsets
+PASS body1 PanelName VirtioDSI
+PASS body1 core18 values
+PASS body1 DSITiming count 0
+PASS body2 PanelName AMS622MR01
+PASS body2 core18 values
+PASS body2 DSITiming count 26
+PASS body3 PanelName AMB667UM06
+PASS body3 core18 values
+PASS body3 DSITiming count 26
+PASS body4 PanelName AMS667UK01
+PASS body4 core18 values
+PASS body4 DSITiming count 26
+PASS body5 PanelName AMS646UJ01
+PASS body5 core18 values
+PASS body5 DSITiming count 26
+PASS body6 PanelName AMS670TA01
+PASS body6 core18 values
+PASS body6 DSITiming count 26
+PASS body3==HDR3 HorizontalActive=1080@230256
+PASS body3==HDR3 VerticalActive=2400@230711
+PASS body3==HDR3 DSIBitClockFrequency=1176500000@231821
+PASS slots 142 inclusive anchors
+PASS slots strict 141 count basis
+PASS DSI slots 89
+PASS EDP slots 12incl/11strict
+PASS other slots 41
+PASS slot7 HorizontalActive
+PASS slot8 VerticalActive
+PASS slot22 DSIRefreshRate
+PASS slot24 DSIBitClockFrequency
+PASS slot21 PanelId
+PASS core slots 17/18, VerticalSyncSkew absent
+PASS DSITiming slot set == XML set 26/26
+PASS DSITiming order prefix0 positional 6,11,13
+PASS pair36 43 words
+PASS 480-row idx9 (480,3)@0x36c68
+PASS pair36 wider-window break 18,0,6
+PASS pair36 end XML2 @0x36ccc
+PASS goppair 6 pairs @0x2a6c0
+PASS u32 640 count 0
+PASS u32 2400 count 0
+PASS u32 480 count 1
+PASS u32 1080 count 1
+PASS candidate pair (1080,2400) absent file-wide
+PASS candidate pair (4096,1080) absent file-wide
+PASS candidate pair (640,480) absent file-wide
+PASS DisplayDxe 4096-text/QueryMode x0
+PASS 15 quoted selection runs exact
+PASS selection token offsets
+PASS selection window overlapping runs 29/20
+PASS GC :417 PcdGet H
+PASS GC :418 PcdGet V
+PASS GC :426 zero check
+PASS GC :470-471 fallback 800x600
+PASS GC :721-722 exact match
+PASS GC :746 unsupported
+PASS DSC :116-117 pin 4096/1080
+PASS GC sha MATCH GCONSOLE1
+PASS DSC sha MATCH GCONSOLE1
+PASS audit machine tokens present
+PASS normal mode
+PASS scratch tmp/phase-displaylane absent
+OVERALL PASS fails=0
+rc=0

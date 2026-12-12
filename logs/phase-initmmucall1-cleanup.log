@@ -1,0 +1,2 @@
+CLEANUP tmp/phase-initmmucall1/ deleted entirely
+VERIFY absent: tmp/phase-initmmucall1 absent-ok (test ! -e passed after rm -rf)

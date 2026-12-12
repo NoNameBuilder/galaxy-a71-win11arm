@@ -1,0 +1,8 @@
+img=out/Mu-hakios-fd17.img
+img_size=1564672
+img_sha256=f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56
+sha_gate=KNOWN MATCH expected=f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56
+pit_file=/home/signalss/galaxy-a71-win11arm/tmp/phase-flash-pit.txt
+size_gate=PASS (operands filtered)
+heimdall flash --BOOT out/Mu-hakios-fd17.img
+dry-run: nothing executed (pass --execute with PITGO=1 to flash).

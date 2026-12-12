@@ -1,0 +1,26 @@
+PASS DXKM size=2875504 sha256 MATCH 02b3e5ab...
+PASS Certificate exact x2 @0x2bc144,0x2bd2b1; certificate exact x0; ci x2 == exact
+PASS Sign exact x8 (listed); sign exact x0; ci x8 == exact
+PASS Certificate/Sign UTF-16LE x0 (lower+capitalized)
+PASS control SecureUcodeLoad x1 @0x2a3ec8
+PASS exact-case lowercase certificate/sign x0 (GPU14 MATCH: counts x2/x8 ci)
+PASS Certificate hit 0x2bc144 window 0x2bc0c4..0x2bc1c4 runs exact x9
+PASS  hit 0x2bc144 sole CI hit in its +-128B window
+PASS  hit 0x2bc144 quoted(non-edge) runs x8
+PASS Certificate hit 0x2bd2b1 window 0x2bd231..0x2bd331 runs exact x9
+PASS  hit 0x2bd2b1 sole CI hit in its +-128B window
+PASS  hit 0x2bd2b1 quoted(non-edge) runs x8
+PASS Sign hit 0x1b53c4 window 0x1b5344..0x1b5444 runs exact x4
+PASS  hit 0x1b53c4 sole CI hit in its +-128B window
+PASS  hit 0x1b53c4 quoted(non-edge) runs x3
+PASS Sign hit 0x2a9fd4 window 0x2a9f54..0x2aa054 runs exact x6
+PASS  hit 0x2a9fd4 sole CI hit in its +-128B window
+PASS  hit 0x2a9fd4 quoted(non-edge) runs x4
+PASS runs total actual x28 (28), quoted x23 (23 <=25); 5 edge omitted
+PASS edge omitted offsets 0x2bc1c0/0x2bd32c/0x1b5344/0x2a9f54/0x2aa030 touch window edge, not quoted
+PASS 4 windows pairwise non-overlapping (no overlapping duplicates)
+PASS distances vs SC@0x2a3ec8 and TE@0x2a3de8 exact (SC-TE=224); tables in audit
+PASS nearest hit to SC: Sign @0x2a9fd4 +24844 (0x610c), none within +-128B
+PASS Sign1 @0x1b53c4 negative deltas -977668/-977444
+PASS GPU15SIGN1-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

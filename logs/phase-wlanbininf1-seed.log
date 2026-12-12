@@ -1,0 +1,2 @@
+live OK: scopes 6+4+2+4=16 files, 4 INF (utf-16 BOM each); 12 names INF-ABSENT x0 (0/0/0/0 per INF), wlfw_cal stem x0, hit lines 0/20; control bdwlan.bin :125/:151 only .bin lines
+FAIL: audit token missing: 'WLANBININF-MENTIONS-NAMED'

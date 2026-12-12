@@ -1,0 +1,52 @@
+PASS  fd18 img size+sha pinned  1564672 981321046441
+PASS  fd18 kernel size pinned  1559353
+PASS  fd18 BootShim sha pinned
+PASS  fd18 gzip EOF + unused 388050
+PASS  fd18 FD sha+size pinned  e272a5663719
+PASS  fd18 inner FV len+sha pinned  9232392 accec0de1f46
+PASS  fd18 outer FFS count=2 SEC+FV_IMAGE sizes 499640/1137564  [('9AFFB503', '0x3', 499640), ('9E21FD93', '0xb', 1137564)]
+PASS  fd18 SEC TE sha+len 499368 pinned  len=499368
+PASS  fd18 SEC VERSION_INFO sec len 240
+PASS  fd18 inner FFS count=97  97
+PASS  fd18 inner types {2:8,5:1,7:82,9:6} no PEI/PEIM  {'0x2': 8, '0x5': 1, '0x7': 82, '0x9': 6}
+PASS  fd18 desc table 89 rec sha pinned off 0xC070  off=0xc070
+PASS  fd17 img size+sha pinned  1564672 f155fde385ac
+PASS  fd17 kernel size pinned  1559184
+PASS  fd17 BootShim sha pinned
+PASS  fd17 gzip EOF + unused 388050
+PASS  fd17 FD sha+size pinned  1521ec9d51ec
+PASS  fd17 inner FV len+sha pinned  9232392 060d51b06c20
+PASS  fd17 outer FFS count=2 SEC+FV_IMAGE sizes 499640/1137460  [('9AFFB503', '0x3', 499640), ('9E21FD93', '0xb', 1137460)]
+PASS  fd17 SEC TE sha+len 499368 pinned  len=499368
+PASS  fd17 SEC VERSION_INFO sec len 240
+PASS  fd17 inner FFS count=97  97
+PASS  fd17 inner types {2:8,5:1,7:82,9:6} no PEI/PEIM  {'0x2': 8, '0x5': 1, '0x7': 82, '0x9': 6}
+PASS  fd17 desc table 89 rec sha pinned off 0xC070  off=0xc070
+PASS  GUID sets identical 97/97, no only-in either side
+PASS  inner GUID+name order identical
+PASS  common=97 changed=45 identical=52 only=0/0  common=97 changed=45 identical=52
+PASS  changed names = 44 PE + AcpiTables  extra=[] missing=[]
+PASS  size-differ modules exactly AcpiTables 20482->20386  {'AcpiTables': (20482, 20386)}
+PASS  DisplayDxe byte-identical size 323770 PE 323584 DEPEX 126/126 7 GUIDs  raw=337189074d18 dep 126->126
+PASS  44 PE modules .text identical (0 PE-.text-different inner)  []
+PASS  44 PE .data diff =11 (43 desc-copy) / 0 (ReportStatusCodeRouterRuntimeDxe)  []
+PASS  44 PE normalized ascii8+utf16 equal after D3-name mapping (build-path+D3 data)  []
+PASS  ReportStatusCodeRouterRuntimeDxe normalized equal w/o D3 mapping (pure build-path)  []
+PASS  DxeCore type 0x05 sizes 216112 both PE 216064 .text identical .data 11
+PASS  fd18 AcpiTables 9 payloads: DSDT pinned other-8 pinned  [('SSDT', 61), ('DSDT', 16422), ('APIC', 724), ('DBG2', 348), ('FACP', 276), ('FACS', 64), ('GTDT', 156), ('IORT', 1921), ('PPTT', 414)]
+PASS  fd17 AcpiTables 9 payloads: DSDT pinned other-8 pinned  [('SSDT', 61), ('DSDT', 16327), ('APIC', 724), ('DBG2', 348), ('FACP', 276), ('FACS', 64), ('GTDT', 156), ('IORT', 1921), ('PPTT', 414)]
+PASS  SEC VERSION_INFO sec identical both
+PASS  SEC TE len 499368 both, .text vsize 0x7bfc(fd18) vs 0x7ba8(fd17) +84  0x7bfc/0x7ba8
+PASS  SEC TE +84 shift: fd18[0x3054:+32]==fd17[0x3000:], fd18[0x9054:+32]==fd17[0x9000:], realign 0xa000
+PASS  SEC TE diffbytes=29109, normalized strings equal after D3 mapping  diff=29109
+PASS  SEC TE normalized delta w/o D3 map = exactly 5 D3 names fd18-only
+PASS  desc 89 rec: exactly idx 5,8,10,12,16 D3-name-only + idx84 QTIMER len 0x100000 vs 0x110000  [(5, 'DRAM Above Kernel 2', 'DRAM Above Kernel'), (8, 'DRAM Above Kernel 3', 'DRAM Above Kernel'), (10, 'DRAM Above Kernel 4', 'DRAM Above Kernel'), (12, 'DRAM Above Kernel 5', 'DRAM Above Kernel'), (16, 'DRAM Above Payload 2', 'DRAM Above Payload'), (84, 'QTIMER', 'QTIMER')]
+PASS  T01-T07 absent raw+inner both FDs
+PASS  DXE Heap\x00 inner count 43/43
+PASS  inner strings census 10899/10896 only63/60 common10836  10899/10896 only 63/60 common 10836
+PASS  raw FD 4KiB census 768 blocks 280 diff 488 same 1101611 bytes  diffblocks=280 diffbytes=1101611
+PASS  audit tokens present
+SEED  flipped byte at inner off 0x6c8830 in /home/signalss/galaxy-a71-win11arm/tmp/phase-fd18bin1/seed-inner.bin
+FAIL  DSDT payload sha pinned (seed copy)  dc3bf5053c5f
+PASS  production fd18 img untouched by seed
+RESULT FAIL (1): ['DSDT payload sha pinned (seed copy)']

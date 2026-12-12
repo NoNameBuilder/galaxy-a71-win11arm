@@ -1,0 +1,28 @@
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/KernelErrataPatcherLib.c sha+len+lines  d493a1a32877 len=5243
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/KernelErrataPatcherLib.h sha+len+lines  542e4fec020f len=686
+PASS  pin Silicon/Silicium/SiliciumPkg/Include/Library/ErrataPatchesLib.h sha+len+lines  ea1b3809fba0 len=719
+PASS  pin Silicon/Qualcomm/QcomPkg/Library/ErrataPatchesLib/ErrataPatchesLib.c sha+len+lines  93abd8ce8412 len=1618
+PASS  pin Silicon/Samsung/SamsungPkg/Library/ErrataPatchesLib/ErrataPatchesLib.c sha+len+lines  6ac50c14ca24 len=1624
+PASS  pin Silicon/Silicium/SiliciumNullPkg/Library/ErrataPatchesLibNull/ErrataPatchesNull.c sha+len+lines  9bd991ffbcd0 len=430
+PASS  pin Silicon/Qualcomm/MooreaPkg/MooreaPkg.dsc.inc sha+len+lines  6c068ce30cc3 len=2144
+PASS  pin Silicon/Qualcomm/QcomPkg/QcomPkg.dsc.inc sha+len+lines  57986ebaec62 len=1705
+PASS  pin Platforms/Samsung/a71Pkg/a71.dsc sha+len+lines  ed82f9d778b5 len=5712
+PASS  segment :88-108 = 21 lines, opens :88 comment, closes :108 }
+PASS  protect/patch actuals :92 FALSE :99 patch :102 TRUE (drift none vs KEPALLOC1/WINLOADPROT1)  92,99,102
+PASS  patch call bare VOID stmt: no Status=/:99, errpatch tokens x0 in :99-101
+PASS  globals extern :27-28 mWinloadBase/mWinloadEnd; include ErrataPatchesLib.h :13
+PASS  scoped KEP dir grep x1 call-only (no def/decl): [('KernelErrataPatcherLib.c', 99)]
+PASS  decl ErrataPatchesLib.h :10 VOID :11 name :12-13 Base/End
+PASS  Qcom def :44 VOID :45 name :46-47 Base/End :48 { :49 ifdef :51 helper call :52 #endif :53 }
+PASS  Qcom helper tokens :15 ifdef :22 loop Base..End :24 read :27 pattern 0xD5381020 :32 write 0xD2800000 :35-36 flush
+PASS  modifies summary: Qcom write x1 :32, Samsung contrast pattern 0xD53BE000 :27 write 0xD2A03180 :32, Null body return :15
+PASS  a71 chain: a71.dsc:35 Moorea inc :20 macro=0 :25 Qcom inc :37 ErrataPatchesLib->Qcom; a71 override x0
+PASS  a71 compiled effect x0 bytes: macro=0 ifdefs out helper :15-42 + call :49-52 (Qcom)
+PASS  error path :103 EFI_ERROR :104 DEBUG Reprotect verbatim :105 } :107 SUCCESS :108 }
+PASS  error path tokens: return x1 in :103-108 (:107 only), DEBUG x1 (:104); unprotect contrast return :95
+PASS  audit tokens present
+PASS  seed precondition: ApplyPlatformErrataPatches present  0xa35
+FAIL  KernelErrataPatcherLib.c sha pinned (seed copy)  210e677e92d7
+PASS  seed copy ApplyPlatformErrataPatches count 1->0
+PASS  production KernelErrataPatcherLib.c untouched by seed
+RESULT FAIL (1): ['KernelErrataPatcherLib.c sha pinned (seed copy)']

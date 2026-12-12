@@ -1,0 +1,74 @@
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS block bounds 230033..234218 len4185 xml/open (4185, b'<?xml')
+PASS porch/active 12 tags exact (tag@,val@,value) []
+PASS audit core row HorizontalActive
+PASS audit core row HorizontalFrontPorch
+PASS audit core row HorizontalBackPorch
+PASS audit core row HorizontalSyncPulse
+PASS audit core row HorizontalSyncSkew
+PASS audit core row VerticalActive
+PASS audit core row VerticalFrontPorch
+PASS audit core row VerticalBackPorch
+PASS audit core row VerticalSyncPulse
+PASS audit core row VerticalSyncSkew
+PASS audit core row DSITEvSyncStartPos
+PASS audit core row DSITEvSyncInitVal
+PASS porch-class tags (Front/Back/Sync/StartPos) =10 exact set ['DSITEvSyncInitVal', 'DSITEvSyncStartPos', 'HorizontalBackPorch', 'HorizontalFrontPorch', 'HorizontalSyncPulse', 'HorizontalSyncSkew', 'VerticalBackPorch', 'VerticalFrontPorch', 'VerticalSyncPulse', 'VerticalSyncSkew']
+PASS DSITiming 26 exact: 13 Override=True + 13 values (26, 13, [])
+PASS audit DSITiming frag DSITimingCLKZeroValue=0x
+PASS audit DSITiming frag DSITimingCLKPostValue=0x
+PASS audit DSITiming frag DSITimingHSRequestValue=
+PASS audit DSITiming frag DSITimingTASureValue=`0x
+PASS audit DSITiming frag DSITimingCLKZeroOverride
+PASS audit DSITiming frag DSITimingCLKPostOverride
+PASS DTS lines exact (top :20-27 + fhd :1197-1207) []
+PASS audit DTS line :20
+PASS audit DTS line :21
+PASS audit DTS line :22
+PASS audit DTS line :23
+PASS audit DTS line :25
+PASS audit DTS line :26
+PASS audit DTS line :27
+PASS audit DTS line :1197
+PASS audit DTS line :1198
+PASS audit DTS line :1200
+PASS audit DTS line :1201
+PASS audit DTS line :1202
+PASS audit DTS line :1203
+PASS audit DTS line :1205
+PASS audit DTS line :1206
+PASS audit DTS line :1207
+PASS DTS v-sync-skew x0 whole file (0, 2)
+PASS direct porch deltas all EQ 0 (9 rows incl active) {'H active': 0, 'H front': 0, 'H back': 0, 'H pulse': 0, 'H skew': 0, 'V active': 0, 'V front': 0, 'V back': 0, 'V pulse': 0}
+PASS audit compare row H active
+PASS audit compare row H front
+PASS audit compare row H back
+PASS audit compare row H pulse
+PASS audit compare row H skew
+PASS audit compare row V active
+PASS audit compare row V front
+PASS audit compare row V back
+PASS audit compare row V pulse
+PASS V skew NO-COUNTERPART (xml 0, dts absent)
+PASS H total 1443 both MATCH (1443, 1443)
+PASS V total 2666 both MATCH (2666, 2666)
+PASS frame 3847038 both MATCH (3847038, 3847038)
+PASS audit arithmetic 1080+120+122+121=1443
+PASS audit arithmetic 2400+248+16+2=2666
+PASS audit arithmetic 1443*2666=3847038
+PASS audit token DSITIMECHK-PORCHES-COMPARED
+PASS audit token DSITIMECHK_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DSITIMECHK_EFI_SIZE=323584
+PASS audit token DSITIMECHK_BLOCK_START=230033
+PASS audit token DSITIMECHK_BLOCK_END=234218
+PASS audit token DSITIMECHK_DSITIMING_PAIRS=26
+PASS audit token DSITIMECHK_XML_HTOTAL=1443
+PASS audit token DSITIMECHK_DTS_HTOTAL=1443
+PASS audit token DSITIMECHK_XML_VTOTAL=2666
+PASS audit token DSITIMECHK_DTS_VTOTAL=2666
+PASS audit token DSITIMECHK_XML_FRAME=3847038
+PASS audit token DSITIMECHK_DTS_FRAME=3847038
+PASS audit token DSITIMECHK_H_AXIS=MATCH
+PASS audit token DSITIMECHK_V_AXIS=MATCH
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-dsitimechk1
+RESULT PASS checks=73 failed=0 []

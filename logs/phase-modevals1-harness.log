@@ -1,0 +1,18 @@
+PASS binary size+sha MATCH size=323584 sha=d4c6d9b0..c1dde6
+PASS uint32 counts per value {1080: 1, 2400: 0, 4096: 66, 800: 1, 600: 19}
+PASS clusters >=2 distinct (gap<=64B transitive) [('0x2a6c0', [(173760, 4096), (173796, 1080)])]
+PASS top cluster window words off=0x2a6b0 words=[9312, 0, 9432, 0, 4096, 2160, 3840, 2160, 2560, 1440, 1920, 1280, 1920, 1080, 1280, 720]
+PASS derived verdict MODEVALS-TABLE-EVIDENCED
+PASS top table pairs 4096x2160..1280x720
+PASS audit BIN_SIZE/BIN_SHA
+PASS audit V1080 == live count audit=1 live=1
+PASS audit V2400 == live count audit=0 live=0
+PASS audit V4096 == live count audit=66 live=66
+PASS audit V800 == live count audit=1 live=1
+PASS audit V600 == live count audit=19 live=19
+PASS audit CLUSTERS/C0_OFF/C0_VALS/C0_HITS
+PASS audit TOP_OFF/TOP_WORDS
+PASS audit VERDICT MODEVALS-TABLE-EVIDENCED
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-modevals1
+RESULT PASS checks=16 failed=0 []
+rc=0

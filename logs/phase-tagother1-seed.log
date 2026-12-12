@@ -1,0 +1,51 @@
+SEED flipped TAGOTHER-SLOTS-NAMED in /home/signalss/galaxy-a71-win11arm/tmp/phase-tagother1/seed/TAGOTHER1-AUDIT.md
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS strict <261262 slots x141 MATCH TAGDSI1 141
+PASS inclusive <=261262 slots x142 MATCH TAGDSI1 142
+PASS TAGDSI1 audit tokens 141/142/89/12/41 present
+PASS live slot strings == expected x142
+PASS anchors 0/7/8/22/24/140/141 exact ((0, 254776, 'InterfaceType'), (141, 261262, 'EDPMaxAuxRetry '))
+PASS all incl non-empty unique printable NUL-terminated max27
+PASS DSI x89 EDP x12incl/x11strict other x41 strict==incl dsi=89 edp=12 other=41
+PASS other indices 0-21,49-50,113-129 == expected strings 41
+PASS Active-class x2 slots 7,8 [(7, 'HorizontalActive'), (8, 'VerticalActive')]
+PASS head4 classes x14 (<=20) counts actual sum41 {'Inte': 2, 'Pane': 2, 'Hori': 7, 'Vert': 6, 'Bord': 1, 'Unde': 1, 'Inve': 3, 'Disp': 3, 'I2CI': 1, 'I2CT': 1, 'Dyna': 6, 'Back': 4, 'TLMM': 2, 'PMIC': 2}
+PASS head6 classes x15 counts actual sum41 {'Interf': 2, 'PanelO': 1, 'Horizo': 7, 'Vertic': 6, 'Border': 1, 'Underf': 1, 'Invert': 3, 'PanelI': 1, 'Displa': 3, 'I2CIni': 1, 'I2CTer': 1, 'Dynami': 6, 'Backli': 4, 'TLMMGP': 2, 'PMICGP': 2}
+PASS head4 Hori/Vert/Dyna/Back top counts 7/6/6/4
+PASS panel-class x5 slots 1,2,16,17,21 token totals 2/0/3/1 ([(1, 'PanelOrientation', ['Panel']), (2, 'InterfaceColorFormat', ['Color', 'Format']), (16, 'BorderColor', ['Color']), (17, 'UnderflowColor', ['Color']), (21, 'PanelId', ['Panel'])], {'Panel': 2, 'Direction': 0, 'Color': 3, 'Format': 1})
+PASS audit other table == live other x41 (slot/offset/string/head4/head6/flag) 41
+PASS audit head4 table == live x14 (<=20) Hori/Vert ACT flagged 14
+PASS audit head6 table == live x15 15
+PASS audit panel-class table == live x5 (<=15) 5
+FAIL audit token TAGOTHER-SLOTS-NAMED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token TAGOTHER_SHA=MATCH
+PASS audit token TAGOTHER_STRIDE=46
+PASS audit token TAGOTHER_FIRST=254776
+PASS audit token TAGOTHER_END_EXCL=261262
+PASS audit token TAGOTHER_SLOTS_LT_END=141
+PASS audit token TAGOTHER_SLOTS_INCLUSIVE=142
+PASS audit token TAGOTHER_COUNT_MATCH=MATCH
+PASS audit token TAGOTHER_DSI=89
+PASS audit token TAGOTHER_EDP_INCLUSIVE=12
+PASS audit token TAGOTHER_EDP_STRICT=11
+PASS audit token TAGOTHER_OTHER=41
+PASS audit token TAGOTHER_OTHER_INDICES=0-21,49-50,113-129
+PASS audit token TAGOTHER_HEAD4_CLASSES=14
+PASS audit token TAGOTHER_HEAD6_CLASSES=15
+PASS audit token TAGOTHER_HEAD4_HORI=7
+PASS audit token TAGOTHER_HEAD4_VERT=6
+PASS audit token TAGOTHER_HEAD4_DYNA=6
+PASS audit token TAGOTHER_HEAD4_BACK=4
+PASS audit token TAGOTHER_HORIZONTALACTIVE_SLOT0=7
+PASS audit token TAGOTHER_VERTICALACTIVE_SLOT0=8
+PASS audit token TAGOTHER_ACTIVE_CLASS=7,8
+PASS audit token TAGOTHER_PANELCLASS=5
+PASS audit token TAGOTHER_PANELCLASS_SLOTS=1,2,16,17,21
+PASS audit token TAGOTHER_PANEL_TOKEN=2
+PASS audit token TAGOTHER_DIRECTION_TOKEN=0
+PASS audit token TAGOTHER_COLOR_TOKEN=3
+PASS audit token TAGOTHER_FORMAT_TOKEN=1
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-tagother1
+RESULT FAIL checks=49 failed=1 ['audit token TAGOTHER-SLOTS-NAMED']

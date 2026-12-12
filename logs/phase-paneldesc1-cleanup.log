@@ -1,0 +1,2 @@
+scratch tmp/phase-paneldesc1 absent: YES
+deliverables: PANELDESC1-AUDIT.md, scripts/test-paneldesc1.py, logs/phase-paneldesc1-harness.log, logs/phase-paneldesc1-seed.log, logs/phase-paneldesc1-harness-postclean.log, logs/phase-paneldesc1-cleanup.log

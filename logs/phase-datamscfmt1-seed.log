@@ -1,0 +1,2 @@
+live OK: vendor/drivers/Drivers/WLAN/Data.msc size=648168 sha MATCH DATAMSC1; LF x11200 split x11201 lines=11200; VERSION x1 digit x9861 other x1338 (empty x12 space x1320 text x6); colon x5208 (digit x5199 VERSION x1 other x8); longest line1414 len306 offset99485; trailing line11200 len54
+FAIL: audit token missing: 'DATAMSCFMT-FORMAT-NAMED'

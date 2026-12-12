@@ -1,0 +1,21 @@
+PASS binary size+sha MATCH size=323584 sha=d4c6d9b0..c1dde6
+PASS uint32 counts 640/480/1920/1080 (actuals) {640: 0, 480: 1, 1920: 2, 1080: 1}
+PASS single offsets (actuals) {640: [], 480: ['0x36c68'], 1920: ['0x2a6d8', '0x2a6e0'], 1080: ['0x2a6e4']}
+PASS window words [0x36c68-64,+128) 48 exact start=0x36c28 end=0x36ce8 idx16=480
+PASS 480 word at idx16 0x36c68
+PASS neighbours pre/post 480 pre2=1520@0x36c60 pre1=12@0x36c64 post1=3@0x36c6c post2=1088@0x36c70
+PASS adjacent (H,V)-plausible pairs NONE adj=none stride2=none
+PASS zero/non-plausible gaps break pairs breaks@0x36c64=12,0x36c6c=3,+all odd words 0x36c2c..0x36cb4,0x36cb8=10,0x36cbc=0,0x36ccc(ASCII)>5000
+PASS printable runs >=4 in window (actuals, <=10) [('0x36ccc', '<?xml version="1.0" encoding')]
+PASS string distance from 480 0x36ccc-0x36c68=100
+PASS derived verdict WORD480-WINDOW-NAMED
+PASS audit BIN_SIZE/BIN_SHA
+PASS audit counts
+PASS audit S480_OFFS
+PASS audit window start/end/n
+PASS audit WORDS list n=48
+PASS audit neighbours/break tokens
+PASS audit plausible/string tokens
+PASS audit verdict token WORD480-WINDOW-NAMED
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-word480
+RESULT PASS checks=20 failed=0 []

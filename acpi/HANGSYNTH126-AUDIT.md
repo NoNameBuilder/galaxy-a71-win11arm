@@ -1,0 +1,326 @@
+# HANGSYNTH126-AUDIT — hang ruled-out registry v125 delta update (host-only docs, DEVSESS29 folded)
+
+Scope: static synthesis only, from audits + sibling snapshot-or-absent
+checks this lane. No emulation/QEMU, no builds/compiles, no scans >10 MB,
+no device ops, no Mu edits, no git ops. Python harness only
+(`nice -n 10`, ≤60 s). Scratch only `tmp/phase-hangsynth126/` (deleted at
+end, verified absent). Logs `logs/phase-hangsynth126-*.log`.
+Base: `acpi/HANGSYNTH125-AUDIT.md` PRESENT at snapshot (125635 B, 510 lines, `scripts/test-hangsynth125.py` PRESENT 21284 B, `logs/phase-hangsynth125-*` count 6, `tmp/phase-hangsynth125` ABSENT = lane cleaned, snapshot-or-absent):
+`READINESS-CHAIN: PASS-L5`, DELTA-ROWS 1 (PITGATE26-folded D125-01 there, no D120-01 row),
+29 rows DEAD 27 LIVE 2 (registry carried),
+DEVICE-GATE BOOT `67108864` B sourced size-GO thresholds all size-GO flash
+STOP pending same-session device print-pit+photo, 4 residuals ranked
+unmodelled > EL3 > corruption > joint memmap, 14-leaf tree DT-01..DT-14,
+thresholds pristine 1488896 / bisect 1517568 / boot10 1533952 /
+seclog 1542144 / 1564672-group, obsolete set exact4 unchanged at v125
+(carried).
+This file is a delta vs v125, not a full registry reprint: no v125 verdict
+flips on boot-cause; counts carried unchanged.
+v126 delta facts: DEVSESS30 sibling snapshot-or-absent this lane: `DEVSESS30-AUDIT.md` ABSENT at snapshot (no `DEVSESS30-AUDIT.md` at project root, no `acpi/DEVSESS30-AUDIT.md`, `scripts/test-devsess30.py` ABSENT at snapshot, `logs/phase-devsess30-*` count 0 at snapshot, `tmp/phase-devsess30` ABSENT at snapshot, snapshot-or-absent stated) — DEVSESS29 is therefore the newest devsess present, DEVSESS29 folded here at v126 (D126-01, first fold; ABSENT snapshot-only at v125 §0, not folded at v125), version folded DEVSESS29:
+`SPEC-CURRENT` @`74dc6b17baab25dfb168ef098eaaa00c2b8c5807` there (short `74dc6b1` there), `Stale count: 0 DEVSESS1 core tokens` there, closure words only;
+stale quoted if any: `Stale count: 0 DEVSESS1 core tokens` there verbatim, `0 stale DEVSESS1 core tokens` there verbatim, `No `STALE` DEVSESS1 token to list` there verbatim, no live-stale DEVSESS1 token there;
+flash STOP unchanged;
+DEVSESS29-carried if DEVSESS30 absent stated (DEVSESS30 ABSENT here, DEVSESS29 folded-current at v126);
+flash STOP unchanged;
+DEVSESS28-carried cross-check (D123-01 folded v123, carried here, NOT folded as a separate v126 row): `SPEC-CURRENT` @`e4a84422b318396791844ca5145c050a64f6d06d` there, `Stale count: 0 DEVSESS1 core tokens` there, closure words only;
+flash STOP unchanged;
+PITGATE26-carried cross-check (D125-01 folded v125, carried here, NOT folded as a separate v126 row): `Flash STOP unchanged:` there, live dump still 389B junk `size=389` there, parser `rc=2` `BOOT-SIZE-NOT-FOUND` there, gate words only;
+flash STOP unchanged;
+RELEASE145 sibling snapshot-or-absent this lane: PRESENT at snapshot recheck (26897 B, 147 lines, `scripts/test-release145.py` PRESENT 14700 B, `logs/phase-release145-*` count 5, `tmp/phase-release145` ABSENT = lane cleaned, snapshot-or-absent stated; sibling at project root, not `acpi/`; concurrent-landing this lane: ABSENT at first probe, PRESENT at snapshot recheck) — snapshot §0 only, NOT folded as a v126 delta row (fold newest devsess closure words only this lane):
+flash STOP unchanged.
+RELEASE144 sibling snapshot-or-absent this lane: PRESENT at snapshot (27063 B, 149 lines, `scripts/test-release144.py` PRESENT 14847 B, `logs/phase-release144-*` count 5, `tmp/phase-release144` ABSENT = lane cleaned, snapshot-or-absent stated; sibling at project root, not `acpi/`) — snapshot §0 only, NOT folded as a v126 delta row (fold newest devsess closure words only this lane):
+flash STOP unchanged.
+boot-cause effect NONE on every row.
+REGISTRY-CARRIED: 29 DEAD=27 LIVE=2
+DELTA-ROWS: 1
+LIVE-RESIDUALS-V126: 4
+LIVE-RESIDUALS-V125: 4
+TREE-LEAVES: 14
+READINESS-CHAIN: PASS-L5
+
+## 0. Snapshot inventory (snapshot-or-absent, stated each)
+
+Snapshot checked this lane (probe log `logs/phase-hangsynth126-probe.log`):
+`acpi/HANGSYNTH125-AUDIT.md` PRESENT (125635 B, 510 lines, `scripts/test-hangsynth125.py` PRESENT 21284 B, `logs/phase-hangsynth125-*` count 6, `tmp/phase-hangsynth125` ABSENT = lane cleaned, snapshot-or-absent) — base: `READINESS-CHAIN: PASS-L5`, DELTA-ROWS 1 (PITGATE26-folded D125-01 there), DEAD 27 LIVE 2, 4 residuals, 14-leaf tree, obsolete set exact4; flash STOP unchanged.
+`DEVSESS30-AUDIT.md` sibling snapshot-or-absent: ABSENT at snapshot (no `DEVSESS30-AUDIT.md` at project root, no `acpi/DEVSESS30-AUDIT.md`, `scripts/test-devsess30.py` ABSENT at snapshot, `logs/phase-devsess30-*` count 0 at snapshot, `tmp/phase-devsess30` ABSENT at snapshot, snapshot-or-absent stated; therefore DEVSESS29-folded here, version folded DEVSESS29; DEVSESS28-carried predecessor); flash STOP unchanged.
+`DEVSESS29-AUDIT.md` PRESENT at snapshot (19081 B, 152 lines, `scripts/test-devsess29.py` PRESENT 6587 B, `logs/phase-devsess29-*` count 7, `tmp/phase-devsess29` ABSENT = lane cleaned, snapshot-or-absent) — `SPEC-CURRENT` @`74dc6b17baab25dfb168ef098eaaa00c2b8c5807` there (short `74dc6b1` there), `Stale count: 0 DEVSESS1 core tokens` there, closure words only, folded v126 D126-01 here (first fold; ABSENT snapshot-only at v125 §0, not folded at v125); stale quoted if any: `Stale count: 0 DEVSESS1 core tokens` there verbatim, `0 stale DEVSESS1 core tokens` there verbatim, `No `STALE` DEVSESS1 token to list` there verbatim, no live-stale DEVSESS1 token there; flash STOP unchanged.
+`DEVSESS28-AUDIT.md` PRESENT at snapshot (18853 B, 147 lines, `scripts/test-devsess28.py` PRESENT 6477 B, `logs/phase-devsess28-*` count 7, `tmp/phase-devsess28` ABSENT = lane cleaned, snapshot-or-absent) — `SPEC-CURRENT` @`e4a84422b318396791844ca5145c050a64f6d06d` there (short `e4a8442` there), `Stale count: 0 DEVSESS1 core tokens` there, closure words only, folded v123 D123-01 carried here (not folded anew at v126); stale quoted if any: `Stale count: 0 DEVSESS1 core tokens` there verbatim, `0 stale DEVSESS1 core tokens` there verbatim, `No `STALE` DEVSESS1 token to list` there verbatim, no live-stale DEVSESS1 token there; flash STOP unchanged.
+`RELEASE145-AUDIT.md` sibling snapshot-or-absent: PRESENT at snapshot recheck (26897 B, 147 lines, `scripts/test-release145.py` PRESENT 14700 B, `logs/phase-release145-*` count 5, `tmp/phase-release145` ABSENT = lane cleaned, snapshot-or-absent stated; concurrent-landing this lane: ABSENT at first probe, PRESENT at snapshot recheck; snapshot only here, NOT folded as a v126 delta row; sibling at project root, not `acpi/`; no `acpi/RELEASE145-AUDIT.md`); flash STOP unchanged.
+`RELEASE144-AUDIT.md` sibling snapshot-or-absent: PRESENT at snapshot (27063 B, 149 lines, `scripts/test-release144.py` PRESENT 14847 B, `logs/phase-release144-*` count 5, `tmp/phase-release144` ABSENT = lane cleaned, snapshot-or-absent stated; snapshot only here, NOT folded as a v126 delta row; sibling at project root, not `acpi/`); flash STOP unchanged.
+`PITGATE26-AUDIT.md` PRESENT at snapshot (8526 B, 173 lines, `scripts/test-pitgate26.py` PRESENT 7511 B, `logs/phase-pitgate26-*` count 6, `tmp/phase-pitgate26` ABSENT = lane cleaned, snapshot-or-absent) — `Flash STOP unchanged:` there, parser `rc=2` `BOOT-SIZE-NOT-FOUND` there, gate words only, folded v125 D125-01 carried here (not folded anew at v126); stale quoted if any: count 0 `STALE` there, count 0 `stale` there, nothing live-stale to quote verbatim there; flash STOP unchanged.
+All other v125 §0 siblings are carried here §0 by reference to v125 `acpi/HANGSYNTH125-AUDIT.md` §0 — successor recheck, no gate flip, boot-cause NONE.
+Sibling audits live at project root (not `acpi/`), except HANGSYNTH125
+itself (base, `acpi/`). Live checks bounded forms only: `lexists`/names +
+named stat sizes + named-token reads, no img hash/content read, no scan
+>10 MB, no git ops.
+
+| Input | Snapshot state this lane |
+|---|---|
+| `acpi/HANGSYNTH125-AUDIT.md` (base, `acpi/`) | PRESENT (125635 B, 510 lines) at snapshot: `READINESS-CHAIN: PASS-L5`, DELTA-ROWS 1, PITGATE26-folded D125-01 there, DEAD 27 LIVE 2, 4 residuals, 14-leaf tree, obsolete set exact4; DEVICE-GATE BOOT `67108864` size-GO STOP; thresholds pristine 1488896 / bisect 1517568 / boot10 1533952 / seclog 1542144 / 1564672-group; carried here, version folded DEVSESS29 at v126 |
+| `DEVSESS30-AUDIT.md` (sibling, root) | ABSENT at snapshot (no audit at project root, no `acpi/DEVSESS30-AUDIT.md`, `scripts/test-devsess30.py` ABSENT, `logs/phase-devsess30-*` count 0, `tmp/phase-devsess30` ABSENT, snapshot-or-absent stated): NOT folded (absent); therefore DEVSESS29-folded here, version folded DEVSESS29, DEVSESS29-carried if DEVSESS30 absent stated, flash STOP unchanged |
+| `DEVSESS29-AUDIT.md` (sibling, root) | PRESENT (19081 B, 152 lines, `scripts/test-devsess29.py` PRESENT 6587 B) at snapshot (`logs/phase-devsess29-*` count 7, `tmp/phase-devsess29` ABSENT = lane cleaned, snapshot-or-absent): folded v126 D126-01 here — `SPEC-CURRENT` @`74dc6b17baab25dfb168ef098eaaa00c2b8c5807` there (short `74dc6b1` there), `Stale count: 0 DEVSESS1 core tokens` there, closure words only, flash STOP unchanged, version folded DEVSESS29 at v126 (DEVSESS29 folded v126 D126-01) |
+| `DEVSESS28-AUDIT.md` (sibling, root) | PRESENT (18853 B, 147 lines, `scripts/test-devsess28.py` PRESENT 6477 B) at snapshot (`logs/phase-devsess28-*` count 7, `tmp/phase-devsess28` ABSENT = lane cleaned, snapshot-or-absent): folded v123 D123-01 carried predecessor here, NOT folded anew at v126 — `SPEC-CURRENT` @`e4a84422b318396791844ca5145c050a64f6d06d` there (short `e4a8442` there), `Stale count: 0 DEVSESS1 core tokens` there, closure words only, flash STOP unchanged, version folded DEVSESS29 at v126 (DEVSESS28 folded v123 D123-01) |
+| `RELEASE145-AUDIT.md` (sibling, root) | PRESENT at snapshot recheck (26897 B, 147 lines, `scripts/test-release145.py` PRESENT 14700 B at snapshot, `logs/phase-release145-*` count 5 at snapshot, `tmp/phase-release145` ABSENT at snapshot = lane cleaned, snapshot-or-absent stated; PRESENT at snapshot recheck, ABSENT at first probe): NOT folded §1 (snapshot only); flash STOP unchanged, version folded DEVSESS29 at v126 |
+| `RELEASE144-AUDIT.md` (sibling, root) | PRESENT (27063 B, 149 lines, `scripts/test-release144.py` PRESENT 14847 B at snapshot, `logs/phase-release144-*` count 5 at snapshot, `tmp/phase-release144` ABSENT at snapshot = lane cleaned, snapshot-or-absent stated): NOT folded §1 (snapshot only); flash STOP unchanged, version folded DEVSESS29 at v126 |
+| `PITGATE26-AUDIT.md` (sibling, root) | PRESENT (8526 B, 173 lines, `scripts/test-pitgate26.py` PRESENT 7511 B) at snapshot (`logs/phase-pitgate26-*` count 6, `tmp/phase-pitgate26` ABSENT = lane cleaned, snapshot-or-absent): folded v125 D125-01 carried here, NOT folded anew at v126 — `Flash STOP unchanged:` there, parser `rc=2` `BOOT-SIZE-NOT-FOUND` there, gate words only, flash STOP unchanged, version folded DEVSESS29 at v126 (PITGATE26 folded v125 D125-01) |
+
+## 1. Delta table vs v125
+
+Old verdict → new verdict → audit evidence (one line each). `—` old means
+the item arrived since v125; the v126 delta adds exactly one new registry row (DEVSESS30 ABSENT at snapshot, DEVSESS29 folded D126-01), so carried counts above do not change; there is no D120-01 row (v120 DELTA-ROWS 0, STOCKSESS27-carried) and D125-01 is carried here (PITGATE26 folded v125), D124-01 carried here (STOCKSESS29 folded v124), D123-01 carried here (DEVSESS28 folded v123, predecessor), D122-01 carried here (PITGATE25 folded v122), D121-01 carried here (STOCKSESS28 folded v121), D119-01..D112-01 carried here unchanged in substance (see v125 §1 rows). Every row states boot-cause effect explicitly: NONE on every row; DEVSESS29-folded effect is closure words only (DEVSESS29 first folded v126 D126-01 here, flash STOP unchanged, version folded DEVSESS29); PITGATE26-carried effect is gate words only (D125-01 folded v125); DEVSESS28-carried effect is closure words only (D123-01 folded v123); earlier carried rows likewise closure/gate words only; residuals/tree NO-CHANGE on every row; harness/device effect per row.
+
+| Row | Item | Old verdict | New verdict | Audit evidence |
+|---|---|---|---|---|
+| D126-01 | DEVSESS29 present / DEVSESS29 folded closure words only at v126 (flash STOP unchanged all); DEVSESS28 present not folded anew at v126 (folded v123 D123-01 carried predecessor); DEVSESS29 ABSENT snapshot-only not folded at v125, DEVSESS30 ABSENT at v126 snapshot, DEVSESS29 not folded at v125 | DEVSESS28 folded at v123 D123-01, carried at v124-v125 (DEVSESS29 ABSENT snapshot §0 only at v125, not folded; PITGATE26 folded v125 D125-01 there, DELTA-ROWS 1, no D120-01 row); DEVSESS29 absent not folded at v125 (snapshot §0 only); DEVSESS30 absent at v126 snapshot | DEVSESS29-FOLDED-V126-CLOSURE-WORDS-FLASH-STOP-UNCHANGED | `DEVSESS30-AUDIT.md` ABSENT at snapshot (sibling snapshot-or-absent: no audit at project root, no `acpi/DEVSESS30-AUDIT.md`, `scripts/test-devsess30.py` ABSENT at snapshot, `logs/phase-devsess30-*` count 0, `tmp/phase-devsess30` ABSENT, snapshot-or-absent), so newest devsess present is DEVSESS29 to fold, DEVSESS29-carried if DEVSESS30 absent stated (DEVSESS30 absent here, DEVSESS29 folded-current at v126), DEVSESS28-carried predecessor stated; version folded DEVSESS29 at v126 (DEVSESS29 folded v126 D126-01); `DEVSESS29-AUDIT.md` PRESENT at snapshot (19081 B, 152 lines, `scripts/test-devsess29.py` PRESENT 6587 B, `logs/phase-devsess29-*` count 7, `tmp/phase-devsess29` ABSENT = lane cleaned, snapshot-or-absent): verdict quoted — `SPEC-CURRENT` @`74dc6b17baab25dfb168ef098eaaa00c2b8c5807` there (short `74dc6b1` there), `Stale count: 0 DEVSESS1 core tokens` there, `0 stale DEVSESS1 core tokens` there, `Execution stays gated` there, live dump still 389B junk `size=389` there, `mtime_ns=1797012606081462440` there, 0 `Entry #` there, parser `rc=2` `BOOT-SIZE-NOT-FOUND` there, parser MATCH `d3ed18c89c1a7d74db42a33df319368edc69b17f398a007ed116186be271b572` there, `16384 × 4096 = 67108864` there, `APPLICABLE-4096` there, `measured-dump-governs` there, `67108864` there, `1517568` there, commits `e4a8442..HEAD` = `48d6104` `b0ba53a` `ec580bf` `74dc6b1` there; stale quoted if any: `Stale count: 0 DEVSESS1 core tokens` there verbatim, `0 stale DEVSESS1 core tokens` there verbatim, `No `STALE` DEVSESS1 token to list` there verbatim, no live-stale DEVSESS1 token there, no verdict flip there; version folded DEVSESS29 at v126 (DEVSESS29 folded here v126 D126-01, not DEVSESS28-carried); PITGATE26-carried cross-check there (`PITGATE26-AUDIT.md` PRESENT (8526 B, 173 lines) there at snapshot here, `Flash STOP unchanged:` there, parser `rc=2` `BOOT-SIZE-NOT-FOUND` there, gate words only, folded v125 D125-01 carried, NOT folded separate v126 row there); DEVSESS28-carried cross-check there (`DEVSESS28-AUDIT.md` PRESENT (18853 B, 147 lines) there at snapshot here, `SPEC-CURRENT` @`e4a84422b318396791844ca5145c050a64f6d06d` there, `Stale count: 0 DEVSESS1 core tokens` there, closure words only, folded v123 D123-01 carried predecessor, NOT folded separate v126 row there); RELEASE145 snapshot-or-absent words there (`RELEASE145-AUDIT.md` PRESENT (26897 B, 147 lines) there at snapshot recheck here, `scripts/test-release145.py` PRESENT 14700 B at snapshot, `logs/phase-release145-*` count 5 there, chain `READINESS-CHAIN: PRESENT-L1-L5` there, `PASS: 0 BLOCKED: 7` there, PIT dump 389 B rc2 `BOOT-SIZE-NOT-FOUND` there, snapshot §0 only here, NOT folded separate v126 row there); RELEASE144 snapshot-or-absent words there (`RELEASE144-AUDIT.md` PRESENT (27063 B, 149 lines) there at snapshot here, `scripts/test-release144.py` PRESENT 14847 B at snapshot, `logs/phase-release144-*` count 5 there, chain `READINESS-CHAIN: PRESENT-L1-L5` there, `PASS: 0 BLOCKED: 7` there, PIT dump 389 B rc2 `BOOT-SIZE-NOT-FOUND` there, snapshot §0 only here, NOT folded separate v126 row there); DEVSESS29-folded effect closure words only, boot-cause NONE; harness effect: no harness edited by this lane's statement and no doc edit by DEVSESS29 lane there (corroboration is DEVSESS29 harness `scripts/test-devsess29.py` PRESENT at snapshot), no obsolete-4/fixed-3 addition (§1a) — `test-devsess29.py` is not in the obsolete-4 set, `test-devsess28.py` is not in the obsolete-4 set, `test-pitgate26.py` is not in the obsolete-4 set; device-gate effect: none in substance — flash STOP unchanged all candidates (gate stays ≤ BOOT, `BOOT-SIZE-NOT-FOUND` carried); rollback STOP unchanged in substance (STOP-until-CP/CSC-supplied, 2/4 carried); device effect: none |
+
+Notes (v126): DEVSESS30 ABSENT at snapshot — newest devsess present is DEVSESS29, DEVSESS29 folded at v126 (D126-01 here; version folded DEVSESS29 at v126; DEVSESS29-carried if DEVSESS30 absent stated). DEVSESS28-carried predecessor (D123-01 folded v123). PITGATE26-carried (D125-01 folded v125). RELEASE145 snapshot-or-absent PRESENT at snapshot recheck (concurrent-landing this lane), snapshot §0 only, NOT folded v126. RELEASE144 snapshot-or-absent PRESENT, snapshot §0 only, NOT folded v126. Flash STOP unchanged on the D126-01 row (closure words, DEVSESS29-folded-v126).
+Notes (v125, carried): PITGATE26 folded at v125 (D125-01 there; version folded DEVSESS29 at v126). Earlier carried rows D124-01, D123-01, D122-01, D121-01, D119-01, D118-01, D117-01, D116-01, D115-01, D114-01, D113-01, D112-01 likewise closure/gate words only, boot-cause NONE, flash STOP unchanged. Live `STOCK-READY.md` sha256 `4e1572be9caf541584428f22cf5f42f943918b53126749a43ecbabeb579143b0` there (v125-carried quote).
+
+## 1a. TRIAGE2 fixed-vs-obsolete table (health-sweep expectation)
+
+Fixed set (exact 3) — expect PASS rc0 on health sweeps:
+`scripts/test-guide36.py`, `scripts/test-guide34.py`,
+`scripts/test-photoform4.py`.
+
+Obsolete set (exact 4, updated exact list — unchanged by
+DEVSESS29-folded-v126 / DEVSESS30-ABSENT / RELEASE145-snapshot (§0) / RELEASE144-snapshot (§0) / PITGATE26-carried-v125 (D125-01 carried) / DEVSESS28-carried-v123 (D123-01 carried) likewise add none, none adds or removes an obsolete harness) — health
+sweeps must expect FAIL-by-design for these 4 (OBSOLETE-BY-DESIGN,
+FAIL-by-design, no edit, rc1 by design):
+`scripts/test-guide35.py`, `scripts/test-outcome4.py`,
+`scripts/test-specx2.py`, `scripts/test-guide33.py`.
+
+| harness | disposition |
+|---|---|
+| `scripts/test-guide36.py` | FIXED — `outcome-o1-decision26` → `outcome-o1-decision27` (`DECISION-ROWS: 27`, GUIDE37 landed R27), PASS rc0 |
+| `scripts/test-guide34.py` | FIXED — `bisect-present-preserved` + `outcome-r26-present-preserved`, PASS rc0 |
+| `scripts/test-photoform4.py` | FIXED — TOKENS → `present 1564672 B sha256 \`10cd638f…99dd0d\`` + `(87 desc, Heap 2/1, WLAN present)`, PASS rc0 |
+| `scripts/test-guide35.py` | OBSOLETE-BY-DESIGN — SNAPSHOT pre-fold-in spec (`live docs still pending-build`), superseded by `test-guide36.py`, no edit, FAIL rc1 by design |
+| `scripts/test-outcome4.py` | OBSOLETE-BY-DESIGN — SNAPSHOT-CENSUS EDIT pending-build (R09FD3 STOP NEGATIVE snapshot), no edit, FAIL rc1 by design |
+| `scripts/test-specx2.py` | OBSOLETE-BY-DESIGN — SNAPSHOT-CENSUS vs ASSETS3 live catalog (r09rev/boot12-fd12 ABSENT then), no edit, FAIL rc1 by design |
+| `scripts/test-guide33.py` | OBSOLETE-BY-DESIGN — SNAPSHOT-CENSUS (`TOTAL-OCC: 50 / TOTAL-LINES: 43` census pin, live 53/45), no edit, FAIL rc1 by design |
+
+Notes: Obsolete-4 set restated verbatim for v126 health sweeps (carried
+from v125 §1a, no change — DEVSESS29-folded-v126 (D126-01) / DEVSESS30-ABSENT / RELEASE145-snapshot (§0) / RELEASE144-snapshot (§0) / PITGATE26-carried-v125 (D125-01 carried) / DEVSESS28-carried-v123 (D123-01 carried) add none, exact set only):
+`scripts/test-guide35.py`, `scripts/test-outcome4.py`,
+`scripts/test-specx2.py`, `scripts/test-guide33.py` — expect
+FAIL-by-design (rc1 by design, no edit), `OBSOLETE-BY-DESIGN`.
+DEVSESS29 disposition (D126-01 folded v126 here) likewise adds no harness to either set
+(`scripts/test-devsess29.py` is its own lane corroboration, `SPEC-CURRENT` there @`74dc6b17baab25dfb168ef098eaaa00c2b8c5807` there, closure words only, `test-devsess29.py` is not in the obsolete-4 set; PRESENT at snapshot, snapshot-or-absent; version folded DEVSESS29 at v126; stale quoted if any: `Stale count: 0 DEVSESS1 core tokens` there verbatim, `0 stale DEVSESS1 core tokens` there verbatim, `No `STALE` DEVSESS1 token to list` there verbatim, no live-stale DEVSESS1 token there).
+DEVSESS30 disposition (§0 snapshot-or-absent ABSENT) likewise adds no harness to either set
+(ABSENT at snapshot this lane, snapshot-or-absent; no `scripts/test-devsess30.py` at snapshot; DEVSESS29-carried if DEVSESS30 absent stated, version folded DEVSESS29).
+RELEASE145 disposition (§0 snapshot-or-absent PRESENT at snapshot recheck) likewise adds no harness to either set
+(PRESENT at snapshot recheck this lane, snapshot-or-absent; `scripts/test-release145.py` PRESENT 14700 B at snapshot, `test-release145.py` is not in the obsolete-4 set; concurrent-landing this lane: ABSENT at first probe, PRESENT at snapshot recheck).
+RELEASE144 disposition (§0 snapshot-or-absent PRESENT) likewise adds no harness to either set
+(PRESENT at snapshot this lane, snapshot-or-absent; `scripts/test-release144.py` PRESENT 14847 B at snapshot, `test-release144.py` is not in the obsolete-4 set).
+PITGATE26 disposition (D125-01 folded v125, carried here) likewise adds no harness to either set
+(`scripts/test-pitgate26.py` is its own lane corroboration, `Flash STOP unchanged:` there, gate words only, `test-pitgate26.py` is not in the obsolete-4 set; PRESENT at snapshot, snapshot-or-absent; version folded PITGATE26 at v125; version folded DEVSESS29 at v126).
+Obsolete set updated exact list (v126):
+`scripts/test-guide35.py`, `scripts/test-outcome4.py`,
+`scripts/test-specx2.py`, `scripts/test-guide33.py` (exact 4, no DEVSESS29 file in set, no DEVSESS30 file in set, no RELEASE145 file in set, no RELEASE144 file in set, no PITGATE26 file in set, no DEVSESS28 file in set) — unchanged by DEVSESS29-folded-v126 / DEVSESS30-ABSENT / RELEASE145-snapshot / RELEASE144-snapshot / PITGATE26-carried-v125 / DEVSESS28-carried-v123.
+
+## 2. Readiness chain L1..L5 (all-present)
+
+Chain was PASS-L5 at v125 (`READINESS-CHAIN: PASS-L5`, v125 §2) and remains
+PASS-L5 unchanged as found this lane: L1 name closed by symlink, L2 binary
+produced (335784), L3 content reachable through that symlink, L4 PASS on
+R09FD4 tokens, L5 PASS on FD12BUILD tokens. PASS rule for L5 (binding,
+unchanged): L5 PASS is claimed only with `FD12BUILD-AUDIT.md` sha+desc
+tokens quoted from a landed audit (FD sha256 + descriptor count 89) —
+those tokens are quoted here, so PASS is claimed on them only; the fd12
+img name/stat alone (RELEASE11 PRESENT-UNVERIFIED state) never suffices,
+img-alone ≠ PASS. PASS-L5 here is the build-readiness chain only: flash
+remains PIT-gated + photo-gated (§3), no device evidence. DEVSESS29-folded-v126 (D126-01, closure words only) folds no chain link; PITGATE26-carried-v125 (D125-01, gate words only) folds no chain link; DEVSESS28-carried-v123 (D123-01, closure words only) folds no chain link;
+all earlier carried rows likewise fold no chain link.
+
+| Link | State token | Evidence (sourced) |
+|---|---|---|
+| L1 exact-name dir | L1 exact-name dir PRESENT-SYMLINK | FEEDRESTORE7 `SYMLINK_CREATED=1`, expected path `mu_basecore-8f10084c` readlink target token `mu_basecore-89034cbb`, HEAD via symlink `cfb93724a06ff86ff5ba971413368a7809ee42a5`; board `e2485a67ce5ef5ec498acacdf518ba6ed9ef635066e6e06ca187568b3e443191` size 972 schema1 (token `e2485a67`); symlink only, no real dir fetched (`FETCH_ATTEMPT=0`) |
+| L2 GenFw binary | L2 GenFw binary PRESENT | GENFW3 `GENFW3_VERDICT=GENFW-COMPILED-MAKE-RC0`, `MAKE_RC=0`, `GENFW_SIZE=335784`; FD12BUILD B2 recheck GenFw exists/exec/size 335784 via expected path |
+| L3 feed GenFds | L3 feed GenFds PRESENT-VIA-SYMLINK | Via expected (symlink) path: `FfsInfStatement.py` PRESENT 56034 B and `Section.py` PRESENT 6664 B, presence+strings only (FD12SPEC4 rows 6–7 YES-SYMLINK); FD12BUILD MODE-A build log supplies actual-build closure |
+| L4 R09 retry | L4 R09 retry PASS | `R09FD4-AUDIT.md` PASS rc0 MODE-A: FD sha256 `36a8fc07720956b809b2832f6426d87af631755b707ea7a6ce421eef04f333fa` 3145728 B, descriptor count 87 both methods, img `10cd638f06e752286a80b03b6876df42b1b00ee26a00d0da84fec43b7699dd0d` 1564672 B, STOP-v2 S1/S2/S3 absent |
+| L5 FD12 | L5 FD12 PASS | `FD12BUILD-AUDIT.md` PRESENT BUILD PASS rc0 MODE-A: FD sha256 `853c87cef17bca3aaec0e9a65b028354bd2b01f6b0e0317eceda807fa8bb9dd7` 3145728 B, descriptor count 89 both methods, Heap 1 exact / Upper 0 absent, WLAN 1, 207 memmap-fwregions APPLY (R09-applied), img `5b82dc2045243305b93114e22672c43c219dbe6ab7360e84c913698d8ae5db15` 1564672 B, STOP-v2 S1/S2/S3 absent; PASS on FD sha + desc89 audit tokens only — RELEASE11 img-alone state was PRESENT-UNVERIFIED, never PASS |
+
+Chain state: was `READINESS-CHAIN: PASS-L5` (v125), still
+`READINESS-CHAIN: PASS-L5` as found — L1–L5 sourced PRESENT/PASS above,
+all-present, no link moved this lane (DEVSESS29-folded-v126 is closure words D126-01; PITGATE26-carried-v125 is gate words D125-01; DEVSESS28-carried-v123 is closure words D123-01).
+
+## 3. DEVICE-GATE (sourced quotes only)
+
+Flash gate words from living docs read via carried folds; this lane
+flashes nothing. PASS-L5 (§2) is build readiness only, asset only, not a
+fix, no device evidence. Device-gate blockers (both open, tokens): PIT
+dump absent on host as usable dump — live file is junk (`size=389`, 389 B
+junk, 0 `Entry #`, `no PIT dump on host` usable, `BOOT-SIZE-NOT-FOUND`
+exit 2, `BOOT block count UNKNOWN`, fit UNKNOWN) and photo absent
+(`no device photo evidence`). Gate arithmetic:
+`BOOT_bytes = parsed_int × F` (F = stated unit→bytes factor; parser
+does no multiplication/conversion); GO iff `BOOT_bytes ≥ img_size`;
+`F` unstated/unclear → STOP — do not flash on an unstated conversion.
+Exit-2 fallback: `BOOT-SIZE-NOT-FOUND` exit 2, `Exit: 0 found, 2 not found`;
+eyeball alone does not unlock a flash — GO needs fresh same-session
+capture, print-pit rc 0, pit-parse rc 0, stated `F` next to `parsed_int`.
+
+DEVICE-GATE restated: BOOT `67108864` size-GO all, flash STOP pending
+device dump+photo (same-session device print-pit+photo). Thresholds
+carried unchanged (one line each):
+pristine `BOOT_bytes ≥ 1488896`; bisect `BOOT_bytes ≥ 1517568`
+(smallest first-flash candidate, Stage 1); boot10-context
+`BOOT_bytes ≥ 1533952`; seclog `BOOT_bytes ≥ 1542144`; 1564672-group
+(boot12-fd12/r08rev/r11rev/r09rev) `BOOT_bytes ≥ 1564672` else STOP
+(`PIT-BOOT-OVERSIZE`). Order is protocol order, not pure size order.
+1564672 B candidates are oversize vs the 1533952 boot10 token by
++30720 B, fit UNKNOWN until same-session pit-parse. Sourced BOOT size
+`67108864` B clears every threshold (also rejected 512 B candidate
+`8388608` B would clear, noted rejected not applicable) — thresholds
+all size-GO, size-GO only, not flash-GO.
+
+DEVSESS29-folded effect (D126-01 folded v126 here, closure words only): `DEVSESS29-AUDIT.md` PRESENT 19081 B 152 lines there, `SPEC-CURRENT` @`74dc6b17baab25dfb168ef098eaaa00c2b8c5807` (short `74dc6b1`) there, `Stale count: 0 DEVSESS1 core tokens` there, `Execution stays gated` there, live dump still 389B junk there (`size=389` there, `mtime_ns=1797012606081462440` there, 0 `Entry #` there), parser `rc=2` `BOOT-SIZE-NOT-FOUND` there, parser MATCH `d3ed18c89c1a7d74db42a33df319368edc69b17f398a007ed116186be271b572` there, `measured-dump-governs` there, `16384 × 4096 = 67108864` there, `APPLICABLE-4096` there, `67108864` there, `1517568` there — evidence words only, no gate flip there. Flash STOP unchanged.
+Stale quoted if any (DEVSESS29-folded): `Stale count: 0 DEVSESS1 core tokens` there verbatim, `0 stale DEVSESS1 core tokens` there verbatim, `No `STALE` DEVSESS1 token to list` there verbatim, no live-stale DEVSESS1 token there.
+Version folded: DEVSESS29 at v126 (DEVSESS29 folded v126 D126-01 here, not DEVSESS28-carried; DEVSESS30 ABSENT at snapshot, DEVSESS29-carried if DEVSESS30 absent stated).
+
+PITGATE26-carried effect (D125-01 folded v125, carried here, gate words only): `PITGATE26-AUDIT.md` PRESENT 8526 B 173 lines there, `Flash STOP unchanged:` there, live dump still 389B junk there (`size=389` there, `mtime_ns=1797012606081462440` there, 0 `Entry #` there), parser `rc=2` `BOOT-SIZE-NOT-FOUND` there, parser MATCH `d3ed18c89c1a7d74db42a33df319368edc69b17f398a007ed116186be271b572` there, `measured-dump-governs` there, `16384 × 4096 = 67108864` there, `APPLICABLE-4096` there, `67108864` there, `1517568` there — evidence words only, no gate flip there. Flash STOP unchanged.
+Stale quoted if any (PITGATE26-carried): count 0 `STALE` there, count 0 `stale` there, nothing live-stale to quote verbatim there.
+Version folded: DEVSESS29 at v126 (PITGATE26 folded v125 D125-01 carried here; DEVSESS29 folded v126 D126-01).
+
+DEVSESS28-carried effect (D123-01 folded v123, carried here, closure words only): `DEVSESS28-AUDIT.md` PRESENT 18853 B 147 lines there, `SPEC-CURRENT` @`e4a84422b318396791844ca5145c050a64f6d06d` (short `e4a8442`) there, `Stale count: 0 DEVSESS1 core tokens` there, `Execution stays gated` there, live dump still 389B junk there (`size=389` there, `mtime_ns=1797012606081462440` there, 0 `Entry #` there), parser `rc=2` `BOOT-SIZE-NOT-FOUND` there, parser MATCH `d3ed18c89c1a7d74db42a33df319368edc69b17f398a007ed116186be271b572` there, `measured-dump-governs` there, `16384 × 4096 = 67108864` there, `APPLICABLE-4096` there, `67108864` there, `1517568` there — evidence words only, no gate flip there. Flash STOP unchanged.
+Stale quoted if any (DEVSESS28-carried): `Stale count: 0 DEVSESS1 core tokens` there verbatim, `0 stale DEVSESS1 core tokens` there verbatim, `No `STALE` DEVSESS1 token to list` there verbatim, no live-stale DEVSESS1 token there.
+Version folded: DEVSESS29 at v126 (DEVSESS28 folded v123 D123-01 carried predecessor here; DEVSESS29 folded v126 D126-01).
+
+RELEASE145 effect on this gate (§0 snapshot-or-absent PRESENT at snapshot recheck, not folded):
+snapshot words only — PRESENT audit at snapshot recheck here (26897 B, 147 lines, `scripts/test-release145.py` PRESENT 14700 B at snapshot, `logs/phase-release145-*` count 5 at snapshot, `tmp/phase-release145` ABSENT at snapshot = lane cleaned, chain `READINESS-CHAIN: PRESENT-L1-L5` there, `PASS: 0 BLOCKED: 7` there, PIT dump 389 B rc2 `BOOT-SIZE-NOT-FOUND` there; concurrent-landing this lane: ABSENT at first probe, PRESENT at snapshot recheck), no gate flip asserted by this snapshot. Flash STOP unchanged.
+
+RELEASE144 effect on this gate (§0 snapshot-or-absent PRESENT, not folded):
+snapshot words only — PRESENT audit at snapshot here (27063 B, 149 lines, `scripts/test-release144.py` PRESENT 14847 B at snapshot, `logs/phase-release144-*` count 5 at snapshot, `tmp/phase-release144` ABSENT at snapshot = lane cleaned, chain `READINESS-CHAIN: PRESENT-L1-L5` there, `PASS: 0 BLOCKED: 7` there, PIT dump 389 B rc2 `BOOT-SIZE-NOT-FOUND` there), no gate flip asserted by this snapshot. Flash STOP unchanged.
+
+Carried gate words unchanged in substance (v125 §3 carried):
+live dump still 389 B junk, parser rc2 `BOOT-SIZE-NOT-FOUND`, no `parsed_int`,
+`BOOT_bytes` unknown → STOP all candidates, `67108864` arithmetic clears
+all, measured-dump-governs. Measured dump governs:
+web PIT is not a device dump (`16384×4096`, `BOOT_bytes=67108864`,
+`16384 × 4096 = 67108864`, `APPLICABLE-4096`); gate line verbatim
+`Gate: image size must be ≤ BOOT size else STOP — do not flash.`
+Flash STOP unchanged; rollback STOP unchanged in substance
+(STOP-until-CP/CSC-supplied, 2/4: `CP-PRESENT: NO`, `CSC-PRESENT: NO`,
+`HOME_CSC-PRESENT: NO`, `DL_CP_CSC_DXB1_COUNT=0`, `slot readiness 2/4`,
+`SUPPLY-SOURCE-FOUND` additive only, `STOP until supplied`, Odin on Windows
+only, heimdall `.lz4` issue #502 `NO-EVIDENCE`, `≤ BOOT` gates bisect
+1517568 B + stock boot live). Photo discriminators (form fields,
+verbatim): `MemoryBaseAddress=` line visible ⇒ both GCD stages passed;
+1-line `Exception at` only = SEC era, ~47-line dump ending ASSERT = DXE era.
+Photo blocker token: no device photo evidence on host at snapshot, photo-gated.
+Parser MATCH `d3ed18c89c1a7d74db42a33df319368edc69b17f398a007ed116186be271b572`.
+
+## 4. Live residuals v126 ranked (confirmed, no reorder)
+
+LIVE-RESIDUALS-V126: 4 (was LIVE-RESIDUALS-V125: 4 at v125) — order CONFIRMED same as v125 §4:
+unmodelled photo text > EL3 freeze > corruption > joint memmap. The v126
+statement is a closure-words fact (DEVSESS29-folded at v126 D126-01, DELTA-ROWS: 1; PITGATE26-carried at v125 D125-01; DEVSESS28-carried predecessor D123-01), with
+boot-cause NONE and device effect none; carried rows
+likewise closure/gate words only, boot-cause NONE; none supplies
+device/photo evidence, so no residual promotes or demotes.
+CP/CSC absent 2/4 restated (no usable dump, no photo) — rank 1 unchanged.
+1. **Unmodelled photo text — RANK 1.** Unchanged: no v125 row supplies photo text; DEVSESS29-folded words are closure words only (`SPEC-CURRENT` there, `Stale count: 0 DEVSESS1 core tokens` there), PITGATE26-folded words are gate words only (`Flash STOP unchanged:` there, `BOOT-SIZE-NOT-FOUND` there), DEVSESS28-folded words are closure words only (`SPEC-CURRENT` there, `Stale count: 0 DEVSESS1 core tokens` there), RELEASE145 snapshot words are snapshot words only, RELEASE144 snapshot words are snapshot words only, still needs a verbatim photo host audits cannot supply.
+2. **EL3 CNTVCR freeze — RANK 2.** Unchanged: no v126 row touches the timer poll or pre-`Sec.c:180` window; still needs EL3 `CNTCR.EN=0`, host-unprovable either way.
+3. **Live corruption — RANK 3.** Unchanged: DEVSESS29-folded closure words at v126 (D126-01) plus PITGATE26-carried gate words at v125 (D125-01) plus DEVSESS28-carried closure words at v123 (D123-01) prove words only; flashed-vs-packed device readback remains unproven.
+4. **Joint memmap interaction outside modelled margins — RANK 4.** Unchanged rank: no v126 row adds margin evidence, no rank change without photo.
+
+Confirm/no-reorder: residuals 4 confirm, order CONFIRMED, no reorder, LIVE-RESIDUALS-V125: 4.
+
+## 5. Decision tree v126 (14 leaves unchanged, leaf text verbatim-or-noted)
+
+TREE-LEAVES: 14 — 14 leaves unchanged from v125 §5 (DT-01..DT-14 carried, no leaf added/removed/reworded). Leaf text below verbatim from `acpi/HANGSYNTH125-AUDIT.md` §5 (noted verbatim-or-noted: identical to v125 §5 leaf text). DEVSESS29-folded-v126 words add no leaf and reword no leaf; PITGATE26-carried-v125 words add no leaf and reword no leaf; DEVSESS28-carried-v123 words add no leaf and reword no leaf; earlier carried words likewise.
+
+| Leaf | Path / last-line | Next action (leaf) |
+|---|---|---|
+| DT-01 | FD2=C frozen predecessor: `CoreInitializeMemoryServices:` only / partial glyph, no ASSERT | `FD2S-SECL` spec: seclog restore + sec_log readout bypasses FB writer; proceeds past GCD lines ⇒ §2(ii) confirmed, still frozen ⇒ not R01-internal |
+| DT-02 | FD2=C exact Appendix-A ASSERT line (any DEAD-registry text verbatim) | `READBACK-SPEC` only; file line verbatim, no patch spec until readback/live discriminator resolves §2(i)/(iii) |
+| DT-03 | FD2=C `Loading driver <GUID>` / `…at … <name>.efi` last | Named-driver lane spec (GUID→driver first); `FD12-NODWC3` only if last line names Xhci GUIDs |
+| DT-04 | FD2=C SEC text: `Failed to Locate "DXE Heap"…` / `Failed to Configure MMU!` / `Failed to Decompress FV!` / `Failed to Load DXE Core!` / `[Sec] Hob.c` / `[Sec] MemoryInitPei.c(50)` / `[Sec] FwVol.c` | SEC-lane spec per exact text (lookup/MMU/FV/HOB-cap branches); no DxeCore or memmap patch justified |
+| DT-05 | FD2=C `[EnvDxe]` text (Appendix F) | EnvDxe-lane spec owns; no memmap patch (RO2-21) |
+| DT-06 | FD2=C exception dump (Appendix G) or no text after SEC banner | Exception lane: transcribe PC/ESR/FAR verbatim, no Length patch; no-text subcase ⇒ silent-window lane, `FD2S-SECL` only with sec_log plan attached |
+| DT-07 | FD2=A → pristine A1 (passes, MemoryBaseAddress present) | `FD2S-SECL` spec first (R01/seclog-drop discriminator, ROWSTRIAGE outcome-A order); pristine base/build exonerated |
+| DT-08 | FD2=A → pristine A2 (same hang text verbatim) | Outside-stack lane: pristine-base/build spec + `READBACK-SPEC`; photo text is prime evidence; no FD2/memmap/seclog patch justified |
+| DT-09 | FD2=A → pristine different text | Appendix-A map: route to DT-01..DT-06 leaf by exact last line; do not force into A1/A2 |
+| DT-10 | FD2=B → boot11 D (same Length text, same location as FD10) | Memmap-revert variant sequence (specs): `FD12-MM-R09R18` → `FD12-MM-R11OFF` → `FD12-MM-R08OFF+R09R18` → `FD12-MM-FULLREV`; backups `FD12-MM-R12OFF`, `FD12-MM-R14OFF`; `FD12-MP-FLOOR` only if last line is verbatim `:529` |
+| DT-11 | FD2=B → boot11 D-later, last line names XhciDxe/XhciPciEmulation dispatch | `FD12-NODWC3` revert spec (drop Xhci pair from DXE.inc/APRIORI.inc); merged8 ACPI still later, not suspect here |
+| DT-12 | FD2=B → boot11 D-later, other `Loading driver` last | Named-driver lane spec for that driver; no memmap/DWC3 patch without the name |
+| DT-13 | FD2=B → boot11 D-different (different pre-DxeCore text/no text) | Appendix-A map: treat as C, route to DT-01..DT-06 by exact last line; do not call it D |
+| DT-14 | FD2=B → boot11 passes DxeCore and DWC3 dispatch (no D hang) | boot12 = FD11-stack pack spec as-is (no FD12 patch); next-stage photo protocol, post-DxeCore/merged8 lane owns any later hang |
+
+Tree-leaf count statement: TREE-LEAVES: 14 (DT-01..DT-14 above, count 14,
+14 leaves unchanged, tree 14 verbatim-or-noted). DEVSESS29-folded-v126 words add no new asset and reword no leaf; PITGATE26-carried-v125 words add no new asset and reword no leaf; DEVSESS28-carried-v123 words add no new asset and reword no leaf; earlier carried words likewise; the TRIAGE2 obsolete set (§1a)
+is a health-sweep expectation, not a DT-10 spec token, so no leaf text
+changes for it.
+
+## 6. Next-device-test sequence (carried v125 sequence, words only — main-agent/user only)
+
+No lane execution: no Download mode, no print-pit/pit-parse/flash, no
+photo taken here. Governing specs carried from v125 §6 unchanged
+(DEVSESS29 D126-01 folded closure words (`SPEC-CURRENT` @`74dc6b17baab25dfb168ef098eaaa00c2b8c5807` there, `Stale count: 0 DEVSESS1 core tokens` there, `Execution stays gated` there, `BOOT-SIZE-NOT-FOUND` there, version folded DEVSESS29-at-v126) govern the devsess gate, version folded DEVSESS29-at-v126;
+PITGATE26 D125-01 folded gate words (`Flash STOP unchanged:` there, parser rc2 `BOOT-SIZE-NOT-FOUND` there, parser MATCH `d3ed18c89c1a7d74db42a33df319368edc69b17f398a007ed116186be271b572` there) govern the PIT gate, version folded DEVSESS29-at-v126;
+rollback STOP-until-CP/CSC-supplied 2/4, Odin on Windows only, #502 `NO-EVIDENCE`).
+
+1. **Preconditions + Download mode (§0).** SM-A715F only, battery ≥50%,
+   USB data cable, bootloader already unlocked; Phone off → Volume Down +
+   Power → Download Mode screen; any other screen → STOP. Tool sanity:
+   `adb --version` + `heimdall version` (`adb absent expected` gloss).
+   Sha verify bisect img (1517568 B) else STOP.
+2. **detect + print-pit (same session).** `heimdall detect` positive only,
+   else STOP; fresh `heimdall print-pit > tmp/phase-flash-pit.txt` rc 0
+   with `--- Entry #` lines — else STOP, never reuse old pit file
+   (live file now 389B junk `size=389`, 0 `Entry #`).
+3. **pit-parse gate (§2).** `python3 scripts/pit-parse.py tmp/phase-flash-pit.txt`;
+   rc0 prints `parsed_int` (rc2 = `BOOT-SIZE-NOT-FOUND` → STOP). State
+   `F = 4096` (`APPLICABLE-4096`) + `BOOT_bytes = parsed_int × F` next to
+   `parsed_int`, compare thresholds (≥1488896 / ≥1517568 / ≥1533952 /
+   ≥1542144 / ≥1564672) else STOP. Measured dump governs: web `67108864`
+   size-GO only, never flash-GO (`d3ed18c89c1a7d74db42a33df319368edc69b17f398a007ed116186be271b572`).
+4. **Flash candidate order (§4).** Stage 1 bisect first, one flash at a
+   time, stop+report between stages; outcome A → pristine/seclog,
+   B → boot11 → memmaprev sequence `R08→R11→R09`; FD12 Stage-3 late.
+   Rollback words only: `slot readiness 2/4`, `CP-PRESENT: NO`,
+   `CP_A715FXXSBDXB1_CP26043001_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5`
+   `user download same-package needed`, `SUPPLY-SOURCE-FOUND`,
+   `STOP until supplied`, `STOP-until-CP/CSC-supplied`, Odin on Windows
+   only, #502 `NO-EVIDENCE`.
+5. **Photo intake (§5).** Whole screen frozen frame, transcribe
+   hex-verbatim, one `PHOTO-INTAKE.md` form per flash+boot: §1 record,
+   §2 (`MemoryBaseAddress=`, `Exception at` SEC/DXE), §3 outcome class.
+   Abort branches (parser rc2, heimdall rc≠0, `PIT-BOOT-OVERSIZE`,
+   `F` unknown, sha mismatch) are STOP.
+
+D126 effects on this whole sequence: DEVSESS29 (D126-01 folded v126 here) closure words only (`SPEC-CURRENT` @`74dc6b17baab25dfb168ef098eaaa00c2b8c5807`, `Stale count: 0 DEVSESS1 core tokens`, `Execution stays gated`, version folded DEVSESS29-at-v126);
+DEVSESS30 (§0 snapshot-or-absent ABSENT) no words, no effect, version folded DEVSESS29-at-v126;
+RELEASE145 (§0 snapshot-or-absent PRESENT at snapshot recheck) snapshot words only there, no effect, version folded DEVSESS29-at-v126;
+RELEASE144 (§0 snapshot-or-absent PRESENT) snapshot words only there, no effect, version folded DEVSESS29-at-v126;
+PITGATE26 (D125-01 folded v125 carried) gate words only (`Flash STOP unchanged:`, parser rc2 `BOOT-SIZE-NOT-FOUND`, version folded DEVSESS29-at-v126);
+DEVSESS28 (D123-01 folded v123 carried predecessor) closure words only (`SPEC-CURRENT` @`e4a84422b318396791844ca5145c050a64f6d06d`, `Stale count: 0 DEVSESS1 core tokens`, version folded DEVSESS29-at-v126);
+flash STOP unchanged; rollback STOP unchanged.
+
+## 7. Harness / seed / logs
+
+- `scripts/test-hangsynth126.py` (stdlib only, `nice -n 10`): delta-row
+   count vs `DELTA-ROWS` token (1, DEVSESS30 ABSENT / DEVSESS29 folded D126-01, D125-01 carried, no D120-01 row) + D126-01 row + carried D125-01..D112-01 referenced,
+   chain token `READINESS-CHAIN: PASS-L5` + `PASS-L5` token and `BOOT-SIZE-NOT-FOUND` token and
+   `SPEC-CURRENT` token with `@74dc6b17baab25dfb168ef098eaaa00c2b8c5807` (short `74dc6b1`) and L1..L5
+   links and PASS-only-with-FD12BUILD-sha+desc enforced in code
+   (img-alone ≠ PASS), FD12 FD sha `853c87cef17bca3aaec0e9a65b028354bd2b01f6b0e0317eceda807fa8bb9dd7` full + desc 89,
+   DEVICE-GATE quotes, thresholds ≥1488896/1517568/1533952/1542144/1564672,
+   BOOT `67108864` size-GO + flash STOP tokens, obsolete-4 restated
+   (`OBSOLETE-BY-DESIGN`, exact4; DEVSESS29-folded-v126 / DEVSESS30-ABSENT / RELEASE145-snapshot / RELEASE144-snapshot / PITGATE26-carried-v125 / DEVSESS28-carried-v123
+   are evidence in §1a, not additions), residual count
+   + rank order (confirm/no-reorder vs v125), tree-leaf count
+   (`TREE-LEAVES: 14` + DT-01..DT-14, DT lines verbatim vs
+   `acpi/HANGSYNTH125-AUDIT.md` §5), live bounded checks
+   (DEVSESS29-folded tokens live, DEVSESS30 snapshot-or-absent ABSENT printed, DEVSESS28-carried tokens live, PITGATE26-carried tokens live, RELEASE145 snapshot-or-absent PRESENT printed, RELEASE144 snapshot-or-absent PRESENT printed, dump 389B, parser sha carried). No builds, no img
+    hashing, no scans >10 MB, no git.
+- Seed `--seed`: copies this audit to `tmp/phase-hangsynth126/`, flips
+   token `PASS-L5` → `PASS-L9` (all occurrences in the tmp copy);
+   seeded verify must FAIL rc1; production audit untouched (sha256
+   before/after in harness); seed copy removed by the harness.
+- Cleanup: `tmp/phase-hangsynth126/` removed, verified absent;
+   harness re-run PASS post-cleanup. Logs:
+   `logs/phase-hangsynth126-*.log`.
+
+Deliverables only: this audit (`acpi/HANGSYNTH126-AUDIT.md`), `scripts/test-hangsynth126.py`,
+`logs/phase-hangsynth126-*.log`. No git ops, no builds, no QEMU.

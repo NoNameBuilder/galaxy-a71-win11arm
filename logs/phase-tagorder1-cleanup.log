@@ -1,0 +1,4 @@
+scratch tmp/phase-tagorder1 absent: YES
+harness rc=0 PASS checks=30
+seed rc=1 FAIL expected (verdict token flipped)
+postclean rc=0 PASS checks=30

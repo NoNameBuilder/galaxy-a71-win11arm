@@ -1,0 +1,7 @@
+scratch tmp/phase-dsitimechk1 exists=False
+absent=True
+DSITIMECHK1-AUDIT.md exists=True size=8699
+scripts/test-dsitimechk1.py exists=True size=10157
+logs/phase-dsitimechk1-harness.log exists=True size=3358
+logs/phase-dsitimechk1-seed.log exists=True size=3526
+logs/phase-dsitimechk1-harness-postclean.log exists=True size=3358

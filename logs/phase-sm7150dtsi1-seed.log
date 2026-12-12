@@ -1,0 +1,66 @@
+PASS dtsi exists
+PASS size 96217 got=96217
+PASS sha256
+PASS total lines 3798 got=3798
+PASS token mdss count 54 got=54
+PASS token dsi count 30 got=30
+PASS token adreno count 7 got=7
+PASS token gpu count 25 got=25
+PASS token kgsl count 1 got=1
+PASS token panel count 1 got=1
+PASS node start line331 verbatim
+PASS node start line455 verbatim
+PASS node start line460 verbatim
+PASS node start line465 verbatim
+PASS node start line474 verbatim
+PASS node start line478 verbatim
+PASS node start line1788 verbatim
+PASS node start line1803 verbatim
+PASS node start line1832 verbatim
+PASS node start line1954 verbatim
+PASS node start line1992 verbatim
+PASS node start line2092 verbatim
+PASS node start line2138 verbatim
+PASS node start line2146 verbatim
+PASS node start line2177 verbatim
+PASS node start line2210 verbatim
+PASS node start line2217 verbatim
+PASS node start line2222 verbatim
+PASS node start line2242 verbatim
+PASS node start line2256 verbatim
+PASS live mdss/dsi/gpu starts count=20==20 verbatim
+PASS compat +-3 count=9==9 verbatim
+PASS line2179 continuation verbatim
+PASS line1917 gmu compat note
+PASS line1968 adreno_smmu start
+PASS line1808 kgsl sole hit
+PASS panel hits count=1==1 verbatim
+PASS panel-display zero hits (panel-display node N)
+PASS panel_display zero hits (panel-display node N)
+PASS display-panel zero hits (panel-display node N)
+FAIL audit token 'SM7150DTSI-NODES-NAMED'
+PASS audit token '17659622728b95c1543c7e8f528152fa0f52630d931579708e67320d425b6471'
+PASS audit token '96217'
+PASS audit token '/home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/sm7150.dtsi'
+PASS audit token '3798'
+PASS audit token 'mdss_mdp: mdss: display-subsystem@ae00000 {'
+PASS audit token 'gpu: gpu@5000000 {'
+PASS audit token 'mdss_dsi0: dsi0: dsi@ae94000 {'
+PASS audit token 'compatible = "qcom,sm7150-mdss";'
+PASS audit token 'compatible = "qcom,adreno-618.0", "qcom,adreno";'
+PASS audit token 'compatible = "qcom,sm7150-dsi-ctrl",'
+PASS audit token '"qcom,mdss-dsi-ctrl";'
+PASS audit token 'compatible = "qcom,dsi-phy-10nm";'
+PASS audit token 'compatible = "qcom,sm7150-gpucc";'
+PASS audit token 'compatible = "qcom,sm7150-dp", "qcom,sm8350-dp";'
+PASS audit token '* never mux) and briefly sets cd-gpios to tlmm69 (panel'
+PASS audit token 'reg-names = "kgsl_3d0_reg_memory", "cx_mem", "cx_dbgc";'
+PASS audit token 'panel-display node present'
+PASS audit token 'mdss 54'
+PASS audit token 'dsi 30'
+PASS audit token 'adreno 7'
+PASS audit token 'gpu 25'
+PASS audit token 'kgsl 1'
+PASS audit token 'panel 1'
+seed scratch removed: True
+SEED FAIL

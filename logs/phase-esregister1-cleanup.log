@@ -1,0 +1,6 @@
+scratch_absent= True
+pbm_sha= d3a035e55c890bd19c5d89b0db12e1159d5fcd5dfcfa627f7e981374c6a9303e
+logs/phase-esregister1-harness.log ESREGISTER1 PASS
+logs/phase-esregister1-seed.log ESREGISTER1 FAIL (2 failures)
+logs/phase-esregister1-harness-postclean.log ESREGISTER1 PASS
+logs/phase-esregister1-seed-postclean.log ESREGISTER1 FAIL (2 failures)

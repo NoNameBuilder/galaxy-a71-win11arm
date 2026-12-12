@@ -1,0 +1,38 @@
+PASS  DEC gEfiMdeModulePkgTokenSpaceGuid line :261 pinned  gEfiMdeModulePkgTokenSpaceGuid       = { 0xA1AFF049, 0xFDEB, 0x442a, { 0xB3, 0x20, 0x13, 0xAB, 0x4C, 0xB7, 0x2B, 0xBC }}
+PASS  DEC gSiliciumPkgTokenSpaceGuid line :11 pinned  gSiliciumPkgTokenSpaceGuid          = { 0x055720A6, 0xA739, 0x0047, { 0xBE, 0xC1, 0x67, 0xFC, 0x38, 0x34, 0x54, 0x53 } }
+PASS  DEC PcdVideoH :1986 / V :1991 tokens pinned
+PASS  DEC control PcdFrameBufferWidth :39 pinned
+PASS  DEC file shas pinned (read-only trees)
+PASS  parsed DEC GUIDs correct (first 3 fields LE = bytes_le)  a1aff049-fdeb-442a-b320-13ab4cb72bbc 055720a6-a739-0047-bec1-67fc38345453
+PASS  FD17 img size+sha pinned  f155fde385ac
+PASS  BootShim+FD sha/size pinned, gzip EOF, unused 388050
+PASS  inner FV len+sha pinned  9232392 060d51b06c20
+PASS  inner FFS count=97  97
+PASS  GraphicsConsoleDxe row guid/type/FFS/PE size+sha pinned  guid=CCCB0C28-4B24-11D5-9A5A-0090273FC14D ffs=88134 pe=88064 sha=7c050fe967e9
+PASS  tree DisplayDxe.efi size+sha pinned
+PASS  FD17 DisplayDxe PE byte-identical to tree file
+PASS  GC-PE H=Mde bytes_le/be count=0  offs=[]
+PASS  GC-PE V=Mde bytes_le/be count=0  offs=[]
+PASS  GC-PE control=Sil bytes_le/be count=0  offs=[]
+PASS  GC-PE MdeBE bytes_le/be count=0  offs=[]
+PASS  GC-PE SilBE bytes_le/be count=0  offs=[]
+PASS  GC-FFSraw H=Mde bytes_le/be count=0  offs=[]
+PASS  GC-FFSraw V=Mde bytes_le/be count=0  offs=[]
+PASS  GC-FFSraw control=Sil bytes_le/be count=0  offs=[]
+PASS  GC-FFSraw MdeBE bytes_le/be count=0  offs=[]
+PASS  GC-FFSraw SilBE bytes_le/be count=0  offs=[]
+PASS  DisplayDxe-treePE H=Mde bytes_le/be count=0  offs=[]
+PASS  DisplayDxe-treePE V=Mde bytes_le/be count=0  offs=[]
+PASS  DisplayDxe-treePE control=Sil bytes_le/be count=0  offs=[]
+PASS  DisplayDxe-treePE MdeBE bytes_le/be count=0  offs=[]
+PASS  DisplayDxe-treePE SilBE bytes_le/be count=0  offs=[]
+PASS  inner FV Mde bytes_le =3 offsets pinned  ['0x35224', '0x3e600', '0x1f3234']
+PASS  inner FV Sil bytes_le =1 offset pinned  ['0x68ef34']
+PASS  inner FV bytes_be Mde=0 Sil=0 (encoding discriminates)
+PASS  PcdDxe PE Mde bytes_le =1 @0x9390
+PASS  HiiDatabase PE Mde bytes_le =1 @0x1e448
+PASS  SmBiosTableDxe PE Sil bytes_le =1 @0x3c48
+SEED  flipped verdict in /home/signalss/galaxy-a71-win11arm/tmp/phase-pcdguid1/seed-PCDGUID1-AUDIT.md
+FAIL  audit tokens present  missing:PCDGUID-ABSENT
+PASS  seed scratch cleaned, production img untouched
+RESULT FAIL (1): ['audit tokens present']

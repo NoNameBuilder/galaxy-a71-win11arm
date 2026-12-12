@@ -1,0 +1,35 @@
+PASS  Sec.c sha256 pinned  9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+PASS  S1 HobConstructor x1 Sec.c:76 only (no def in S1)  ['Sec/Sec.c:76']
+PASS  S1 PrePeiSetHobList x1 Sec.c:77 only (no def in S1)  ['Sec/Sec.c:77']
+PASS  S1 MemoryPeim x3 Sec.c:80 Sec.h:25 MemoryInitPei.c:104  ['Sec/Sec.c:80', 'Sec/Sec.h:25', 'Library/MemoryInitPeiLib/MemoryInitPei.c:104']
+PASS  S1 GetHobList x0 + CreateHobList x0
+PASS  S1 BuildStackHob x1 Sec.c:86
+PASS  Sec.c :76 HobConstructor / :77 PrePei / :80 MemoryPeim / :86 BuildStack exact
+PASS  chain order 62<66<67<76<77<80<86
+PASS  Hob.c:67-68 type+name / :69-72 params / :74 {
+PASS  Hob.c creation :78 Hob=Bottom :79 HobEnd=Hob+1 :81 HANDOFF :85 END_OF_HOB_LIST
+PASS  Hob.c fields :92-96 + :98 return Hob / :99 }
+PASS  Hob.c HobConstructor substring x1 + CreateHobList x0
+PASS  PrePiLib.h:273-274 HobConstructor proto
+PASS  Hob.c GetHobList :41 def / :45 return PrePeiGetHobList() / CreateHob :112 GetHobList()
+PASS  Hob.c SetHobList wrapper :56/:60 return PrePeiSetHobList(HobList)
+PASS  Ptr.c PrePeiGet :24 name / :28 ArmReadTpidrurw
+PASS  Ptr.c PrePeiSet :37-39 / :43 ArmWriteTpidrurw((UINTN)HobList) / :45 SUCCESS / :46 }
+PASS  Ptr.h:21 PrePeiGet proto / :33 PrePeiSet proto
+PASS  Sec.inf :35 PrePiLib :40 PrePiHobListPointerLib :43 MemoryInitPeiLib :48 HobLib
+PASS  DSC :176 MemoryInitPeiLib|Silicium :196 PrePiLib|EmbeddedPkg
+PASS  DSC SEC :344 header / :345 HobLib|PrePiHobLib / :348 PrePiHobListPointerLib|ArmPlatformPkg
+PASS  MemoryInitPei.c:102 EFI_STATUS/:104 MemoryPeim( /:105-106 params /:107 {
+PASS  MemoryPeim body :120 GetMemoryMap / :123 Validate / :128 AddHob / :146 ArmConfigureMmu / :154 BuildMemTypeInfo / :157 SUCCESS
+PASS  AddHob def :86 / :93 BuildResourceDescriptorHob / :98 BuildMemoryAllocationHob
+PASS  MemoryInitPei.c GetHobList x0 BuildStackHob x0 HobList x0 (params only :105/:106)
+PASS  Hob.c Build* via CreateHob :169 Resource :774/:786 Stack :853/:866 Alloc
+PASS  Sec.h:25 MemoryPeim proto
+PASS  SECMEM1-AUDIT.md tokens
+PASS  SECFB1-AUDIT.md tokens
+PASS  HOBCHAIN1 verdict token
+SEED flipped :77 PrePeiSetHobList -> PrePeiSetHobListX in /home/signalss/galaxy-a71-win11arm/tmp/phase-hobchain1/seed-Sec.c (scratch only)
+FAIL  seed :77 PrePeiSetHobList pinned (seed copy must FAIL)  PrePeiSetHobListX (HobList);
+PASS  production Sec.c untouched by seed
+PASS  Sec.c sha256 stable after run  9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+RESULT FAIL (1): ['seed :77 PrePeiSetHobList pinned (seed copy must FAIL)']

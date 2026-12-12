@@ -1,0 +1,42 @@
+SEED scratch /home/signalss/galaxy-a71-win11arm/tmp/phase-mempeimtail1/seed-MemoryInitPei.c Index++->IndexX++ FAIL-by-design
+HASH /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c 4891 dced274a5e31484b647e643fa255439a9a6f6eb5fc210671233614ed80ef2edb
+PASS  pei sha pin dced274a..ed80ef2edb MATCH
+PASS  pei bytes 4891  4891
+PASS  line count 158 (EOF == def-end claim)  158
+FAIL  segment :133-:158 verbatim (26 lines)  diff=[(142, '    IndexX++;', '    Index++;')]
+PASS  fill :136 PhysicalBase  '    MemoryTable[Index].PhysicalBase = MemoryDescriptor[i].Address;'
+PASS  fill :137 VirtualBase  '    MemoryTable[Index].VirtualBase  = MemoryDescriptor[i].Address;'
+PASS  fill :138 Length  '    MemoryTable[Index].Length       = MemoryDescriptor[i].Length;'
+PASS  fill :139 Attributes=ArmAttributes  '    MemoryTable[Index].Attributes   = MemoryDescriptor[i].ArmAttributes;'
+FAIL  idx :142 Index++  '    IndexX++;'
+PASS  loop close :143 '  }'  '  }'
+PASS  :146 ArmConfigureMmu verbatim  '  Status = ArmConfigureMmu (MemoryTable, &TranslationTableBase, &TranslationTableSize);'
+PASS  :147 if (EFI_ERROR (Status))  '  if (EFI_ERROR (Status)) {'
+PASS  :149 return Status;  '    return Status;'
+PASS  :153 FeaturePcdGet gate  '  if (FeaturePcdGet (PcdPrePiProduceMemoryTypeInformationHob)) {'
+PASS  :154 BuildMemoryTypeInformationHob ();  '    BuildMemoryTypeInformationHob ();'
+PASS  :128 AddHob before branch  '    AddHob (MemoryDescriptor[i]);'
+PASS  :131 condition HobOnlyNoCacheSetting verbatim  '    if (MemoryDescriptor[i].HobOption == HobOnlyNoCacheSetting) {'
+PASS  :132 continue;  '      continue;'
+PASS  segment :133-158 HobOnlyNoCacheSetting x0  0
+PASS  segment :133-158 continue x0  0
+PASS  last3 :156 blank / :157 return EFI_SUCCESS; / :158 }  '' '  return EFI_SUCCESS;' '}'
+PASS  file ends at :158 (no lines after)
+PASS  audit token 'MEMPEIMTAIL-SEGMENT-NAMED'
+PASS  audit token 'dced274a5e31'
+PASS  audit token 'MemoryTable[Index].PhysicalBase = MemoryDescriptor[i].Address;'
+PASS  audit token 'MemoryTable[Index].Attributes = MemoryDescriptor[i].ArmAttributes;'
+PASS  audit token 'if (MemoryDescriptor[i].HobOption == HobOnlyNoCacheSetting) {'
+PASS  audit token 'ArmConfigureMmu (MemoryTable, &TranslationTableBase, &TranslationTableSize);'
+PASS  audit token 'BuildMemoryTypeInformationHob ();'
+PASS  audit token 'return EFI_SUCCESS;'
+PASS  prior MEMPEIMHEAD1-AUDIT.md exists
+PASS  prior MEMPEIMHEAD1-AUDIT.md token 'MemoryInitPei.c:102-135'
+PASS  prior MEMPEIMHEAD1-AUDIT.md token 'HobOnlyNoCacheSetting'
+PASS  prior MEMPEIMHEAD1-AUDIT.md token 'continue;'
+PASS  prior HOBADD1-AUDIT.md exists
+PASS  prior HOBADD1-AUDIT.md token 'HobOnlyNoCacheSetting'
+PASS  prior HOBADD1-AUDIT.md token 'continue;'
+PASS  prior HOBADD1-AUDIT.md token 'BuildMemoryTypeInformationHob'
+PASS  prior HOBADD1-AUDIT.md token 'MemoryInitPei.c:102-158'
+RESULT FAIL n=2 ['segment :133-:158 verbatim (26 lines)', 'idx :142 Index++']

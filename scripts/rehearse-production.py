@@ -24,7 +24,7 @@ future pe region); deploy-winpe-pe.py creates pe by shrinking userdata
 (userdata [1058850,1060897] 2048s, pe [1060898,2699229] 1638332s);
 push then writes the pe slice. Final verdict REHEARSAL-PASS steps=6.
 """
-import argparse, hashlib, importlib.util, subprocess, sys
+import argparse, hashlib, importlib.util, os, subprocess, sys
 from pathlib import Path
 
 SECTOR = 512
@@ -137,10 +137,24 @@ def parse_entries(dep, image):
     return [(e["name"], e["idx"], e["first"], e["last"]) for e in g["entries"] if e]
 
 
+def refuse_escaping_link(path, workdir, what):
+    if not os.path.lexists(path):
+        return
+    if path.is_symlink():
+        res = path.resolve()
+        if res != workdir and not str(res).startswith(str(workdir) + "/"):
+            fail(f"{what} symlink escapes workdir: {path!r}")
+    if path.is_file():
+        try: _nl = path.stat().st_nlink
+        except OSError: _nl = 1
+        if _nl > 1:
+            fail(f"{what} has {_nl} links (inode shared beyond this file): {path!r}")
+
+
 def print_entries(entries):
     canon = []
     for name, idx, first, last in sorted(entries, key=lambda x: x[1]):
-        print(f"ENTRY idx={idx} name={name} first={first} last={last} sectors={last-first+1}")
+        print(f"ENTRY idx={idx} name={name.encode('unicode_escape', 'backslashreplace').decode('ascii', 'backslashreplace')} first={first} last={last} sectors={last-first+1}")
         canon.append(f"{idx}:{name}:{first}:{last}")
     print(f"ENTRYTABLE-HASH sha256={hashlib.sha256((chr(10).join(canon)+chr(10)).encode()).hexdigest()}")
     return entries
@@ -154,11 +168,18 @@ def main(argv=None):
     ap.add_argument("--workdir", default=str(SCRATCH / "run1"),
                     help="scratch workdir (default tmp/phase-prod-rehearse2/run1)")
     a = ap.parse_args(argv)
-    workdir = Path(a.workdir).expanduser().resolve()
+    try:
+        workdir = Path(a.workdir).expanduser().resolve()
+    except Exception as e:
+        print(f"REHEARSAL-FAIL step0 rc=1 workdir refused: {a.workdir!r} ({e!r})")
+        return 1
+    # Line-break chars in the resolved path would let a path print forge a
+    # col0 REHEARSAL-PASS line; refuse them (repr in the refuse line escapes).
+    bad_break = any(c in "\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029" for c in str(workdir))
     inside = workdir == SCRATCH or str(workdir).startswith(str(SCRATCH) + "/") \
         or workdir == SCRATCH2 or str(workdir).startswith(str(SCRATCH2) + "/")
-    if workdir == Path("/") or not inside:
-        print(f"REHEARSAL-FAIL step0 rc=1 workdir refused: {workdir} (rule: must be under {SCRATCH} or {SCRATCH2})")
+    if bad_break or workdir == Path("/") or not inside:
+        print(f"REHEARSAL-FAIL step0 rc=1 workdir refused: {workdir!r} (rule: must be under {SCRATCH} or {SCRATCH2})")
         return 1
     iso, img, pe_image = workdir / "synth.iso", workdir / "prod.img", workdir / "pe-synth.bin"
     try:
@@ -167,10 +188,12 @@ def main(argv=None):
         # STEP1: synthetic ISO (real deterministic bytes, streamed) + layout math.
         STEP = 1
         assert TOTAL_SECTORS * SECTOR == 1382023168
+        refuse_escaping_link(iso, workdir, "synthetic ISO")
         if not iso.exists():
             write_pattern(iso, ISO_BYTES, b"PRODREHEARSE2-SYNTH-ISO\x00")
         if iso.stat().st_size != ISO_BYTES:
             fail(f"synthetic ISO size {iso.stat().st_size} != {ISO_BYTES}")
+        refuse_escaping_link(pe_image, workdir, "pe-image")
         if not pe_image.exists():
             write_pattern(pe_image, PE_IMAGE_BYTES, b"PRODREHEARSE2-SYNTHETIC-PE\x00")
         iso_sha = sha256_file(iso)
@@ -188,6 +211,7 @@ def main(argv=None):
 
         # STEP2: prodimg --execute, payload path. No --force: rerun fails here rc1.
         STEP = 2
+        refuse_escaping_link(img, workdir, "prodimg output")
         run([sys.executable, SCRIPTS / "make-production-image.py", "--iso", iso, "--out", img,
              "--size-bytes", str(TOTAL_SECTORS * SECTOR), "--allow-small-iso", "--execute"])
         if not img.is_file() or img.stat().st_size != TOTAL_SECTORS * SECTOR:

@@ -62,7 +62,7 @@ def main():
               "tmp copy without merged8 token (seed detected)")
 
         r = subprocess.run([sys.executable, str(ROOT / "scripts" / "test-production-e2e.py")],
-                           capture_output=True, text=True, cwd=str(ROOT), timeout=1800)
+                           capture_output=True, text=True, cwd=str(ROOT), timeout=120)
         out = (r.stdout or "") + (r.stderr or "")
         for ln in out.splitlines():
             if ln.startswith(("PASS", "FAIL")) or "ALL PASS" in ln or "FAILURES" in ln:

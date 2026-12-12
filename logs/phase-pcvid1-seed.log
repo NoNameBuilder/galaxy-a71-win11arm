@@ -1,0 +1,4 @@
+SEED: flipped verdict in scratch copy (FAIL expected)
+FAIL pcvid1:
+ - audit token missing: PCVID-CONSUMERS-NAMED
+scratch absent: True

@@ -1,0 +1,20 @@
+PASS INF size=77110 sha256=f8c319e4dead (MATCH)
+PASS INF UTF-16LE BOM
+PASS INF decoded lines=369 (got 369)
+PASS token hits == [119,125,131,137,288] (got [119, 125, 131, 137, 288])
+PASS AddReg :137 verbatim MATCH IDPSEC1 (got 'AddReg       = QCDX_SoftwareDeviceSettings, QCDX_MftRegistration, QCDX_PanelcfgOverrides')
+PASS AddReg refs :119/:125/:131/:137 exact-string identical
+PASS header census ==31 (got 31)
+PASS PanelcfgOverrides headers x1 == [(288, '[QCDX_PanelcfgOverrides]')] (got [(288, '[QCDX_PanelcfgOverrides]')])
+PASS other PanelcfgOverrides sections x0
+PASS Panelcfg spans to next header == [(288, 291, (292, '[QCDX.Files.NTarm_13]'))] (got [(288, 291, (292, '[QCDX.Files.NTarm_13]'))])
+PASS span arithmetic: 292-288=4
+PASS primary :288-290 nonblank x3 verbatim (got [288, 289, 290])
+PASS first-30-nonblank primary == all x3 (got 3)
+PASS primary blanks == [291] (got [291])
+PASS value rows x2 verbatim (got [('PanelCfg1BrightnessMinLuminance', 'Miniport\\DISPLAY\\Config', '%REG_DWORD%', '200'), ('PanelCfg1BrightnessMaxLuminance', 'Miniport\\DISPLAY\\Config', '%REG_DWORD%', '319970')])
+PASS distinct value-names x2 <=25 (got ['PanelCfg1BrightnessMinLuminance', 'PanelCfg1BrightnessMaxLuminance'])
+PASS class tokens all %REG_DWORD% as written
+PASS root field HKR x2
+PASS PANELCFG1-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

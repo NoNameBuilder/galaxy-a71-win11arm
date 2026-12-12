@@ -1,0 +1,85 @@
+PASS orig img size+sha MATCH :: 1488896 82aad9fb61a6
+PASS orig FD size+sha MATCH :: b908c6658121
+PASS orig raw-img census all 0 (gzip)
+PASS orig FD census ArmArchTimerLib.c :: count=0 first3=[]
+PASS orig FD census TimerFreq :: count=0 first3=[]
+PASS orig FD census DXE Heap :: count=3 first3=['0x9510', '0xa10a', '0xb340']
+PASS orig FD census DXE Heap Upper :: count=0 first3=[]
+PASS orig FD census DRAM Above Kernel :: count=1 first3=['0xb148']
+PASS orig FD census DRAM Above Payload :: count=1 first3=['0xb1d8']
+PASS orig outer=2 SEC guid/type
+PASS orig SEC FFS/TE sizes :: FFS=360376 TE=[360104]
+PASS orig inner FFS count :: 92
+PASS orig DxeCore FFS/PE sizes :: FFS=189488 PE=[189440]
+PASS orig DisplayDxe FFS/PE/DEPEX sizes :: FFS=323770 PE=[323584] DEPEX=[126]
+PASS fd2 img size+sha MATCH :: 1517568 c4ff708b7f6a
+PASS fd2 FD size+sha MATCH :: 0c30ac8a31ef
+PASS fd2 raw-img census all 0 (gzip)
+PASS fd2 FD census ArmArchTimerLib.c :: count=1 first3=['0xaa78']
+PASS fd2 FD census TimerFreq :: count=1 first3=['0xac40']
+PASS fd2 FD census DXE Heap :: count=3 first3=['0xa810', '0xb432', '0xc340']
+PASS fd2 FD census DXE Heap Upper :: count=0 first3=[]
+PASS fd2 FD census DRAM Above Kernel :: count=1 first3=['0xc148']
+PASS fd2 FD census DRAM Above Payload :: count=1 first3=['0xc1d8']
+PASS fd2 outer=2 SEC guid/type
+PASS fd2 SEC FFS/TE sizes :: FFS=495544 TE=[495272]
+PASS fd2 inner FFS count :: 94
+PASS fd2 DxeCore FFS/PE sizes :: FFS=214576 PE=[214528]
+PASS fd2 DisplayDxe FFS/PE/DEPEX sizes :: FFS=323806 PE=[323584] DEPEX=[162]
+PASS fd16 img size+sha MATCH :: 1564672 daf48e92b02f
+PASS fd16 FD size+sha MATCH :: 1b12a6d27987
+PASS fd16 raw-img census all 0 (gzip)
+PASS fd16 FD census ArmArchTimerLib.c :: count=1 first3=['0xaa78']
+PASS fd16 FD census TimerFreq :: count=1 first3=['0xac40']
+PASS fd16 FD census DXE Heap :: count=3 first3=['0xa810', '0xb432', '0xc850']
+PASS fd16 FD census DXE Heap Upper :: count=0 first3=[]
+PASS fd16 FD census DRAM Above Kernel :: count=5 first3=['0xc148', '0xc1d8', '0xc2b0']
+PASS fd16 FD census DRAM Above Payload :: count=2 first3=['0xc460', '0xc4f0']
+PASS fd16 outer=2 SEC guid/type
+PASS fd16 SEC FFS/TE sizes :: FFS=499640 TE=[499368]
+PASS fd16 inner FFS count :: 97
+PASS fd16 DxeCore FFS/PE sizes :: FFS=216112 PE=[216064]
+PASS fd16 DisplayDxe FFS/PE/DEPEX sizes :: FFS=323806 PE=[323584] DEPEX=[162]
+PASS fd17 img size+sha MATCH :: 1564672 f155fde385ac
+PASS fd17 FD size+sha MATCH :: 1521ec9d51ec
+PASS fd17 raw-img census all 0 (gzip)
+PASS fd17 FD census ArmArchTimerLib.c :: count=1 first3=['0xaa78']
+PASS fd17 FD census TimerFreq :: count=1 first3=['0xac40']
+PASS fd17 FD census DXE Heap :: count=3 first3=['0xa810', '0xb432', '0xc850']
+PASS fd17 FD census DXE Heap Upper :: count=0 first3=[]
+PASS fd17 FD census DRAM Above Kernel :: count=5 first3=['0xc148', '0xc1d8', '0xc2b0']
+PASS fd17 FD census DRAM Above Payload :: count=2 first3=['0xc460', '0xc4f0']
+PASS fd17 outer=2 SEC guid/type
+PASS fd17 SEC FFS/TE sizes :: FFS=499640 TE=[499368]
+PASS fd17 inner FFS count :: 97
+PASS fd17 DxeCore FFS/PE sizes :: FFS=216112 PE=[216064]
+PASS fd17 DisplayDxe FFS/PE/DEPEX sizes :: FFS=323770 PE=[323584] DEPEX=[126]
+PASS fd18 img size+sha MATCH :: 1564672 981321046441
+PASS fd18 FD size+sha MATCH :: e272a5663719
+PASS fd18 raw-img census all 0 (gzip)
+PASS fd18 FD census ArmArchTimerLib.c :: count=1 first3=['0xaa78']
+PASS fd18 FD census TimerFreq :: count=1 first3=['0xac40']
+PASS fd18 FD census DXE Heap :: count=3 first3=['0xa810', '0xb432', '0xc850']
+PASS fd18 FD census DXE Heap Upper :: count=0 first3=[]
+PASS fd18 FD census DRAM Above Kernel :: count=5 first3=['0xc148', '0xc1d8', '0xc2b0']
+PASS fd18 FD census DRAM Above Payload :: count=2 first3=['0xc460', '0xc4f0']
+PASS fd18 outer=2 SEC guid/type
+PASS fd18 SEC FFS/TE sizes :: FFS=499640 TE=[499368]
+PASS fd18 inner FFS count :: 97
+PASS fd18 DxeCore FFS/PE sizes :: FFS=216112 PE=[216064]
+PASS fd18 DisplayDxe FFS/PE/DEPEX sizes :: FFS=323770 PE=[323584] DEPEX=[126]
+PASS ArchTimerSupport :47-48 :: 'ASM_FUNC(ArmReadCntFrq)' '  mrs   x0, cntfrq_el0           // Read CNTFRQ'
+PASS ArmArchTimerLib :32 assign ::   TimerFreq = ArmGenericTimerGetTimerFreq ();
+PASS ArmArchTimerLib :34 assert ::   ASSERT (TimerFreq != 0);
+PASS el3 patch target header
+PASS el3 patch :19-22 msr cntfrq :: '+  mrs   x0, cntfrq_el0' '+  ldr   x0, =19200000' '+  msr   cntfrq_el0, x0'
+PASS pristine PlatformHelper stub (no cntfrq)
+PASS audit token BOOTLANE2-CENSUS-NAMED
+PASS audit token MISSING-IMG=none
+PASS audit token 981321046441cc57396c9d7c8743e624c9aba139
+PASS audit token f155fde385ac2758ebed2dca18b40861b4107cea
+PASS audit token daf48e92b02f971b05ef127f0d384d13c80e126b
+PASS audit token 19200000
+PASS audit token cntfrq_el0
+PASS audit token ArmArchTimerLib.c:34
+RESULT PASS (0 fails)

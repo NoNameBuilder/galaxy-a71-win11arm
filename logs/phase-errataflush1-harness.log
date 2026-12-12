@@ -1,0 +1,16 @@
+PASS  pin ArmCacheMaintenanceLib.c sha+len+lines  023a564661f5 len=2602 lines=148
+PASS  pin ErrataPatchesLib.c sha+len+lines (MATCH anchor)  93abd8ce8412
+PASS  def signature first 3 lines InvalidateInstructionCacheRange @59  ['VOID *', 'EFIAPI', 'InvalidateInstructionCacheRange (']
+PASS  def signature first 3 lines WriteBackInvalidateDataCacheRange @93  ['VOID *', 'EFIAPI', 'WriteBackInvalidateDataCacheRange (']
+PASS  def continuation :62-65/:96-99 params+brace
+PASS  def file include ArmLib.h :10  #include <Library/ArmLib.h>
+PASS  scope file counts .c/.h ArmPkg=123 SiliciumPkg=70  {'Mu_Basecore/ArmPkg': 123, 'Silicon/Silicium/SiliciumPkg': 70}
+PASS  scoped hits WriteBackInvalidateDataCacheRange total=7 callers-excl-def=6 actuals  got=[('Mu_Basecore/ArmPkg/Drivers/CpuDxe/CpuDxe.c', 117), ('Mu_Basecore/ArmPkg/Drivers/CpuDxe/CpuMmuCommon.c', 315), ('Mu_Basecore/ArmPkg/Library/ArmCacheMaintenanceLib/ArmCacheMaintenanceLib.c', 95), ('Silicon/Silicium/SiliciumPkg/Applications/UFPLoader/UFPPatch.c', 44), ('Silicon/Silicium/SiliciumPkg/Library/FrameBufferSerialPortLib/FrameBufferSerialPortLib.c', 276), ('Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/Winload.c', 209), ('Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/Winload.c', 211)]
+PASS  scoped hits InvalidateInstructionCacheRange total=4 callers-excl-def=3 actuals  got=[('Mu_Basecore/ArmPkg/Library/ArmCacheMaintenanceLib/ArmCacheMaintenanceLib.c', 61), ('Silicon/Silicium/SiliciumPkg/Applications/UFPLoader/UFPPatch.c', 45), ('Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/Winload.c', 210), ('Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/Winload.c', 212)]
+PASS  scoped totals WB x7/Inv x4, callers WB x6/Inv x3
+PASS  prototype header x0 per function in scoped .h (87 files)  {'WriteBackInvalidateDataCacheRange': [], 'InvalidateInstructionCacheRange': []}
+PASS  Qcom :35 WriteBack verbatim MATCH      WriteBackInvalidateDataCacheRange ((VOID *)Current, ARM64_INSTRUCTION_LENGTH);
+PASS  Qcom :36 Invalidate verbatim MATCH (3 spaces)      InvalidateInstructionCacheRange   ((VOID *)Current, ARM64_INSTRUCTION_LENGTH);
+PASS  Qcom counts x1 each
+PASS  audit tokens  missing=[]
+RESULT PASS

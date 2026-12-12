@@ -1,0 +1,2 @@
+scratch tmp/phase-buglesslane2/ exists=False
+RESULT scratch absent verified

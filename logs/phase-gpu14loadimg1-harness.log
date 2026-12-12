@@ -1,0 +1,33 @@
+PASS DXKM size=2875504 sha256 MATCH 02b3e5ab...
+PASS token LoadImage exact x0 offsets=[] U x0
+PASS token AuthenticateImage exact x0 offsets=[] U x0
+PASS token VerifyImage exact x0 offsets=[] U x0
+PASS token SecureImage exact x0 offsets=[] U x0
+PASS token LoadAndReset exact x6 offsets=['0x2ad1e9', '0x2ad219', '0x2ad270', '0x2ad2b8', '0x2adef4', '0x2adf2c'] U x0
+PASS token TZ_AUTH exact x2 offsets=['0x2ad248', '0x2ad290'] U x0
+PASS token ECDSA exact x0 offsets=[] U x0
+PASS token certificate exact x0 offsets=[] U x0
+PASS token sign exact x0 offsets=[] U x0
+PASS certificate ci x2 Certificate @0x2bc144,0x2bd2b1 (exact x0)
+PASS sign ci x8 Sign offsets (exact x0)
+PASS LoadImage ci x0
+PASS AuthenticateImage ci x0
+PASS VerifyImage ci x0
+PASS SecureImage ci x0
+PASS ECDSA ci x0
+PASS LoadImage-class first-hit: none (no +-128B window)
+PASS control SecureUcodeLoad x1 @0x2a3ec8 Authenticate x1 @0x2a3ed8
+PASS underscore LOAD_IMAGE x5 AUTH_IMAGE_AND_RESET x2 (not LoadImage-class)
+PASS window[0x2a3cc8,0x2a40c8) IOCTL_PIL x0
+PASS window[0x2a3cc8,0x2a40c8) PIL_TZ x0
+PASS window[0x2a3cc8,0x2a40c8) IOCTL_PIL_TZ_LOAD_IMAGE x0
+PASS window[0x2a3cc8,0x2a40c8) IOCTL_PIL_TZ_AUTH_IMAGE_AND_RESET x0
+PASS window[0x2a3cc8,0x2a40c8) IOCTL x0
+PASS window[0x2a3cc8,0x2a40c8) LOAD_IMAGE x0
+PASS window[0x2a3cc8,0x2a40c8) AUTH_IMAGE x0
+PASS window PIL x1 @0x2a3cd0 PILActivation
+PASS edge PILRegistration @0x2a3cc0 = 8B before window start
+PASS whole-file IOCTL_PIL x7 / LOAD_IMAGE-token x3 / PIL_TZ x5
+PASS distances: 0x2ad4a0-SC=0x95d8(38360) 0x2ad4a6=0x95de 0x2ad568=0x96a0 0x2ad23e=0x9376(37750)
+PASS GPU14LOADIMG1-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

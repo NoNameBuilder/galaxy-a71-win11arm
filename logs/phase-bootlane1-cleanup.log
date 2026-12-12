@@ -1,0 +1,8 @@
+tmp/phase-bootlane exists=False
+absent verified
+Sec.c sha256 9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+phase-bootlane1-cleanup.log 
+phase-bootlane1-harness-postcleanup.log RESULT PASS rc=0 fails=0
+phase-bootlane1-harness.log RESULT PASS rc=0 fails=0
+phase-bootlane1-seed-postcleanup.log FAILURE: heap guard && (seed flips) L70 ~'UefiMemoryBase == 0 && UefiMemorySize == 0' got='if (UefiMemoryBase == 0 || UefiMemorySize == 0) {'
+phase-bootlane1-seed.log FAILURE: heap guard && (seed flips) L70 ~'UefiMemoryBase == 0 && UefiMemorySize == 0' got='if (UefiMemoryBase == 0 || UefiMemorySize == 0) {'

@@ -1,0 +1,31 @@
+2875504 02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c
+\SystemRoot A ['0x13da30'] U ['0x142fd0', '0x143030', '0x18a7c0', '0x18b270', '0x18b330']
+\\SystemRoot A [] U []
+\SystemRoot\%s A ['0x13da30'] U []
+SystemRoot A ['0x13da31'] U ['0x142fd2', '0x143032', '0x18a7c2', '0x18b272', '0x18b332']
+.bin wholeA 0 wholeU 1
+.mbn wholeA 1 wholeU 18
+.dat wholeA 2 wholeU 2
+.ini wholeA 1 wholeU 0
+0x13d938 U 'HistogramEvent'
+0x13d958 U 'BacklightABAThread'
+0x13d980 U 'SBCTimer'
+0x13d998 U 'SBCThread'
+0x13d9b0 U 'ds_sharedDataType'
+0x13d9e0 A '0x%X'
+0x13d9f0 A '%s%s%s'
+0x13d9f8 U 'ADThread'
+0x13da10 U 'ADVsyncDisabled'
+0x13da30 A '\\SystemRoot\\%s'
+0x13da40 A '[Qualcomm Display Diagnostic Log Buffer]'
+0x13da70 A 'Version: v1.0'
+0x13da80 A '01:36:07'
+0x13da90 A 'Nov 17 2023'
+0x13daa0 A 'Kernel Mode Driver Created On: %s %s'
+0x13daca A '[Display #%i (inactive)]'
+0x13daea A '[Display #%i - Primary]'
+0x13db0a A '[Display #%i - Secondary]'
+0x13db2a A '[Displ'
+window runs 19 fmt [('0x13d9f0', '%s%s%s'), ('0x13da30', '\\SystemRoot\\%s'), ('0x13daa0', 'Kernel Mode Driver Created On: %s %s')]
+ext in window {'.bin': (0, 0), '.mbn': (0, 0), '.dat': (0, 0), '.ini': (0, 0)}
+right edge full b'[Display #%i - Tertiary]'

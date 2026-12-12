@@ -1,0 +1,41 @@
+PASS  orig img size+sha pinned  1488896 82aad9fb61a6
+PASS  orig BootShim sha + gzip EOF + unused 388050
+PASS  orig FD sha+size pinned  b908c6658121
+PASS  orig inner len+sha pinned  6664200 665ba6c76afb
+PASS  orig inner FFS count=92  92
+PASS  orig BdsDxe present type 0x07
+PASS  orig BdsDxe PE len+sha pinned  len=415744
+PASS  fd2 img size+sha pinned  1517568 c4ff708b7f6a
+PASS  fd2 BootShim sha + gzip EOF + unused 388050
+PASS  fd2 FD sha+size pinned  0c30ac8a31ef
+PASS  fd2 inner len+sha pinned  8896520 3e985b629a2a
+PASS  fd2 inner FFS count=94  94
+PASS  fd2 BdsDxe present type 0x07
+PASS  fd2 BdsDxe PE len+sha pinned  len=435200
+PASS  fd2 SCM phrase x1 @0x569a4, SCM token @0x569b5 (MATCH SCM1)  phrase=['0x569a4']
+PASS  orig SCM phrase/SCM x0 whole PE (MATCH SCM1)
+PASS  fd2 SFS run @0x56940 GOP @0x56970 SCM @0x569a0 FV2 @0x569d0 CallEBS @0x56a00 (MATCH SCM1)
+PASS  fd2 window [0x567a4:0x56da4) ascii>=4 runs=29 utf16runs=0  runs=29
+PASS  fd2 window edge runs truncated (first @W0 'o Create a New FV...', last @0x56d88 '...setup t')  first=(354212, 'o Create a New FV Boot Option! Status = %r') last=(355720, "[%a %a:%d] we aren't setup t")
+PASS  fd2 window tokens ExitBootServices=0 Callback=1@0x56a26 Handler=0 Scm=0 SCM=1@0x569b5  Callback=['0x56a26']
+PASS  fd2 window protocol fragments GOP=2@0x56985,0x56b2d SFS=1@0x56952 FV2=1@0x569e5
+PASS  fd2 wholePE ExitBootServices=2@0x54d88,0x566cd Callback=10 Handler=0 Scm=0 SCM=1 ScmExitBootServicesHandler=0  EBS=['0x54d88', '0x566cd'] Callback=10
+PASS  fd2 wholePE utf16 ExitBootServices/Callback/Handler/Scm x0
+PASS  orig same-offset window runs=39 (different region, shift 0xae0)  runs=39
+PASS  orig same-offset tokens ExitBootServices/Callback/Handler/Scm/SCM/GOP/SFS/FV2 all 0 in window
+PASS  orig same-offset window contains HakiShim run @0x567c0 (orig-only region marker)
+PASS  orig SFS phrase @0x55e64 GOP-phrase @0x55e94 FV2-phrase @0x55ec4 (shift 0xae0, SCM slot +0x30)
+PASS  orig analogous window [0x55c64:0x56264) runs=30  runs=30
+PASS  orig analogous tokens ExitBootServices=0 Callback=1@0x55c65(edge) Handler=0 Scm=0 SCM=0 ExitBootServices(spaced)=0  Callback=['0x55c65'] first=(351332, ' Callback Event! Status = %r')
+PASS  orig analogous protocol GOP=2@0x55ea5,0x55fdd SFS=1@0x55e72 FV2=1@0x55ed5
+PASS  orig wholePE ExitBootServices=0 Callback=7 Handler=0 Scm=0 SCM=0 GOP=5 SFS=1 FV2=1
+PASS  FD2-only interior strings vs orig-analogous = SCM-locate + Call-EBS-Callback + Modify-RFS (edge pair excluded)  only=['%a: Failed to Call Exit Boot Services Callback! Status = %r', '%a: Failed to Locate SCM Protocol! Status = %r', '%a: Failed to Modify RFS Protection! Status = %r', "[%a %a:%d] we aren't setup t", 'o Create a New FV Boot Option! Status = %r']
+PASS  PBM:76 ExitBootServicesCallback (exact line)
+PASS  PBM:84 LocateProtocol SCM (exact line)
+PASS  PBM:86-87 SCM locate failure DEBUG+return (exact lines)
+PASS  PBM:90-91 // Call Exit Boot Services Callback + ScmExitBootServicesHandler call (exact lines)
+PASS  PBM:93-94 handler-call failure DEBUG+return (exact lines)
+PASS  PBM:103 RegisterEBSCallback + :109 CreateEventEx gEfiEventExitBootServicesGuid + :111 Create-ExitBootServices-Event debug
+PASS  PBM:119-125 DeviceBootManagerBdsEntry -> RegisterEBSCallback (exact lines)
+PASS  audit tokens present
+RESULT PASS

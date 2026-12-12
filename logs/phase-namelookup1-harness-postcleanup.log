@@ -1,0 +1,58 @@
+PASS  sha pinned MemoryMapLib.c (MemoryMapLib)  3f4872e58797
+PASS  sha pinned MemoryMapLib.c (MemoryMapLib)  3f4872e58797
+PASS  sha pinned MemoryMapHelper.c (MemoryMapHelperLib)  ec9c5e0f7b9a
+PASS  sha pinned Sec.c (Sec)  9977edb13aeb
+PASS  sha pinned HakiShim.c (HakiShim)  d651109ce13d
+SCAN hakios-devices root=/home/signalss/a71/hakios-devices files=1742 locate=0 dram_lines=9 defs=2 consumers=0 locate_dram=0 counts={'"DRAM Above Kernel"': 2, '"DRAM Above Payload"': 1, '"DRAM Above Kernel 2"': 0, '"DRAM Above Kernel 3"': 0, '"DRAM Above Kernel 4"': 0, '"DRAM Above Kernel 5"': 0, '"DRAM Above Payload 2"': 0}
+PASS  hakios-devices files_scanned=1742  actual=1742
+PASS  hakios-devices "DRAM Above Kernel" lines=2  actual=2
+PASS  hakios-devices "DRAM Above Payload" lines=1  actual=1
+PASS  hakios-devices D3 new names x0 each  "DRAM Above Kernel 2"=0 "DRAM Above Kernel 3"=0 "DRAM Above Kernel 4"=0 "DRAM Above Kernel 5"=0 "DRAM Above Payload 2"=0
+PASS  hakios-devices DRAM Above lines=9  actual=9
+PASS  hakios-devices definition sites=2  actual=2
+PASS  hakios-devices consumer sites=0  consumers=0 locate_dram=0
+PASS  hakios-devices LocateMemoryRegionByName lines=0  actual=0
+SCAN uefi root=/home/signalss/a71/uefi files=19064 locate=90 dram_lines=3 defs=2 consumers=0 locate_dram=0 counts={'"DRAM Above Kernel"': 2, '"DRAM Above Payload"': 1, '"DRAM Above Kernel 2"': 0, '"DRAM Above Kernel 3"': 0, '"DRAM Above Kernel 4"': 0, '"DRAM Above Kernel 5"': 0, '"DRAM Above Payload 2"': 0}
+PASS  uefi files_scanned=19064  actual=19064
+PASS  uefi "DRAM Above Kernel" lines=2  actual=2
+PASS  uefi "DRAM Above Payload" lines=1  actual=1
+PASS  uefi D3 new names x0 each  "DRAM Above Kernel 2"=0 "DRAM Above Kernel 3"=0 "DRAM Above Kernel 4"=0 "DRAM Above Kernel 5"=0 "DRAM Above Payload 2"=0
+PASS  uefi DRAM Above lines=3  actual=3
+PASS  uefi definition sites=2  actual=2
+PASS  uefi consumer sites=0  consumers=0 locate_dram=0
+PASS  uefi LocateMemoryRegionByName lines=90  actual=90
+SCAN feed-89034cbb root=/home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb files=11280 locate=0 dram_lines=0 defs=0 consumers=0 locate_dram=0 counts={'"DRAM Above Kernel"': 0, '"DRAM Above Payload"': 0, '"DRAM Above Kernel 2"': 0, '"DRAM Above Kernel 3"': 0, '"DRAM Above Kernel 4"': 0, '"DRAM Above Kernel 5"': 0, '"DRAM Above Payload 2"': 0}
+PASS  feed-89034cbb files_scanned=11280  actual=11280
+PASS  feed-89034cbb "DRAM Above Kernel" lines=0  actual=0
+PASS  feed-89034cbb "DRAM Above Payload" lines=0  actual=0
+PASS  feed-89034cbb D3 new names x0 each  "DRAM Above Kernel 2"=0 "DRAM Above Kernel 3"=0 "DRAM Above Kernel 4"=0 "DRAM Above Kernel 5"=0 "DRAM Above Payload 2"=0
+PASS  feed-89034cbb DRAM Above lines=0  actual=0
+PASS  feed-89034cbb definition sites=0  actual=0
+PASS  feed-89034cbb consumer sites=0  consumers=0 locate_dram=0
+PASS  feed-89034cbb LocateMemoryRegionByName lines=0  actual=0
+PASS  def line36 Kernel 0xA2B00000  {"DRAM Above Kernel", 0xA2B00000, 0x04D500000, AddMem, SYS_M
+PASS  def line43 Payload 0xF4000000  {"DRAM Above Payload", 0xF4000000, 0x0108B00000, AddMem, SYS
+PASS  HakiShim:392 comment token, no Locate on line
+PASS  helper first-match-return order cmp<continue<copy<return  636<697<744<796
+PASS  helper EFI_NOT_FOUND after loop
+PASS  Sec.c:62 DXE Heap precedent  LocateMemoryRegionByName ("DXE Heap", &UefiMemoryRegion);
+PASS  Sec.c:63 DXE_Heap precedent  LocateMemoryRegionByName ("DXE_Heap", &UefiMemoryRegion);
+PASS  IortDt XblDtMemoryName values
+PASS  Msdc constructed names
+PASS  BoardInit MSHC/MSHC2 values
+PASS  MemoryInitPei index iteration AddHob
+PASS  MemoryInitPei overlap print token
+PASS  D3 patch new names x1 each  "DRAM Above Kernel 2"=1 "DRAM Above Kernel 3"=1 "DRAM Above Kernel 4"=1 "DRAM Above Kernel 5"=1 "DRAM Above Payload 2"=1
+PASS  trees read-only hash stable
+PASS  audit token NAMELOOKUP-NO-CONSUMERS
+PASS  audit token files_scanned
+PASS  audit token 1742
+PASS  audit token 19064
+PASS  audit token 11280
+PASS  audit token MemoryMapHelper.c:21-31
+PASS  audit token first-match-break
+PASS  audit token Sec.c:62-63
+PASS  audit token DRAM Above Kernel 2
+PASS  audit token MemoryInitPei.c:126-143
+PASS  audit token consumer sites 0
+RESULT PASS

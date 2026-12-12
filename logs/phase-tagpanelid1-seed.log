@@ -1,0 +1,47 @@
+SEED flipped TAGPANELID-CONTEXT-NAMED in /home/signalss/galaxy-a71-win11arm/tmp/phase-tagpanelid1/seed/TAGPANELID1-AUDIT.md
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS slot 18 live offset/string/repr exact no-trailing-space (255604, "'InvertDataPolarity'")
+PASS slot 19 live offset/string/repr exact no-trailing-space (255650, "'InvertVsyncPolairty'")
+PASS slot 20 live offset/string/repr exact no-trailing-space (255696, "'InvertHsyncPolarity'")
+PASS slot 21 live offset/string/repr exact no-trailing-space (255742, "'PanelId'")
+PASS slot 22 live offset/string/repr exact no-trailing-space (255788, "'DSIRefreshRate'")
+PASS slot 23 live offset/string/repr exact no-trailing-space (255834, "'DSIDynamicRefreshRates'")
+PASS slot 24 live offset/string/repr exact no-trailing-space (255880, "'DSIBitClockFrequency'")
+PASS slot21 MATCH TAGPANEL1 selected row verbatim
+PASS TAGTABLE1 bounds tokens present
+PASS audit slots table == live x7 (slot/offset/repr) 7
+PASS DSIXML <?xml starts/opens/closes live exact x6 ([211892, 224460, 230033, 235034, 239958, 244854], [213822, 228737, 234218, 239219, 244143, 249037], [213856, 228784, 234517, 239461, 244379, 249189])
+PASS XML-body envelopes S_i ends exact, all before tag table [(211892, 213874), (224460, 228802), (230033, 234535), (235034, 239479), (239958, 244397), (244854, 249207)]
+PASS DSIXML1 opens token present
+PASS HDR3TIMING1 no-PanelID basis present
+PASS PanelId whole-file hits x1 @255742 class 1/0/0 ([255742], {'tag-table-slot': 1, 'XML-body': 0, 'other': 0})
+PASS sole printable run containing PanelId == 'PanelId' @255742 [(255742, 'PanelId')]
+PASS audit census table == live x1 (hit/offset/class/run@run) 1
+PASS value tokens x0: PanelId= / <PanelId> / </PanelId> / PanelID / panel_id
+PASS per-body PanelId counts [0,0,0,0,0,0] bodies_with=0 [0, 0, 0, 0, 0, 0]
+FAIL audit token TAGPANELID-CONTEXT-NAMED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token TAGPANELID1_SHA=MATCH
+PASS audit token TAGPANELID1_STRIDE=46
+PASS audit token TAGPANELID1_FIRST=254776
+PASS audit token TAGPANELID1_END_EXCL=261262
+PASS audit token TAGPANELID1_SLOTS=18,19,20,21,22,23,24
+PASS audit token TAGPANELID1_SLOT21_AT=255742
+PASS audit token TAGPANELID1_SLOT21_MATCH=MATCH
+PASS audit token TAGPANELID1_PANELID_HITS=1
+PASS audit token TAGPANELID1_PANELID_AT=255742
+PASS audit token TAGPANELID1_CLASS_TAGTABLE=1
+PASS audit token TAGPANELID1_CLASS_XMLBODY=0
+PASS audit token TAGPANELID1_CLASS_OTHER=0
+PASS audit token TAGPANELID1_PANELID_EQ=0
+PASS audit token TAGPANELID1_PANELID_XMLTAG=0
+PASS audit token TAGPANELID1_PANELID_CAPS=0
+PASS audit token TAGPANELID1_PANEL_ID_LOWER=0
+PASS audit token TAGPANELID1_BODIES=6
+PASS audit token TAGPANELID1_BODIES_WITH_PANELID=0
+PASS audit token TAGPANELID1_XML_STARTS=211892,224460,230033,235034,239958,244854
+PASS audit token TAGPANELID1_XML_OPENS=213822,228737,234218,239219,244143,249037
+PASS audit token TAGPANELID1_XML_CLOSES=213856,228784,234517,239461,244379,249189
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-tagpanelid1
+RESULT FAIL checks=45 failed=1 ['audit token TAGPANELID-CONTEXT-NAMED']

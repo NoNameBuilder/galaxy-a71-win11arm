@@ -1,0 +1,36 @@
+PASS checker sha256
+PASS checker size 63925
+PASS checker 716-720 token linux-mainline/arch/arm64/boot/dts/qcom
+PASS checker 716-720 token sm7150.dtsi
+PASS checker 716-720 token sm7150-samsung-a71.dts
+PASS checker 716-720 token sm7150-samsung-a715f.dts
+PASS checker 716-720 token sm7150-sec-a71-eur-overlay-r07.dts
+PASS linux-mainline absent
+PASS linux-android present
+PASS size 96217 /home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/sm7150.dtsi
+PASS size 59218 /home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a71.dts
+PASS size 911 /home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a71-uk01.dts
+PASS absent /home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a715f.dts
+PASS absent /home/signalss/a71-mainline/linux-mainline/arch/arm64/boot/dts/qcom/sm7150.dtsi
+PASS absent /home/signalss/a71-mainline/linux-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a71.dts
+PASS absent /home/signalss/a71-mainline/linux-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a715f.dts
+PASS size 454763 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-a71-eur-overlay-r07.dts
+PASS size 82174 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/qcom/sdmmagpie.dtsi
+PASS size 13866 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/qcom/sdmmagpie-usb.dtsi
+PASS size 33029 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/qcom/sdmmagpie-camera.dtsi
+census hits=22 sm7150=18 project=0
+PASS hits == 22
+PASS sm7150 hits == 18
+PASS a71-substring-only == 4
+PASS project hits == 0
+FAIL audit token 'DTSHUNT-INPUTS-FOUND'
+PASS audit token '96217'
+PASS audit token '59218'
+PASS audit token '454763'
+PASS audit token '215229'
+PASS audit token '22 hits'
+PASS audit token '18 genuine sm7150'
+PASS audit token 'linux-mainline'
+PASS audit token '`sm7150-samsung-a715f.dts` absent'
+seed scratch removed: True
+SEED FAIL

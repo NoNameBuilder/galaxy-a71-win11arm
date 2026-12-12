@@ -1,0 +1,7 @@
+scratch_absent= True tmp/phase-body3tail1
+BODY3TAIL1-AUDIT.md True 7901
+scripts/test-body3tail1.py True 7768
+logs/phase-body3tail1-harness.log True 2518
+logs/phase-body3tail1-seed.log True 2670
+logs/phase-body3tail1-harness-postclean.log True 2518
+cleanup_log=logs/phase-body3tail1-cleanup.log

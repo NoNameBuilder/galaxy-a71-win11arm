@@ -1,0 +1,21 @@
+PASS binary size+sha MATCH size=323584 sha=d4c6d9b0..c1dde6
+PASS 480 single @0x36c68 0x36c68
+PASS break context MATCH WORDTAB480_1 (18@0x36c14,0@0x36c18,6@0x36c1c,800@0x36c20) 18,0,6,800
+PASS xml head @0x36ccc b'<?xml version="1'
+PASS forward dump [0x36c20,0x36ccc) 43 words exact bytes=172 last=10@0x36cc8
+PASS 21 complete pairs exact (actuals) 800,6|896,6|1280,6|1376,12|288,3|992,3|1040,3|1472,3|1520,12|480,3|1088,3|1136,3|1568,3|1616,8|672,3|1184,3|1232,3|1664,3|1712,1|10,0|10,1
+PASS leftover single word 10@0x36cc8 before xml 10@0x36cc8
+PASS 480-row idx9 pair (480,3) MATCH WORDTAB480_1 (no drift) idx=9 rows0-8=800,6|896,6|1280,6|1376,12|288,3|992,3|1040,3|1472,3|1520,12
+PASS last pair (10,1)@0x36cc0 + last-clean (1712,1)@0x36cb0 last=(10, 1) lastclean=(1712, 1)
+PASS column distincts sorted (actuals) col1=[10, 288, 480, 672, 800, 896, 992, 1040, 1088, 1136, 1184, 1232, 1280, 1376, 1472, 1520, 1568, 1616, 1664, 1712] col2=[0, 1, 3, 6, 8, 12]
+PASS column distincts first-appearance order (actuals) col2ord=[6, 12, 3, 8, 1, 0]
+PASS derived verdict WORDTABFWD-ROWS-NAMED
+PASS audit BIN_SIZE/BIN_SHA/V480
+PASS audit fwd window
+PASS audit WORDS (43 exact)
+PASS audit rows/leftover
+PASS audit 480/last/lastclean tokens
+PASS audit column tokens
+PASS audit verdict token WORDTABFWD-ROWS-NAMED
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-wordtabfwd1
+RESULT PASS checks=20 failed=0 []

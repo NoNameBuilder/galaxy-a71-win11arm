@@ -1,0 +1,23 @@
+PASS  Sec.c sha/size/lines pinned  9977edb13aeb
+PASS  Sec.h sha/size/lines pinned  bf90240a4f57
+PASS  ModuleEntryPoint.S sha/size/lines pinned  1cb5a1305960
+PASS  Sec scope: 7 files, 7 hit lines, 3 hit files, 8 occ  7/7/3/8 {'Sec/AArch64/ModuleEntryPoint.S': [18, 59, 61, 63], 'Sec/Sec.c': [139, 159], 'Sec/Sec.h': [13]}
+PASS  Sec scope per-file lines (Mod 18/59/61/63, Sec.c 139/159, Sec.h 13)  {'Sec/AArch64/ModuleEntryPoint.S': [18, 59, 61, 63], 'Sec/Sec.c': [139, 159], 'Sec/Sec.h': [13]}
+PASS  Include scope: 25 files, 0 hits  25/0/0/0
+PASS  def signature :158-162 exact  VOID | SecEntry ( |   IN UINT64  EntryArg |   ) | {
+PASS  FULL head :158-184 verbatim (27 lines to EOF)
+PASS  span 158-184 = 27 lines <=40 cap
+PASS  first-calls :164/:167/:170/:173/:174/:180 exact (<=6)
+PASS  SECFB1 tokens x0 in SecEntry span; SecMain :100/:104/:110 order
+PASS  prototype Sec.h :12-15 exact  VOID | SecEntry ( |   IN UINT64  EntryArg |   );
+PASS  SecMain in Sec.c x2 lines/occ (:93 def, :183 call)  [(93, 'SecMain ('), (183, '  SecMain (EntryArg);')]
+PASS  ASM :63 ldr / :64 mov x0,x19 / :70 blr x1
+PASS  SECENTRYLD1-AUDIT.md tokens
+PASS  SECFB1-AUDIT.md tokens
+PASS  MAINSP1-AUDIT.md tokens
+PASS  SECDEF1 verdict token in audit
+SEED flipped :159 token in /home/signalss/galaxy-a71-win11arm/tmp/phase-secdef1/seed-Sec.c (scratch only)
+FAIL  seed :159 pinned SecEntry ( (seed copy must FAIL)  SecEntr9 (
+PASS  production Sec.c untouched by seed
+PASS  tree sha256 stable after run
+RESULT FAIL (1): ['seed :159 pinned SecEntry ( (seed copy must FAIL)']

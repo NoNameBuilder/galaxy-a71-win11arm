@@ -1,0 +1,81 @@
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS opens/xmls exact [213822, 228737, 234218, 239219, 244143, 249037] / [211892, 224460, 230033, 235034, 239958, 244854]
+PASS window bounds 233218..234218 len1000 (233218, 234218, 1000)
+PASS window profile print1000 zero0 lf0 (1000, 0, 0)
+PASS window 1 run exact meta/first120/last120 <=40 [(233218, 1000, 'nteger">0x27</DSITimingCLKZeroValue> <DSITimingCLKPrepareValue units="integer">0x0A</DSITimingCLKPrepareValue> <DSITimingCLKTrailValue units="integer">0x0A</DSITimingCLKTrailValue> <DSITimingHSExitValue units="integer">0x27</DSITimingHSExitValue> <DSITimingHSZeroValue units="integer">0x25</DSITimingHSZeroValue> <DSITimingHSPrepareValue units="integer">0x0A</DSITimingHSPrepareValue> <DSITimingHSTrailValue units="integer">0x0B</DSITimingHSTrailValue> <DSITimingHSRequestValue units="integer">0x07 </DSITimingHSRequestValue> <DSITimingTASureValue units="integer">0x00 </DSITimingTASureValue> <DSITimingTAGoValue units="integer">0x02</DSITimingTAGoValue> <DSITimingTAGetValue units="integer">0x04</DSITimingTAGetValue> <DSITimingCLKPreOverride units="Bool">True</DSITimingCLKPreOverride> <DSITimingCLKPostOverride units="Bool">True</DSITimingCLKPostOverride> <DSITimingCLKPreValue units="integer">0x3B</DSITimingCLKPreValue> <DSITimingCLKPostValue units="integer">0x0F</DSITimingCLKPostValue></Group>')]
+PASS window run strings quoted in audit
+PASS in-window AMB667UM06 x0 0
+PASS in-window PanelName x0 0
+PASS in-window HorizontalActive x0 0
+PASS in-window VerticalActive x0 0
+PASS in-window 1080 x0 0
+PASS in-window 2400 x0 0
+PASS in-window <?xml x0 0
+PASS in-window <DSIInitSequence> x0 0
+PASS in-window </Group> @234210 + seg ends </Group> 234210
+PASS window tag names DSITiming*/Group only ['DSITimingCLKPostOverride', 'DSITimingCLKPostValue', 'DSITimingCLKPreOverride', 'DSITimingCLKPreValue', 'DSITimingCLKPrepareValue', 'DSITimingCLKTrailValue', 'DSITimingCLKZeroValue', 'DSITimingHSExitValue', 'DSITimingHSPrepareValue', 'DSITimingHSRequestValue', 'DSITimingHSTrailValue', 'DSITimingHSZeroValue', 'DSITimingTAGetValue', 'DSITimingTAGoValue', 'DSITimingTASureValue', 'Group']
+PASS hdr3 runs 4 exact (230033/2341,232375/4,232380/24,232405/1813) [(230033, 2341), (232375, 4), (232380, 24), (232405, 1813)]
+PASS window = hdr3 run#4 last1000 (run4+813..open3)
+PASS block start <?xml @230033 + PanelName tag230071 val230082 ([38], [49])
+PASS hdr3 name is AMB667UM06
+PASS hdr3 1080/2400 offsets exact ([230157, 230256], [230162, 230711, 232233, 232278])
+PASS hdr3 HAct val230256 VAct val230711 (230256, 230711)
+PASS window start mid-word nteger (cut inside run#4) nteger">0x27
+PASS pre-block segment prev-body tail: first run @228802 TLMMGPIODefaultHigh [(228802, 163, "<TLMMGPIODefaultHigh units='hex list'>5B</TLMMGPIODefaultHigh><Group id='Backlight Configuration'> <BacklightType units='MDP_Panel_BacklightType'>3</BacklightType>")]
+PASS pre-block </Group> @229064 + last code run @230007 dlen (229064, b'dlen (%d), data_idx (%d)')
+PASS sym window bounds 238219..239219 len1000 print1000 zero0 lf0 (238219, 239219)
+PASS sym 1 run exact meta/first120/last120 <=10 [(238219, 1000, 'nteger">0x27</DSITimingCLKZeroValue> <DSITimingCLKPrepareValue units="integer">0x0A</DSITimingCLKPrepareValue> <DSITimingCLKTrailValue units="integer">0x0A</DSITimingCLKTrailValue> <DSITimingHSExitValue units="integer">0x27</DSITimingHSExitValue> <DSITimingHSZeroValue units="integer">0x25</DSITimingHSZeroValue> <DSITimingHSPrepareValue units="integer">0x0A</DSITimingHSPrepareValue> <DSITimingHSTrailValue units="integer">0x0B</DSITimingHSTrailValue> <DSITimingHSRequestValue units="integer">0x07 </DSITimingHSRequestValue> <DSITimingTASureValue units="integer">0x00 </DSITimingTASureValue> <DSITimingTAGoValue units="integer">0x02</DSITimingTAGoValue> <DSITimingTAGetValue units="integer">0x04</DSITimingTAGetValue> <DSITimingCLKPreOverride units="Bool">True</DSITimingCLKPreOverride> <DSITimingCLKPostOverride units="Bool">True</DSITimingCLKPostOverride> <DSITimingCLKPreValue units="integer">0x3B</DSITimingCLKPreValue> <DSITimingCLKPostValue units="integer">0x10</DSITimingCLKPostValue></Group>')]
+PASS sym run strings quoted in audit
+PASS sym in-window AMS667UK01 x0 0
+PASS sym in-window 1080 x0 0
+PASS sym in-window 2400 x0 0
+PASS sym in-window HorizontalActive x0 0
+PASS sym in-window PanelName x0 0
+PASS sym </Group> @239211 + ends </Group> 239211
+PASS windows diff exactly rel966,967 abs234184,234185 bytes 0Fvs10 ([966, 967], b'0F', b'10')
+PASS hdr4 mirror: xml235034 name235083 HActVal235257 VActVal235712 ([235083], 235257, 235712)
+PASS both windows end exactly at opens (</Group>|<DSIInitSequence>)
+PASS audit token PREOPEN3-A71HDR-NAMED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token PREOPEN3_OPEN3=234218
+PASS audit token PREOPEN3_WIN_START=233218
+PASS audit token PREOPEN3_WIN_END=234218
+PASS audit token PREOPEN3_WIN_LEN=1000
+PASS audit token PREOPEN3_RUNS=1
+PASS audit token PREOPEN3_RUN_AT=233218
+PASS audit token PREOPEN3_RUN_LEN=1000
+PASS audit token PREOPEN3_PRINT=1000
+PASS audit token PREOPEN3_ZERO=0
+PASS audit token PREOPEN3_LF=0
+PASS audit token PREOPEN3_INWIN_AMB667UM06=0
+PASS audit token PREOPEN3_INWIN_PANELNAME=0
+PASS audit token PREOPEN3_INWIN_HACT=0
+PASS audit token PREOPEN3_INWIN_VACT=0
+PASS audit token PREOPEN3_INWIN_1080=0
+PASS audit token PREOPEN3_INWIN_2400=0
+PASS audit token PREOPEN3_BLOCK_START=230033
+PASS audit token PREOPEN3_HDR3_PANELNAME_TAG=230071
+PASS audit token PREOPEN3_HDR3_PANELNAME_AT=230082
+PASS audit token PREOPEN3_GROUP_CLOSE_AT=234210
+PASS audit token PREOPEN3_HDR3_1080_AT=230157,230256
+PASS audit token PREOPEN3_HDR3_2400_AT=230162,230711,232233,232278
+PASS audit token PREOPEN3_HDR3_HACT_VAL=230256
+PASS audit token PREOPEN3_HDR3_VACT_VAL=230711
+PASS audit token PREOPEN3_SYM_WIN_START=238219
+PASS audit token PREOPEN3_SYM_WIN_END=239219
+PASS audit token PREOPEN3_SYM_RUNS=1
+PASS audit token PREOPEN3_SYM_RUN_AT=238219
+PASS audit token PREOPEN3_SYM_GROUP_CLOSE_AT=239211
+PASS audit token PREOPEN3_SYM_INWIN_AMS667UK01=0
+PASS audit token PREOPEN3_SYM_INWIN_1080=0
+PASS audit token PREOPEN3_SYM_INWIN_2400=0
+PASS audit token PREOPEN3_SYM_INWIN_HACT=0
+PASS audit token PREOPEN3_SYM_HDR4_XML=235034
+PASS audit token PREOPEN3_SYM_PANELNAME_AT=235083
+PASS audit token PREOPEN3_SYM_HACT_VAL=235257
+PASS audit token PREOPEN3_SYM_VACT_VAL=235712
+PASS audit token PREOPEN3_WIN_DIFF_AT=234184,234185
+PASS audit token PREOPEN3_WIN_DIFF_BYTES=0Fvs10
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-preopen3
+RESULT PASS checks=80 failed=0 []

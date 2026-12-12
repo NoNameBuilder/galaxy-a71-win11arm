@@ -1,0 +1,27 @@
+PASS DXKM size=2875504 sha256 MATCH 02b3e5ab...
+PASS census \SystemRoot A x1 @0x13da30 U x5 offsets exact
+PASS census \\SystemRoot A x0 U x0 (decoded paths are single-backslash)
+PASS hit 0x142fd0 live UTF-16LE run start=hit end=0x14301a len=37 (<=120) string exact
+PASS hit 0x142fd0 extension census in decoded string exact {'.bin': 0, '.mbn': 0, '.dat': 1, '.ini': 0, '.sys': 0} suffix=['.dat']
+PASS hit 0x142fd0 decoded string has no %s/%S format specifier
+PASS hit 0x143030 live UTF-16LE run start=hit end=0x14307a len=37 (<=120) string exact
+PASS hit 0x143030 extension census in decoded string exact {'.bin': 0, '.mbn': 0, '.dat': 1, '.ini': 0, '.sys': 0} suffix=['.dat']
+PASS hit 0x143030 decoded string has no %s/%S format specifier
+PASS hit 0x18a7c0 live UTF-16LE run start=hit end=0x18a818 len=44 (<=120) string exact
+PASS hit 0x18a7c0 extension census in decoded string exact {'.bin': 0, '.mbn': 0, '.dat': 0, '.ini': 0, '.sys': 1} suffix=['.sys']
+PASS hit 0x18a7c0 decoded string has no %s/%S format specifier
+PASS hit 0x18b270 live UTF-16LE run start=hit end=0x18b2c8 len=44 (<=120) string exact
+PASS hit 0x18b270 extension census in decoded string exact {'.bin': 0, '.mbn': 0, '.dat': 0, '.ini': 0, '.sys': 1} suffix=['.sys']
+PASS hit 0x18b270 decoded string has no %s/%S format specifier
+PASS hit 0x18b330 live UTF-16LE run start=hit end=0x18b38a len=45 (<=120) string exact
+PASS hit 0x18b330 extension census in decoded string exact {'.bin': 0, '.mbn': 0, '.dat': 0, '.ini': 0, '.sys': 1} suffix=['.sys']
+PASS hit 0x18b330 decoded string has no %s/%S format specifier
+PASS merged windows dedupe exact x3 [('0x142f50', '0x1430b0'), ('0x18a740', '0x18a840'), ('0x18b1f0', '0x18b3b0')]
+PASS merged windows runs exact x17 (<=30, all U, ASCII x0)
+PASS merged-window runs all UTF-16LE (ASCII x0)
+PASS per merged-window run counts exact [5, 6, 6] (x5+x6+x6=17)
+PASS edge full run 'SystemMemoryCommitLimit' U @0x142f30..0x142f5e (in-window @0x142f50)
+PASS edge full run '%ServiceName%;Qualcomm Display Proxy' U @0x18a710..0x18a758 (in-window @0x18a740)
+PASS edge full run 'paneldriver' U @0x18b3a8..0x18b3be (in-window @0x18b3a8)
+PASS GPU19SYSROOTU1-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

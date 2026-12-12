@@ -1,0 +1,2 @@
+live OK: sys 2604808 sha MATCH; .bin ascii x12 utf16 x1; 13 distinct names exact; wifi18 matched x1 bdwlan30.bin NOT-ON-DISK, unmatched x12; reverse patterns exact
+FAIL: audit token missing: 'WLANSYSBIN-NAMES-NAMED'

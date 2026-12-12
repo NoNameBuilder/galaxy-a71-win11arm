@@ -1,0 +1,37 @@
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS PanelDescription hits 12 exact [211971, 212015, 224532, 224600, 230105, 230175, 235106, 235176, 240030, 240100, 244926, 244996]
+PASS 6 open + 6 close tags [211970, 224531, 230104, 235105, 240029, 244925] / [212013, 224598, 230173, 235174, 240098, 244994]
+PASS <?xml x6 + opens exact [211892, 224460, 230033, 235034, 239958, 244854] / [213822, 228737, 234218, 239219, 244143, 249037]
+PASS nearest-<?xml owners 0,0,1,1,2,2,3,3,4,4,5,5 [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5]
+PASS all hits inside headers
+PASS per-body values verbatim (6 pairs) ['DSI Model (640x480 24bpp)', 'LSI Single DSI Vidoe Mode Panel (1080x1920 24bpp)', 'LSI Single DSI Command Mode Panel (1080x2400 24bpp)', 'LSI Single DSI Command Mode Panel (1080x2400 24bpp)', 'LSI Single DSI Command Mode Panel (1080x2400 24bpp)', 'LSI Single DSI Command Mode Panel (1080x2400 24bpp)']
+PASS PanelName owners ['VirtioDSI', 'AMS622MR01', 'AMB667UM06', 'AMS667UK01', 'AMS646UJ01', 'AMS670TA01']
+PASS 12 +-48B contexts exact 12
+PASS all 12 contexts quoted in audit
+PASS 1080x2400 hits 4 exact [230157, 235158, 240082, 244978]
+PASS offset overlap 0 set()
+PASS 1080x2400 @230157 value-nested body3
+PASS 1080x2400 @235158 value-nested body4
+PASS 1080x2400 @240082 value-nested body5
+PASS 1080x2400 @244978 value-nested body6
+PASS nested bodies 2,3,4,5 (0-based) arithmetic 4+8=12 [2, 3, 4, 5]
+PASS 235158 in body4 value (TEXT1080_1)
+PASS audit token PANELDESC-LINES-NAMED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b0730084
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token PANELDESC_HITS=12
+PASS audit token PANELDESC_OPEN=6
+PASS audit token PANELDESC_CLOSE=6
+PASS audit token PANELDESC_AT=211971,212015,224532,224600
+PASS audit token PANELDESC_XML=211892,224460,230033,23503
+PASS audit token PANELDESC_OPEN_TAG_AT=211970,224531,2301
+PASS audit token RES1080X2400_HITS=4
+PASS audit token RES1080X2400_AT=230157,235158,240082,244
+PASS audit token DSI Model (640x480 24bpp)
+PASS audit token LSI Single DSI Vidoe Mode Panel (1080x19
+PASS audit token LSI Single DSI Command Mode Panel (1080x
+PASS audit token LSI Single DSI Command Mode Panel (1080x
+PASS audit token LSI Single DSI Command Mode Panel (1080x
+PASS audit token LSI Single DSI Command Mode Panel (1080x
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-paneldesc1
+RESULT PASS checks=36 failed=0 []

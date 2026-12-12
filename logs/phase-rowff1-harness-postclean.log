@@ -1,0 +1,37 @@
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS opens/closes/xmls [213822, 228737, 234218, 239219, 244143, 249037]
+PASS body3 bounds+accounting
+PASS post-close499 is not rows
+PASS inner rows 23 full-hex MATCH ROWPARSE1/BODY3ROWS1 rows=23
+PASS first-byte counts {'05': 1, 'FF': 2, '29': 19, 'FE': 1}
+PASS hex bytes sum 94
+PASS row1 full-hex+neighbours off=234235 hex=05 11 00 prev=None next=('FF', 2)
+PASS row2 full-hex+neighbours off=234244 hex=FF 0A prev=('05', 3) next=('29', 4)
+PASS row21 full-hex+neighbours off=234490 hex=FF 6E prev=('29', 4) next=('FE', 4)
+PASS row22 full-hex+neighbours off=234496 hex=FE 00 00 00 prev=('FF', 2) next=('29', 3)
+PASS 29 first3 regs/payload(len-2) [(3, 'F0', 4, 2), (4, '35', 3, 1), (5, 'F0', 4, 2)]
+PASS 29 first3 long(len>=4) regs/payload(len-2) [(3, 'F0', 4, 2), (5, 'F0', 4, 2), (6, '2A', 6, 4)]
+PASS audit token ROWFF-ROWS-NAMED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token ROWFF_BODY3_OPEN=234218
+PASS audit token ROWFF_BODY3_CLOSE=234517
+PASS audit token ROWFF_BODY3_INNER=282
+PASS audit token ROWFF_BODY3_ROWS=23
+PASS audit token ROWFF_FIRST_29=19
+PASS audit token ROWFF_FIRST_FF=2
+PASS audit token ROWFF_FIRST_05=1
+PASS audit token ROWFF_FIRST_FE=1
+PASS audit token ROWFF_R1=05 11 00
+PASS audit token ROWFF_R2=FF 0A
+PASS audit token ROWFF_R21=FF 6E
+PASS audit token ROWFF_R22=FE 00 00 00
+PASS audit token ROWFF_29_FIRST3_ROWS=3,4,5
+PASS audit token ROWFF_29_FIRST3_REGS=F0,35,F0
+PASS audit token ROWFF_29_FIRST3_PAYLOAD=2,1,2
+PASS audit token ROWFF_29_LONG3_ROWS=3,5,6
+PASS audit token ROWFF_29_LONG3_REGS=F0,F0,2A
+PASS audit token ROWFF_29_LONG3_PAYLOAD=2,2,4
+PASS audit token 17+282+18+499+4185=5001
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-rowff1
+RESULT PASS checks=36 failed=0 []

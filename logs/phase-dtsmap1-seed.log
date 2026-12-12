@@ -1,0 +1,40 @@
+PASS checker sha256
+PASS checker size 63925
+PASS line716 def default_dts
+PASS line717 qcom base verbatim
+PASS line718 sm7150.dtsi
+PASS line718 sm7150-samsung-a71.dts
+PASS line718 sm7150-samsung-a715f.dts
+PASS line719 overlay verbatim
+PASS line720 exists() filter, no glob
+PASS expected count == 4
+PASS mapped count == 3 (3/4)
+PASS linux-mainline absent
+PASS size 96217 /home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/sm7150.dtsi
+PASS size 59218 /home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a71.dts
+PASS absent /home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a715f.dts
+PASS size 454763 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-a71-eur-overlay-r07.dts
+PASS absent /home/signalss/a71-mainline/linux-mainline/arch/arm64/boot/dts/qcom/sm7150.dtsi
+PASS absent /home/signalss/a71-mainline/linux-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a71.dts
+PASS absent /home/signalss/a71-mainline/linux-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a715f.dts
+PASS audit expected /home/signalss/a71-mainline/linux-mainline/arch/arm64/boot/dts/qcom/sm7150.dtsi
+PASS audit expected /home/signalss/a71-mainline/linux-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a71.dts
+PASS audit expected /home/signalss/a71-mainline/linux-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a715f.dts
+PASS audit expected /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-a71-eur-overlay-r07.dts
+FAIL audit token 'DTSMAP-MAP-NAMED'
+PASS audit token 'MISSING'
+PASS audit token '3/4'
+PASS audit token 'checker-input-complete-after-rename-spec: **N**'
+PASS audit token '/home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/sm7150.dtsi'
+PASS audit token '/home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a71.dts'
+PASS audit token '/home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-a71-eur-overlay-r07.dts'
+PASS audit token '96217'
+PASS audit token '59218'
+PASS audit token '454763'
+PASS audit token 'linux-mainline/'
+PASS audit token 'linux-android/'
+PASS audit token 'sm7150 mainline-root, checker-name'
+PASS audit token 'overlay a71 family, checker-selected'
+PASS audit token '`sm7150-samsung-a715f.dts` absent'
+seed scratch removed: True
+SEED FAIL

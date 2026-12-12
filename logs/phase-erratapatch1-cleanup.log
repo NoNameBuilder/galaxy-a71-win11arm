@@ -1,0 +1,4 @@
+SCRATCH ABSENT tmp/phase-erratapatch1 (pre-postclean)
+harness-postclean rc=0
+seed-postclean rc=1
+SCRATCH ABSENT tmp/phase-erratapatch1 (final)

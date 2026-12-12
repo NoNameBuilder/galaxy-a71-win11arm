@@ -1,0 +1,2 @@
+scratch tmp/phase-rfsprot1 absent=True
+cleanup rc=0

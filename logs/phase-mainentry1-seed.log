@@ -1,0 +1,40 @@
+seed copy -> /home/signalss/galaxy-a71-win11arm/tmp/phase-mainentry1/seed-ModuleEntryPoint.S (MainEntryPoint->MainEntryPoins flip)
+PASS size 1885
+PASS lines 73
+FAIL sha256 spot :: 10849769553b7556021dcb1afb8e26b4a1b0dfc6d15878ad7b2857c9130cf8a3
+PASS hash stable in-run
+FAIL segment :42 verbatim :: 'ASM_PFX (MainEntryPoins):'
+PASS segment :43 verbatim
+PASS segment :44 verbatim
+PASS segment :45 verbatim
+PASS segment :46 verbatim
+PASS segment :47 verbatim
+PASS segment :48 verbatim
+PASS segment :49 verbatim
+PASS segment :50 verbatim
+PASS token 'sp' x0 in :42-:50
+PASS token 'mrs' x0 in :42-:50
+PASS token 'msr' x0 in :42-:50
+PASS token 'bl' x0 in :42-:50
+PASS token 'b' x0 in :42-:50
+PASS token 'mov' x0 in :42-:50
+PASS setup-class lines exact
+PASS :50 verbatim
+PASS :50 comment-class (not label/instruction)
+PASS :51 fallthrough instruction verbatim
+FAIL :38 +-2 context exact :: [(36, '  EL1_OR_EL2 (x0)'), (37, '1:bl    ASM_PFX (SetupExceptionLevel1)'), (38, '  b     ASM_PFX (MainEntryPoins)'), (39, '2:bl    ASM_PFX (SetupExceptionLevel2)'), (40, '  b     ASM_PFX (MainEntryPoins)')]
+FAIL :40 +-2 context exact :: [(38, '  b     ASM_PFX (MainEntryPoins)'), (39, '2:bl    ASM_PFX (SetupExceptionLevel2)'), (40, '  b     ASM_PFX (MainEntryPoins)'), (41, ''), (42, 'ASM_PFX (MainEntryPoins):')]
+PASS SECENTRYLD1-AUDIT.md quotes '1cb5a13059605947d4b8998279d054a68d788824407f2a19f6a8178509139e39'
+PASS SECENTRYLD1-AUDIT.md quotes 'ASM_PFX (MainEntryPoint):'
+PASS SECENTRYLD1-AUDIT.md quotes 'mov   sp, x2'
+PASS SECENTRYLD1-AUDIT.md quotes 'SECENTRYLD-SEGMENT-NAMED'
+PASS MODENTRY1-AUDIT.md quotes 'bl    ASM_PFX (SetupExceptionLevel1)'
+PASS MODENTRY1-AUDIT.md quotes 'b     ASM_PFX (MainEntryPoint)'
+PASS MODENTRY1-AUDIT.md quotes 'MODENTRY-ORDER-NAMED'
+PASS verdict token in audit
+PASS audit quotes 'ASM_PFX (MainEntryPoint):'
+PASS audit quotes '  // Set Stack Pointer'
+PASS audit quotes '  mov   sp, x2'
+PASS audit quotes '  add   x2, x0, x1'
+PASS audit quotes '1cb5a13059605947d4b8998279d054a68d788824407f2a19f6a8178509139e39'
+RESULT FAIL fails=4 target=/home/signalss/galaxy-a71-win11arm/tmp/phase-mainentry1/seed-ModuleEntryPoint.S

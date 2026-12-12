@@ -1,0 +1,22 @@
+PASS binary size+sha MATCH size=323584 sha=d4c6d9b0..c1dde6
+PASS gap total >=6: 66 (no drift vs BINGAP1) total=66
+PASS BINGAP1 listed-30 set parsed live == EXP == live first30 offsets listed=30
+PASS remainder set-diff exact 36 (offset+verbatim+class) remainder=36
+PASS kn5 threshold-class: =(knN@220435 len5 present>=4 absent>=6, sole extra ge4=67 extra=[(220435, b'=(knN')]
+PASS class totals recompute xml/panel/dsi/code-string/other exact, no drift {'code-string': 26, 'other': 11, 'panel': 3, 'dsi': 26, 'xml': 0}
+PASS remainder class breakdown exact (xml0 panel2 dsi18 code7 other9) {'code-string': 7, 'panel': 2, 'dsi': 18, 'other': 9, 'xml': 0}
+PASS panel x3 exact (offset+verbatim) panel=[214980, 215761, 216161]
+PASS panel windows +-64 overlap exact per-anchor, quoted total 12 <=15 total=12 {214980: [214928, 214980, 215032], 215761: [215663, 215716, 215761, 215833, 215891], 216161: [216096, 216161, 216216, 216231]}
+PASS audit remainder table: 36 rows == live remainder (offset+verbatim+class) rows=36
+PASS audit panel table: 3 rows == live panel verbatim rows=3
+PASS audit window table: quoted rows == live windows, total<=15 rows=12
+PASS audit quotes kn5 verbatim
+PASS audit binary/gap tokens
+PASS audit runs/kn5 tokens (live counts)
+PASS audit class tokens
+PASS audit remainder class tokens
+PASS audit panel/window tokens
+PASS derived verdict BINGAPREST-REMAINDER-NAMED
+PASS audit verdict token BINGAPREST-REMAINDER-NAMED
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-bingaprest1
+RESULT PASS checks=21 failed=0 []

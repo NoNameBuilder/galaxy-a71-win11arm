@@ -1,0 +1,5 @@
+CLEANUP phase-memmaptail1
+scratch /home/signalss/galaxy-a71-win11arm/tmp/phase-memmaptail1 exists=False absent=True
+removed: seed-MemoryMapLib.c (postcleanup --seed recreation deleted)
+verified_absent=True
+DELIVERABLES MEMMAPTAIL1-AUDIT.md scripts/test-memmaptail1.py logs/phase-memmaptail1-*.log

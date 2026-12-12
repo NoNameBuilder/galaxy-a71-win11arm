@@ -1,0 +1,20 @@
+PASS binary size+sha MATCH size=323584 sha=d4c6d9b0..c1dde6
+PASS 480 single @0x36c68 0x36c68
+PASS backward dump [0x36a68,0x36c68) 128 exact start=0x36a68 end=0x36c68 last=12@0x36c64
+PASS HEX-token formatting >5000 (actuals) w74=0xfffffd00 w52=2048
+PASS backward walk clean through k=19 (800@0x36c20,6@0x36c1c) k18=(18, 224288, 800, 'P', False) k19=(19, 224284, 6, 'S', False)
+PASS break: 2 consecutive adjacency failures (actuals) fail1=(20, 224280, 0, 'S', True) fail2=(21, 224276, 18, 'S', True)
+PASS positional-parity alternative first 2-consec mismatch (residual) ((44, 224184, 127, False), (45, 224180, 4294967168, False))
+PASS extent rows fwd (800,6)..(1520,12)|(480,3) (actuals) 800,6|896,6|1280,6|1376,12|288,3|992,3|1040,3|1472,3|1520,12|480,3
+PASS 480-row indices: fwd=9 back-incl=0 npre=9 fwd_idx=9
+PASS derived verdict WORDTAB480-EXTENT-NAMED
+PASS audit BIN_SIZE/BIN_SHA
+PASS audit back window
+PASS audit WORDS_BWD (HEX>5000)
+PASS audit break tokens
+PASS audit extent tokens
+PASS audit rows tokens
+PASS audit row-index tokens
+PASS audit verdict token WORDTAB480-EXTENT-NAMED
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-wordtab480
+RESULT PASS checks=19 failed=0 []

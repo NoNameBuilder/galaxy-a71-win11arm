@@ -172,10 +172,17 @@ def main():
         rc, out = run_tool(["--iso", str(synth_iso), "--out", str(out_b)])
         print(out.rstrip())
         order, parts, min_bytes = parse_plan(out)
-        check("b-dry-run-plan-rc0-no-out", rc == 0 and order == ["ESP", "Windows", "pe", "userdata"]
-              and parts["pe"]["bytes"] == 838825984 and "838825984" in out
+        # Default total is 32 GiB, so userdata bytes in plan are the huge
+        # remainder; the minimum-size userdata (incl future pe) is derived
+        # from min_bytes: min_sectors - (34 + ESP + Windows + 34 tail).
+        min_ud_sectors = (min_bytes // 512 - 68 - parts["ESP"]["sectors"]
+                          - parts["Windows"]["sectors"]) if min_bytes and parts else None
+        check("b-dry-run-plan-rc0-no-out", rc == 0 and order == ["ESP", "Windows", "userdata"]
+              and min_ud_sectors == 1640380 and "838825984" in out
+              and "includes future pe 1638332" in out
+              and "deploy-winpe-pe.py" in out and "created later" in out
               and "DRY-RUN" in out and "Traceback" not in out and not out_b.exists(),
-              f"rc={rc} order={order} min_bytes={min_bytes}")
+              f"rc={rc} order={order} min_bytes={min_bytes} min_ud={min_ud_sectors}")
         check("b-plan-layout-math", parts.get("ESP", {}).get("bytes") == 536870912
               and parts.get("Windows", {}).get("sectors") == (ISO_BYTES + 511) // 512
               and min_bytes is not None and min_bytes % 512 == 0, f"parts={parts}")
@@ -196,8 +203,10 @@ def main():
         sizes_ok = all((l - f + 1) * 512 == parts_c[n]["bytes"] for n, f, l in got) if got else False
         marker_ok = False
         if out_c.exists() and got:
+            # SEAMFIX1/PRODPAYLOAD1: placeholder marker lives at ESP start;
+            # Windows slice start holds raw ISO bytes (payload copy).
             with open(out_c, "rb") as f:
-                f.seek(parts_c["Windows"]["offset"])
+                f.seek(parts_c["ESP"]["offset"])
                 marker_ok = b"IMPLEMENTATION-LIMIT" in f.read(512)
         img_sha = sha256(out_c) if out_c.exists() else ""
         check("c-execute-gpt-reparse-matches-plan", rc == 0 and got == expect and sizes_ok

@@ -1,0 +1,29 @@
+HASH  PlatformSec.c 43525fec015bab2d3f1f29b63f76a2bafbd8841905a34641c2c04c3170523139
+HASH  PlatformRegisters.h fb69529388f7f12d405e708a993571d50a2ae28facfa153433bca7a15f162386
+HASH  mpss.c 3ebd9823ab1275f06c022fb9b8bf24dda23e9b8a56c4f411c27ea12325d88a66
+PASS  SEC EOF ==40 lines (no :41-60)  40
+PASS  SEC :7 PlatformSecLib include / :11 PlatformRegisters.h
+PASS  SEC :13-14 DisableWatchDogTimer() definition
+PASS  SEC :17 EFI_MEMORY_REGION_DESCRIPTOR QTimerRegion  EFI_MEMORY_REGION_DESCRIPTOR QTimerRegion;
+PASS  SEC :19 comment Locate QTIMER  // Locate "QTIMER" Memory Region
+PASS  SEC :20 LocateMemoryRegionByName QTIMER &QTimerRegion  Status = LocateMemoryRegionByName ("QTIMER", &QTimerRegion);
+PASS  SEC QTIMER occ==2 (:19+:20 only)
+PASS  SEC :30-33 PlatformInitialize calls DisableWatchDogTimer()
+PASS  SEC :26 MmioWrite32 QTimerRegion.Address+APSS_WDT offsets 0x0  MmioWrite32 (QTimerRegion.Address + APSS_WDT_OFFSET + APSS_WDT_ENABLE_OFFSET, 0x0);
+PASS  SEC :27 func end / span :13-27
+PASS  SEC no frame/syscnt/CNT tokens (no frame-class names)
+PASS  SEC no bare 0x17C00000 literal (base via descriptor .Address only)
+PASS  SECREG :7 APSS_WDT_OFFSET 0x10000  #define APSS_WDT_OFFSET                  0x10000
+PASS  SECREG :12 APSS_WDT_ENABLE_OFFSET 0x8  #define APSS_WDT_ENABLE_OFFSET           0x8
+PASS  arith QTIMER base+0x10000+0x8 == 0x17c10008 (idx85 WDT+8)
+PASS  MPSS :670 apcs bare literal 0x17c00000+0x1000  static struct block apcs = { "apcs", 0x17c00000, 0x1000 };
+PASS  MPSS :675-676 doorbell_ring defn
+PASS  MPSS :680 wr(apcs.base + 0xc, 1u<<...)  wr(apcs.base + 0xc, 1u << (signal == IPCC_GLINK ? 12 : 14));
+PASS  MPSS no QTIMER/QTimerRegion token (bare literal, apcs class)
+PASS  QTNEIGH idx83 APSS_GIC500_GICR / idx84 QTIMER / idx85 APSS_WDT_TMR1 rows
+PASS  QTNEIGH fields (2, 1, 0x400, 11, 6) / idx84 0x17c00000
+HASH-AFTER  PlatformSec.c 43525fec015bab2d3f1f29b63f76a2bafbd8841905a34641c2c04c3170523139
+HASH-AFTER  PlatformRegisters.h fb69529388f7f12d405e708a993571d50a2ae28facfa153433bca7a15f162386
+HASH-AFTER  mpss.c 3ebd9823ab1275f06c022fb9b8bf24dda23e9b8a56c4f411c27ea12325d88a66
+PASS  hash spot stable in-run (read-only trees)
+RESULT PASS fails=0 seed=False

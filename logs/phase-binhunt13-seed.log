@@ -1,0 +1,2 @@
+live OK: scopes 6+4+2+4=16 files; 12 literal names ZERO x0 each (bdwlctl/codeswap/otp*/utf*/qca61x4/fakeBoardData/qwlan30/bdwlan30); stem otp x0 wlfw x0; bdwlan.bin 26328 context
+FAIL: audit token missing: 'BINHUNT13-RESULTS-NAMED'

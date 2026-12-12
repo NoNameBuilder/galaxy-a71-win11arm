@@ -1,0 +1,151 @@
+desc_count_pristine=71
+MemoryMapLib pristine sha=3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99
+el3 git_apply_check_rc=0
+-- windows-acpi patch=patches/a71pkg-windows-acpi.patch size=3205 sha=ce60346abdc8709cf97e85901acb4e33d088b0cea3d5a58f5da63100e79949e2 fuzzmode=0
+   dry_fuzz0_rc=0 checking file Platforms/Samsung/a71Pkg/a71.dsc
+checking file Platforms/Samsung/a71Pkg/a71.fdf
+checking file Silicium-ACPI/Platforms/Samsung/a71/AcpiTables.inf 
+   apply_fuzz0_rc=0 patching file Platforms/Samsung/a71Pkg/a71.dsc
+patching file Platforms/Samsung/a71Pkg/a71.fdf
+patching file Silicium-ACPI/Platforms/Samsung/a71/AcpiTables.inf 
+windows-acpi APPLIES
+-- mu-sister-sync patch=patches/a71pkg-mu-sister-sync.patch size=2070 sha=c128c0c7cbf8b3bc166d27769d16072257f52c65d46c95a944e718b1e4719088 fuzzmode=0
+   dry_fuzz0_rc=0 checking file Platforms/Samsung/a71Pkg/a71.dsc 
+   apply_fuzz0_rc=0 patching file Platforms/Samsung/a71Pkg/a71.dsc 
+mu-sister-sync APPLIES
+-- fv-trim-fix patch=patches/a71pkg-fv-trim-fix.patch size=1879 sha=700a42e7a4687d3f9927d5ab56055f4055562c46ea5a437799514a67e2466655 fuzzmode=0
+   dry_fuzz0_rc=0 checking file Platforms/Samsung/a71Pkg/Include/DXE.inc
+checking file Platforms/Samsung/a71Pkg/Include/APRIORI.inc 
+   apply_fuzz0_rc=0 patching file Platforms/Samsung/a71Pkg/Include/DXE.inc
+patching file Platforms/Samsung/a71Pkg/Include/APRIORI.inc 
+fv-trim-fix APPLIES
+-- moorea-fixed-acpi patch=patches/a71pkg-moorea-fixed-acpi.patch size=377 sha=25ba56211301223f7bff7a4057539c6db62152d6660b9925c2ca9505678432b9 fuzzmode=0
+   dry_fuzz0_rc=0 checking file Silicium-ACPI/Platforms/Samsung/a71/AcpiTables.inf 
+   apply_fuzz0_rc=0 patching file Silicium-ACPI/Platforms/Samsung/a71/AcpiTables.inf 
+moorea-fixed-acpi APPLIES
+-- memmap-msa patch=patches/a71pkg-memmap-msa.patch size=1523 sha=2e08f24a0113d4b3f183e98ace2e413960dcd1137bde4e82b3f0432e1e9016ef fuzzmode=0
+   dry_fuzz0_rc=0 checking file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c 
+   apply_fuzz0_rc=0 patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c 
+memmap-msa APPLIES
+-- memmap-fwregions patch=patches/a71pkg-memmap-fwregions.patch size=2363 sha=f288505573cb79b05a948d78c46617f43ca21d975e408e97eff9a006e35bb16a fuzzmode=0
+   dry_fuzz0_rc=0 checking file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c 
+   apply_fuzz0_rc=0 patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c 
+memmap-fwregions APPLIES
+-- memmap-reserved patch=patches/a71pkg-memmap-reserved.patch size=1715 sha=8c76122e3894f82930642e41c1e4389038ede05fef61deac47ef8c1381308dfd fuzzmode=0
+   dry_fuzz0_rc=0 checking file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+Hunk #1 succeeded at 57 (offset -6 lines). 
+   apply_fuzz0_rc=0 patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+Hunk #1 succeeded at 57 (offset -6 lines). 
+memmap-reserved APPLIES
+-- memmap-reserved2 patch=patches/a71pkg-memmap-reserved2.patch size=3579 sha=9a560660440c4405f981ab30332422380862f248073d2899990722028f380b67 fuzzmode=0
+   dry_fuzz0_rc=0 checking file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c 
+   apply_fuzz0_rc=0 patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c 
+memmap-reserved2 APPLIES
+-- D1 patch=patches/sec-heap-lookup-fix.patch size=1777 sha=daa822eb96f2035963734a04c401fb6e7537928941bbb0278b25f6ac79a574df fuzzmode=0
+   dry_fuzz0_rc=0 checking file Silicon/Silicium/SiliciumPkg/Sec/Sec.c 
+   apply_fuzz0_rc=0 patching file Silicon/Silicium/SiliciumPkg/Sec/Sec.c 
+D1 APPLIES
+-- D2 patch=patches/silicbug1-d2-framebuffer-zero.patch size=1847 sha=bf5515f73a4c9b2e9d27ae4771ba370a3241f2cced340b3c8573052a5d639792 fuzzmode=0
+   dry_fuzz0_rc=0 checking file Silicon/Silicium/SiliciumPkg/Sec/Sec.c 
+   apply_fuzz0_rc=0 patching file Silicon/Silicium/SiliciumPkg/Sec/Sec.c 
+D2 APPLIES
+-- D3 patch=patches/silicbug1-d3-dram-unique.patch size=4033 sha=8465883d5f22ca386bc55af40efa7d86428fe94241db3b5a264b9696f4c5131f fuzzmode=0
+   dry_fuzz0_rc=0 checking file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c 
+   apply_fuzz0_rc=0 patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c 
+D3 APPLIES
+-- D4 patch=patches/silicbug1-d4-qtimer-skipdebug.patch size=3035 sha=1ee90d79a54f715a461bf2541083c572cfd75ab0c3ed50d23246e78d6a6d0828 fuzzmode=0
+   dry_fuzz0_rc=0 checking file Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c
+checking file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+Hunk #1 succeeded at 150 (offset 49 lines). 
+   apply_fuzz0_rc=0 patching file Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c
+patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+Hunk #1 succeeded at 150 (offset 49 lines). 
+D4 APPLIES
+-- D5 patch=patches/silicbug1-d5-sec-deadloop.patch size=1978 sha=dc3bfb45656599deeda087529878609db252a92ed7baeca671770e0a7c24b055 fuzzmode=0
+   dry_fuzz0_rc=0 checking file Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+Hunk #1 succeeded at 108 (offset 5 lines).
+Hunk #2 succeeded at 123 (offset 5 lines).
+Hunk #3 succeeded at 136 (offset 5 lines).
+Hunk #4 succeeded at 153 (offset 5 lines).
+Hunk #5 succeeded at 161 (offset 5 lines). 
+   apply_fuzz0_rc=0 patching file Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+Hunk #1 succeeded at 108 (offset 5 lines).
+Hunk #2 succeeded at 123 (offset 5 lines).
+Hunk #3 succeeded at 136 (offset 5 lines).
+Hunk #4 succeeded at 153 (offset 5 lines).
+Hunk #5 succeeded at 161 (offset 5 lines). 
+D5 APPLIES
+-- gic-timer-fix patch=patches/a71pkg-gic-timer-fix.patch size=846 sha=e5638f51de18beb7ea3bb36db429c92a1910018b75d7126ef3013b710ffbcf63 fuzzmode=0
+   dry_fuzz0_rc=1 checking file Platforms/Samsung/a71Pkg/a71.dsc
+Hunk #1 FAILED at 63.
+1 out of 1 hunk FAILED 
+gic-timer-fix REJECT-DRY rc=1
+desc_count_pristine=89
+MemoryMapLib pristine sha=4cfa99ff18df455c30c25fcf692d5fb47c93cb8ab5e28d81b30ffa13427b3153
+el3 git_apply_check_rc=0
+RESUME from gic-timer-fix; prior patches already applied in this log (append mode); gic-timer-fix fuzz1 expected after mu-sync (FD9-REPORT:63, FD10-PLAN:105)
+SKIP already-applied windows-acpi (resume from gic-timer-fix)
+SKIP already-applied mu-sister-sync (resume from gic-timer-fix)
+SKIP already-applied fv-trim-fix (resume from gic-timer-fix)
+SKIP already-applied moorea-fixed-acpi (resume from gic-timer-fix)
+SKIP already-applied memmap-msa (resume from gic-timer-fix)
+SKIP already-applied memmap-fwregions (resume from gic-timer-fix)
+SKIP already-applied memmap-reserved (resume from gic-timer-fix)
+SKIP already-applied memmap-reserved2 (resume from gic-timer-fix)
+SKIP already-applied D1 (resume from gic-timer-fix)
+SKIP already-applied D2 (resume from gic-timer-fix)
+SKIP already-applied D3 (resume from gic-timer-fix)
+SKIP already-applied D4 (resume from gic-timer-fix)
+SKIP already-applied D5 (resume from gic-timer-fix)
+-- gic-timer-fix patch=patches/a71pkg-gic-timer-fix.patch size=846 sha=e5638f51de18beb7ea3bb36db429c92a1910018b75d7126ef3013b710ffbcf63 fuzzmode=fallback1
+   dry_fuzz0_rc=1 checking file Platforms/Samsung/a71Pkg/a71.dsc
+Hunk #1 FAILED at 63.
+1 out of 1 hunk FAILED 
+   dry_fuzz1_rc=0 checking file Platforms/Samsung/a71Pkg/a71.dsc
+Hunk #1 succeeded at 62 with fuzz 1 (offset -1 lines).  (pre-existing bad hunk header; FD17 applied fuzz1)
+   apply_fuzz1_rc=0 patching file Platforms/Samsung/a71Pkg/a71.dsc
+Hunk #1 succeeded at 62 with fuzz 1 (offset -1 lines). 
+gic-timer-fix APPLIES
+-- memmap-modem patch=patches/a71pkg-memmap-modem.patch size=1108 sha=b4226ed27318134ddcd1d597660526bcf5c6d68efb505b1baa902c1b44f34fcd fuzzmode=fallback1
+   dry_fuzz0_rc=0 checking file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+Hunk #1 succeeded at 70 (offset 26 lines). 
+   apply_fuzz0_rc=0 patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+Hunk #1 succeeded at 70 (offset 26 lines). 
+memmap-modem APPLIES
+-- memmap-heap-fix patch=patches/memmap-heap-fix.patch size=1282 sha=aefa63a1627be680f698fa01b7ec878b886b55d5fa3b4535e153b56a7d187975 fuzzmode=fallback1
+   dry_fuzz0_rc=0 checking file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+Hunk #1 succeeded at 100 (offset 6 lines). 
+   apply_fuzz0_rc=0 patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+Hunk #1 succeeded at 100 (offset 6 lines). 
+memmap-heap-fix APPLIES
+-- memmap-heap2-fix patch=patches/memmap-heap2-fix.patch size=1445 sha=490c5228162deac24f9289ba11ea617d21ef2dba57f5c84418aa42480510777f fuzzmode=fallback1
+   dry_fuzz0_rc=1 checking file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+Hunk #1 FAILED at 106.
+1 out of 1 hunk FAILED 
+   dry_fuzz1_rc=0 checking file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+Hunk #1 succeeded at 107 with fuzz 1 (offset 1 line).  (pre-existing bad hunk header; FD17 applied fuzz1)
+   apply_fuzz1_rc=0 patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+Hunk #1 succeeded at 107 with fuzz 1 (offset 1 line). 
+memmap-heap2-fix APPLIES
+-- el3-cnt-enable patch=patches/el3-cnt-enable.patch size=809 sha=408a7a2bb00c932bbe7d78d9b2b6eb863d6317cd1fe1836122dea804e07200a2 fuzzmode=fallback1
+   dry_fuzz0_rc=0 checking file Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S 
+   apply_fuzz0_rc=0 patching file Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S 
+el3-cnt-enable APPLIES
+-- xhci-input patch=patches/a71pkg-xhci-input.patch size=5581 sha=4e8377851fad15b5beb689997bf2507141dfff8de13bbcf2a4513b91bb1acbdb fuzzmode=fallback1
+   dry_fuzz0_rc=0 checking file Platforms/Samsung/a71Pkg/Include/DXE.inc
+Hunk #1 succeeded at 98 (offset 2 lines).
+checking file Silicon/Silicium/SiliciumPkg/SiliciumPkg.dsc.inc 
+   apply_fuzz0_rc=0 patching file Platforms/Samsung/a71Pkg/Include/DXE.inc
+Hunk #1 succeeded at 98 (offset 2 lines).
+patching file Silicon/Silicium/SiliciumPkg/SiliciumPkg.dsc.inc 
+xhci-input APPLIES
+-- dwc3-host patch=patches/a71pkg-dwc3-host.patch size=4448 sha=aeda9ee006456ee875fbc4f9579525a5384d14af2b78c119def3bb8514dfb6fb fuzzmode=fallback1
+   dry_fuzz0_rc=0 checking file Platforms/Samsung/a71Pkg/Include/DXE.inc
+Hunk #1 succeeded at 84 (offset 2 lines).
+checking file Platforms/Samsung/a71Pkg/Include/APRIORI.inc 
+   apply_fuzz0_rc=0 patching file Platforms/Samsung/a71Pkg/Include/DXE.inc
+Hunk #1 succeeded at 84 (offset 2 lines).
+patching file Platforms/Samsung/a71Pkg/Include/APRIORI.inc 
+dwc3-host APPLIES
+desc_count_after=89
+rej_files=[]

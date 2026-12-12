@@ -1,0 +1,54 @@
+SCRATCH /home/signalss/galaxy-a71-win11arm/tmp/phase-buglesslane2
+SOURCE-SHA Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c size=9123 sha=3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99
+SOURCE-SHA Silicon/Silicium/SiliciumPkg/Sec/Sec.c size=5158 sha=9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+SOURCE-SHA Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c size=4891 sha=dced274a5e31484b647e643fa255439a9a6f6eb5fc210671233614ed80ef2edb
+SOURCE-SHA acpi/merged9/a71-merged9.dsl size=161533 sha=c7941fae9d382711816e70bd0b2888daca10750466f052c438eee56c7bfe435b
+HAKIOS-MM-SHA /home/signalss/a71/hakios-devices/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c 3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99
+APPLY main/reserved2 rc=0 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+APPLY main/heap-fix rc=1 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 FAILED at 94.
+  | 1 out of 1 hunk FAILED -- saving rejects to file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c.rej
+APPLY main/D1 rc=0 fuzz=0
+  | patching file Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+APPLY main/D2 rc=0 fuzz=0
+  | patching file Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+APPLY main/D3 rc=0 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+APPLY main/D4 rc=0 fuzz=0
+  | patching file Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 succeeded at 127 (offset 26 lines).
+APPLY main/D5 rc=0 fuzz=0
+  | patching file Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+  | Hunk #1 succeeded at 108 (offset 5 lines).
+  | Hunk #2 succeeded at 123 (offset 5 lines).
+  | Hunk #3 succeeded at 136 (offset 5 lines).
+  | Hunk #4 succeeded at 153 (offset 5 lines).
+  | Hunk #5 succeeded at 161 (offset 5 lines).
+APPLY gpu/gpu-v2 rc=0 fuzz=0
+  | patching file acpi/merged9/a71-merged9.dsl
+APPLY heapprobe/reserved2 rc=0 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+APPLY heapprobe/heap-fix-defaultfuzz rc=1 fuzz=default
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 FAILED at 94.
+  | 1 out of 1 hunk FAILED -- saving rejects to file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c.rej
+APPLY depend/D3-before-reserved2 rc=1 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 FAILED at 45.
+  | Hunk #2 FAILED at 66.
+  | 2 out of 2 hunks FAILED -- saving rejects to file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c.rej
+APPLY depend/D1-first rc=0 fuzz=0
+  | patching file Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+APPLY depend/reserved2-after-D1 rc=0 fuzz=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+REJ main=['Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c.rej'] depend=['Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c.rej']
+POST-SHA Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c size=11114 sha=be9fc8a7e1be52d587a0c8d48ef62549f797f2a4a558944f7f1705a823598814
+POST-SHA Silicon/Silicium/SiliciumPkg/Sec/Sec.c size=5469 sha=6c33400b7cc74595b11aadf79353fe12d27950ae2ba8e00c0d14bb7af39ad688
+POST-SHA Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c size=5110 sha=6a225a3feb4cb50e5f6c4ceedbeffdb2b0ee8629fb34e1b047cbce0c3cdd845c
+POST-SHA acpi/merged9/a71-merged9.dsl size=162122 sha=92f0bd22941d82b1e6e20f59ace960b432609541d88c1961c02658ec7298abd4
+SCRATCH-CLEANED present=False
+checks: 8 patch pins+headers, 4 source pins (hakios MM == uefi), main rc table reserved2/heap/D1-D5, gpu separate, heap default-fuzz probe rc1, depend D3-before rc1 + D1-first rc0, rej sets, post shas, D1/D2/D3/D4/D5/gpu markers, audit tokens
+RESULT PASS

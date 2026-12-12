@@ -1,0 +1,11 @@
+scratch_tmp_phase_recfs1_exists=NO
+ls: cannot access 'tmp/phase-recfs1': No such file or directory
+deliverables:
+-rw-r--r-- 1 signalss signalss  2147 Dec 12 18:22 logs/phase-recfs1-census2.log
+-rw-r--r-- 1 signalss signalss 13573 Dec 12 18:22 logs/phase-recfs1-census.log
+-rw-r--r-- 1 signalss signalss   113 Dec 12 18:23 logs/phase-recfs1-cleanup.log
+-rw-r--r-- 1 signalss signalss  2893 Dec 12 18:23 logs/phase-recfs1-harness.log
+-rw-r--r-- 1 signalss signalss  2893 Dec 12 18:23 logs/phase-recfs1-postclean.log
+-rw-r--r-- 1 signalss signalss  1345 Dec 12 18:23 logs/phase-recfs1-seed.log
+-rw-r--r-- 1 signalss signalss  7731 Dec 12 18:23 RECFS1-AUDIT.md
+-rw-r--r-- 1 signalss signalss  8767 Dec 12 18:23 scripts/test-recfs1.py

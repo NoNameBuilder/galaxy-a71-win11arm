@@ -1,0 +1,28 @@
+SCOPE galaxy-a71-win11arm root=/home/signalss/galaxy-a71-win11arm excl=- files=38335 zip=0 tar=0 tar.gz=0 tgz=0 7z=0 lz4=0
+SCOPE a71-mainline root=/home/signalss/a71-mainline excl=- files=183118 zip=0 tar=0 tar.gz=0 tgz=0 7z=0 lz4=25
+SCOPE a71/uefi root=/home/signalss/a71/uefi excl=('Build', '.git') files=19064 zip=0 tar=0 tar.gz=0 tgz=0 7z=0 lz4=0
+SCOPE a71/hakios root=/home/signalss/a71/hakios excl=- files=3713 zip=0 tar=0 tar.gz=0 tgz=0 7z=0 lz4=0
+SCOPE a71/hakios-devices root=/home/signalss/a71/hakios-devices excl=- files=5396 zip=0 tar=0 tar.gz=0 tgz=0 7z=0 lz4=0
+SCOPE a71/artifacts root=/home/signalss/a71/artifacts excl=- files=5 zip=0 tar=1 tar.gz=0 tgz=0 7z=0 lz4=0
+SCOPE a71/UniXNU root=/home/signalss/a71/UniXNU excl=- files=15026 zip=6 tar=2 tar.gz=0 tgz=0 7z=0 lz4=0
+SCOPE a71/UniXNU-sweet root=/home/signalss/a71/UniXNU-sweet excl=- files=90 zip=0 tar=0 tar.gz=0 tgz=0 7z=0 lz4=0
+SCOPE a71/xnu-12377-hakios root=/home/signalss/a71/xnu-12377-hakios excl=- files=12596 zip=0 tar=0 tar.gz=0 tgz=0 7z=0 lz4=0
+SCOPE a71/xnu-12377-hakios-deps root=/home/signalss/a71/xnu-12377-hakios-deps excl=- files=17834 zip=0 tar=0 tar.gz=0 tgz=0 7z=0 lz4=0
+WALK elapsed=0.58s total_files=295177
+CENSUS zip=6 tar=3 tar.gz=0 tgz=0 7z=0 lz4=25 archives_total=9
+LZ4-UNSEARCHED-CLASS count=25
+ARCHIVE /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/BaseTools/Source/C/BrotliCompress/brotli/java/org/brotli/integration/fuzz_data.zip class=zip size=23854 entries=59 secs=0.00
+ARCHIVE /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/BaseTools/Source/C/BrotliCompress/brotli/java/org/brotli/integration/test_corpus.zip class=zip size=3587214 entries=18 secs=0.00
+ARCHIVE /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/BaseTools/Source/C/BrotliCompress/brotli/java/org/brotli/integration/test_data.zip class=zip size=2857520 entries=19 secs=0.00
+ARCHIVE /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/BaseTools/Source/C/BrotliCompress/brotli/js/test_data.tar class=tar size=2877440 entries=19 secs=0.01
+ARCHIVE /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli/java/org/brotli/integration/fuzz_data.zip class=zip size=23854 entries=59 secs=0.00
+ARCHIVE /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli/java/org/brotli/integration/test_corpus.zip class=zip size=3587214 entries=18 secs=0.00
+ARCHIVE /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli/java/org/brotli/integration/test_data.zip class=zip size=2857520 entries=19 secs=0.00
+ARCHIVE /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/BrotliCustomDecompressLib/brotli/js/test_data.tar class=tar size=2877440 entries=19 secs=0.00
+ARCHIVE /home/signalss/a71/artifacts/android/dt.tar class=tar size=22504960 entries=22700 secs=0.83
+LISTED zip=6 tar=3 tar.gz=0 tgz=0
+ENTRIES zip=192 tar=22738 tar.gz=0 tgz=0
+SKIPPED zip=0 tar=0 tar.gz=0 tgz=0 7z=0
+ERRORS zip=0 tar=0 tar.gz=0 tgz=0
+HITS count=0
+TOTAL elapsed=1.43s

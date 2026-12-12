@@ -1,27 +1,33 @@
 #!/usr/bin/env python3
 """Pre-injected WIM route (b) harness: drivers inside install.wim via wim-stage.
 
-Stdlib + xorriso/wimlib-imagex/mtools/mkfs.fat (+mkfs.ntfs if present).
+Stdlib + xorriso/wimlib-imagex.
 Chain: fixture Windows tree -> wimlib capture base.wim -> scripts/wim-stage.py
 apply+inject (2 fixture driver pkgs) -> wim-stage update -> injected.wim
-(drivers now INSIDE the WIM) -> fresh apply round-trip asserts -> fake ISO
-with sources/install.wim=injected.wim -> scripts/make-production-image.py
---wim-stage-dir (builder apply+inject re-run must be idempotent: final
-staged-tree file counts == single-inject counts, packages hash-equal).
-Edition index: a second capture is exported (append) into a copy of
-injected.wim making a 2-image WIM; builder --wim-index 2 must pick the
-image2 tree (image2 marker present, image1 marker absent). If the builder
-lacked --wim-index the harness reports MISSING-FLAG FAIL honestly.
-Exit 0 PASS, 1 FAIL (incl. tool-missing / missing-flag; never skip-pass).
+(drivers now INSIDE the WIM) -> fresh apply round-trip asserts -> re-inject
+idempotency at the wim-stage layer -> fake ISO with
+sources/install.wim=injected.wim -> scripts/make-production-image.py with
+its CURRENT CLI (--iso/--out/--size-bytes/--execute/--allow-small-iso/--force;
+builder L93-105, PRODIMG1 stdlib GPT+raw-copy replacement) asserting the
+current contract: GPT ESP+Windows+userdata (no pe), ESP placeholder marker,
+Windows slice == whole ISO bytes (slice-verify), userdata zeroed.
+The pre-PRODIMG1 rich-builder legs (--wim-stage-dir staged-tree re-inject,
+--fd/--drivers-dir/--manifest ESP FAT, builder --wim-index) were removed by
+PRODIMG1 ("CLI compatibility with it is not claimed", PRODIMG1-AUDIT.md):
+the current builder has no --wim-index flag and raw-copies the ISO only
+(builder LIMIT lines 26-28/218-219). Injection and edition-index selection
+are owned by scripts/wim-stage.py (apply --index, L197) and proven here
+directly (round-trip, re-inject idempotency, multi-idx1/idx2 applies); the
+builder leg proves the injected/multi ISOs ride through byte-faithfully.
 Seed (--seed-only, or seed segment of a full run): corrupt one DriverStore
 file in a tree copy of injected.wim, wim-stage update it into a seed WIM,
-and carry the same corrupted bytes in the builder's inject source (builder
-re-inject REPLACE would otherwise repair a WIM-only corruption -- proven
-separately); the staged-tree hash assert must FAIL vs the original fixture
-hash (mismatch detected = seed PASS).
+fresh apply must carry the corruption (hash vs fixture FAILs = seed PASS);
+wim-stage re-inject of the clean fixture drivers then REPLACE-heals it;
+builder raw-copies the seed ISO (slice == seed ISO window).
 Full run also runs regression scripts/test-production-e2e.py (subprocess,
 serial; it rebuilds its own fixtures under tmp/phase-prodimg2/).
-Scratch: tmp/phase-preinj/test only.
+Exit 0 PASS, 1 FAIL (incl. tool-missing; never skip-pass).
+Scratch: tmp/phase-preinj/test only, recreated per run, removed on exit.
 """
 import hashlib, os, re, shutil, struct, subprocess, sys, uuid, zlib
 from pathlib import Path
@@ -31,7 +37,6 @@ WORK = ROOT / "tmp" / "phase-preinj" / "test"
 SECTOR = 512
 ESP_TYPE = uuid.UUID("C12A7328-F81F-11D2-BA4B-00A0C93EC93B")
 WIN_TYPE = uuid.UUID("EBD0A0A2-B9E5-4433-87C0-68B6B6B644A7")
-IMAGE_MIB, ESP_MIB = 768, 512
 SEED_ONLY = "--seed-only" in sys.argv[1:]
 SKIP_REGRESSION = "--skip-regression" in sys.argv[1:]
 FAILS = []
@@ -72,24 +77,20 @@ def print_filtered(out, needles, tail=6):
             print("  | " + ln, flush=True)
 
 
-def run_builder(env_extra, args, timeout=900):
+def run_builder(args, timeout=120):
     env = dict(os.environ)
-    for k in ("FD_PATH", "DRIVERS_DIR", "IMAGE_PATH"):
+    for k in ("WIN11ARM_ISO", "FD_PATH", "DRIVERS_DIR", "IMAGE_SIZE_MIB", "ESP_SIZE_MIB", "IMAGE_PATH"):
         env.pop(k, None)
-    env.update(env_extra)
     cmd = [sys.executable, str(BUILDER)] + [str(x) for x in args]
-    print("+ " + " ".join(cmd) + f"  env={env_extra}", flush=True)
+    print("+ " + " ".join(cmd), flush=True)
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, env=env, cwd=str(ROOT), timeout=timeout)
         rc, out = r.returncode, (r.stdout or "") + (r.stderr or "")
     except subprocess.TimeoutExpired as e:
-        rc, out = -1, ((e.stdout or b"").decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")) + "TIMEOUT builder"
-    print_filtered(out, ("FAIL", "WIM-", "NEXT-STEP", "ISO-FILE", "OUT ", "DONE", "WARNING",
-                         "INJECTED", "ESP populated", "SNAP", "LAYOUT", "FD resolved",
-                         "GPT writer", "ISO listing", "drivers dir", "WIM-PRESENCE"), tail=4)
+        rc = -1
+        out = ((e.stdout or b"").decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")) + "TIMEOUT builder"
+    print_filtered(out, ("FAIL", "PAYLOAD", "DONE", "OUT ", "LIMIT", "INFO pe", "slice-verify", "PLAN"), tail=4)
     return rc, out
-
-
 def wstage(*args):
     return run_cmd([sys.executable, WSTAGE] + [str(x) for x in args])
 
@@ -99,14 +100,6 @@ def make_iso(tree, iso_path):
     if rc != 0:
         raise RuntimeError(f"xorriso mkisofs failed: {out[-500:]}")
     return iso_path
-
-
-def mrun(cmd):
-    r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True,
-                       env={**os.environ, "MTOOLS_SKIP_CHECK": "1"})
-    if r.returncode != 0:
-        raise RuntimeError(f"{cmd[0]} exit {r.returncode}: {(r.stderr or r.stdout or '')[:400]}")
-    return r
 
 
 def count_files(d):
@@ -159,17 +152,99 @@ def parse_gpt(path):
     return parts, total
 
 
-def extract_esp(img, esp_off, esp_size, dest):
-    with open(img, "rb") as f, open(dest, "wb") as o:
-        f.seek(esp_off)
-        remaining = esp_size
-        while remaining > 0:
-            chunk = f.read(min(1 << 20, remaining))
+ESP_SECTORS = 1048576             # builder ESP_SECTORS (512 MiB)
+PE_SECTORS = 1638332              # future pe, inside userdata (builder PE_SECTORS)
+MIN_USERDATA_SECTORS = 2048
+TAIL_SECTORS = 34
+
+
+def builder_args(iso_path, out_path):
+    """Current make-production-image.py CLI (L93-105): --iso/--out/--size-bytes/
+    --execute/--allow-small-iso/--force. Size = builder minimum total for this ISO
+    (mixture: 34 front + ESP + Windows ceil(ISO/512) + userdata incl future pe + tail)."""
+    iso_size = Path(iso_path).stat().st_size
+    win_sectors = (iso_size + SECTOR - 1) // SECTOR
+    total_bytes = (34 + ESP_SECTORS + win_sectors + PE_SECTORS + MIN_USERDATA_SECTORS + TAIL_SECTORS) * SECTOR
+    return (["--iso", str(iso_path), "--out", str(out_path), "--execute",
+             "--allow-small-iso", "--size-bytes", str(total_bytes), "--force"], total_bytes)
+
+
+def expected_slice_sha(iso_path):
+    """sha256 of the Windows slice on success: whole ISO + zero pad to sector capacity."""
+    h = hashlib.sha256()
+    size = Path(iso_path).stat().st_size
+    cap = ((size + SECTOR - 1) // SECTOR) * SECTOR
+    with open(iso_path, "rb") as f:
+        h.update(f.read())
+    if cap - size:
+        h.update(b"\0" * (cap - size))
+    return h.hexdigest()
+
+
+def slice_sha(img, first, sectors):
+    h = hashlib.sha256()
+    with open(img, "rb") as f:
+        f.seek(first * SECTOR)
+        left = sectors * SECTOR
+        while left:
+            chunk = f.read(min(1 << 20, left))
             if not chunk:
                 break
-            o.write(chunk)
-            remaining -= len(chunk)
+            h.update(chunk)
+            left -= len(chunk)
+    return h.hexdigest()
 
+
+def assert_builder_image(img, iso_path, total_bytes, label):
+    """Current-contract image asserts: GPT ESP+Windows+userdata (no pe), ESP marker,
+    Windows slice == whole ISO window, userdata zeroed incl. future pe region."""
+    check(f"{label}-image-exists", Path(img).is_file(), str(img))
+    if not Path(img).is_file():
+        return None
+    check(f"{label}-image-size-minimum", Path(img).stat().st_size == total_bytes,
+          f"{Path(img).stat().st_size} B == {total_bytes} B")
+    parts, _total = parse_gpt(img)
+    by_name = {p["name"]: p for p in parts}
+    check(f"{label}-gpt-parts-esp-windows-userdata",
+          [p["name"] for p in parts] == ["ESP", "Windows", "userdata"],
+          str([p["name"] for p in parts]))
+    check(f"{label}-gpt-no-pe-entry", "pe" not in by_name, str(sorted(by_name)))
+    esp, win, ud = by_name.get("ESP"), by_name.get("Windows"), by_name.get("userdata")
+    if esp:
+        check(f"{label}-gpt-esp-type-lba-size",
+              esp["type"] == ESP_TYPE and esp["first"] == 34 and (esp["last"] - esp["first"] + 1) == ESP_SECTORS,
+              str(esp))
+    if win and esp and ud:
+        check(f"{label}-gpt-windows-after-esp", win["first"] == esp["last"] + 1,
+              f"win={win['first']} esp_last={esp['last']}")
+        ud_sectors = ud["last"] - ud["first"] + 1
+        check(f"{label}-gpt-userdata-covers-future-pe",
+              ud["first"] == win["last"] + 1 and ud_sectors >= PE_SECTORS + MIN_USERDATA_SECTORS and ud["type"] == WIN_TYPE,
+              f"ud_first={ud['first']} sectors={ud_sectors}")
+    if esp:
+        with open(img, "rb") as f:
+            f.seek(esp["first"] * SECTOR)
+            marker = f.read(64)
+        check(f"{label}-esp-placeholder-marker",
+              marker.startswith(b"A71PRODIMG1 PLACEHOLDER partition=ESP"), repr(marker[:40]))
+    if win:
+        got = slice_sha(img, win["first"], win["last"] - win["first"] + 1)
+        exp = expected_slice_sha(iso_path)
+        check(f"{label}-windows-slice-sha-eq-iso", got == exp, f"slice={got[:16]}... iso-window={exp[:16]}...")
+    if ud:
+        ok = True
+        with open(img, "rb") as f:
+            f.seek(ud["first"] * SECTOR)
+            left = (ud["last"] - ud["first"] + 1) * SECTOR
+            while left:
+                chunk = f.read(min(4 * 1024 * 1024, left))
+                if not chunk or chunk.strip(b"\0"):
+                    ok = False
+                    break
+                left -= len(chunk)
+        check(f"{label}-userdata-zeroed-incl-future-pe", ok,
+              f"ud sectors={ud['last'] - ud['first'] + 1}")
+    return parts
 
 # fixture DriverStore packages: {(pkg, relpath_in_pkg): bytes}
 FIXTURE_PKGS = {
@@ -212,35 +287,22 @@ def make_fake_iso(iso_dir_name, wim_src, iso_name):
 
 def main():
     print(f"INFO  preinj harness seed_only={SEED_ONLY} skip_regression={SKIP_REGRESSION} work={WORK}")
-    missing = [t for t in ("xorriso", "wimlib-imagex", "mcopy", "mmd", "mdir", "mkfs.fat") if not shutil.which(t)]
+    missing = [t for t in ("xorriso", "wimlib-imagex") if not shutil.which(t)]
     if missing:
         check(f"tool-present-{','.join(missing)}", False, f"missing {', '.join(missing)}; FAIL honestly, never skip-pass")
         print(f"\n{'ALL PASS' if not FAILS else 'FAILURES: ' + ', '.join(FAILS)}")
         return 1
-    for tool in ("xorriso", "wimlib-imagex", "mkfs.ntfs"):
+    for tool in ("xorriso", "wimlib-imagex"):
         print(f"TOOL  {tool}: {shutil.which(tool) or 'MISSING'}")
-    raw_args = [] if shutil.which("mkfs.ntfs") else ["--allow-raw-windows"]
 
-    # --- snapshots at start: latest FD (windows7 > windows6 > ...), scripts ---
-    fd = None
-    for n in (7, 6, 5, 4, 3):
-        cand = ROOT / "out" / f"SILICIUM_UEFI-windows{n}.fd"
-        if cand.exists():
-            fd = cand
-            break
-    if not check("fd-exists", fd is not None, "no SILICIUM_UEFI-windows*.fd in out/"):
-        print(f"\nFAILURES: {', '.join(FAILS)}")
-        return 1
-    fd_sha = sha256(fd)
-    print(f"SNAP  FD chosen={fd} sha256={fd_sha} size={fd.stat().st_size}")
+    # --- snapshots: builder/wim-stage/stage-drivers (FD not consumed by current builder) ---
     snaps = {}
     for s in (BUILDER, WSTAGE, ROOT / "scripts" / "stage-drivers.py"):
         snaps[s.name] = sha256(s) if s.exists() else None
         print(f"SNAP  {s.name} sha256={snaps[s.name]} size={s.stat().st_size if s.exists() else 0}")
     rc, help_out = run_cmd([sys.executable, BUILDER, "--help"])
     wim_index_flag = "--wim-index" in help_out
-    print(f"SNAP  builder --wim-index present={wim_index_flag}")
-
+    print(f"SNAP  builder --wim-index present={wim_index_flag} (current CLI L93-105 has none; index owned by wim-stage apply --index)")
     shutil.rmtree(WORK, ignore_errors=True)
     WORK.mkdir(parents=True)
 
@@ -328,8 +390,6 @@ def main():
           f"after re-inject total={count_files(rt_tree)} repo={count_files(repo_of(rt_tree))} pkgs={repo_pkgs(rt_tree)}")
     assert_pkgs_in_repo(rt_tree, "rt-reinject")
 
-    # --- seed segment (shared helper; runs in seed-only and full) ---
-    base_env_seed = None  # set per-ISO below
 
     def run_seed():
         seed_tree = WORK / "seed-tree-copy"
@@ -358,123 +418,43 @@ def main():
         sv = repo_of(seed_rt) / "PkgA" / "fakedev.sys"
         check("seed-wim-carries-corruption", rc == 0 and sv.is_file() and sha256(sv) == corrupt and sha256(sv) != orig,
               f"seed-wim pkg sha={sha256(sv)[:16] if sv.is_file() else 'MISSING'}... corrupt={corrupt[:16]}... orig={orig[:16]}...")
-        # carry same corrupted bytes in builder inject source (see docstring:
-        # builder re-inject REPLACE would repair a WIM-only corruption)
-        seed_drivers = WORK / "seed-drivers-fixture"
-        shutil.copytree(drivers, seed_drivers)
-        shutil.copy2(victim, seed_drivers / "PkgA" / "fakedev.sys")
-        check("seed-drivers-carry-corruption", sha256(seed_drivers / "PkgA" / "fakedev.sys") == corrupt)
+        # repair at the wim-stage layer (current injection owner; the current
+        # builder re-injects nothing -- it raw-copies the ISO): injecting the
+        # CLEAN fixture drivers into the corrupted tree REPLACE-heals PkgA.
+        rc, out = wstage("inject", "--tree", seed_rt, "--drivers", drivers)
+        print_filtered(out, ("INJECTED", "REPLACE", "FAIL"), tail=3)
+        rv = repo_of(seed_rt) / "PkgA" / "fakedev.sys"
+        check("seed-wstage-reinject-repairs-corruption", rc == 0 and rv.is_file() and sha256(rv) == orig,
+              f"{rv} sha={sha256(rv)[:16] if rv.is_file() else 'MISSING'}... orig={orig[:16]}...")
         iso, _bm, _bcd = make_fake_iso("fixture-iso-seed", seed_wim, "fake-preinj-seed.iso")
         print(f"SNAP  seed ISO sha256={sha256(iso)} size={iso.stat().st_size} seed wim sha256={sha256(seed_wim)}")
-        seed_env = {"IMAGE_SIZE_MIB": str(IMAGE_MIB), "ESP_SIZE_MIB": str(ESP_MIB), "WIN11ARM_ISO": str(iso)}
-        seed_stage = WORK / "seed-staged-tree"
-        rc, out = run_builder(seed_env,
-                              ["--out", WORK / "seed-preinj.img", "--work-dir", WORK / "build-seed",
-                               "--fd", fd, "--drivers-dir", seed_drivers, "--manifest", manifest,
-                               "--wim-stage-dir", "--wim-index", 1, "--wim-stage-out", seed_stage] + raw_args)
+        seed_img = WORK / "seed-preinj.img"
+        args, total_bytes = builder_args(iso, seed_img)
+        rc, out = run_builder(args)
         check("seed-build-exit0", rc == 0, f"exit={rc}")
-        check("seed-log-staged-dir", "WIM-STATUS STAGED-DIR" in out)
-        staged_victim = repo_of(seed_stage) / "PkgA" / "fakedev.sys"
-        if check("seed-staged-victim-exists", staged_victim.is_file(), str(staged_victim)):
-            got = sha256(staged_victim)
-            check("seed-staged-tree-hash-mismatch-detected", got != orig,
-                  f"staged={got[:16]}... orig={orig[:16]}... (hash assert FAIL expected on seed)")
-            check("seed-staged-tree-hash-eq-corrupted", got == corrupt,
-                  f"staged={got[:16]}... corrupted={corrupt[:16]}...")
-            print(f"SEED-DETECTED staged-tree PkgA/fakedev.sys hash != original fixture hash (orig={orig} staged={got})")
-        # repair leg: same seed WIM + CLEAN drivers -> builder re-inject
-        # REPLACE overwrites PkgA, so WIM-only corruption does not survive
-        repair_stage = WORK / "seed-repair-tree"
-        rc, out = run_builder(seed_env,
-                              ["--out", WORK / "seed-repair.img", "--work-dir", WORK / "build-seed-repair",
-                               "--fd", fd, "--drivers-dir", drivers, "--manifest", manifest,
-                               "--wim-stage-dir", "--wim-index", 1, "--wim-stage-out", repair_stage] + raw_args)
-        check("seed-repair-build-exit0", rc == 0, f"exit={rc}")
-        rv = repo_of(repair_stage) / "PkgA" / "fakedev.sys"
-        check("seed-reinject-repairs-wim-corruption", rv.is_file() and sha256(rv) == orig,
-              f"{rv} sha={sha256(rv)[:16] if rv.is_file() else 'MISSING'}... orig={orig[:16]}...")
-
+        check("seed-log-slice-verify", "slice-verify=OK" in out)
+        assert_builder_image(seed_img, iso, total_bytes, "seed")
     if SEED_ONLY:
         run_seed()
-        print(f"SNAP-END FD sha256={sha256(fd)} {'unchanged' if sha256(fd) == fd_sha else 'CHANGED'}")
         print(f"\n{'ALL PASS' if not FAILS else 'FAILURES: ' + ', '.join(FAILS)}")
         return 1 if FAILS else 0
 
-    # --- main route-(b) builder run: fake ISO(injected.wim) + --wim-stage-dir ---
+    # --- main builder run: fake ISO(injected.wim) via current builder CLI ---
     iso, bootmgfw, bcd = make_fake_iso("fixture-iso-main", injected_wim, "fake-preinj-main.iso")
     print(f"SNAP  fixture bootmgfw sha256={sha256(bootmgfw)} size={bootmgfw.stat().st_size}")
     print(f"SNAP  fixture BCD sha256={sha256(bcd)} size={bcd.stat().st_size}")
     print(f"SNAP  fake ISO sha256={sha256(iso)} size={iso.stat().st_size} path={iso}")
-    base_env = {"IMAGE_SIZE_MIB": str(IMAGE_MIB), "ESP_SIZE_MIB": str(ESP_MIB), "WIN11ARM_ISO": str(iso)}
     img = WORK / "prod-preinj.img"
-    stage_tree = WORK / "wim-stage-tree-main"
-    rc, out = run_builder(base_env,
-                          ["--out", img, "--work-dir", WORK / "build-main",
-                           "--fd", fd, "--drivers-dir", drivers, "--manifest", manifest,
-                           "--wim-stage-dir", "--wim-index", 1, "--wim-stage-out", stage_tree] + raw_args)
+    args, total_bytes = builder_args(iso, img)
+    rc, out = run_builder(args)
     check("builder-exit0", rc == 0, f"exit={rc}")
-    check("builder-log-staged-dir", "WIM-STATUS STAGED-DIR" in out)
-    check("builder-log-no-applied-to-ntfs", "WIM-STATUS APPLIED" not in out and "APPLIED-TO-NTFS" not in out)
-    check("builder-log-fd-chosen", fd.name in out and fd_sha in out, f"fd={fd.name} sha={fd_sha[:16]}...")
-    check("builder-log-wim-presence", f"WIM-PRESENCE sources/install.wim size={injected_wim.stat().st_size}" in out)
-    check("builder-log-wim-extracted-sha", f"sha256={sha256(injected_wim)}" in out)
-    check("builder-log-index1", "index=1" in out)
-
-    if check("image-exists", img.is_file(), str(img)):
-        check("image-size-768mib", img.stat().st_size == IMAGE_MIB * 1024 * 1024, str(img.stat().st_size))
-        parts, _total = parse_gpt(img)
-        by_name = {p["name"]: p for p in parts}
-        esp_part, win_part = by_name.get("ESP"), by_name.get("Windows")
-        check("gpt-esp-partition", bool(esp_part) and esp_part["type"] == ESP_TYPE, str(esp_part))
-        check("gpt-windows-partition", bool(win_part) and win_part["type"] == WIN_TYPE, str(win_part))
-        esp_off = esp_size = None
-        if esp_part:
-            esp_off = esp_part["first"] * SECTOR
-            esp_size = (esp_part["last"] - esp_part["first"] + 1) * SECTOR
-            check("gpt-esp-lba", esp_part["first"] == 34, f"first={esp_part['first']}")
-            check("gpt-esp-size", esp_size == ESP_MIB * 1024 * 1024, f"{esp_size} B")
-        if win_part and esp_part:
-            check("gpt-windows-after-esp", win_part["first"] == esp_part["last"] + 1,
-                  f"win first={win_part['first']} esp last={esp_part['last']}")
-            if shutil.which("mkfs.ntfs"):
-                with open(img, "rb") as f:
-                    f.seek(win_part["first"] * SECTOR)
-                    marker = f.read(11)
-                check("windows-ntfs-bytes", marker[3:11] == b"NTFS    ", repr(marker))
-        if esp_part:
-            esp_file = WORK / "esp-main.fat"
-            extract_esp(img, esp_off, esp_size, esp_file)
-            try:
-                xt = WORK / "extract-main"
-                xt.mkdir(exist_ok=True)
-                for src, dst, expect, label in (
-                        (r"::/EFI/Microsoft/Boot/bootmgfw.efi", xt / "bootmgfw.efi", bootmgfw, "bootmgfw-sha256"),
-                        (r"::/EFI/Microsoft/Boot/BCD", xt / "BCD", bcd, "bcd-sha256"),
-                        (r"::/EFI/BOOT/SILICIUM_UEFI.fd", xt / "SILICIUM_UEFI.fd", fd, "fd-sha256"),
-                        (r"::/A71DRV/driver-manifest.json", xt / "driver-manifest.json", manifest, "manifest-sha256"),
-                        (r"::/A71DRV/PkgA/fakedev.sys", xt / "fakedev.sys", drivers / "PkgA" / "fakedev.sys", "pkgA-sys-sha256")):
-                    mrun(["mcopy", "-i", esp_file, src, dst])
-                    check(f"esp-{label}", sha256(dst) == sha256(expect),
-                          f"extracted={sha256(dst)[:16]}... fixture={sha256(expect)[:16]}...")
-                mrun(["mcopy", "-i", esp_file, r"::/A71DRV/README.txt", xt / "README.txt"])
-                txt = (xt / "README.txt").read_text(errors="replace")
-                check("esp-readme-staged-dir", "WIM-STATUS STAGED-DIR" in txt)
-                check("esp-readme-fd-sha", fd_sha in txt)
-            except Exception as e:
-                check("esp-extract", False, str(e))
-
-    # staged tree from injected.wim + builder re-inject: hash-equal + idempotent
-    assert_pkgs_in_repo(stage_tree, "builder-staged")
-    check("builder-staged-marker1", (stage_tree / "Windows/image1-marker.txt").is_file())
-    check("builder-staged-no-marker2", not (stage_tree / "Windows/image2-marker.txt").exists())
-    bt, br = count_files(stage_tree), count_files(repo_of(stage_tree))
-    print(f"INFO  builder staged counts: total_files={bt} repo_files={br} single_total={single_total} single_repo={single_repo_files}")
-    check("builder-idempotent-total-count", bt == single_total, f"builder={bt} single-inject={single_total}")
-    check("builder-idempotent-repo-count", br == single_repo_files and repo_pkgs(stage_tree) == single_repo_pkgs,
-          f"builder repo={br} pkgs={repo_pkgs(stage_tree)} single repo={single_repo_files} pkgs={single_repo_pkgs}")
-    kern_b = stage_tree / "Windows/System32/kernel32.dll"
-    check("builder-staged-kernel32", kern_b.is_file() and sha256(kern_b) == sha256(t1 / "Windows/System32/kernel32.dll"), str(kern_b))
-
+    check("builder-log-slice-verify", "slice-verify=OK" in out and "PAYLOAD windows offset=" in out)
+    check("builder-log-no-pe-entry", "no pe GPT entry created by this tool" in out)
+    check("builder-log-raw-payload-limit", "LIMIT raw-payload-only" in out)
+    assert_builder_image(img, iso, total_bytes, "builder")
+    # idempotency (single-inject vs round-trip vs re-inject counts) is proven at
+    # the wim-stage layer above (rt-* checks); the current builder adds no
+    # re-inject leg (PRODIMG1 raw-copy contract).
     # --- edition index: 2-image WIM via export append, builder --wim-index 2 ---
     t2 = WORK / "win-tree2"
     files2 = {
@@ -513,34 +493,23 @@ def main():
     check("multi-idx2-marker2-only", rc2 == 0 and (mut2 / "Windows/image2-marker.txt").is_file()
           and not (mut2 / "Windows/image1-marker.txt").exists(), f"exit={rc2}")
 
-    if not wim_index_flag:
-        check("wim-index-flag-exists", False,
-              "MISSING-FLAG: scripts/make-production-image.py has no --wim-index flag; required spec: "
-              "--wim-index N (int, default 1) forwarded to wim-stage.py apply --index N and "
-              "wimlib-imagex apply <wim> N for --apply-wim; index-selection leg skipped")
-    elif multi_wim.exists():
+    # --- edition index vs CURRENT builder CLI: no --wim-index flag exists
+    # (builder L93-105); index selection is owned by wim-stage apply --index
+    # (wim-stage.py L197, proven by the direct applies above). Builder leg:
+    # raw-copy of the 2-image ISO, byte-faithful. ---
+    check("builder-current-cli-no-wim-index", not wim_index_flag,
+          "make-production-image.py --help lacks --wim-index (PRODIMG1 current CLI); --index owned by scripts/wim-stage.py apply")
+    if multi_wim.exists():
+        rc, out = run_cmd([sys.executable, BUILDER, "--wim-index", "2", "--iso", str(multi_wim), "--out", str(WORK / "idx2-reject.img")])
+        check("builder-rejects-wim-index-arg", rc == 1 and "unrecognized arguments" in out, f"exit={rc} (argparse rejects removed rich-builder flag)")
         iso2, _bm2, _bcd2 = make_fake_iso("fixture-iso-idx2", multi_wim, "fake-preinj-idx2.iso")
         print(f"SNAP  idx2 ISO sha256={sha256(iso2)} size={iso2.stat().st_size}")
-        env2 = {"IMAGE_SIZE_MIB": str(IMAGE_MIB), "ESP_SIZE_MIB": str(ESP_MIB), "WIN11ARM_ISO": str(iso2)}
-        idx2_stage = WORK / "wim-stage-tree-idx2"
-        rc, out = run_builder(env2,
-                              ["--out", WORK / "prod-preinj-idx2.img", "--work-dir", WORK / "build-idx2",
-                               "--fd", fd, "--drivers-dir", drivers, "--manifest", manifest,
-                               "--wim-stage-dir", "--wim-index", 2, "--wim-stage-out", idx2_stage] + raw_args)
+        idx2_img = WORK / "prod-preinj-idx2.img"
+        args, total_bytes = builder_args(iso2, idx2_img)
+        rc, out = run_builder(args)
         check("idx2-builder-exit0", rc == 0, f"exit={rc}")
-        check("idx2-log-index2-staged", "WIM-STATUS STAGED-DIR" in out and "index=2" in out)
-        check("idx2-log-wim-extracted-sha", f"sha256={sha256(multi_wim)}" in out)
-        check("idx2-staged-marker2-present", (idx2_stage / "Windows/image2-marker.txt").is_file(),
-              str(idx2_stage / "Windows/image2-marker.txt"))
-        check("idx2-staged-marker1-absent", not (idx2_stage / "Windows/image1-marker.txt").exists(),
-              str(idx2_stage / "Windows/image1-marker.txt"))
-        kern2 = idx2_stage / "Windows/System32/kernel32.dll"
-        check("idx2-staged-kernel32-is-image2", kern2.is_file() and sha256(kern2) == sha256(t2 / "Windows/System32/kernel32.dll"), str(kern2))
-        assert_pkgs_in_repo(idx2_stage, "idx2-staged")
-        check("idx2-staged-repo-count", count_files(repo_of(idx2_stage)) == single_repo_files
-              and repo_pkgs(idx2_stage) == single_repo_pkgs,
-              f"idx2 repo={count_files(repo_of(idx2_stage))} pkgs={repo_pkgs(idx2_stage)}")
-
+        check("idx2-log-slice-verify", "slice-verify=OK" in out)
+        assert_builder_image(idx2_img, iso2, total_bytes, "idx2")
     # --- seed segment (full run) ---
     run_seed()
 
@@ -551,7 +520,7 @@ def main():
         clean = {k: v for k, v in os.environ.items()
                  if k not in ("FD_PATH", "WIN11ARM_ISO", "IMAGE_SIZE_MIB", "ESP_SIZE_MIB", "DRIVERS_DIR", "IMAGE_PATH")}
         try:
-            rc, out = run_cmd([sys.executable, ROOT / "scripts" / "test-production-e2e.py"], env=clean, timeout=1800)
+            rc, out = run_cmd([sys.executable, ROOT / "scripts" / "test-production-e2e.py"], env=clean, timeout=120)
         except subprocess.TimeoutExpired:
             rc, out = -1, "TIMEOUT regression"
         for ln in out.splitlines():
@@ -564,15 +533,20 @@ def main():
         p = ROOT / "scripts" / sname
         now = sha256(p) if p.exists() else None
         print(f"SNAP-END {sname} sha256={now} {'unchanged' if now == h else 'CHANGED'}")
-    print(f"SNAP-END FD sha256={sha256(fd)} {'unchanged' if sha256(fd) == fd_sha else 'CHANGED'}")
     print(f"\n{'ALL PASS' if not FAILS else 'FAILURES: ' + ', '.join(FAILS)}")
     return 1 if FAILS else 0
 
 
 if __name__ == "__main__":
     try:
-        sys.exit(main())
+        rc = main()
     except Exception as e:
         print(f"FAIL  harness exception: {e}")
         print(f"\nFAILURES: {', '.join(FAILS + [str(e)])}")
-        sys.exit(1)
+        rc = 1
+    shutil.rmtree(WORK, ignore_errors=True)
+    try:
+        WORK.parent.rmdir()
+    except OSError:
+        pass
+    sys.exit(rc)

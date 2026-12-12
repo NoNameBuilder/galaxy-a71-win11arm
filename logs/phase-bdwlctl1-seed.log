@@ -1,0 +1,2 @@
+live OK: sys 2604808 sha MATCH; bdwlctl ascii x1 [0x1df8b8] utf16 x0; bdwlctl.bin same; +-96B runs x5 exact; scopes 6+4+2+4=16 files; bdwlctl.bin CI x0 stem x0 *ctl*.bin x0; bdwlan.bin 26328
+FAIL: audit token missing: 'BDWLCTL1-FOUND'

@@ -1,0 +1,20 @@
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/KernelErrataPatcherLib.c sha+len+lines  d493a1a32877 len=5243
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/KernelErrataPatcherLib.h sha+len+lines  542e4fec020f len=686
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/Winload.c sha+len+lines  ced29f86a002 len=6219
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/Winload.h sha+len+lines  db37b2a946b2 len=1273
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/MemoryAttribute.c sha+len+lines  cef98e82440d len=1445
+PASS  defs :38-40 STATIC LoaderBase/LoaderEnd[MAX_LOADER_RANGES]={0} LoaderCount=0
+PASS  guard :43 EfiLoaderCode+count<MAX :44 LoaderBase=Base :45 LoaderEnd=Base+PAGES_TO_SIZE(Pages) :46 ++
+PASS  KepParse span :30 STATIC :31 BOOLEAN :32 name :33 Base :34 Pages :35 MemoryType :36 { :58 }
+PASS  read :50 loop :52 IsWinloadMemory(LoaderBase[i],LoaderEnd[i]) :53 TRUE :57 FALSE
+PASS  MAX_LOADER_RANGES 64 at KernelErrataPatcherLib.h:17; KepParse decl x0 in header
+PASS  End derivation size class: IMAGE_SIZE/SizeOfImage/SizeOfRawData x0 in KepParse :30-58
+PASS  scoped grep KEP lib: files=6 LoaderBase[38,44,52] LoaderEnd[39,45,52] KepParse[32,77] 1 file  files=6 {'LoaderBase': [38, 44, 52], 'LoaderEnd': [39, 45, 52], 'KepParseAllocatedMemory': [32, 77]}
+PASS  scoped grep SiliciumPkg: files=93 LoaderBase[38,44,52] LoaderEnd[39,45,52] KepParse[32,77] 1 file  files=93 {'LoaderBase': [38, 44, 52], 'LoaderEnd': [39, 45, 52], 'KepParseAllocatedMemory': [32, 77]}
+PASS  scoped grep Silicium wide: files=2513 LoaderBase[38,44,52] LoaderEnd[39,45,52] KepParse[32,77] 1 file  files=2513 {'LoaderBase': [38, 44, 52], 'LoaderEnd': [39, 45, 52], 'KepParseAllocatedMemory': [32, 77]}
+PASS  hook +-6 :71 orig AllocatePages :77 KepParse((EFI_PHYSICAL_ADDRESS)(*Memory),Pages,MemoryType) :78 SUCCESS :82 restore
+PASS  order 71<77<82<89<92<99<102 deltas[-6,0,+5,+12,+15,+22,+25] vs :77  71,77,82,89,92,99,102
+PASS  arm :170-171 gBS->AllocatePages=KepAllocatePagesHook :191 CreateEventEx ReadyToBoot
+PASS  distinct mWinload setters Winload.c:42-43 unaffected (WINLOADSET1)
+PASS  audit tokens present
+RESULT PASS

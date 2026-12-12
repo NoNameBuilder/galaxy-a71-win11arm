@@ -1,0 +1,8 @@
+scratch tmp/phase-tagpanel1 exists:
+no
+absent verified: yes
+-rw-r--r-- 1 signalss signalss 3072 Dec 12 19:25 logs/phase-tagpanel1-harness.log
+-rw-r--r-- 1 signalss signalss 3072 Dec 12 19:26 logs/phase-tagpanel1-harness-postclean.log
+-rw-r--r-- 1 signalss signalss 3224 Dec 12 19:26 logs/phase-tagpanel1-seed.log
+-rw-r--r-- 1 signalss signalss 8374 Dec 12 19:25 scripts/test-tagpanel1.py
+-rw-r--r-- 1 signalss signalss 7379 Dec 12 19:24 TAGPANEL1-AUDIT.md

@@ -1,0 +1,66 @@
+SCM GUID bytes_le 8d10ed7724858b4b9d2e34987aecb9c1
+SCM GUID bytes (be str?) variable 77ed108d85244b8b9d2e34987aecb9c1
+
+== orig img=1488896 sha=82aad9fb61a666f9bed2690724eaacd032bdd5ae4c9c18706e9c2db8dfb07188 inner_len=6664200 inner_sha=665ba6c76afb058b9873327ed6807b12a854fe709ed69b763b651ae4e0b1d8a6 count=92
+ScmDxe guid=2D7A83E3-E343-4FFB-9109-631F2EE11694 type=0x07 name='ScmDxe' FFSoff=376160 FFSsize=49222 FFSraw_sha=4c49248a3e1e55b8b4ec3b5f023e9303d541b24e1466027fbaa1d8e9454d6639
+  secs=[('0x13', 18), ('0x10', 49152), ('0x15', 14)] PElen=49152 PEsha=0888b0f9b3876e4e78baaf92adb9dcca7dd7a369583ef58511af85ab1498d84f
+  SCMguid_bytes_le_offs=['0xa040'] count=1
+  SCMguid_bytes_offs=[]
+  rawFFS SCMguid_le=['0xa074']
+  tok b'Scm' countPE=5 offs=['0x77b4', '0x78c8', '0x7a08', '0xa45b', '0xa46a']
+  tok b'SCM' countPE=0 offs=[]
+  tok b'ScmDxe' countPE=3 offs=['0x77b4', '0xa45b', '0xa46a']
+  MZ peoff=0xe58 sig=b'PE\x00\x00'
+BdsDxe guid=6D33944A-EC75-4855-A54D-809C75241F6C type=0x07 name='BdsDxe' FFSoff=4127952 FFSsize=415886 FFSraw_sha=917725409e8049c5e65d7770be62c680ef96ca0926a7d8e3b09bbeb32d035748
+  secs=[('0x13', 90), ('0x10', 415744), ('0x15', 14)] PElen=415744 PEsha=99f91cc54a3682952cfcfaad918821cf21f03160c27239d886b57e237f081ee2
+  SCMguid_bytes_le_offs=[] count=0
+  SCMguid_bytes_offs=[]
+  rawFFS SCMguid_le=[]
+
+== fd2 img=1517568 sha=c4ff708b7f6a5de6fd764cf42b9462c72225ae7c489f314770ea9dc5fbcd5c82 inner_len=8896520 inner_sha=3e985b629a2aff01d41cb6fcb30763cd94b0eced5303856bf83137314f517c9c count=94
+ScmDxe guid=2D7A83E3-E343-4FFB-9109-631F2EE11694 type=0x07 name='ScmDxe' FFSoff=568672 FFSsize=49222 FFSraw_sha=4c49248a3e1e55b8b4ec3b5f023e9303d541b24e1466027fbaa1d8e9454d6639
+  secs=[('0x13', 18), ('0x10', 49152), ('0x15', 14)] PElen=49152 PEsha=0888b0f9b3876e4e78baaf92adb9dcca7dd7a369583ef58511af85ab1498d84f
+  SCMguid_bytes_le_offs=['0xa040'] count=1
+  SCMguid_bytes_offs=[]
+  rawFFS SCMguid_le=['0xa074']
+  tok b'Scm' countPE=5 offs=['0x77b4', '0x78c8', '0x7a08', '0xa45b', '0xa46a']
+  tok b'SCM' countPE=0 offs=[]
+  tok b'ScmDxe' countPE=3 offs=['0x77b4', '0xa45b', '0xa46a']
+  MZ peoff=0xe58 sig=b'PE\x00\x00'
+BdsDxe guid=6D33944A-EC75-4855-A54D-809C75241F6C type=0x07 name='BdsDxe' FFSoff=5776624 FFSsize=435342 FFSraw_sha=3d34e0e22304bae27b59a740b790adb21518f40e24ef929bd26fc3f3aa1ade1a
+  secs=[('0x13', 90), ('0x10', 435200), ('0x15', 14)] PElen=435200 PEsha=3c9e77fb0d925b0288b6b3156aba273af90dafc0f203505a6ccfbe0457a2f894
+  SCMguid_bytes_le_offs=['0x5d070'] count=1
+  SCMguid_bytes_offs=[]
+  rawFFS SCMguid_le=['0x5d0ec']
+
+== fd16 img=1564672 sha=daf48e92b02f971b05ef127f0d384d13c80e126b0bbb2a70f33b186bc7dc398a inner_len=9232392 inner_sha=a6a29c24b164fa028cc16e9bc598d7b296e624acda6e93ffc7ac6842f12bc270 count=97
+ScmDxe guid=2D7A83E3-E343-4FFB-9109-631F2EE11694 type=0x07 name='ScmDxe' FFSoff=575360 FFSsize=49222 FFSraw_sha=4c49248a3e1e55b8b4ec3b5f023e9303d541b24e1466027fbaa1d8e9454d6639
+  secs=[('0x13', 18), ('0x10', 49152), ('0x15', 14)] PElen=49152 PEsha=0888b0f9b3876e4e78baaf92adb9dcca7dd7a369583ef58511af85ab1498d84f
+  SCMguid_bytes_le_offs=['0xa040'] count=1
+  SCMguid_bytes_offs=[]
+  rawFFS SCMguid_le=['0xa074']
+  tok b'Scm' countPE=5 offs=['0x77b4', '0x78c8', '0x7a08', '0xa45b', '0xa46a']
+  tok b'SCM' countPE=0 offs=[]
+  tok b'ScmDxe' countPE=3 offs=['0x77b4', '0xa45b', '0xa46a']
+  MZ peoff=0xe58 sig=b'PE\x00\x00'
+BdsDxe guid=6D33944A-EC75-4855-A54D-809C75241F6C type=0x07 name='BdsDxe' FFSoff=5954680 FFSsize=437902 FFSraw_sha=3190924a3e00c4b30fffedc8454cd315ddedad6a358f322721fbd79891280727
+  secs=[('0x13', 90), ('0x10', 437760), ('0x15', 14)] PElen=437760 PEsha=ff25c0318b88f83c371a61705659de7cd9388de64a8c0d0bba4b89deccbdff4c
+  SCMguid_bytes_le_offs=['0x5d980'] count=1
+  SCMguid_bytes_offs=[]
+  rawFFS SCMguid_le=['0x5d9fc']
+
+== fd17 img=1564672 sha=f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56 inner_len=9232392 inner_sha=060d51b06c20b12bed205ba3976d169ab075401fdbfc6031da4d8016b21bcfbc count=97
+ScmDxe guid=2D7A83E3-E343-4FFB-9109-631F2EE11694 type=0x07 name='ScmDxe' FFSoff=575360 FFSsize=49222 FFSraw_sha=4c49248a3e1e55b8b4ec3b5f023e9303d541b24e1466027fbaa1d8e9454d6639
+  secs=[('0x13', 18), ('0x10', 49152), ('0x15', 14)] PElen=49152 PEsha=0888b0f9b3876e4e78baaf92adb9dcca7dd7a369583ef58511af85ab1498d84f
+  SCMguid_bytes_le_offs=['0xa040'] count=1
+  SCMguid_bytes_offs=[]
+  rawFFS SCMguid_le=['0xa074']
+  tok b'Scm' countPE=5 offs=['0x77b4', '0x78c8', '0x7a08', '0xa45b', '0xa46a']
+  tok b'SCM' countPE=0 offs=[]
+  tok b'ScmDxe' countPE=3 offs=['0x77b4', '0xa45b', '0xa46a']
+  MZ peoff=0xe58 sig=b'PE\x00\x00'
+BdsDxe guid=6D33944A-EC75-4855-A54D-809C75241F6C type=0x07 name='BdsDxe' FFSoff=5954648 FFSsize=437902 FFSraw_sha=d7220b016497de1336968c00d96c8a10603ec819be6d637756de5e6ce5c3e11d
+  secs=[('0x13', 90), ('0x10', 437760), ('0x15', 14)] PElen=437760 PEsha=b07c33a0ba1ab51d5fe317d2371592b47a27264ea8c2bfe9eed8a1fcc51f7f21
+  SCMguid_bytes_le_offs=['0x5d980'] count=1
+  SCMguid_bytes_offs=[]
+  rawFFS SCMguid_le=['0x5d9fc']

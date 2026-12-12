@@ -1,0 +1,6 @@
+scratch=tmp/phase-ddiread1/
+scratch_absent=yes (verified after postclean harness run, test ! -e tmp/phase-ddiread1)
+harness=RESULT PASS checks=46 failed=0 rc=0 (logs/phase-ddiread1-harness.log)
+seed=RESULT FAIL checks=46 failed=1 SEED_RC=1 expected (logs/phase-ddiread1-seed.log)
+postclean=RESULT PASS checks=46 failed=0 rc=0 (logs/phase-ddiread1-harness-postclean.log)
+deliverables=DDIREAD1-AUDIT.md scripts/test-ddiread1.py logs/phase-ddiread1-harness.log logs/phase-ddiread1-seed.log logs/phase-ddiread1-harness-postclean.log logs/phase-ddiread1-cleanup.log

@@ -1,0 +1,61 @@
+PASS inc :95-97 header+Graphics ['  # Graphics', '  #', '  gSiliciumPkgTokenSpaceGuid.PcdFrameBufferDelay|10000          # In Microseconds']
+PASS inc :104-105 [PcdsDynamicExDefault] ['[PcdsDynamicExDefault]', '  gMsGraphicsPkgTokenSpaceGuid.PcdPostBackgroundColoringSkipCount|0']
+PASS inc :107-109 Video 0/0 ['[PcdsDynamicDefault]', '  gEfiMdeModulePkgTokenSpaceGuid.PcdVideoHorizontalResolution|0', '  gEfiMdeModulePkgTokenSpaceGuid.PcdVideoVerticalResolution|0']
+PASS inc :111 [PcdsFeatureFlag] + :123-124 nested inc ['!include SiliciumPkg/SecureBoot-Keys.inc', '!include MdePkg/MdeLibs.dsc.inc']
+PASS inc no conditional in :104-110 ['[PcdsDynamicExDefault]', '  gMsGraphicsPkgTokenSpaceGuid.PcdPostBackgroundColoringSkipCount|0', '', '[PcdsDynamicDefault]', '  gEfiMdeModulePkgTokenSpaceGuid.PcdVideoHorizontalResolution|0', '  gEfiMdeModulePkgTokenSpaceGuid.PcdVideoVerticalResolution|0', '']
+PASS inc Video count 1 each
+PASS inc platform timeout :89 =3 (pattern corroboration) gEfiMdePkgTokenSpaceGuid.PcdPlatformBootTimeOut|3
+PASS feed a71.dsc sole include :35 [(35, '!include MooreaPkg/MooreaPkg.dsc.inc')]
+PASS feed a71.dsc zero conditionals []
+PASS feed a71.dsc :37/:97 headers + :116-117 pin '  gEfiMdeModulePkgTokenSpaceGuid.PcdVideoHorizontalResolution|4096' '  gEfiMdeModulePkgTokenSpaceGuid.PcdVideoVerticalResolution|1080'
+PASS feed order 35<85<116
+PASS feed a71.dsc :52 timeout override + :100 inc-default comment # are 0 (SiliciumPkg.dsc.inc default) and loops ModeIndex < GOP MaxMode.
+PASS hakios a71.dsc sole include :35 [(35, '!include MooreaPkg/MooreaPkg.dsc.inc')]
+PASS hakios a71.dsc zero conditionals []
+PASS hakios a71.dsc :37/:97 headers + :116-117 pin '  gEfiMdeModulePkgTokenSpaceGuid.PcdVideoHorizontalResolution|4096' '  gEfiMdeModulePkgTokenSpaceGuid.PcdVideoVerticalResolution|1080'
+PASS hakios order 35<85<116
+PASS hakios a71.dsc :52 timeout override + :100 inc-default comment # are 0 (SiliciumPkg.dsc.inc default) and loops ModeIndex < GOP MaxMode.
+PASS feed/hakios a71.dsc byte-identical
+PASS moorea sole include :25 + cond only :63 SOC [(25, '!include QcomPkg/QcomPkg.dsc.inc')][(63, '!if $(SOC_TYPE) == 0')]
+PASS qcom sole include :10 + zero conditionals [(10, '!include SiliciumPkg/SiliciumPkg.dsc.inc')]
+PASS moorea Video count 0 /home/signalss/a71/uefi/Silicon/Qualcomm/MooreaPkg/MooreaPkg.dsc.inc
+PASS qcom Video count 0 /home/signalss/a71/uefi/Silicon/Qualcomm/QcomPkg/QcomPkg.dsc.inc
+PASS SecureBoot-Keys Video count 0 /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/SecureBoot-Keys.inc
+PASS MdeLibs Video count 0 /home/signalss/a71/uefi/Mu_Basecore/MdePkg/MdeLibs.dsc.inc
+PASS hakios chain files absent
+PASS DEC Video :1986=800/:1991=600 gEfiMdeModulePkgTokenSpaceGuid.PcdVideoHorizontalResolution|800|UINT32|0x40000009
+PASS INC sha+size 8938eec290b9e4c9e478c75f9ca948156b067a5e11e3b5bfb6dfeb2f2ee48132
+PASS MOOREA sha+size 6c068ce30cc3d3afabd5c2ff65804b1c4a439512ff0128f954d975b009a371cc
+PASS QCOM sha+size 57986ebaec6204ffe1c9d226591c5395acbfb7caad849116f0ca703e393972da
+PASS DSC sha+size both ed82f9d778b5f1686f38a1ba926e68d7c3c4a7bc169d48863dc750f11f58cc53
+PASS MDE_DEC sha+size e9ec98a74017dc5a15e7a23191e3c5658370464a9948e7a6201a5911f9827b31
+PASS audit token DSCINC-PRECEDENCE-NAMED
+PASS audit token VIDEOH_DEC=800
+PASS audit token VIDEOV_DEC=600
+PASS audit token VIDEOH_INC=0
+PASS audit token VIDEOV_INC=0
+PASS audit token VIDEOH_DSC=4096
+PASS audit token VIDEOV_DSC=1080
+PASS audit token FINAL_VIDEOH=4096
+PASS audit token FINAL_VIDEOV=1080
+PASS audit token A71_INC_LINE=35
+PASS audit token MOOREA_INC_LINE=25
+PASS audit token QCOM_INC_LINE=10
+PASS audit token SIL_VIDEOH_LINE=108
+PASS audit token SIL_VIDEOV_LINE=109
+PASS audit token DSC_VIDEOH_LINE=116
+PASS audit token DSC_VIDEOV_LINE=117
+PASS audit token INC_SHA=8938eec290b9e4c9e478c75f9ca948156b067a5e11e3b5bfb6dfeb2f2ee48132
+PASS audit token MOOREA_SHA=6c068ce30cc3d3afabd5c2ff65804b1c4a439512ff0128f954d975b009a371cc
+PASS audit token QCOM_SHA=57986ebaec6204ffe1c9d226591c5395acbfb7caad849116f0ca703e393972da
+PASS audit token DSC_SHA=ed82f9d778b5f1686f38a1ba926e68d7c3c4a7bc169d48863dc750f11f58cc53
+PASS audit token MDE_DEC_SHA=e9ec98a74017dc5a15e7a23191e3c5658370464a9948e7a6201a5911f9827b31
+PASS audit token !include MooreaPkg/MooreaPkg.dsc.inc
+PASS audit token !include QcomPkg/QcomPkg.dsc.inc
+PASS audit token !include SiliciumPkg/SiliciumPkg.dsc.inc
+PASS audit token gEfiMdeModulePkgTokenSpaceGuid.PcdVideoHorizontalResolution|0
+PASS audit token gEfiMdeModulePkgTokenSpaceGuid.PcdVideoHorizontalResolution|4096
+PASS audit token [PcdsDynamicDefault]
+PASS audit token Silicon/Silicium/SiliciumPkg/SiliciumPkg.dsc.inc
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-dscinc1
+RESULT PASS checks=60 failed=0 []

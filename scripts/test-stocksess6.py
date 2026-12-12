@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""STOCKSESS6 harness. Stdlib only, `nice -n 10`, fast (stat/listdir/text only).
+Asserts STOCKSESS6-AUDIT.md tokens (SPEC-CURRENT/STALE: 0, SLOT-ORDER-PROVEN
+in WEBSTOCK1_VERDICT= form, SUPPLY-SOURCE-FOUND form as in STOCK-READY L40 +
+exact CP/CSC/HOME_CSC tokens, CP-PRESENT: NO form as found, 50958440/5853721210
+sizes, BL/AP names, CP/CSC absent + user-supply, slot map + wipe/keep,
+super/vbmeta, Odin-on-Windows + heimdall #502, STOP branches, <=BOOT gates,
+GUIDE42/GUIDE43 cap-42, RUNBOOK-CURRENT, HEAD a1ac6c9) plus live checks:
+BL/AP zip stat sizes, ~/Downloads CP/CSC DXB1 scan, STOCK-READY.md 42 lines
+L40+L10/L37 gates, WEBSTOCK1/WEBSTOCK2/STOCKZIP1/STOCKSESS5/STOCKREADY5 tokens.
+Audit path override STOCKSESS6_AUDIT=<path> (for seed test).
+--seed: copy audit to tmp/phase-stocksess6/, flip SUPPLY-SOURCE-FOUND ->
+SUPPLY-SOURCE-NOT-FOUND, validate copy -> FAIL rc1 expected, copy removed.
+Exit 0=PASS 1=FAIL.
+"""
+import os, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+AUDIT = Path(os.environ["STOCKSESS6_AUDIT"]) if os.environ.get("STOCKSESS6_AUDIT") else ROOT / "STOCKSESS6-AUDIT.md"
+SCRATCH = ROOT / "tmp" / "phase-stocksess6"
+DL = Path.home() / "Downloads"
+BL_NAME = "BL_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5.zip"
+AP_NAME = "AP_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT_meta_OS13.tar.md5.zip"
+CP_NAME = "CP_A715FXXSBDXB1_CP26043001_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5"
+CSC_NAME = "CSC_OXM_A715FOXMBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5"
+HOME_CSC_NAME = "HOME_CSC_OXM_A715FOXMBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5"
+SUPPLY_FORM = "Supply source found (SUPPLY-SOURCE-FOUND, WEBSTOCK2, Samfrew fetched + Samfw corroborates)"
+FLIP_OLD = "SUPPLY-SOURCE-FOUND"
+FLIP_NEW = "SUPPLY-SOURCE-NOT-FOUND"
+
+NEEDLES = [
+    "SPEC-CURRENT", "STALE: 0", "a1ac6c9", "81c8971", "8544b4b", "RUNBOOK-CURRENT",
+    "WEBSTOCK1_VERDICT=SLOT-ORDER-PROVEN", "SLOT-ORDER-PROVEN",
+    SUPPLY_FORM, "SUPPLY-SOURCE-FOUND", "WEBSTOCK2_VERDICT=SUPPLY-SOURCE-FOUND",
+    CP_NAME, CSC_NAME, HOME_CSC_NAME,
+    "user download same-package needed",
+    BL_NAME, AP_NAME, "50958440", "5853721210",
+    "A715FXXSBDXB1 / A715FXXSBDXB1", "SM-A715F", "SM-A716*",
+    "BL-PRESENT: YES", "AP-PRESENT: YES",
+    "CP-PRESENT: NO", "CSC-PRESENT: NO", "HOME_CSC-PRESENT: NO",
+    "DL_CP_CSC_DXB1_COUNT=0", "slot readiness 2/4",
+    "CP/CSC user-supply-needed", "map-proven-but-files-ABSENT",
+    "need same-package CP+CSC files for 4-slot load",
+    "STOP until supplied",
+    "BL→BL", "AP→AP", "CP→CP", "CSC/HOME_CSC→CSC",
+    "CSC erases the phone, HOME_CSC keeps your data",
+    "No temporal slot order asserted",
+    "SUPER-PRESENT: YES", "super.img.lz4:4963065115",
+    "VBMETA-PRESENT: YES", "vbmeta.img.lz4:3339",
+    "Odin fact (Windows only", "Odin on Windows", "Odin's internal",
+    "https://github.com/Benjamin-Dobell/Heimdall/issues/502",
+    "You can't send the compressed file to the device",
+    "NO-EVIDENCE", "--AP", "AP slot",
+    "STOP: wrong-variant AP", "≤ BOOT",
+    "GUIDE42", "GUIDE43", "42 lines", "test-guide42.py",
+]
+
+fails = []
+def check(cond, msg):
+    print(("ok  " if cond else "FAIL") + " " + msg)
+    if not cond:
+        fails.append(msg)
+    return cond
+
+def validate_text(t):
+    return [f"missing token: {n[:80]}" for n in NEEDLES if n not in t]
+
+def live_checks():
+    try:
+        bl, ap = DL / BL_NAME, DL / AP_NAME
+        check(bl.exists() and bl.stat().st_size == 50958440, f"live BL zip stat 50958440 {bl}")
+        check(ap.exists() and ap.stat().st_size == 5853721210, f"live AP zip stat 5853721210 {ap}")
+        hits = [n for n in os.listdir(DL)
+                if "A715FXXSBDXB1" in n and n.startswith(("CP_", "CSC_", "HOME_CSC_"))]
+        check(hits == [], f"live Downloads CP/CSC DXB1 absent hits={hits}")
+        sr = ROOT / "STOCK-READY.md"
+        lines = sr.read_text(errors="replace").splitlines() if sr.exists() else []
+        check(len(lines) == 42, f"live STOCK-READY.md 42 lines got={len(lines)}")
+        l40 = lines[39] if len(lines) >= 40 else ""
+        l38 = lines[37] if len(lines) >= 38 else ""
+        check("SLOT-ORDER-PROVEN" in l40, "live STOCK-READY L40 SLOT-ORDER-PROVEN token")
+        check(SUPPLY_FORM in l40, "live STOCK-READY L40 SUPPLY-SOURCE-FOUND form token")
+        check(CP_NAME in l40 and CSC_NAME in l40 and HOME_CSC_NAME in l40, "live STOCK-READY L40 exact CP/CSC/HOME_CSC tokens")
+        check("CP-PRESENT: NO" in l40 and "slot readiness 2/4" in l40, "live STOCK-READY L40 CP-PRESENT: NO form as found + 2/4")
+        check("need same-package CP+CSC files for 4-slot load" in l40, "live STOCK-READY L40 CP/CSC user-supply token")
+        check("user download same-package needed" in l40, "live STOCK-READY L40 user download token")
+        check("No temporal slot order asserted" in l40, "live STOCK-READY L40 temporal token")
+        check("Odin fact (Windows only" in l40, "live STOCK-READY L40 Odin fact (Windows only token")
+        check("https://github.com/Benjamin-Dobell/Heimdall/issues/502" in l38, "live STOCK-READY L38 heimdall #502 token")
+        check("You can't send the compressed file to the device" in l38, "live STOCK-READY L38 #502 maintainer quote token")
+        check("≤ BOOT" in lines[9] and "≤ BOOT" in lines[36], "live STOCK-READY L10/L37 <=BOOT gates")
+        ws = ROOT / "WEBSTOCK1-AUDIT.md"
+        wt = ws.read_text(errors="replace") if ws.exists() else ""
+        check("WEBSTOCK1_VERDICT=SLOT-ORDER-PROVEN" in wt, "live WEBSTOCK1 verdict token")
+        check("https://github.com/Benjamin-Dobell/Heimdall/issues/502" in wt, "live WEBSTOCK1 #502 token")
+        w2 = ROOT / "WEBSTOCK2-AUDIT.md"
+        w2t = w2.read_text(errors="replace") if w2.exists() else ""
+        check("WEBSTOCK2_VERDICT=SUPPLY-SOURCE-FOUND" in w2t, "live WEBSTOCK2 verdict token")
+        check(CP_NAME in w2t, "live WEBSTOCK2 exact CP token")
+        zz = ROOT / "STOCKZIP1-AUDIT.md"
+        zt = zz.read_text(errors="replace") if zz.exists() else ""
+        check("CP-PRESENT: NO" in zt and "DL_CP_CSC_DXB1_COUNT=0" in zt, "live STOCKZIP1 CP-PRESENT: NO + DL count tokens")
+        s5 = ROOT / "STOCKSESS5-AUDIT.md"
+        s5t = s5.read_text(errors="replace") if s5.exists() else ""
+        check("SPEC-CURRENT" in s5t and "STALE: 0" in s5t and "81c8971" in s5t, "live STOCKSESS5 SPEC-CURRENT @81c8971 tokens")
+        r5 = ROOT / "STOCKREADY5-AUDIT.md"
+        r5t = r5.read_text(errors="replace") if r5.exists() else ""
+        check("RUNBOOK-CURRENT" in r5t and "STALE: 0" in r5t and "8544b4b" in r5t, "live STOCKREADY5 RUNBOOK-CURRENT tokens")
+        g43 = ROOT / "GUIDE43-AUDIT.md"
+        gt = g43.read_text(errors="replace") if g43.exists() else ""
+        check("SUPPLY-SOURCE-FOUND" in gt and "test-guide42.py" in gt, "live GUIDE43 supply + guide42-still-PASS tokens")
+        check("slot readiness 2/4" in gt, "live GUIDE43 retained 2/4 token")
+    except Exception as e:
+        print(f"FAIL exception live: {e}")
+        fails.append(str(e))
+
+def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "--seed":
+        try:
+            text = AUDIT.read_text(errors="replace")
+        except Exception as e:
+            print(f"FAIL cannot read {AUDIT}: {e}")
+            return 1
+        SCRATCH.mkdir(parents=True, exist_ok=True)
+        seed = SCRATCH / "STOCKSESS6-AUDIT-seed.md"
+        seed.write_text(text.replace(FLIP_OLD, FLIP_NEW))
+        print(f"seed copy {seed} token {FLIP_OLD} -> {FLIP_NEW}")
+        f = validate_text(seed.read_text(errors="replace"))
+        for x in f:
+            print(f"FAIL {x}")
+        try:
+            seed.unlink(missing_ok=True)
+            try:
+                SCRATCH.rmdir()
+            except OSError:
+                pass
+            print("ok   seed copy removed")
+        except Exception as e:
+            print(f"FAIL seed cleanup: {e}")
+        print("PASS" if not f else "FAIL")
+        return 1 if f else 0
+    try:
+        check(AUDIT.exists(), f"audit present {AUDIT}")
+        t = AUDIT.read_text(errors="replace") if AUDIT.exists() else ""
+        for n in NEEDLES:
+            check(n in t, f"audit token {n[:80]}")
+        check(bool(validate_text(t.replace(FLIP_OLD, FLIP_NEW))), "seed: flipped SUPPLY-SOURCE-FOUND token rejected")
+        live_checks()
+    except Exception as e:
+        print(f"FAIL exception: {e}")
+        fails.append(str(e))
+    print("PASS" if not fails else "FAIL")
+    return 0 if not fails else 1
+
+if __name__ == "__main__":
+    sys.exit(main())

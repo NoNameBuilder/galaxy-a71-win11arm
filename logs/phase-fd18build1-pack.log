@@ -1,0 +1,23 @@
+DTB /home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/device-tree.dtb size=388050 sha=451e5946f841fab9ad8b65b16e328e03560c64001c4d5600bcac3d016a023c14 src=/home/signalss/a71/hakios/firmware/a71/uefi/device-tree.dtb
+CMD python3 scripts/pack-bootimg.py --fd tmp/phase-fd18build1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/FV/SILICIUM_UEFI.fd --out out/Mu-hakios-fd18.img --work-dir tmp/phase-fd18build1/work-pack --mu-src tmp/phase-fd18build1/uefi --dtb tmp/phase-fd18build1/device-tree.dtb
+clang --target=aarch64-linux-gnu -c BootShim.S -o BootShim.elf -DREQUIRES_KERNEL_HEADER=1 -DFD_BASE=0x9fc00000 -DFD_SIZE=0x300000
+llvm-objcopy -O binary BootShim.elf BootShim.bin
+FD chosen: tmp/phase-fd18build1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/FV/SILICIUM_UEFI.fd sha256=e272a56637199fcdaab01320cd7f1da1f3d298661721479dcbcf9b95d83f97d4 size=3145728
+model: 0 (a71.toml status.model_count=2, build_uefi.py -m default 0) toml_sha256=3633c4b4a865eedd6c31fcdc13a5fafe22d25c60c4dc496e1dc8fe7a9eabb0f0
+toml params: uefi_fd.base=0x9fc00000 uefi_fd.size=0x300000 header_version=1 kernel_compression=gzip append_dtb=True requires_kernel_header=True
+BootShim.bin: prebuilt absent (tmp/phase-fd18build1/uefi/BootShim/BootShim.bin); building from tmp copy
++ make REQUIRES_KERNEL_HEADER=1 FD_BASE=0x9fc00000 FD_SIZE=0x300000  (cwd=/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/work-pack/BootShim)
+BootShim.bin: built sha256=3346506092b16984854fcb17d74b91ce76384a5507597e07ae0cef2803ce4bfd size=464
+BootShim kernel-header check: text_offset=0x9fc00000 image_size=0x300000
+DTB: tmp/phase-fd18build1/device-tree.dtb sha256=451e5946f841fab9ad8b65b16e328e03560c64001c4d5600bcac3d016a023c14 size=388050
+ramdisk: tmp/phase-fd18build1/uefi/Resources/ramdisk sha256=b5a2c96250612366ea272ffac6d9744aaf4b45aacd96aa7cfcb931ee3b558259 size=5
+mkbootimg.py: tmp/phase-fd18build1/uefi/Resources/Scripts/mkbootimg.py sha256=55037fd1a6d6cd861add76c2083d5d4321373bf714acae3f6a40deb004c27d47
+combined=3146192 gzip=1171303 (mtime=0) kernel(gzip+dtb)=1559353
++ /usr/bin/python3 /home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/work-pack/inputs/mkbootimg.py --kernel /home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/work-pack/a71-kernel --ramdisk /home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/work-pack/inputs/ramdisk -o /home/signalss/galaxy-a71-win11arm/out/Mu-hakios-fd18.img --header_version 1
+out: /home/signalss/galaxy-a71-win11arm/out/Mu-hakios-fd18.img size=1564672 sha256=981321046441cc57396c9d7c8743e624c9aba139efef1b8a871b74a6b46e4a41
+header: magic=b'ANDROID!' kernel_size=1559353 kernel_addr=0x10008000
+pack-bootimg: OK
+
+
+pack_rc=0
+img_size=1564672 img_sha=981321046441cc57396c9d7c8743e624c9aba139efef1b8a871b74a6b46e4a41

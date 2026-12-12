@@ -1,0 +1,2 @@
+live OK: sys 2604808 sha MATCH; DBFileName ascii x2 [0x1f66e1,0x1f6711] utf16 x1 [0x1df948]; 26 interior runs exact; path-class x1/x0/x0/backslash0 hit1, all-x0 hit2; Reg-API x0 all four
+FAIL: audit token missing: 'WLANREGKEY-NO-PATH-STRINGS'

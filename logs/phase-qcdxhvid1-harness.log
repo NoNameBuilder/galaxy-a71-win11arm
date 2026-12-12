@@ -1,0 +1,16 @@
+PASS INF size=77110 sha256=f8c319e4dead (MATCH)
+PASS INF UTF-16LE BOM
+PASS INF decoded lines=369 (got 369)
+PASS token CI qcom143a count=1 lines=[102] (got 1/[102])
+PASS token CI acpi count=7 lines=[102, 103, 104, 105, 106, 107, 108] (got 7/[102, 103, 104, 105, 106, 107, 108])
+PASS token CI qc_ count=23 lines=[102, 103, 104, 105, 106, 107, 108, 143, 150, 158, 165, 174, 181, 189, 196, 205, 212, 220, 227, 337, 338, 341, 342] (got 23/[102, 103, 104, 105, 106, 107, 108, 143, 150, 158, 165, 174, 181, 189, 196, 205, 212, 220, 227, 337, 338, 341, 342])
+PASS token CI ven_ count=7 lines=[103, 104, 105, 106, 107, 108, 271] (got 7/[103, 104, 105, 106, 107, 108, 271])
+PASS token CI dev_ count=7 lines=[103, 104, 105, 106, 107, 108, 271] (got 7/[103, 104, 105, 106, 107, 108, 271])
+PASS token CI subsys count=3 lines=[106, 107, 108] (got 3/[106, 107, 108])
+PASS token CI models count=0 lines=[] (got 0/[])
+PASS token CI 7150 whole-INF occ=111 lines=93 (got 111/93)
+PASS 7150 in Models scope :101-109 == [106,107,108]
+PASS Models/NT headers x17 verbatim (got [(101, '[QC.NTARM64]'), (110, '[QCDX_Inst.NT]'), (116, '[QCDX_Inst_CLS_8180.NT]'), (122, '[QCDX_Inst_MTP_8180.NT]'), (128, '[QCDX_Inst_CLS_7150.NT]'), (134, '[QCDX_Inst_IDP_7150.NT]'), (242, '[QCDX_Inst.NT.Services]'), (245, '[QCDX_Inst_CLS_8180.NT.Services]'), (248, '[QCDX_Inst_MTP_8180.NT.Services]'), (251, '[QCDX_Inst_CLS_7150.NT.Services]'), (254, '[QCDX_Inst_IDP_7150.NT.Services]'), (267, '[QCDX_Inst.NT.Components]'), (292, '[QCDX.Files.NTarm_13]'), (307, '[QCDX.Files.NTarm_11]'), (313, '[QCDX.Files.NTarm_10]'), (323, '[QCDX.Files.NTarm_10_2]'), (326, '[QCDX.Files.NTarm_10_3]')])
+PASS HWID/desc lines verbatim x12 (got [99, 101, 102, 103, 104, 105, 106, 107, 108, 271, 337, 338])
+PASS QCDXHVID1-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

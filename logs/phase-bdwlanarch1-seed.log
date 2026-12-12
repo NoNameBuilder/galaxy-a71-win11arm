@@ -1,0 +1,2 @@
+live OK: census zip=6 tar=3 tar.gz=0 tgz=0 7z=0 lz4=25; listed zip=6 tar=3 entries zip=192 tar=22738 hits=0 skipped=0 errors=0; staged spot MATCH x2
+FAIL: audit token missing: 'zip=6'

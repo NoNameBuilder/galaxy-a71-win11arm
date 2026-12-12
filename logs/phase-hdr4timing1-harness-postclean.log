@@ -1,0 +1,61 @@
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS xml x6 exact, nearest <=235158 is 235034 [211892, 224460, 230033, 235034, 239958, 244854]
+PASS open#4 <DSIInitSequence> @239219 b'<DSIInitSequence>'
+PASS hdr4 block [235034,239219) len4185 xml/open (4185, b'<?xml')
+PASS hdr3 block [230033,234218) len4185 (reference)
+PASS core 18 hdr3 triples exact []
+PASS core 18 hdr4 triples exact (HAct1080@235257 VAct2400@235712) []
+PASS audit compare row HorizontalActive
+PASS audit compare row HorizontalFrontPorch
+PASS audit compare row HorizontalBackPorch
+PASS audit compare row HorizontalSyncPulse
+PASS audit compare row HorizontalSyncSkew
+PASS audit compare row HorizontalLeftBorder
+PASS audit compare row HorizontalRightBorder
+PASS audit compare row VerticalActive
+PASS audit compare row VerticalFrontPorch
+PASS audit compare row VerticalBackPorch
+PASS audit compare row VerticalSyncPulse
+PASS audit compare row VerticalSyncSkew
+PASS audit compare row VerticalTopBorder
+PASS audit compare row VerticalBottomBorder
+PASS audit compare row DSIRefreshRate
+PASS audit compare row DSIBitClockFrequency
+PASS audit compare row DSITEvSyncStartPos
+PASS audit compare row DSITEvSyncInitVal
+PASS hdr3 DSITiming 26 (13ovr=True+13val) exact (26, 13, [])
+PASS hdr4 DSITiming 26 (13ovr=True+13val) exact (26, 13, [])
+PASS audit DSITiming frag DSITimingCLKZeroValue=0x
+PASS audit DSITiming frag DSITimingCLKPostValue=0x
+PASS audit DSITiming frag DSITimingHSRequestValue=
+PASS audit DSITiming frag DSITimingTASureValue=`0x
+PASS core differ == [DSIBitClockFrequency] only (17 same/1 differ) ['DSIBitClockFrequency']
+PASS DSITiming differ == [CLKPostValue 0Fvs10] only (25 same/1 differ) ['DSITimingCLKPostValue']
+PASS timing total 44 = 42 same / 2 differ ['DSIBitClockFrequency', 'DSITimingCLKPostValue']
+PASS whole-block 65 pairs/side, exactly 3 differ (PanelName+BitClock+CLKPost), no one-sided tags (65, 65, ['DSIBitClockFrequency', 'DSITimingCLKPostValue', 'PanelName'], (235072, 235083, 'AMS667UK01'))
+PASS hdr4 1080 hits exact [235158, 235257]
+PASS hdr4 2400 hits exact [235163, 235712, 237234, 237279]
+PASS ctx +-32 @235158 exact+quoted, owner PanelDescription span ' Single DSI Command Mode Panel (1080x2400 24bpp)</PanelDescripti'
+PASS hdr4 hit owners contain hits (value spans) {235257: 'HorizontalActive', 235712: 'VerticalActive', 237234: 'DSITEvSyncStartPos', 237279: 'DSITEvSyncInitVal'}
+PASS audit token HDR4TIMING-COMPARED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token HDR4TIMING_BLOCK_START=235034
+PASS audit token HDR4TIMING_BLOCK_END=239219
+PASS audit token HDR4TIMING_BLOCK_LEN=4185
+PASS audit token HDR4TIMING_CORE_TAGS=18
+PASS audit token HDR4TIMING_DSITIMING_PAIRS=26
+PASS audit token HDR4TIMING_TIMING_TAGS=44
+PASS audit token HDR4TIMING_SAME=42
+PASS audit token HDR4TIMING_DIFFER=2
+PASS audit token HDR4TIMING_PANELNAME_TAG=235072
+PASS audit token HDR4TIMING_PANELNAME_AT=235083
+PASS audit token HDR4TIMING_PANELNAME_VAL=AMS667UK01
+PASS audit token HDR4TIMING_HACT_VAL=235257
+PASS audit token HDR4TIMING_VACT_VAL=235712
+PASS audit token HDR4TIMING_1080_AT=235158,235257
+PASS audit token HDR4TIMING_2400_AT=235163,235712,237234,237279
+PASS audit token HDR4TIMING_DIFF_BITCLOCK=1176500000vs1200000000
+PASS audit token HDR4TIMING_DIFF_CLKPOST=0Fvs10
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-hdr4timing1
+RESULT PASS checks=60 failed=0 []

@@ -1,0 +1,5 @@
+RESULT FAIL checks=40 failed=1 ['audit token LCDSEL-SEQUENCE-NAMED']
+seed_rc=1
+RESULT PASS checks=40 failed=0 []
+postclean_rc=0
+SCRATCH ABSENT tmp/phase-lcdsel1

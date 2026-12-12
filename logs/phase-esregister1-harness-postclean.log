@@ -1,0 +1,69 @@
+ok   exists Silicon/Qualcomm/QcomPkg/Library/PlatformBootManagerLib/PlatformBootManager.c
+ok   exists Silicon/Qualcomm/QcomPkg/Include/Protocol/EFIScm.h
+ok   exists Silicon/Qualcomm/QcomPkg/Library/PlatformBootManagerLib/PlatformBootManagerLib.inf
+ok   exists Binaries/a71/QcomPkg/Drivers/TzDxe/ScmDxeLA.inf
+ok   exists Binaries/a71/QcomPkg/Drivers/TzDxe/ScmDxe.efi
+ok   EFIScm.h sha256 pin
+ok   PlatformBootManagerLib.inf sha256 pin
+ok   ScmDxeLA.inf sha256 pin
+ok   ScmDxe.efi sha256 pin (SCMDXE1 PE)
+ok   PlatformBootManager.c sha256 pin
+ok   PlatformBootManager.c size 2731
+ok   PBM:76 exact-strip == 'ExitBootServicesCallback (' (got 'ExitBootServicesCallback (')
+ok   PBM:84 exact-strip == 'Status = gBS->LocateProtocol (&gQcomScmProtocolGuid, NULL, (VOID *)&ScmProtocol);' (got 'Status = gBS->LocateProtocol (&gQcomScmProtocolGuid, NULL, (VOID *)&ScmProtocol);')
+ok   PBM:86 exact-strip == 'DEBUG ((EFI_D_ERROR, "%a: Failed to Locate SCM Protocol! Status = %r\\n", __FUNCTION__, Status));' (got 'DEBUG ((EFI_D_ERROR, "%a: Failed to Locate SCM Protocol! Status = %r\\n", __FUNCTION__, Status));')
+ok   PBM:90 exact-strip == '// Call Exit Boot Services Callback' (got '// Call Exit Boot Services Callback')
+ok   PBM:91 exact-strip == 'Status = ScmProtocol->ScmExitBootServicesHandler(ScmProtocol);' (got 'Status = ScmProtocol->ScmExitBootServicesHandler(ScmProtocol);')
+ok   PBM:93 exact-strip == 'DEBUG ((EFI_D_ERROR, "%a: Failed to Call Exit Boot Services Callback! Status = %r\\n", __FUNCTION__, Status));' (got 'DEBUG ((EFI_D_ERROR, "%a: Failed to Call Exit Boot Services Callback! Status = %r\\n", __FUNCTION__, Status));')
+ok   PBM:103 exact-strip == 'RegisterEBSCallback ()' (got 'RegisterEBSCallback ()')
+ok   PBM:109 exact-strip == 'Status = gBS->CreateEventEx (EVT_NOTIFY_SIGNAL, TPL_CALLBACK, ExitBootServicesCallback, NULL, &gEfiEventExitBootServicesGuid, &EBSEvent);' (got 'Status = gBS->CreateEventEx (EVT_NOTIFY_SIGNAL, TPL_CALLBACK, ExitBootServicesCallback, NULL, &gEfiEventExitBootServicesGuid, &EBSEvent);')
+ok   PBM:111 exact-strip == 'DEBUG ((EFI_D_ERROR, "%a: Failed to Create ExitBootServices Event! Status = %r\\n", __FUNCTION__, Status));' (got 'DEBUG ((EFI_D_ERROR, "%a: Failed to Create ExitBootServices Event! Status = %r\\n", __FUNCTION__, Status));')
+ok   PBM:119 exact-strip == 'DeviceBootManagerBdsEntry ()' (got 'DeviceBootManagerBdsEntry ()')
+ok   PBM:122 exact-strip == 'ProtectRfsSharedArea ();' (got 'ProtectRfsSharedArea ();')
+ok   PBM:125 exact-strip == 'RegisterEBSCallback ();' (got 'RegisterEBSCallback ();')
+ok   PBM ExitBootServices lines==[76,91,109,111] got [76, 91, 109, 111]
+ok   PBM ExitBootServices occ==5 got 5
+ok   PBM ScmExitBootServicesHandler lines==[91] got [91]
+ok   PBM RegisterProtocolNotify x0
+ok   PBM CreateEventEx lines==[33,109] got [33, 109]
+ok   PBM ScmRegisterCallback x0 (distinct protocol member)
+ok   EFIScm:307 exact-strip == '/* QCOM_SCM_EXIT_BOOT_SERVICES */' (got '/* QCOM_SCM_EXIT_BOOT_SERVICES */')
+ok   EFIScm:310 exact-strip == 'Callback registered for ExitBootServices.' (got 'Callback registered for ExitBootServices.')
+ok   EFIScm:318 exact-strip == 'typedef EFI_STATUS (EFIAPI *QCOM_SCM_EXIT_BOOT_SERVICES) (' (got 'typedef EFI_STATUS (EFIAPI *QCOM_SCM_EXIT_BOOT_SERVICES) (')
+ok   EFIScm:319 exact-strip == 'IN QCOM_SCM_PROTOCOL *This);' (got 'IN QCOM_SCM_PROTOCOL *This);')
+ok   EFIScm:372 exact-strip == 'Qualcomm Technologies Inc Secure Channel Messaging (SCM) Protocol interface.' (got 'Qualcomm Technologies Inc Secure Channel Messaging (SCM) Protocol interface.')
+ok   EFIScm:377 exact-strip == 'struct _QCOM_SCM_PROTOCOL {' (got 'struct _QCOM_SCM_PROTOCOL {')
+ok   EFIScm:384 exact-strip == 'QCOM_SCM_EXIT_BOOT_SERVICES ScmExitBootServicesHandler;' (got 'QCOM_SCM_EXIT_BOOT_SERVICES ScmExitBootServicesHandler;')
+ok   EFIScm ScmExitBootServicesHandler lines==[384] got [384]
+ok   EFIScm QCOM_SCM_EXIT_BOOT_SERVICES occ==3 got 3
+ok   EFIScm ScmRegisterCallback [382] (distinct member)
+ok   ScmDxeLA:4 exact-strip == 'FILE_GUID                      = 2D7A83E3-E343-4FFB-9109-631F2EE11694' (got 'FILE_GUID                      = 2D7A83E3-E343-4FFB-9109-631F2EE11694')
+ok   ScmDxeLA:11 exact-strip == 'PE32|ScmDxe.efi|*' (got 'PE32|ScmDxe.efi|*')
+ok   ScmDxeLA.inf no [Sources] (binary-only producer)
+ok   ScmDxeLA.inf [Binaries.AARCH64]
+ok   LibInf [Sources]:10 exact-strip == 'PlatformBootManager.c' (got 'PlatformBootManager.c')
+ok   LibInf [Guids]:25 exact-strip == 'gEfiEventExitBootServicesGuid' (got 'gEfiEventExitBootServicesGuid')
+ok   LibInf [Protocols]:28 exact-strip == 'gQcomScmProtocolGuid' (got 'gQcomScmProtocolGuid')
+ok   PlatformBootManager.c RegisterProtocolNotify x0 (vicinity searched)
+ok   EFIScm.h RegisterProtocolNotify x0 (vicinity searched)
+ok   PlatformBootManagerLib.inf RegisterProtocolNotify x0 (vicinity searched)
+ok   ScmDxeLA.inf RegisterProtocolNotify x0 (vicinity searched)
+ok   uefi files scanned==11071 got 11071
+ok   scope PlatformBootManagerLib lines/occ/files==(1, 1, 2) got (1, 1, 2)
+ok   scope Include/Protocol lines/occ/files==(1, 1, 35) got (1, 1, 35)
+ok   scope QcomPkg lines/occ/files==(2, 2, 82) got (2, 2, 82)
+ok   scope Silicium lines/occ/files==(0, 0, 2556) got (0, 0, 2556)
+ok   scope BdsDxe lines/occ/files==(0, 0, 7) got (0, 0, 7)
+ok   scope uefi-whole lines/occ/files==(2, 2, 11071) got (2, 2, 11071)
+ok   whole-tree ScmExitBootServicesHandler hits==EFIScm:384+PBM:91 got [('Silicon/Qualcomm/QcomPkg/Include/Protocol/EFIScm.h', 384), ('Silicon/Qualcomm/QcomPkg/Library/PlatformBootManagerLib/PlatformBootManager.c', 91)]
+ok   audit token 'ESREGISTER-DIRECTCALL-ONLY'
+ok   audit token 'NO-HANDLER-BODY-IN-TREE'
+ok   audit token 'PlatformBootManager.c:91'
+ok   audit token 'EFIScm.h:384'
+ok   audit token 'EFIScm.h:318'
+ok   audit token 'gEfiEventExitBootServicesGuid'
+ok   audit token '11071'
+ok   audit token 'CreateEventEx'
+ok   audit token 'RegisterProtocolNotify'
+ok   audit token 'd3a035e55c890bd19c5d89b0db12e1159d5fcd5dfcfa627f7e981374c6a9303e'
+ESREGISTER1 PASS

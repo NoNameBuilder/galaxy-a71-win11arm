@@ -1,0 +1,42 @@
+SEED scratch /home/signalss/galaxy-a71-win11arm/tmp/phase-mempeimhead1/seed-MemoryInitPei.c &MemoryDescriptorCount->&MemoryDescriptorCountX FAIL-by-design
+HASH /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c 4891 dced274a5e31484b647e643fa255439a9a6f6eb5fc210671233614ed80ef2edb
+PASS  pei sha pin dced274a..ed80ef2edb
+PASS  pei bytes 4891  4891
+PASS  line count 158  158
+FAIL  segment :102-:135 verbatim (34 lines)  diff=[(120, '  GetMemoryMap (&MemoryDescriptor, &MemoryDescriptorCountX);', '  GetMemoryMap (&MemoryDescriptor, &MemoryDescriptorCount);')]
+PASS  sig :102 EFI_STATUS / :103 EFIAPI / :104 MemoryPeim (
+PASS  sig param :105 UefiMemoryBase  '  IN EFI_PHYSICAL_ADDRESS UefiMemoryBase,'
+PASS  sig param :106 UefiMemorySize)  '  IN UINT64               UefiMemorySize)'
+PASS  sig open :107 {
+PASS  params dead x1 each in file  Base=1 Size=1
+PASS  first body :108 Status=EFI_SUCCESS
+PASS  first body :109 MemoryTable[MAX..128] = {0}
+PASS  ptr decl :110 *MemoryDescriptor = NULL  '  EFI_MEMORY_REGION_DESCRIPTOR *MemoryDescriptor                                    = NULL;'
+PASS  count decl :113 UINT8 MemoryDescriptorCount = 0  '  UINT8                         MemoryDescriptorCount                               = 0;'
+FAIL  :120 GetMemoryMap out-params verbatim (MATCH GETMEMMAP1)  '  GetMemoryMap (&MemoryDescriptor, &MemoryDescriptorCountX);'
+PASS  :123 Validate bare vars (no &)  True
+PASS  :126 loop guard count var  '  for (UINT8 i = 0; i < MemoryDescriptorCount; i++) {'
+PASS  :128 AddHob(ptr[i])  '    AddHob (MemoryDescriptor[i]);'
+PASS  vicinity :112-:128 count token lines == [113,120,123,126]  [113, 120, 123, 126]
+PASS  vicinity :112-:128 ptr token lines == [120,123,128] (decl :110 in s1)  [120, 123, 128]
+PASS  order 120<123<126<128 arithmetic
+PASS  actual Get/Validate/loop lines == 120/123/126  G=[120] V=[123] L=[126]
+PASS  audit token 'MEMPEIMHEAD-SEGMENT-NAMED'
+PASS  audit token 'dced274a5e31'
+PASS  audit token 'GetMemoryMap (&MemoryDescriptor, &MemoryDescriptorCount);'
+PASS  audit token 'ValidateMemoryMap (MemoryDescriptor, MemoryDescriptorCount);'
+PASS  audit token 'for (UINT8 i = 0; i < MemoryDescriptorCount; i++) {'
+PASS  audit token 'IN EFI_PHYSICAL_ADDRESS UefiMemoryBase,'
+PASS  audit token 'IN UINT64 UefiMemorySize)'
+PASS  prior GETMEMMAP1-AUDIT.md exists
+PASS  prior GETMEMMAP1-AUDIT.md token 'MemoryInitPei.c:120'
+PASS  prior GETMEMMAP1-AUDIT.md token 'GetMemoryMap (&MemoryDescriptor, &MemoryDescriptor'
+PASS  prior GETMEMMAP1-AUDIT.md token 'MemoryPeim'
+PASS  prior HOBADD1-AUDIT.md exists
+PASS  prior HOBADD1-AUDIT.md token 'for (UINT8 i = 0; i < MemoryDescriptorCount; i++) '
+PASS  prior HOBADD1-AUDIT.md token 'AddHob (MemoryDescriptor[i]);'
+PASS  prior HOBADD1-AUDIT.md token 'ValidateMemoryMap (MemoryDescriptor, MemoryDescrip'
+PASS  prior VALIDMAP1-AUDIT.md exists
+PASS  prior VALIDMAP1-AUDIT.md token 'ValidateMemoryMap (MemoryDescriptor, MemoryDescrip'
+PASS  prior VALIDMAP1-AUDIT.md token '120 < 123 < 126 < 128'
+RESULT FAIL n=2 ['segment :102-:135 verbatim (34 lines)', ':120 GetMemoryMap out-params verbatim (MATCH GETMEMMAP1)']

@@ -1,0 +1,6 @@
+SEED Kernel2=0 Kernelx=1 seeded_bad=True
+PASS  seeded copy: Kernel 2 absent + fd/table sha differ
+PASS  seed production img untouched
+PASS  seed tmp copy removed
+seeded verify FAILed as required (rc1 by design)
+RESULT FAIL (seeded copy, rc=1 as required)

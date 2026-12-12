@@ -1,0 +1,26 @@
+PASS  Sec.c sha256 pinned  9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+PASS  scoped grep Sec/+MemoryInitPeiLib/ hits x2 :55 def :118 call  ['Sec/Sec.c:55', 'Sec/Sec.c:118']
+PASS  only Pei-named dir under SiliciumPkg is MemoryInitPeiLib
+PASS  def header :53 STATIC/:54 EFI_STATUS/:55 name/:56 {
+PASS  def close :88 SUCCESS/:89 } then :91 STATIC SecMain
+PASS  call :118 Status=InitializeMemory(); x1
+PASS  :58 UefiMemoryRegion uninit decl + :59 HobList ptr
+PASS  :62 DXE Heap bare + :63 DXE_Heap bare (returns discarded)
+PASS  :66 Base=Address + :67 Size=Length var copies
+PASS  :76 HobConstructor heap base/size/top x1
+PASS  :77 PrePeiSetHobList(HobList) + :80 MemoryPeim(Base,Size)
+PASS  :86 BuildStackHob PCD-only (no heap vars)
+PASS  flow order 62<63<66<67<70<76<77<80<86<88
+PASS  guard :64 blank/:65 comment/:66-67 copies/:68 blank/:69 comment/:70 if
+PASS  guard-true body :71 DEBUG/:72 return EFI_NOT_FOUND/:73 }/:74 blank/:75 comment/:76 HobConstructor
+PASS  guard-false fallthrough :81-83 EFI_ERROR return Status else :88 SUCCESS
+PASS  SecMain caller :119-121 EFI_ERROR->return (only on non-SUCCESS)
+PASS  SECFB1-AUDIT.md tokens
+PASS  SILICIUMBUG1-AUDIT.md tokens
+PASS  SECFIX1-AUDIT.md tokens
+PASS  SECMEM1 verdict token
+SEED flipped :70 && -> || in /home/signalss/galaxy-a71-win11arm/tmp/phase-secmem1/seed-Sec.c (scratch only)
+FAIL  seed :70 && pinned (seed copy must FAIL)  if (UefiMemoryBase == 0 || UefiMemorySize == 0) {
+PASS  production Sec.c untouched by seed
+PASS  Sec.c sha256 stable after run  9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+RESULT FAIL (1): ['seed :70 && pinned (seed copy must FAIL)']

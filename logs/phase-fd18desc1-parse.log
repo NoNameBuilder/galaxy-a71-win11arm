@@ -1,0 +1,182 @@
+FD18 img 981321046441cc57396c9d7c8743e624c9aba139efef1b8a871b74a6b46e4a41 1564672 fd e272a56637199fcdaab01320cd7f1da1f3d298661721479dcbcf9b95d83f97d4 3145728 ks 1559353 eof True unused 388050 arr 0xc070 count 89 tbl b3c605269ad0fc2710bd5d1d5bfab9cfd66edf80153362e3450997922f31d460
+FD18 idx=0 off=0xc070 name='SEC DEBUG/LOG' addr=0xa1400000 len=0x800000 hob=1 res=5 attr=0x400 mem=0 arm=0 pad=00000000
+FD18 idx=1 off=0xc0b8 name='Kernel High' addr=0xa0000000 len=0x1400000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD18 idx=2 off=0xc100 name='Kernel Top' addr=0xa1c01000 len=0xeff000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD18 idx=3 off=0xc148 name='DRAM Above Kernel' addr=0xa2b00000 len=0x1500000 hob=1 res=0 attr=0x703c07 mem=7 arm=1 pad=00000000
+FD18 idx=4 off=0xc190 name='CDSP SEC' addr=0xa4000000 len=0xc00000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD18 idx=5 off=0xc1d8 name='DRAM Above Kernel 2' addr=0xa4c00000 len=0xb500000 hob=1 res=0 attr=0x703c07 mem=7 arm=1 pad=00000000
+FD18 idx=6 off=0xc220 name='TIMA Region' addr=0xb0100000 len=0x100000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD18 idx=7 off=0xc268 name='RKP Region' addr=0xb0200000 len=0x200000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD18 idx=8 off=0xc2b0 name='DRAM Above Kernel 3' addr=0xb0400000 len=0x9c00000 hob=1 res=0 attr=0x703c07 mem=7 arm=1 pad=00000000
+FD18 idx=9 off=0xc2f8 name='Modem Shared' addr=0xba000000 len=0x6000000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD18 idx=10 off=0xc340 name='DRAM Above Kernel 4' addr=0xc0000000 len=0x2000000 hob=1 res=0 attr=0x703c07 mem=7 arm=1 pad=00000000
+FD18 idx=11 off=0xc388 name='Camera Mem' addr=0xc2000000 len=0x25800000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD18 idx=12 off=0xc3d0 name='DRAM Above Kernel 5' addr=0xe7800000 len=0x8800000 hob=1 res=0 attr=0x703c07 mem=7 arm=1 pad=00000000
+FD18 idx=13 off=0xc418 name='Payload' addr=0xf0000000 len=0x4000000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD18 idx=14 off=0xc460 name='DRAM Above Payload' addr=0xf4000000 len=0xc000000 hob=1 res=0 attr=0x703c07 mem=7 arm=1 pad=00000000
+FD18 idx=15 off=0xc4a8 name='SEC DEBUG RDX' addr=0x100000000 len=0x5900000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD18 idx=16 off=0xc4f0 name='DRAM Above Payload 2' addr=0x105900000 len=0xf7200000 hob=1 res=0 attr=0x703c07 mem=7 arm=1 pad=00000000
+FD18 idx=17 off=0xc538 name='AOP CMD DB' addr=0x85f20000 len=0x20000 hob=1 res=5 attr=0x400 mem=0 arm=0 pad=00000000
+FD18 idx=18 off=0xc580 name='SMEM' addr=0x86000000 len=0x200000 hob=1 res=5 attr=0x400 mem=0 arm=0 pad=00000000
+FD18 idx=19 off=0xc5c8 name='Removed Region (QTEE/TZApps)' addr=0x86200000 len=0x2d00000 hob=1 res=5 attr=0x400 mem=0 arm=0 pad=00000000
+FD18 idx=20 off=0xc610 name='PIL Reserved' addr=0x8ab00000 len=0xcb00000 hob=1 res=5 attr=0x400 mem=0 arm=0 pad=00000000
+FD18 idx=21 off=0xc658 name='PIL CDSP Heap Tail' addr=0x97700000 len=0x800000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD18 idx=22 off=0xc6a0 name='PIL ADSP' addr=0x97f00000 len=0x2800000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD18 idx=23 off=0xc6e8 name='WLAN MSA' addr=0x9a700000 len=0x180000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD18 idx=24 off=0xc730 name='PIL NPU' addr=0x9a880000 len=0x80000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD18 idx=25 off=0xc778 name='PIL IPA FW' addr=0x9a900000 len=0x10000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD18 idx=26 off=0xc7c0 name='PIL IPA GSI' addr=0x9a910000 len=0x5000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD18 idx=27 off=0xc808 name='PIL GPU' addr=0x9a915000 len=0x2000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD18 idx=28 off=0xc850 name='DXE Heap' addr=0x9a917000 len=0x12e9000 hob=1 res=0 attr=0x703c07 mem=7 arm=1 pad=00000000
+FD18 idx=29 off=0xc898 name='Sched Heap' addr=0x9bc00000 len=0x400000 hob=1 res=0 attr=0x703c07 mem=4 arm=1 pad=00000000
+FD18 idx=30 off=0xc8e0 name='Display Reserved' addr=0x9c000000 len=0x1800000 hob=1 res=5 attr=0x703c07 mem=0 arm=5 pad=00000000
+FD18 idx=31 off=0xc928 name='FV Region' addr=0x9f800000 len=0x200000 hob=1 res=0 attr=0x703c07 mem=4 arm=1 pad=00000000
+FD18 idx=32 off=0xc970 name='ABOOT FV' addr=0x9fa00000 len=0x200000 hob=1 res=0 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD18 idx=33 off=0xc9b8 name='UEFI FD' addr=0x9fc00000 len=0x300000 hob=1 res=0 attr=0x703c07 mem=4 arm=1 pad=00000000
+FD18 idx=34 off=0xca00 name='SEC Heap' addr=0x9ff00000 len=0x8c000 hob=1 res=0 attr=0x703c07 mem=4 arm=1 pad=00000000
+FD18 idx=35 off=0xca48 name='CPU Vectors' addr=0x9ff8c000 len=0x1000 hob=1 res=0 attr=0x703c07 mem=4 arm=1 pad=00000000
+FD18 idx=36 off=0xca90 name='MMU PageTables' addr=0x9ff8d000 len=0x3000 hob=1 res=0 attr=0x703c07 mem=4 arm=1 pad=00000000
+FD18 idx=37 off=0xcad8 name='UEFI Stack' addr=0x9ff90000 len=0x40000 hob=1 res=0 attr=0x703c07 mem=4 arm=1 pad=00000000
+FD18 idx=38 off=0xcb20 name='DBI Dump' addr=0x9ffd0000 len=0x27000 hob=1 res=0 attr=0x703c07 mem=6 arm=1 pad=00000000
+FD18 idx=39 off=0xcb68 name='Log Buffer' addr=0x9fff7000 len=0x8000 hob=1 res=0 attr=0x703c07 mem=6 arm=1 pad=00000000
+FD18 idx=40 off=0xcbb0 name='Info Blk' addr=0x9ffff000 len=0x1000 hob=1 res=0 attr=0x703c07 mem=6 arm=1 pad=00000000
+FD18 idx=41 off=0xcbf8 name='AOP_SS_MSG_RAM' addr=0xc300000 len=0x100000 hob=0 res=1 attr=0x2 mem=7 arm=6 pad=00000000
+FD18 idx=42 off=0xcc40 name='IMEM Base' addr=0x14680000 len=0x2b000 hob=0 res=1 attr=0x2 mem=7 arm=6 pad=00000000
+FD18 idx=43 off=0xcc88 name='IMEM Cookie Base' addr=0x146aa000 len=0x1000 hob=2 res=1 attr=0x2 mem=7 arm=6 pad=00000000
+FD18 idx=44 off=0xccd0 name='GCC CLK CTL' addr=0x100000 len=0xb0000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=45 off=0xcd18 name='SECURITY CONTROL' addr=0x780000 len=0x7000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=46 off=0xcd60 name='PRNG_CFG_PRNG' addr=0x790000 len=0x10000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=47 off=0xcda8 name='SDC1_REG' addr=0x7c0000 len=0x5000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=48 off=0xcdf0 name='QUPV3_0_GSI' addr=0x800000 len=0xd0000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=49 off=0xce38 name='QUPV3_1_GSI' addr=0xa00000 len=0xd0000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=50 off=0xce80 name='UFS UFS REGS' addr=0x1d80000 len=0x20000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=51 off=0xcec8 name='CRYPTO0 CRYPTO' addr=0x1dc0000 len=0x40000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=52 off=0xcf10 name='TCSR_TCSR_REGS' addr=0x1fc0000 len=0x30000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=53 off=0xcf58 name='TLMM_WEST' addr=0x3500000 len=0x300000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=54 off=0xcfa0 name='TLMM_NORTH' addr=0x3900000 len=0x300000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=55 off=0xcfe8 name='TLMM_SOUTH' addr=0x3d00000 len=0x300000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=56 off=0xd030 name='GPU_CC' addr=0x5090000 len=0x10000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=57 off=0xd078 name='GPU_CPR' addr=0x509a000 len=0x4000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=58 off=0xd0c0 name='RPMH_CPRF' addr=0xc200000 len=0xf000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=59 off=0xd108 name='QUPV3_SSC_GSI' addr=0x62600000 len=0xd0000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=60 off=0xd150 name='PERIPH_SS' addr=0x8800000 len=0x200000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=61 off=0xd198 name='MCCC_MCCC_MSTR' addr=0x90b0000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=62 off=0xd1e0 name='USB30_PRIM' addr=0xa600000 len=0x11b000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=63 off=0xd228 name='USB_RUMI' addr=0xa720000 len=0x10000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=64 off=0xd270 name='PDC_DISPLAY' addr=0xb2a0000 len=0x10000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=65 off=0xd2b8 name='PDC_DISP_SEQ' addr=0xb4a0000 len=0x10000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=66 off=0xd300 name='RPMH_BCM_BCM_TOP' addr=0xba00000 len=0x200000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=67 off=0xd348 name='SLP_CNTR' addr=0xc221000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=68 off=0xd390 name='TSENS0' addr=0xc222000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=69 off=0xd3d8 name='TSENS1' addr=0xc223000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=70 off=0xd420 name='TSENS0_TM' addr=0xc263000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=71 off=0xd468 name='PSHOLD' addr=0xc264000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=72 off=0xd4b0 name='TSENS1_TM' addr=0xc265000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=73 off=0xd4f8 name='PMIC ARB SPMI' addr=0xc400000 len=0x2800000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=74 off=0xd540 name='VIDEO_CC' addr=0xab00000 len=0x10000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=75 off=0xd588 name='NPU_CC' addr=0x9910000 len=0x10000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=76 off=0xd5d0 name='TITAN_CAM_CC' addr=0xad00000 len=0x10000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=77 off=0xd618 name='DISP_CC' addr=0xaf00000 len=0x20000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=78 off=0xd660 name='SILVER_CLK_CTL' addr=0x18280000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=79 off=0xd6a8 name='GOLD_CLK_CTL' addr=0x18282000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=80 off=0xd6f0 name='L3_CLK_CTL' addr=0x18284000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=81 off=0xd738 name='APSS_RSC_RSCCR' addr=0x18200000 len=0x30000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=82 off=0xd780 name='APSS_GIC500_GICD' addr=0x17a00000 len=0x10000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=83 off=0xd7c8 name='APSS_GIC500_GICR' addr=0x17a60000 len=0x100000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=84 off=0xd810 name='QTIMER' addr=0x17c00000 len=0x100000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=85 off=0xd858 name='APSS_WDT_TMR1' addr=0x17c10000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=86 off=0xd8a0 name='APSS_ACTPM_WRAP' addr=0x18300000 len=0xb0000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=87 off=0xd8e8 name='MDSS' addr=0xae00000 len=0x134000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 idx=88 off=0xd930 name='SMMU' addr=0x15000000 len=0xd0000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD18 overlaps count 4 [(('APSS_WDT_TMR1', 'QTIMER'), '0xf0000'), (('DISP_CC', 'MDSS'), '0x34000'), (('GPU_CC', 'GPU_CPR'), '0x6000'), (('IMEM Base', 'IMEM Cookie Base'), '0x1000')]
+FD17 img f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56 1564672 fd 1521ec9d51ec47df04c37faa09582e7478dbd7f1dd2d5f07ce5b8699a040775c 3145728 ks 1559184 eof True unused 388050 arr 0xc070 count 89 tbl 71271130f2f56ee962eda908b85a7e7ec4c9ffcf9ea7e44e0229181da945e7eb
+FD17 idx=0 off=0xc070 name='SEC DEBUG/LOG' addr=0xa1400000 len=0x800000 hob=1 res=5 attr=0x400 mem=0 arm=0 pad=00000000
+FD17 idx=1 off=0xc0b8 name='Kernel High' addr=0xa0000000 len=0x1400000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD17 idx=2 off=0xc100 name='Kernel Top' addr=0xa1c01000 len=0xeff000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD17 idx=3 off=0xc148 name='DRAM Above Kernel' addr=0xa2b00000 len=0x1500000 hob=1 res=0 attr=0x703c07 mem=7 arm=1 pad=00000000
+FD17 idx=4 off=0xc190 name='CDSP SEC' addr=0xa4000000 len=0xc00000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD17 idx=5 off=0xc1d8 name='DRAM Above Kernel' addr=0xa4c00000 len=0xb500000 hob=1 res=0 attr=0x703c07 mem=7 arm=1 pad=00000000
+FD17 idx=6 off=0xc220 name='TIMA Region' addr=0xb0100000 len=0x100000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD17 idx=7 off=0xc268 name='RKP Region' addr=0xb0200000 len=0x200000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD17 idx=8 off=0xc2b0 name='DRAM Above Kernel' addr=0xb0400000 len=0x9c00000 hob=1 res=0 attr=0x703c07 mem=7 arm=1 pad=00000000
+FD17 idx=9 off=0xc2f8 name='Modem Shared' addr=0xba000000 len=0x6000000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD17 idx=10 off=0xc340 name='DRAM Above Kernel' addr=0xc0000000 len=0x2000000 hob=1 res=0 attr=0x703c07 mem=7 arm=1 pad=00000000
+FD17 idx=11 off=0xc388 name='Camera Mem' addr=0xc2000000 len=0x25800000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD17 idx=12 off=0xc3d0 name='DRAM Above Kernel' addr=0xe7800000 len=0x8800000 hob=1 res=0 attr=0x703c07 mem=7 arm=1 pad=00000000
+FD17 idx=13 off=0xc418 name='Payload' addr=0xf0000000 len=0x4000000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD17 idx=14 off=0xc460 name='DRAM Above Payload' addr=0xf4000000 len=0xc000000 hob=1 res=0 attr=0x703c07 mem=7 arm=1 pad=00000000
+FD17 idx=15 off=0xc4a8 name='SEC DEBUG RDX' addr=0x100000000 len=0x5900000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD17 idx=16 off=0xc4f0 name='DRAM Above Payload' addr=0x105900000 len=0xf7200000 hob=1 res=0 attr=0x703c07 mem=7 arm=1 pad=00000000
+FD17 idx=17 off=0xc538 name='AOP CMD DB' addr=0x85f20000 len=0x20000 hob=1 res=5 attr=0x400 mem=0 arm=0 pad=00000000
+FD17 idx=18 off=0xc580 name='SMEM' addr=0x86000000 len=0x200000 hob=1 res=5 attr=0x400 mem=0 arm=0 pad=00000000
+FD17 idx=19 off=0xc5c8 name='Removed Region (QTEE/TZApps)' addr=0x86200000 len=0x2d00000 hob=1 res=5 attr=0x400 mem=0 arm=0 pad=00000000
+FD17 idx=20 off=0xc610 name='PIL Reserved' addr=0x8ab00000 len=0xcb00000 hob=1 res=5 attr=0x400 mem=0 arm=0 pad=00000000
+FD17 idx=21 off=0xc658 name='PIL CDSP Heap Tail' addr=0x97700000 len=0x800000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD17 idx=22 off=0xc6a0 name='PIL ADSP' addr=0x97f00000 len=0x2800000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD17 idx=23 off=0xc6e8 name='WLAN MSA' addr=0x9a700000 len=0x180000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD17 idx=24 off=0xc730 name='PIL NPU' addr=0x9a880000 len=0x80000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD17 idx=25 off=0xc778 name='PIL IPA FW' addr=0x9a900000 len=0x10000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD17 idx=26 off=0xc7c0 name='PIL IPA GSI' addr=0x9a910000 len=0x5000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD17 idx=27 off=0xc808 name='PIL GPU' addr=0x9a915000 len=0x2000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD17 idx=28 off=0xc850 name='DXE Heap' addr=0x9a917000 len=0x12e9000 hob=1 res=0 attr=0x703c07 mem=7 arm=1 pad=00000000
+FD17 idx=29 off=0xc898 name='Sched Heap' addr=0x9bc00000 len=0x400000 hob=1 res=0 attr=0x703c07 mem=4 arm=1 pad=00000000
+FD17 idx=30 off=0xc8e0 name='Display Reserved' addr=0x9c000000 len=0x1800000 hob=1 res=5 attr=0x703c07 mem=0 arm=5 pad=00000000
+FD17 idx=31 off=0xc928 name='FV Region' addr=0x9f800000 len=0x200000 hob=1 res=0 attr=0x703c07 mem=4 arm=1 pad=00000000
+FD17 idx=32 off=0xc970 name='ABOOT FV' addr=0x9fa00000 len=0x200000 hob=1 res=0 attr=0x703c07 mem=0 arm=1 pad=00000000
+FD17 idx=33 off=0xc9b8 name='UEFI FD' addr=0x9fc00000 len=0x300000 hob=1 res=0 attr=0x703c07 mem=4 arm=1 pad=00000000
+FD17 idx=34 off=0xca00 name='SEC Heap' addr=0x9ff00000 len=0x8c000 hob=1 res=0 attr=0x703c07 mem=4 arm=1 pad=00000000
+FD17 idx=35 off=0xca48 name='CPU Vectors' addr=0x9ff8c000 len=0x1000 hob=1 res=0 attr=0x703c07 mem=4 arm=1 pad=00000000
+FD17 idx=36 off=0xca90 name='MMU PageTables' addr=0x9ff8d000 len=0x3000 hob=1 res=0 attr=0x703c07 mem=4 arm=1 pad=00000000
+FD17 idx=37 off=0xcad8 name='UEFI Stack' addr=0x9ff90000 len=0x40000 hob=1 res=0 attr=0x703c07 mem=4 arm=1 pad=00000000
+FD17 idx=38 off=0xcb20 name='DBI Dump' addr=0x9ffd0000 len=0x27000 hob=1 res=0 attr=0x703c07 mem=6 arm=1 pad=00000000
+FD17 idx=39 off=0xcb68 name='Log Buffer' addr=0x9fff7000 len=0x8000 hob=1 res=0 attr=0x703c07 mem=6 arm=1 pad=00000000
+FD17 idx=40 off=0xcbb0 name='Info Blk' addr=0x9ffff000 len=0x1000 hob=1 res=0 attr=0x703c07 mem=6 arm=1 pad=00000000
+FD17 idx=41 off=0xcbf8 name='AOP_SS_MSG_RAM' addr=0xc300000 len=0x100000 hob=0 res=1 attr=0x2 mem=7 arm=6 pad=00000000
+FD17 idx=42 off=0xcc40 name='IMEM Base' addr=0x14680000 len=0x2b000 hob=0 res=1 attr=0x2 mem=7 arm=6 pad=00000000
+FD17 idx=43 off=0xcc88 name='IMEM Cookie Base' addr=0x146aa000 len=0x1000 hob=2 res=1 attr=0x2 mem=7 arm=6 pad=00000000
+FD17 idx=44 off=0xccd0 name='GCC CLK CTL' addr=0x100000 len=0xb0000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=45 off=0xcd18 name='SECURITY CONTROL' addr=0x780000 len=0x7000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=46 off=0xcd60 name='PRNG_CFG_PRNG' addr=0x790000 len=0x10000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=47 off=0xcda8 name='SDC1_REG' addr=0x7c0000 len=0x5000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=48 off=0xcdf0 name='QUPV3_0_GSI' addr=0x800000 len=0xd0000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=49 off=0xce38 name='QUPV3_1_GSI' addr=0xa00000 len=0xd0000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=50 off=0xce80 name='UFS UFS REGS' addr=0x1d80000 len=0x20000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=51 off=0xcec8 name='CRYPTO0 CRYPTO' addr=0x1dc0000 len=0x40000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=52 off=0xcf10 name='TCSR_TCSR_REGS' addr=0x1fc0000 len=0x30000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=53 off=0xcf58 name='TLMM_WEST' addr=0x3500000 len=0x300000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=54 off=0xcfa0 name='TLMM_NORTH' addr=0x3900000 len=0x300000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=55 off=0xcfe8 name='TLMM_SOUTH' addr=0x3d00000 len=0x300000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=56 off=0xd030 name='GPU_CC' addr=0x5090000 len=0x10000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=57 off=0xd078 name='GPU_CPR' addr=0x509a000 len=0x4000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=58 off=0xd0c0 name='RPMH_CPRF' addr=0xc200000 len=0xf000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=59 off=0xd108 name='QUPV3_SSC_GSI' addr=0x62600000 len=0xd0000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=60 off=0xd150 name='PERIPH_SS' addr=0x8800000 len=0x200000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=61 off=0xd198 name='MCCC_MCCC_MSTR' addr=0x90b0000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=62 off=0xd1e0 name='USB30_PRIM' addr=0xa600000 len=0x11b000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=63 off=0xd228 name='USB_RUMI' addr=0xa720000 len=0x10000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=64 off=0xd270 name='PDC_DISPLAY' addr=0xb2a0000 len=0x10000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=65 off=0xd2b8 name='PDC_DISP_SEQ' addr=0xb4a0000 len=0x10000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=66 off=0xd300 name='RPMH_BCM_BCM_TOP' addr=0xba00000 len=0x200000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=67 off=0xd348 name='SLP_CNTR' addr=0xc221000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=68 off=0xd390 name='TSENS0' addr=0xc222000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=69 off=0xd3d8 name='TSENS1' addr=0xc223000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=70 off=0xd420 name='TSENS0_TM' addr=0xc263000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=71 off=0xd468 name='PSHOLD' addr=0xc264000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=72 off=0xd4b0 name='TSENS1_TM' addr=0xc265000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=73 off=0xd4f8 name='PMIC ARB SPMI' addr=0xc400000 len=0x2800000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=74 off=0xd540 name='VIDEO_CC' addr=0xab00000 len=0x10000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=75 off=0xd588 name='NPU_CC' addr=0x9910000 len=0x10000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=76 off=0xd5d0 name='TITAN_CAM_CC' addr=0xad00000 len=0x10000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=77 off=0xd618 name='DISP_CC' addr=0xaf00000 len=0x20000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=78 off=0xd660 name='SILVER_CLK_CTL' addr=0x18280000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=79 off=0xd6a8 name='GOLD_CLK_CTL' addr=0x18282000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=80 off=0xd6f0 name='L3_CLK_CTL' addr=0x18284000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=81 off=0xd738 name='APSS_RSC_RSCCR' addr=0x18200000 len=0x30000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=82 off=0xd780 name='APSS_GIC500_GICD' addr=0x17a00000 len=0x10000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=83 off=0xd7c8 name='APSS_GIC500_GICR' addr=0x17a60000 len=0x100000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=84 off=0xd810 name='QTIMER' addr=0x17c00000 len=0x110000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=85 off=0xd858 name='APSS_WDT_TMR1' addr=0x17c10000 len=0x1000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=86 off=0xd8a0 name='APSS_ACTPM_WRAP' addr=0x18300000 len=0xb0000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=87 off=0xd8e8 name='MDSS' addr=0xae00000 len=0x134000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 idx=88 off=0xd930 name='SMMU' addr=0x15000000 len=0xd0000 hob=2 res=1 attr=0x400 mem=11 arm=6 pad=00000000
+FD17 overlaps count 4 [(('APSS_WDT_TMR1', 'QTIMER'), '0x100000'), (('DISP_CC', 'MDSS'), '0x34000'), (('GPU_CC', 'GPU_CPR'), '0x6000'), (('IMEM Base', 'IMEM Cookie Base'), '0x1000')]

@@ -1,0 +1,87 @@
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS xml x6 exact, nearest <=211971 is 211892, nearest <=224532 is 224460 [211892, 224460, 230033, 235034, 239958, 244854]
+PASS opens <DSIInitSequence> @213822/@228737/@234218
+PASS hdr1 block [211892,213822) len1930 xml/open (1930, b'<?xml')
+PASS hdr2 block [224460,228737) len4277 xml/open (4277, b'<?xml')
+PASS hdr3 block [230033,234218) len4185 (reference)
+PASS whole-block pair counts hdr1/hdr2/hdr3 = 35/67/65 (35, 67, 65)
+PASS PanelDescription open hits 211971/224532 + values verbatim ((211970, 211988, 'DSI Model (640x480 24bpp)'), (224531, 224549, 'LSI Single DSI Vidoe Mode Panel (1080x1920 24bpp)'))
+PASS ctx +-32 @211971 exact+quoted 'lName>VirtioDSI</PanelName>    <PanelDescription>DSI Model (640x'
+PASS ctx +-32 @224532 exact+quoted 'anelName>AMS622MR01</PanelName><PanelDescription>LSI Single DSI '
+PASS PanelName triples hdr1/hdr2/hdr3 ((211934, 211945, 'VirtioDSI'), (224498, 224509, 'AMS622MR01'), (230071, 230082, 'AMB667UM06'))
+PASS core 18 hdr3 triples exact (reference) []
+PASS core hdr1 15 present triples exact + 3 ABSENT (BitClock/EvSyncStart/EvSyncInit) []
+PASS core hdr2 16 present triples exact + 2 ABSENT (BitClock/EvSyncInit) []
+PASS audit core row HorizontalActive
+PASS audit core row HorizontalFrontPorch
+PASS audit core row HorizontalBackPorch
+PASS audit core row HorizontalSyncPulse
+PASS audit core row HorizontalSyncSkew
+PASS audit core row HorizontalLeftBorder
+PASS audit core row HorizontalRightBorder
+PASS audit core row VerticalActive
+PASS audit core row VerticalFrontPorch
+PASS audit core row VerticalBackPorch
+PASS audit core row VerticalSyncPulse
+PASS audit core row VerticalSyncSkew
+PASS audit core row VerticalTopBorder
+PASS audit core row VerticalBottomBorder
+PASS audit core row DSIRefreshRate
+PASS audit core row DSIBitClockFrequency
+PASS audit core row DSITEvSyncStartPos
+PASS audit core row DSITEvSyncInitVal
+PASS DSIBitClockFrequency substring x0 hdr1/hdr2, x2 hdr3
+PASS hdr1 DSITiming ABSENT x0 substring + 0 pairs (no CLKPost)
+PASS hdr2 DSITiming 26 (13ovr=True+13val) exact incl CLKPost 0x0D@228489 (26, 13, [])
+PASS hdr3 CLKPost ref 0x0F@234182
+PASS audit DSITiming frag DSITimingCLKPostValue=0x
+PASS audit DSITiming frag DSITimingCLKZeroValue=0x
+PASS audit DSITiming frag DSITimingTAGetValue=0x04
+PASS hdr3 DSITiming universe 26 26
+PASS hdr1 counts same/differ/absent = 6/9/29 (core 6/9/3, DSITiming 0/0/26) ({'same': 6, 'differ': 9, 'absent': 3}, {'same': 0, 'differ': 0, 'absent': 26}, {'same': 6, 'differ': 9, 'absent': 29})
+PASS hdr2 counts same/differ/absent = 23/19/2 (core 9/7/2, DSITiming 14/12/0) ({'same': 9, 'differ': 7, 'absent': 2}, {'same': 14, 'differ': 12, 'absent': 0}, {'same': 23, 'differ': 19, 'absent': 2})
+PASS H/V verdicts: hdr1 640x480 both DIFFER, hdr2 1080 same / 1920 DIFFER vs hdr3 1080x2400
+PASS hdr1/hdr2 Horizontal/Vertical substring x14 each
+PASS audit token HDR12TIMING-COMPARED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token HDR12TIMING_B1_BLOCK_START=211892
+PASS audit token HDR12TIMING_B1_BLOCK_END=213822
+PASS audit token HDR12TIMING_B1_BLOCK_LEN=1930
+PASS audit token HDR12TIMING_B2_BLOCK_START=224460
+PASS audit token HDR12TIMING_B2_BLOCK_END=228737
+PASS audit token HDR12TIMING_B2_BLOCK_LEN=4277
+PASS audit token HDR12TIMING_B1_PANELNAME_TAG=211934
+PASS audit token HDR12TIMING_B1_PANELNAME_AT=211945
+PASS audit token HDR12TIMING_B1_PANELNAME_VAL=VirtioDSI
+PASS audit token HDR12TIMING_B2_PANELNAME_TAG=224498
+PASS audit token HDR12TIMING_B2_PANELNAME_AT=224509
+PASS audit token HDR12TIMING_B2_PANELNAME_VAL=AMS622MR01
+PASS audit token HDR12TIMING_B1_HACT_VAL=212088
+PASS audit token HDR12TIMING_B1_HACT=640
+PASS audit token HDR12TIMING_B1_VACT_VAL=212455
+PASS audit token HDR12TIMING_B1_VACT=480
+PASS audit token HDR12TIMING_B2_HACT_VAL=224681
+PASS audit token HDR12TIMING_B2_HACT=1080
+PASS audit token HDR12TIMING_B2_VACT_VAL=225133
+PASS audit token HDR12TIMING_B2_VACT=1920
+PASS audit token HDR12TIMING_B1_CORE_TAGS=15
+PASS audit token HDR12TIMING_B1_DSITIMING_TAGS=0
+PASS audit token HDR12TIMING_B1_TIMING_PRESENT=15
+PASS audit token HDR12TIMING_B2_CORE_TAGS=16
+PASS audit token HDR12TIMING_B2_DSITIMING_TAGS=26
+PASS audit token HDR12TIMING_B2_TIMING_PRESENT=42
+PASS audit token HDR12TIMING_B1_SAME=6
+PASS audit token HDR12TIMING_B1_DIFFER=9
+PASS audit token HDR12TIMING_B1_ABSENT=29
+PASS audit token HDR12TIMING_B2_SAME=23
+PASS audit token HDR12TIMING_B2_DIFFER=19
+PASS audit token HDR12TIMING_B2_ABSENT=2
+PASS audit token HDR12TIMING_B1_BITCLOCK=ABSENT
+PASS audit token HDR12TIMING_B2_BITCLOCK=ABSENT
+PASS audit token HDR12TIMING_B1_CLKPOST=ABSENT
+PASS audit token HDR12TIMING_B2_CLKPOST=0x0D
+PASS audit token HDR12TIMING_B1_HV=640x480vs1080x2400
+PASS audit token HDR12TIMING_B2_HV=1080x1920vs1080x2400
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-hdr12timing1
+RESULT PASS checks=86 failed=0 []

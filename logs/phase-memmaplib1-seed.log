@@ -1,0 +1,38 @@
+SEED scratch /home/signalss/galaxy-a71-win11arm/tmp/phase-memmaplib1/seed-MemoryMapLib.c "MDSS"->"MDSSx"
+HASH /home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c 9123 3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99
+HASH /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c 9123 3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99
+PASS  uefi sha pin
+PASS  hakios vendored sha identical
+PASS  uefi bytes 9123
+PASS  line count 123  123
+PASS  array open :18  gMemoryDescriptor[] = {
+PASS  array close :113  };
+ROWS count=71 first=(22, 'SEC DEBUG/LOG', '0xA1400000', '0x00800000') last=(108, 'SMMU', '0x15000000', '0x000D0000')
+PASS  source entries count==71
+FAIL  rows == pinned 71 (line,name,base,size)  first_diff=[((107, 'MDSSx', '0x0AE00000', '0x00134000'), (107, 'MDSS', '0x0AE00000', '0x00134000'))]
+PASS  first entry :22 SEC DEBUG/LOG
+PASS  last entry :108 SMMU
+FAIL  MDSSDESC1-match MDSS :107 0x0AE00000+0x00134000  None
+PASS  MDSSDESC1-match QTIMER :104 0x17C00000+0x00110000  (104, 'QTIMER', '0x17C00000', '0x00110000')
+PASS  MDSSDESC1-match IMEM Base :62 0x14680000+0x0002B000  (62, 'IMEM Base', '0x14680000', '0x0002B000')
+PASS  MDSSDESC1-match IMEM Cookie Base :63 0x146AA000+0x00001000  (63, 'IMEM Cookie Base', '0x146AA000', '0x00001000')
+PASS  MDSSDESC1-match GPU_CC :76 0x05090000+0x00010000  (76, 'GPU_CC', '0x05090000', '0x00010000')
+PASS  MDSSDESC1-match GPU_CPR :77 0x0509A000+0x00004000  (77, 'GPU_CPR', '0x0509A000', '0x00004000')
+PASS  MDSSDESC1-match DISP_CC :97 0x0AF00000+0x00020000  (97, 'DISP_CC', '0x0AF00000', '0x00020000')
+PASS  MDSSDESC1-match APSS_WDT_TMR1 :105 0x17C10000+0x00001000  (105, 'APSS_WDT_TMR1', '0x17C10000', '0x00001000')
+PASS  arith 71+4+3+11==89
+PASS  arith reserved2 Kernel +9 (1->5 seg +5 reserv)
+PASS  arith reserved2 Payload +2 (1->2 seg +1 reserv)
+PASS  arith delta FD18-source==18
+PASS  FD18DESC1 count 89 token
+PASS  MEMMAP1 71 vs 89 token
+PASS  RES2 stack 75->78->89 token
+PASS  RES2 split method 5x DRAM Above Kernel
+PASS  RES2 Payload split SEC DEBUG RDX token
+PASS  MDSSDESC1 QTIMER pre-D4 0x00110000 token
+PASS  audit verdict MEMMAPLIB-SOURCE-TABLE-NAMED
+PASS  audit sha pin token
+PASS  audit delta 71+4+3+11=89 token
+PASS  audit MDSS row token
+PASS  audit QTIMER pre-D4 token
+RESULT FAIL fails=2 seed=True rows=71

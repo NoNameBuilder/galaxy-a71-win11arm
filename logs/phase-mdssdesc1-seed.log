@@ -1,0 +1,107 @@
+SEED  scratch copy /home/signalss/galaxy-a71-win11arm/tmp/phase-mdssdesc1/seed-MemoryMapLib.c "MDSS"->"MDSSx"
+HASH  uefi MemoryMapLib.c 9123 3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99
+HASH  uefi MemoryMapLib.inf 413 159424f05f845ecb993029636bd30ac167784697855a654bf95c7a202a3378ae
+HASH  hakios-vendored MemoryMapLib.c 9123 3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99
+HASH  hakios-vendored MemoryMapLib.inf 413 159424f05f845ecb993029636bd30ac167784697855a654bf95c7a202a3378ae
+PASS  hash uefi .c sha pin  3f4872e58797ac92
+PASS  hash uefi .inf sha pin
+PASS  hash hakios vendored .c identical
+PASS  hash hakios vendored .inf identical
+SCOPE uefi dir=/home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib files=2 ['MemoryMapLib.c', 'MemoryMapLib.inf']
+PASS  scope uefi files==2
+PASS  scope uefi 'GPU_CC' plain x1 in .c / x0 in .inf  c=1 inf=0
+PASS  scope uefi 'GPU_CPR' plain x1 in .c / x0 in .inf  c=1 inf=0
+PASS  scope uefi 'MDSS' plain x1 in .c / x0 in .inf  c=1 inf=0
+PASS  scope uefi 'DISP_CC' plain x1 in .c / x0 in .inf  c=1 inf=0
+PASS  scope uefi 'IMEM Base' plain x1 in .c / x0 in .inf  c=1 inf=0
+PASS  scope uefi 'IMEM Cookie Base' plain x1 in .c / x0 in .inf  c=1 inf=0
+PASS  scope uefi 'QTIMER' plain x1 in .c / x0 in .inf  c=1 inf=0
+PASS  scope uefi 'APSS_WDT_TMR1' plain x1 in .c / x0 in .inf  c=1 inf=0
+SCOPE hakios-vendored dir=/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib files=2 ['MemoryMapLib.c', 'MemoryMapLib.inf']
+PASS  scope hakios-vendored files==2
+PASS  scope hakios-vendored 'GPU_CC' plain x1 in .c / x0 in .inf  c=1 inf=0
+PASS  scope hakios-vendored 'GPU_CPR' plain x1 in .c / x0 in .inf  c=1 inf=0
+PASS  scope hakios-vendored 'MDSS' plain x1 in .c / x0 in .inf  c=1 inf=0
+PASS  scope hakios-vendored 'DISP_CC' plain x1 in .c / x0 in .inf  c=1 inf=0
+PASS  scope hakios-vendored 'IMEM Base' plain x1 in .c / x0 in .inf  c=1 inf=0
+PASS  scope hakios-vendored 'IMEM Cookie Base' plain x1 in .c / x0 in .inf  c=1 inf=0
+PASS  scope hakios-vendored 'QTIMER' plain x1 in .c / x0 in .inf  c=1 inf=0
+PASS  scope hakios-vendored 'APSS_WDT_TMR1' plain x1 in .c / x0 in .inf  c=1 inf=0
+PASS  def GPU_CC :76 exact verbatim line  {"GPU_CC", 0x05090000, 0x00010000, AddDev, MMAP_IO, UNCACHEABLE, MmIO,
+PASS  def GPU_CC literals base 0x05090000 size 0x00010000
+PASS  def GPU_CC quoted count==1 in target  1
+PASS  def GPU_CC parsed base/size == literals
+PASS  def GPU_CC base < 0x80000000  0x5090000
+PASS  def GPU_CPR :77 exact verbatim line  {"GPU_CPR", 0x0509A000, 0x00004000, AddDev, MMAP_IO, UNCACHEABLE, MmIO
+PASS  def GPU_CPR literals base 0x0509A000 size 0x00004000
+PASS  def GPU_CPR quoted count==1 in target  1
+PASS  def GPU_CPR parsed base/size == literals
+PASS  def GPU_CPR base < 0x80000000  0x509a000
+FAIL  def MDSS :107 exact verbatim line  {"MDSSx", 0x0AE00000, 0x00134000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, 
+PASS  def MDSS literals base 0x0AE00000 size 0x00134000
+FAIL  def MDSS quoted count==1 in target  0
+FAIL  def MDSS parsed base/size == literals
+PASS  def DISP_CC :97 exact verbatim line  {"DISP_CC", 0x0AF00000, 0x00020000, AddDev, MMAP_IO, UNCACHEABLE, MmIO
+PASS  def DISP_CC literals base 0x0AF00000 size 0x00020000
+PASS  def DISP_CC quoted count==1 in target  1
+PASS  def DISP_CC parsed base/size == literals
+PASS  def DISP_CC base < 0x80000000  0xaf00000
+PASS  def IMEM Base :62 exact verbatim line  {"IMEM Base", 0x14680000, 0x0002B000, NoHob, MMAP_IO, INITIALIZED, Con
+PASS  def IMEM Base literals base 0x14680000 size 0x0002B000
+PASS  def IMEM Base quoted count==1 in target  1
+PASS  def IMEM Base parsed base/size == literals
+PASS  def IMEM Base base < 0x80000000  0x14680000
+PASS  def IMEM Cookie Base :63 exact verbatim line  {"IMEM Cookie Base", 0x146AA000, 0x00001000, AddDev, MMAP_IO, INITIALI
+PASS  def IMEM Cookie Base literals base 0x146AA000 size 0x00001000
+PASS  def IMEM Cookie Base quoted count==1 in target  1
+PASS  def IMEM Cookie Base parsed base/size == literals
+PASS  def IMEM Cookie Base base < 0x80000000  0x146aa000
+PASS  def QTIMER :104 exact verbatim line  {"QTIMER", 0x17C00000, 0x00110000, AddDev, MMAP_IO, UNCACHEABLE, MmIO,
+PASS  def QTIMER literals base 0x17C00000 size 0x00110000
+PASS  def QTIMER quoted count==1 in target  1
+PASS  def QTIMER parsed base/size == literals
+PASS  def QTIMER base < 0x80000000  0x17c00000
+PASS  def APSS_WDT_TMR1 :105 exact verbatim line  {"APSS_WDT_TMR1", 0x17C10000, 0x00001000, AddDev, MMAP_IO, UNCACHEABLE
+PASS  def APSS_WDT_TMR1 literals base 0x17C10000 size 0x00001000
+PASS  def APSS_WDT_TMR1 quoted count==1 in target  1
+PASS  def APSS_WDT_TMR1 parsed base/size == literals
+PASS  def APSS_WDT_TMR1 base < 0x80000000  0x17c10000
+MISSING x1 ['MDSS']
+FAIL  missing names x0 (8/8 found)
+ARITH GPU_CC/GPU_CPR prev=0x5090000+0x10000 next=0x509a000 delta=0xa000 size>delta=True excess_live=0x6000 excess_fd18=0x6000 class=next-base-inside-prev
+PASS  arith GPU_CC/GPU_CPR delta==0xa000
+PASS  arith GPU_CC/GPU_CPR size>delta class next-base-inside-prev
+PASS  arith GPU_CC/GPU_CPR excess_live==0x6000
+FAIL  arith MDSS/DISP_CC parsed
+ARITH IMEM Base/IMEM Cookie Base prev=0x14680000+0x2b000 next=0x146aa000 delta=0x2a000 size>delta=True excess_live=0x1000 excess_fd18=0x1000 class=next-base-inside-prev
+PASS  arith IMEM Base/IMEM Cookie Base delta==0x2a000
+PASS  arith IMEM Base/IMEM Cookie Base size>delta class next-base-inside-prev
+PASS  arith IMEM Base/IMEM Cookie Base excess_live==0x1000
+ARITH QTIMER/APSS_WDT_TMR1 prev=0x17c00000+0x110000 next=0x17c10000 delta=0x10000 size>delta=True excess_live=0x100000 excess_fd18=0xf0000 class=next-base-inside-prev
+PASS  arith QTIMER/APSS_WDT_TMR1 delta==0x10000
+PASS  arith QTIMER/APSS_WDT_TMR1 size>delta class next-base-inside-prev
+PASS  arith QTIMER/APSS_WDT_TMR1 excess_live==0x100000
+FAIL  arith MDSS size 0x134000 > delta 0x100000 by 0x34000
+PASS  arith IMEM delta 0x2a000, size-delta==0x1000
+PASS  arith QTIMER live excess 0x100000 != FD18 0xf0000 (pre-D4 gap)
+PASS  OVERLAP4 pair1 GPU_CC/GPU_CPR 0x6000
+PASS  OVERLAP4 pair2 MDSS/DISP_CC 0x34000
+PASS  OVERLAP4 pair3 IMEM Base/Cookie 0x1000
+PASS  OVERLAP4 pair4 QTIMER FD18 0xf0000
+PASS  OVERLAP4 FD18DESC1 parser quote SEC DEBUG stride 0x48
+PASS  QTIMERUSE1 MemoryMapLib.c:104 method
+PASS  audit verdict MDSSDESC-DEFINITIONS-NAMED
+PASS  audit 8/8 missing x0 token
+PASS  audit verbatim line GPU_CC :76
+PASS  audit verbatim line GPU_CPR :77
+PASS  audit verbatim line MDSS :107
+PASS  audit verbatim line DISP_CC :97
+PASS  audit verbatim line IMEM Base :62
+PASS  audit verbatim line IMEM Cookie Base :63
+PASS  audit verbatim line QTIMER :104
+PASS  audit verbatim line APSS_WDT_TMR1 :105
+PASS  audit class token next-base-inside-prev
+PASS  audit MDSS delta token 0x100000 computed
+PASS  audit IMEM delta token 0x2A000 computed
+PASS  audit quoted-lines cap token
+RESULT FAIL fails=6 seed=True

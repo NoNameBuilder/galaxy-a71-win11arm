@@ -1,0 +1,42 @@
+PASS audit token 'VERDICT=PITMAP-TABLE-NAMED'
+PASS audit token 'PIT_SIZE=23324 PIT_SHA256=c6b94c4933ff8da78d04230f5f3bb0858aaf655eaac3c835d4d7ce770b1823c8 PIT_MATCH_LOGFS3=YES PIT_ENTRIES=74 PIT_DISTINCT_NAMES=72'
+PASS audit token 'PIT_LOGFS_ENTRY=59 PIT_LOGFS_ID=52 PIT_LOGFS_OFFBLK=3817 PIT_LOGFS_CNTBLK=2048 PIT_LOGFS_BYTES=8388608 PIT_LOGFS_GRP=3 PIT_LOGFS_FLASH=logfs_ufs_8mb.bin PIT_LOGFS_CORE_ORDINAL=16'
+PASS audit token 'PIT_BOOT_ENTRY=20 PIT_BOOT_ID=21 PIT_BOOT_OFFBLK=103435 PIT_BOOT_CNTBLK=16384 PIT_BOOT_BYTES=67108864 PIT_BOOT_GRP=0'
+PASS audit token 'PIT_RECOVERY_ENTRY=21 PIT_RECOVERY_ID=22 PIT_RECOVERY_OFFBLK=119819 PIT_RECOVERY_CNTBLK=20197 PIT_RECOVERY_BYTES=82726912 PIT_RECOVERY_GRP=0 BOOT_RECOVERY_ROWS=2'
+PASS audit token 'PIT_GROUPS=0:36,1:4,2:4,3:30 PIT_CORE_COUNTS=32,2,2,28'
+PASS audit token 'PIT_SORTED_CORE=YES PIT_FILEORDER_DESCENTS=4 PIT_OVERLAPS_ALL=0 PIT_OVERLAPS_CORE=0 PIT_ZERO_CNT_ROWS=2'
+PASS audit token 'GPT_SDA_BLOBS=8 GPT_PARSED_BLOBS=6 GPT_HEADERONLY_BLOBS=2 GPT_POP_EACH=32 GPT_IDX16_SDA=dqmdbg GPT_LOGFS_ROWS=0'
+PASS audit token 'GPT_VS_PITG0_DISTINCT_MATCH=32 GPT_VS_PITG0_DISTINCT_MISMATCH=1 GPT_VS_PITG0_DISTINCT_MISMATCH_NAMES=DARWIN GPT_VS_PITG0_PERROW_MATCH=190 GPT_VS_PITG0_PERROW_MISMATCH=2 GPT_VS_PITG0_PERROW_TOTAL=192 GPT_CANONICAL_MATCH=32 GPT_CANONICAL_MISMATCH=0'
+PASS audit token 'BOOTLOG_COUNTS=sda32,sdb2,sdc2,sdd28'
+PASS PIT size=23324
+PASS PIT sha256 MATCH LOGFS3
+PASS PIT entries=74 == 74 header
+PASS PIT distinct names=72 (XBL/XBL_CONFIG x2 LUN1/LUN2)
+PASS PIT LOGFS row [{'idx': 59, 'line': 915, 'Identifier': '52', 'Partition Block Size/Offset': '3817', 'Partition Block Count': '2048', 'File Offset (Obsolete)': '3', 'Partition Name': 'LOGFS', 'Flash Filename': 'logfs_ufs_8mb.bin', 'id': 52, 'grp': 3, 'off': 3817, 'cnt': 2048, 'name': 'LOGFS', 'bytes': 8388608}]
+PASS BOOT/RECOVERY rows=[(20, 21, 'BOOT', 0, 103435, 16384, 67108864), (21, 22, 'RECOVERY', 0, 119819, 20197, 82726912)]
+PASS PIT groups 0:36,1:4,2:4,3:30
+PASS PIT core counts 32,2,2,28
+PASS group3 core ABL ordinal5 LOGFS ordinal16
+PASS core file-order offset ascending each group
+PASS all-entries descents=[(31, 32), (37, 38), (41, 42), (71, 72)] (core->PGPT each group)
+PASS overlaps all=0 core=0
+PASS zero-cnt rows USERDATA#31 PAD#71
+PASS full 74-row table in audit missing=[]
+PASS GPT gpt-head.bin pop32 idx16=dqmdbg match=32 mismatch=[]
+PASS GPT gpt-head.bin pop32 idx16=dqmdbg match=32 mismatch=[]
+PASS GPT gpt-sda-head-before-rename.bin pop32 idx16=dqmdbg match=32 mismatch=[]
+PASS GPT gpt-sda-tail-before-rename.bin pop32 idx16=dqmdbg match=32 mismatch=[]
+PASS GPT gpt-after-rename.bin pop32 idx16=dqmdbg match=31 mismatch=['darwin']
+PASS GPT gpt-tail.bin pop32 idx16=dqmdbg match=31 mismatch=['darwin']
+PASS GPT header-only /home/signalss/a71/artifacts/android/gpt-tail.bin entries absent
+PASS GPT header-only /home/signalss/a71/tmp/work/device-pull/gpt-tail.bin entries absent
+PASS GPT per-row vs PITg0 match=190 mismatch=2
+PASS GPT distinct vs PIT match32 mismatch DARWIN
+PASS canonical sda GPT subset PITg0, PITg0-minus-GPT=meta4
+PASS LOGFS not in PIT group0/sda
+PASS bootlog :7599 sda count=32
+PASS bootlog :7594 sdb count=2
+PASS bootlog :7593 sdc count=2
+PASS bootlog :7604 sdd count=28
+PASS no seed leftover
+RESULT PASS

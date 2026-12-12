@@ -1,0 +1,167 @@
+SEED copy /home/signalss/galaxy-a71-win11arm/tmp/phase-bootlane/seed-Sec.c (guard && -> ||)
+sha Sec.c(live)=9977edb13aeb147e MEP=1cb5a13059605947 MemMap=3f4872e58797ac92 MemPei=dced274a5e31484b
+ok   Sec.c sha pin 9977edb1
+ok   line counts 73/184/123/158
+ok   MEP entry L15 ~'ASM_FUNC (_ModuleEntryPoint)' got='ASM_FUNC (_ModuleEntryPoint)'
+ok   MEP save x0 L20 ~'mov   x19, x0' got='mov   x19, x0'
+ok   MEP platinit L23 ~'bl    ASM_PFX (PlatformAssemblyInitialize)' got='bl    ASM_PFX (PlatformAssemblyInitialize)'
+ok   MEP vfp L33 ~'bl    ASM_PFX (ArmEnableVFP)' got='bl    ASM_PFX (ArmEnableVFP)'
+ok   MEP EL1 L37 ~'SetupExceptionLevel1' got='1:bl    ASM_PFX (SetupExceptionLevel1)'
+ok   MEP b1 L38 ~'b     ASM_PFX (MainEntryPoint)' got='b     ASM_PFX (MainEntryPoint)'
+ok   MEP EL2 L39 ~'SetupExceptionLevel2' got='2:bl    ASM_PFX (SetupExceptionLevel2)'
+ok   MEP b2 L40 ~'b     ASM_PFX (MainEntryPoint)' got='b     ASM_PFX (MainEntryPoint)'
+ok   MainEntry L42 ~'ASM_PFX (MainEntryPoint):' got='ASM_PFX (MainEntryPoint):'
+ok   stack base L44 ~'PcdCPUCoresStackBase' got='MOV64 (x0, FixedPcdGet64 (PcdCPUCoresStackBase))'
+ok   stack size L45 ~'PcdCPUCorePrimaryStackSize' got='MOV32 (x1, FixedPcdGet32 (PcdCPUCorePrimaryStackSize))'
+ok   stack end L48 ~'add   x2, x0, x1' got='add   x2, x0, x1'
+ok   mov sp L51 ~'mov   sp, x2' got='mov   sp, x2'
+ok   ldr SecEntry L63 ~'ldr   x1, =ASM_PFX (SecEntry)' got='ldr   x1, =ASM_PFX (SecEntry)'
+ok   restore arg L64 ~'mov   x0, x19' got='mov   x0, x19'
+ok   blr SecEntry L70 ~'blr   x1' got='blr   x1'
+ok   MEP order 23<42<51<63<70
+ok   MEP pre-bl no EL/stack
+ok   SecEntry def L159 ~'SecEntry (' got='SecEntry ('
+ok   SecEntry->SecMain L183 ~'SecMain (EntryArg);' got='SecMain (EntryArg);'
+ok   SecMain def L93 ~'SecMain (' got='SecMain ('
+ok   SecMain platinit L100 ~'PlatformInitialize ();' got='PlatformInitialize ();'
+ok   SecMain serial L104 ~'SerialPortInitialize ();' got='Status = SerialPortInitialize ();'
+ok   SecMain print L110 ~'PrintFirmwareVersion ();' got='PrintFirmwareVersion ();'
+ok   SecMain dbgagent L113 ~'InitializeDebugAgent' got='InitializeDebugAgent (DEBUG_AGENT_INIT_POSTMEM_SEC, NULL, NULL);'
+ok   SecMain initmem L118 ~'Status = InitializeMemory ();' got='Status = InitializeMemory ();'
+ok   SecMain order 100<104<110<118<145<152
+ok   FB def L24 ~'ClearFrameBuffer (VOID)' got='ClearFrameBuffer (VOID)'
+ok   FB space L29 ~'"Display Reserved"' got='LocateMemoryRegionByName ("Display Reserved", &FrameBufferRegion);'
+ok   FB underscore L30 ~'"Display_Reserved"' got='LocateMemoryRegionByName ("Display_Reserved", &FrameBufferRegion);'
+ok   FB guard L33 ~'FrameBufferRegion.Address != 0 && FrameBufferRegion.Length != 0' got='if (FrameBufferRegion.Address != 0 && FrameBufferRegion.Length != 0) {'
+ok   FB ZeroMem vars L34 ~'ZeroMem ((VOID *)FrameBufferRegion.Address, FrameBufferRegion.Length)' got='ZeroMem ((VOID *)FrameBufferRegion.Address, FrameBufferRegion.Length);'
+ok   Print def L40 ~'PrintFirmwareVersion (VOID)' got='PrintFirmwareVersion (VOID)'
+ok   Print clears FB L43 ~'ClearFrameBuffer ();' got='ClearFrameBuffer ();'
+ok   InitMem def L55 ~'InitializeMemory (VOID)' got='InitializeMemory (VOID)'
+ok   heap space L62 ~'"DXE Heap"' got='LocateMemoryRegionByName ("DXE Heap", &UefiMemoryRegion);'
+ok   heap underscore L63 ~'"DXE_Heap"' got='LocateMemoryRegionByName ("DXE_Heap", &UefiMemoryRegion);'
+ok   heap base copy L66 ~'UefiMemoryBase = UefiMemoryRegion.Address' got='UINTN UefiMemoryBase = UefiMemoryRegion.Address;'
+FAIL heap guard && (seed flips) L70 ~'UefiMemoryBase == 0 && UefiMemorySize == 0' got='if (UefiMemoryBase == 0 || UefiMemorySize == 0) {'
+ok   HobConstructor L76 ~'HobConstructor ((VOID *)UefiMemoryBase' got='HobList = HobConstructor ((VOID *)UefiMemoryBase, UefiMemorySize, (VOID *)UefiMemoryBase, '
+ok   PrePeiSetHobList L77 ~'PrePeiSetHobList (HobList);' got='PrePeiSetHobList (HobList);'
+ok   MemoryPeim call L80 ~'Status = MemoryPeim (UefiMemoryBase, UefiMemorySize);' got='Status = MemoryPeim (UefiMemoryBase, UefiMemorySize);'
+ok   BuildStackHob L86 ~'BuildStackHob' got='BuildStackHob (FixedPcdGet64 (PcdCPUCoresStackBase), FixedPcdGet32 (PcdCPUCorePrimaryStack'
+ok   no 0x9C000000 literal in Sec.c
+ok   array open L18 ~'gMemoryDescriptor[] = {' got='gMemoryDescriptor[] = {'
+ok   first entry L22 ~'"SEC DEBUG/LOG", 0xA1400000, 0x00800000' got='{"SEC DEBUG/LOG", 0xA1400000, 0x00800000, AddMem, MEM_RES, UNCACHEABLE, Reserv, UNCACHED_U'
+ok   pristine heap L48 ~'"DXE Heap", 0x97700000, 0x04500000' got='{"DXE Heap", 0x97700000, 0x04500000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},'
+ok   pristine FB L50 ~'"Display Reserved", 0x9C000000, 0x01800000' got='{"Display Reserved", 0x9C000000, 0x01800000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_T'
+ok   QTIMER pristine L104 ~'"QTIMER", 0x17C00000, 0x00110000' got='{"QTIMER", 0x17C00000, 0x00110000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE},'
+ok   WDT pristine L105 ~'"APSS_WDT_TMR1", 0x17C10000, 0x00001000' got='{"APSS_WDT_TMR1", 0x17C10000, 0x00001000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE},'
+ok   MDSS L107 ~'"MDSS", 0x0AE00000, 0x00134000' got='{"MDSS", 0x0AE00000, 0x00134000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE},'
+ok   last entry L108 ~'"SMMU", 0x15000000, 0x000D0000' got='{"SMMU", 0x15000000, 0x000D0000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE},'
+ok   array close L113 ~'};' got='};'
+ok   GetMemoryMap def L116 ~'GetMemoryMap (' got='GetMemoryMap ('
+ok   get ptr :121 L121 ~'*MemoryDescriptor      = gMemoryDescriptor;' got='*MemoryDescriptor      = gMemoryDescriptor;'
+ok   ARRAY_SIZE :122 L122 ~'ARRAY_SIZE (gMemoryDescriptor)' got='*MemoryDescriptorCount = ARRAY_SIZE (gMemoryDescriptor);'
+ok   pristine count 71 actual=71
+ok   71+4+3+11=89 quoted arithmetic
+ok   get call :120 L120 ~'GetMemoryMap (&MemoryDescriptor, &MemoryDescriptorCount);' got='GetMemoryMap (&MemoryDescriptor, &MemoryDescriptorCount);'
+ok   validate :123 L123 ~'ValidateMemoryMap (MemoryDescriptor, MemoryDescriptorCount);' got='ValidateMemoryMap (MemoryDescriptor, MemoryDescriptorCount);'
+ok   loop :126 L126 ~'for (UINT8 i = 0; i < MemoryDescriptorCount; i++)' got='for (UINT8 i = 0; i < MemoryDescriptorCount; i++) {'
+ok   AddHob :128 L128 ~'AddHob (MemoryDescriptor[i]);' got='AddHob (MemoryDescriptor[i]);'
+ok   cache branch :131 L131 ~'HobOnlyNoCacheSetting' got='if (MemoryDescriptor[i].HobOption == HobOnlyNoCacheSetting) {'
+ok   MMU fill :136 L136 ~'MemoryTable[Index].PhysicalBase = MemoryDescriptor[i].Address;' got='MemoryTable[Index].PhysicalBase = MemoryDescriptor[i].Address;'
+ok   Index++ :142 L142 ~'Index++;' got='Index++;'
+ok   ArmConfigureMmu :146 L146 ~'ArmConfigureMmu (MemoryTable, &TranslationTableBase, &TranslationTableSize)' got='Status = ArmConfigureMmu (MemoryTable, &TranslationTableBase, &TranslationTableSize);'
+ok   MemoryPeim param dead x1
+ok   MemoryPeim size param dead x1
+ok   Validate def L43 ~'ValidateMemoryMap (' got='ValidateMemoryMap ('
+ok   cap assert :50 L50 ~'MAX_ARM_MEMORY_REGION_DESCRIPTOR_COUNT' got='ASSERT (MemoryDescriptorCount - 1 < MAX_ARM_MEMORY_REGION_DESCRIPTOR_COUNT);'
+ok   guard :65 L65 ~'CurrentRegion->Address < FixedPcdGet64 (PcdSystemMemoryBase)' got='if (CurrentRegion->Address < FixedPcdGet64 (PcdSystemMemoryBase)) {'
+ok   guard continue :66 L66 ~'continue;' got='continue;'
+ok   overlap :70 L70 ~'EndAddress > NextRegion->Address' got='if (EndAddress > NextRegion->Address) {'
+ok   IsInvalid :74 L74 ~'IsInvalid = TRUE;' got='IsInvalid = TRUE;'
+ok   CpuDeadLoop :80 L80 ~'CpuDeadLoop ();' got='CpuDeadLoop ();'
+ok   AddHob def :86 L86 ~'AddHob (IN EFI_MEMORY_REGION_DESCRIPTOR MemoryRegion)' got='AddHob (IN EFI_MEMORY_REGION_DESCRIPTOR MemoryRegion)'
+ok   BuildResource :93 L93 ~'BuildResourceDescriptorHob' got='BuildResourceDescriptorHob (MemoryRegion.ResourceType, MemoryRegion.ResourceAttribute, Mem'
+ok   BuildAlloc :98 L98 ~'BuildMemoryAllocationHob' got='BuildMemoryAllocationHob (MemoryRegion.Address, MemoryRegion.Length, MemoryRegion.MemoryTy'
+ok   PCD base a71.dsc:68 L68 ~'PcdSystemMemoryBase|0x80000000' got='gArmTokenSpaceGuid.PcdSystemMemoryBase|0x80000000'
+out/Mu-hakios-orig.img cnt=71 distinct=71 off=0xb070 ov=4 [('GPU_CC', 'GPU_CPR', 24576, 16384), ('MDSS', 'DISP_CC', 212992, 131072), ('IMEM Base', 'IMEM Cookie Base', 4096, 4096), ('QTIMER', 'APSS_WDT_TMR1', 1048576, 4096)] tf=0 le=0
+ok   out/Mu-hakios-orig.img count/distinct 71/71
+ok   out/Mu-hakios-orig.img dup Kernel/Payload 1/1
+ok   out/Mu-hakios-orig.img QTIMER len 0x110000
+ok   out/Mu-hakios-orig.img heap (2540699648, 72351744)
+ok   out/Mu-hakios-orig.img TimerFreq/le 0/0
+out/Mu-a71-boot-bisect.img cnt=71 distinct=71 off=0xc070 ov=4 [('GPU_CC', 'GPU_CPR', 24576, 16384), ('MDSS', 'DISP_CC', 212992, 131072), ('IMEM Base', 'IMEM Cookie Base', 4096, 4096), ('QTIMER', 'APSS_WDT_TMR1', 1048576, 4096)] tf=1 le=0
+ok   out/Mu-a71-boot-bisect.img count/distinct 71/71
+ok   out/Mu-a71-boot-bisect.img dup Kernel/Payload 1/1
+ok   out/Mu-a71-boot-bisect.img QTIMER len 0x110000
+ok   out/Mu-a71-boot-bisect.img heap (2540699648, 72351744)
+ok   out/Mu-a71-boot-bisect.img TimerFreq/le 1/0
+out/Mu-hakios-fd17.img cnt=89 distinct=84 off=0xc070 ov=4 [('GPU_CC', 'GPU_CPR', 24576, 16384), ('MDSS', 'DISP_CC', 212992, 131072), ('IMEM Base', 'IMEM Cookie Base', 4096, 4096), ('QTIMER', 'APSS_WDT_TMR1', 1048576, 4096)] tf=1 le=1
+ok   out/Mu-hakios-fd17.img count/distinct 89/84
+ok   out/Mu-hakios-fd17.img dup Kernel/Payload 5/2
+ok   out/Mu-hakios-fd17.img QTIMER len 0x110000
+ok   out/Mu-hakios-fd17.img heap (2593222656, 19828736)
+ok   out/Mu-hakios-fd17.img TimerFreq/le 1/1
+ok   out/Mu-hakios-fd17.img overlaps4 excess set
+ok   out/Mu-hakios-fd17.img pair bases <0x80000000
+out/Mu-hakios-fd18.img cnt=89 distinct=89 off=0xc070 ov=4 [('GPU_CC', 'GPU_CPR', 24576, 16384), ('MDSS', 'DISP_CC', 212992, 131072), ('IMEM Base', 'IMEM Cookie Base', 4096, 4096), ('QTIMER', 'APSS_WDT_TMR1', 983040, 4096)] tf=1 le=1
+ok   out/Mu-hakios-fd18.img count/distinct 89/89
+ok   out/Mu-hakios-fd18.img dup Kernel/Payload 1/1
+ok   out/Mu-hakios-fd18.img QTIMER len 0x100000
+ok   out/Mu-hakios-fd18.img heap (2593222656, 19828736)
+ok   out/Mu-hakios-fd18.img TimerFreq/le 1/1
+ok   out/Mu-hakios-fd18.img overlaps4 excess set
+ok   out/Mu-hakios-fd18.img pair bases <0x80000000
+ok   QTIMER excess FD17/FD18
+ok   WDT offset arithmetic 0x10000 (not 0x100000)
+ok   WDT offset define L7 ~'#define APSS_WDT_OFFSET                  0x10000' got='#define APSS_WDT_OFFSET                  0x10000'
+ok   WDT enable define L12 ~'#define APSS_WDT_ENABLE_OFFSET           0x8' got='#define APSS_WDT_ENABLE_OFFSET           0x8'
+ok   DisableWD def L14 ~'DisableWatchDogTimer ()' got='DisableWatchDogTimer ()'
+ok   QTIMER locate :20 L20 ~'LocateMemoryRegionByName ("QTIMER", &QTimerRegion)' got='Status = LocateMemoryRegionByName ("QTIMER", &QTimerRegion);'
+ok   WDT write :26 L26 ~'QTimerRegion.Address + APSS_WDT_OFFSET + APSS_WDT_ENABLE_OFFSET, 0x0' got='MmioWrite32 (QTimerRegion.Address + APSS_WDT_OFFSET + APSS_WDT_ENABLE_OFFSET, 0x0);'
+ok   WD caller :33 L33 ~'DisableWatchDogTimer ();' got='DisableWatchDogTimer ();'
+ok   WDT write addr 0x17C10008
+ok   GetPlatformTimerFreq :26 L26 ~'GetPlatformTimerFreq (' got='GetPlatformTimerFreq ('
+ok   TimerFreq assign :32 L32 ~'TimerFreq = ArmGenericTimerGetTimerFreq ();' got='TimerFreq = ArmGenericTimerGetTimerFreq ();'
+ok   ASSERT :34 L34 ~'ASSERT (TimerFreq != 0);' got='ASSERT (TimerFreq != 0);'
+ok   NanoSecondDelay caller :111 L111 ~'GetPlatformTimerFreq ()' got='TimerTicks64 = MulDivWithRounding (NanoSeconds, GetPlatformTimerFreq (), 1000000000U, TRUE'
+ok   phy read :64 L64 ~'Freq = ArmReadCntFrq ();' got='Freq = ArmReadCntFrq ();'
+ok   phy fallback :66 L66 ~'PcdTimerFreqOverwrite' got='Freq = FixedPcdGet64 (PcdTimerFreqOverwrite);'
+ok   mrs cntfrq :48 L48 ~'mrs   x0, cntfrq_el0' got='mrs   x0, cntfrq_el0           // Read CNTFRQ'
+ok   FB delay :108 L108 ~'MicroSecondDelay (FB_DELAY_US);' got='MicroSecondDelay (FB_DELAY_US);'
+ok   el3 patch tokens
+ok   live PlatformHelper pristine stub
+ok   TimerFreq string source
+ok   parse def :32 L32 ~'KepParseAllocatedMemory (' got='KepParseAllocatedMemory ('
+ok   parse record gate :43 L43 ~'MemoryType == EfiLoaderCode' got='if (MemoryType == EfiLoaderCode && LoaderCount < MAX_LOADER_RANGES) {'
+ok   winload gate :52 L52 ~'IsWinloadMemory (LoaderBase[i], LoaderEnd[i])' got='if (IsWinloadMemory (LoaderBase[i], LoaderEnd[i])) {'
+ok   hook def :62 L62 ~'KepAllocatePagesHook (' got='KepAllocatePagesHook ('
+ok   orig alloc :71 L71 ~'mOrigAllocatePages (Type, MemoryType, Pages, Memory)' got='Status = mOrigAllocatePages (Type, MemoryType, Pages, Memory);'
+ok   parse gate :77 L77 ~'!KepParseAllocatedMemory' got='if (!KepParseAllocatedMemory ((EFI_PHYSICAL_ADDRESS)(*Memory), Pages, MemoryType)) {'
+ok   restore :82 L82 ~'gBS->AllocatePages = mOrigAllocatePages;' got='gBS->AllocatePages = mOrigAllocatePages;'
+ok   unprotect :92 L92 ~'SetWinloadProtection (FALSE)' got='Status = SetWinloadProtection (FALSE);'
+ok   patch call :99 L99 ~'ApplyPlatformErrataPatches (mWinloadBase, mWinloadEnd);' got='ApplyPlatformErrataPatches (mWinloadBase, mWinloadEnd);'
+ok   reprotect :102 L102 ~'SetWinloadProtection (TRUE)' got='Status = SetWinloadProtection (TRUE);'
+ok   errata def :45 L45 ~'ApplyPlatformErrataPatches (' got='ApplyPlatformErrataPatches ('
+ok   errata guard :49 L49 ~'#if HAS_ACTLR_EL1_UNIMPLEMENTED_ERRATA == 1' got='#if HAS_ACTLR_EL1_UNIMPLEMENTED_ERRATA == 1'
+ok   helper guard :15 L15 ~'#if HAS_ACTLR_EL1_UNIMPLEMENTED_ERRATA == 1' got='#if HAS_ACTLR_EL1_UNIMPLEMENTED_ERRATA == 1'
+ok   macro=0 Moorea:20 L20 ~'HAS_ACTLR_EL1_UNIMPLEMENTED_ERRATA         = 0' got='HAS_ACTLR_EL1_UNIMPLEMENTED_ERRATA         = 0'
+ok   no a71 macro override
+ok   audit token 'BOOTLANE-CHAIN-NAMED'
+ok   audit token '71 + 4 + 3 + 11 = 89'
+ok   audit token '0x10000'
+ok   audit token '0x100000'
+ok   audit token 'macro=0'
+ok   audit token 'ArmConfigureMmu'
+ok   audit token 'CpuDeadLoop'
+ok   audit token 'TimerFreq != 0'
+ok   audit token 'D1'
+ok   audit token 'DisplayDxe'
+ok   prior SECFB1-AUDIT.md token 'SECFB-SECC-NAMED'
+ok   prior MEMMAPLIB1-AUDIT.md token '71 entries'
+ok   prior QTNEIGH1-AUDIT.md token '0xf0000'
+ok   prior EL3TARGET1-AUDIT.md token 'EL3TARGET-HAKIOS-CONFIRMED'
+ok   prior OVERLAP4_1-AUDIT.md token 'OVERLAP4-PAIRS-NAMED'
+ok   prior PATCHMANIFEST1-AUDIT.md token 'in-FD17=2'
+sha-after Sec.c=9977edb13aeb147e (must equal 9977edb13aeb147e...)
+ok   Sec.c sha stable after
+SEED-SCRATCH-CLEANED exists=False
+RESULT FAIL rc=1 fails=1 [seed]
+FAILURE: heap guard && (seed flips) L70 ~'UefiMemoryBase == 0 && UefiMemorySize == 0' got='if (UefiMemoryBase == 0 || UefiMemorySize == 0) {'

@@ -1,0 +1,39 @@
+SEED scratch /home/signalss/galaxy-a71-win11arm/tmp/phase-memmaptail1/seed-MemoryMapLib.c "SMMU"->"SMMUx"
+HASH /home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c 9123 3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99
+HASH /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c 9123 3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99
+PASS  uefi sha pin 3f4872e5..cbfde99
+PASS  hakios sha identical
+PASS  uefi bytes 9123
+PASS  line count 123  123
+FAIL  lines 100-123 verbatim (24)  diff=[(108, '  {"SMMUx", 0x15000000, 0x000D0000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE},', '  {"SMMU", 0x15000000, 0x000D0000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE},')]
+PASS  array close :113 };  '};'
+PASS  terminator :109-:113 verbatim  ['', '  // Device Regions (AddDev entries above)', '', '  // Register Regions (AddDev MMAP_IO entries above)', '};']
+ROWS count=71 last3=[(106, 'APSS_ACTPM_WRAP', '0x18300000', '0x000B0000'), (107, 'MDSS', '0x0AE00000', '0x00134000'), (108, 'SMMUx', '0x15000000', '0x000D0000')]
+PASS  entry count ==71
+FAIL  last 3 entries :106-:108 verbatim  [(106, 'APSS_ACTPM_WRAP', '0x18300000', '0x000B0000'), (107, 'MDSS', '0x0AE00000', '0x00134000'), (108, 'SMMUx', '0x15000000', '0x000D0000')]
+PASS  QTIMER headline :104 in tail
+PASS  C:118 count param  '  OUT UINT8                         *MemoryDescriptorCount)'
+PASS  C:121 descriptor assign  '  *MemoryDescriptor      = gMemoryDescriptor;'
+PASS  C:122 ARRAY_SIZE count  '  *MemoryDescriptorCount = ARRAY_SIZE (gMemoryDescriptor);'
+PASS  Base.h:1411 ARRAY_SIZE def  '#define ARRAY_SIZE(Array)  (sizeof (Array) / sizeof ((Array)[0]))'
+PASS  sizeof/element tokens
+PASS  MMAP_H:11 MAX bound 128  '#define MAX_ARM_MEMORY_REGION_DESCRIPTOR_COUNT 128'
+PASS  MMAP_H:116 count doc  '  @param[out] MemoryDescriptorCount        - The Number of Entries in the Memory Map.'
+PASS  MMAP_H:121 proto count  '  OUT UINT8                         *MemoryDescriptorCount);'
+PASS  PEI:50 assert < MAX  '  ASSERT (MemoryDescriptorCount - 1 < MAX_ARM_MEMORY_REGION_DESCRIPTOR_COUNT);'
+PASS  no standalone literal 71 in C
+PASS  derived==counted: ARRAY_SIZE(gMemoryDescriptor) & rows==71
+PASS  post-array :114-:123 verbatim  ['', 'VOID', 'GetMemoryMap (']
+PASS  post-array functions == [GetMemoryMap]  ['GetMemoryMap']
+PASS  post-array VOID/GetMemoryMap/{/}/count lines
+PASS  no extra fn defs post-array
+PASS  audit token 'MEMMAPTAIL-TAIL-NAMED'
+PASS  audit token '3f4872e5'
+PASS  audit token 'SMMU'
+PASS  audit token 'APSS_ACTPM_WRAP'
+PASS  audit token 'ARRAY_SIZE (gMemoryDescriptor)'
+PASS  audit token 'GetMemoryMap'
+PASS  audit token 'MAX_ARM_MEMORY_REGION_DESCRIPTOR_COUNT'
+PASS  prior MEMMAPLIB1 tail token SMMU :108
+PASS  prior MDSS :107 token
+RESULT FAIL n=2 ['lines 100-123 verbatim (24)', 'last 3 entries :106-:108 verbatim']

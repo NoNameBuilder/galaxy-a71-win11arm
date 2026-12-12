@@ -1,0 +1,10 @@
+vendor/drivers/Drivers/WLAN/WLANMDSP.MBN 3983056 74a3040c1399b99abeed4b60e87af72682c3395f29fb1c2155e930d655bfcd8e
+vendor/drivers/Drivers/WLAN/bdwlan.bin 26328 902d380c3a59f5af480d5e4f748a5b577dadcb99b602d27a54ddc88724fe8fd9
+vendor/drivers/Drivers/WLAN/Data.msc 648168 cb869f99c7fac713d4b271c4ca656f32338347e18c2668714523bf8a97578e5b
+vendor/drivers/Drivers/WLAN/qcwlan7150.inf 28484 2749edfca75f481fd2851aaf9249c0cf703fb02efe4d1fc2e16b0040fdc591fe
+vendor/drivers/Drivers/WLAN/qcwlan7150.sys 2604808 d0633f09a647274126d325a5b3d71d1ec248baa9f20fcf23c78f248a43cc3c16
+vendor/drivers/Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.inf 41340 e1f7c4035c8b4cf99abf53dee4f94765f2d99b93be6053b4ef232863827c26ab
+vendor/drivers/Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.sys 784600 ec282849a4fced122f8ec006db1871e88d2ce9b9ac763602a65be2efcd358ceb
+vendor/drivers/Drivers/WLAN/bdwlan30.bin ABSENT
+vendor/drivers/Drivers/WLAN/regdb.bin ABSENT
+vendor/drivers/Drivers/WLAN/data.msc ABSENT

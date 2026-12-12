@@ -1,0 +1,41 @@
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/KernelErrataPatcherLib.c sha+len+lines  d493a1a32877 len=5243
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/MemoryAttribute.c sha+len+lines  cef98e82440d len=1445
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/KernelErrataPatcherLib.inf sha+len+lines  2573cad1b8a7 len=916
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/KernelErrataPatcherLib.h sha+len+lines  542e4fec020f len=686
+PASS  KEP :60-66 KepAllocatePagesHook sig (EFI_STATUS/EFIAPI/name/Type/MemoryType/Pages/Memory) close :108
+PASS  KEP helper :32 KepParseAllocatedMemory :43 EfiLoaderCode :52 IsWinloadMemory
+PASS  KEP :71-86 orig AllocatePages, error return, parse guard, restore, CRC32
+PASS  KEP :89-107 range DEBUG, Unprotect(FALSE)+DEBUG+returnSUCCESS, ApplyPlatformErrataPatches, Reprotect(TRUE)+DEBUG
+PASS  KEP :110-114 KepExitBootServicesHook sig (ImageHandle/MapKey) close :157
+PASS  KEP :121-156 restore EBS, CRC32, zero-range goto exit, shellcode goto exit, patch, delegate orig
+PASS  KEP.c count '[KEP]'==5  5
+PASS  KEP.c count 'KEP'==5  5
+PASS  KEP.c count 'Unprotect'==4  4
+PASS  KEP.c count 'Reprotect'==4  4
+PASS  KEP.c count 'Unprotect Winload'==4  4
+PASS  KEP.c count 'Reprotect Winload'==4  4
+PASS  KEP.c count 'Winload'==27  27
+PASS  KEP.c count 'SetWinloadProtection'==4  4
+PASS  KEP.c count 'InstallProtocol'==0  0
+PASS  KEP.c [KEP] lines == 89,94,104,141,151
+PASS  MemoryAttribute.c :27-28 SetWinloadProtection(IN BOOLEAN Enable)
+PASS  MemoryAttribute.c :31-38 NULL proto -> EFI_SUCCESS silent; zero range -> EFI_INVALID_PARAMETER
+PASS  MemoryAttribute.c :41 WinloadLength ALIGN_VALUE page; :44-45 Set/ClearMemoryAttributes EFI_MEMORY_RO ternary
+PASS  MemoryAttribute.c :49-52 LocateMemoryAttributeProtocol LocateProtocol gEfiMemoryAttributeProtocolGuid
+PASS  MemoryAttribute.c count '[KEP]'==0  0
+PASS  MemoryAttribute.c count 'KEP'==0  0
+PASS  MemoryAttribute.c count 'Unprotect'==0  0
+PASS  MemoryAttribute.c count 'Reprotect'==0  0
+PASS  MemoryAttribute.c count 'Unprotect Winload'==0  0
+PASS  MemoryAttribute.c count 'Reprotect Winload'==0  0
+PASS  MemoryAttribute.c count 'Winload'==14  14
+PASS  MemoryAttribute.c count 'SetWinloadProtection'==1  1
+PASS  MemoryAttribute.c count 'InstallProtocol'==0  0
+PASS  INF :10 BASE_NAME :14 LIBRARY_CLASS=KernelErrataPatcherLib|DXE_DRIVER :15 CONSTRUCTOR
+PASS  INF :18-20 sources KEP.c/MemoryAttribute.c/Winload.c :36 gEfiMemoryAttributeProtocolGuid
+PASS  KEP.c constructor :183 name :191 CreateEventEx ReadyToBootHandler gEfiEventReadyToBootGuid :194 err->SUCCESS :198 LocateMemoryAttributeProtocol
+PASS  KEP.c ReadyToBootHandler :161 saves origs :166-167 assigns hooks :170-171 CloseEvent :178
+PASS  lib-wide InstallProtocol x0 + InstallMultipleProtocolInterfaces x0 (6 files)  0/0
+PASS  header :32 SetWinloadProtection decl
+PASS  audit tokens present
+RESULT PASS

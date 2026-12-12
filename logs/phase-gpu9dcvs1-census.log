@@ -1,0 +1,78 @@
+size=2875504 sha256=02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c
+DCVS A 25 ['0x12d8db', '0x130bdc', '0x131c5d', '0x131c9d', '0x132154', '0x132773', '0x1327fc', '0x13c9a0', '0x13c9b0', '0x2a3a78', '0x2a3b98', '0x2af214', '0x2af22c', '0x2af523', '0x2af53b', '0x2af57b', '0x2af593', '0x2af5d3', '0x2af5eb', '0x2af62b', '0x2af643', '0x2b1112', '0x2b115a', '0x2b11a8', '0x2b11bf']
+DCVS U 1 ['0x13d666']
+dcvs A 0 []
+dcvs U 0 []
+PILRegistration A 1 ['0x2a3cc0']
+PILRegistration U 0 []
+PILActivation A 1 ['0x2a3cd0']
+PILActivation U 0 []
+DCVS\%s A 1 ['0x2a3b98']
+DCVS\%s U 0 []
+pre[0x2a330f,0x2a3b0f) total=63 A=28 U=35
+0x2a3310 U 'terString'
+0x2a3328 U 'InternalDAC'
+0x2a3340 U 'HardwareInformation.DacType'
+0x2a3378 U 'Version %2.2i.%2.2i'
+0x2a33a0 U 'HardwareInformation.BiosString'
+0x2a33e0 U 'HardwareInformation.MemorySize'
+0x2a3420 U 'QCOM_AVStream_8974'
+0x2a3448 U 'VEN_QCOM&DEV__AVSTREAM'
+0x2a3478 U 'QCOM_AVSTREAM'
+0x2a3498 U 'Qualcomm Camera AVStream Mini Driver'
+0x2a34e8 A 'SecureCarveoutSize'
+0x2a3500 A 'NumSecureStructMemPages'
+0x2a3516 U 'sUEFIDisplayInfo'
+0x2a3538 A 'unknown_error'
+0x2a3548 U 'QCOM\\OPM_PUB.PROVISION'
+0x2a3578 U 'QCOM\\OPM_PRIV.PROVISION'
+0x2a35a8 U 'Microsoft Primitive Provider'
+0x2a35f0 U 'ChainingModeCBC'
+0x2a3610 U 'ChainingMode'
+0x2a3630 U 'ObjectLength'
+0x2a3650 U 'KeyDataBlob'
+0x2a3668 U 'BlockLength'
+0x2a3680 U 'SHA1'
+0x2a3690 U '\\DosDevices\\C:\\data\\users\\public\\documents\\QdssTrace.bin'
+0x2a3708 U 'ETRFilePath'
+0x2a3720 U '\\REGISTRY\\MACHINE\\SYSTEM\\CurrentControlSet\\services\\qcqdss\\Parameters'
+0x2a37b0 U 'Miniport\\QDSS'
+0x2a37d0 A 'EtrBufferSize'
+0x2a37e0 A 'EtrFileSinkSize'
+0x2a37f0 A 'DisableCaptureOnPostmortem'
+0x2a3810 A 'RestartTraceAfterCapture'
+0x2a3830 A 'RestartTraceAfterPostmortem'
+0x2a3868 U 'STMHW'
+0x2a3878 U 'STMSW'
+0x2a3890 A '\\REGISTRY\\MACHINE\\Software\\QCOM\\Drivers\\DxKMD\\Miniport\\QDSS'
+0x2a38d0 U 'SinkType'
+0x2a38f0 U 'ETRMemory'
+0x2a3908 U 'ETRFile'
+0x2a3918 U 'GraphicsClient'
+0x2a3938 U 'MdpBltClient'
+0x2a3958 U 'RotatorClient'
+0x2a3978 U 'VideoClient'
+0x2a3990 U 'JpegClient'
+0x2a39a8 U 'CryptoClient'
+0x2a39c8 A 'InitSMMUDisplay'
+0x2a39d8 A 'InitSMMUEngine%d'
+0x2a39f0 A 'GFX_REGS'
+0x2a3a00 A 'GFX_REG_CONT'
+0x2a3a10 A 'GPU_PDC_SEQ_MEM'
+0x2a3a20 A 'GPU_PDC_REGS'
+0x2a3a30 A 'GPU_CC'
+0x2a3a38 A 'GPU_RPMH_CPRF'
+0x2a3a48 A 'GPU_RSCC'
+0x2a3a58 A 'EnableSysCacheForGpuhtw'
+0x2a3a70 A 'Enable'
+0x2a3a78 A 'DCVS'
+0x2a3a80 A 'GmemSize'
+0x2a3a90 A 'GmemBaseAddr'
+0x2a3aa0 A 'SMMUCount'
+0x2a3ab0 A 'LoadMicrocode'
+0x2a3ac0 A 'OverrideMicrocode'
+0x2a3ad8 A 'ForceFullMicrocodeReload'
+0x2a3af8 A 'DisableUCodeBootstrap'
+block[0x2a39c8,0x2a3de8) total=52
+W1 0x12d8db [('0x12d85b', 'A', 'nknown engine handle in VedProcessCommands'), ('0x12d888', 'A', 'NON_FATAL:Unknown engine handle in VedProcessCommands 0x%.8x 0x%.8x '), ('0x12d8d0', 'A', 'VED_POWER: DCVS ADJUST: '), ('0x12d8f0', 'A', 'VED_POWER: Voting for clock MHZ:'), ('0x12d918', 'A', 'submit: fenceId UniqueSyncId'), ('0x12d938', 'A', 'NON_FATAL:Failed to obtain pCmdEntr')]
+W2 0x130bdc [('0x130b5c', 'A', 'ion cmd in VedProcessCommands 0x%.8x 0x%.8x '), ('0x130b90', 'A', 'Resetting adjust due to non UHD/4K frame'), ('0x130bc0', 'A', 'Resetting adjust in VedPowerDCVSCheckPause or for the first command'), ('0x130c08', 'A', 'VedProcessCommands VideoDomain, VideoHwCore'), ('0x130c38', 'A', 'VedProcessCommands filling with pree')]

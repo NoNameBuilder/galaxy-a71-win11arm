@@ -1,0 +1,36 @@
+2875504 02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c
+HIT 0x142fd0 FULL 0x142fd0..0x14301a len=37 '\\SystemRoot\\system32\\qcdxsrmstore.dat'
+ EXT {'.bin': (0, False), '.mbn': (0, False), '.dat': (1, True), '.ini': (0, False), '.sys': (0, False)}
+HIT 0x143030 FULL 0x143030..0x14307a len=37 '\\SystemRoot\\system32\\qcdxsrmstore.dat'
+ EXT {'.bin': (0, False), '.mbn': (0, False), '.dat': (1, True), '.ini': (0, False), '.sys': (0, False)}
+HIT 0x18a7c0 FULL 0x18a7c0..0x18a818 len=44 '\\SystemRoot\\System32\\drivers\\qcdispproxy.sys'
+ EXT {'.bin': (0, False), '.mbn': (0, False), '.dat': (0, False), '.ini': (0, False), '.sys': (1, True)}
+HIT 0x18b270 FULL 0x18b270..0x18b2c8 len=44 '\\SystemRoot\\System32\\drivers\\paneldriver.sys'
+ EXT {'.bin': (0, False), '.mbn': (0, False), '.dat': (0, False), '.ini': (0, False), '.sys': (1, True)}
+HIT 0x18b330 FULL 0x18b330..0x18b38a len=45 '\\SystemRoot\\System32\\drivers\\bridgedriver.sys'
+ EXT {'.bin': (0, False), '.mbn': (0, False), '.dat': (0, False), '.ini': (0, False), '.sys': (1, True)}
+MERGED [('0x142f50', '0x1430b0'), ('0x18a740', '0x18a840'), ('0x18b1f0', '0x18b3b0')]
+WIN 0x142f50-0x1430b0 n=5
+ 0x142f50 U 'itLimit'
+ 0x142f60 U 'MinimumSystemMemoryCommitLimit'
+ 0x142fa0 U 'SmallSystemMemorySize'
+ 0x142fd0 U '\\SystemRoot\\system32\\qcdxsrmstore.dat'
+ 0x143030 U '\\SystemRoot\\system32\\qcdxsrmstore.dat'
+WIN 0x18a740-0x18a840 n=6
+ 0x18a740 U 'isplay Proxy'
+ 0x18a760 U 'Type'
+ 0x18a770 U 'Start'
+ 0x18a780 U 'ErrorControl'
+ 0x18a7a0 U 'ImagePath'
+ 0x18a7c0 U '\\SystemRoot\\System32\\drivers\\qcdispproxy.sys'
+WIN 0x18b1f0-0x18b3b0 n=6
+ 0x18b210 U '%ServiceName%;Qualcomm Display Panel Driver'
+ 0x18b270 U '\\SystemRoot\\System32\\drivers\\paneldriver.sys'
+ 0x18b2d0 U '%ServiceName%;Qualcomm Display Bridge Driver'
+ 0x18b330 U '\\SystemRoot\\System32\\drivers\\bridgedriver.sys'
+ 0x18b390 U 'PanelDriver'
+ 0x18b3a8 U 'pane'
+MERGED UNION n=17
+EDGE 0x142f50 fullU=(1322800, 'SystemMemoryCommitLimit', 1322846)
+EDGE 0x18a740 fullU=(1615632, '%ServiceName%;Qualcomm Display Proxy', 1615704)
+EDGE 0x18b3a8 fullU=(1618856, 'paneldriver', 1618878)

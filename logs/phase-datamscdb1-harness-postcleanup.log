@@ -1,0 +1,2 @@
+live OK: sys 2604808 sha MATCH; DBFileName ascii x2 [0x1f66e1,0x1f6711] utf16 x1 [0x1df948]; 30 interior runs exact; data.msc in-window Y(ascii-only)/N/N/N; 5 suffixed UTF16 config keys exact
+PASS

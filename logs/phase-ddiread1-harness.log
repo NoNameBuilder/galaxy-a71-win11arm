@@ -1,0 +1,47 @@
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS census read_ddi_id count=6 offsets [197656, 197686, 197769, 197785, 197820, 197877]
+PASS census read_ddi_id_cont count=3 offsets [197785, 197820, 197877]
+PASS census [R%02xh] count=6 offsets [196686, 196696, 196716, 197276, 197345, 197576]
+PASS census display on read count=2 offsets [196789, 196818]
+PASS census debug_read_register count=1 offsets [197314]
+PASS census lcd_id count=4 offsets [196397, 198136, 198249, 198269]
+PASS census samsung_panel_select_xml_data count=1 offsets [196532]
+PASS census Selected count=1 offsets [196566]
+PASS census PanelId count=1 offsets [255742]
+PASS 0A in-gap bytes =0 (196805 pre-gap)
+PASS E3 in-gap bytes =[196834]
+PASS [R%02xh] gap tokens
+PASS selection tokens x0 in gap bytes
+PASS gap-start runs exact 37 runs=37
+PASS gap-overlap runs exact 38 =bound_before+gap_start runs=38
+PASS boundaries exact last-before/first-after-by-start (196818, 'display on read E3 : 0x%02x') / (197898, 'Default init function')
+PASS boundary ends cross gap bounds (196845, 197896)
+PASS expanded [196694,198008) 1314B exact 49 runs runs=49
+PASS expanded partition before8/after4 by start ([196695, 196708, 196716, 196726, 196741, 196765, 196789, 196818], [197898, 197921, 197952, 197979])
+PASS expanded unquoted offsets exact 10 (cap adjustment) [196695, 196708, 196716, 196726, 196741, 196765, 196789, 197921, 197952, 197979]
+PASS quoted runs 39 <=40 39
+PASS class ddi6 exact [197656, 197686, 197769, 197785, 197820, 197877]
+PASS class regfmt3 exact [197273, 197342, 197576]
+PASS class regname1 exact [197314]
+PASS class other27 disjoint
+PASS 0A/E3 literals x0 in gap-start run texts
+PASS 0x gap-start list exact 15 [(196952, '0x%x'), (196970, '0x%x'), (197230, '0x%x'), (197242, '0x%x'), (197308, '0x%x'), (197334, '0x%02x'), (197568, '0x%08x'), (197708, '0x%02x'), (197721, '0x%02x'), (197734, '0x%02x'), (197747, '0x%02x'), (197761, '0x%02x'), (197843, '0x%02x'), (197856, '0x%02x'), (197869, '0x%02x')]
+PASS concrete 0x constants x0 gap-start and quoted39 quoted0x=16
+PASS audit token DDIREAD-GAP-NAMED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token DDIREAD_OFFS=read_ddi_id:197656,197686,197769,197785,197820,197877;read_ddi_id_cont:197785,197820,197877
+PASS audit token DDIREAD_R02XH=all:196686,196696,196716,197276,197345,197576;gap:197276,197345,197576
+PASS audit token DDIREAD_GAP=[196822,197880):1058B:start37:overlap38:expanded49:quoted39
+PASS audit token DDIREAD_CLASS=ddi6,regfmt3,regname1,other27
+PASS audit token DDIREAD_0X=gapstart15:0x%02x9,0x%x5,0x%08x1,concrete0:quoted39total16
+PASS audit token 196818 display on read E3 : 0x%02x
+PASS audit token 197898 Default init function
+PASS audit token 197686 read_ddi_id[%d]: id1: 0x%02x, id2: 0x%02x, id3: 0x%02x type: 0x%02x color: 0x%02x
+PASS audit token 197273 %a [R%02xh] SIZE : %d START_ADDR : 0x%x
+PASS audit token 197314 debug_read_register
+PASS audit token 197769 read_ddi_id --
+PASS audit token 197877 read_ddi_id_cont --
+PASS audit token 197576 [R%02xh] response_size: %d
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-ddiread1
+RESULT PASS checks=46 failed=0 []

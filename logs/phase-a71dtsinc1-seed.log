@@ -1,0 +1,42 @@
+PASS found exists
+PASS size 59218 got=59218
+PASS sha256
+PASS total lines 2454 got=2454
+PASS lines1-40 verbatim
+PASS line3 MATCH A715FDTS1
+PASS line26 model MATCH
+PASS line27 compatible MATCH
+PASS includes count=11==11 verbatim
+PASS same-dir line13 dt-bindings/clock/qcom,rpmh.h exists=False
+PASS same-dir line14 dt-bindings/gpio/gpio.h exists=False
+PASS same-dir line15 dt-bindings/iio/qcom,spmi-vadc.h exists=False
+PASS same-dir line16 dt-bindings/input/linux-event-codes.h exists=False
+PASS same-dir line17 dt-bindings/leds/common.h exists=False
+PASS same-dir line18 dt-bindings/regulator/qcom,rpmh-regulator.h exists=False
+PASS same-dir line19 dt-bindings/usb/pd.h exists=False
+PASS same-dir line20 dt-bindings/sound/qcom,q6afe.h exists=False
+PASS same-dir line21 dt-bindings/sound/qcom,q6asm.h exists=False
+PASS same-dir line22 dt-bindings/thermal/thermal.h exists=False
+PASS same-dir line23 sm7150.dtsi exists=True
+PASS name-delta lens 24/22 not equal
+PASS found basename verbatim
+PASS common prefix 18, first diff
+PASS expected a715f absent in found dir
+FAIL audit token 'A71DTSINC-HEAD-NAMED'
+PASS audit token 'a3375aa9b2d19e5b420b477076a49300528b7ba117c9ff8d90bb3fd534060bed'
+PASS audit token '59218'
+PASS audit token '/home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a71.dts'
+PASS audit token 'model = "Samsung Galaxy A71 (SM-A715F)";'
+PASS audit token 'compatible = "samsung,a71", "qcom,sm7150";'
+PASS audit token '* Samsung Galaxy A71 (SM-A715F)'
+PASS audit token '#include "sm7150.dtsi"'
+PASS audit token '#include <dt-bindings/clock/qcom,rpmh.h>'
+PASS audit token '#include <dt-bindings/thermal/thermal.h>'
+PASS audit token 'sm7150-samsung-a715f.dts'
+PASS audit token 'sm7150-samsung-a71.dts'
+PASS audit token '/home/signalss/a71-mainline/linux-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a715f.dts'
+PASS audit token 'common prefix'
+PASS audit token '2454'
+PASS audit token 'no rename/copy executed'
+seed scratch removed: True
+SEED FAIL

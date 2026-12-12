@@ -1,0 +1,42 @@
+PASS DXKM size=2875504 sha256 MATCH 02b3e5ab...
+PASS LoadAndReset exact x6 @0x2ad1e9,0x2ad219,0x2ad270,0x2ad2b8,0x2adef4,0x2adf2c (GPU14 MATCH)
+PASS LoadAndReset UTF-16LE x0; ci x6 == exact
+PASS control SecureUcodeLoad x1 @0x2a3ec8
+PASS FW whole-file: .mbn x1 @0x2a66b8; .img/.elf/7150 exact x0
+PASS FW whole-file: soc ci x8 (listed), none in any window (below)
+PASS hit 0x2ad1e9 window 0x2ad169..0x2ad269 runs exact x6 (incl. clipped)
+PASS  hit 0x2ad1e9 UTF-16LE runs x0
+PASS  hit 0x2ad1e9 class counts PIL/IMAGE/AUTH/RESET/Reset (1, 1, 1, 1, 2)
+PASS  hit 0x2ad1e9 FW adjacency N: .mbn/.img/.elf/7150/soc-ci x0 ASCII+UTF-16LE
+PASS hit 0x2ad219 window 0x2ad199..0x2ad299 runs exact x6 (incl. clipped)
+PASS  hit 0x2ad219 UTF-16LE runs x0
+PASS  hit 0x2ad219 class counts PIL/IMAGE/AUTH/RESET/Reset (2, 1, 2, 1, 3)
+PASS  hit 0x2ad219 FW adjacency N: .mbn/.img/.elf/7150/soc-ci x0 ASCII+UTF-16LE
+PASS hit 0x2ad270 window 0x2ad1f0..0x2ad2f0 runs exact x5 (incl. clipped)
+PASS  hit 0x2ad270 UTF-16LE runs x0
+PASS  hit 0x2ad270 class counts PIL/IMAGE/AUTH/RESET/Reset (2, 2, 2, 2, 4)
+PASS  hit 0x2ad270 FW adjacency N: .mbn/.img/.elf/7150/soc-ci x0 ASCII+UTF-16LE
+PASS hit 0x2ad2b8 window 0x2ad238..0x2ad338 runs exact x4 (incl. clipped)
+PASS  hit 0x2ad2b8 UTF-16LE runs x0
+PASS  hit 0x2ad2b8 class counts PIL/IMAGE/AUTH/RESET/Reset (2, 2, 2, 2, 3)
+PASS  hit 0x2ad2b8 FW adjacency N: .mbn/.img/.elf/7150/soc-ci x0 ASCII+UTF-16LE
+PASS hit 0x2adef4 window 0x2ade74..0x2adf74 runs exact x6 (incl. clipped)
+PASS  hit 0x2adef4 UTF-16LE runs x0
+PASS  hit 0x2adef4 class counts PIL/IMAGE/AUTH/RESET/Reset (0, 0, 0, 0, 2)
+PASS  hit 0x2adef4 FW adjacency N: .mbn/.img/.elf/7150/soc-ci x0 ASCII+UTF-16LE
+PASS hit 0x2adf2c window 0x2adeac..0x2adfac runs exact x6 (incl. clipped)
+PASS  hit 0x2adf2c UTF-16LE runs x0
+PASS  hit 0x2adf2c class counts PIL/IMAGE/AUTH/RESET/Reset (0, 0, 0, 0, 2)
+PASS  hit 0x2adf2c FW adjacency N: .mbn/.img/.elf/7150/soc-ci x0 ASCII+UTF-16LE
+PASS runs total per-hit actual x33 (33 = 6/6/5/4/6/6)
+PASS overlaps: W1-W4 pairwise chain, W5-W6 overlap, groups disjoint gap 2876
+PASS union 0x2ad169..0x2ad338 runs exact x9
+PASS  union 0x2ad169 edge-truncated runs omitted from tables (offsets in EDGE_OMITTED)
+PASS union 0x2ade74..0x2adfac runs exact x7
+PASS  union 0x2ade74 edge-truncated runs omitted from tables (offsets in EDGE_OMITTED)
+PASS union runs deduped x16 (16), quoted non-edge x12 (12 <=30); 4 edge omitted
+PASS distances vs SecureUcodeLoad @0x2a3ec8 exact (+37665/+37713/+37800/+37872/+41004/+41060)
+PASS nearest hit to SC: #1 @0x2ad1e9 +37665 (0x9321), none within +-128B
+PASS whole-file .mbn @0x2a66b8 is 27441B before hit #1 (outside every window)
+PASS GPU16LOADRESET1-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

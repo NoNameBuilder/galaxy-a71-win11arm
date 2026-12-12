@@ -1,0 +1,36 @@
+scopes=['/home/signalss/galaxy-a71-win11arm', '/home/signalss/a71-mainline']
+SCOPE exists=True /home/signalss/galaxy-a71-win11arm
+SCOPE exists=True /home/signalss/a71-mainline
+linux-mainline exists=False
+linux-android exists=True
+CAND exists=False size=- /home/signalss/a71-mainline/linux-mainline/arch/arm64/boot/dts/qcom/sm7150.dtsi
+CAND exists=False size=- /home/signalss/a71-mainline/linux-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a71.dts
+CAND exists=False size=- /home/signalss/a71-mainline/linux-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a715f.dts
+CAND exists=True size=454763 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-a71-eur-overlay-r07.dts
+CAND exists=True size=82174 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/qcom/sdmmagpie.dtsi
+CAND exists=True size=13866 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/qcom/sdmmagpie-usb.dtsi
+CAND exists=True size=33029 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/qcom/sdmmagpie-camera.dtsi
+CHECKER sha256=0212bd017288f29bfb947fe08f47247b1e9f41cb57bbf655d0668dbc05060000 size=63925
+scanned_files=215229 hits=22 elapsed=1.93s
+HIT 11223 /home/signalss/a71-mainline/arch/arm/boot/dts/allwinner/sun8i-a83t-tbs-a711.dts
+HIT 7231 /home/signalss/a71-mainline/arch/arm/boot/dts/ti/omap/dra71-evm.dts
+HIT 345 /home/signalss/a71-mainline/arch/arm/boot/dts/ti/omap/dra71x.dtsi
+HIT 133892 /home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/.sm7150-samsung-a71-uk01.dtb.dts.tmp
+HIT 133460 /home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/.sm7150-samsung-a71.dtb.dts.tmp
+HIT 911 /home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a71-uk01.dts
+HIT 59218 /home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a71.dts
+HIT 96217 /home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/sm7150.dtsi
+HIT 6340 /home/signalss/a71-mainline/linux-android/arch/arm/boot/dts/dra71-evm.dts
+HIT 422743 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-a71-eur-overlay-r00.dts
+HIT 425114 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-a71-eur-overlay-r01.dts
+HIT 433240 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-a71-eur-overlay-r02.dts
+HIT 434062 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-a71-eur-overlay-r03.dts
+HIT 449892 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-a71-eur-overlay-r04.dts
+HIT 450080 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-a71-eur-overlay-r05.dts
+HIT 454575 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-a71-eur-overlay-r06.dts
+HIT 454763 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-a71-eur-overlay-r07.dts
+HIT 458653 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-m51-eur-overlay-r00.dts
+HIT 458935 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-m51-eur-overlay-r01.dts
+HIT 497734 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-m51-eur-overlay-r02.dts
+HIT 497976 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-m51-eur-overlay-r04.dts
+HIT 498026 /home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-m51-eur-overlay-r05.dts

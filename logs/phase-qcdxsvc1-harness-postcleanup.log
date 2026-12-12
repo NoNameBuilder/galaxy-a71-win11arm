@@ -1,0 +1,18 @@
+PASS INF size=77110 sha256=f8c319e4dead (MATCH)
+PASS INF UTF-16LE BOM
+PASS INF decoded lines=369 (got 369)
+PASS token CI addservice count=5 lines=[243, 246, 249, 252, 255] (got 5/[243, 246, 249, 252, 255])
+PASS token CI servicebinary count=1 lines=[262] (got 1/[262])
+PASS token CI upperfilters count=0 lines=[] (got 0/[])
+PASS token CI lowerfilters count=0 lines=[] (got 0/[])
+PASS token CI kmdfservice count=0 lines=[] (got 0/[])
+PASS token CI display count=6 lines=[16, 258, 274, 277, 289, 290] (got 6/[16, 258, 274, 277, 289, 290])
+PASS token CI panel count=7 lines=[119, 125, 131, 137, 288, 289, 290] (got 7/[119, 125, 131, 137, 288, 289, 290])
+PASS token CI proxy count=0 lines=[] (got 0/[])
+PASS token CI kmda count=0 lines=[] (got 0/[])
+PASS token CI kmdf count=0 lines=[] (got 0/[])
+PASS service hit lines verbatim x12 (got {242: '[QCDX_Inst.NT.Services]', 243: 'AddService = QCDX, 0x00000002, QCDX_Service,', 245: '[QCDX_Inst_CLS_8180.NT.Services]', 246: 'AddService = QCDX, 0x00000002, QCDX_Service,', 248: '[QCDX_Inst_MTP_8180.NT.Services]', 249: 'AddService = QCDX, 0x00000002, QCDX_Service,', 251: '[QCDX_Inst_CLS_7150.NT.Services]', 252: 'AddService = QCDX, 0x00000002, QCDX_Service,', 254: '[QCDX_Inst_IDP_7150.NT.Services]', 255: 'AddService = QCDX, 0x00000002, QCDX_Service,', 257: '[QCDX_Service]', 262: 'ServiceBinary = %13%\\qcdxkm7150.sys'})
+PASS upper-layer candidate lines verbatim x7 (got [16, 119, 258, 274, 288, 289, 290])
+PASS :277 InstalledDisplayDrivers present (Display token set member)
+PASS QCDXSVC1-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

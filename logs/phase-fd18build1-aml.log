@@ -1,0 +1,14 @@
+moorea_dir_exists True ['APIC.aml', 'CSRT.aml', 'DBG2.aml', 'DSDT_Minimal.aml', 'DSDT_Minimal.asl', 'Decompiled', 'FACP.aml', 'FACS.aml', 'GTDT.aml', 'IORT.aml', 'MCFG.aml', 'PPTT.aml']
+APIC.aml 724 93bafa3b9318910ee53f4435bf9b01923cfb447484536a57b9bb8577ed774036 src_match=True
+DBG2.aml 348 91ec9472366047a6489a6209218826b5fe29e20e7284d37010cc817590bcee1b src_match=True
+FACP.aml 276 e5e1cad2b6b350074ed9228e1ae0c7fdbd99fd27dc2f5fffb74e75740acec062 src_match=True
+FACS.aml 64 8a2f3c6d08a637005f7be37885075749128a34fb49e941a47c82848fcd15fdda src_match=True
+GTDT.aml 156 723f7568abd1aa7e5e6e0f944210a3a65eb3c64a96c012f490ebff5a1def1b7a src_match=True
+IORT.aml 1921 23de5c3c4bc10441e246313397348754b0e8bcd01e5876d7a42dac739c8f1ecc src_match=True
+PPTT.aml 414 b95192141c85a8502f4ccfe1664fbef778ab9911e883a2a4e07bb66910269eba src_match=True
+CSRT.aml after_delete_exists False
+MCFG.aml after_delete_exists False
+gpuv2 scratch DSL sha_before=c7941fae9d382711816e70bd0b2888daca10750466f052c438eee56c7bfe435b
+gpuv2 patch rc=0 out=patching file acpi/merged9/a71-merged9.dsl err=
+gpuv2 scratch DSL sha_after=92f0bd22941d82b1e6e20f59ace960b432609541d88c1961c02658ec7298abd4
+repo DSL sha_after=c7941fae9d382711816e70bd0b2888daca10750466f052c438eee56c7bfe435b

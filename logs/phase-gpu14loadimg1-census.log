@@ -1,0 +1,18 @@
+file vendor/drivers/Drivers/Graphics/DXKM/qcdxkm7150.sys size=2875504 sha256=02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c
+expected 2875504 02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c MATCH
+LoadImage exact=0 offsets=[] ci=0 ci_offsets=[] utf16le=0
+AuthenticateImage exact=0 offsets=[] ci=0 ci_offsets=[] utf16le=0
+VerifyImage exact=0 offsets=[] ci=0 ci_offsets=[] utf16le=0
+SecureImage exact=0 offsets=[] ci=0 ci_offsets=[] utf16le=0
+LoadAndReset exact=6 offsets=['0x2ad1e9', '0x2ad219', '0x2ad270', '0x2ad2b8', '0x2adef4', '0x2adf2c'] ci=6 ci_offsets=['0x2ad1e9', '0x2ad219', '0x2ad270', '0x2ad2b8', '0x2adef4', '0x2adf2c'] utf16le=0
+TZ_AUTH exact=2 offsets=['0x2ad248', '0x2ad290'] ci=2 ci_offsets=['0x2ad248', '0x2ad290'] utf16le=0
+ECDSA exact=0 offsets=[] ci=0 ci_offsets=[] utf16le=0
+certificate exact=0 offsets=[] ci=2 ci_offsets=['0x2bc144', '0x2bd2b1'] utf16le=0
+sign exact=0 offsets=[] ci=8 ci_offsets=['0x1b53c4', '0x2a9fd4', '0x2b9fd6', '0x2baccc', '0x2bb0dc', '0x2bb131', '0x2bb207', '0x2bb4a1'] utf16le=0
+SecureUcodeLoad control @0x2a3ec8 count=1 Authenticate @0x2a3ed8 count=1
+window [0x2a3cc8,0x2a40c8) IOCTL_PIL=0 PIL_TZ=0 LOAD_IMAGE=0 PIL=1 PIL_off=['0x2a3cd0']
+whole IOCTL_PIL count=7 first=0x2ad23e dist_from_SC=37750 (0x9376)
+whole IOCTL_PIL_TZ_LOAD_IMAGE count=3 first=0x2ad4a0 dist_from_SC=38360 (0x95d8)
+whole PIL_TZ_LOAD_IMAGE count=3 first=0x2ad4a6 dist_from_SC=38366 (0x95de)
+whole LOAD_IMAGE count=5 first=0x2ad4ad dist_from_SC=38373 (0x95e5)
+elapsed=0.345s

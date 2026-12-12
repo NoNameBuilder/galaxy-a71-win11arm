@@ -1,0 +1,2 @@
+live OK: vendor/drivers/Drivers/WLAN/Data.msc size=648168 sha MATCH WIFI18 row5; magic16=56 45 52 53 49 4f 4e 3a 38 34 31 31 32 32 37 33; runs>=4 x10143 (635344 B, 98.02%); runs>=6 x10139; LF x11200; tokens exact/CI wlan 1113/1435 WLAN 288/1435 wlanmdsp 0/0 bdwlan 0/0 calibration 11/21 otp 3/24 nv 357/455 regdb 0/20 modem 5/32
+FAIL: audit token missing: 'DATAMSC-ROLE-EVIDENCED'

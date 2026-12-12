@@ -1,0 +1,44 @@
+HASH  PlatformRegisters.h fb69529388f7f12d405e708a993571d50a2ae28facfa153433bca7a15f162386 /home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg/Library/PlatformSecLib/PlatformRegisters.h
+SEED  scratch copy /home/signalss/galaxy-a71-win11arm/tmp/phase-platreghdr1/seed-PlatformRegisters.h 0x10000->0x10001
+HDR /home/signalss/galaxy-a71-win11arm/tmp/phase-platreghdr1/seed-PlatformRegisters.h lines=14
+LINE 1: #ifndef _PLATFORM_REGISTERS_H_
+LINE 2: #define _PLATFORM_REGISTERS_H_
+LINE 3: 
+LINE 4: //
+LINE 5: // WatchDog Timer Offset
+LINE 6: //
+LINE 7: #define APSS_WDT_OFFSET                  0x10001
+LINE 8: 
+LINE 9: //
+LINE 10: // WatchDog Timer Registers
+LINE 11: //
+LINE 12: #define APSS_WDT_ENABLE_OFFSET           0x8
+LINE 13: 
+LINE 14: #endif /* _PLATFORM_REGISTERS_H_ */
+DEF 2 _PLATFORM_REGISTERS_H_ '' #define _PLATFORM_REGISTERS_H_
+DEF 7 APSS_WDT_OFFSET '0x10001' #define APSS_WDT_OFFSET                  0x10001
+DEF 12 APSS_WDT_ENABLE_OFFSET '0x8' #define APSS_WDT_ENABLE_OFFSET           0x8
+DEFCOUNT total=3 cap40=OK
+PASS  EOF lines ==14  14
+PASS  define count ==3 (<=40 cap, no truncation)  3
+FAIL  define table (line,name,value,verbatim) exact  [(2, '_PLATFORM_REGISTERS_H_', ''), (7, 'APSS_WDT_OFFSET', '0x10001'), (12, 'APSS_WDT_ENABLE_OFFSET', '0x8')]
+APSSCLASS 7 APSS_WDT_OFFSET 0x10001
+APSSCLASS 12 APSS_WDT_ENABLE_OFFSET 0x8
+FAIL  APSS/WDT/GIC/QTIMER subset == APSS_WDT_OFFSET/APSS_WDT_ENABLE_OFFSET  [('APSS_WDT_OFFSET', '0x10001'), ('APSS_WDT_ENABLE_OFFSET', '0x8')]
+TOKEN APSS count=2
+TOKEN WDT count=2
+TOKEN GIC count=0
+TOKEN QTIMER count=0
+PASS  token counts APSS=2 WDT=2 GIC=0 QTIMER=0
+PREFIXES {'APSS': 2, 'PLATFORM': 1}
+PASS  prefix counts APSS=2 PLATFORM=1  {'PLATFORM': 1, 'APSS': 2}
+OTHER-SUBSTANTIVE defines=0 []
+PASS  other substantive (non-guard, non-APSS-class) defines ==0
+NONDEFINE total=11 guard=2 comment=6 typedef=0 blank=3 other=0
+GUARD [1, 14] COMMENT [4, 5, 6, 9, 10, 11] TYPEDEF [] BLANK [3, 8, 13] OTHER []
+PASS  non-define classes guard=2 comment=6 typedef=0 blank=3 other=0  (2,6,0,3,0)
+PASS  accounting defines3+guard2+comment6+typedef0+blank3+other0 == EOF14
+PASS  live header sha256 recorded expected  fb69529388f7f12d405e708a993571d50a2ae28facfa153433bca7a15f162386
+HASH-AFTER  PlatformRegisters.h fb69529388f7f12d405e708a993571d50a2ae28facfa153433bca7a15f162386
+PASS  hash spot stable in-run (read-only)
+RESULT FAIL fails=2 seed=True

@@ -1,0 +1,2 @@
+seed flips=FAIL rc1_expected scratch_absent=True
+FAIL seed line 128: got 'AddHobX (MemoryDescriptor[i]);' want 'AddHob (MemoryDescriptor[i]);'

@@ -1,0 +1,30 @@
+img_ok size=1564672 sha256=981321046441cc57396c9d7c8743e624c9aba139efef1b8a871b74a6b46e4a41
+table_ok entries=18 fd18_sha_token=present fd17_intact=1 script_sha=g12_after minus18=f94d
+leg fd18_dry rc=0
+img=out/Mu-hakios-fd18.img
+img_size=1564672
+img_sha256=981321046441cc57396c9d7c8743e624c9aba139efef1b8a871b74a6b46e4a41
+sha_gate=KNOWN MATCH expected=981321046441cc57396c9d7c8743e624c9aba139efef1b8a871b74a6b46e4a41
+pit_file=/home/signalss/galaxy-a71-win11arm/tmp/phase-flash-pit.txt
+parsed_int=16384
+BOOT_bytes=parsed_int*4096=67108864
+size_gate=PASS (1564672 <= 67108864)
+heimdall flash --BOOT out/Mu-hakios-fd18.img
+dry-run: nothing executed (pass --execute with PITGO=1 to flash).
+leg flipped rc=1
+REFUSE rc1: sha mismatch Mu-hakios-fd18.img live=30cbd7f5e529dd891c2b10b6f6aa49aa145812b805a98dcafe5dc4dcf418f1aa expected=981321046441cc57396c9d7c8743e624c9aba139efef1b8a871b74a6b46e4a41
+leg oversize rc=1
+REFUSE rc1: oversize img_size=104857600 > BOOT_bytes=67108864 (parsed_int=16384 x4096)
+STOP — do not flash.
+leg fd17_regression rc=0
+img=out/Mu-hakios-fd17.img
+img_size=1564672
+img_sha256=f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56
+sha_gate=KNOWN MATCH expected=f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56
+pit_file=/home/signalss/galaxy-a71-win11arm/tmp/phase-flash-pit.txt
+parsed_int=16384
+BOOT_bytes=parsed_int*4096=67108864
+size_gate=PASS (1564672 <= 67108864)
+heimdall flash --BOOT out/Mu-hakios-fd17.img
+dry-run: nothing executed (pass --execute with PITGO=1 to flash).
+PASS fd18prep1 entries=18 dry_rc=0 flipped_rc=1 oversize_rc=1 fd17_rc=0 stub_flash=0 scratch_absent=1

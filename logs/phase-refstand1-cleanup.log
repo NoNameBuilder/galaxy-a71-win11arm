@@ -1,0 +1,6 @@
+SCRATCH_ABSENT tmp/phase-refstand1 OK
+logs/phase-refstand1-harness.log
+logs/phase-refstand1-harness-postclean.log
+logs/phase-refstand1-seed.log
+REFSTAND1-AUDIT.md
+scripts/test-refstand1.py

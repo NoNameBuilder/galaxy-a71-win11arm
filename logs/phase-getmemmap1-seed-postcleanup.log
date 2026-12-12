@@ -1,0 +1,68 @@
+SEED scratch /home/signalss/galaxy-a71-win11arm/tmp/phase-getmemmap1/seed-MemoryMapLib.c gMemoryDescriptor->gMemoryDescriptorX FAIL-by-design
+HASH /home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c 9123 3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99
+HASH /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c 9123 3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99
+HASH /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Include/Library/MemoryMapLib.h 4364 c60c4b80e81388d40148cc014a25f22a20a89a1722c6dd0f1e784efa3268816b
+HASH /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c 4891 dced274a5e31484b647e643fa255439a9a6f6eb5fc210671233614ed80ef2edb
+HASH /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryMapHelperLib/MemoryMapHelper.c 1635 ec9c5e0f7b9a23fabb8ad7316906742139e0c8f8e49fec74f91a7822b41d5c79
+HASH /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Sec/Sec.c 5158 9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+PASS  uefi C sha pin 3f4872e5..cbfde99
+PASS  hakios C sha identical
+PASS  uefi C bytes 9123
+PASS  pei sha pin
+PASS  line count 123  123
+FAIL  body :114-:123 verbatim (10)  diff=[(121, '  *MemoryDescriptor      = gMemoryDescriptorX;', '  *MemoryDescriptor      = gMemoryDescriptor;')]
+PASS  C:115 VOID no-return
+FAIL  C:121 return descriptor token  '  *MemoryDescriptor      = gMemoryDescriptorX;'
+PASS  C:122 return count ARRAY_SIZE  '  *MemoryDescriptorCount = ARRAY_SIZE (gMemoryDescriptor);'
+PASS  C:118 count param type
+PASS  no standalone literal 71 in C
+PASS  Base.h:1411 ARRAY_SIZE def  '#define ARRAY_SIZE(Array)  (sizeof (Array) / sizeof ((Array)[0]))'
+PASS  MMAP_H:11 MAX128 bound  '#define MAX_ARM_MEMORY_REGION_DESCRIPTOR_COUNT 128'
+PASS  MMAP_H:118-121 prototype verbatim  ['VOID', 'GetMemoryMap (', '  OUT EFI_MEMORY_REGION_DESCRIPTOR **MemoryDescriptor,', '  OUT UINT8                         *MemoryDescriptorCount);']
+PASS  MMAP_H:116 count doc token
+SCOPE MemoryInitPeiLib files=2 bare=1 [('/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c', 120, 'GetMemoryMap (&MemoryDescriptor, &MemoryDescriptorCount);')]
+SCOPE Sec-Silicium files=4 bare=0 []
+SCOPE Sec-Mu files=4 bare=0 []
+SCOPE Include-Library files=17 bare=1 [('/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Include/Library/MemoryMapLib.h', 119, 'GetMemoryMap (')]
+SCOPE MemoryMapLibDef files=2 bare=1 [('/home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c', 116, 'GetMemoryMap (')]
+PASS  scope MemoryInitPeiLib bare==1 @120
+PASS  scope Sec-Silicium bare==0
+PASS  scope Sec-Mu bare==0
+PASS  scope header bare==1 @119 proto
+PASS  scope def bare==1 @116
+SCOPE MuPei/PlatformPei files=5 bare=0
+SCOPE MuPei/MemoryInitPei files=4 bare=0
+SCOPE MuPei/PeilessSec files=4 bare=0
+PASS  scope Mu Pei dirs bare==0
+SCOPE SiliciumPkg-wide total=8 bare=4 gBS=4
+PASS  SiliciumPkg-wide bare==4 (calls Pei:120 Helper:18/:51 + header:119)  [('/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Include/Library/MemoryMapLib.h', 119, 'GetMemoryMap ('), ('/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c', 120, 'GetMemoryMap (&MemoryDescriptor, &MemoryDescriptorCount);'), ('/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryMapHelperLib/MemoryMapHelper.c', 18, 'GetMemoryMap (&MemoryDescriptor, &MemoryDescriptorCount);'), ('/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryMapHelperLib/MemoryMapHelper.c', 51, 'GetMemoryMap (&MemoryDescriptor, &MemoryDescriptorCount);')]
+PASS  SiliciumPkg-wide gBS-> ==4 distinct  [('/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Drivers/RamManagerDxe/RamManager.c', 161, 'Status = gBS->GetMemoryMap (&EfiMemoryMapSize, EfiMemoryMap, NULL, NULL, NULL);'), ('/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Drivers/RamManagerDxe/RamManager.c', 178, 'Status = gBS->GetMemoryMap (&EfiMemoryMapSize, EfiMemoryMap, NULL, &DescriptorSize, NULL);'), ('/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Drivers/SmBiosTableDxe/SmBiosTable.c', 326, 'Status = gBS->GetMemoryMap (&EfiMemoryMapSize, EfiMemoryMap, NULL, NULL, NULL);'), ('/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Drivers/SmBiosTableDxe/SmBiosTable.c', 343, 'Status = gBS->GetMemoryMap (&EfiMemoryMapSize, EfiMemoryMap, NULL, &DescriptorSize, NULL);')]
+PASS  PEI:10 include MemoryMapLib.h  '#include <Library/MemoryMapLib.h>'
+PASS  PEI:110 descriptor decl NULL
+PASS  PEI:113 count=0
+PASS  PEI:120 call verbatim  '  GetMemoryMap (&MemoryDescriptor, &MemoryDescriptorCount);'
+PASS  PEI:123 Validate use  '  ValidateMemoryMap (MemoryDescriptor, MemoryDescriptorCount);'
+PASS  PEI:126 loop count guard  '  for (UINT8 i = 0; i < MemoryDescriptorCount; i++) {'
+PASS  PEI:128 AddHob(ptr[i])  '    AddHob (MemoryDescriptor[i]);'
+PASS  PEI:131 HobOption use  '    if (MemoryDescriptor[i].HobOption == HobOnlyNoCacheSetting) {'
+PASS  PEI:136 .Address use  '    MemoryTable[Index].PhysicalBase = MemoryDescriptor[i].Address;'
+PASS  PEI:50 MAX128 assert  '  ASSERT (MemoryDescriptorCount - 1 < MAX_ARM_MEMORY_REGION_DESCRIPTOR_COUNT);'
+PASS  SEC:80 MemoryPeim indirect, no bare
+PASS  HELPER:18/:51 calls
+PASS  HELPER:21/:54 loops
+PASS  HELPER:23 .Name / :56 .Address
+PASS  audit token 'GETMEMMAP-CALLERS-NAMED'
+PASS  audit token '3f4872e5'
+PASS  audit token '*MemoryDescriptor = gMemoryDescriptor;'
+PASS  audit token '*MemoryDescriptorCount = ARRAY_SIZE (gMemoryDescriptor);'
+PASS  audit token 'MemoryMapLib.h:118-121'
+PASS  audit token 'MemoryInitPei.c:120'
+PASS  audit token 'MAX_ARM_MEMORY_REGION_DESCRIPTOR_COUNT 128'
+PASS  audit token 'sizeof (Array) / sizeof ((Array)[0])'
+PASS  prior MEMMAPTAIL1-AUDIT.md exists
+PASS  prior MEMMAPTAIL1-AUDIT.md token 'GetMemoryMap'
+PASS  prior MEMMAPTAIL1-AUDIT.md token '3f4872e5'
+PASS  prior HOBADD1-AUDIT.md exists
+PASS  prior HOBADD1-AUDIT.md token 'GetMemoryMap (&MemoryDescriptor, &MemoryDescriptorCount);'
+PASS  prior HOBADD1-AUDIT.md token 'MemoryPeim'
+RESULT FAIL n=2 ['body :114-:123 verbatim (10)', 'C:121 return descriptor token']

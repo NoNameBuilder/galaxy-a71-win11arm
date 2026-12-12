@@ -1,0 +1,98 @@
+FILE /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Sec/AArch64/ModuleEntryPoint.S size=1885 lines=73 sha256=1cb5a13059605947d4b8998279d054a68d788824407f2a19f6a8178509139e39
+  L1: '//'
+  L2: '// Copyright (c) 2011 - 2025, Arm Limited. All rights reserved.'
+  L3: '// SPDX-License-Identifier: BSD-2-Clause-Patent'
+  L4: '//'
+  L5: ''
+  L6: '#include <AsmMacroLib.h>'
+  L7: ''
+  L8: '#include <Library/ArmLib.h>'
+  L9: ''
+  L10: '//'
+  L11: '// SCTRL_EL1 Bits'
+  L12: '//'
+  L13: '.set CTRL_SPAN_BIT, BIT23'
+  L14: ''
+  L15: 'ASM_FUNC (_ModuleEntryPoint)'
+  L16: "  // Keep the previous stage's x0 (the device tree the bootloader passes) in a"
+  L17: '  // callee-saved register; PlatformAssemblyInitialize and ArmEnableVFP may'
+  L18: '  // clobber x0. SecEntry receives it as its first argument and publishes it as'
+  L19: '  // gSiliciumEntryArgHobGuid for UniXNURamDiskDxe.'
+  L20: '  mov   x19, x0'
+  L21: ''
+  L22: '  // Do Platform Specific Initialization'
+  L23: '  bl    ASM_PFX (PlatformAssemblyInitialize)'
+  L24: ''
+  L25: '  // Disable SPAN'
+  L26: '  EL1_OR_EL2 (x0)'
+  L27: '1:mrs   x0, sctlr_el1'
+  L28: '  orr   x0, x0, #CTRL_SPAN_BIT'
+  L29: '  msr   sctlr_el1, x0'
+  L30: '2:nop'
+  L31: ''
+  L32: '  // Enable Floating Point'
+  L33: '  bl    ASM_PFX (ArmEnableVFP)'
+  L34: ''
+  L35: '  // Setup Exception Vector'
+  L36: '  EL1_OR_EL2 (x0)'
+  L37: '1:bl    ASM_PFX (SetupExceptionLevel1)'
+  L38: '  b     ASM_PFX (MainEntryPoint)'
+  L39: '2:bl    ASM_PFX (SetupExceptionLevel2)'
+  L40: '  b     ASM_PFX (MainEntryPoint)'
+  L41: ''
+  L42: 'ASM_PFX (MainEntryPoint):'
+  L43: '  // Get Stack Details'
+  L44: '  MOV64 (x0, FixedPcdGet64 (PcdCPUCoresStackBase))'
+  L45: '  MOV32 (x1, FixedPcdGet32 (PcdCPUCorePrimaryStackSize))'
+  L46: ''
+  L47: '  // Set Stack End Address'
+  L48: '  add   x2, x0, x1'
+  L49: ''
+  L50: '  // Set Stack Pointer'
+  L51: '  mov   sp, x2'
+  L52: ''
+  L53: '  // Clear Stack'
+  L54: '  mov   x3, xzr'
+  L55: '0:stp   x3, x3, [x0], #16'
+  L56: '  cmp   x0, x2'
+  L57: '  b.lt  0b'
+  L58: ''
+  L59: "  // Set Jump Location. SecEntry takes the previous stage's argument in x0,"
+  L60: '  // which is where the PCS puts the first parameter: it was being passed in x1'
+  L61: '  // and SecEntry then published the address of SecEntry itself as the device'
+  L62: '  // tree, so UniXNURamDiskDxe rejected it and no initrd volume ever appeared.'
+  L63: '  ldr   x1, =ASM_PFX (SecEntry)'
+  L64: '  mov   x0, x19'
+  L65: ''
+  L66: '  // Clear Frame Pointer'
+  L67: '  mov   x29, xzr'
+  L68: ''
+  L69: '  // Jump to C Code'
+  L70: '  blr   x1'
+  L71: ''
+  L72: '  // Do Infinite Spin'
+  L73: '  b     .'
+PASS  .S size==1885 lines==73 sha256 MATCH  1885/73/1cb5a13059605947d4b8998279d054a68d788824407f2a19f6a8178509139e39
+PASS  :15 ASM_FUNC (_ModuleEntryPoint)  ASM_FUNC (_ModuleEntryPoint)
+CALLS [(23, 'bl    ASM_PFX (PlatformAssemblyInitialize)'), (33, 'bl    ASM_PFX (ArmEnableVFP)'), (37, '1:bl    ASM_PFX (SetupExceptionLevel1)'), (38, 'b     ASM_PFX (MainEntryPoint)'), (39, '2:bl    ASM_PFX (SetupExceptionLevel2)'), (40, 'b     ASM_PFX (MainEntryPoint)'), (57, 'b.lt  0b'), (70, 'blr   x1'), (73, 'b     .')]
+PASS  call/branch lines ==9 verbatim in order  [(23, 'bl    ASM_PFX (PlatformAssemblyInitialize)'), (33, 'bl    ASM_PFX (ArmEnableVFP)'), (37, '1:bl    ASM_PFX (SetupExceptionLevel1)'), (38, 'b     ASM_PFX (MainEntryPoint)'), (39, '2:bl    ASM_PFX (SetupExceptionLevel2)'), (40, 'b     ASM_PFX (MainEntryPoint)'), (57, 'b.lt  0b'), (70, 'blr   x1'), (73, 'b     .')]
+PASS  first bl :23 PlatformAssemblyInitialize  bl    ASM_PFX (PlatformAssemblyInitialize)
+PASS  SecEntry load :63 ldr x1 + blr :70 x1  'ldr   x1, =ASM_PFX (SecEntry)'/'blr   x1'
+PASS  order :23 PlatformAssemblyInitialize < :63 SecEntry < :70 blr x1  (23, 'bl    ASM_PFX (PlatformAssemblyInitialize)') / L63='ldr   x1, =ASM_PFX (SecEntry)'
+PASS  pre-call slice :15-:22 verbatim (only mov x19,x0 :20)  ['ASM_FUNC (_ModuleEntryPoint)', "  // Keep the previous stage's x0 (the device tree the bootloader passes) in a", '  // callee-saved register; PlatformAssemblyInitialize and ArmEnableVFP may', '  // clobber x0. SecEntry receives it as its first argument and publishes it as', '  // gSiliciumEntryArgHobGuid for UniXNURamDiskDxe.', '  mov   x19, x0', '', '  // Do Platform Specific Initialization']
+TOKEN 'CurrentEL' pre=[] whole=[]
+PASS  token 'CurrentEL' x0 before first bl  []
+TOKEN 'mrs' pre=[] whole=[27]
+PASS  token 'mrs' x0 before first bl  []
+TOKEN 'msr' pre=[] whole=[29]
+PASS  token 'msr' x0 before first bl  []
+TOKEN 'EL1_OR_EL2' pre=[] whole=[26, 36]
+PASS  token 'EL1_OR_EL2' x0 before first bl  []
+TOKEN 'mov   sp' pre=[] whole=[51]
+PASS  token 'mov   sp' x0 before first bl  []
+PASS  whole CurrentEL x0, mrs x1@27, EL1_OR_EL2 x2@26,36, mov sp x1@51
+PASS  PLATASM1-AUDIT quotes caller :23 + prototype :13
+PASS  EL3TARGET1-AUDIT quotes live order :23/:63/:70 + FD17 :17/:54/:60
+PASS  MODENTRY1-AUDIT verdict token MODENTRY-ORDER-NAMED
+PASS  hash stable in-run (live .S)  1cb5a13059605947d4b8998279d054a68d788824407f2a19f6a8178509139e39
+RESULT PASS fails=0 seed=False

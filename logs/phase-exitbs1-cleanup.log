@@ -1,0 +1,8 @@
+scratch tmp/phase-exitbs1 removed
+ABSENT tmp/phase-exitbs1 OK
+ls: cannot access 'tmp/phase-exitbs1': No such file or directory
+82aad9fb61a666f9bed2690724eaacd032bdd5ae4c9c18706e9c2db8dfb07188  out/Mu-hakios-orig.img
+c4ff708b7f6a5de6fd764cf42b9462c72225ae7c489f314770ea9dc5fbcd5c82  out/Mu-a71-boot-bisect.img
+logs/phase-exitbs1-cleanup.log
+logs/phase-exitbs1-harness.log
+logs/phase-exitbs1-seed.log

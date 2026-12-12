@@ -1,0 +1,70 @@
+SEED flipped HDR5TIMING-COMPARED in /home/signalss/galaxy-a71-win11arm/tmp/phase-hdr5timing1/seed/HDR5TIMING1-AUDIT.md
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS xml x6 exact, nearest <=240082 is 239958 [211892, 224460, 230033, 235034, 239958, 244854]
+PASS open#5 <DSIInitSequence> @244143 b'<DSIInitSequence>'
+PASS hdr5 block [239958,244143) len4185 xml/open (4185, b'<?xml')
+PASS hdr3 block [230033,234218) len4185 (reference)
+PASS hdr4 block [235034,239219) len4185 (reference)
+PASS core 18 hdr3 triples exact []
+PASS core 18 hdr4 triples exact (reference) []
+PASS core 18 hdr5 triples exact (HAct1080@240181 VAct2400@240636) []
+PASS audit compare row HorizontalActive
+PASS audit compare row HorizontalFrontPorch
+PASS audit compare row HorizontalBackPorch
+PASS audit compare row HorizontalSyncPulse
+PASS audit compare row HorizontalSyncSkew
+PASS audit compare row HorizontalLeftBorder
+PASS audit compare row HorizontalRightBorder
+PASS audit compare row VerticalActive
+PASS audit compare row VerticalFrontPorch
+PASS audit compare row VerticalBackPorch
+PASS audit compare row VerticalSyncPulse
+PASS audit compare row VerticalSyncSkew
+PASS audit compare row VerticalTopBorder
+PASS audit compare row VerticalBottomBorder
+PASS audit compare row DSIRefreshRate
+PASS audit compare row DSIBitClockFrequency
+PASS audit compare row DSITEvSyncStartPos
+PASS audit compare row DSITEvSyncInitVal
+PASS hdr3 DSITiming 26 (13ovr=True+13val) exact (26, 13, [])
+PASS hdr4 DSITiming 26 (13ovr=True+13val) exact (26, 13, [])
+PASS hdr5 DSITiming 26 (13ovr=True+13val) exact (26, 13, [])
+PASS audit DSITiming frag DSITimingCLKZeroValue=0x
+PASS audit DSITiming frag DSITimingCLKPostValue=0x
+PASS audit DSITiming frag DSITimingHSRequestValue=
+PASS audit DSITiming frag DSITimingTASureValue=`0x
+PASS audit DSITimingCLKZero/CLKPost compare rows
+PASS vs hdr3 core differ == [DSIBitClockFrequency] only (17 same/1 differ) ['DSIBitClockFrequency']
+PASS vs hdr3 DSITiming differ == [CLKPostValue 0Fvs10] only (25 same/1 differ) ['DSITimingCLKPostValue']
+PASS vs hdr3 timing total 44 = 42 same / 2 differ ['DSIBitClockFrequency', 'DSITimingCLKPostValue']
+PASS vs hdr4 timing 44 = 44 same / 0 differ ([], [])
+PASS whole-block vs hdr3 65 pairs/side, exactly 3 differ (PanelName+BitClock+CLKPost), no one-sided tags (65, 65, ['DSIBitClockFrequency', 'DSITimingCLKPostValue', 'PanelName'], (239996, 240007, 'AMS646UJ01'))
+PASS whole-block vs hdr4 65 pairs/side, exactly 1 differ (PanelName only) (65, ['PanelName'])
+PASS hdr5 1080 hits exact [240082, 240181]
+PASS hdr5 2400 hits exact [240087, 240636, 242158, 242203]
+PASS ctx +-32 @240082 exact+quoted, owner PanelDescription span ' Single DSI Command Mode Panel (1080x2400 24bpp)</PanelDescripti'
+PASS hdr5 hit owners contain hits (value spans) {240181: 'HorizontalActive', 240636: 'VerticalActive', 242158: 'DSITEvSyncStartPos', 242203: 'DSITEvSyncInitVal'}
+FAIL audit token HDR5TIMING-COMPARED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token HDR5TIMING_BLOCK_START=239958
+PASS audit token HDR5TIMING_BLOCK_END=244143
+PASS audit token HDR5TIMING_BLOCK_LEN=4185
+PASS audit token HDR5TIMING_CORE_TAGS=18
+PASS audit token HDR5TIMING_DSITIMING_PAIRS=26
+PASS audit token HDR5TIMING_TIMING_TAGS=44
+PASS audit token HDR5TIMING_SAME=42
+PASS audit token HDR5TIMING_DIFFER=2
+PASS audit token HDR5TIMING_VS4_SAME=44
+PASS audit token HDR5TIMING_VS4_DIFFER=0
+PASS audit token HDR5TIMING_PANELNAME_TAG=239996
+PASS audit token HDR5TIMING_PANELNAME_AT=240007
+PASS audit token HDR5TIMING_PANELNAME_VAL=AMS646UJ01
+PASS audit token HDR5TIMING_HACT_VAL=240181
+PASS audit token HDR5TIMING_VACT_VAL=240636
+PASS audit token HDR5TIMING_1080_AT=240082,240181
+PASS audit token HDR5TIMING_2400_AT=240087,240636,242158,242203
+PASS audit token HDR5TIMING_DIFF_BITCLOCK=1176500000vs1200000000
+PASS audit token HDR5TIMING_DIFF_CLKPOST=0Fvs10
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-hdr5timing1
+RESULT FAIL checks=68 failed=1 ['audit token HDR5TIMING-COMPARED']

@@ -1,0 +1,276 @@
+INFO input dsl=/home/signalss/galaxy-a71-win11arm/acpi/merged9/a71-merged9.dsl
+INFO input dts=/home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-a71-eur-overlay-r07.dts
+INFO dts reg_bases=66 spi=0 ppi=[]
+INFO dts pdc_ranges=[] pdc_refs=[] pdc_acpi=[]
+INFO dts nodes=1217 with_irqs=17
+INFO dts reserved_nodes=10 hard_reserved=[('FD', '0x9fc00000', '0x300000'), ('DISPLAY_RESERVE', '0x9c000000', '0x1800000')] dt_reserved=[('kaslr_region', '0x80001000', '0x1000'), ('ss_plog', '0xa1100000', '0x200000'), ('ramoops', '0xa1300000', '0x100000'), ('sec_debug_region', '0xa1400000', '0x800000'), ('sec_debug_autocomment', '0xa1c00000', '0x1000'), ('tima_region', '0xb0100000', '0x100000'), ('rkp_region', '0xb0200000', '0x200000'), ('modem_shared_mem_region', '0xba000000', '0x6000000'), ('camera_mem_region', '0xc2000000', '0x25800000'), ('sec_debug_rdx_bootdev', '0x100000000', '0x5900000')]
+INFO input stock-dts=/home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/qcom/sdmmagpie.dtsi
+INFO input stock-dts=/home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/qcom/sdmmagpie-usb.dtsi
+INFO input stock-dts=/home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/qcom/sdmmagpie-camera.dtsi
+INFO stock-dts nodes=502 with_irqs=70
+WARN iasl 99 remarks (gate is 0 for 'perfect'); codes ['2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2089', '2089', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2173', '2173', '2173', '2120', '2173', '2173', '2173', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2173', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173']
+PASS iasl 0 errors 0 warnings (Remark   2173 -                                                                             ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.MPCS._CRS))
+PASS duplicate 0 duplicate paths among 655 objects
+INFO dsl devices_top=['ABD', 'ADC1', 'ADC2', 'ADSP', 'AGR0', 'AMSS', 'ARPC', 'ARPD', 'AUDS', 'BAM1', 'BAME', 'BTH0', 'BTNS', 'CAMP', 'CCID', 'CDSP', 'COEX', 'CPU0', 'CPU1', 'CPU2', 'CPU3', 'CPU4', 'CPU5', 'CPU6', 'CPU7', 'DBUS', 'DPLB', 'GIO0', 'GLNK', 'GPS', 'GPU0', 'GSI', 'I2C1', 'I2C3', 'I2C8', 'IC10', 'IMM0', 'IMM1', 'IPA', 'IPC0', 'JPGE', 'LLC', 'MBRG', 'MMU0', 'MMU1', 'MPCS', 'MPTM', 'PDSR', 'PEP0', 'PILC', 'PM01', 'PMAP', 'PMIC', 'PRTC', 'QCDB', 'QDCI', 'QDIG', 'QGP0', 'QGP1', 'QSM', 'RFS0', 'RMAT', 'RMNT', 'RPEN', 'RVRM', 'SCM0', 'SDC2', 'SEN2', 'SP07', 'SPI2', 'SPK1', 'SPMI', 'SSDD', 'SSVC', 'TFTP', 'TREE', 'TSC1', 'UAR4', 'UARD', 'UCS0', 'UFS0', 'URS0'] mem32=37 irqs=157
+PASS overlap 0 overlaps among 37 Memory32Fixed (incl. reserved map; hard=FD/DISPLAY, DT-reserved exact/contained=PASS)
+WARN addr-unmatched SPMI line104 0x0c400000+0x2800000 NOT found in any DTS reg base
+WARN addr-unmatched GIO0 line285 0x03400000+0xdc2000 NOT found in any DTS reg base
+WARN addr-unmatched MMU0 line312 0x15000000+0x100000 NOT found in any DTS reg base
+WARN addr-unmatched MMU1 line411 0x05040000+0x10000 NOT found in any DTS reg base
+WARN addr-unmatched UFS0 line440 0x01d84000+0x14000 NOT found in any DTS reg base
+WARN addr-unmatched SDC2 line471 0x08804000+0x1000 NOT found in any DTS reg base
+WARN addr-unmatched URS0 line560 0x0a600000+0xfffff NOT found in any DTS reg base
+PASS addr-dts UARD line650 0x00a88000 in DTS reg (exact base)
+WARN addr-unmatched SPI2 line672 0x00884000+0x4000 NOT found in any DTS reg base
+WARN addr-unmatched I2C3 line693 0x00888000+0x4000 NOT found in any DTS reg base
+WARN addr-unmatched SP07 line714 0x00a80000+0x4000 NOT found in any DTS reg base
+WARN addr-unmatched I2C1 line750 0x00880000+0x4000 NOT found in any DTS reg base
+WARN addr-unmatched I2C8 line771 0x00a84000+0x4000 NOT found in any DTS reg base
+WARN addr-unmatched IC10 line958 0x00a8c000+0x4000 NOT found in any DTS reg base
+WARN addr-unmatched MON0 line1037 0x0ae00000+0x151000 NOT found in any DTS reg base
+WARN addr-unmatched UAR4 line1424 0x0088c000+0x4000 NOT found in any DTS reg base
+WARN addr-unmatched QWLN line1497 0x18800000+0x800000 NOT found in any DTS reg base
+PASS addr-dts QWLN line1498 0x9a700000 in DTS reg (exact base)
+PASS addr-dts QSM line2723 0x97f00000 in DTS reg (exact base)
+WARN addr-unmatched GSI line2824 0x01e04000+0x2c000 NOT found in any DTS reg base
+WARN addr-unmatched IPA line2857 0x01e40000+0x7000 NOT found in any DTS reg base
+WARN addr-unmatched IPA line2858 0x01e47000+0x2000 NOT found in any DTS reg base
+WARN addr-unmatched BAM1 line2935 0x01dc4000+0x24000 NOT found in any DTS reg base
+WARN addr-unmatched BAME line2954 0x06064000+0x15000 NOT found in any DTS reg base
+WARN addr-unmatched QGP0 line2971 0x00804000+0x50000 NOT found in any DTS reg base
+WARN addr-unmatched QGP1 line2991 0x00a04000+0x50000 NOT found in any DTS reg base
+WARN addr-unmatched LLC line3013 0x09600000+0x50000 NOT found in any DTS reg base
+WARN addr-unmatched CAMP line3209 0x0ac40000+0x1000 NOT found in any DTS reg base
+WARN addr-unmatched CAMP line3213 0x0ac42000+0x5000 NOT found in any DTS reg base
+WARN addr-unmatched CAMP line3217 0x0ac4a000+0x1000 NOT found in any DTS reg base
+WARN addr-unmatched CAMP line3221 0x0ac4b000+0x1000 NOT found in any DTS reg base
+WARN addr-unmatched JPGE line3410 0x0ac4e000+0x4000 NOT found in any DTS reg base
+WARN addr-unmatched JPGE line3414 0x0ac52000+0x4000 NOT found in any DTS reg base
+WARN addr-unmatched MPCS line3593 0x0ace0000+0x2000 NOT found in any DTS reg base
+WARN addr-unmatched MPCS line3597 0x0ace2000+0x2000 NOT found in any DTS reg base
+WARN addr-unmatched MPCS line3601 0x0ace4000+0x2000 NOT found in any DTS reg base
+WARN addr-unmatched MPCS line3605 0x0ace6000+0x2000 NOT found in any DTS reg base
+WARN irq-unmatched PEP0 line52 ACPI-538 (SPI 506) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched PEP0 line53 ACPI-540 (SPI 508) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched PEP0 line54 ACPI-539 (SPI 507) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched PEP0 line55 ACPI-541 (SPI 509) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched PEP0 line56 ACPI-37 (SPI 5) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched PEP0 line57 ACPI-421 (SPI 389) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched PEP0 line58 ACPI-64 (SPI 32) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched PEP0 line59 ACPI-65 (SPI 33) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched PM01 line175 ACPI-513 (SPI 481) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched GIO0 line286 ACPI-240 (SPI 208) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line313 ACPI-97 (SPI 65) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line314 ACPI-128 (SPI 96) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line315 ACPI-129 (SPI 97) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line316 ACPI-130 (SPI 98) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line317 ACPI-131 (SPI 99) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line318 ACPI-132 (SPI 100) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line319 ACPI-133 (SPI 101) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line320 ACPI-134 (SPI 102) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line321 ACPI-135 (SPI 103) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line322 ACPI-136 (SPI 104) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line323 ACPI-137 (SPI 105) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line324 ACPI-138 (SPI 106) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line325 ACPI-139 (SPI 107) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line326 ACPI-140 (SPI 108) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line327 ACPI-141 (SPI 109) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line328 ACPI-142 (SPI 110) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line329 ACPI-143 (SPI 111) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line330 ACPI-144 (SPI 112) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line331 ACPI-145 (SPI 113) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line332 ACPI-146 (SPI 114) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line333 ACPI-147 (SPI 115) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line334 ACPI-148 (SPI 116) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line335 ACPI-149 (SPI 117) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line336 ACPI-150 (SPI 118) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line337 ACPI-213 (SPI 181) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line338 ACPI-214 (SPI 182) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line339 ACPI-215 (SPI 183) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line340 ACPI-216 (SPI 184) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line341 ACPI-217 (SPI 185) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line342 ACPI-218 (SPI 186) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line343 ACPI-219 (SPI 187) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line344 ACPI-220 (SPI 188) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line345 ACPI-221 (SPI 189) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line346 ACPI-222 (SPI 190) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line347 ACPI-223 (SPI 191) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line348 ACPI-224 (SPI 192) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line349 ACPI-347 (SPI 315) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line350 ACPI-348 (SPI 316) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line351 ACPI-349 (SPI 317) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line352 ACPI-350 (SPI 318) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line353 ACPI-351 (SPI 319) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line354 ACPI-352 (SPI 320) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line355 ACPI-353 (SPI 321) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line356 ACPI-354 (SPI 322) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line357 ACPI-355 (SPI 323) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line358 ACPI-356 (SPI 324) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line359 ACPI-357 (SPI 325) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line360 ACPI-358 (SPI 326) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line361 ACPI-359 (SPI 327) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line362 ACPI-360 (SPI 328) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line363 ACPI-361 (SPI 329) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line364 ACPI-362 (SPI 330) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line365 ACPI-363 (SPI 331) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line366 ACPI-364 (SPI 332) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line367 ACPI-365 (SPI 333) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line368 ACPI-366 (SPI 334) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line369 ACPI-367 (SPI 335) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line370 ACPI-368 (SPI 336) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line371 ACPI-369 (SPI 337) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line372 ACPI-370 (SPI 338) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line373 ACPI-371 (SPI 339) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line374 ACPI-372 (SPI 340) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line375 ACPI-373 (SPI 341) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line376 ACPI-374 (SPI 342) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line377 ACPI-375 (SPI 343) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line378 ACPI-430 (SPI 398) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line379 ACPI-431 (SPI 399) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line380 ACPI-432 (SPI 400) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line381 ACPI-433 (SPI 401) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line382 ACPI-434 (SPI 402) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line383 ACPI-435 (SPI 403) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line384 ACPI-436 (SPI 404) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line385 ACPI-437 (SPI 405) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line386 ACPI-438 (SPI 406) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line387 ACPI-439 (SPI 407) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line388 ACPI-440 (SPI 408) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line389 ACPI-441 (SPI 409) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line390 ACPI-442 (SPI 410) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line391 ACPI-443 (SPI 411) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line392 ACPI-444 (SPI 412) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU0 line393 ACPI-445 (SPI 413) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU1 line412 ACPI-261 (SPI 229) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU1 line413 ACPI-263 (SPI 231) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU1 line414 ACPI-396 (SPI 364) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU1 line415 ACPI-397 (SPI 365) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU1 line416 ACPI-398 (SPI 366) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU1 line417 ACPI-399 (SPI 367) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU1 line418 ACPI-400 (SPI 368) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU1 line419 ACPI-401 (SPI 369) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU1 line420 ACPI-402 (SPI 370) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MMU1 line421 ACPI-403 (SPI 371) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched UFS0 line441 ACPI-297 (SPI 265) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched SDC2 line472 ACPI-236 (SPI 204) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched SDC2 line474 ACPI-254 (SPI 222) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched USB0 line568 ACPI-165 (SPI 133) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched USB0 line570 ACPI-162 (SPI 130) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched USB0 line572 ACPI-518 (SPI 486) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched USB0 line574 ACPI-520 (SPI 488) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched USB0 line576 ACPI-521 (SPI 489) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched UARD line651 ACPI-387 (SPI 355) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched SPI2 line673 ACPI-634 (SPI 602) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched I2C3 line694 ACPI-635 (SPI 603) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched SP07 line715 ACPI-385 (SPI 353) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched I2C1 line751 ACPI-633 (SPI 601) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched I2C8 line772 ACPI-386 (SPI 354) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched IC10 line959 ACPI-388 (SPI 356) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MON0 line1038 ACPI-115 (SPI 83) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched UAR4 line1425 ACPI-636 (SPI 604) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched AMSS line1476 ACPI-298 (SPI 266) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched QWLN line1499 ACPI-446 (SPI 414) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched QWLN line1501 ACPI-447 (SPI 415) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched QWLN line1503 ACPI-448 (SPI 416) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched QWLN line1505 ACPI-449 (SPI 417) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched QWLN line1507 ACPI-450 (SPI 418) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched QWLN line1509 ACPI-451 (SPI 419) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched QWLN line1511 ACPI-452 (SPI 420) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched QWLN line1513 ACPI-453 (SPI 421) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched QWLN line1515 ACPI-454 (SPI 422) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched QWLN line1517 ACPI-455 (SPI 423) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched QWLN line1519 ACPI-456 (SPI 424) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched QWLN line1521 ACPI-457 (SPI 425) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched GLNK line1585 ACPI-483 (SPI 451) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched GLNK line1587 ACPI-204 (SPI 172) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched GLNK line1589 ACPI-608 (SPI 576) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched GLNK line1591 ACPI-481 (SPI 449) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched GLNK line1593 ACPI-202 (SPI 170) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched GLNK line1595 ACPI-606 (SPI 574) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched ADSP line2585 ACPI-194 (SPI 162) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched CDSP line2605 ACPI-610 (SPI 578) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched GSI line2825 ACPI-464 (SPI 432) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched IPA line2859 ACPI-343 (SPI 311) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched BAM1 line2936 ACPI-304 (SPI 272) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched QGP0 line2972 ACPI-276 (SPI 244) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched QGP0 line2973 ACPI-278 (SPI 246) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched QGP0 line2974 ACPI-280 (SPI 248) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched QGP1 line2992 ACPI-312 (SPI 280) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched QGP1 line2993 ACPI-314 (SPI 282) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched QGP1 line2994 ACPI-316 (SPI 284) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched CAMP line3225 ACPI-492 (SPI 460) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched CAMP line3229 ACPI-493 (SPI 461) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched CAMP line3233 ACPI-491 (SPI 459) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched JPGE line3418 ACPI-506 (SPI 474) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched JPGE line3422 ACPI-507 (SPI 475) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MPCS line3609 ACPI-509 (SPI 477) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MPCS line3611 ACPI-510 (SPI 478) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MPCS line3613 ACPI-511 (SPI 479) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched MPCS line3615 ACPI-639 (SPI 607) not in any DTS interrupts/interrupts-extended
+WARN irq-dts 0/157 DSL Interrupt() numbers matched in DTS (ACPI=SPI+32)
+WARN pdc-irq no qcom,pdc-ranges/<&pdc> refs parsed from DTS; PDC wake IRQs not validated
+WARN irq-trigger SKIP _SB.PEP0 ACPI=[538, 540, 539, 541, 37, 421, 64, 65] (8 IRQs): no MMIO base on device or ancestors; per-device trigger unverified
+WARN irq-trigger SKIP _SB.PM01 ACPI=[513] (1 IRQs): no MMIO base on device or ancestors; per-device trigger unverified
+WARN irq-trigger SKIP _SB.GIO0 ACPI=[240]: MMIO ['0x3400000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.MMU0 ACPI=[97, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138,...]: MMIO ['0x15000000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.MMU1 ACPI=[261, 263, 396, 397, 398, 399, 400, 401, 402, 403]: MMIO ['0x5040000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.UFS0 ACPI=[297]: MMIO ['0x1d84000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.SDC2 ACPI=[236, 254]: MMIO ['0x8804000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.URS0.USB0 ACPI=[165, 162, 518, 520, 521]: MMIO ['0xa600000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.UARD matched=0/1; DT node(s) [qcom,qup_hsuart@0xa88000 (sm7150-sec-a71-eur-overlay-r07.dts:5747); qcom,qup_hsuart@0xa88000 (sm7150-sec-a71-eur-overlay-r07.dts:8951)] carry no comparable entry for ACPI=[387] (node interrupts absent/other-controller)
+WARN irq-trigger SKIP _SB.SPI2 ACPI=[634]: MMIO ['0x884000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.I2C3 ACPI=[635]: MMIO ['0x888000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.SP07 matched=0/1; DT node(s) [spi@0xa80000 (sm7150-sec-a71-eur-overlay-r07.dts:6558); spi@0xa80000 (sm7150-sec-a71-eur-overlay-r07.dts:9015)] carry no comparable entry for ACPI=[385] (node interrupts absent/other-controller)
+WARN irq-trigger SKIP _SB.I2C1 ACPI=[633]: MMIO ['0x880000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.I2C8 ACPI=[386]: MMIO ['0xa84000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.IC10 ACPI=[388]: MMIO ['0xa8c000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.GPU0 ACPI=[115]: MMIO ['0xae00000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.UAR4 ACPI=[636]: MMIO ['0x88c000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.AMSS ACPI=[298] (1 IRQs): no MMIO base on device or ancestors; per-device trigger unverified
+WARN irq-trigger SKIP _SB.AMSS.QWLN matched=0/12; DT node(s) [__overlay__ (sm7150-sec-a71-eur-overlay-r07.dts:4170)] carry no comparable entry for ACPI=[446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457] (node interrupts absent/other-controller)
+WARN irq-trigger SKIP _SB.GLNK ACPI=[483, 204, 608, 481, 202, 606] (6 IRQs): no MMIO base on device or ancestors; per-device trigger unverified
+WARN irq-trigger SKIP _SB.ADSP ACPI=[194] (1 IRQs): no MMIO base on device or ancestors; per-device trigger unverified
+WARN irq-trigger SKIP _SB.CDSP ACPI=[610] (1 IRQs): no MMIO base on device or ancestors; per-device trigger unverified
+WARN irq-trigger SKIP _SB.GSI ACPI=[464]: MMIO ['0x1e04000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.IPA ACPI=[343]: MMIO ['0x1e40000', '0x1e47000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.BAM1 ACPI=[304]: MMIO ['0x1dc4000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.QGP0 ACPI=[276, 278, 280]: MMIO ['0x804000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.QGP1 ACPI=[312, 314, 316]: MMIO ['0xa04000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.CAMP ACPI=[492, 493, 491]: MMIO ['0xac40000', '0xac42000', '0xac4a000', '0xac4b000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.JPGE ACPI=[506, 507]: MMIO ['0xac4e000', '0xac52000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.MPCS ACPI=[509, 510, 511, 639]: MMIO ['0xace0000', '0xace2000', '0xace4000', '0xace6000'] matches no DT node base; per-device trigger unverified
+PASS cls-format _SB.GPU0 line999 _CLS Package declared=0x03 elements=3 ints=True {0x01, 0x03, 0x00}
+WARN irq-complete SKIP _SB.PEP0 ACPI=[37, 64, 65, 421, 538, 539, 540, 541]: no MMIO base on device or ancestors; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.PM01 ACPI=[513]: no MMIO base on device or ancestors; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.GIO0 ACPI=[240]: MMIO ['0x3400000'] matches no DT node base; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.MMU0 ACPI=[97, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445]: MMIO ['0x15000000'] matches no DT node base; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.MMU1 ACPI=[261, 263, 396, 397, 398, 399, 400, 401, 402, 403]: MMIO ['0x5040000'] matches no DT node base; completeness unverified source-set=none
+PASS irq-complete _SB.UFS0 exact gic-n=1 expected=actual source-set=stock:sdmmagpie.dtsi nodes=[ufshc_mem: ufshc@1d84000 (sdmmagpie.dtsi:2349)]
+WARN irq-complete SKIP _SB.SDC2 ACPI-gic=[236, 254]: DT node(s) [sdhc_2: sdhci@8804000 (sdmmagpie.dtsi:2206)] carry no GIC_SPI expected set; completeness unverified source-set=none
+PASS irq-complete _SB.URS0.USB0 exact gic-n=5 expected=actual source-set=stock:sdmmagpie-usb.dtsi nodes=[dwc3@a600000 (sdmmagpie-usb.dtsi:87); usb0: ssusb@a600000 (sdmmagpie-usb.dtsi:17)]
+WARN irq-complete SKIP _SB.UARD ACPI-gic=[387]: DT node(s) [qcom,qup_hsuart@0xa88000 (sm7150-sec-a71-eur-overlay-r07.dts:5747); qcom,qup_hsuart@0xa88000 (sm7150-sec-a71-eur-overlay-r07.dts:8951)] carry no GIC_SPI expected set; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.SPI2 ACPI=[634]: MMIO ['0x884000'] matches no DT node base; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.I2C3 ACPI=[635]: MMIO ['0x888000'] matches no DT node base; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.SP07 ACPI-gic=[385]: DT node(s) [spi@0xa80000 (sm7150-sec-a71-eur-overlay-r07.dts:6558); spi@0xa80000 (sm7150-sec-a71-eur-overlay-r07.dts:9015)] carry no GIC_SPI expected set; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.I2C1 ACPI=[633]: MMIO ['0x880000'] matches no DT node base; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.I2C8 ACPI=[386]: MMIO ['0xa84000'] matches no DT node base; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.IC10 ACPI=[388]: MMIO ['0xa8c000'] matches no DT node base; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.GPU0 ACPI=[115]: MMIO ['0xae00000'] matches no DT node base; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.UAR4 ACPI=[636]: MMIO ['0x88c000'] matches no DT node base; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.AMSS ACPI=[298]: no MMIO base on device or ancestors; completeness unverified source-set=none
+PASS irq-complete _SB.AMSS.QWLN exact gic-n=12 expected=actual source-set=stock:sdmmagpie.dtsi nodes=[icnss: qcom,icnss@18800000 (sdmmagpie.dtsi:2712)]
+WARN irq-complete SKIP _SB.GLNK ACPI=[202, 204, 481, 483, 606, 608]: no MMIO base on device or ancestors; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.ADSP ACPI=[194]: no MMIO base on device or ancestors; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.CDSP ACPI=[610]: no MMIO base on device or ancestors; completeness unverified source-set=none
+PASS irq-complete _SB.GSI exact gic-n=1 expected=actual source-set=stock:sdmmagpie.dtsi v8-split=gsi nodes=[ipa_hw: qcom,ipa@1e00000 (sdmmagpie.dtsi:2760)]
+WARN irq-complete SKIP _SB.IPA ACPI=[343]: MMIO ['0x1e40000', '0x1e47000'] matches no DT node base; completeness unverified source-set=none
+PASS irq-complete _SB.BAM1 exact gic-n=1 expected=actual source-set=stock:sdmmagpie.dtsi nodes=[qcom_cedev: qcedev@1de0000 (sdmmagpie.dtsi:2490)]
+WARN irq-complete SKIP _SB.QGP0 ACPI=[276, 278, 280]: MMIO ['0x804000'] matches no DT node base; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.QGP1 ACPI=[312, 314, 316]: MMIO ['0xa04000'] matches no DT node base; completeness unverified source-set=none
+PASS irq-complete _SB.CAMP exact gic-n=3 expected=actual source-set=stock:sdmmagpie-camera.dtsi nodes=[cam_cci0: qcom,cci@ac4a000 (sdmmagpie-camera.dtsi:146); cam_cci1: qcom,cci@ac4b000 (sdmmagpie-camera.dtsi:241); qcom,cam-cpas@ac40000 (sdmmagpie-camera.dtsi:1036)]
+PASS irq-complete _SB.JPGE exact gic-n=2 expected=actual source-set=stock:sdmmagpie-camera.dtsi nodes=[cam_jpeg_dma: qcom,jpegdma@ac52000 (sdmmagpie-camera.dtsi:944); cam_jpeg_enc: qcom,jpegenc@ac4e000 (sdmmagpie-camera.dtsi:921)]
+PASS irq-complete _SB.MPCS exact gic-n=4 expected=actual source-set=stock:sdmmagpie-camera.dtsi nodes=[cam_csiphy0: qcom,csiphy@ace0000 (sdmmagpie-camera.dtsi:19); cam_csiphy1: qcom,csiphy@ace2000 (sdmmagpie-camera.dtsi:49); cam_csiphy2: qcom,csiphy@ace4000 (sdmmagpie-camera.dtsi:82); cam_csiphy3: qcom,csiphy@ace6000 (sdmmagpie-camera.dtsi:114)]
+PASS psub PSUB=SEC07150; SUBSYS_SEC07150 appears 5x in moorea-a71-subsys.patch
+WARN moorea Moorea dir absent (/home/signalss/galaxy-a71-win11arm/tmp/phase-acpi-check/Silicium-ACPI/Silicon/Qualcomm/Moorea); clone Silicium-ACPI@d95abf4 there or pass --moorea
+SUMMARY pass=16 fail=0 warn=247
+RESULT PASS

@@ -1,0 +1,20 @@
+SEED flipped RUNS_GE6 in /home/signalss/galaxy-a71-win11arm/tmp/phase-bingap1/BINGAP1-AUDIT.md
+PASS binary size+sha MATCH size=323584 sha=d4c6d9b0..c1dde6
+PASS gap arithmetic (0x343f0..0x36c20 len10288, 178 past hdr1 end 213822, table word 800) gap_after_hdr1=178
+PASS runs>=6: 66 total, first30 exact (offset+verbatim), remainder 36 total=66 first=214001 last_listed=215530
+PASS kn5 drift: =(knN@220435 len5 present>=4 absent>=6, sole >=4-not->=6 extra ge4=67 extra=[(220435, b'=(knN')]
+PASS byte profile exact (printable/zero/binary) + sum + distinct printable=3199 zero=5484 binary=1605 distinct=190
+PASS zero-runs>=16: 20 total, first10 exact, bytes=1145, maxlen=299, remainder 10 total=20 bytes=1145
+PASS run classes xml/panel/dsi/code-string/other exact (precedence method) {'code-string': 26, 'other': 11, 'panel': 3, 'dsi': 26, 'xml': 0}
+PASS substring totals before precedence (DSI27 Panel2 PANEL1 failed31 %22) {'DSI': 27, 'Panel': 2, 'PANEL': 1, 'failed': 31, '%': 22}
+PASS audit run table: exactly 30 rows, offsets = first30 live rows=30
+PASS audit quotes kn5 verbatim
+PASS audit binary/gap tokens
+FAIL audit runs/kn5 tokens
+PASS audit profile tokens
+PASS audit zero16 tokens
+PASS audit class tokens
+PASS derived verdict BINGAP-RUNS-NAMED
+PASS audit verdict token BINGAP-RUNS-NAMED
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-bingap1
+RESULT FAIL checks=18 failed=1 ['audit runs/kn5 tokens']

@@ -1,0 +1,21 @@
+PASS  Sec.c sha256 pinned  9977edb13aeb
+PASS  :21 #ifndef + :24 ClearFrameBuffer def + :26 uninit decl
+PASS  :29 space locate bare (return discarded)  LocateMemoryRegionByName ("Display Reserved", &FrameBufferRegion);
+PASS  :30 underscore locate bare (return discarded)  LocateMemoryRegionByName ("Display_Reserved", &FrameBufferRegion);
+PASS  :33 guard Address!=0 && Length!=0 (variables)
+PASS  :34 ZeroMem var args, no 0x9C000000 in Sec.c
+PASS  :40 PrintFirmwareVersion def x1 + :43 ClearFrameBuffer (); x1
+PASS  :46/:49 DEBUG ((EFI_D_WARN, "\n")); x2, :43 < :46
+PASS  :55 InitializeMemory def + :58 uninit UefiMemoryRegion
+PASS  :62 DXE Heap bare discarded + :63 DXE_Heap bare discarded  counts space=2 under=1
+PASS  :66-67 var copies Address/Length + :70 && guard ==0
+PASS  SecMain order lines :100/:102/:104/:110/:113/:115/:118
+PASS  execution order 100<104<110<118 (FB/print before heap)
+PASS  delay absent in Sec.c (Micro/Nano x0), external FB :108 x1
+PASS  FBLOCATE1-AUDIT.md tokens
+PASS  SILICIUMBUG1-AUDIT.md tokens
+PASS  SECPRINT1-AUDIT.md tokens
+PASS  LOCATEBYNAME1-AUDIT.md tokens
+PASS  SECFB1 verdict token
+PASS  Sec.c sha256 stable after run
+RESULT PASS

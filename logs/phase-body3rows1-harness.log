@@ -1,0 +1,32 @@
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS opens/closes/xmls [213822, 228737, 234218, 239219, 244143, 249037]
+PASS slice/header bounds slice=5001 hdr=4185
+PASS hdr first200 verbatim
+PASS slice first200 verbatim
+PASS rows 23 offsets/lens/first4 rows=23
+PASS row token lengths [3, 2, 4, 3, 4, 6, 6, 4, 4, 3, 4, 4, 4, 4, 3, 4, 4, 4, 11, 4, 2, 4, 3]
+PASS row19 full 29 B9 00 80 E8 09 00 00 00 11 03
+PASS first-token counts 29x19 FFx2 05x1 FEx1 {'05': 1, 'FF': 2, '29': 19, 'FE': 1}
+PASS second-token F0 x8
+PASS hex/text/LF sums hex=94 text=259
+PASS accounting 17+282+18+499+4185=5001 [17, 282, 18, 499, 4185]
+PASS own XML extent 4502 4502
+PASS post-close term+strings segment b'<DSITermSequence>'
+PASS audit token BODY3ROWS-STRUCTURE-NAMED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token BODY3ROWS_OPEN=234218
+PASS audit token BODY3ROWS_CLOSE=234517
+PASS audit token BODY3ROWS_SLICE=5001
+PASS audit token BODY3ROWS_INNER=282
+PASS audit token BODY3ROWS_ROWS=23
+PASS audit token BODY3ROWS_HEXBYTES=94
+PASS audit token BODY3ROWS_LENS=3,2,4,3,4,6,6,4,4,3,4,4,4,4,3,4,4,4,11,4,2,4,3
+PASS audit token BODY3ROWS_TOK29=19
+PASS audit token BODY3ROWS_TOKFF=2
+PASS audit token BODY3ROWS_PANEL=AMB667UM06
+PASS audit token BODY3ROWS_XML=230033
+PASS audit token BODY3ROWS_NEXTOPEN=239219
+PASS audit token 17+282+18+499+4185=5001
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-body3rows1
+RESULT PASS checks=31 failed=0 []

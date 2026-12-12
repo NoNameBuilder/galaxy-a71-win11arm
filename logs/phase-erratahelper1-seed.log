@@ -1,0 +1,15 @@
+PASS  pin ErrataPatchesLib.c sha+len+lines  93abd8ce8412 len=1618 lines=63
+PASS  segment :11-42 every nonblank verbatim (26 lines), blanks 12,14,25,30,33,37  blanks=[12, 14, 25, 30, 33, 37]
+PASS  guard :15 + helper sig :16-20
+PASS  loop :22 [Base,End) step ARM64_INSTRUCTION_LENGTH; read :24; match :27 exact mask
+PASS  write :32 exact
+PASS  flush :35 WriteBackInvalidateDataCacheRange verbatim args
+PASS  flush :36 InvalidateInstructionCacheRange verbatim args (3 spaces)
+PASS  step token ARM64_INSTRUCTION_LENGTH segment lines [22,35,36]  [22, 35, 36]
+PASS  unaligned-End handling NONE: no align mask/rounding tokens in :11-42  present=[]
+PASS  audit tokens + all 26 nonblank segment lines verbatim
+PASS  seed precondition: WriteBackInvalidateDataCacheRange present  0x37e
+FAIL  ErrataPatchesLib.c sha pinned (seed copy)  0828f2cb4202
+PASS  seed copy WriteBack token count 1->0
+PASS  production ErrataPatchesLib.c untouched by seed
+RESULT FAIL (1): ['ErrataPatchesLib.c sha pinned (seed copy)']

@@ -1,0 +1,21 @@
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/Winload.c sha+len+lines  ced29f86a002 len=6219
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/Winload.h sha+len+lines  db37b2a946b2 len=1273
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/KernelErrataPatcherLib.c sha+len+lines  d493a1a32877 len=5243
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/MemoryAttribute.c sha+len+lines  cef98e82440d len=1445
+PASS  setter span :25 STATIC :26 EFI_STATUS :27 GetTextMemory( :28-29 Base/NtHeader :30 { :49 }
+PASS  setter PE-section walk :32 SectionHeader :35 NumberOfSections :37 .text :42-43 assign :45 :48
+PASS  guard +-6 :36-38 comment/if/continue :41 comment; DEBUG x0 in fn :25-49; Base==0 x0 in fn
+PASS  winload.sys x0 in fn AND +-40 window :1-89; 'winload' lines in :1-89 ==7 [17,20,22,23,42,43,82]  [17, 20, 22, 23, 42, 43, 82]
+PASS  caller DOS/NT :87 Base==0 :97 DosHeader :100 e_magic :110 NtHeader+e_lfanew :113 Sig :118 Magic :128 ExportRVA :155 Name :163 winload.sys :165 GetTextMemory(Base,NtHeader)
+PASS  KEP lib scope 6 files GetTextMemory hits==2 [(Winload.c,27),(Winload.c,165)]  files=6 hits=[('Winload.c', 27), ('Winload.c', 165)]
+PASS  Silicium scope GetTextMemory hits==2 same sites  files=2511 hits=2
+PASS  BdsDxe vicinity 6 files GetTextMemory hits==0  files=6 hits=0
+PASS  caller chain KepParse :43 save :52 IsWinloadMemory; AllocHook :71 orig :77 KepParse gate :82 restore :89 DEBUG :92 FALSE :99 Apply :102 TRUE
+PASS  hook arm ReadyToBoot :170-171 gBS hooks :191 CreateEventEx; EBS :128 zero guard (no setter read needed)
+PASS  defs :22-23 =0 (WINLOADBASE1 MATCH)
+PASS  audit tokens present
+PASS  seed precondition: assignment :42 present  0x437
+FAIL  Winload.c sha pinned (seed copy)  c88a36b5b250
+PASS  seed copy assign count 1->0
+PASS  production Winload.c untouched by seed
+RESULT FAIL (1): ['Winload.c sha pinned (seed copy)']

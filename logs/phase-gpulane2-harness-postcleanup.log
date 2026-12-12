@@ -1,0 +1,33 @@
+PASS DXKM sys 2875504 sha=02b3e5ab... MATCH GPULANE1
+PASS DCVS re-walk 52 entries exact (got 52)
+PASS #39 PILRegistration@0x2a3cc0 #40 PILActivation@0x2a3cd0 MATCH
+PASS DCVS all offsets 8-aligned
+PASS DCVS stride exceptions exactly #22/#24/#41 (got [(22, 40, 24), (24, 32, 16), (41, 24, 16)])
+PASS DCVS #52 slot ends 0x2a3de8
+PASS DCVS fragment slots F1/F2/F3 verbatim hex
+PASS F3 verbatim bytes b'A6x\x00x5'
+PASS PIL window 41 runs A34/U7 (got 41)
+PASS Secure window 41 runs A29/U12 (got 41)
+PASS PIL window quoted final-25 exact
+PASS Secure window quoted first-25 exact
+PASS distances centre520 / past-end8 / before-start8 / overlap504
+PASS bridge slot chain GraphicsClient->suc8280 ends exactly SecureUcodeLoad@0x2a3ec8
+PASS 18 full bridge runs between centres (got 18)
+PASS qcvss7150.mbn size/sha MATCH GPUFW1
+PASS qcvss7150.mbn first128B sha
+PASS qcvss7150.mbn ELF fields (2, 40, 1, 256901120, 52, 0, 83886080, 52, 32, 5, 40, 0, 0)
+PASS qcvss7150.mbn first4k string runs>=6 x0 A/U
+PASS qcvss7150.mbn first4k SoC tokens x0 list, ELF x1@1 (bad=[])
+PASS qcdxkmsuc7150.mbn size/sha MATCH GPUFW1
+PASS qcdxkmsuc7150.mbn first128B sha
+PASS qcdxkmsuc7150.mbn ELF fields (2, 164, 1, 20480, 52, 0, 3, 52, 32, 3, 0, 0, 0)
+PASS qcdxkmsuc7150.mbn first4k string runs>=6 x0 A/U
+PASS qcdxkmsuc7150.mbn first4k SoC tokens x0 list, ELF x1@1 (bad=[])
+PASS INF staged 77110 sha=f8c319e4... BOM
+PASS INF lines=369 (got 369)
+PASS DestinationDirs :29-33 verbatim
+PASS CopyFiles directives x5 :112/118/124/130/136
+PASS INF CopyFiles file-lines 29 exact source->dest/section/DIRID (got 29)
+PASS :310/:311 mbn verbatim NTarm_11 DIRID11
+PASS GPULANE2-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

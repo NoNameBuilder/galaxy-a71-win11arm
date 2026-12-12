@@ -1,0 +1,80 @@
+SEED flipped REFRESHCLK-ARITHMETIC-NAMED in /home/signalss/galaxy-a71-win11arm/tmp/phase-refreshclk1/seed/REFRESHCLK1-AUDIT.md
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS hdr3 block 230033..234218 len4185 xml/open (4185, b'<?xml')
+PASS hdr3 DSIBitClockFrequency exact no-drift (tag@,val@,value) (231783, 231821, '1176500000')
+PASS audit bitclock row hdr3
+PASS hdr3 DSIBitClockFrequency name runs x2 [231784, 231833]
+PASS hdr4 block 235034..239219 len4185 xml/open (4185, b'<?xml')
+PASS hdr4 DSIBitClockFrequency exact no-drift (tag@,val@,value) (236784, 236822, '1200000000')
+PASS audit bitclock row hdr4
+PASS hdr4 DSIBitClockFrequency name runs x2 [236785, 236834]
+PASS hdr5 block 239958..244143 len4185 xml/open (4185, b'<?xml')
+PASS hdr5 DSIBitClockFrequency exact no-drift (tag@,val@,value) (241708, 241746, '1200000000')
+PASS audit bitclock row hdr5
+PASS hdr5 DSIBitClockFrequency name runs x2 [241709, 241758]
+PASS hdr4 tag = hdr3 tag +5001 (block delta)
+PASS live porch values exact {'HorizontalActive': 1080, 'HorizontalFrontPorch': 120, 'HorizontalBackPorch': 122, 'HorizontalSyncPulse': 121, 'VerticalActive': 2400, 'VerticalFrontPorch': 248, 'VerticalBackPorch': 16, 'VerticalSyncPulse': 2}
+PASS H total 1443 V total 2666 frame 3847038 (live) (1443, 2666, 3847038)
+PASS audit arithmetic 1080+120+122+121=1443
+PASS audit arithmetic 2400+248+16+2=2666
+PASS audit arithmetic 1443*2666=3847038
+PASS DTS lines exact (:34/:1209 framerate60, :35/:1211 clockrate) []
+PASS DTS framerate divisor =60 live 60
+PASS audit DTS framerate frag
+PASS census CI refreshrate x2 offsets exact [231745, 231770]
+PASS census CI framerate x0 offsets exact []
+PASS census CI refresh x6 offsets exact [231745, 231770, 231991, 232031, 232048, 232093]
+PASS census CI fps x0 offsets exact []
+PASS census CI colordepth x0 offsets exact []
+PASS census CI bpp x1 offsets exact [230169]
+PASS audit census frag RefreshRate | ×2 | 231745, 2
+PASS audit census frag FrameRate | ×0
+PASS audit census frag Refresh | ×6 | 231745, 23177
+PASS audit census frag Fps/FPS | ×0
+PASS audit census frag ColorDepth` ×0
+PASS audit census frag bpp` ×1 @230169
+PASS hdr3 refresh tag-pairs exact (tag@,val@,value) []
+PASS audit refresh row DSIRefreshRate
+PASS audit refresh row DSIEnableAutoRefresh
+PASS audit refresh row DSIAutoRefreshFrameNumDiv
+PASS hdr4/hdr5 DSIRefreshRate value same 0x3C0000 ((236742, 236758, '0x3C0000'), (241666, 241682, '0x3C0000'))
+PASS hdr3 per-frame exact fraction + 6dp ('45250000/147963', '305.819698')
+PASS hdr3 per-frame60 exact fraction + 6dp ('2262500/443889', '5.096995')
+PASS hdr4 per-frame exact fraction + 6dp ('200000000/641173', '311.928294')
+PASS hdr4 per-frame60 exact fraction + 6dp ('10000000/1923519', '5.198805')
+PASS hdr5 per-frame exact fraction + 6dp ('200000000/641173', '311.928294')
+PASS hdr5 per-frame60 exact fraction + 6dp ('10000000/1923519', '5.198805')
+PASS ratio hdr4/hdr3 =2400/2353 =1.019975 (6dp) ('2400/2353', '1.019975')
+PASS hdr5 bitclock == hdr4 bitclock {'hdr3': 1176500000, 'hdr4': 1200000000, 'hdr5': 1200000000}
+PASS audit formula 1176500000/3847038=305.819698
+PASS audit formula 1176500000/(3847038*60)=5.096995
+PASS audit formula 1200000000/3847038=311.928294
+PASS audit formula 1200000000/(3847038*60)=5.198805
+PASS audit formula 1200000000/1176500000=2400/2353=1.019975
+PASS audit formula 45250000/147963
+PASS audit formula 200000000/641173
+PASS no-bpp-claim boundary stated
+FAIL audit token REFRESHCLK-ARITHMETIC-NAMED
+PASS audit token REFRESHCLK_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token REFRESHCLK_EFI_SIZE=323584
+PASS audit token REFRESHCLK_HDR3_BITCLOCK_TAG=231783
+PASS audit token REFRESHCLK_HDR3_BITCLOCK_VAL_AT=231821
+PASS audit token REFRESHCLK_HDR3_BITCLOCK=1176500000
+PASS audit token REFRESHCLK_HDR4_BITCLOCK_TAG=236784
+PASS audit token REFRESHCLK_HDR4_BITCLOCK_VAL_AT=236822
+PASS audit token REFRESHCLK_HDR4_BITCLOCK=1200000000
+PASS audit token REFRESHCLK_HTOTAL=1443
+PASS audit token REFRESHCLK_VTOTAL=2666
+PASS audit token REFRESHCLK_FRAME=3847038
+PASS audit token REFRESHCLK_REF60=60
+PASS audit token REFRESHCLK_REFRESHRATE_CI=2
+PASS audit token REFRESHCLK_FRAMERATE_CI=0
+PASS audit token REFRESHCLK_REFRESH_CI=6
+PASS audit token REFRESHCLK_FPS_CI=0
+PASS audit token REFRESHCLK_DSIREFRESHRATE_VAL=0x3C0000
+PASS audit token REFRESHCLK_HDR3_PER_FRAME=305.819698
+PASS audit token REFRESHCLK_HDR4_PER_FRAME=311.928294
+PASS audit token REFRESHCLK_RATIO_HDR4_HDR3=2400/2353
+PASS audit token REFRESHCLK_RATIO_DEC6=1.019975
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-refreshclk1
+RESULT FAIL checks=78 failed=1 ['audit token REFRESHCLK-ARITHMETIC-NAMED']

@@ -1,0 +1,5 @@
+board patch dry rc=0 out=checking file a71/board.toml err=
+board patch apply rc=0 out=patching file a71/board.toml err=
+board token "{uefi}/Silicium-ACPI" present=True
+board token "{uefi}/Silicium-ACPI/Platforms/Samsung" present=True
+board token "{uefi}/Silicium-ACPI/Silicon/Qualcomm" present=True

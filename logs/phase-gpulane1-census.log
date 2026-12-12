@@ -1,0 +1,565 @@
+STAGED vendor/drivers/Drivers/Graphics/DXKM/qcdx7150.inf 77110 f8c319e4dead69aa015257cf3c17576ddb7834c0c2eb630de45730c241b3e15b
+PRISTINE tmp/phase-drivers2/moorea-pristine/Drivers/Graphics/DXKM/qcdx7150.inf 77692 94734ad4cef055d9e2445eca0509a102611821dea78d6437609b9cfac560e3c1
+ equal? False
+STAGED vendor/drivers/Drivers/Graphics/DXKM/qcdxkm7150.sys 2875504 02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c
+PRISTINE tmp/phase-drivers2/moorea-pristine/Drivers/Graphics/DXKM/qcdxkm7150.sys 2875504 02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c
+ equal? True
+STAGED vendor/drivers/Drivers/Graphics/DXKM/qcvss7150.mbn 1159200 da69392bbbb13acb6bb1cf339a449a04f23341cbdf841b3c681ee00adebcaf1d
+PRISTINE tmp/phase-drivers2/moorea-pristine/Drivers/Graphics/DXKM/qcvss7150.mbn 1159200 da69392bbbb13acb6bb1cf339a449a04f23341cbdf841b3c681ee00adebcaf1d
+ equal? True
+STAGED vendor/drivers/Drivers/Graphics/DXKM/qcdxkmsuc7150.mbn 14272 7f0744e28c89aaaa27d02c5314ceb7555d080cdc5a3a1e9183f62285a4734771
+PRISTINE tmp/phase-drivers2/moorea-pristine/Drivers/Graphics/DXKM/qcdxkmsuc7150.mbn 14272 7f0744e28c89aaaa27d02c5314ceb7555d080cdc5a3a1e9183f62285a4734771
+ equal? True
+STAGED vendor/drivers/Drivers/Graphics/DXKM/qcdx7150.cat 893233 049e703b7251c7501b15f4cf7570a434f3c27cc2e8c449d0a15c158b507f3970
+PRISTINE tmp/phase-drivers2/moorea-pristine/Drivers/Graphics/DXKM/qcdx7150.cat 893233 049e703b7251c7501b15f4cf7570a434f3c27cc2e8c449d0a15c158b507f3970
+ equal? True
+
+DXKM inventory by ext
+.sys 1 2875504
+.dll 26 103639560
+.mbn 2 1173472
+.inf 1 77110
+.cat 1 893233
+qcdx11arm32um7150.dll 2003280 bc89636220ad68e1629edbafa5821305bef71dd5c036183854dfb805f035cc58
+qcdx11arm64xum7150.dll 6601256 502b74ab64f0b4bf617de12c367553aa6e9470e9860c8723ec2e197836cc49b1
+qcdx11chpeum7150.dll 3649088 8d2d7c5fa0b46085ea69645902fe360034368370f953cf00d61069aa20d1f762
+qcdx11x86um7150.dll 2759432 31e76c61c4c82c20e68a3fdead7c8c834739a89e099f870387be66a7b405c137
+qcdx12arm32um7185.dll 2811032 29e3d4b572fbc6c630c6ae269a5c4eca1b8a664184e4e9df8eca1d6e22e195d4
+qcdx12arm64xum7150.dll 8472512 84a6d5dd5767de0c1c2c63c52a988a3c3eba46a422277c93f7be307188d63450
+qcdx12chpeum7150.dll 4532280 dd7a10f931ce12f7a8539b7d927e5ffaa7cd3f0669d82a48951219cd9e67a7f7
+qcdx12x86um7150.dll 3703544 7b5a2d046256395fded1e52c26553b405593fdd47f766af4b562de9dc46fa15a
+qcdx7150.cat 893233 049e703b7251c7501b15f4cf7570a434f3c27cc2e8c449d0a15c158b507f3970
+qcdx7150.inf 77110 f8c319e4dead69aa015257cf3c17576ddb7834c0c2eb630de45730c241b3e15b
+qcdxarm32compiler7150.dll 8122248 7d728c6814cd3612e73ebfa0eda5e9f40a2cd55fff58c6ecc1741f6e6cc6cd78
+qcdxarm64xcompiler7150.dll 23046080 a8126b18fdf2a0d6e4594c5aa77e6dfa16c756329d095bdd9848f61e467ffac8
+qcdxchpecompiler7150.dll 13517904 e01ab514427f3acd0bca4ee9b50cf48694f45dcce83dbe4d53303c0f518cf4fd
+qcdxkm7150.sys 2875504 02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c
+qcdxkmsuc7150.mbn 14272 7f0744e28c89aaaa27d02c5314ceb7555d080cdc5a3a1e9183f62285a4734771
+qcdxsdarm32.dll 912432 04a88312668ecf518cb33e331973e50af204ee7dc0c6698b586addf2763e8092
+qcdxsdarm64x.dll 5016600 85b58bfdbae291c27477bb67fda0047114099df6824d5e352276fa5d310dbb7f
+qcdxsdchpe.dll 2920216 17abb2f1855207c22a0d566cf4295a76f9d1c6001a452a25f231f7400fdde49d
+qcdxsdx86.dll 1278608 71ab928a33820246980b2bc310140bea7614f3bcc225f1e0a10551c161c4a72e
+qcdxx86compiler7150.dll 10083888 301b0315294772c71c42d8abdb0fef324ac7007fafd8e9deea479afd6999c5ad
+qchdcpumd7150.dll 72920 60d984f110f1fad537b6ebf69dd7466044a3532afb17ad636a3fa6f18bd85795
+qcvidencarm64xmfth2647150.dll 1018584 28eab6561cd2f5ee75235e74b65ff727408756f6a980b3bbbcbf96286d32d7ea
+qcvidencarm64xmfthevc7150.dll 1018584 56f821ca085d30098b093ecf387ca3a38e485f4e119b9a334a4002a4e1a397ac
+qcvidencarm64xum7150.dll 202352 5a15a7485ee63f24e318b81387ba4ced0c59c9308afc49ec77b6d3d37574825c
+qcvidencmfth2647150.dll 404696 380824891e48f815dcfa54440eaf21a67032757cfa63d725f031e6cb7d4a4603
+qcvidencmfthevc7150.dll 404696 a1b3edfc2ec5791c60415b9a4df3cf92296f4dd58719c6cf2c8140bf8a0f943f
+qcvidencum7150.dll 89816 52544c69325d49acd509578f45bbbe6277a40a3e8a0bdc744a8e538fb55f7c3a
+qcvidencx86mfth2647150.dll 449752 d88e806072b3d7b27a6c4e801d88519f1e236c4a30523ef14ad3a8bd3a87e553
+qcvidencx86mfthevc7150.dll 449752 755a6a3f678e844f06c9c45e4ec84bd9020c05e267277eb4aa78e3788059af6f
+qcvidencx86um7150.dll 98008 3c060d0b061002cbfb10ab5d19f6038a25de21067cfa7cf0fff3e1de564e87e7
+qcvss7150.mbn 1159200 da69392bbbb13acb6bb1cf339a449a04f23341cbdf841b3c681ee00adebcaf1d
+
+INF parse
+lines 369 BOM fffe
+headers 31
+14 [Version]
+23 [DestinationDirs]
+35 [SourceDisksNames]
+38 [SourceDisksFiles]
+74 [SignatureAttributes]
+95 [SignatureAttributes.PETrust]
+98 [Manufacturer]
+101 [QC.NTARM64]
+110 [QCDX_Inst.NT]
+116 [QCDX_Inst_CLS_8180.NT]
+122 [QCDX_Inst_MTP_8180.NT]
+128 [QCDX_Inst_CLS_7150.NT]
+134 [QCDX_Inst_IDP_7150.NT]
+140 [QCDX_MftRegistration]
+239 [WDTFSOCDeviceCategory]
+242 [QCDX_Inst.NT.Services]
+245 [QCDX_Inst_CLS_8180.NT.Services]
+248 [QCDX_Inst_MTP_8180.NT.Services]
+251 [QCDX_Inst_CLS_7150.NT.Services]
+254 [QCDX_Inst_IDP_7150.NT.Services]
+257 [QCDX_Service]
+267 [QCDX_Inst.NT.Components]
+270 [QDCMlib_Inst]
+276 [QCDX_SoftwareDeviceSettings]
+288 [QCDX_PanelcfgOverrides]
+292 [QCDX.Files.NTarm_13]
+307 [QCDX.Files.NTarm_11]
+313 [QCDX.Files.NTarm_10]
+323 [QCDX.Files.NTarm_10_2]
+326 [QCDX.Files.NTarm_10_3]
+332 [Strings]
+
+Models [QC.NTARM64] span 101-109
+101 '[QC.NTARM64]'
+102 '%QC_Device%     = QCDX_Inst,          ACPI\\QCOM143A'
+103 '%QC_Device%     = QCDX_Inst,          ACPI\\VEN_QCOM&DEV_143A'
+104 '%QC_Device_PAD% = QCDX_Inst,          ACPI\\VEN_QCOM&DEV_143A&REV_0D13'
+105 '%QC_Device_PAD% = QCDX_Inst,          ACPI\\VEN_QCOM&DEV_143A&REV_0912'
+106 '%QC_Device%     = QCDX_Inst_IDP_7150, ACPI\\VEN_QCOM&DEV_143A&SUBSYS_IDP07150'
+107 '%QC_Device%     = QCDX_Inst_IDP_7150, ACPI\\VEN_QCOM&DEV_143A&SUBSYS_SEC07150'
+108 '%QC_Device%     = QCDX_Inst_IDP_7150, ACPI\\VEN_QCOM&DEV_143A&SUBSYS_IDPA7150'
+109 ''
+
+Install .NT sections CopyFiles/AddReg/AddService refs
+111 (110, '[QCDX_Inst.NT]') 'FeatureScore = D1'
+112 (110, '[QCDX_Inst.NT]') 'CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10, QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3'
+113 (110, '[QCDX_Inst.NT]') 'AddReg       = QCDX_SoftwareDeviceSettings, QCDX_MftRegistration'
+114 (110, '[QCDX_Inst.NT]') 'AddProperty  = WDTFSOCDeviceCategory'
+117 (116, '[QCDX_Inst_CLS_8180.NT]') 'FeatureScore = D1'
+118 (116, '[QCDX_Inst_CLS_8180.NT]') 'CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10,    QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3'
+119 (116, '[QCDX_Inst_CLS_8180.NT]') 'AddReg       = QCDX_SoftwareDeviceSettings, QCDX_MftRegistration, QCDX_PanelcfgOverrides'
+120 (116, '[QCDX_Inst_CLS_8180.NT]') 'AddProperty  = WDTFSOCDeviceCategory'
+123 (122, '[QCDX_Inst_MTP_8180.NT]') 'FeatureScore = D1'
+124 (122, '[QCDX_Inst_MTP_8180.NT]') 'CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10,    QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3'
+125 (122, '[QCDX_Inst_MTP_8180.NT]') 'AddReg       = QCDX_SoftwareDeviceSettings, QCDX_MftRegistration, QCDX_PanelcfgOverrides'
+126 (122, '[QCDX_Inst_MTP_8180.NT]') 'AddProperty  = WDTFSOCDeviceCategory'
+129 (128, '[QCDX_Inst_CLS_7150.NT]') 'FeatureScore = D1'
+130 (128, '[QCDX_Inst_CLS_7150.NT]') 'CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10,    QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3'
+131 (128, '[QCDX_Inst_CLS_7150.NT]') 'AddReg       = QCDX_SoftwareDeviceSettings, QCDX_MftRegistration, QCDX_PanelcfgOverrides'
+132 (128, '[QCDX_Inst_CLS_7150.NT]') 'AddProperty  = WDTFSOCDeviceCategory'
+135 (134, '[QCDX_Inst_IDP_7150.NT]') 'FeatureScore = D1'
+136 (134, '[QCDX_Inst_IDP_7150.NT]') 'CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10,    QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3'
+137 (134, '[QCDX_Inst_IDP_7150.NT]') 'AddReg       = QCDX_SoftwareDeviceSettings, QCDX_MftRegistration, QCDX_PanelcfgOverrides'
+138 (134, '[QCDX_Inst_IDP_7150.NT]') 'AddProperty  = WDTFSOCDeviceCategory'
+243 (242, '[QCDX_Inst.NT.Services]') 'AddService = QCDX, 0x00000002, QCDX_Service,'
+246 (245, '[QCDX_Inst_CLS_8180.NT.Services]') 'AddService = QCDX, 0x00000002, QCDX_Service,'
+249 (248, '[QCDX_Inst_MTP_8180.NT.Services]') 'AddService = QCDX, 0x00000002, QCDX_Service,'
+252 (251, '[QCDX_Inst_CLS_7150.NT.Services]') 'AddService = QCDX, 0x00000002, QCDX_Service,'
+255 (254, '[QCDX_Inst_IDP_7150.NT.Services]') 'AddService = QCDX, 0x00000002, QCDX_Service,'
+268 (267, '[QCDX_Inst.NT.Components]') 'AddComponent = QDCMLibrary,, QDCMlib_Inst'
+
+DestinationDirs
+23 '[DestinationDirs]'
+24 '; 12 = drivers'
+25 '; 11 = system32'
+26 '; 10 = SysWow64'
+27 '; 13 = system32\\FileRepository\\DriverStore'
+28 ''
+29 'QCDX.Files.NTarm_13   = 13'
+30 'QCDX.Files.NTarm_11   = 11'
+31 'QCDX.Files.NTarm_10   = 10, SysWow64'
+32 'QCDX.Files.NTarm_10_2 = 10, SysArm32'
+33 'QCDX.Files.NTarm_10_3 = 10, SyChpe32'
+
+SourceDisksFiles 38-72
+38 '[SourceDisksFiles]'
+39 'qcdxkm7150.sys         = 0,,'
+40 'qcdx11arm64xum7150.dll = 0,,'
+41 'qcdx12arm64xum7150.dll = 0,,'
+42 ''
+43 'qcvidencum7150.DLL       = 0,,'
+44 'qcvidencarm64xum7150.DLL = 0,,'
+45 'qcvidencx86um7150.DLL    = 0,,'
+46 ''
+47 'qcvidencmfth2647150.DLL       = 0,,'
+48 'qcvidencarm64xmfth2647150.DLL = 0,,'
+49 'qcvidencx86mfth2647150.DLL    = 0,,'
+50 ''
+51 'qcvidencmfthevc7150.DLL       = 0,,'
+52 'qcvidencarm64xmfthevc7150.DLL = 0,,'
+53 'qcvidencx86mfthevc7150.DLL    = 0,,'
+54 ''
+55 'qcdxarm64xcompiler7150.DLL = 0,,'
+56 'qcdx12x86um7150.dll        = 0,,'
+57 'qcdxx86compiler7150.DLL    = 0,,'
+58 'qchdcpumd7150.dll          = 0,,'
+59 'qcdx11x86um7150.dll        = 0,,'
+60 'qcvss7150.mbn              = 0,,'
+61 'qcdxkmsuc7150.mbn          = 0,,'
+62 'qcdx11arm32um7150.dll      = 0,,'
+63 'qcdxarm32compiler7150.DLL  = 0,,'
+64 'qcdx12arm32um7150.dll      = 0,,'
+65 'qcdx11chpeum7150.dll       = 0,,'
+66 'qcdx12chpeum7150.dll       = 0,,'
+67 'qcdxchpecompiler7150.dll   = 0,,'
+68 ''
+69 'qcdxsdarm64x.dll = 0,,'
+70 'qcdxsdarm32.dll  = 0,,'
+71 'qcdxsdchpe.dll   = 0,,'
+72 'qcdxsdx86.dll    = 0,,'
+SourceDisksFiles nonblank rows 29 39 72
+
+Files sections CopyFiles rows
+NTarm_13 [QCDX.Files.NTarm_13] span 292 - 305
+  293 'qcdxkm7150.sys'
+  294 'qcdx11arm32um7150.dll'
+  295 'qcdxarm32compiler7150.DLL'
+  296 'qcdx12arm32um7150.dll'
+  297 'qcdx11arm64xum7150.dll'
+  298 'qcdx12arm64xum7150.dll'
+  299 'qcdxarm64xcompiler7150.DLL'
+  300 'qcvidencarm64xmfth2647150.DLL'
+  301 'qcvidencarm64xmfthevc7150.DLL'
+  302 'qcvidencmfth2647150.DLL'
+  303 'qcvidencmfthevc7150.DLL'
+  304 'qcdxsdarm32.dll'
+  305 'qcdxsdarm64x.dll'
+NTarm_11 [QCDX.Files.NTarm_11] span 307 - 311
+  308 'qcvidencarm64xum7150.DLL,,, 0x00004000'
+  309 'qchdcpumd7150.dll,,,        0x00004000'
+  310 'qcvss7150.mbn,,,            0x00004000'
+  311 'qcdxkmsuc7150.mbn,,,        0x00004000'
+NTarm_10 [QCDX.Files.NTarm_10] span 313 - 321
+  314 'qcdx11x86um7150.dll,,,                                0x00004000'
+  315 'qcdxx86compiler7150.DLL,,,                            0x00004000'
+  316 'qcdx12x86um7150.dll,,,                                0x00004000'
+  317 'qcvidencum7150.DLL,      qcvidencx86um7150.DLL,,      0x00004000'
+  318 'qcvidencmfth2647150.DLL, qcvidencx86mfth2647150.DLL,, 0x00004000'
+  319 'qcvidencmfthevc7150.DLL, qcvidencx86mfthevc7150.DLL,, 0x00004000'
+  320 'qcdxsdx86.dll,,,                                      0x00004000'
+NTarm_10_2 [QCDX.Files.NTarm_10_2] span 323 - 324
+  324 'qcvidencum7150.DLL,,, 0x00004000'
+NTarm_10_3 [QCDX.Files.NTarm_10_3] span 326 - 330
+  327 'qcdx11x86um7150.dll,     qcdx11chpeum7150.dll'
+  328 'qcdxx86compiler7150.DLL, qcdxchpecompiler7150.dll'
+  329 'qcdx12x86um7150.dll,     qcdx12chpeum7150.dll'
+  330 'qcdxsdx86.dll,           qcdxsdchpe.dll'
+
+Service section 257-262 + headers services
+242 '[QCDX_Inst.NT.Services]'
+243 'AddService = QCDX, 0x00000002, QCDX_Service,'
+244 ''
+245 '[QCDX_Inst_CLS_8180.NT.Services]'
+246 'AddService = QCDX, 0x00000002, QCDX_Service,'
+247 ''
+248 '[QCDX_Inst_MTP_8180.NT.Services]'
+249 'AddService = QCDX, 0x00000002, QCDX_Service,'
+250 ''
+251 '[QCDX_Inst_CLS_7150.NT.Services]'
+252 'AddService = QCDX, 0x00000002, QCDX_Service,'
+253 ''
+254 '[QCDX_Inst_IDP_7150.NT.Services]'
+255 'AddService = QCDX, 0x00000002, QCDX_Service,'
+256 ''
+257 '[QCDX_Service]'
+258 'DisplayName   = %ServiceName%'
+259 'ServiceType   = %SERVICE_KERNEL_DRIVER%'
+260 'StartType     = %SERVICE_DEMAND_START%'
+261 'ErrorControl  = %SERVICE_ERROR_IGNORE%'
+262 'ServiceBinary = %13%\\qcdxkm7150.sys'
+
+AddReg target sections headers
+140 [QCDX_MftRegistration]
+  141 '; system32'
+  142 '; qcvidencarm64xmfth2647150.dll'
+  143 'HKLM, SOFTWARE\\Classes\\CLSID\\{7790EE16-08E3-426d-AADA-F96774308EA1},,,                                                                                          '
+  144 'HKLM, SOFTWARE\\Classes\\CLSID\\{7790EE16-08E3-426d-AADA-F96774308EA1}\\InprocServer32,,                                                                    %REG_EXP'
+  145 'HKLM, SOFTWARE\\Classes\\CLSID\\{7790EE16-08E3-426d-AADA-F96774308EA1}\\InprocServer32,                                                     ThreadingModel,,        '
+  146 'HKLM, SOFTWARE\\Classes\\CLSID\\{7790EE16-08E3-426d-AADA-F96774308EA1}\\InprocServer32,                                                     Error,,                 '
+  147 'HKLM, SOFTWARE\\Classes\\CLSID\\{7790EE16-08E3-426d-AADA-F96774308EA1}\\InprocServer32,                                                     HIGH,,                  '
+  148 'HKLM, SOFTWARE\\Classes\\CLSID\\{7790EE16-08E3-426d-AADA-F96774308EA1}\\InprocServer32,                                                     MED,,                   '
+  149 'HKLM, SOFTWARE\\Classes\\CLSID\\{7790EE16-08E3-426d-AADA-F96774308EA1}\\InprocServer32,                                                     LOW,,                   '
+  150 'HKLM, SOFTWARE\\Classes\\MediaFoundation\\Transforms\\7790ee16-08e3-426d-aada-f96774308ea1,,,                                                                       '
+  151 'HKLM, SOFTWARE\\Classes\\MediaFoundation\\Transforms\\7790ee16-08e3-426d-aada-f96774308ea1,                                                 InputTypes,     %REG_BIN'
+  152 'HKLM, SOFTWARE\\Classes\\MediaFoundation\\Transforms\\7790ee16-08e3-426d-aada-f96774308ea1,                                                 OutputTypes,    %REG_BIN'
+  153 'HKLM, SOFTWARE\\Classes\\MediaFoundation\\Transforms\\7790ee16-08e3-426d-aada-f96774308ea1,                                                 Attributes,     %REG_BIN'
+  154 'HKLM, SOFTWARE\\Classes\\MediaFoundation\\Transforms\\7790ee16-08e3-426d-aada-f96774308ea1,                                                 MFTFlags,       %REG_DWO'
+  155 'HKLM, SOFTWARE\\Classes\\MediaFoundation\\Transforms\\Categories\\f79eac7d-e545-4387-bdee-d647d7bde42a\\7790ee16-08e3-426d-aada-f96774308ea1,,,'
+  157 '; qcvidencarm64xmfthevc7150.dll'
+  158 'HKLM, SOFTWARE\\Classes\\CLSID\\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D},,,                                                                                          '
+  159 'HKLM, SOFTWARE\\Classes\\CLSID\\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\\InprocServer32,,                                                                    %REG_EXP'
+  160 'HKLM, SOFTWARE\\Classes\\CLSID\\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\\InprocServer32,                                                     ThreadingModel,,        '
+  161 'HKLM, SOFTWARE\\Classes\\CLSID\\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\\InprocServer32,                                                     Error,,                 '
+  162 'HKLM, SOFTWARE\\Classes\\CLSID\\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\\InprocServer32,                                                     HIGH,,                  '
+  163 'HKLM, SOFTWARE\\Classes\\CLSID\\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\\InprocServer32,                                                     MED,,                   '
+  164 'HKLM, SOFTWARE\\Classes\\CLSID\\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\\InprocServer32,                                                     LOW,,                   '
+  165 'HKLM, SOFTWARE\\Classes\\MediaFoundation\\Transforms\\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,,,                                                                       '
+  166 'HKLM, SOFTWARE\\Classes\\MediaFoundation\\Transforms\\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 InputTypes,     %REG_BIN'
+  167 'HKLM, SOFTWARE\\Classes\\MediaFoundation\\Transforms\\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 OutputTypes,    %REG_BIN'
+  168 'HKLM, SOFTWARE\\Classes\\MediaFoundation\\Transforms\\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 Attributes,     %REG_BIN'
+  169 'HKLM, SOFTWARE\\Classes\\MediaFoundation\\Transforms\\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 MFTFlags,       %REG_DWO'
+  170 'HKLM, SOFTWARE\\Classes\\MediaFoundation\\Transforms\\Categories\\f79eac7d-e545-4387-bdee-d647d7bde42a\\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,,,'
+  172 '; sysarm32'
+  173 '; qcvidencmfth2647150.dll'
+  174 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\CLSID\\{7790EE16-08E3-426d-AADA-F96774308EA1},,,                                                                              '
+  175 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\CLSID\\{7790EE16-08E3-426d-AADA-F96774308EA1}\\InprocServer32,,                                                                '
+  176 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\CLSID\\{7790EE16-08E3-426d-AADA-F96774308EA1}\\InprocServer32,                                                     ThreadingMod'
+  177 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\CLSID\\{7790EE16-08E3-426d-AADA-F96774308EA1}\\InprocServer32,                                                     Error,,     '
+  178 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\CLSID\\{7790EE16-08E3-426d-AADA-F96774308EA1}\\InprocServer32,                                                     HIGH,,      '
+  179 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\CLSID\\{7790EE16-08E3-426d-AADA-F96774308EA1}\\InprocServer32,                                                     MED,,       '
+  180 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\CLSID\\{7790EE16-08E3-426d-AADA-F96774308EA1}\\InprocServer32,                                                     LOW,,       '
+  181 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\MediaFoundation\\Transforms\\7790ee16-08e3-426d-aada-f96774308ea1,,,                                                           '
+  182 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\MediaFoundation\\Transforms\\7790ee16-08e3-426d-aada-f96774308ea1,                                                 InputTypes, '
+  183 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\MediaFoundation\\Transforms\\7790ee16-08e3-426d-aada-f96774308ea1,                                                 OutputTypes,'
+  184 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\MediaFoundation\\Transforms\\7790ee16-08e3-426d-aada-f96774308ea1,                                                 Attributes, '
+  185 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\MediaFoundation\\Transforms\\7790ee16-08e3-426d-aada-f96774308ea1,                                                 MFTFlags,   '
+  186 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\MediaFoundation\\Transforms\\Categories\\f79eac7d-e545-4387-bdee-d647d7bde42a\\7790ee16-08e3-426d-aada-f96774308ea1,,,'
+  188 '; qcvidencmfthevc7150.dll'
+  189 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\CLSID\\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D},,,                                                                              '
+  190 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\CLSID\\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\\InprocServer32,,                                                                '
+  191 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\CLSID\\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\\InprocServer32,                                                     ThreadingMod'
+  192 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\CLSID\\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\\InprocServer32,                                                     Error,,     '
+  193 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\CLSID\\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\\InprocServer32,                                                     HIGH,,      '
+  194 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\CLSID\\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\\InprocServer32,                                                     MED,,       '
+  195 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\CLSID\\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\\InprocServer32,                                                     LOW,,       '
+  196 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\MediaFoundation\\Transforms\\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,,,                                                           '
+  197 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\MediaFoundation\\Transforms\\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 InputTypes, '
+  198 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\MediaFoundation\\Transforms\\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 OutputTypes,'
+  199 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\MediaFoundation\\Transforms\\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 Attributes, '
+  200 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\MediaFoundation\\Transforms\\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 MFTFlags,   '
+  201 'HKLM, SOFTWARE\\Classes\\WowAA32Node\\MediaFoundation\\Transforms\\Categories\\f79eac7d-e545-4387-bdee-d647d7bde42a\\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,,,'
+  203 '; syswow64'
+  204 '; qcvidencx86mfth2647150.dll'
+  205 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\CLSID\\{7790EE16-08E3-426d-AADA-F96774308EA1},,,                                                                              '
+  206 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\CLSID\\{7790EE16-08E3-426d-AADA-F96774308EA1}\\InprocServer32,,                                                                '
+  207 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\CLSID\\{7790EE16-08E3-426d-AADA-F96774308EA1}\\InprocServer32,                                                     ThreadingMod'
+  208 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\CLSID\\{7790EE16-08E3-426d-AADA-F96774308EA1}\\InprocServer32,                                                     Error,,     '
+  209 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\CLSID\\{7790EE16-08E3-426d-AADA-F96774308EA1}\\InprocServer32,                                                     HIGH,,      '
+  210 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\CLSID\\{7790EE16-08E3-426d-AADA-F96774308EA1}\\InprocServer32,                                                     MED,,       '
+  211 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\CLSID\\{7790EE16-08E3-426d-AADA-F96774308EA1}\\InprocServer32,                                                     LOW,,       '
+  212 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\MediaFoundation\\Transforms\\7790ee16-08e3-426d-aada-f96774308ea1,,,                                                           '
+  213 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\MediaFoundation\\Transforms\\7790ee16-08e3-426d-aada-f96774308ea1,                                                 InputTypes, '
+  214 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\MediaFoundation\\Transforms\\7790ee16-08e3-426d-aada-f96774308ea1,                                                 OutputTypes,'
+  215 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\MediaFoundation\\Transforms\\7790ee16-08e3-426d-aada-f96774308ea1,                                                 Attributes, '
+  216 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\MediaFoundation\\Transforms\\7790ee16-08e3-426d-aada-f96774308ea1,                                                 MFTFlags,   '
+  217 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\MediaFoundation\\Transforms\\Categories\\f79eac7d-e545-4387-bdee-d647d7bde42a\\7790ee16-08e3-426d-aada-f96774308ea1,,,'
+  219 '; qcvidencx86mfthevc7150.dll'
+  220 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\CLSID\\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D},,,                                                                              '
+  221 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\CLSID\\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\\InprocServer32,,                                                                '
+  222 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\CLSID\\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\\InprocServer32,                                                     ThreadingMod'
+  223 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\CLSID\\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\\InprocServer32,                                                     Error,,     '
+  224 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\CLSID\\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\\InprocServer32,                                                     HIGH,,      '
+  225 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\CLSID\\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\\InprocServer32,                                                     MED,,       '
+  226 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\CLSID\\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\\InprocServer32,                                                     LOW,,       '
+  227 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\MediaFoundation\\Transforms\\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,,,                                                           '
+  228 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\MediaFoundation\\Transforms\\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 InputTypes, '
+  229 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\MediaFoundation\\Transforms\\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 OutputTypes,'
+  230 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\MediaFoundation\\Transforms\\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 Attributes, '
+  231 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\MediaFoundation\\Transforms\\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 MFTFlags,   '
+  232 'HKLM, SOFTWARE\\Classes\\Wow6432Node\\MediaFoundation\\Transforms\\Categories\\f79eac7d-e545-4387-bdee-d647d7bde42a\\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,,,'
+  234 '; Circumscribe Miracast Session on 7150'
+  235 'HKLM, SOFTWARE\\Microsoft\\Windows Media Foundation\\Network, MiracastPreserveVideoEncoderMBRate, %REG_DWORD%, %MiracastPreserveVideoEncoderMBRateVal_7150%'
+239 [WDTFSOCDeviceCategory]
+  240 '{5D078032-6378-437B-8DA5-9B32B7CA3FDD}, 2, 7,, 2'
+257 [QCDX_Service]
+  258 'DisplayName   = %ServiceName%'
+  259 'ServiceType   = %SERVICE_KERNEL_DRIVER%'
+  260 'StartType     = %SERVICE_DEMAND_START%'
+  261 'ErrorControl  = %SERVICE_ERROR_IGNORE%'
+  262 'ServiceBinary = %13%\\qcdxkm7150.sys'
+  264 ';'
+  265 '; Component Installation'
+  266 ';'
+276 [QCDX_SoftwareDeviceSettings]
+  277 'HKR,, InstalledDisplayDrivers,     %REG_MULTI_SZ%, qcdx11arm64xum7150,    qcdx11arm64xum7150,          qcdx11arm64xum7150,          qcdx12arm64xum7150'
+  278 'HKR,, VgaCompatible,               %REG_DWORD%,    0'
+  279 'HKR,, UserModeDriverName,          %REG_MULTI_SZ%, <>,                    %13%\\qcdx11arm64xum7150.dll, %13%\\qcdx11arm64xum7150.dll, %13%\\qcdx12arm64xum7150.dll'
+  280 'HKR,, UserModeDriverNameWow,       %REG_MULTI_SZ%, <>,                    qcdx11x86um7150.dll,         qcdx11x86um7150.dll,         qcdx12x86um7150.dll'
+  281 'HKR,, UserModeDriverNameWow2,      %REG_MULTI_SZ%, <>,                    %13%\\qcdx11arm32um7150.dll,  %13%\\qcdx11arm32um7150.dll,  %13%\\qcdx12arm32um7150.dll'
+  282 'HKR,, UserModeDriverNameX64,       %REG_MULTI_SZ%, ""'
+  283 'HKR,, ContentProtectionDriverName, %REG_SZ%,       qchdcpumd7150.dll'
+  284 'HKR,, GpuStatisticsDriverName,     %REG_SZ%,       %13%\\qcdxsdarm64x.dll'
+  285 'HKR,, GpuStatisticsDriverNameWow,  %REG_SZ%,       qcdxsdx86.dll'
+  286 'HKR,, GpuStatisticsDriverNameWow2, %REG_SZ%,       %13%\\qcdxsdarm32.dll'
+288 [QCDX_PanelcfgOverrides]
+  289 'HKR, Miniport\\DISPLAY\\Config, PanelCfg1BrightnessMinLuminance, %REG_DWORD%, 200'
+  290 'HKR, Miniport\\DISPLAY\\Config, PanelCfg1BrightnessMaxLuminance, %REG_DWORD%, 319970'
+
+Pristine INF lines/mbn/copyfiles
+pristine bytes 77692 lines 368 bom fffe sha 94734ad4cef055d9e2445eca0509a102611821dea78d6437609b9cfac560e3c1
+60 'qcvss7150.mbn              = 0,,'
+61 'qcdxkmsuc7150.mbn          = 0,,'
+111 'CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10, QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3'
+117 'CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10,    QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3'
+123 'CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10,    QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3'
+129 'CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10,    QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3'
+135 'CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10,    QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3'
+242 'AddService = QCDX, 0x00000002, QCDX_Service,'
+245 'AddService = QCDX, 0x00000002, QCDX_Service,'
+248 'AddService = QCDX, 0x00000002, QCDX_Service,'
+251 'AddService = QCDX, 0x00000002, QCDX_Service,'
+254 'AddService = QCDX, 0x00000002, QCDX_Service,'
+261 'ServiceBinary = %13%\\qcdxkm7150.sys'
+309 'qcvss7150.mbn,,,            0x00004000'
+310 'qcdxkmsuc7150.mbn,,,        0x00004000'
+pristine .mbn lines [60, 61, 309, 310]
+
+DXKM sys string census
+'SecureUcodeLoad' A1 ['0x2a3ec8'] U0 []
+'SecureUcodeAuthenticate' A1 ['0x2a3ed8'] U0 []
+'SecureUcode' A2 ['0x2a3ec8', '0x2a3ed8'] U0 []
+'LoadImage' A0 [] U0 []
+'AuthenticateImage' A0 [] U0 []
+'VerifyImage' A0 [] U0 []
+'SecureImage' A0 [] U0 []
+'LoadAndReset' A6 ['0x2ad1e9', '0x2ad219', '0x2ad270', '0x2ad2b8', '0x2adef4', '0x2adf2c'] U0 []
+'TZ_AUTH' A2 ['0x2ad248', '0x2ad290'] U0 []
+'LOAD_IMAGE' A5 ['0x2ad4ad', '0x2ad57b', '0x2ad5b3', '0x2ad5fa', '0x2ad632'] U0 []
+'AUTH_IMAGE_AND_RESET' A2 ['0x2ad24b', '0x2ad293'] U0 []
+'ECDSA' A0 [] U0 []
+'PILRegistration' A1 ['0x2a3cc0'] U0 []
+'PILActivation' A1 ['0x2a3cd0'] U0 []
+'PIL' A9 ['0x2a3cc0', '0x2a3cd0', '0x2ad244', '0x2ad28c', '0x2ad4a6', '0x2ad574', '0x2ad5ac', '0x2ad5f4', '0x2ad62c'] U0 []
+'IOCTL_PIL' A7 ['0x2ad23e', '0x2ad286', '0x2ad4a0', '0x2ad56e', '0x2ad5a6', '0x2ad5ee', '0x2ad626'] U0 []
+'IOCTL_PIL_TZ_LOAD_IMAGE' A3 ['0x2ad4a0', '0x2ad56e', '0x2ad5a6'] U0 []
+'IOCTL_PIL_TZ_AUTH_IMAGE_AND_RESET' A2 ['0x2ad23e', '0x2ad286'] U0 []
+'VedPilLoad' A10 ['0x2ad1ce', '0x2ad1e3', '0x2ad1fe', '0x2ad213', '0x2ad26a', '0x2ad2b2', '0x2ad590', '0x2ad5c8', '0x2adeee', '0x2adf26'] U0 []
+'GMU' A0 [] U0 []
+'Gmu' A20 ['0x1490ca', '0x149113', '0x14911f', '0x149134', '0x14914c', '0x14915b', '0x16a99a', '0x16a9cc', '0x16a9da', '0x16a9e6', '0x16aab6', '0x16aac2', '0x16aad7', '0x16aaef', '0x16aafe', '0x2a3148', '0x2a3150', '0x2a3160', '0x2a3d0f', '0x2a3d1f'] U0 []
+'7150' A0 [] U0 []
+'qcvss7150' A0 [] U0 []
+'qcdxkmsuc7150' A0 [] U0 []
+'qcvss7150.mbn' A0 [] U0 []
+'qcdxkmsuc7150.mbn' A0 [] U0 []
+'qcvss' A0 [] U13 ['0x2b6090', '0x2b60b0', '0x2b60d0', '0x2b60f0', '0x2b6110', '0x2b6130', '0x2b6150', '0x2b6170', '0x2b6190', '0x2b61b0', '0x2b61d0', '0x2b61f0', '0x2b6210']
+'qcdxkmsuc' A0 [] U4 ['0x2a3e28', '0x2a3e50', '0x2a3e78', '0x2a3ea0']
+'.mbn' A1 ['0x2a66b8'] U18 ['0x2a3e40', '0x2a3e6a', '0x2a3e92', '0x2a3eba', '0x2a66f2', '0x2b60a2', '0x2b60c2', '0x2b60e2', '0x2b6102', '0x2b6122', '0x2b6142', '0x2b6162', '0x2b6182', '0x2b61a2', '0x2b61c0', '0x2b61e2', '0x2b6202', '0x2b6222']
+'.dat' A2 ['0x278', '0x18c494'] U2 ['0x143012', '0x143072']
+'.sys' A1 ['0x2b73e4'] U5 ['0x18a810', '0x18b2c0', '0x18b382', '0x2b7ccc', '0x2b7de8']
+'qcdxsrmstore.dat' A0 [] U2 ['0x142ffa', '0x14305a']
+'paneldriver.sys' A0 [] U1 ['0x18b2aa']
+'bridgedriver.sys' A0 [] U1 ['0x18b36a']
+'qcdispproxy.sys' A0 [] U1 ['0x18a7fa']
+'\\SystemRoot' A1 ['0x13da30'] U5 ['0x142fd0', '0x143030', '0x18a7c0', '0x18b270', '0x18b330']
+'\\\\SystemRoot' A0 [] U0 []
+'SystemRoot' A1 ['0x13da31'] U5 ['0x142fd2', '0x143032', '0x18a7c2', '0x18b272', '0x18b332']
+RUN A .mbn count=1
+0x2a66b0 'sampleap.mbn'
+RUN A .dat count=2
+0x277 'H.data'
+0x18c494 '.data'
+RUN A .sys count=1
+0x2b73de 'ksecdd.sys'
+RUN A gmu-ci count=20
+0x1490ca 'GmuDCacheOp'
+0x149113 'GmuPwrStart'
+0x14911f 'GmuPwrRequestPowerOn'
+0x149134 'GmuPwrQueryGxPowerState'
+0x14914c 'GmuPwrGxBwVote'
+0x14915b 'GmuPwrGetCurVote'
+0x16a99a 'GmuDCacheOp'
+0x16a9cc 'GmuGetMemInit'
+0x16a9da 'GmuGateLock'
+0x16a9e6 'GmuGateUnlock'
+0x16aab6 'GmuPwrStart'
+0x16aac2 'GmuPwrRequestPowerOn'
+0x16aad7 'GmuPwrQueryGxPowerState'
+0x16aaef 'GmuPwrGxBwVote'
+0x16aafe 'GmuPwrGetCurVote'
+0x2a3140 'GraphicsGmuPT'
+0x2a3150 'GmuCached'
+0x2a3160 'GmuInternal'
+0x2a3d08 'DisableGmuCG'
+0x2a3d18 'DisableGmuACD'
+RUN A PIL count=9
+0x2a3cc0 'PILRegistration'
+0x2a3cd0 'PILActivation'
+0x2ad238 'FATAL:IOCTL_PIL_TZ_AUTH_IMAGE_AND_RESET failed in VedPilLoadAndReset'
+0x2ad280 'FATAL:IOCTL_PIL_TZ_AUTH_IMAGE_AND_RESET failed in VedPilLoadAndReset 0x%.8x 0x%.8x '
+0x2ad498 'Calling IOCTL_PIL_TZ_LOAD_IMAGE'
+0x2ad568 'FATAL:IOCTL_PIL_TZ_LOAD_IMAGE failed in VedPilLoad'
+0x2ad5a0 'FATAL:IOCTL_PIL_TZ_LOAD_IMAGE failed in VedPilLoad 0x%.8x 0x%.8x '
+0x2ad5e8 'FATAL:IOCTL_PIL_UNLOAD_IMAGE failed in VedPilUnload'
+0x2ad620 'FATAL:IOCTL_PIL_UNLOAD_IMAGE failed in VedPilUnload 0x%.8x 0x%.8x '
+RUN A 7150 count=0
+RUN A SystemRoot count=1
+0x13da30 '\\SystemRoot\\%s'
+RUN A both PIL+Gmu-ci count=0
+RUN A SecureUcode count=2
+0x2a3ec8 'SecureUcodeLoad'
+0x2a3ed8 'SecureUcodeAuthenticate'
+RUN U .mbn count=18
+0x2a3e28 'qcdxkmsuc850.mbn'
+0x2a3e50 'qcdxkmsuc8180.mbn'
+0x2a3e78 'qcdxkmsuc7180.mbn'
+0x2a3ea0 'qcdxkmsuc8280.mbn'
+0x2a66c0 'C:\\Data\\Test\\bin\\sampleap.mbn'
+0x2b6090 'qcvss8974.mbn'
+0x2b60b0 'qcvss8626.mbn'
+0x2b60d0 'qcvss8916.mbn'
+0x2b60f0 'qcvss8994.mbn'
+0x2b6110 'qcvss8909.mbn'
+0x2b6130 'qcvss8996.mbn'
+0x2b6150 'qcvss8952.mbn'
+0x2b6170 'qcvss8953.mbn'
+0x2b6190 'qcvss8998.mbn'
+0x2b61b0 'qcvss850.mbn'
+0x2b61d0 'qcvss8180.mbn'
+0x2b61f0 'qcvss7180.mbn'
+0x2b6210 'qcvss8280.mbn'
+RUN U .dat count=2
+0x142fd0 '\\SystemRoot\\system32\\qcdxsrmstore.dat'
+0x143030 '\\SystemRoot\\system32\\qcdxsrmstore.dat'
+RUN U .sys count=5
+0x18a7c0 '\\SystemRoot\\System32\\drivers\\qcdispproxy.sys'
+0x18b270 '\\SystemRoot\\System32\\drivers\\paneldriver.sys'
+0x18b330 '\\SystemRoot\\System32\\drivers\\bridgedriver.sys'
+0x2b7cb8 'qcdxkm7180.sys'
+0x2b7dd4 'qcdxkm7180.sys'
+RUN U gmu-ci count=0
+RUN U PIL count=0
+RUN U 7150 count=0
+RUN U SystemRoot count=5
+0x142fd0 '\\SystemRoot\\system32\\qcdxsrmstore.dat'
+0x143030 '\\SystemRoot\\system32\\qcdxsrmstore.dat'
+0x18a7c0 '\\SystemRoot\\System32\\drivers\\qcdispproxy.sys'
+0x18b270 '\\SystemRoot\\System32\\drivers\\paneldriver.sys'
+0x18b330 '\\SystemRoot\\System32\\drivers\\bridgedriver.sys'
+RUN U both PIL+Gmu-ci count=0
+RUN U SecureUcode count=0
+
+PIL-GMU distances: nearest Gmu run to each PIL run
+PIL@0x2a3cc0 nearest GmuRun@0x2a3d08 dist=72 (0x48)
+PIL@0x2a3cd0 nearest GmuRun@0x2a3d08 dist=56 (0x38)
+PIL@0x2ad238 nearest GmuRun@0x2a3d18 dist=38176 (0x9520)
+PIL@0x2ad280 nearest GmuRun@0x2a3d18 dist=38248 (0x9568)
+PIL@0x2ad498 nearest GmuRun@0x2a3d18 dist=38784 (0x9780)
+PIL@0x2ad568 nearest GmuRun@0x2a3d18 dist=38992 (0x9850)
+PIL@0x2ad5a0 nearest GmuRun@0x2a3d18 dist=39048 (0x9888)
+PIL@0x2ad5e8 nearest GmuRun@0x2a3d18 dist=39120 (0x98d0)
+PIL@0x2ad620 nearest GmuRun@0x2a3d18 dist=39176 (0x9908)
+SecureUcodeLoad to first IOCTL_PIL 0x9376 37750
+PILRegistration to nearest GmuRun 72
+
+Companion scopes
+vendor/drivers/Drivers/Graphics/DXKM files 31 bytes 108658879 subdirs ['.']
+  qcdxsrmstore.dat 0
+  paneldriver.sys 0
+  bridgedriver.sys 0
+  qcdispproxy.sys 0
+ ext counts {'.cat': 1, '.dll': 26, '.inf': 1, '.mbn': 2, '.sys': 1}
+vendor/drivers/Drivers/Graphics files 31 bytes 108658879 subdirs ['DXKM']
+  qcdxsrmstore.dat 0
+  paneldriver.sys 0
+  bridgedriver.sys 0
+  qcdispproxy.sys 0
+ ext counts {'.cat': 1, '.dll': 26, '.inf': 1, '.mbn': 2, '.sys': 1}
+vendor/drivers files 770 bytes 308702588 subdirs ['.', 'Drivers/Audio/ADCM', 'Drivers/Audio/AudMiniport', 'Drivers/Audio/Device', 'Drivers/Audio/ListenSoundModel', 'Drivers/Audio/Orientation', 'Drivers/Audio/RPC/ADSPRPC', 'Drivers/Audio/RPC/ADSPRPCD', 'Drivers/Audio/Slimbus', 'Drivers/Battery/BatteryCurrentLimiter', 'Drivers/Battery/BatteryManager', 'Drivers/Battery/BatteryMiniclass', 'Drivers/Bluetooth/AddVSCRegistry', 'Drivers/Bluetooth/BTFMUART', 'Drivers/Camera/ISP', 'Drivers/Camera/JPEGEncoder', 'Drivers/Camera/MIPICSI', 'Drivers/Camera/Platform', 'Drivers/Cellular/CCID', 'Drivers/Cellular/DPL', 'Drivers/Cellular/DataBus', 'Drivers/Cellular/DiagBridge', 'Drivers/Cellular/DiagCSI', 'Drivers/Cellular/DiagRouter', 'Drivers/Cellular/GSI', 'Drivers/Cellular/IPA', 'Drivers/Cellular/IPCRouter', 'Drivers/Cellular/LinkLocal', 'Drivers/Cellular/LteCoexistanceManager', 'Drivers/Cellular/MBB', 'Drivers/Cellular/MBB_QBI', 'Drivers/Cellular/ModemBridge', 'Drivers/Cellular/RemoteAT', 'Drivers/Cellular/RemoteFS/ExternalFS1FS2', 'Drivers/Cellular/RemoteFS/Normal', 'Drivers/Cellular/RemoteFS/ReadOnlyFS1FS2', 'Drivers/Cellular/RevRmnet', 'Drivers/Cellular/RmNetBridge', 'Drivers/FMRadio', 'Drivers/GPS', 'Drivers/Graphics/DXKM', 'Drivers/HALs/Timer', 'Drivers/HALs/WatchDog', 'Drivers/SAR', 'Drivers/SOC/ACPI', 'Drivers/SOC/Buses/GLINK', 'Drivers/SOC/Buses/GPI', 'Drivers/SOC/GPIO', 'Drivers/SOC/HexagonLoader', 'Drivers/SOC/I2C', 'Drivers/SOC/IOMMU', 'Drivers/SOC/LED', 'Drivers/SOC/PMIC/Apps', 'Drivers/SOC/PMIC/Core', 'Drivers/SOC/PMIC/Extension', 'Drivers/SOC/PMIC/GPIO', 'Drivers/SOC/PMIC/TypeCController', 'Drivers/SOC/PowerManagement', 'Drivers/SOC/Provisioning', 'Drivers/SOC/ResetPower/CrashDumpInjector', 'Drivers/SOC/ResetPower/ResetProtectionEnabler', 'Drivers/SOC/SMMU', 'Drivers/SOC/SPI', 'Drivers/SOC/SPMI', 'Drivers/SOC/System/BusAccessModule', 'Drivers/SOC/System/CacheController', 'Drivers/SOC/System/SCM', 'Drivers/SOC/TrEE', 'Drivers/SOC/Transports', 'Drivers/SOC/UART', 'Drivers/SOC/VoltageCurrentMonitoring', 'Drivers/Sensors/SSC', 'Drivers/Shutdown', 'Drivers/Subsystems/CombinedSubsystem', 'Drivers/Subsystems/ConnectionSecurity', 'Drivers/Subsystems/ProtectionDomainServiceRegistry', 'Drivers/USB/TypeCPortManager', 'Drivers/USB/UCSI', 'Drivers/USB/USBAudio', 'Drivers/USBFn/Interfaces', 'Drivers/USBFn/SuperSpeedFilter', 'Drivers/USBHost', 'Drivers/WLAN', 'Extensions/Audio/ACDB', 'Extensions/Audio/AudMiniport', 'Extensions/Audio/Device', 'Extensions/Bluetooth', 'Extensions/Cellular/EMBComponentExtension', 'Extensions/Cellular/RILComponentExtension', 'Extensions/FMRadio', 'Extensions/HexagonLoader', 'Extensions/PMIC/BatteryCurrentLimiter', 'Extensions/PowerManagement', 'Extensions/Subsystems/Audio', 'Extensions/Subsystems/Audio/ADSP', 'Extensions/Subsystems/Compute', 'Extensions/Subsystems/Compute/CDSP', 'Extensions/Subsystems/Modem', 'Extensions/Subsystems/ModemConfig', 'Extensions/Subsystems/ModemConfig/MCFG', 'Extensions/USB/DualRoleExtension', 'Libraries/Cellular/RadioInterfaceLayer', 'Libraries/Cellular/VideoOverLTESink', 'Libraries/Cellular/VideoOverLTESource', 'Libraries/FMRadio', 'ProvisioningPkgs', 'Services/Cellular/IMSData', 'Services/Cellular/IMSQMI', 'Services/RCS', 'Settings/USBFn/Interfaces', 'docs', 'docs/DTs', 'fingertips556a', 'uke_ufs']
+  qcdxsrmstore.dat 0
+  paneldriver.sys 0
+  bridgedriver.sys 0
+  qcdispproxy.sys 0
+ ext counts {'': 5, '.1': 28, '.10': 1, '.100': 1, '.101': 1, '.102': 1, '.103': 1, '.104': 1, '.105': 1, '.106': 1, '.107': 1, '.108': 1, '.109': 1, '.11': 1, '.110': 1, '.111': 1, '.112': 1, '.113': 1, '.114': 1, '.115': 1, '.116': 1, '.117': 1, '.118': 1, '.119': 1, '.12': 1, '.120': 1, '.121': 1, '.122': 1, '.123': 1, '.124': 1, '.125': 1, '.126': 1, '.127': 1, '.128': 1, '.129': 1, '.13': 1, '.130': 1, '.131': 1, '.132': 1, '.133': 1, '.134': 1, '.135': 1, '.136': 1, '.137': 1, '.138': 1, '.139': 1, '.14': 1, '.140': 1, '.141': 1, '.142': 1, '.143': 1, '.144': 1, '.145': 1, '.146': 1, '.147': 1, '.148': 1, '.149': 1, '.15': 1, '.150': 1, '.151': 1, '.152': 1, '.153': 1, '.154': 1, '.155': 1, '.156': 1, '.157': 1, '.158': 1, '.159': 1, '.16': 1, '.160': 1, '.161': 1, '.162': 1, '.163': 1, '.164': 1, '.165': 1, '.166': 1, '.167': 1, '.168': 1, '.169': 1, '.17': 1, '.170': 1, '.171': 1, '.172': 1, '.173': 1, '.174': 1, '.175': 1, '.176': 1, '.177': 1, '.178': 1, '.179': 1, '.18': 1, '.180': 1, '.181': 1, '.182': 1, '.183': 1, '.184': 1, '.185': 1, '.186': 1, '.187': 1, '.188': 1, '.189': 1, '.19': 1, '.190': 1, '.191': 1, '.192': 1, '.193': 1, '.194': 1, '.195': 1, '.196': 1, '.197': 1, '.198': 1, '.199': 1, '.2': 1, '.20': 1, '.200': 1, '.201': 1, '.202': 1, '.203': 1, '.204': 1, '.205': 1, '.206': 1, '.207': 1, '.208': 1, '.209': 1, '.21': 1, '.210': 1, '.211': 1, '.212': 1, '.213': 1, '.214': 1, '.215': 1, '.216': 1, '.217': 1, '.218': 1, '.219': 1, '.22': 1, '.220': 1, '.221': 1, '.222': 1, '.223': 1, '.224': 1, '.225': 1, '.226': 1, '.227': 1, '.228': 1, '.229': 1, '.23': 1, '.230': 1, '.231': 1, '.232': 1, '.233': 1, '.234': 1, '.235': 1, '.236': 1, '.237': 1, '.238': 1, '.239': 1, '.24': 1, '.240': 1, '.25': 1, '.26': 1, '.27': 1, '.28': 1, '.29': 1, '.3': 1, '.30': 1, '.31': 1, '.32': 1, '.33': 1, '.34': 1, '.35': 1, '.36': 1, '.37': 1, '.38': 1, '.39': 1, '.4': 1, '.40': 1, '.41': 1, '.42': 1, '.43': 1, '.44': 1, '.45': 1, '.46': 1, '.47': 1, '.48': 1, '.49': 1, '.5': 1, '.50': 1, '.51': 1, '.52': 1, '.53': 1, '.54': 1, '.55': 1, '.56': 1, '.57': 1, '.58': 1, '.59': 1, '.6': 1, '.60': 1, '.61': 1, '.62': 1, '.63': 1, '.64': 1, '.65': 1, '.66': 1, '.67': 1, '.68': 1, '.69': 1, '.7': 1, '.70': 1, '.71': 1, '.72': 1, '.73': 1, '.74': 1, '.75': 1, '.76': 1, '.77': 1, '.78': 1, '.79': 1, '.8': 1, '.80': 1, '.81': 1, '.82': 1, '.83': 1, '.84': 1, '.85': 1, '.86': 1, '.87': 1, '.88': 1, '.89': 1, '.9': 1, '.90': 1, '.91': 1, '.92': 1, '.93': 1, '.94': 1, '.95': 1, '.96': 1, '.97': 1, '.98': 1, '.99': 1, '.acdb': 16, '.bak': 1, '.bin': 11, '.cat': 110, '.dll': 56, '.elf': 2, '.exe': 7, '.inf': 110, '.jsn': 6, '.mbn': 11, '.md': 7, '.msc': 1, '.ppkg': 2, '.qdb': 1, '.qwsp': 2, '.so': 36, '.sys': 84, '.tlv': 5, '.txt': 29, '.xml': 1}
+tmp/phase-drivers2/moorea-pristine/Drivers/Graphics files 31 bytes 108659461 subdirs ['DXKM']
+  qcdxsrmstore.dat 0
+  paneldriver.sys 0
+  bridgedriver.sys 0
+  qcdispproxy.sys 0
+ ext counts {'.cat': 1, '.dll': 26, '.inf': 1, '.mbn': 2, '.sys': 1}
+
+APPEND all-DXKM-binary 7150-filename scan (sys+dll, A+U raw)
+qcdx11arm32um7150.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcdx11arm64xum7150.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcdx11chpeum7150.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcdx11x86um7150.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcdx12arm32um7185.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcdx12arm64xum7150.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcdx12chpeum7150.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcdx12x86um7150.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcdxarm32compiler7150.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcdxarm64xcompiler7150.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcdxchpecompiler7150.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcdxkm7150.sys {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcdxsdarm32.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcdxsdarm64x.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcdxsdchpe.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcdxsdx86.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcdxx86compiler7150.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qchdcpumd7150.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcvidencarm64xmfth2647150.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcvidencarm64xmfthevc7150.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcvidencarm64xum7150.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcvidencmfth2647150.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcvidencmfthevc7150.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcvidencum7150.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcvidencx86mfth2647150.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcvidencx86mfthevc7150.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}
+qcvidencx86um7150.dll {'qcvss7150': (0, 0), 'qcdxkmsuc7150': (0, 0), 'qcvss7150.mbn': (0, 0), 'qcdxkmsuc7150.mbn': (0, 0), '7150': (0, 0)}

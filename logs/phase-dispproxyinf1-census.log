@@ -1,0 +1,26 @@
+DISPPROXYINF1 census os.walk CI basename only no content parse nice -n 10 cap45s
+GPU13-Graphics dir=/home/signalss/galaxy-a71-win11arm/vendor/drivers/Drivers/Graphics files=31 inf_occ=1 inf_distinct_ci=1 sys_occ=1 sys_distinct_ci=1 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+  inf_flagged_distinct=[] sys_flagged_distinct=[]
+  GRAPHICS inf_sorted=['qcdx7150.inf'] sys_sorted=['qcdxkm7150.sys'] ext={'.dll': 26, '.mbn': 2, '.cat': 1, '.inf': 1, '.sys': 1}
+WIFI3-galaxy dir=/home/signalss/galaxy-a71-win11arm files=32440 inf_occ=244 inf_distinct_ci=116 sys_occ=178 sys_distinct_ci=83 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+  inf_flagged_distinct=['QCDiagBridge.inf', 'qcccidbridge7150.inf', 'qcdplbridge7150.inf', 'qcrmnetbridge7150.inf'] sys_flagged_distinct=['QCDiagBridge.sys', 'qcccidbridge7150.sys', 'qcdplbridge7150.sys', 'qcrmnetbridge7150.sys']
+WIFI3-a71-mainline dir=/home/signalss/a71-mainline files=183026 inf_occ=4 inf_distinct_ci=2 sys_occ=0 sys_distinct_ci=0 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+  inf_flagged_distinct=[] sys_flagged_distinct=[]
+WIFI3-a71-uefi dir=/home/signalss/a71/uefi files=19064 inf_occ=1886 inf_distinct_ci=1496 sys_occ=0 sys_distinct_ci=0 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+  inf_flagged_distinct=['BmpDisplay.inf', 'ColorBarDisplayDeviceStateLib.inf', 'CryptoIndicatorBridgeDxe.inf', 'CustomizedDisplayLib.inf', 'DisplayDeviceStateLibNull.inf', 'DisplayDxe.inf', 'DisplayEngineDxe.inf', 'DisplayReEnablerDxe.inf', 'DisplayUpdateProgressLibGraphics.inf', 'DisplayUpdateProgressLibText.inf', 'MockPciHostBridgeLib.inf', 'PciHostBridgeDxe.inf', 'PciHostBridgeLibNull.inf', 'ShmBridgeDxeLA.inf', 'SmmPciLibPciRootBridgeIo.inf', 'UefiPciLibPciRootBridgeIo.inf', 'UefiPciSegmentLibPciRootBridgeIo.inf'] sys_flagged_distinct=[]
+WIFI3-hakios dir=/home/signalss/a71/hakios files=1816 inf_occ=49 inf_distinct_ci=49 sys_occ=0 sys_distinct_ci=0 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+  inf_flagged_distinct=['DisplayDxe.inf', 'ShmBridgeDxeLA.inf'] sys_flagged_distinct=[]
+WIFI3-hakios-devices dir=/home/signalss/a71/hakios-devices files=1742 inf_occ=49 inf_distinct_ci=49 sys_occ=0 sys_distinct_ci=0 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+  inf_flagged_distinct=['DisplayDxe.inf', 'ShmBridgeDxeLA.inf'] sys_flagged_distinct=[]
+WIFI3-artifacts dir=/home/signalss/a71/artifacts files=5 inf_occ=0 inf_distinct_ci=0 sys_occ=0 sys_distinct_ci=0 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+  inf_flagged_distinct=[] sys_flagged_distinct=[]
+WIFI3-UniXNU dir=/home/signalss/a71/UniXNU files=14212 inf_occ=1135 inf_distinct_ci=1118 sys_occ=0 sys_distinct_ci=0 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+  inf_flagged_distinct=['CustomizedDisplayLib.inf', 'DisplayEngineDxe.inf', 'DisplayUpdateProgressLibGraphics.inf', 'DisplayUpdateProgressLibText.inf', 'MockPciHostBridgeLib.inf', 'PciHostBridgeDxe.inf', 'PciHostBridgeLibNull.inf', 'SmmPciLibPciRootBridgeIo.inf', 'UefiPciLibPciRootBridgeIo.inf', 'UefiPciSegmentLibPciRootBridgeIo.inf'] sys_flagged_distinct=[]
+WIFI3-UniXNU-sweet dir=/home/signalss/a71/UniXNU-sweet files=62 inf_occ=1 inf_distinct_ci=1 sys_occ=0 sys_distinct_ci=0 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+  inf_flagged_distinct=[] sys_flagged_distinct=[]
+WIFI3-xnu dir=/home/signalss/a71/xnu-12377-hakios files=11478 inf_occ=0 inf_distinct_ci=0 sys_occ=0 sys_distinct_ci=0 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+  inf_flagged_distinct=[] sys_flagged_distinct=[]
+WIFI3-xnu-deps dir=/home/signalss/a71/xnu-12377-hakios-deps files=17628 inf_occ=0 inf_distinct_ci=0 sys_occ=0 sys_distinct_ci=0 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+  inf_flagged_distinct=[] sys_flagged_distinct=[]
+ALL11 incl_overlap inf_occ=3369 inf_distinct_ci=1622 sys_occ=179 sys_distinct_ci=83
+elapsed=0.56s

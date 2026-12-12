@@ -1,0 +1,2 @@
+scratch tmp/phase-preopen3 absent after harness, seed, and postclean runs (verified test ! -e tmp/phase-preopen3 -> SCRATCH_ABSENT)
+harness RESULT PASS checks=80, seed RESULT FAIL rc1 expected (token flip), postclean RESULT PASS checks=80

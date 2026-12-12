@@ -1,0 +1,74 @@
+PASS  orig img size+sha pinned  1488896 82aad9fb61a6
+PASS  orig BootShim sha + gzip EOF + unused 388050
+PASS  orig FD sha+size pinned  b908c6658121
+PASS  orig inner len+sha pinned  6664200 665ba6c76afb
+PASS  orig inner FFS count=92  92
+PASS  orig ScmDxe PRESENT guid/type0x07/name/size49222/off376160  376160/ScmDxe
+PASS  orig ScmDxe PE len49152 sha pinned + FFSraw sha pinned  len=49152 0888b0f9b387
+PASS  orig ScmDxe secs [(0x13,18),(0x10,49152),(0x15,14)] peoff 0xe58
+PASS  orig ScmDxe PE SCMproto GUID bytes_le x1 @0xa040 (be x0, rawFFS @0xa074)  ['0xa040']
+PASS  orig ScmDxe PE tokens Scm x5 ScmDxe x3 SCM x0  Scm=5
+PASS  orig BdsDxe present type0x07 PElen415744 sha pinned  len=415744
+PASS  orig BdsPE SCMproto GUID bytes_le x0  []
+PASS  orig BdsPE SCM phrase x0  []
+PASS  fd2 img size+sha pinned  1517568 c4ff708b7f6a
+PASS  fd2 BootShim sha + gzip EOF + unused 388050
+PASS  fd2 FD sha+size pinned  0c30ac8a31ef
+PASS  fd2 inner len+sha pinned  8896520 3e985b629a2a
+PASS  fd2 inner FFS count=94  94
+PASS  fd2 ScmDxe PRESENT guid/type0x07/name/size49222/off568672  568672/ScmDxe
+PASS  fd2 ScmDxe PE len49152 sha pinned + FFSraw sha pinned  len=49152 0888b0f9b387
+PASS  fd2 ScmDxe secs [(0x13,18),(0x10,49152),(0x15,14)] peoff 0xe58
+PASS  fd2 ScmDxe PE SCMproto GUID bytes_le x1 @0xa040 (be x0, rawFFS @0xa074)  ['0xa040']
+PASS  fd2 ScmDxe PE tokens Scm x5 ScmDxe x3 SCM x0  Scm=5
+PASS  fd2 BdsDxe present type0x07 PElen435200 sha pinned  len=435200
+PASS  fd2 BdsPE SCMproto GUID bytes_le x1 @0x5d070  ['0x5d070']
+PASS  fd2 BdsPE SCM phrase x1 @0x569a4  ['0x569a4']
+PASS  fd16 img size+sha pinned  1564672 daf48e92b02f
+PASS  fd16 BootShim sha + gzip EOF + unused 388050
+PASS  fd16 FD sha+size pinned  1b12a6d27987
+PASS  fd16 inner len+sha pinned  9232392 a6a29c24b164
+PASS  fd16 inner FFS count=97  97
+PASS  fd16 ScmDxe PRESENT guid/type0x07/name/size49222/off575360  575360/ScmDxe
+PASS  fd16 ScmDxe PE len49152 sha pinned + FFSraw sha pinned  len=49152 0888b0f9b387
+PASS  fd16 ScmDxe secs [(0x13,18),(0x10,49152),(0x15,14)] peoff 0xe58
+PASS  fd16 ScmDxe PE SCMproto GUID bytes_le x1 @0xa040 (be x0, rawFFS @0xa074)  ['0xa040']
+PASS  fd16 ScmDxe PE tokens Scm x5 ScmDxe x3 SCM x0  Scm=5
+PASS  fd16 BdsDxe present type0x07 PElen437760 sha pinned  len=437760
+PASS  fd16 BdsPE SCMproto GUID bytes_le x1 @0x5d980  ['0x5d980']
+PASS  fd16 BdsPE SCM phrase x1 @0x56dfc  ['0x56dfc']
+PASS  fd17 img size+sha pinned  1564672 f155fde385ac
+PASS  fd17 BootShim sha + gzip EOF + unused 388050
+PASS  fd17 FD sha+size pinned  1521ec9d51ec
+PASS  fd17 inner len+sha pinned  9232392 060d51b06c20
+PASS  fd17 inner FFS count=97  97
+PASS  fd17 ScmDxe PRESENT guid/type0x07/name/size49222/off575360  575360/ScmDxe
+PASS  fd17 ScmDxe PE len49152 sha pinned + FFSraw sha pinned  len=49152 0888b0f9b387
+PASS  fd17 ScmDxe secs [(0x13,18),(0x10,49152),(0x15,14)] peoff 0xe58
+PASS  fd17 ScmDxe PE SCMproto GUID bytes_le x1 @0xa040 (be x0, rawFFS @0xa074)  ['0xa040']
+PASS  fd17 ScmDxe PE tokens Scm x5 ScmDxe x3 SCM x0  Scm=5
+PASS  fd17 BdsDxe present type0x07 PElen437760 sha pinned  len=437760
+PASS  fd17 BdsPE SCMproto GUID bytes_le x1 @0x5d980  ['0x5d980']
+PASS  fd17 BdsPE SCM phrase x1 @0x56dfc  ['0x56dfc']
+PASS  EFIScm.h:57 extern gQcomScmProtocolGuid (exact line)
+PASS  EFIScm.h:197 Interface for sending a command to the SCM DXE (exact line)
+PASS  EFIScm.h:372 Secure Channel Messaging (SCM) (exact line, MATCH SCM1)
+PASS  EFIScm.h:377 struct + :384 ScmExitBootServicesHandler field (exact lines)
+PASS  QcomPkg.dec:66 gQcomScmProtocolGuid 77ED108D-8524-4B8B (exact line)
+PASS  SCM GUID bytes_le hex 8d10ed7724858b4b9d2e34987aecb9c1
+PASS  PBM:76 ExitBootServicesCallback (exact line)
+PASS  PBM:81 QCOM_SCM_PROTOCOL *ScmProtocol; (exact line)
+PASS  PBM:83 // Locate SCM Protocol (exact line)
+PASS  PBM:84 LocateProtocol &gQcomScmProtocolGuid (exact line)
+PASS  PBM:86 Failed to Locate SCM Protocol debug (exact line)
+PASS  PBM:87 return; on locate failure (exact line)
+PASS  PBM:90 // Call Exit Boot Services Callback (exact line)
+PASS  PBM:91 ScmExitBootServicesHandler call (exact line)
+PASS  PBM:93 Failed to Call Exit Boot Services Callback debug (exact line)
+PASS  PBM:109 EBS event reg + :119/:125 DeviceBootManagerBdsEntry/RegisterEBSCallback
+PASS  audit tokens present
+PASS  seed precondition: GUID bytes_le at ScmDxe hit in tmp source  0x94dd4
+FAIL  FD2 inner sha pinned (seed copy)  9703f39e439a
+FAIL  seed copy ScmDxe PE SCM GUID bytes_le x1 @0xa040 (tampered)  []
+PASS  production fd2 img untouched by seed
+RESULT FAIL (2): ['FD2 inner sha pinned (seed copy)', 'seed copy ScmDxe PE SCM GUID bytes_le x1 @0xa040 (tampered)']

@@ -1,0 +1,31 @@
+img_size 1564672 img_sha 981321046441cc57396c9d7c8743e624c9aba139efef1b8a871b74a6b46e4a41
+header_magic b'ANDROID!' header_version 1 kernel_size 1559353
+gzip_eof True gzip_mtime_zero True plain_size 3146192 dtb_tail_len 388050
+shim_sha 3346506092b16984854fcb17d74b91ce76384a5507597e07ae0cef2803ce4bfd emb_size 3145728 emb_sha e272a56637199fcdaab01320cd7f1da1f3d298661721479dcbcf9b95d83f97d4
+built_fd_size 3145728 built_fd_sha e272a56637199fcdaab01320cd7f1da1f3d298661721479dcbcf9b95d83f97d4
+embedded_byte_equal_fd= True
+raw_counts Heap0 2 HeapUpper 0 WLAN_MSA 1
+descriptor_count 89 arr_off_hex 0xc070
+heap_parsed [('0x9a917000', '0x12e9000')] count 1
+desc_name 'DRAM Above Kernel' count=1 entries=[('0xa2b00000', '0x1500000')]
+desc_name 'DRAM Above Kernel 2' count=1 entries=[('0xa4c00000', '0xb500000')]
+desc_name 'DRAM Above Kernel 3' count=1 entries=[('0xb0400000', '0x9c00000')]
+desc_name 'DRAM Above Kernel 4' count=1 entries=[('0xc0000000', '0x2000000')]
+desc_name 'DRAM Above Kernel 5' count=1 entries=[('0xe7800000', '0x8800000')]
+desc_name 'DRAM Above Payload' count=1 entries=[('0xf4000000', '0xc000000')]
+desc_name 'DRAM Above Payload 2' count=1 entries=[('0x105900000', '0xf7200000')]
+desc_name 'DXE Heap Upper' count=0 entries=[]
+desc_name 'QTIMER' count=1 entries=[('0x17c00000', '0x100000')]
+source_count 0
+overlaps [('GPU_CC', 'GPU_CPR', '0x4000'), ('MDSS', 'DISP_CC', '0x20000'), ('IMEM Base', 'IMEM Cookie Base', '0x1000'), ('QTIMER', 'APSS_WDT_TMR1', '0x1000')]
+inner_off 0x7a030 inner_size 9232392
+trace T01 SEC heap-found raw 0 inner 0
+trace T02 SEC DxeCore-load start raw 0 inner 0
+trace T03 SEC DxeCore-load end raw 0 inner 0
+trace T04 DxeCore entry raw 0 inner 0
+trace T05 GCD init start raw 0 inner 0
+trace T06 GCD add-loop end raw 0 inner 0
+trace T07 pre-MemoryBaseAddress raw 0 inner 0
+T01-T07 ALL ABSENT (raw or inner)= True
+VERIFY18_PASS= True
+patched_DSDT_size 16422 sha b1ba38cf1b79e382d66f05332980021aacc940928a0a8deda329f93cc82e19b7 in_inner=True

@@ -1,0 +1,34 @@
+OK PcdPlatformBootTimeOut|3
+OK PcdImageLargeAddressLoad|TRUE
+OK BootTimeOut|0 absent
+OK DisplayReEnabler DXE.inc note
+OK DisplayReEnabler APRIORI.inc note
+OK VirtIntrNum|19
+OK HypIntrNum|16
+OK DXE Heap 0x9A917000
+OK UiApp DXE.inc
+OK UiApp SiliciumPkg.dsc.inc
+OK XhciPciEmulationDxe DXE.inc
+OK XhciDxe DXE.inc
+OK XhciPciEmulationDxe APRIORI.inc
+OK el3 cnthctl_el2
+OK el3 cntfrq_el0
+OK el3 19200000
+OK D1 UefiMemoryRegion={0}
+OK D1 EFI_ERROR guard
+OK D1 old && guard absent
+OK D2 FrameBufferRegion={0}
+OK D2 EFI_SUCCESS guard
+OK D3 DRAM Above Kernel 2
+OK D3 DRAM Above Kernel 5
+OK D3 DRAM Above Payload 2
+OK D3 bare DRAM Above Kernel x1
+OK D3 bare DRAM Above Payload x1
+OK D4 QTIMER 0x00100000
+OK D4 old 0x00110000 absent
+OK D4 Overlap! in MemoryInitPei
+OK D5 CpuDeadLoop x5
+desc_count_source_after=0
+MemoryMapLib.c sha_after=0fec3c1dddaa59301ac6a8257fed835cda918979a527e48e9083c7bd96d68366
+deleted orig/rej count=4 ['Silicon/Silicium/SiliciumPkg/Sec/Sec.c.orig', 'Platforms/Samsung/a71Pkg/a71.dsc.orig', 'Platforms/Samsung/a71Pkg/Include/DXE.inc.orig', 'Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c.orig']
+G6_ASSERTS_ALL_OK=True

@@ -1,0 +1,2 @@
+live OK: sys 2604808 sha MATCH; FWFileName ascii x2 [0x1f6531,0x1f6561] utf16 x1 [0x1df870]; bdwlan pooled x3 nearest 0x1cdf3c dist 71988; wlanmdsp x0; per-hit runs 7+5+5, deduped 14 exact; adjacency exact per hit
+FAIL: audit token missing: 'FWFILENAME-HITS-NAMED'

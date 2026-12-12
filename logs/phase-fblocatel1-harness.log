@@ -1,0 +1,60 @@
+PASS sha pin Silicon/Silicium/SiliciumPkg/Sec/Sec.c == 9977edb13aeb..
+PASS sha pin Silicon/Silicium/SiliciumPkg/Drivers/SimpleFbDxe/SimpleFb.c == 926136fbf45a..
+PASS sha pin Silicon/Silicium/SiliciumPkg/Library/FrameBufferSerialPortLib/FrameBufferSerialPortLib.c == 85e7dba58a10..
+PASS sha pin Silicon/Silicium/SiliciumPkg/Library/MemoryMapHelperLib/MemoryMapHelper.c == ec9c5e0f7b9a..
+PASS sha pin Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c == 3f4872e58797..
+PASS sha pin Silicon/Silicium/SiliciumPkg/Sec/Sec.inf == 0d4a9f6a1896..
+PASS sha pin Silicon/Silicium/SiliciumPkg/Drivers/SimpleFbDxe/SimpleFbDxe.inf == 46a6ebe23cd5..
+PASS sha pin Silicon/Silicium/SiliciumPkg/Library/FrameBufferSerialPortLib/FrameBufferSerialPortLib.inf == 1f396141743f..
+PASS sha pin Silicon/Silicium/SiliciumPkg/SiliciumPkg.dsc.inc == 8938eec290b9..
+PASS [live] Sec.c:29 space literal: 'LocateMemoryRegionByName ("Display Reserved", &FrameBufferRegion);'
+PASS [live] Sec.c:30 underscore literal: 'LocateMemoryRegionByName ("Display_Reserved", &FrameBufferRegion);'
+PASS [live] SimpleFb.c:97 space literal: 'LocateMemoryRegionByName ("Display Reserved", &FrameBufferRegion);'
+PASS [live] SimpleFb.c:98 underscore literal: 'LocateMemoryRegionByName ("Display_Reserved", &FrameBufferRegion);'
+PASS [live] FrameBufferSerialPortLib.c:228 space literal: 'LocateMemoryRegionByName ("Display Reserved", &FbRegion);'
+PASS [live] FrameBufferSerialPortLib.c:229 underscore literal: 'LocateMemoryRegionByName ("Display_Reserved", &FbRegion);'
+PASS [live] line 29 return discarded: 'LocateMemoryRegionByName ("Display Reserved", &FrameBufferRegion);'
+PASS [live] line 30 return discarded: 'LocateMemoryRegionByName ("Display_Reserved", &FrameBufferRegion);'
+PASS [live] line 97 return discarded: 'LocateMemoryRegionByName ("Display Reserved", &FrameBufferRegion);'
+PASS [live] line 98 return discarded: 'LocateMemoryRegionByName ("Display_Reserved", &FrameBufferRegion);'
+PASS [live] line 228 return discarded: 'LocateMemoryRegionByName ("Display Reserved", &FbRegion);'
+PASS [live] line 229 return discarded: 'LocateMemoryRegionByName ("Display_Reserved", &FbRegion);'
+PASS [live] Sec.c:33 guard: 'if (FrameBufferRegion.Address != 0 && FrameBufferRegion.Length != 0) {'
+PASS [live] Sec.c:34 ZeroMem full length: 'ZeroMem ((VOID *)FrameBufferRegion.Address, FrameBufferRegion.Length);'
+PASS [live] Sec.c:26 uninit decl: 'EFI_MEMORY_REGION_DESCRIPTOR FrameBufferRegion;'
+PASS [live] Sec.c:21 debug-only gate: '#ifndef MDEPKG_NDEBUG'
+PASS [live] SimpleFb.c:101 Address-only guard: 'if (!FrameBufferRegion.Address) {'
+PASS [live] SimpleFb.c:103 return NOT_FOUND: 'return EFI_NOT_FOUND;'
+PASS [live] SimpleFb.c:120 base pass, Length unused: '*BaseAddress = FrameBufferRegion.Address;'
+PASS [live] SimpleFb.c Length never read (count=0)
+PASS [live] SimpleFb.c:168 GOP FrameBufferBase: 'mFrameBuffer.Mode->FrameBufferBase = BaseAddress;'
+PASS [live] SimpleFb.c:169 GOP size from PCDs not descriptor: 'mFrameBuffer.Mode->FrameBufferSize = Width * Height * (ColorDepth / 8);'
+PASS [live] SimpleFb.c:270-271 caller propagates: 'if (EFI_ERROR (Status)) {' / 'return Status;'
+PASS [live] FrameBufferSerialPortLib.c:230 both-zero guard: 'if (!FbRegion.Address && !FbRegion.Length) {'
+PASS [live] FrameBufferSerialPortLib.c:231 return NOT_FOUND: 'return EFI_NOT_FOUND;'
+PASS [live] 235-236 base+length pass: '*Base   = FbRegion.Address;' / '*Length = FbRegion.Length;'
+PASS [live] 253-254 SerialPortWrite drops output: 'if (EFI_ERROR (Status)) {' / 'return 0;'
+PASS [live] :146 Length only as cursor offset base: '*CurrentPosition = (EFI_FRAME_BUFFER_POSITION *)(FbBase + FbLength - sizeof (EFI_FRAME_BUFFER_POSITION));'
+PASS [live] Sec Length count==2
+PASS [live] FbRegion.Length count==2
+PASS helper:23 compare: 'if (AsciiStriCmp (RegionName, MemoryDescriptor[i].Name)) {'
+PASS helper:28 copy-on-match only: '*MemoryRegionDescriptor = MemoryDescriptor[i];'
+PASS helper:30/33 returns: 'return EFI_SUCCESS;' / 'return EFI_NOT_FOUND;'
+PASS MemoryMapLib.c:50 descriptor exact: '{"Display Reserved", 0x9C000000, 0x01800000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_THROUGH_XN},'
+PASS Sec.inf MODULE_TYPE=SEC
+PASS SimpleFbDxe.inf MODULE_TYPE=DXE_DRIVER
+PASS FrameBufferSerialPortLib.inf BASE/SerialPortLib
+PASS dsc.inc:162 DEBUG SerialPortLib map: 'SerialPortLib|SiliciumPkg/Library/FrameBufferSerialPortLib/FrameBufferSerialPortLib.inf'
+PASS dsc.inc:161 gate: '!if $(TARGET) == DEBUG'
+PASS audit token 'FBLOCATE-SITES-NAMED'
+PASS audit token '0x9C000000'
+PASS audit token '0x01800000'
+PASS audit token 'Display_Reserved'
+PASS audit token 'Sec.c:29'
+PASS audit token 'SimpleFb.c:97'
+PASS audit token 'FrameBufferSerialPortLib.c:228'
+PASS audit token 'EFI_NOT_FOUND'
+PASS audit token 'DXE_DRIVER'
+PASS LOCATEBYNAME1 site table tokens present
+PASS hash spot stable before/after
+RESULT PASS

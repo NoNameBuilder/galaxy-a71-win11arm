@@ -1,0 +1,16 @@
+PASS qcdxkm7150.sys size=2875504 sha256=02b3e5ab121a MATCH (no mismatch headline)
+PASS DCVS A x25 offsets exact, U x1 @0x13d666 (DisableDCVS); dcvs A/U x0
+PASS PILRegistration A x1 @0x2a3cc0, PILActivation A x1 @0x2a3cd0 (U x0); DCVS\%s A x1 @0x2a3b98
+PASS 10 nearest DCVS hits to C4 exact ([(2767768, 'A', 0), (2767480, 'A', 151), (2814484, 'A', 46060), (2814508, 'A', 46084), (2815267, 'A', 46843), (2815291, 'A', 46867), (2815355, 'A', 46931), (2815379, 'A', 46955), (2815443, 'A', 47019), (2815467, 'A', 47043)])
+PASS pre window [0x2a330f,0x2a3b0f) x63 (A x28/U x35, got 63)
+PASS pre group boundaries exact (x11/x16/x5/x12) + tail19 exact x19 <=40
+PASS tail19 deltas exact, all align8(len+1); C4-boundary delta 0x18 (no break at C4start)
+PASS PIL sequence stride 0x10/0x10/0x18/0x10/0x10; A6x <4 run @0x2a3cf0 explains 0x18
+PASS block [0x2a39c8,0x2a3de8) 0x420B x52 (A x50/U x2 Offset,Address), ends ICBID_SLAVE_EBI1
+PASS align8(len+1) exceptions exactly FlushTLB(0x28,U-intrusion)/SleepMode(0x18,A6x); all offsets 8-aligned ([(2767680, 'FlushTLBOnEverySubmit', 40), (2768096, 'SleepMode', 24)])
+PASS next slot after block = GraphicsClientRegisterConfig U @0x2a3de8; C4start pad zeros
+PASS W1/W2 +-128B runs exact (verbatim, edge fragments incl.)
+PASS W1/W2 %s x0 both enc, %.8x x2 each; hits inside VED_POWER/DCVSCheckPause runs
+PASS nearest outside: 0x2a3a78 standalone DCVS / 0x2af214 DisablePowerDCVS, %s x0 both
+PASS GPU9DCVS1-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

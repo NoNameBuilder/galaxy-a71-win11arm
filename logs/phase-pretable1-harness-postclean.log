@@ -1,0 +1,22 @@
+PASS binary size+sha MATCH size=323584 sha=d4c6d9b0..c1dde6
+PASS table/window arithmetic (0x36c20=224288, win [224032,224288)) T=224288 win_start=224032
+PASS window census: 0 printable bytes, 0 runs ge4/ge1, 213 zero bytes, 13 distinct zero=213 distinct=13 bytes=[0, 1, 2, 4, 6, 7, 8, 18, 127, 128, 250, 253, 255]
+PASS window tokens absent: <?xml x0, '<' x0, Panel x0
+PASS last ge4 run before table (actuals verbatim) 220435..220440 b'=(knN' gap=3848
+PASS last ge1 printable byte before table (actuals) 223985 byte=60 gap=302
+PASS last ge16 text-like run before table (actuals verbatim) 219808..219828 b'DSI_Pll_Lock: Failed' gap=4460
+PASS audit quotes last runs verbatim
+PASS words64 [0x36c20-64,0x36c20) exact (actuals) 0,0,0,0,0,0,1,1,0,0,0,0,0,18,0,6
+PASS first zero word backward from start (actuals) prev=(224284, 6) first_zero=(224280, 0)
+PASS zero runs in 64B window (actuals) [('0x36be0', 6), ('0x36c00', 5), ('0x36c18', 1)]
+PASS table first word 800@0x36c20
+PASS hdr1 distance arithmetic (213822=0x3433e, dist 10466=0x28e2, win-start 10210) dist=10466
+PASS derived verdict PRETABLE-BOUNDARY-NAMED
+PASS audit BIN/table tokens
+PASS audit window tokens
+PASS audit last-run tokens
+PASS audit words/break tokens
+PASS audit hdr1/class tokens
+PASS audit verdict token PRETABLE-BOUNDARY-NAMED
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-pretable1
+RESULT PASS checks=21 failed=0 []

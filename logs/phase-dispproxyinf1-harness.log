@@ -1,0 +1,13 @@
+GPU13-Graphics files=31 inf=1 sys=1 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+WIFI3-galaxy files=32453 inf=244 sys=178 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+WIFI3-a71-mainline files=183026 inf=4 sys=0 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+WIFI3-a71-uefi files=19064 inf=1886 sys=0 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+WIFI3-hakios files=1816 inf=49 sys=0 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+WIFI3-hakios-devices files=1742 inf=49 sys=0 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+WIFI3-artifacts files=5 inf=0 sys=0 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+WIFI3-UniXNU files=14212 inf=1135 sys=0 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+WIFI3-UniXNU-sweet files=62 inf=1 sys=0 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+WIFI3-xnu files=11478 inf=0 sys=0 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+WIFI3-xnu-deps files=17628 inf=0 sys=0 trio={'paneldriver.sys': 0, 'bridgedriver.sys': 0, 'qcdispproxy.sys': 0}
+elapsed=0.66s cap=45.0s
+DISPPROXYINF1-HARNESS PASS

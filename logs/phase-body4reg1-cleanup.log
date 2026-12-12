@@ -1,0 +1,6 @@
+SCRATCH ABSENT tmp/phase-body4reg1 verified
+-rw-r--r-- 1 signalss signalss  9937 Dec 12 18:59 BODY4REG1-AUDIT.md
+-rw-r--r-- 1 signalss signalss  4482 Dec 12 18:59 logs/phase-body4reg1-harness.log
+-rw-r--r-- 1 signalss signalss  4482 Dec 12 18:59 logs/phase-body4reg1-harness-postclean.log
+-rw-r--r-- 1 signalss signalss  4636 Dec 12 18:59 logs/phase-body4reg1-seed.log
+-rw-r--r-- 1 signalss signalss 10542 Dec 12 18:59 scripts/test-body4reg1.py

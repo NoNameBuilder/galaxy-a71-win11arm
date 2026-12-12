@@ -1,0 +1,45 @@
+PASS  sha pinned MemoryMapLib.c (MemoryMapLib)  3f4872e58797
+PASS  sha pinned MemoryMapLib.c (MemoryMapLib)  3f4872e58797
+PASS  sha pinned MemoryMapHelper.c (MemoryMapHelperLib)  ec9c5e0f7b9a
+PASS  sha pinned Sec.c (Sec)  9977edb13aeb
+PASS  sha pinned HakiShim.c (HakiShim)  d651109ce13d
+SCAN hakios-devices root=/home/signalss/a71/hakios-devices files=1742 locate=0 calls=0 noncall=0 literal_sites=0 distinct=0 var=0
+PASS  hakios-devices files_scanned=1742  actual=1742
+PASS  hakios-devices LocateMemoryRegionByName lines=0  actual=0
+SCAN uefi root=/home/signalss/a71/uefi files=19064 locate=90 calls=87 noncall=3 literal_sites=83 distinct=34 var=4
+PASS  uefi files_scanned=19064  actual=19064
+PASS  uefi LocateMemoryRegionByName lines=90  actual=90
+SCAN feed-89034cbb root=/home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb files=11280 locate=0 calls=0 noncall=0 literal_sites=0 distinct=0 var=0
+PASS  feed-89034cbb files_scanned=11280  actual=11280
+PASS  feed-89034cbb LocateMemoryRegionByName lines=0  actual=0
+PASS  uefi call sites=87  actual=87
+PASS  uefi non-call=3 (def/decl/ptr)  actual=[('Silicon/Qualcomm/QcomPkg/Library/PlatformPeiLib/ShimLoader.c', 18, 'function-pointer'), ('Silicon/Silicium/SiliciumPkg/Library/MemoryMapHelperLib/MemoryMapHelper.c', 5, 'definition'), ('Silicon/Silicium/SiliciumPkg/Include/Library/MemoryMapHelperLib.h', 18, 'declaration')]
+PASS  uefi literal sites=83  actual=83
+PASS  uefi distinct literal names=34  actual=34
+PASS  uefi per-name counts exact  actual={'ADSP_EFS': 11, 'AP Mixed': 1, 'APCS_CC': 1, 'APSS_HM': 1, 'APSS_WDT_TMR1': 6, 'CPUXGPT': 1, 'Chip Info': 1, 'DRM Decon': 1, 'DXE Heap': 1, 'DXE_Heap': 1, 'Decon': 6, 'Display OVL': 2, 'Display Reserved': 3, 'Display_Reserved': 3, 'EMI': 1, 'FD Reserved': 1, 'FD_Reserved': 1, 'Info Blk': 1, 'Info_Blk': 1, 'Infra Cfg AO': 1, 'Keypad': 1, 'MPSS EFS': 1, 'MPSS_EFS': 12, 'MSHC': 2, 'NS_IRAM': 1, 'PMIC Wrapper': 1, 'PMU': 3, 'Pinctrl': 1, 'QTIMER': 1, 'SMMU': 1, 'TGCM': 8, 'Top Ck Gen': 1, 'WatchDog Timer': 4, 'Watchdog Timer': 1}
+PASS  uefi VARIABLE sites=4  actual=[('Silicon/Qualcomm/QcomPkg/Drivers/IortDtDxe/IortDtDxe.c', 50, 'XblDtMemoryName[i]'), ('Silicon/MediaTek/MediaTekPkg/Drivers/MsdcDxe/MsdcDxe.c', 1394, 'MsdcName'), ('Silicon/MediaTek/MediaTekPkg/Drivers/MsdcDxe/MsdcDxe.c', 1405, 'MsdcName'), ('Silicon/Samsung/S5E7885Pkg/Library/PlatformMshcLib/BoardInit.c', 300, 'RegionName')]
+PASS  no literal DRAM Above name searched
+PASS  Sec.c:62 DXE Heap  LocateMemoryRegionByName ("DXE Heap", &UefiMemoryRegion);
+PASS  Sec.c:63 DXE_Heap  LocateMemoryRegionByName ("DXE_Heap", &UefiMemoryRegion);
+PASS  helper:21 for loop  for (UINT8 i = 0; i < MemoryDescriptorCount; i++) {
+PASS  helper:23 AsciiStriCmp  if (AsciiStriCmp (RegionName, MemoryDescriptor[i].Name)) {
+PASS  helper:24 continue  continue;
+PASS  helper:28 copy  *MemoryRegionDescriptor = MemoryDescriptor[i];
+PASS  helper:30 EFI_SUCCESS  return EFI_SUCCESS;
+PASS  helper:33 EFI_NOT_FOUND  return EFI_NOT_FOUND;
+PASS  VAR IortDt values
+PASS  VAR Msdc constructed
+PASS  VAR BoardInit MSHC/MSHC2
+PASS  trees read-only hash stable
+PASS  audit token LOCATEBYNAME-SITES-NAMED
+PASS  audit token 1742
+PASS  audit token 19064
+PASS  audit token 11280
+PASS  audit token MemoryMapHelper.c:21-31
+PASS  audit token return EFI_NOT_FOUND;
+PASS  audit token Sec.c:62
+PASS  audit token DXE Heap
+PASS  audit token call sites 87
+PASS  audit token distinct=34
+PASS  audit token VARIABLE
+RESULT PASS

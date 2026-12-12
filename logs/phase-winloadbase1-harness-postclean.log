@@ -1,0 +1,19 @@
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/Winload.c sha+len+lines  ced29f86a002 len=6219
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/Winload.h sha+len+lines  db37b2a946b2 len=1273
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/KernelErrataPatcherLib.c sha+len+lines  d493a1a32877 len=5243
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/MemoryAttribute.c sha+len+lines  cef98e82440d len=1445
+PASS  Winload.c :22-23 defs =0 (MATCH WINLOADPROT1)
+PASS  Winload.c :25-32 STATIC GetTextMemory(Base,NtHeader) SectionHeader=&OptionalHeader+SizeOfOptionalHeader
+PASS  Winload.c :35 NumberOfSections loop :37 .text AsciiStrnCmp :42-43 setters :45 SUCCESS :48 NOT_FOUND
+PASS  Winload.c PE parse :87 Base==0 :97 DosHeader=Base :100 e_magic :110 NtHeader=Base+e_lfanew :113 Signature :155 EntryExportName=Base+Name :163 winload.sys :165 GetTextMemory(Base,NtHeader)
+PASS  Winload.c zero guard :177-178 PatchWinloadTransferToKernel returns
+PASS  Winload.c GetTextMemory occ==2 (:27 def,:165 call) IsWinloadMemory def :82
+PASS  MA :24-25 extern mWinloadBase/End :36-37 zero->EFI_INVALID_PARAMETER :41 ALIGN_VALUE length
+PASS  KEP :27-28 extern both :43-45 save LoaderBase/End=Base+PAGES_TO_SIZE :52 IsWinloadMemory(LoaderBase[i],LoaderEnd[i])
+PASS  KEP Alloc order :71 orig :77 KepParse gate :82 restore :89 DEBUG range :92 FALSE :99 ApplyPlatform :102 TRUE
+PASS  KEP EBS order :128-129 zero guard goto exit :139 FALSE :146 PatchTransfer :149 TRUE :156 delegate orig
+PASS  lib scope 6 files: mWinloadBase occ==14 mWinloadEnd occ==11 hitlines==18  files=6 base=14 end=11 lines=18
+PASS  assignment sites exactly Winload.c [22,23,42,43]; non-zero setters [42,43]  [('Winload.c', 22, 'EFI_PHYSICAL_ADDRESS mWinloadBase = 0;'), ('Winload.c', 23, 'EFI_PHYSICAL_ADDRESS mWinloadEnd  = 0;'), ('Winload.c', 42, 'mWinloadBase = Base + SectionHeader[i].VirtualAddress;'), ('Winload.c', 43, 'mWinloadEnd  = mWinloadBase + SectionHeader[i].SizeOfRawData;')]
+PASS  lib .c/.h SEC_FV_REBASE occ==0 ImageBase occ==0 (PE-parse derivation only)
+PASS  audit tokens present
+RESULT PASS

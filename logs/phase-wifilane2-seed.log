@@ -1,0 +1,4 @@
+INF OK: pins MATCH x3; sections 56+19 exact; svc rows 13+3+4 exact; Remote x1 :466; PIL rows; Local x0 qcsubsys
+driver OK: sys MATCH; windows 7x4, union 10 exact; %ls x0 per window; paths literal x1; remote segments INF-only
+archives OK: census zip=6 tar=3 tar.gz=0 tgz=0 7z=0 lz4=25; entries zip=192 tar=22738; 12 names + wlfw/otp_ ZERO; 0B extracted
+FAIL: audit token missing: 'WIFILANE2-CHAIN-EVIDENCED-REMOTE-INF-ONLY'

@@ -1,0 +1,34 @@
+INV  /home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S rel=AArch64/PlatformHelper.S size=212 lines=10 sha256=a550e2262b9426ae46e2e1da5225ec57d1a1740c0ed79845c06c5f4ed6137db8
+PASS  .S count ==1  1
+PASS  .S inventory == expected actuals (path/size/lines/sha)  {'AArch64/PlatformHelper.S': (212, 10, 'a550e2262b9426ae46e2e1da5225ec57d1a1740c0ed79845c06c5f4ed6137db8')}
+PASS  AArch64 total files ==1 (only the .S)  ['/home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S']
+PASS  AArch64 nested subdirs ==[]  []
+SEED  scratch copy /home/signalss/galaxy-a71-win11arm/tmp/phase-platsecs1/seed-PlatformHelper.S ASM_FUNC->XSM_FUNC
+PASS  .S files <=2 for full read (each read)  1
+FILE  AArch64/PlatformHelper.S target=/home/signalss/galaxy-a71-win11arm/tmp/phase-platsecs1/seed-PlatformHelper.S lines=10
+FIRST30_COUNT 10
+  L1: '//'
+  L2: '// Copyright (c) 2012-2013, ARM Limited. All rights reserved.'
+  L3: '// SPDX-License-Identifier: BSD-2-Clause-Patent'
+  L4: '//'
+  L5: ''
+  L6: '#include <AsmMacroLib.h>'
+  L7: ''
+  L8: 'XSM_FUNC (PlatformAssemblyInitialize)'
+  L9: '  // Nothing to do Here.'
+  L10: '  ret'
+PASS  AArch64/PlatformHelper.S line count ==10  10
+FAIL  AArch64/PlatformHelper.S first30 verbatim == expected (all 10 lines, file <30)
+LABEL grep ^ASM|^ENTRY|EXPORT hits=0 []
+FAIL  AArch64/PlatformHelper.S label hits == [(8,'ASM_FUNC (PlatformAssemblyInitialize)')]  []
+LABEL_BREAKDOWN ^ASM=0 ^ENTRY=0 EXPORT=0
+FAIL  AArch64/PlatformHelper.S label breakdown ^ASM=1 ^ENTRY=0 EXPORT=0  0/0/0
+TOKEN cntfrq CI lines=0 occ=0 hits=[]
+PASS  AArch64/PlatformHelper.S token cntfrq CI x0 (lines=0 occ=0)  0/0
+TOKEN timer CI lines=0 occ=0 hits=[]
+PASS  AArch64/PlatformHelper.S token timer CI x0 (lines=0 occ=0)  0/0
+TOKEN msr CI lines=0 occ=0 hits=[]
+PASS  AArch64/PlatformHelper.S token msr CI x0 (lines=0 occ=0)  0/0
+HASH-AFTER  /home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S a550e2262b9426ae46e2e1da5225ec57d1a1740c0ed79845c06c5f4ed6137db8
+PASS  hash stable in-run (read-only trees)
+RESULT FAIL fails=3 seed=True

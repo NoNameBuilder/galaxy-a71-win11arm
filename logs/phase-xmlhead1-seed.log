@@ -1,0 +1,23 @@
+SEED flipped RUN_OFF_DEC in /home/signalss/galaxy-a71-win11arm/tmp/phase-xmlhead1/XMLHEAD1-AUDIT.md
+PASS binary size+sha MATCH size=323584 sha=d4c6d9b0..c1dde6
+PASS offset decimal computed exact (0x36ccc=224460, brief 225484 wrong by 1024) 0x36ccc=224460 225484=0x370cc
+PASS run start/end/len actuals start=224460 end=226558 len=2098
+PASS run starts <?xml + first160 verbatim (cap 160 stated) b'<?xml version="1.0" encoding'
+PASS audit quotes first160 verbatim
+PASS leftover word 10@0x36cc8 bytes 0a000000 + last pair (10,1)@0x36cc0 (WORDTABFWD1) 0a000000
+PASS window +-128B: exactly 1 run >=4B, target clipped len128 runs=[(224460, 128)]
+PASS preceding 128B: 0 runs >=4B, min-1 incidentals exact pre1=[(224368, '@'), (224376, 'p'), (224384, ' '), (224392, 'P')]
+PASS following tokens version/encoding/panel offsets ver=224466 enc=224480
+PASS whole-binary <?xml x6 exact [211892, 224460, 230033, 235034, 239958, 244854]
+PASS hdr2 assignment INSIDE at start: dist_start=0 dist_end=4277 len=4277 dist=0,4277
+PASS interval [224460,225484): count 1 (self), 0 other excl-self; run end inside hdr2 interval=[224460] run_end=226558
+PASS derived verdict XMLHEAD-RUN-NAMED
+PASS audit BIN tokens
+FAIL audit run tokens
+PASS audit window/leftover tokens
+PASS audit token offsets
+PASS audit block tokens
+PASS audit xml-interval + prompt-decimal tokens
+PASS audit verdict token XMLHEAD-RUN-NAMED
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-xmlhead1
+RESULT FAIL checks=21 failed=1 ['audit run tokens']

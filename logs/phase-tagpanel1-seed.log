@@ -1,0 +1,47 @@
+SEED flipped TAGPANEL1-SLOTS-NAMED in /home/signalss/galaxy-a71-win11arm/tmp/phase-tagpanel1/seed/TAGPANEL1-AUDIT.md
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS strict <261262 slots x141 MATCH TAGOTHER1 141
+PASS inclusive <=261262 slots x142 MATCH TAGOTHER1 142
+PASS TAGOTHER1 audit tokens 141/142 present
+PASS other slots x41 indices 0-21,49-50,113-129 41
+PASS Active-class == [7,8] [7, 8]
+PASS panel-class == [1,2,16,17,21] tokens 2/0/3/1 ([(1, 'PanelOrientation'), (2, 'InterfaceColorFormat'), (16, 'BorderColor'), (17, 'UnderflowColor'), (21, 'PanelId')], {'Panel': 2, 'Direction': 0, 'Color': 3, 'Format': 1})
+PASS slot 1 live offset/string/repr exact no-trailing-space (254822, "'PanelOrientation'")
+PASS slot 2 live offset/string/repr exact no-trailing-space (254868, "'InterfaceColorFormat'")
+PASS slot 7 live offset/string/repr exact no-trailing-space (255098, "'HorizontalActive'")
+PASS slot 8 live offset/string/repr exact no-trailing-space (255144, "'VerticalActive'")
+PASS slot 16 live offset/string/repr exact no-trailing-space (255512, "'BorderColor'")
+PASS slot 17 live offset/string/repr exact no-trailing-space (255558, "'UnderflowColor'")
+PASS slot 21 live offset/string/repr exact no-trailing-space (255742, "'PanelId'")
+PASS HDR3TIMING1 §1 core list parsed == expected x18 18
+PASS selected∩core == [7,8] count 2 {1: 'NO-MATCH', 2: 'NO-MATCH', 7: 'MATCH', 8: 'MATCH', 16: 'NO-MATCH', 17: 'NO-MATCH', 21: 'NO-MATCH'}
+PASS audit selected table == live x7 (slot/offset/repr/class/hdr3 MATCH-NO-MATCH) 7
+PASS audit neighbour table == expected x4 (anchor/relation/slot/offset/repr/delta) 4
+PASS neighbour anchor7 pred slot6 live+arithmetic 254776+46*i delta-46 (255052, "'HorizontalSyncSkew'", -46)
+PASS neighbour anchor7 succ slot8 live+arithmetic 254776+46*i delta46 (255144, "'VerticalActive'", 46)
+PASS neighbour anchor16 pred slot15 live+arithmetic 254776+46*i delta-46 (255466, "'VerticalBottomBorder'", -46)
+PASS neighbour anchor16 succ slot17 live+arithmetic 254776+46*i delta46 (255558, "'UnderflowColor'", 46)
+FAIL audit token TAGPANEL1-SLOTS-NAMED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token TAGPANEL1_SHA=MATCH
+PASS audit token TAGPANEL1_STRIDE=46
+PASS audit token TAGPANEL1_FIRST=254776
+PASS audit token TAGPANEL1_END_EXCL=261262
+PASS audit token TAGPANEL1_SLOTS_LT_END=141
+PASS audit token TAGPANEL1_SLOTS_INCLUSIVE=142
+PASS audit token TAGPANEL1_COUNT_MATCH=MATCH
+PASS audit token TAGPANEL1_SELECTED=1,2,7,8,16,17,21
+PASS audit token TAGPANEL1_PANEL_SLOTS=1,2,16,17,21
+PASS audit token TAGPANEL1_ACTIVE_SLOTS=7,8
+PASS audit token TAGPANEL1_PANEL_TOKEN=2
+PASS audit token TAGPANEL1_DIRECTION_TOKEN=0
+PASS audit token TAGPANEL1_COLOR_TOKEN=3
+PASS audit token TAGPANEL1_FORMAT_TOKEN=1
+PASS audit token TAGPANEL1_HDR3_CORE=18
+PASS audit token TAGPANEL1_OVERLAP=2
+PASS audit token TAGPANEL1_OVERLAP_SLOTS=7,8
+PASS audit token TAGPANEL1_NEIGHBOURS=6,8,15,17
+PASS audit token TAGPANEL1_NEIGHBOUR_STRIDE=46
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-tagpanel1
+RESULT FAIL checks=45 failed=1 ['audit token TAGPANEL1-SLOTS-NAMED']

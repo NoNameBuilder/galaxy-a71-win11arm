@@ -1,0 +1,34 @@
+HASH  PlatformSec.c 43525fec015bab2d3f1f29b63f76a2bafbd8841905a34641c2c04c3170523139 size=908
+HASH  PlatformRegisters.h fb69529388f7f12d405e708a993571d50a2ae28facfa153433bca7a15f162386 size=260
+HASH  PlatformSecLib.inf dab61bab1564128ffd970ea2f57be4fbf669527039809f34f99df0030369ac98 size=668
+HASH  AArch64/PlatformHelper.S a550e2262b9426ae46e2e1da5225ec57d1a1740c0ed79845c06c5f4ed6137db8 size=212
+INV  PlatformRegisters.h size=260 lines=14 sha256=fb69529388f7f12d405e708a993571d50a2ae28facfa153433bca7a15f162386
+INV  PlatformSec.c size=908 lines=40 sha256=43525fec015bab2d3f1f29b63f76a2bafbd8841905a34641c2c04c3170523139
+INV  PlatformSecLib.inf size=668 lines=29 sha256=dab61bab1564128ffd970ea2f57be4fbf669527039809f34f99df0030369ac98
+INV  AArch64/PlatformHelper.S size=212 lines=10 sha256=a550e2262b9426ae46e2e1da5225ec57d1a1740c0ed79845c06c5f4ed6137db8
+PASS  INV total files ==4  4
+PASS  INV inventory == expected actuals (name/size/lines/sha)
+PASS  INV subdirs == ['AArch64']  ['AArch64']
+PASS  INV classes .c=1 .h=1 .inf=1 .S=1 other=0  {'.h': 1, '.c': 1, '.inf': 1, '.S': 1}
+PASS  INV top-level == PlatformRegisters.h/PlatformSec.c/PlatformSecLib.inf
+PASS  PI grep scoped: only :30 signature hit (PlatformInitializex in seed -> line still 30 but name differs)  [30]
+PASS  PI :30 PlatformInitialize () signature  PlatformInitialize ()
+PASS  PI span :29-40 VOID/{/} (29 VOID, 31 {, 40 } EOF)
+PASS  PI SEC EOF ==40  40
+PASS  PI WDT call line ==33 verbatim 'DisableWatchDogTimer ();'  [33]
+PASS  PI neighbours +-5 (:28-:38) verbatim stripped  ['', 'VOID', 'PlatformInitialize ()', '{', '// Disable WatchDog Timer', 'DisableWatchDogTimer ();', '', '// Set MDP SIDs', '//CONST UINT16 MdpStreams[] = { 0x800, 0x801 };', '', '// Detach IOMMU Domains']
+PASS  PI :35-39 commented MDP/IOMMU lines inert
+PASS  PI scoped grep lib dir == exactly PlatformSec.c:30 (AssemblyInitialize in .S distinct)  ['PlatformSec.c:30:PlatformInitialize ()']
+PASS  .S AArch64/PlatformHelper.S:8 PlatformAssemblyInitialize distinct token
+PASS  SECREG EOF14 :7/:12 WDT pair
+PASS  SEC :14-27 DisableWatchDogTimer def / :26 MmioWrite32
+PASS  INF EOF ==29  29
+PASS  INF LIBRARY_CLASS x1 :12 verbatim  [(12, 'LIBRARY_CLASS                  = PlatformSecLib')]
+PASS  INF BASE_NAME x1 :8 verbatim  [(8, 'BASE_NAME                      = PlatformSecLib')]
+PASS  INF [Sources] PlatformSec.c :15 / [Sources.AArch64] PlatformHelper.S :18
+HASH-AFTER  PlatformSec.c 43525fec015bab2d3f1f29b63f76a2bafbd8841905a34641c2c04c3170523139
+HASH-AFTER  PlatformRegisters.h fb69529388f7f12d405e708a993571d50a2ae28facfa153433bca7a15f162386
+HASH-AFTER  PlatformSecLib.inf dab61bab1564128ffd970ea2f57be4fbf669527039809f34f99df0030369ac98
+HASH-AFTER  AArch64/PlatformHelper.S a550e2262b9426ae46e2e1da5225ec57d1a1740c0ed79845c06c5f4ed6137db8
+PASS  hash stable in-run (read-only trees)
+RESULT PASS fails=0 seed=False

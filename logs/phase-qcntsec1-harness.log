@@ -1,0 +1,15 @@
+PASS INF size=77110 sha256=f8c319e4dead (MATCH)
+PASS INF UTF-16LE BOM
+PASS INF decoded lines=369 (got 369)
+PASS segment 95-125 nonblank x26 verbatim (got [95, 96, 98, 99, 101, 102, 103, 104, 105, 106, 107, 108, 110, 111, 112, 113, 114, 116, 117, 118, 119, 120, 122, 123, 124, 125])
+PASS blanks in 95-125 == [97,100,109,115,121] (got [97, 100, 109, 115, 121])
+PASS entries 102-108 MATCH QCDXHVID1 verbatim x7
+PASS install sections per entry 102-108 verbatim (got ['QCDX_Inst', 'QCDX_Inst', 'QCDX_Inst', 'QCDX_Inst', 'QCDX_Inst_IDP_7150', 'QCDX_Inst_IDP_7150', 'QCDX_Inst_IDP_7150'])
+PASS 4th whitespace token HWID per entry verbatim (got ['ACPI\\QCOM143A', 'ACPI\\VEN_QCOM&DEV_143A', 'ACPI\\VEN_QCOM&DEV_143A&REV_0D13', 'ACPI\\VEN_QCOM&DEV_143A&REV_0912', 'ACPI\\VEN_QCOM&DEV_143A&SUBSYS_IDP07150', 'ACPI\\VEN_QCOM&DEV_143A&SUBSYS_SEC07150', 'ACPI\\VEN_QCOM&DEV_143A&SUBSYS_IDPA7150'])
+PASS distinct install sections=2 <=7 ['QCDX_Inst', 'QCDX_Inst_IDP_7150']
+PASS prev header before :101 == (98,[Manufacturer]) (got (98, '[Manufacturer]'))
+PASS first header after :108 == (110,[QCDX_Inst.NT]) (got (110, '[QCDX_Inst.NT]'))
+PASS span arithmetic: 101-98=3, 110-101=9 ([QC.NTARM64] incl header+entries+blank109), 108-102+1=7 entries, 110-108=2
+PASS header :101 == [QC.NTARM64]
+PASS QCNTSEC1-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

@@ -1,0 +1,15 @@
+PASS qcdxkm7150.sys size=2875504 sha256=02b3e5ab121a MATCH (no mismatch headline)
+PASS whole-file Gmu x20 offsets exact; C4 x2 @0x2a3d0f/0x2a3d1f; UTF16 x0
+PASS PILRegistration @0x2a3cc0, PILActivation @0x2a3cd0, DisableGmuCG @0x2a3d08, DisableGmuACD @0x2a3d18 (x1 each)
+PASS SecureUcode whole-file x2 @0x2a3ec8/0x2a3ed8; x0 in capped window (missing interval)
+PASS cap arithmetic: window [0x2a3b0f,0x2a3e28), uncapped end 0x2a3f1f, missing 0xf7, C4->suc 0x119/0x109, suc->SecureUcodeLoad 0xa0, GPU7winEnd->Load 0x139
+PASS deep capped window runs exact x34 (got 34: match)
+PASS runs ASCII x31 + UTF-16LE x3 @0x2a3b68/0x2a3b78/0x2a3de8
+PASS window edges in 0x00 padding; first run not edge-truncated
+PASS name-token raw A counts exact {'Gmu': 2, 'GMU': 0, 'GX': 0, 'Gx': 0, 'VENUS': 0, 'Venus': 0, 'GPU': 0, 'Gpu': 1, 'PIL': 2, 'Graphics': 0, 'SecureUcode': 0, 'Image': 0, 'IOCTL': 0, '.mbn': 0}; Graphics UTF16 x1 only
+PASS ci-run counts gmu/gx/venus/gpu/pil/graphics/register == 2/0/0/1/2/1/1
+PASS ci-run counts image/load/auth/firmware/ioctl/ucode/secure == 0/0/0/0/0/0/1 (secure = EnableFallback... only)
+PASS %s only in DCVS\%s @0x2a3b98 (raw @0x2a3b9d); %d x0 raw+runs
+PASS ordered sequence registration->activation->SleepMode->DisableICG->DisableGmuCG->DisableGmuACD->RegisterConfig; no joined PIL+Gmu run
+PASS GPU8GMUPIL1-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

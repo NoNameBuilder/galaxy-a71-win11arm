@@ -1,0 +1,56 @@
+--- a/scripts/stage-drivers.py
++++ b/scripts/stage-drivers.py
+@@ -9,7 +9,10 @@
+ after moorea-pil-pgm.patch, the PIL-ext patch
+ (patches/moorea-pil-ext-subsys.patch by default; --extra-patch overrides
+ its path) when that file is present -- if absent the patch is skipped with
+-a warning and the manifest records pil_ext_patch: PENDING (no crash), and
++a warning and the manifest records pil_ext_patch: PENDING (no crash).
++After the PIL-ext slot, the audio SUBSYS patch
++(patches/audio-subsys-fix.patch, step 5) is applied the same way --
++absent skips with aud_patch: PENDING. Staging then
+ emits a JSON manifest of every .inf (path/size/sha256, UTF-16LE-decoded
+ Models HWIDs + SUBSYS lines, patched flag, patched_by patch list) plus a
+ target-device checklist mapping DSDT _HID QCOMxxxx values
+@@ -55,6 +58,9 @@
+ # Applied after PATCHES[2]; graceful PENDING skip when absent (AQ lane owns
+ # the patch file -- this lane only integrates its application).
+ PIL_EXT_PATCH = "patches/moorea-pil-ext-subsys.patch"
++# Step 5, applied after the PIL-ext slot; same graceful PENDING skip when
++# absent (AUDWIN lane owns the patch file).
++AUD_PATCH = "patches/audio-subsys-fix.patch"
+ DEFAULT_SRC = "tmp/phase-drivers2/moorea-pristine"
+ DEFAULT_OUT = "tmp/phase-drivers2/staging"
+ GAP_HIDS = ("QCOM1409", "QCOM24A5", "QCOM2466")
+@@ -488,6 +494,15 @@
+             continue
+         record(apply_patch(out, cand_path))
+         pil_ext_patch = "APPLIED"
++    # Step 5: audio SUBSYS patch after pil-ext; graceful PENDING skip
++    # like the pil-ext slot above (preceding PATCHES stay mandatory).
++    aud_patch = "PENDING"
++    aud_path = ROOT / AUD_PATCH
++    if not aud_path.is_file():
++        print(f"WARNING: audio patch missing, skipping (aud_patch: PENDING): {AUD_PATCH}")
++    else:
++        record(apply_patch(out, aud_path))
++        aud_patch = "APPLIED"
+     infs = []
+     gap_line_counts = {hid[4:]: 0 for hid in GAP_HIDS}
+     for p in scan_infs(out):
+@@ -523,6 +538,7 @@
+     summary = {
+         "inf_total": len(infs),
+         "pil_ext_patch": pil_ext_patch,
++        "aud_patch": aud_patch,
+         "patched_inf_count": sum(e["patched"] for e in infs),
+         "sec07150_subsys_lines": sum(
+             1 for e in infs for ln in e["subsys_lines"] if "SEC07150" in ln),
+@@ -544,6 +560,7 @@
+                  "rule": "perfect2 if exists else merged (or --dsdt)"},
+         "patches": patches_done,
+         "pil_ext_patch": pil_ext_patch,
++        "aud_patch": aud_patch,
+         "summary": summary,
+         "infs": infs,
+         "patched_by_note": "per-INF patched_by lists patch files that changed it",

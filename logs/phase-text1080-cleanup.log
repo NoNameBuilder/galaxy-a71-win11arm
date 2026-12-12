@@ -1,0 +1,8 @@
+scratch_absent= True tmp/phase-text1080
+TEXT1080_1-AUDIT.md True 7960
+scripts/test-text1080.py True 7536
+logs/phase-text1080-harness.log True 2981
+logs/phase-text1080-seed.log True 3135
+logs/phase-text1080-harness-postclean.log True 2981
+cleanup_log=logs/phase-text1080-cleanup.log
+seed_rc=1 expected_FAIL_token_only

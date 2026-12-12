@@ -1,0 +1,15 @@
+script_sha_ok sha256=f94d20ee2c32472d3728c81a8bff916562c42c96bf29914bf8eecb3166ef4b3d
+mechanics_ok L19 L30 L50 L54 L95 L123 L130
+img_ok size=1564672 sha256=f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56
+pit_ok exists=Y size=23324
+audit_ok verdict+sha tokens present
+leg fd17_dry rc=0
+img=out/Mu-hakios-fd17.img
+img_size=1564672
+img_sha256=f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56
+sha_gate=KNOWN MATCH expected=f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56
+pit_file=/home/signalss/galaxy-a71-win11arm/tmp/phase-flash-pit.txt
+size_gate=PASS (operands filtered)
+heimdall flash --BOOT out/Mu-hakios-fd17.img
+dry-run: nothing executed (pass --execute with PITGO=1 to flash).
+PASS flashgate1 script_sha_match=1 dry_rc=0 KNOWN=1 stub_flash=0 scratch_absent=1

@@ -1,0 +1,2 @@
+scratch tmp/phase-pitmap1 absent after rm -rf
+postclean harness RESULT PASS, scratch still absent (verified after postclean run)

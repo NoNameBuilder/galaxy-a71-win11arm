@@ -1,0 +1,49 @@
+SEED flipped TAGDSI-CLASSES-NAMED in /home/signalss/galaxy-a71-win11arm/tmp/phase-tagdsi1/seed/TAGDSI1-AUDIT.md
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS strict <261262 slots x141 MATCH TAGTABLE1 141
+PASS inclusive <=261262 slots x142 MATCH TAGTABLE1 claim 142 142
+PASS live slot strings == expected x142
+PASS anchors 0/7/22/24/140/141 exact ((0, 254776, 'InterfaceType'), (141, 261262, 'EDPMaxAuxRetry '))
+PASS all incl non-empty unique printable NUL-terminated max27
+PASS audit slot-list block == live inclusive x142 rows=142
+PASS DSI inclusive x89 strict x89 runs 22-48,51-112 89
+PASS EDP inclusive x12 strict x11 slots 130-141 12
+PASS DSI+Timing x26 slots 53-78 contiguous, Timing-anywhere same 26
+PASS other-prefix x41 indices 0-21,49-50,113-129 41
+PASS audit DSI packed table == live DSI x89 rows=89
+PASS audit DSI Timing flags dagger == Timing-containing
+PASS audit DSI packed table rows <=40 (30 data + header/sep) 30
+PASS audit EDP table == live EDP x12 (<=25 rows) 12
+PASS hdr3 live DSITiming open tags x26 exact XML order 26
+PASS HDR3TIMING1 audit token + 13 Value names present
+PASS hdr3 DSITiming x26 exact-match DSI slots x26 unmatched 0/0 overlap=26
+PASS audit overlap table == slot-order intersection x26 + hdr3 offsets 26
+FAIL audit token TAGDSI-CLASSES-NAMED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token TAGDSI_SHA=MATCH
+PASS audit token TAGDSI_STRIDE=46
+PASS audit token TAGDSI_FIRST=254776
+PASS audit token TAGDSI_END_EXCL=261262
+PASS audit token TAGDSI_SLOTS_LT_END=141
+PASS audit token TAGDSI_SLOTS_INCLUSIVE=142
+PASS audit token TAGDSI_CLAIM=142
+PASS audit token TAGDSI_COUNT_MATCH=MATCH
+PASS audit token TAGDSI_DSI_INCLUSIVE=89
+PASS audit token TAGDSI_DSI_STRICT=89
+PASS audit token TAGDSI_DSI_RUNS=22-48,51-112
+PASS audit token TAGDSI_EDP_INCLUSIVE=12
+PASS audit token TAGDSI_EDP_STRICT=11
+PASS audit token TAGDSI_EDP_SLOTS=130-141
+PASS audit token TAGDSI_DSI_TIMING=26
+PASS audit token TAGDSI_TIMING_SLOTS=53-78
+PASS audit token TAGDSI_OTHER=41
+PASS audit token TAGDSI_HDR3_DSITIMING=26
+PASS audit token TAGDSI_OVERLAP=26
+PASS audit token TAGDSI_OVERLAP_UNMATCHED=0
+PASS audit token TAGDSI_HORIZONTAL_SLOT0=7
+PASS audit token TAGTABLE_HORIZONTAL_AT=255098
+PASS audit token TAGDSI_REFRESH_SLOT0=22
+PASS audit token TAGDSI_BITCLOCK_SLOT0=24
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-tagdsi1
+RESULT FAIL checks=47 failed=1 ['audit token TAGDSI-CLASSES-NAMED']

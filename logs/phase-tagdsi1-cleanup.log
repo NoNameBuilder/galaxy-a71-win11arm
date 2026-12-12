@@ -1,0 +1,9 @@
+scratch tmp/phase-tagdsi1 absent: YES
+-rw-r--r-- 1 signalss signalss  2409 Dec 12 19:18 logs/phase-tagdsi1-harness.log
+-rw-r--r-- 1 signalss signalss  2409 Dec 12 19:18 logs/phase-tagdsi1-harness-postclean.log
+-rw-r--r-- 1 signalss signalss  2555 Dec 12 19:18 logs/phase-tagdsi1-seed.log
+-rw-r--r-- 1 signalss signalss 12273 Dec 12 19:18 scripts/test-tagdsi1.py
+-rw-r--r-- 1 signalss signalss 16536 Dec 12 19:17 TAGDSI1-AUDIT.md
+harness rc=0 PASS checks=47
+seed rc=1 FAIL expected (verdict token flipped)
+postclean rc=0 PASS checks=47

@@ -1,0 +1,20 @@
+stock zip candidates=['/home/signalss/Downloads/BL_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5.zip']
+zip /home/signalss/Downloads/BL_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5.zip size=50958440 exists=True
+zip members=['BL_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5', '_FirmwareInfo_Samfw.com.txt']
+inner BL_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5 size=64655472
+tar members=['abl.elf.lz4', 'xbl.elf.lz4', 'xbl_config.elf.lz4', 'tz.mbn.lz4', 'hyp.mbn.lz4', 'devcfg.mbn.lz4', 'aop.mbn.lz4', 'bksecapp.mbn.lz4', 'cmnlib.mbn.lz4', 'cmnlib64.mbn.lz4', 'keymaster64.mbn.lz4', 'qupv3fw.elf.lz4', 'sec.elf.lz4', 'apdp.mbn.lz4', 'msadp.mbn.lz4', 'storsec.mbn.lz4', 'vaultkeeper.mbn.lz4', 'NON-HLOS.bin.lz4', 'dspso.bin.lz4', 'uefi_sec.mbn.lz4', 'vbmeta.img.lz4']
+extracted xbl.elf.lz4 size=2752506
+extracted abl.elf.lz4 size=1194380
+extracted xbl_config.elf.lz4 size=23169
+lz4 xbl.elf rc=0  Decompressed : 4 MiB  
+                                                                               
+/home/signalss/galaxy-a71-win1 : decoded 4194304 bytes
+  xbl.elf size=4194304 sha=abd42e71ecc2f73148ded6aa9f17c860f3dd1d3cded9bcd660653510dc8f3500
+lz4 abl.elf rc=0  Decompressed : 4 MiB  
+                                                                               
+/home/signalss/galaxy-a71-win1 : decoded 4194304 bytes
+  abl.elf size=4194304 sha=16d28246a0cbd2587fe410ed692f7e6f897830d2fb91bfa7c026e1d7c932756d
+lz4 xbl_config.elf rc=0  Decompressed : 0 MiB  
+                                                                               
+/home/signalss/galaxy-a71-win1 : decoded 89356 bytes
+  xbl_config.elf size=89356 sha=62b5933d36a3c3e0485f8114a28c203b320bae973dbf31c41d04543df8e47d5a

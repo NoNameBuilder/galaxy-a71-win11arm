@@ -1,0 +1,31 @@
+img 1564672 f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56
+plain 3146192 fd 3145728 1521ec9d51ec47df04c37faa09582e7478dbd7f1dd2d5f07ce5b8699a040775c shim 3346506092b16984854fcb17d74b91ce76384a5507597e07ae0cef2803ce4bfd gzip_eof True unused 388050
+inner 9232392 060d51b06c20b12bed205ba3976d169ab075401fdbfc6031da4d8016b21bcfbc
+rows 97
+ROW GraphicsConsoleDxe CCCB0C28-4B24-11D5-9A5A-0090273FC14D 0x7 88134 off 0x1bf570 secs [('0x10', 88064), ('0x15', 38)]
+ROW DisplayDxe 4138022F-06C7-4F79-9C94-7E33B511A4E7 0x7 323770 off 0x4050f8 secs [('0x13', 126), ('0x10', 323584), ('0x15', 22)]
+GC PE 88064 7c050fe967e91ec8942804ae5cab74c8f391e0705101a3e4e9c80b98d013b335 FFSsize 88134 guid CCCB0C28-4B24-11D5-9A5A-0090273FC14D
+GC FFS raw 88134 d947c10752f654e73a7449b02feceb22750f2f113242e826deb43973e6afcda8
+MdeModulePkg(H/V) bytes_le 49f0afa1ebfd2a44b32013ab4cb72bbc PE [] FFSraw []
+  token09_le [] count 0
+  token0a_le [] count 0
+MdeModulePkg(H/V) bytes_be a1aff049fdeb442ab32013ab4cb72bbc PE [] FFSraw []
+  token09_le [] count 0
+  token0a_le [] count 0
+Silicium(control FBW) bytes_le a620570539a74700bec167fc38345453 PE [] FFSraw []
+  token09_le [] count 0
+  token0a_le [] count 0
+Silicium(control FBW) bytes_be 055720a6a7390047bec167fc38345453 PE [] FFSraw []
+  token09_le [] count 0
+  token0a_le [] count 0
+DisplayDxe tree 323584 d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+MdeModulePkg(H/V) bytes_le DisplayDxe offsets []
+MdeModulePkg(H/V) bytes_be DisplayDxe offsets []
+Silicium(control) bytes_le DisplayDxe offsets []
+Silicium(control) bytes_be DisplayDxe offsets []
+FD DisplayDxe PE 323584 d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6 equal_tree True FFS 323770 4138022F-06C7-4F79-9C94-7E33B511A4E7
+Mde FDdispPE le []
+Sil FDdispPE le []
+tok 0x40000009 GCPE count 0 offs [] Disp count 0
+tok 0x4000000a GCPE count 0 offs [] Disp count 0
+tok 0xa000 GCPE count 6 offs ['0x39c', '0x6239', '0x6f4a', '0x7cc9', '0x89ff', '0x15600'] Disp count 2

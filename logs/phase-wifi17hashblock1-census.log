@@ -1,0 +1,24 @@
+INF vendor/drivers/Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.inf size=41340 sha256=e1f7c4035c8b4cf99abf53dee4f94765f2d99b93be6053b4ef232863827c26ab bom=fffe
+lines=509
+sections=56 last3=[(462, '[SUBSYS_wdfsect]'), (465, '[WLAN_Hashmapping]'), (474, '[Strings]')]
+462: [SUBSYS_wdfsect]
+463: KmdfLibraryVersion = 1.25
+464: 
+465: [WLAN_Hashmapping]
+466: HKR, WlanPathMapping, Remote, %REG_SZ%, \rfs\msm\mpss\readonly\firmware\image\wlanmdsp.mbn
+467: 
+468: ;***************************************************************************************************************************
+469: ;    DONOT DELETE THE EMPTY PLACEHOLDERS BELOW. THEY WILL BE AUTOPOPULATED DURING BUILD TIME
+470: ;***************************************************************************************************************************
+471: 
+472: 
+473: 
+474: [Strings]
+475: ; non localizable
+476: REG_SZ                 = 0x00000000
+477: REG_DWORD              = 0x00010001
+span 465-473 total=9 nonblank=[465, 466, 468, 469, 470] blank=[467, 471, 472, 473] comment=[468, 469, 470]
+split466= ['HKR', 'WlanPathMapping', 'Remote', '%REG_SZ%', '\\rfs\\msm\\mpss\\readonly\\firmware\\image\\wlanmdsp.mbn']
+span_keys Local=0 Remote=1 WlanPathMapping=1 HKR=1
+whole_keys Local=0 Remote=1 WlanPathMapping=1
+local_CI_lines= [475, 485]

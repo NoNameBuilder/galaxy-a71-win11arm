@@ -1,0 +1,64 @@
+SEED flipped HDR6TIMING-COMPARED in /home/signalss/galaxy-a71-win11arm/tmp/phase-hdr6timing1/seed/HDR6TIMING1-AUDIT.md
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS xml x6 exact, nearest <=244978 is 244854 [211892, 224460, 230033, 235034, 239958, 244854]
+PASS open#6 <DSIInitSequence> @249037 b'<DSIInitSequence>'
+PASS hdr6 block [244854,249037) len4183 xml/open (4183, b'<?xml')
+PASS hdr3 block [230033,234218) len4185 (reference)
+PASS core 18 hdr3 triples exact []
+PASS core 18 hdr6 triples exact (HAct1080@245077 VAct2400@245532) []
+PASS audit compare row HorizontalActive
+PASS audit compare row HorizontalFrontPorch
+PASS audit compare row HorizontalBackPorch
+PASS audit compare row HorizontalSyncPulse
+PASS audit compare row HorizontalSyncSkew
+PASS audit compare row HorizontalLeftBorder
+PASS audit compare row HorizontalRightBorder
+PASS audit compare row VerticalActive
+PASS audit compare row VerticalFrontPorch
+PASS audit compare row VerticalBackPorch
+PASS audit compare row VerticalSyncPulse
+PASS audit compare row VerticalSyncSkew
+PASS audit compare row VerticalTopBorder
+PASS audit compare row VerticalBottomBorder
+PASS audit compare row DSIRefreshRate
+PASS audit compare row DSIBitClockFrequency
+PASS audit compare row DSITEvSyncStartPos
+PASS audit compare row DSITEvSyncInitVal
+PASS hdr3 DSITiming 26 (13ovr=True+13val) exact (26, 13, [])
+PASS hdr6 DSITiming 26 (13ovr=True+13val) exact (26, 13, [])
+PASS audit DSITiming frag DSITimingCLKZeroValue=0x
+PASS audit DSITiming frag DSITimingCLKPostValue=0x
+PASS audit DSITiming frag DSITimingHSRequestValue=
+PASS audit DSITiming frag DSITimingTASureValue=`0x
+PASS core differ == [VFrontPorch 248vs16, VBackPorch 16vs2, BitClock] only (15 same/3 differ) ['VerticalFrontPorch', 'VerticalBackPorch', 'DSIBitClockFrequency']
+PASS DSITiming differ == [CLKPostValue 0Fvs10] only (25 same/1 differ) ['DSITimingCLKPostValue']
+PASS timing total 44 = 40 same / 4 differ ['VerticalFrontPorch', 'VerticalBackPorch', 'DSIBitClockFrequency', 'DSITimingCLKPostValue']
+PASS whole-block 65 pairs/side, exactly 5 differ (PanelName+BitClock+CLKPost+VFront+VBack), no one-sided tags (65, 65, ['DSIBitClockFrequency', 'DSITimingCLKPostValue', 'PanelName', 'VerticalBackPorch', 'VerticalFrontPorch'], (244892, 244903, 'AMS670TA01'))
+PASS hdr6 1080 hits exact [244978, 245077]
+PASS hdr6 2400 hits exact [244983, 245532, 247052, 247097]
+PASS ctx +-32 @244978 exact+quoted, owner PanelDescription span ' Single DSI Command Mode Panel (1080x2400 24bpp)</PanelDescripti'
+PASS hdr6 hit owners contain hits (value spans) {245077: 'HorizontalActive', 245532: 'VerticalActive', 247052: 'DSITEvSyncStartPos', 247097: 'DSITEvSyncInitVal'}
+FAIL audit token HDR6TIMING-COMPARED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token HDR6TIMING_BLOCK_START=244854
+PASS audit token HDR6TIMING_BLOCK_END=249037
+PASS audit token HDR6TIMING_BLOCK_LEN=4183
+PASS audit token HDR6TIMING_CORE_TAGS=18
+PASS audit token HDR6TIMING_DSITIMING_PAIRS=26
+PASS audit token HDR6TIMING_TIMING_TAGS=44
+PASS audit token HDR6TIMING_SAME=40
+PASS audit token HDR6TIMING_DIFFER=4
+PASS audit token HDR6TIMING_PANELNAME_TAG=244892
+PASS audit token HDR6TIMING_PANELNAME_AT=244903
+PASS audit token HDR6TIMING_PANELNAME_VAL=AMS670TA01
+PASS audit token HDR6TIMING_HACT_VAL=245077
+PASS audit token HDR6TIMING_VACT_VAL=245532
+PASS audit token HDR6TIMING_1080_AT=244978,245077
+PASS audit token HDR6TIMING_2400_AT=244983,245532,247052,247097
+PASS audit token HDR6TIMING_DIFF_BITCLOCK=1176500000vs1200000000
+PASS audit token HDR6TIMING_DIFF_CLKPOST=0Fvs10
+PASS audit token HDR6TIMING_DIFF_VFRONTPORCH=248vs16
+PASS audit token HDR6TIMING_DIFF_VBACKPORCH=16vs2
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-hdr6timing1
+RESULT FAIL checks=62 failed=1 ['audit token HDR6TIMING-COMPARED']

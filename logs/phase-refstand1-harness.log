@@ -1,0 +1,36 @@
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS DSIRefreshRate census x13, standalone last @255788 drift 0 [213712, 213737, 226161, 226186, 231742, 231767, 236743, 236768, 241667, 241692, 246561, 246586, 255788]
+PASS window [255596,255980) runs x9 exact (<=25) [(255604, 'InvertDataPolarity'), (255650, 'InvertVsyncPolairty'), (255696, 'InvertHsyncPolarity'), (255742, 'PanelId'), (255788, 'DSIRefreshRate'), (255834, 'DSIDynamicRefreshRates'), (255880, 'DSIBitClockFrequency'), (255926, 'DSILanes'), (255972, 'DSICPhyM')]
+PASS window runs 46B stride
+PASS audit quotes window runs
+PASS standalone slot NUL pad 445349526566726573685261746500000000000000000000000000000e0002000000908704000000000004000000
+PASS table chain x142 gaps 46 first/last exact [(254776, 'InterfaceType'), (261262, 'EDPMaxAuxRetry ')]
+PASS audit quotes table first/last runs
+PASS DSIBitClockFrequency total x9 eq-free [255880] tag-only [255880] (9, [255880], [255880])
+PASS audit tag-only row DSIBitClockFrequency@255880
+PASS HorizontalActive total x13 eq-free [212071, 212093, 255098] tag-only [255098] (13, [212071, 212093, 255098], [255098])
+PASS audit tag-only row HorizontalActive@255098
+PASS DSIRefreshRate total x13 eq-free [213712, 213737, 226161, 226186, 231742, 231767, 236743, 236768, 241667, 241692, 246561, 246586, 255788] tag-only [255788] (13, [213712, 213737, 226161, 226186, 231742, 231767, 236743, 236768, 241667, 241692, 246561, 246586, 255788], [255788])
+PASS audit tag-only row DSIRefreshRate@255788
+PASS hdr1 HorizontalActive pair is XML value 640 (eq-free trap) b'<HorizontalActive>640</HorizontalActive>'
+PASS EOF dist 323584-255788=67796 67796
+PASS after-name dist 323584-255802=67782 67782
+PASS after body6 open#6 255788-249037=6751 6751
+PASS following 3 runs exact (table slots) [(255834, 'DSIDynamicRefreshRates'), (255880, 'DSIBitClockFrequency'), (255926, 'DSILanes')]
+PASS audit quotes following runs
+PASS audit token REFSTAND-CONTEXT-NAMED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token REFSTAND_SHA=MATCH
+PASS audit token REFSTAND_STANDALONE_AT=255788
+PASS audit token REFSTAND_STANDALONE_DRIFT=0
+PASS audit token REFSTAND_TABLE_STRIDE=46
+PASS audit token REFSTAND_TABLE_RUNS=142
+PASS audit token REFSTAND_EOF_DIST=67796
+PASS audit token REFSTAND_AFTER_NAME_DIST=67782
+PASS audit token REFSTAND_DSIBITCLOCK_TOTAL=9
+PASS audit token REFSTAND_DSIBITCLOCK_TAGONLY=255880
+PASS audit token REFSTAND_HORIZONTAL_TOTAL=13
+PASS audit token REFSTAND_HORIZONTAL_TAGONLY=255098
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-refstand1
+RESULT PASS checks=35 failed=0 []

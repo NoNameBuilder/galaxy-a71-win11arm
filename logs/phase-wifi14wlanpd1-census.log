@@ -1,0 +1,43 @@
+vendor/drivers/Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.sys 784600 ec282849a4fced122f8ec006db1871e88d2ce9b9ac763602a65be2efcd358ceb MATCH ec282849a4fced122f8ec006db1871e88d2ce9b9ac763602a65be2efcd358ceb: True
+msm/modem/wlan_pd bytes 1 0x36d58
+WlanPathMapping U 1 0x36cd0
+window 0x36bd0-0x37158 runs=32
+0x36c10-0x36c4c U 'C:\\Windows\\System32\\qcdsp2.MBN'
+0x36c50-0x36c64 U 'Parameters'
+0x36c68-0x36ca0 U 'WaitForVolStartupAppComplete'
+0x36ca8-0x36cbc U 'FirmwareID'
+0x36cc0-0x36cca U 'Local'
+0x36cd0-0x36cee U 'WlanPathMapping'
+0x36cf0-0x36cfc U 'Remote'
+0x36d00-0x36d04 A 'NULL'
+0x36d08-0x36d10 U 'VLMT'
+0x36d18-0x36d32 U 'QMIDeviceName'
+0x36d40-0x36d56 U 'NumChildren'
+0x36d58-0x36d69 A 'msm/modem/wlan_pd'
+0x36d70-0x36dbe A '[HLOS] Failure in SendPDRestartRequestMsg with qmi error: QMI_ERR_DISABLED_V01'
+0x36dc0-0x36e00 A '[HLOS] Failure in SendPDRestartRequestMsg with qmi error: (0x%X)'
+0x36e08-0x36e15 A 'WLAN_PD_CRASH'
+0x36e18-0x36e4c U 'pd_dump_wlan_process.*.elf'
+0x36e50-0x36eb0 U '\\DriverData\\QUALCOMM\\TFTP\\rfs\\msm\\mpss\\ramdumps\\'
+0x36eb8-0x36eec U 'pd_dump_wlan_process.count'
+0x36ef0-0x36efe A 'Audio_PD_CRASH'
+0x36f00-0x36f24 U 'pd_dump*audio*.elf'
+0x36f28-0x36f88 U '\\DriverData\\QUALCOMM\\TFTP\\rfs\\msm\\adsp\\ramdumps\\'
+0x36f90-0x36fc6 U 'pd_dump_audio_process.count'
+0x36fc8-0x36fd8 A 'Charger_PD_CRASH'
+0x36fe0-0x37008 U 'pd_dump*charger*.elf'
+0x37010-0x3704a U 'pd_dump_charger_process.count'
+0x37050-0x3705f A 'Sensor_PD_CRASH'
+0x3705e-0x37086 U 'Hpd_dump*sensor*.elf'
+0x37088-0x370c0 U 'pd_dump_sensor_process.count'
+0x370c8-0x370d0 U 'QCPD'
+0x370d8-0x370e0 U '8998'
+0x370e8-0x3713c U 'pd_dump_M8998AAAAAAAAQ1234_AUDIO.pbn.count'
+0x37140-0x37158 U '\\DosDevices\\'
+.mbn 1
+.img 0
+.elf 4
+.so 0
+%s 0
+%d 0
+%X 1

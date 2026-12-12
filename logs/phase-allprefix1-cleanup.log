@@ -1,0 +1,6 @@
+SCRATCH ABSENT tmp/phase-allprefix1 verified
+7696 ALLPREFIX1-AUDIT.md
+8455 scripts/test-allprefix1.py
+3800 logs/phase-allprefix1-harness.log
+3800 logs/phase-allprefix1-harness-postclean.log
+3954 logs/phase-allprefix1-seed.log

@@ -1,0 +1,19 @@
+PASS binary size+sha MATCH size=323584 sha=d4c6d9b0..c1dde6
+PASS top words @0x2a6b0 [9312, 0, 9432, 0, 4096, 2160, 3840, 2160, 2560, 1440, 1920, 1280, 1920, 1080, 1280, 720]
+PASS break offset (2 consec outside 240..5000 from 0x2a6c0) 0x2a6f0
+PASS break words
+PASS pair list/count (actuals) [(4096, 2160), (3840, 2160), (2560, 1440), (1920, 1280), (1920, 1080), (1280, 720)]
+PASS no (1080,2400) pair
+PASS no (4096,1080) pair
+PASS strings adjacency +-64B start/end union [(173726, b'cc,#'), (173808, b'DisplayDxe: Failed to Close event UI_Active'), (173853, b'DisplayDxe: Failed ')]
+PASS derived verdict PAIRTABLE-EXTRACTED
+PASS audit BIN_SIZE/BIN_SHA
+PASS audit TABLE_START/TABLE_END/BREAK_OFF
+PASS audit BREAK_WORDS
+PASS audit PAIR_COUNT/PAIRS
+PASS audit HAS_1080X2400/HAS_4096X1080
+PASS audit TOP_WORDS
+PASS audit STR_ADJ_COUNT
+PASS audit VERDICT PAIRTABLE-EXTRACTED
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-pairtable1
+RESULT PASS checks=18 failed=0 []

@@ -1,0 +1,47 @@
+SEED flipped TEXT1080-PERBODY-NAMED in /home/signalss/galaxy-a71-win11arm/tmp/phase-text1080/seed/TEXT1080_1-AUDIT.md
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS whole counts 12/16/0 MATCH GOPMODE1 [12, 16, 0]
+PASS opens/xmls/closes exact [213822, 228737, 234218, 239219, 244143, 249037] / [211892, 224460, 230033, 235034, 239958, 244854]
+PASS slice lens EOF-last [14915, 5481, 5001, 4924, 4894, 74547]
+PASS per-slice counts 1080/2400/4096 [[2, 0, 0], [2, 4, 0], [2, 4, 0], [2, 4, 0], [2, 4, 0], [0, 0, 0]]
+PASS slice6 cap2048 counts 0,0,0
+PASS slice3 (A71 open) counts 2,4,0 [2, 4, 0]
+PASS per-slice 1080 offsets [[224582, 224681], [230157, 230256], [235158, 235257], [240082, 240181], [244978, 245077], []]
+PASS per-slice 2400 offsets [[], [230162, 230711, 232233, 232278], [235163, 235712, 237234, 237279], [240087, 240636, 242158, 242203], [244983, 245532, 247052, 247097], []]
+PASS per-slice 4096 offsets all empty
+PASS pre-open1 counts 2,0,0 + 1080 offsets [2, 0, 0]
+PASS slice sums 10,16,0 + pre = whole 12,16,0 [10, 16, 0]
+PASS PanelName offsets/values [(211934, 'VirtioDSI'), (224498, 'AMS622MR01'), (230071, 'AMB667UM06'), (235072, 'AMS667UK01'), (239996, 'AMS646UJ01'), (244892, 'AMS670TA01')]
+PASS own-header counts [[0, 0, 0], [2, 0, 0], [2, 4, 0], [2, 4, 0], [2, 4, 0], [2, 4, 0]]
+PASS inner bodies zero all tokens
+PASS slice hits owned by next header
+PASS slice3 1080 contexts exact (2 runs) [' Single DSI Command Mode Panel (1080x2400 24bpp)</PanelDescription><', 'zontalActive units="Dot Clocks">1080</HorizontalActive> <HorizontalF']
+PASS slice3 first hit plain PanelDescription / second HorizontalActive
+PASS slice3 ctxs quoted in audit
+PASS A71 own hdr first ctx in slice2 (shifted ownership)  Single DSI Command Mode Panel (1080x2400 24bpp)</PanelDescription><
+FAIL audit token TEXT1080-PERBODY-NAMED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token BIN_1080=12
+PASS audit token BIN_2400=16
+PASS audit token BIN_4096_TEXT=0
+PASS audit token TEXT1080_OPENS=213822,228737,234218,239219,244143,249037
+PASS audit token TEXT1080_SLICE_1080=2,2,2,2,2,0
+PASS audit token TEXT1080_SLICE_2400=0,4,4,4,4,0
+PASS audit token TEXT1080_SLICE_4096=0,0,0,0,0,0
+PASS audit token TEXT1080_PREOPEN=2,0,0
+PASS audit token TEXT1080_SLICE_SUM=10,16,0
+PASS audit token TEXT1080_SLICE6_EOF_LEN=74547
+PASS audit token TEXT1080_SLICE6_CAP=2048
+PASS audit token TEXT1080_SLICE6_CAP_COUNTS=0,0,0
+PASS audit token TEXT1080_SLICE3_1080_AT=235158,235257
+PASS audit token TEXT1080_SLICE3_2400_AT=235163,235712,237234,237279
+PASS audit token TEXT1080_A71_OWN_HDR_1080_AT=230157,230256
+PASS audit token TEXT1080_A71_OWN_HDR_2400_AT=230162,230711,232233,232278
+PASS audit token TEXT1080_OWN_HDR_1080=0,2,2,2,2,2
+PASS audit token TEXT1080_OWN_HDR_2400=0,0,4,4,4,4
+PASS audit token TEXT1080_OWN_HDR_4096=0,0,0,0,0,0
+PASS audit token 235158
+PASS audit token 235257
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-text1080
+RESULT FAIL checks=45 failed=1 ['audit token TEXT1080-PERBODY-NAMED']

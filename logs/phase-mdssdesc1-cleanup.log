@@ -1,0 +1,5 @@
+tmp/phase-mdssdesc1/ deleted entirely after seed run
+verified absent: ls tmp/phase-mdssdesc1 -> No such file or directory
+post-cleanup harness PASS rc0: logs/phase-mdssdesc1-harness-postcleanup.log
+HASH spot identical harness vs postcleanup (uefi/hakios .c/.inf sha pin match)
+deliverables: MDSSDESC1-AUDIT.md scripts/test-mdssdesc1.py logs/phase-mdssdesc1-*.log

@@ -1,0 +1,25 @@
+STOP_TOKEN_0 sha256=3b5633034a6047a66d134be7e206639a222da80354d8686ac801e76d5e2c1a0e len=35 IN_FD=False IN_IMG_RAW=False
+STOP_TOKEN_1 sha256=e027590164186b8ecc9465c7a4743860415f03fd6ab649cfb3df2bf116293500 len=29 IN_FD=False IN_IMG_RAW=False
+STOP_TOKEN_2 sha256=4bee1d2d0d142bc01f1a863cdced30dd375c815721db7c4388ec740c8b863771 len=30 IN_FD=False IN_IMG_RAW=False
+phase-fd18build1-acpi.log stop_hits 0
+phase-fd18build1-aml.log stop_hits 0
+phase-fd18build1-board.log stop_hits 0
+phase-fd18build1-build.log stop_hits 0
+phase-fd18build1-checker-baseline.log stop_hits 0
+phase-fd18build1-checker.log stop_hits 0
+phase-fd18build1-clone.log stop_hits 0
+phase-fd18build1-clonefix.log stop_hits 0
+phase-fd18build1-copyback.log stop_hits 0
+phase-fd18build1-d2fix.log stop_hits 0
+phase-fd18build1-dwc3.log stop_hits 0
+phase-fd18build1-extract-copy.log stop_hits 0
+phase-fd18build1-extract.log stop_hits 0
+phase-fd18build1-gate.log stop_hits 0
+phase-fd18build1-iasl.log stop_hits 0
+phase-fd18build1-mapping.log stop_hits 0
+phase-fd18build1-mapping2.log stop_hits 0
+phase-fd18build1-pack.log stop_hits 0
+phase-fd18build1-preflight.log stop_hits 0
+phase-fd18build1-stock.log stop_hits 0
+phase-fd18build1-verify.log stop_hits 0
+STOP_SCAN_CLEAN= True

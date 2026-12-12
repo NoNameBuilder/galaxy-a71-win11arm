@@ -1,0 +1,38 @@
+PASS  pin Silicon/Qualcomm/QcomPkg/Library/RfsProtectionLib/RfsProtection.c sha+len+lines  6ee7e63a049a len=4684
+PASS  pin Silicon/Qualcomm/QcomPkg/Library/PlatformBootManagerLib/PlatformBootManager.c sha+len+lines  d3a035e55c89 len=2731
+PASS  pin Silicon/Qualcomm/QcomPkg/Include/Library/RfsProtectionLib.h sha+len+lines  badf9ece8bf9 len=136
+PASS  pin Silicon/Qualcomm/QcomPkg/Include/Protocol/scm_sip_interface.h sha+len+lines  b44e28ccce1d len=190764
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/KernelErrataPatcherLib.c sha+len+lines  d493a1a32877 len=5243
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/MemoryAttribute.c sha+len+lines  cef98e82440d len=1445
+PASS  RfsProtection.c span 37-106 EFI_STATUS/name/close  37..106
+PASS  RfsProtection.c:47-49 DestinationVmList NULL -> EFI_NOT_READY (no DEBUG)
+PASS  RfsProtection.c:52 Assign=(hyp_memprot_assign_t*)ParameterArray :55 SourceVm=AC_VM_HLOS
+PASS  RfsProtection.c:58-62 alloc Data, fail DEBUG+OUT_OF_RESOURCES+goto exit
+PASS  RfsProtection.c:66-67 region base/size MpssEfsRegion.Address/Length
+PASS  RfsProtection.c:70-88 Assign IPA/source/dest lists + CopyMem x3
+PASS  RfsProtection.c:91 syscall exact (ScmSipSysCall HYP_MEM_PROTECT_ASSIGN param-id ParameterArray Results)
+PASS  RfsProtection.c:92-93 failure guard+DEBUG Modify-RFS exact
+PASS  RfsProtection.c:96-105 success/fallthrough exit: FreePool DestinationVmList/Data return Status (no success DEBUG)
+PASS  RfsProtection.c:124-126 Prepare context LocateMemoryRegionByName MPSS EFS/MPSS_EFS
+PASS  scm_sip_interface.h:2796-2799 smc_id 0x02000C16 param_id 0x00001117
+PASS  scm_sip_interface.h:2810-2811 HYP_MEM_PROTECT_ASSIGN TZ_SYSCALL_CREATE_SMC_ID(TZ_OWNER_SIP,TZ_SVC_MEMORY_PROTECTION,0x16)
+PASS  scm_sip_interface.h:2813 HYP_MEM_PROTECT_ASSIGN_PARAM_ID
+PASS  PBM:117-126 DeviceBootManagerBdsEntry unconditional ProtectRfsSharedArea(); RegisterEBSCallback()
+PASS  PBM: no if-guard on lines 120-122, ProtectRfsSharedArea count==1 in PBM.c
+PASS  RfsProtectionLib.h:5 decl ProtectRfsSharedArea ();
+PASS  scoped QcomPkg ProtectRfsSharedArea hits==3 (decl/def/sole-call) files=80  hits=['Silicon/Qualcomm/QcomPkg/Include/Library/RfsProtectionLib.h:5', 'Silicon/Qualcomm/QcomPkg/Library/PlatformBootManagerLib/PlatformBootManager.c:122', 'Silicon/Qualcomm/QcomPkg/Library/RfsProtectionLib/RfsProtection.c:38']
+PASS  PBM-dir scoped KEP x0 (files=2)  hits=[]
+PASS  PBM-dir scoped Unprotect x0 (files=2)  hits=[]
+PASS  PBM-dir scoped Reprotect x0 (files=2)  hits=[]
+PASS  PBM-dir scoped Winload x0 (files=2)  hits=[]
+PASS  QcomPkg scoped [KEP] x0 (files=80) BINARY-ONLY in vicinity  hits=[]
+PASS  QcomPkg scoped KEP x0 (files=80)  hits=[]
+PASS  KEP source KernelErrataPatcherLib.c:62 KepAllocatePagesHook :112 KepExitBootServicesHook
+PASS  KEP :89 range DEBUG :91-94 Unprotect/SetWinloadProtection(FALSE)+DEBUG
+PASS  KEP :101-104 Reprotect/SetWinloadProtection(TRUE)+DEBUG :99 ApplyPlatformErrataPatches
+PASS  KEP :138-151 second handler Unprotect/PatchWinloadTransferToKernel/Reprotect
+PASS  KEP file counts [KEP]x5 UnprotectWinloadx4 ReprotectWinloadx4 FALSE x2 TRUE x2
+PASS  MemoryAttribute.c:28 SetWinloadProtection(Enable) :44-45 Set/ClearMemoryAttributes EFI_MEMORY_RO
+PASS  audit tokens present
+RESULT PASS
+harness-postclean rc=0

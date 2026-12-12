@@ -1,0 +1,79 @@
+PASS  fd18 img sha pinned size 1564672  981321046441
+PASS  fd18 gzip EOF + unused DTB 388050 ks=1559353  ks=1559353
+PASS  fd18 embedded FD sha pinned size 3145728  e272a56637199fcd
+PASS  fd18 count=89 arr=0xc070 tbl pinned  count=89 arr=0xc070 tbl=b3c605269ad0fc2710bd5d1d5bfab9cfd66edf80153362e3450997922f31d460
+PASS  fd18 pads zero
+PASS  fd18 img read-only hash stable
+PASS  fd17 img sha pinned size 1564672  f155fde385ac
+PASS  fd17 gzip EOF + unused DTB 388050 ks=1559184  ks=1559184
+PASS  fd17 embedded FD sha pinned size 3145728  1521ec9d51ec47df
+PASS  fd17 count=89 arr=0xc070 tbl pinned  count=89 arr=0xc070 tbl=71271130f2f56ee962eda908b85a7e7ec4c9ffcf9ea7e44e0229181da945e7eb
+PASS  fd17 pads zero
+PASS  fd17 img read-only hash stable
+PASS  fd18 DXE Heap idx28 off0xc850 0x9a917000+0x12e9000 fields
+PASS  fd17 DXE Heap idx28 off0xc850 0x9a917000+0x12e9000 fields
+PASS  heap identical fd18==fd17
+FD18 FREQ distinct=89 total=89 Kernel=1 Kernel2=1 Kernel3=1 Kernel4=1 Kernel5=1 Payload=1 Payload2=1
+FD17 FREQ distinct=84 Kernel=5 Payload=2 (D3FD17CHECK1 pins)
+PASS  fd18 duplicates gone distinct=89 no name >1
+PASS  fd18 D3 names x1 each bare+2..5/Payload2  {'DRAM Above Kernel': 1, 'DRAM Above Kernel 2': 1, 'DRAM Above Kernel 3': 1, 'DRAM Above Kernel 4': 1, 'DRAM Above Kernel 5': 1, 'DRAM Above Payload': 1, 'DRAM Above Payload 2': 1}
+PASS  fd17 D3 duplicates present Kernel x5 Payload x2 distinct=84
+RENAMED idx=5 base=0xa4c00000 len=0xb500000 fd17='DRAM Above Kernel' fd18='DRAM Above Kernel 2'
+PASS  renamed idx5 'DRAM Above Kernel 2' same addr/len/fields
+RENAMED idx=8 base=0xb0400000 len=0x9c00000 fd17='DRAM Above Kernel' fd18='DRAM Above Kernel 3'
+PASS  renamed idx8 'DRAM Above Kernel 3' same addr/len/fields
+RENAMED idx=10 base=0xc0000000 len=0x2000000 fd17='DRAM Above Kernel' fd18='DRAM Above Kernel 4'
+PASS  renamed idx10 'DRAM Above Kernel 4' same addr/len/fields
+RENAMED idx=12 base=0xe7800000 len=0x8800000 fd17='DRAM Above Kernel' fd18='DRAM Above Kernel 5'
+PASS  renamed idx12 'DRAM Above Kernel 5' same addr/len/fields
+RENAMED idx=16 base=0x105900000 len=0xf7200000 fd17='DRAM Above Payload' fd18='DRAM Above Payload 2'
+PASS  renamed idx16 'DRAM Above Payload 2' same addr/len/fields
+QTIMER fd18 idx84 off=0xd810 0x17c00000+0x100000 fd17 0x17c00000+0x110000
+PASS  QTIMER changed-range idx84 0x17c00000 len 0x110000->0x100000 same fields
+DIFF common=83 only_fd18=6 only_fd17=6
+ONLY-FD18 'DRAM Above Kernel 2' 0xa4c00000+0xb500000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ONLY-FD18 'DRAM Above Kernel 3' 0xb0400000+0x9c00000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ONLY-FD18 'DRAM Above Kernel 4' 0xc0000000+0x2000000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ONLY-FD18 'DRAM Above Kernel 5' 0xe7800000+0x8800000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ONLY-FD18 'DRAM Above Payload 2' 0x105900000+0xf7200000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ONLY-FD18 'QTIMER' 0x17c00000+0x100000 hob=2 res=1 attr=0x400 mem=11 arm=6
+ONLY-FD17 'DRAM Above Kernel' 0xa4c00000+0xb500000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ONLY-FD17 'DRAM Above Kernel' 0xb0400000+0x9c00000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ONLY-FD17 'DRAM Above Kernel' 0xc0000000+0x2000000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ONLY-FD17 'DRAM Above Kernel' 0xe7800000+0x8800000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ONLY-FD17 'DRAM Above Payload' 0x105900000+0xf7200000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ONLY-FD17 'QTIMER' 0x17c00000+0x110000 hob=2 res=1 attr=0x400 mem=11 arm=6
+PASS  diff common=83 only_fd18=6 only_fd17=6
+PASS  changed-range=1 renamed=5  changed=['QTIMER'] renamed_idx=[5, 8, 10, 12, 16]
+PASS  positional diff idx [5,8,10,12,16,84] other 83 raw identical in order  diff_idx=[5, 8, 10, 12, 16, 84]
+OVERLAPS fd18 count=4 fd17 count=4 sizes_fd18=[(('APSS_WDT_TMR1', 'QTIMER'), '0xf0000'), (('DISP_CC', 'MDSS'), '0x34000'), (('GPU_CC', 'GPU_CPR'), '0x6000'), (('IMEM Base', 'IMEM Cookie Base'), '0x1000')]
+PASS  overlaps=4 both, fd18 size set exact (QTIMER 0xf0000)
+PASS  FD18BUILD1 G5 FAIL verbatim pin present
+PASS  audit token FD18DESC-DIFF-NAMED
+PASS  audit token 981321046441cc57396c9d7c8743e624c9aba139efef
+PASS  audit token e272a56637199fcdaab01320cd7f1da1f3d298661721
+PASS  audit token b3c605269ad0fc2710bd5d1d5bfab9cfd66edf801533
+PASS  audit token f155fde385ac2758ebed2dca18b40861b4107ceaea8d
+PASS  audit token 1521ec9d51ec47df04c37faa09582e7478dbd7f1dd2d
+PASS  audit token 71271130f2f56ee962eda908b85a7e7ec4c9ffcf9ea7
+PASS  audit token count=89
+PASS  audit token common=83
+PASS  audit token only_fd18=6
+PASS  audit token only_fd17=6
+PASS  audit token changed-range=1
+PASS  audit token renamed=5
+PASS  audit token distinct=89
+PASS  audit token 0x9a917000
+PASS  audit token 0x12e9000
+PASS  audit token idx28
+PASS  audit token 0xc850
+PASS  audit token overlaps=4
+PASS  audit token 16/0/255
+PASS  audit token 0x100000
+PASS  audit token 0x110000
+PASS  audit token 0xf0000
+PASS  audit token DRAM Above Kernel 2
+PASS  audit token DRAM Above Payload 2
+PASS  audit token 1564672
+PASS  audit token 3145728
+RESULT PASS

@@ -1,0 +1,44 @@
+PASS audit token 'VERDICT=RECFS-RAMDISK-NAMED'
+PASS audit token 'RECFS_IMG_SIZE=67108864'
+PASS audit token 'RECFS_IMG_SHA256_FULL=7aa499d0e54c297f4c1ac1db91a0c86cadc428f2b6c8722ed55d15cb01c468a9'
+PASS audit token 'RECFS_SHA_VS_LOGFS2=MATCH'
+PASS audit token 'RECFS_HDR_VERSION=2 RECFS_HDR_SIZE=1660 RECFS_PAGE_SIZE=4096'
+PASS audit token 'RECFS_KERNEL_SIZE=15187860 RECFS_RAMDISK_SIZE=15535626 RECFS_SECOND_SIZE=0'
+PASS audit token 'RECFS_RAMDISK_OFF=15192064 RECFS_RAMDISK_END_EXCL=30727690 RECFS_RAMDISK_MAGIC_HEX16=1f8b0800000000000003c4bd7b97ddb6'
+PASS audit token 'RECFS_RAMDISK_DECOMPRESSED=35787264 RECFS_CPIO_ENTRIES_INCL_TRAILER=650 RECFS_CPIO_FILES=649'
+PASS audit token 'RECFS_TOP_COUNTS=(root)=53,linkerconfig=1,odm=10,odm_dlkm=1,res=109,system=474,vendor_dlkm=1'
+PASS audit token 'RECFS_MARK_TWRP=N RECFS_MARK_FSTAB_STAR=N RECFS_MARK_FSTAB_ANY=Y'
+PASS audit token 'RECFS_MARK_INIT_RC=Y RECFS_MARK_UEVENTD=Y RECFS_MARK_SBIN_ADBD=N RECFS_ADBD_ANY=Y'
+PASS audit token 'RECFS_FSTAB=system/etc/recovery.fstab RECFS_FSTAB_LINES=38 RECFS_FSTAB_LOGFS=NO-LOGFS-LINE'
+PASS audit token 'RECFS_STRINGS8_WHOLEIMG_TOTAL=48941 RECFS_STRINGS8_TWRP=0 RECFS_STRINGS8_A71=41'
+PASS audit token 'RECFS_TWRP_NAMES=0 RECFS_TWRP_LITERAL4_RAMDISK=2'
+PASS audit token 'TWRP_INSTALLED=UNKNOWN RECOVERY_KEYS=UNKNOWN-KEYS FBE_EVIDENCE=ABSENT'
+PASS img size=67108864 == 67108864 (LOGFS2)
+PASS img sha256_full == LOGFS2 token
+PASS img sha256_1mib == LOGFS2 token
+PASS boot magic ANDROID!
+PASS header k=15187860 r=15535626 s=0 page=4096 ver=2
+PASS addrs k=0x8000 r=0x1000000
+PASS v2 hdr_size=1660 dtbo=2347008@30728192 dtb=336278
+PASS offsets kernel=4096 ramdisk=15192064 end_excl=30727690
+PASS ramdisk magic16=1f8b0800000000000003c4bd7b97ddb6 gzip
+PASS wholeimg strings8 total=48941 twrp=0 a71=41
+PASS wholeimg raw lower twrp bytes=0
+PASS gzip out=35787264 eof=True cpio=b'070701'
+PASS cpio entries incl trailer=650 == 650
+PASS cpio files excl trailer=649 == 649
+PASS top counts {'(root)': 53, 'linkerconfig': 1, 'odm': 10, 'odm_dlkm': 1, 'res': 109, 'system': 474, 'vendor_dlkm': 1}
+PASS first300 top {'(root)': 42, 'linkerconfig': 1, 'odm': 10, 'odm_dlkm': 1, 'res': 109, 'system': 137}
+PASS marker twrp* names=0 (N)
+PASS marker fstab* glob=0 any=['system/etc/recovery.fstab']
+PASS marker init*.rc=['init.recovery.qcom.rc', 'system/etc/init/hw/init.rc'] (Y)
+PASS marker ueventd*=['system/bin/ueventd', 'system/etc/ueventd.rc'] (Y)
+PASS marker sbin/adbd exact=N, adbd_any=system/bin/adbd (Y)
+PASS marker indices in cpio order: init.rc=16 adbd=166 fstab=456
+PASS fstab 3745B/38 lines logfs=0 byname-logfs=0 byname=13
+PASS all-ramdisk-files logfs content files=0
+PASS twrp names=0 decompressed raw TWRP literals=2 files=['system/bin/linker64', 'system/lib64/libc.so']
+PASS decompressed strings8 twrp=0 (literals are 4-char, below >=8 method)
+PASS fstab LineageOS header present
+PASS no seed leftover
+RESULT PASS

@@ -1,0 +1,10 @@
+scratch absent: tmp/phase-rowff1 ABSENT
+-rw-r--r-- 1 signalss signalss   40 Dec 12 18:51 logs/phase-rowff1-cleanup.log
+-rw-r--r-- 1 signalss signalss 1950 Dec 12 18:51 logs/phase-rowff1-harness.log
+-rw-r--r-- 1 signalss signalss 1950 Dec 12 18:51 logs/phase-rowff1-harness-postclean.log
+-rw-r--r-- 1 signalss signalss 2086 Dec 12 18:51 logs/phase-rowff1-seed.log
+-rw-r--r-- 1 signalss signalss 5386 Dec 12 18:50 ROWFF1-AUDIT.md
+-rw-r--r-- 1 signalss signalss 6008 Dec 12 18:50 scripts/test-rowff1.py
+seed_rc=1
+postclean_rc=0
+scratch absent verified

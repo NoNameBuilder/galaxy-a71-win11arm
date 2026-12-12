@@ -1,0 +1,99 @@
+2875504 02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c
+b'LoadAndReset' ['0x2ad1e9', '0x2ad219', '0x2ad270', '0x2ad2b8', '0x2adef4', '0x2adf2c'] U 0
+b'SecureUcodeLoad' ['0x2a3ec8'] U 0
+b'PIL_TZ_LOAD' ['0x2ad4a6', '0x2ad574', '0x2ad5ac'] U 0
+b'IOCTL_PIL_TZ_LOAD_IMAGE' ['0x2ad4a0', '0x2ad56e', '0x2ad5a6'] U 0
+b'LoadImage' [] U 0
+b'AuthenticateImage' [] U 0
+b'VerifyImage' [] U 0
+FW whole {'.mbn': ['0x2a66b8'], '.img': [], '.elf': [], '.mdt': [], '.bin': [], '7150': [], 'soc': ['0x133db3', '0x133ddb', '0x2b1e43', '0x2b1e6b', '0x2b1f7d', '0x2b1fad'], 'SOC': ['0x13360d', '0x13363d'], 'Soc': [], 'a71': [], 'A71': [], 'sm7150': [], 'SM7150': [], 'qcdxkm7150': [], 'qualcomm': [], 'Qualcomm': ['0x13da41'], 'qcvss': [], 'qcdxkmsuc': []}
+FW ci soc ['0x13360d', '0x13363d', '0x133db3', '0x133ddb', '0x2b1e43', '0x2b1e6b', '0x2b1f7d', '0x2b1fad'] count 8
+
+HIT1 0x2ad1e9 win 0x2ad169..0x2ad269 distSC +0x9321 +37665 runs x6
+ 0x2ad169 A 'ty type'
+ 0x2ad178 A 'VedHfiSessionInit FW Version:%s 0x%.8x'
+ 0x2ad1a0 A 'VedParseSysProperty type unknown'
+ 0x2ad1c8 A 'FATAL:VedPilLoad failed in VedPilLoadAndReset'
+ 0x2ad1f8 A 'FATAL:VedPilLoad failed in VedPilLoadAndReset 0x%.8x 0x%.8x '
+ 0x2ad238 A 'FATAL:IOCTL_PIL_TZ_AUTH_IMAGE_AND_RESET failed in'
+ tokens-in-window: {'PIL': ['0x2ad244'], 'IMAGE': ['0x2ad250'], 'Image': [], 'image': [], 'AUTH': ['0x2ad24b'], 'Auth': [], 'RESET': ['0x2ad25a'], 'Reset': ['0x2ad1f0', '0x2ad220'], 'LOAD': [], 'Load': ['0x2ad1d4', '0x2ad1e9', '0x2ad204', '0x2ad219'], 'VedPil': ['0x2ad1ce', '0x2ad1e3', '0x2ad1fe', '0x2ad213'], 'Venus': [], 'VideoCore': [], 'IOCTL': ['0x2ad23e'], 'TZ': ['0x2ad248'], 'FATAL': ['0x2ad1c8', '0x2ad1f8', '0x2ad238']}
+ fw-in-window: {}
+ fw-ci-soc: []
+ LoadAndReset-in-win: ['0x2ad1e9', '0x2ad219']
+
+HIT2 0x2ad219 win 0x2ad199..0x2ad299 distSC +0x9351 +37713 runs x6
+ 0x2ad199 A 'x%.8x'
+ 0x2ad1a0 A 'VedParseSysProperty type unknown'
+ 0x2ad1c8 A 'FATAL:VedPilLoad failed in VedPilLoadAndReset'
+ 0x2ad1f8 A 'FATAL:VedPilLoad failed in VedPilLoadAndReset 0x%.8x 0x%.8x '
+ 0x2ad238 A 'FATAL:IOCTL_PIL_TZ_AUTH_IMAGE_AND_RESET failed in VedPilLoadAndReset'
+ 0x2ad280 A 'FATAL:IOCTL_PIL_TZ_AUTH_I'
+ tokens-in-window: {'PIL': ['0x2ad244', '0x2ad28c'], 'IMAGE': ['0x2ad250'], 'Image': [], 'image': [], 'AUTH': ['0x2ad24b', '0x2ad293'], 'Auth': [], 'RESET': ['0x2ad25a'], 'Reset': ['0x2ad1f0', '0x2ad220', '0x2ad277'], 'LOAD': [], 'Load': ['0x2ad1d4', '0x2ad1e9', '0x2ad204', '0x2ad219', '0x2ad270'], 'VedPil': ['0x2ad1ce', '0x2ad1e3', '0x2ad1fe', '0x2ad213', '0x2ad26a'], 'Venus': [], 'VideoCore': [], 'IOCTL': ['0x2ad23e', '0x2ad286'], 'TZ': ['0x2ad248', '0x2ad290'], 'FATAL': ['0x2ad1c8', '0x2ad1f8', '0x2ad238', '0x2ad280']}
+ fw-in-window: {}
+ fw-ci-soc: []
+ LoadAndReset-in-win: ['0x2ad1e9', '0x2ad219', '0x2ad270']
+
+HIT3 0x2ad270 win 0x2ad1f0..0x2ad2f0 distSC +0x93a8 +37800 runs x5
+ 0x2ad1f0 A 'Reset'
+ 0x2ad1f8 A 'FATAL:VedPilLoad failed in VedPilLoadAndReset 0x%.8x 0x%.8x '
+ 0x2ad238 A 'FATAL:IOCTL_PIL_TZ_AUTH_IMAGE_AND_RESET failed in VedPilLoadAndReset'
+ 0x2ad280 A 'FATAL:IOCTL_PIL_TZ_AUTH_IMAGE_AND_RESET failed in VedPilLoadAndReset 0x%.8x 0x%.8x '
+ 0x2ad2d8 A 'FATAL:VedHfiInterfaceQue'
+ tokens-in-window: {'PIL': ['0x2ad244', '0x2ad28c'], 'IMAGE': ['0x2ad250', '0x2ad298'], 'Image': [], 'image': [], 'AUTH': ['0x2ad24b', '0x2ad293'], 'Auth': [], 'RESET': ['0x2ad25a', '0x2ad2a2'], 'Reset': ['0x2ad1f0', '0x2ad220', '0x2ad277', '0x2ad2bf'], 'LOAD': [], 'Load': ['0x2ad204', '0x2ad219', '0x2ad270', '0x2ad2b8'], 'VedPil': ['0x2ad1fe', '0x2ad213', '0x2ad26a', '0x2ad2b2'], 'Venus': [], 'VideoCore': [], 'IOCTL': ['0x2ad23e', '0x2ad286'], 'TZ': ['0x2ad248', '0x2ad290'], 'FATAL': ['0x2ad1f8', '0x2ad238', '0x2ad280', '0x2ad2d8']}
+ fw-in-window: {}
+ fw-ci-soc: []
+ LoadAndReset-in-win: ['0x2ad219', '0x2ad270', '0x2ad2b8']
+
+HIT4 0x2ad2b8 win 0x2ad238..0x2ad338 distSC +0x93f0 +37872 runs x4
+ 0x2ad238 A 'FATAL:IOCTL_PIL_TZ_AUTH_IMAGE_AND_RESET failed in VedPilLoadAndReset'
+ 0x2ad280 A 'FATAL:IOCTL_PIL_TZ_AUTH_IMAGE_AND_RESET failed in VedPilLoadAndReset 0x%.8x 0x%.8x '
+ 0x2ad2d8 A 'FATAL:VedHfiInterfaceQueuesInit failed in VedHfiReset'
+ 0x2ad310 A 'FATAL:VedHfiInterfaceQueuesInit failed i'
+ tokens-in-window: {'PIL': ['0x2ad244', '0x2ad28c'], 'IMAGE': ['0x2ad250', '0x2ad298'], 'Image': [], 'image': [], 'AUTH': ['0x2ad24b', '0x2ad293'], 'Auth': [], 'RESET': ['0x2ad25a', '0x2ad2a2'], 'Reset': ['0x2ad277', '0x2ad2bf', '0x2ad308'], 'LOAD': [], 'Load': ['0x2ad270', '0x2ad2b8'], 'VedPil': ['0x2ad26a', '0x2ad2b2'], 'Venus': [], 'VideoCore': [], 'IOCTL': ['0x2ad23e', '0x2ad286'], 'TZ': ['0x2ad248', '0x2ad290'], 'FATAL': ['0x2ad238', '0x2ad280', '0x2ad2d8', '0x2ad310']}
+ fw-in-window: {}
+ fw-ci-soc: []
+ LoadAndReset-in-win: ['0x2ad270', '0x2ad2b8']
+
+HIT5 0x2adef4 win 0x2ade74..0x2adf74 distSC +0xa02c +41004 runs x6
+ 0x2ade74 A 'tVideoCore'
+ 0x2ade80 A 'FATAL:VedTzWarmboot failed in VedInitVideoCore 0x%.8x 0x%.8x '
+ 0x2adec0 A 'VedSmmuSetState NULL pVedTzWarmboot'
+ 0x2adee8 A 'FATAL:VedPilLoadAndReset failed in VedInitVideoCore'
+ 0x2adf20 A 'FATAL:VedPilLoadAndReset failed in VedInitVideoCore 0x%.8x 0x%.8x '
+ 0x2adf68 A 'FATAL:VedTzS'
+ tokens-in-window: {'PIL': [], 'IMAGE': [], 'Image': [], 'image': [], 'AUTH': [], 'Auth': [], 'RESET': [], 'Reset': ['0x2adefb', '0x2adf33'], 'LOAD': [], 'Load': ['0x2adef4', '0x2adf2c'], 'VedPil': ['0x2adeee', '0x2adf26'], 'Venus': [], 'VideoCore': ['0x2ade75', '0x2adea5', '0x2adf12', '0x2adf4a'], 'IOCTL': [], 'TZ': [], 'FATAL': ['0x2ade80', '0x2adee8', '0x2adf20', '0x2adf68']}
+ fw-in-window: {}
+ fw-ci-soc: []
+ LoadAndReset-in-win: ['0x2adef4', '0x2adf2c']
+
+HIT6 0x2adf2c win 0x2adeac..0x2adfac distSC +0xa064 +41060 runs x6
+ 0x2adeac A 're 0x%.8x 0x%.8x '
+ 0x2adec0 A 'VedSmmuSetState NULL pVedTzWarmboot'
+ 0x2adee8 A 'FATAL:VedPilLoadAndReset failed in VedInitVideoCore'
+ 0x2adf20 A 'FATAL:VedPilLoadAndReset failed in VedInitVideoCore 0x%.8x 0x%.8x '
+ 0x2adf68 A 'FATAL:VedTzSetCPAStart failed in VedVcmCreate'
+ 0x2adf98 A 'FATAL:VedTzSetCPASta'
+ tokens-in-window: {'PIL': [], 'IMAGE': [], 'Image': [], 'image': [], 'AUTH': [], 'Auth': [], 'RESET': [], 'Reset': ['0x2adefb', '0x2adf33'], 'LOAD': [], 'Load': ['0x2adef4', '0x2adf2c'], 'VedPil': ['0x2adeee', '0x2adf26'], 'Venus': [], 'VideoCore': ['0x2adf12', '0x2adf4a'], 'IOCTL': [], 'TZ': [], 'FATAL': ['0x2adee8', '0x2adf20', '0x2adf68', '0x2adf98']}
+ fw-in-window: {}
+ fw-ci-soc: []
+ LoadAndReset-in-win: ['0x2adef4', '0x2adf2c']
+
+U1-4 0x2ad169..0x2ad338 x9
+ 0x2ad169 A 'ty type'
+ 0x2ad178 A 'VedHfiSessionInit FW Version:%s 0x%.8x'
+ 0x2ad1a0 A 'VedParseSysProperty type unknown'
+ 0x2ad1c8 A 'FATAL:VedPilLoad failed in VedPilLoadAndReset'
+ 0x2ad1f8 A 'FATAL:VedPilLoad failed in VedPilLoadAndReset 0x%.8x 0x%.8x '
+ 0x2ad238 A 'FATAL:IOCTL_PIL_TZ_AUTH_IMAGE_AND_RESET failed in VedPilLoadAndReset'
+ 0x2ad280 A 'FATAL:IOCTL_PIL_TZ_AUTH_IMAGE_AND_RESET failed in VedPilLoadAndReset 0x%.8x 0x%.8x '
+ 0x2ad2d8 A 'FATAL:VedHfiInterfaceQueuesInit failed in VedHfiReset'
+ 0x2ad310 A 'FATAL:VedHfiInterfaceQueuesInit failed i'
+
+U5-6 0x2ade74..0x2adfac x7
+ 0x2ade74 A 'tVideoCore'
+ 0x2ade80 A 'FATAL:VedTzWarmboot failed in VedInitVideoCore 0x%.8x 0x%.8x '
+ 0x2adec0 A 'VedSmmuSetState NULL pVedTzWarmboot'
+ 0x2adee8 A 'FATAL:VedPilLoadAndReset failed in VedInitVideoCore'
+ 0x2adf20 A 'FATAL:VedPilLoadAndReset failed in VedInitVideoCore 0x%.8x 0x%.8x '
+ 0x2adf68 A 'FATAL:VedTzSetCPAStart failed in VedVcmCreate'
+ 0x2adf98 A 'FATAL:VedTzSetCPASta'

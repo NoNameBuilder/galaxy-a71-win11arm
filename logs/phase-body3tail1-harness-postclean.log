@@ -1,0 +1,48 @@
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS opens exact [213822, 228737, 234218, 239219, 244143, 249037]
+PASS xmls exact [211892, 224460, 230033, 235034, 239958, 244854]
+PASS tail bounds recomputed 235034..239219 len4185 open3=234218 start=235034 end=239219 len=4185
+PASS runs 4 exact meta <=40 4
+PASS audit run 235034 first120 <?xml version="1.0" encoding="utf-8"?><P
+PASS audit run 235034 last120 Pos> <DSITEvSyncInitVal>2400</DSITEvSync
+PASS audit run 237376 first120   00
+PASS audit run 237376 last120   00
+PASS audit run 237381 first120  </DSIControllerMapping>
+PASS audit run 237381 last120  </DSIControllerMapping>
+PASS audit run 237406 first120  <DSITimingCLKZeroOverride units="Bool">
+PASS audit run 237406 last120  units="integer">0x3B</DSITimingCLKPreVa
+PASS element tags 136 distinct66 classes {'panel': 4, 'other': 10, 'timing': 36, 'dsi': 86}
+PASS all tags incl ?xml =137
+PASS groups exact
+PASS substring ci Panel5 DSI92 Timing53 MDP0 Backlight0 Register0 {b'panel': 5, b'dsi': 92, b'timing': 53, b'mdp': 0, b'backlight': 0, b'register': 0}
+PASS byte profile printable4182 zero0 binary3 all-LF print=4182 zero=0 binary=3 lf=[237375, 237380, 237405]
+PASS PanelName AMS667UK01@235083 ('AMS667UK01', 235083)
+PASS HorizontalActive 1080@235257 ('1080', 235257)
+PASS VerticalActive 2400@235712 ('2400', 235712)
+PASS next-body first run 239219 [(239219, '<DSIInitSequence>05 11 00')]
+PASS tail ends </Group>
+PASS audit token BODY3TAIL-CLASSIFIED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token BODY3TAIL_OPEN3=234218
+PASS audit token BODY3TAIL_TAILSTART=235034
+PASS audit token BODY3TAIL_END=239219
+PASS audit token BODY3TAIL_LEN=4185
+PASS audit token BODY3TAIL_RUNS=4
+PASS audit token BODY3TAIL_PRINT=4182
+PASS audit token BODY3TAIL_ZERO=0
+PASS audit token BODY3TAIL_BINARY=3
+PASS audit token BODY3TAIL_ELEMTAGS=136
+PASS audit token BODY3TAIL_DSI=86
+PASS audit token BODY3TAIL_TIMING=36
+PASS audit token BODY3TAIL_PANEL=4
+PASS audit token BODY3TAIL_OTHER=10
+PASS audit token BODY3TAIL_MDP=0
+PASS audit token BODY3TAIL_BACKLIGHT=0
+PASS audit token BODY3TAIL_REGISTER=0
+PASS audit token BODY3TAIL_PANELNAME=AMS667UK01
+PASS audit token BODY3TAIL_NEXTOPEN=239219
+PASS audit token 234218+17+282+18+499=235034
+PASS audit token 239219 `<DSIInitSequence>05 11 00`
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-body3tail1
+RESULT PASS checks=47 failed=0 []

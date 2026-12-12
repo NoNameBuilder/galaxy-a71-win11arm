@@ -1,0 +1,33 @@
+ok   checker sha256
+ok   checker size 63925
+ok   checker lines 1368
+ok   counts line56
+ok   emit lines59-61
+ok   default_dts exists-filter 716-720
+ok   SUMMARY line1355
+ok   rc rule 1356-1358
+ok   linux-mainline absent
+ok   linux-android overlay present
+ok   FD18BUILD1 patched actual
+ok   FD18BUILD1 baseline actual
+ok   FD18BUILD1 patched dsl sha
+ok   FD18BUILD1 +8 delta note
+ok   FD18SPEC1 G5 derivation
+ok   GMUOVERLAP1 baseline+v2
+ok   MERGED9 74/0/38 origin
+ok   gpu-v2 patch +8 lines (7 mem + 1 irq)
+ok   FD18 logs SUMMARYs
+ok   patched-baseline: addr-unmatched +7
+ok   patched-baseline: irq-unmatched +1
+ok   old->new baseline pass -58
+ok   old->new baseline warn +209
+ok   old gpu-v2 delta +3/+4
+ok   INFO collapse reg_bases
+ok   audit token [seed] CHECKDRIFT-EXPLAINED
+ok   audit token [seed] 0212bd017288f29bfb947fe08f47247b1e9f41cb
+FAIL audit token [seed] SUMMARY pass=16 fail=0 warn=255
+ok   audit token [seed] SUMMARY pass=16 fail=0 warn=247
+ok   audit token [seed] 92f0bd22941d82b1e6e20f59ace960b432609541
+ok   audit token [seed] reg_bases=245 spi=193
+ok   audit token [seed] +7 `addr-unmatched`
+RESULT FAIL (seed, 1 fails)

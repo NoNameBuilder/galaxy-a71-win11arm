@@ -1,0 +1,6 @@
+dwc3 cp rc=0 
+a71/QcomPkg/Drivers/XhciDxe/XhciDxe.inf vendor_size=503 sha=bc720084a34742bb500f800a4ce2e1adeadaad8e73fdddcca0729062e75f5a81 uefi_match=True
+a71/QcomPkg/Drivers/XhciDxe/XhciDxe.efi vendor_size=98304 sha=63cc92a03b6274ea7f0afa21b5eb7c16d7d252fa4cf15fff8c59b613c95b2b95 uefi_match=True
+a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.inf vendor_size=620 sha=5e3adf2c31ebb45cce696eaa3cc53e73d778b17ce6a8ff8173e5c51fc271593a uefi_match=True
+a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.efi vendor_size=40960 sha=2b6b7290b9ddadd6c8c7e62a4e238ec445e37d992d31ca3a6f8743aaf8918ba6 uefi_match=True
+a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.depex vendor_size=234 sha=6e3f02198c4fa8c831cff254f5913e1cb682ffa122066be8813f9937cd9b64d2 uefi_match=True

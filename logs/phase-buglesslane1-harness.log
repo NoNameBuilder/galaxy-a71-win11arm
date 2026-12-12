@@ -1,0 +1,54 @@
+OK patch a71pkg-memmap-reserved2.patch size=3579 sha MATCH
+OK patch memmap-heap-fix.patch size=1282 sha MATCH
+OK patch sec-heap-lookup-fix.patch size=1777 sha MATCH
+OK patch silicbug1-d2-framebuffer-zero.patch size=1847 sha MATCH
+OK patch silicbug1-d3-dram-unique.patch size=4033 sha MATCH
+OK patch silicbug1-d4-qtimer-skipdebug.patch size=3035 sha MATCH
+OK patch silicbug1-d5-sec-deadloop.patch size=1978 sha MATCH
+OK patch merged10-gpu0-crs-v2.patch size=1732 sha MATCH
+OK reserved2 header
+OK D1 header
+OK D2 header
+OK D3 2 hunks
+OK D4 header
+OK D5 CpuDeadLoop x5 in patch
+OK gpu-v2 header
+OK hakios memmap sha == uefi pristine
+OK reserved2 preimage PRESENT pristine
+OK heap-fix preimage ABSENT pristine (post-fwregions)
+OK D1 preimage PRESENT
+OK D2 preimage PRESENT
+OK D3 preimage ABSENT pristine (post-reserved2)
+OK D4 preimage PRESENT both files
+OK D5 context PRESENT (pure additions)
+OK gpu-v2 context PRESENT (pure additions)
+OK FD17HAKIOS1 reserved2+heap-fix rows present
+OK FD17HAKIOS1 absent sec-heap-lookup-fix
+OK FD17HAKIOS1 absent silicbug1-d2
+OK FD17HAKIOS1 absent silicbug1-d3
+OK FD17HAKIOS1 absent silicbug1-d4
+OK FD17HAKIOS1 absent silicbug1-d5
+OK FD17HAKIOS1 absent merged10-gpu0-crs-v2
+OK FD17 img size/sha MATCH
+OK FD18 img size/sha MATCH
+OK desc count 89/89 arr 0xc070
+OK embedded FD shas MATCH
+OK table shas MATCH
+OK distinct 84 -> 89
+OK common=83 only_fd18=6 only_fd17=6
+OK positional diff idx [5,8,10,12,16,84]
+OK DXE Heap idx28 identical both
+OK QTIMER len 0x110000 -> 0x100000
+OK overlaps=4 both
+OK checker default_dts at line 716
+OK checker default_dts candidates+exists-filter lines 718-720
+OK linux-mainline tree absent
+OK checker sha MATCH CHECKDRIFT1
+OK flash entry17 line95
+OK flash entry18 line96
+OK flash script sha MATCH FD18BUILD1 G12
+OK FD18BIN1 token '45 changed, 52 identical' (AUDIT-ONLY basis)
+OK FD18BIN1 token '97 FFS' (AUDIT-ONLY basis)
+OK FD18BIN1 token 'DisplayDxe' (AUDIT-ONLY basis)
+OK audit tokens present
+RESULT PASS

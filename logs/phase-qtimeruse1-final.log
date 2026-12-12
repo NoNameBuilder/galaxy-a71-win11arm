@@ -1,0 +1,37 @@
+HASH  a71 MemoryMapLib.c 3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99
+HASH  PlatformSec.c 43525fec015bab2d3f1f29b63f76a2bafbd8841905a34641c2c04c3170523139
+HASH  mpss.c 3ebd9823ab1275f06c022fb9b8bf24dda23e9b8a56c4f411c27ea12325d88a66
+PASS  def sha pristine (live tree, pre-D4)  3f4872e58797ac92
+PASS  def :104 QTIMER 0x17C00000+0x00110000  {"QTIMER", 0x17C00000, 0x00110000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE},
+PASS  def :105 APSS_WDT_TMR1 0x17C10000+0x1000  {"APSS_WDT_TMR1", 0x17C10000, 0x00001000, AddDev, MMAP_IO, U
+PASS  def QTIMER count==1 in a71 file
+PASS  def :103 prev APSS_GIC500_GICR 0x17A60000
+PASS  patch :1 D4 QTIMER header
+PASS  patch :4 len 0x00110000->0x00100000 + (= 0x17C10000-0x17C00000
+PASS  patch -line QTIMER 0x00110000
+PASS  patch +line QTIMER 0x00100000
+PASS  SILICBUG3 :104/:105 arithmetic token
+PASS  FD18DESC idx84 QTIMER 0x17c00000+0x100000 row
+PASS  FD18DESC overlap APSS_WDT_TMR1 at 0x17c10000 + 0xf0000
+GAPCHECK idx83/idx85 rows in FD18DESC1: False/False (absent expected)
+PASS  arith WDTstart-QTIMERbase == 0x10000  0x10000
+PASS  arith claimed 0x100000 != 0x17C10000-0x17C00000 (gap)
+PASS  arith FD18 QTIMER end == 0x17d00000
+PASS  arith FD18 excess over WDT start == 0xf0000
+PASS  arith FD17 excess over WDT start == 0x100000
+PASS  arith WDT end 0x17c11000 != old QTIMER end 0x17d10000 (gap)
+PASS  consumer PlatformSec.c:20 LocateMemoryRegionByName QTIMER  Status = LocateMemoryRegionByName ("QTIMER", &QTimerRegion);
+PASS  consumer PlatformSec.c:26 MmioWrite32 QTimerRegion.Address+offsets  MmioWrite32 (QTimerRegion.Address + APSS_WDT_OFFSET + APSS_WDT_ENABLE_OFFSET, 0x0);
+PASS  consumer PlatformRegisters.h APSS_WDT_OFFSET 0x10000 / ENABLE 0x8
+PASS  consumer hakios mpss.c:670 apcs 0x17c00000+0x1000  static struct block apcs = { "apcs", 0x17c00000, 0x1000 };
+PASS  consumer hakios mpss.c:680 wr(apcs.base + 0xc  wr(apcs.base + 0xc, 1u << (signal == IPCC_GLINK ? 12 : 14));
+WALK hakios files=928 hitfiles=1 QTIMERocc=1
+  hit /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+PASS  walk hakios QTIMER files=1 occ=1 (vendored a71 copy)  /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+WALK uefi files=11800 hitfiles=33 QTIMERocc=34
+PASS  walk uefi QTIMER hitfiles=33 occ=34  33/34
+PASS  walk uefi a71 def among hits
+PASS  walk uefi PlatformSec.c among hits
+WALK feed files=7526 hitfiles=0 QTIMERocc=0
+PASS  walk feed QTIMER 0/0  0/0
+RESULT PASS fails=0 seed=False

@@ -1,0 +1,24 @@
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/Winload.c sha+len+lines  ced29f86a002 len=6219
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/Winload.h sha+len+lines  db37b2a946b2 len=1273
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/KernelErrataPatcherLib.c sha+len+lines  d493a1a32877 len=5243
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/MemoryAttribute.c sha+len+lines  cef98e82440d len=1445
+PASS  defs :22-23 =0 (WINLOADBASE1 MATCH)
+PASS  KepParse span :30 STATIC :31 BOOLEAN :32 name :33-35 params :36 { :58 }
+PASS  KepParse image source :38-40 static Loader arrays :43 EfiLoaderCode guard :44-45 save :46 count++
+PASS  KepParse scan :50 loop :52 IsWinloadMemory(LoaderBase[i],LoaderEnd[i]) :53 TRUE :57 FALSE
+PASS  protocol/handle tokens x0 in KepParse :30-58 AND IsWinloadMemory :81-169  {'Protocol': (0, 0), 'Handle': (0, 0), 'Locate': (0, 0), 'gBS': (0, 0), 'EFI_HANDLE': (0, 0)}
+PASS  IsWinloadMemory span :81 BOOLEAN :82 name :83-84 Base/End :85 { :169 }
+PASS  DOS +-8 :92-93 size/FALSE :97 DosHeader :99-101 e_magic/FALSE :105-106 e_lfanew size/FALSE
+PASS  NT +-8 :110 NtHeader=Base+e_lfanew :113 Sig :114 FALSE :118 Magic :119 FALSE
+PASS  failure returns plain FALSE ==[88,93,101,106,114,119,124,133,138,146,151,159,168] + :165 ternary TRUE:FALSE  [88, 93, 101, 106, 114, 119, 124, 133, 138, 146, 151, 159, 168]
+PASS  DEBUG x0 in IsWinloadMemory :81-169 and IsValidString :51-79; helper :63 FALSE :78 ValidString
+PASS  gate +-10 :155 EntryExportName :158 IsValidString :163 winload.sys :165 setter :168 FALSE :169 }; winload.sys x1 at :163
+PASS  hook +-6 :71 orig AllocatePages :77 KepParse(*Memory,Pages,MemoryType) :78 return EFI_SUCCESS :82 restore
+PASS  parse-before-protect order 77<82<89<92<99<102 (within-file line arithmetic)  77,82,89,92,99,102 deltas=[5, 12, 15, 22, 25]
+PASS  setter chain tokens :42-43 assign (WINLOADSET1 MATCH)
+PASS  audit tokens present
+PASS  seed precondition: e_magic present  0x877
+FAIL  Winload.c sha pinned (seed copy)  2fcb491517fb
+PASS  seed copy e_magic count 1->0
+PASS  production Winload.c untouched by seed
+RESULT FAIL (1): ['Winload.c sha pinned (seed copy)']

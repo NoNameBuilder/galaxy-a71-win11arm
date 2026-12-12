@@ -1,0 +1,6 @@
+SEED scan files=1 locate=1 calls=1 names={'DRAM Above Kernel': 1}
+PASS  seeded census mismatches expected (discriminates)
+SEED discriminates=True (expected verdict would FAIL on this tree)
+PASS  seed production trees untouched
+PASS  seed scratch removed
+RESULT FAIL (seeded copy, rc=1 as required)

@@ -1,0 +1,47 @@
+file vendor/drivers/Drivers/WLAN/Data.msc size 648168 sha256 cb869f99c7fac713d4b271c4ca656f32338347e18c2668714523bf8a97578e5b
+magic16_hex 56 45 52 53 49 4f 4e 3a 38 34 31 31 32 32 37 33
+magic16_ascii 'VERSION:84112273'
+runs>=4 count=10143 bytes=635344 pct=98.02
+runs>=6 count=10139 bytes=635328 pct=98.02
+LF 11200 TAB 276 CR 0 NUL 0
+wlan case variants nonzero: {'wlan': 1113, 'Wlan': 34, 'WLAN': 288}
+first20_ge6:
+0 0x0 17 'VERSION:841122739'
+19 0x13 83 '5,IIII,COEX_MWS_ANT_DIVERSITY: chnmsk completed Rx:0x%x, Tx:0x%x, Cal:%d, ReqId:%d '
+103 0x67 49 '4,,COEX_MWS_ANT_DIVERSITY: CHMMGR_TX_CHM_CHANGED '
+153 0x99 60 '3,,COEX_MWS_ANT_DIVERSITY: CHMMGR_HW_MODE_CHANGE_PRE_NOTIFY '
+214 0xd6 93 '2,II,COEX_MWS_ANT_DIVERSITY: [Warr] chnmsk completed but ReqId:%d not matched with RespId:%d '
+308 0x134 108 '1,IIIIII,COEX_MWS_ANT_DIVERSITY: Chainmask Req:Rx:0x%x, Tx:0x%x, RxNSS:0x%x, SMPS_Diff:%d, ReqId:%d, Cal:%d '
+417 0x1a1 15 '6,III,%x %x %x '
+433 0x1b1 15 '6,III,%x %x %x '
+449 0x1c1 96 '18,III,WLAN_BWA_UPDATE_VDEV_BW: phy_mode=%d, opmode=%d, Requested operating voltage corner=0x%x '
+546 0x222 56 '17,II,Static LP voltage corner = %d for phymode %d = %d '
+603 0x25b 71 '16,II,WLAN_BWA_GET_VDEV_BW: vdev_id=%d, vdev_bw=%d [>=BW_CNT returned] '
+675 0x2a3 75 '15,IIII,WLAN_BWA_GET_VDEV_BW: vdev_id=%d, vdev_bw=%d, ACTIVE=%d, PAUSED=%d '
+751 0x2ef 60 '14,II,Static operating voltage corner = %d for phymode = %d '
+812 0x32c 50 '13,II,WLAN_BWA_SET_PMAC_BW: mac_id=%d, pmac_bw=%d '
+863 0x35f 70 '12,II,WLAN_BWA_SET_PMAC_BW: mac_id=%d, pmac_bw=%d [!WAL_EOK returned] '
+934 0x3a6 54 '11,II,WLAN_BWA_UPDATE_PMAC_BW: mac_id=%d, final_bw=%d '
+989 0x3dd 54 '10,II,WLAN_BWA_UPDATE_VDEV_BW: vdev_id=%d, pmac_id=%d '
+1044 0x414 35 '9,I,WLAN_BWA_VDEV_FREE: vdev_id=%d '
+1080 0x438 35 '8,I,WLAN_BWA_VDEV_INIT: vdev_id=%d '
+1116 0x45c 45 '7,II,WLAN_BWA_VDEV_EVT: vdev_id=%d, event=%d '
+token wlan exact=1113 ci=1435 first_ci_off=456
+token WLAN exact=288 ci=1435 first_ci_off=456
+token wlanmdsp exact=0 ci=0 first_ci_off=-1
+token bdwlan exact=0 ci=0 first_ci_off=-1
+token calibration exact=11 ci=21 first_ci_off=30593
+token otp exact=3 ci=24 first_ci_off=338726
+token nv exact=357 ci=455 first_ci_off=16853
+token regdb exact=0 ci=20 first_ci_off=141619
+token modem exact=5 ci=32 first_ci_off=436188
+hit 456 0x1c8 b' \n6,III,%x %x %x \n18,III,WLAN_BWA_UPDATE_VDEV_BW: phy_mode=%d, opmode='
+hit 30593 0x7781 b'%d \n377,II,DBSMGR: start calibration, cur_hw_mode = %d, home_chan_mhz='
+hit 30667 0x77cb b' \n376,II,DBSMGR Loopback Calibration Fake HW mode change complete: cur'
+hit 338726 0x52b26 b'4235,II,InvalidateCalDataOTP Input: phy Id %d  section Id %d \n4234,I,I'
+hit 339834 0x52f7a b'd : %x \n4216,II,Write to OTP offset %d numbytes %d \n4215,III,Retry %d:'
+hit 16853 0x41d5 b'\n208,I,OFLD status hdlr invalid eth type,l2 present:%x \n207,,OFLD stat'
+hit 141619 0x22933 b'an_vdev is NULL \n1726,II,REGDB set current country command pdev_id=%d '
+hit 436188 0x6a7dc b'. \n5613,,COEX_MWS_OTHER: modem qdi obj rec \n5632,IIIII,WAL_AP_PS_DBGID'
+word_boundary_ci nv 0 otp 14 wlan 102 regdb 20
+nonprintable_excl_tab_lf [(44457, 226), (44458, 128), (44459, 139), (542832, 226), (542833, 128), (542834, 139)]

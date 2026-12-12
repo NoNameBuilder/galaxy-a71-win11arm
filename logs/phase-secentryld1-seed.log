@@ -1,0 +1,64 @@
+seed copy -> /home/signalss/galaxy-a71-win11arm/tmp/phase-secentryld1/seed-ModuleEntryPoint.S (SecEntry->SecEntr9 flip)
+PASS size 1885
+PASS lines 73
+FAIL sha256 spot :: c686a1824cbc379832b9098acd72d17605cdedfad2c71efc5136de465f08d0e4
+PASS hash stable in-run
+PASS segment :50 verbatim
+PASS segment :51 verbatim
+PASS segment :52 verbatim
+PASS segment :53 verbatim
+PASS segment :54 verbatim
+PASS segment :55 verbatim
+PASS segment :56 verbatim
+PASS segment :57 verbatim
+PASS segment :58 verbatim
+FAIL segment :59 verbatim :: "  // Set Jump Location. SecEntr9 takes the previous stage's argument in x0,"
+PASS segment :60 verbatim
+FAIL segment :61 verbatim :: '  // and SecEntr9 then published the address of SecEntr9 itself as the device'
+PASS segment :62 verbatim
+FAIL segment :63 verbatim :: '  ldr   x1, =ASM_PFX (SecEntr9)'
+PASS segment :64 verbatim
+PASS segment :65 verbatim
+PASS segment :66 verbatim
+PASS segment :67 verbatim
+PASS segment :68 verbatim
+PASS segment :69 verbatim
+PASS segment :70 verbatim
+PASS segment :71 verbatim
+PASS segment :72 verbatim
+PASS segment :73 verbatim
+FAIL :63 ldr =-form verbatim
+FAIL :63 =-symbol, no [reg] operand
+PASS :70 blr x1 verbatim
+PASS :38 branch verbatim
+PASS :40 branch verbatim
+PASS :42 definition label verbatim
+PASS :43 first line after def
+PASS :44 MOV64 line
+PASS :45 MOV32 line
+PASS :46 blank after def block
+PASS Sec scope files 7
+PASS MainEntryPoint hits 3
+PASS MainEntryPoint hit files 1
+PASS MainEntryPoint sites exact
+PASS x19 whole-file tokens
+PASS x19 in :23-:73 span x1
+PASS :20 save verbatim
+PASS :64 arg restore verbatim
+PASS :67 frame-pointer clear verbatim
+PASS arg order :63<:64<:70
+PASS mov lines :59-:70 exact
+PASS MODENTRY1-AUDIT.md quotes '1cb5a13059605947d4b8998279d054a68d788824407f2a19f6a8178509139e39'
+PASS MODENTRY1-AUDIT.md quotes 'ldr   x1, =ASM_PFX (SecEntry)'
+PASS MODENTRY1-AUDIT.md quotes 'blr   x1'
+PASS MODENTRY1-AUDIT.md quotes 'MODENTRY-ORDER-NAMED'
+PASS PLATASM1-AUDIT.md quotes 'PlatformAssemblyInitialize'
+PASS PLATASM1-AUDIT.md quotes ':23'
+PASS PLATASM1-AUDIT.md quotes ':63'
+PASS PLATASM1-AUDIT.md quotes ':70'
+PASS PLATASM1-AUDIT.md quotes 'ASM_FUNC (_ModuleEntryPoint)'
+PASS verdict token in audit
+PASS audit quotes '=ASM_PFX (SecEntry)'
+PASS audit quotes 'ASM_PFX (MainEntryPoint):'
+PASS audit quotes 'mov   x0, x19'
+RESULT FAIL fails=6 target=/home/signalss/galaxy-a71-win11arm/tmp/phase-secentryld1/seed-ModuleEntryPoint.S

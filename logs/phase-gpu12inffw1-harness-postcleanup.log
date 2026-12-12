@@ -1,0 +1,20 @@
+PASS INF size=77110 sha256=f8c319e4dead
+PASS INF UTF-16LE BOM
+PASS INF decoded lines=369 (got 369)
+PASS token .mbn count=4 lines=[60, 61, 310, 311] (got 4/[60, 61, 310, 311])
+PASS token qcvss count=2 lines=[60, 310] (got 2/[60, 310])
+PASS token suc count=2 lines=[61, 311] (got 2/[61, 311])
+PASS token firmware count=0 lines=[] (got 0/[])
+PASS token copyfiles count=5 lines=[112, 118, 124, 130, 136] (got 5/[112, 118, 124, 130, 136])
+PASS .mbn hit lines verbatim x4 (got {60: 'qcvss7150.mbn              = 0,,', 61: 'qcdxkmsuc7150.mbn          = 0,,', 310: 'qcvss7150.mbn,,,            0x00004000', 311: 'qcdxkmsuc7150.mbn,,,        0x00004000'})
+PASS lines 60/61 section=[SourceDisksFiles]
+PASS lines 310/311 section=[QCDX.Files.NTarm_11] (dest DIRID 11)
+PASS DestinationDirs :29-33 NTarm_11=11 (got {'QCDX.Files.NTarm_13': '13', 'QCDX.Files.NTarm_11': '11', 'QCDX.Files.NTarm_10': '10, SysWow64', 'QCDX.Files.NTarm_10_2': '10, SysArm32', 'QCDX.Files.NTarm_10_3': '10, SyChpe32'})
+PASS 7150 entries Y/Y exact, no other .mbn in INF
+PASS AddService x5 [243, 246, 249, 252, 255], ServiceBinary x1 ['ServiceBinary = %13%\\qcdxkm7150.sys']
+PASS staged qcvss7150.mbn size=1159200 sha256=da69392bbbb1
+PASS staged qcdxkmsuc7150.mbn size=14272 sha256=7f0744e28c89
+PASS pristine INF size=77692 sha256=94734ad4cef0 (differs staged)
+PASS pristine .mbn lines=[60,61,309,310] NTarm_11 (got [60, 61, 309, 310])
+PASS GPU12INFFW1-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

@@ -1,0 +1,15 @@
+inner Mde le 3 ['0x35224', '0x3e600', '0x1f3234']
+inner Sil le 1 ['0x68ef34']
+inner Mde be 0 Sil be 0
+FD Mde le 0
+PE PcdDxe guid=80CF7257-87AB-47F9-A3FE-D50B76D89541 size=91426 Mde=1 ['0x9390'] Sil=0 []
+PE HiiDatabase guid=348C4D62-BFBD-4882-9ECE-C80BB1C4783B size=178256 Mde=1 ['0x1e448'] Sil=0 []
+PE SmBiosTableDxe guid=50A15B6F-E3A9-4192-9640-369CB367C4DE size=80982 Mde=0 [] Sil=1 ['0x3c48']
+/home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/MdeModulePkg.dec 261 'gEfiMdeModulePkgTokenSpaceGuid       = { 0xA1AFF049, 0xFDEB, 0x442a, { 0xB3, 0x20, 0x13, 0xAB, 0x4C, 0xB7, 0x2B, 0xBC }}'
+/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/SiliciumPkg.dec 11 'gSiliciumPkgTokenSpaceGuid          = { 0x055720A6, 0xA739, 0x0047, { 0xBE, 0xC1, 0x67, 0xFC, 0x38, 0x34, 0x54, 0x53 } }'
+/home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/MdeModulePkg.dec 1986 'gEfiMdeModulePkgTokenSpaceGuid.PcdVideoHorizontalResolution|800|UINT32|0x40000009'
+/home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/MdeModulePkg.dec 1991 'gEfiMdeModulePkgTokenSpaceGuid.PcdVideoVerticalResolution|600|UINT32|0x4000000a'
+/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/SiliciumPkg.dec 39 'gSiliciumPkgTokenSpaceGuid.PcdFrameBufferWidth|0|UINT32|0x0000A000'
+0x35224 PcdDxe 80CF7257-87AB-47F9-A3FE-D50B76D89541 modoff 0xc4 secs [('0x19', 216, '0x3517c', '0xa8'), ('0x13', 18, '0x35258', '-0x34'), ('0x10', 91136, '0x35270', '-0x4c'), ('0x15', 14, '0x4b674', '-0x16450')]
+0x3e600 PcdDxe 80CF7257-87AB-47F9-A3FE-D50B76D89541 modoff 0x94a0 secs [('0x19', 216, '0x3517c', '0x9484'), ('0x13', 18, '0x35258', '0x93a8'), ('0x10', 91136, '0x35270', '0x9390'), ('0x15', 14, '0x4b674', '-0xd074')]
+0x1f3234 HiiDatabase 348C4D62-BFBD-4882-9ECE-C80BB1C4783B modoff 0x1e47c secs [('0x13', 18, '0x1d4dd4', '0x1e460'), ('0x10', 178176, '0x1d4dec', '0x1e448'), ('0x15', 24, '0x2005f0', '-0xd3bc')]

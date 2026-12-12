@@ -1,0 +1,4 @@
+seed_dry rc=1 stub_flash=0
+REFUSE rc1: sha mismatch Mu-hakios-fd18.img live=981321046441cc57396c9d7c8743e624c9aba139efef1b8a871b74a6b46e4a41 expected=081321046441cc57396c9d7c8743e624c9aba139efef1b8a871b74a6b46e4a41
+SEED dry_rc=1 as expected (harness seed exits 1 by design)
+seed scratch removed; production script/img untouched

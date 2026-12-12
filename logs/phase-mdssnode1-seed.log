@@ -1,0 +1,55 @@
+PASS dtsi exists
+PASS size 96217 got=96217
+PASS sha256 MATCH got=17659622728b95c1543c7e8f528152fa0f52630d931579708e67320d425b6471
+PASS total lines 3798 got=3798
+PASS line1992 verbatim 'mdss_mdp: mdss: display-subsystem@ae00000 {' got='mdss_mdp: mdss: display-subsystem@ae00000 {'
+PASS line1993 verbatim 'compatible = "qcom,sm7150-mdss";' got='compatible = "qcom,sm7150-mdss";'
+PASS line1994 verbatim 'reg = <0 0x0ae00000 0 0x1000>;' got='reg = <0 0x0ae00000 0 0x1000>;'
+PASS line1995 verbatim 'reg-names = "mdss";' got='reg-names = "mdss";'
+PASS line2012 verbatim 'ranges;' got='ranges;'
+PASS line2013 verbatim 'status = "disabled";' got='status = "disabled";'
+PASS line2177 verbatim 'mdss_dsi0: dsi0: dsi@ae94000 {' got='mdss_dsi0: dsi0: dsi@ae94000 {'
+PASS line2178 verbatim 'compatible = "qcom,sm7150-dsi-ctrl",' got='compatible = "qcom,sm7150-dsi-ctrl",'
+PASS line2179 verbatim '"qcom,mdss-dsi-ctrl";' got='"qcom,mdss-dsi-ctrl";'
+PASS line2180 verbatim 'reg = <0 0x0ae94000 0 0x400>;' got='reg = <0 0x0ae94000 0 0x400>;'
+PASS line2198 verbatim 'phys = <&mdss_dsi0_phy>;' got='phys = <&mdss_dsi0_phy>;'
+PASS line2199 verbatim 'phy-names = "dsi";' got='phy-names = "dsi";'
+PASS line2202 verbatim 'status = "disabled";' got='status = "disabled";'
+PASS line2204 verbatim 'ports {' got='ports {'
+PASS line2208 verbatim 'port@0 {' got='port@0 {'
+PASS line2210 verbatim 'dsi0_in: endpoint {' got='dsi0_in: endpoint {'
+PASS line2211 verbatim 'remote-endpoint = <&mdp_intf1_out>;' got='remote-endpoint = <&mdp_intf1_out>;'
+PASS line2215 verbatim 'port@1 {' got='port@1 {'
+PASS line2217 verbatim 'dsi0_out: endpoint {' got='dsi0_out: endpoint {'
+PASS line2218 verbatim '};' got='};'
+PASS dsi0_out 2217-2218 no remote-endpoint (panel-ref NONE)
+PASS 2177-2215 sole remote-endpoint mdp_intf1_out
+mdss base=0xae00000 size=0x1000 dsi0 base=0xae94000 size=0x400 desc base=0xae00000 size=0x134000
+PASS base EQUAL delta=0x0==0x0
+PASS size delta desc-dtsi=0x133000==0x133000
+PASS dsi0 offset=0x94000==0x94000 inside desc span
+PASS reg size literals 0x1000 / 0x400
+FAIL audit token 'MDSSNODE-BLOCKS-NAMED'
+PASS audit token '17659622728b95c1543c7e8f528152fa0f52630d931579708e67320d425b6471'
+PASS audit token '96217'
+PASS audit token '/home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/sm7150.dtsi'
+PASS audit token '3798'
+PASS audit token 'MemoryMapLib.c:107'
+PASS audit token '0x0AE00000'
+PASS audit token '0x00134000'
+PASS audit token 'compatible = "qcom,sm7150-mdss";'
+PASS audit token 'reg = <0 0x0ae00000 0 0x1000>;'
+PASS audit token 'ranges;'
+PASS audit token 'status = "disabled";'
+PASS audit token 'compatible = "qcom,sm7150-dsi-ctrl",'
+PASS audit token '"qcom,mdss-dsi-ctrl";'
+PASS audit token 'reg = <0 0x0ae94000 0 0x400>;'
+PASS audit token 'phys = <&mdss_dsi0_phy>;'
+PASS audit token 'remote-endpoint = <&mdp_intf1_out>;'
+PASS audit token 'panel-ref NONE'
+PASS audit token '0x133000'
+PASS audit token '0x94000'
+PASS audit token '0x0ae00000-0x0AE00000 = 0x0'
+PASS audit token '0x134000-0x1000 = 0x133000'
+seed scratch removed: True
+SEED FAIL

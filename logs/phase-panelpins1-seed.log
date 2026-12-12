@@ -1,0 +1,80 @@
+PASS board dts exists
+PASS size 59218 got=59218
+PASS sha256 MATCH got=a3375aa9b2d19e5b420b477076a49300528b7ba117c9ff8d90bb3fd534060bed
+PASS total lines 2454 got=2454
+PASS &tlmm lines 29 verbatim got=[(739, 'gpios = <&tlmm 91 GPIO_ACTIVE_LOW>;'), (749, 'gpios = <&tlmm 93 GPIO_ACTIVE_LOW>;'), (781, 'gpio = <&tlmm 69 GPIO_ACTIVE_HIGH>;'), (789, 'gpio = <&tlmm 64 GPIO_ACTIVE_HIGH>;'), (801, 'gpio = <&tlmm 4 GPIO_ACTIVE_HIGH>;'), (810, 'gpio = <&tlmm 56 GPIO_ACTIVE_HIGH>;'), (819, 'sda-gpios = <&tlmm 101 GPIO_ACTIVE_HIGH>;'), (820, 'scl-gpios = <&tlmm 102 GPIO_ACTIVE_HIGH>;'), (832, 'interrupt-parent = <&tlmm>;'), (862, 'interrupt-parent = <&tlmm>;'), (876, 'sda-gpios = <&tlmm 42 GPIO_ACTIVE_HIGH>;'), (877, 'scl-gpios = <&tlmm 43 GPIO_ACTIVE_HIGH>;'), (905, 'flash-gpios = <&tlmm 22 GPIO_ACTIVE_HIGH>;'), (906, 'torch-gpios = <&tlmm 24 GPIO_ACTIVE_HIGH>;'), (924, 'sda-gpios = <&tlmm 46 GPIO_ACTIVE_HIGH>;'), (925, 'scl-gpios = <&tlmm 47 GPIO_ACTIVE_HIGH>;'), (1222, '&tlmm {'), (1568, 'reset-gpios = <&tlmm 119 GPIO_ACTIVE_LOW>;'), (1892, 'cd-gpios = <&tlmm 88 GPIO_ACTIVE_HIGH>;'), (1937, 'reset-gpios = <&tlmm 58 GPIO_ACTIVE_HIGH>;'), (1957, 'interrupt-parent = <&tlmm>;'), (1959, 'reset-gpios = <&tlmm 8 GPIO_ACTIVE_HIGH>;'), (1977, 'interrupt-parent = <&tlmm>;'), (2006, '<&tlmm 41 IRQ_TYPE_EDGE_FALLING>;'), (2082, 'interrupt-parent = <&tlmm>;'), (2085, 'enable-gpios = <&tlmm 12 GPIO_ACTIVE_HIGH>;'), (2086, 'firmware-gpios = <&tlmm 36 GPIO_ACTIVE_HIGH>;'), (2211, 'reset-gpios = <&tlmm 11 GPIO_ACTIVE_HIGH>;'), (2212, 'te-gpios = <&tlmm 10 GPIO_ACTIVE_HIGH>;')]
+PASS tlmm lines/occ 29/29 got=29/29
+PASS HIGH lines/occ 19/19 got=19
+PASS LOW lines/occ 3/3 got=3
+PASS neither 7 lines got=[832, 862, 1222, 1957, 1977, 2006, 2082]
+PASS tabulated cap 25 got=25
+PASS flagged pin69 only :781 got=[781]
+PASS pin69 polarity HIGH :781 got='gpio = <&tlmm 69 GPIO_ACTIVE_HIGH>;'
+PASS flagged pin64 only :789 got=[789]
+PASS pin64 polarity HIGH :789 got='gpio = <&tlmm 64 GPIO_ACTIVE_HIGH>;'
+PASS flagged pin11 only :2211 got=[2211]
+PASS pin11 polarity HIGH :2211 got='reset-gpios = <&tlmm 11 GPIO_ACTIVE_HIGH>;'
+PASS flagged pin10 only :2212 got=[2212]
+PASS pin10 polarity HIGH :2212 got='te-gpios = <&tlmm 10 GPIO_ACTIVE_HIGH>;'
+PASS 2a pin69 ctx got=(778, 'panel_vddi: fixed_reg_octa_vddi {')
+PASS 2a pin64 ctx got=(786, 'panel_vddr: fixed_reg_octa_vddr {')
+PASS 2a pin11 ctx NONE got=None
+PASS 2a pin10 ctx NONE got=None
+PASS pins gpio10 only :1541 got=[1541]
+PASS 2b pin10 ctx :1539 panel_default got=(1539, 'panel_default: panel-default-state {')
+PASS pins gpio11 only :1548 got=[1548]
+PASS 2b pin11 ctx :1539 panel_default got=(1539, 'panel_default: panel-default-state {')
+PASS 2b pin64 pins NONE got=[]
+PASS 2b pin69 pins NONE got=[]
+PASS :2217 link got='pinctrl-0 = <&panel_default>;'
+FAIL audit token 'PANELPINS-REFS-NAMED'
+PASS audit token 'a3375aa9b2d19e5b420b477076a49300528b7ba117c9ff8d90bb3fd534060bed'
+PASS audit token '59218'
+PASS audit token '/home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a71.dts'
+PASS audit token '2454'
+PASS audit token 'TLMM_LINES=29 OCC=29 HIGH=19/19 LOW=3/3 NEITHER=7'
+PASS audit token 'FLAGGED pin69'
+PASS audit token 'FLAGGED pin64'
+PASS audit token 'FLAGGED pin11'
+PASS audit token 'FLAGGED pin10'
+PASS audit token 'panel_vddi: fixed_reg_octa_vddi {'
+PASS audit token 'panel_vddr: fixed_reg_octa_vddr {'
+PASS audit token 'panel_default: panel-default-state {'
+PASS audit token 'pins = "gpio10";'
+PASS audit token 'pins = "gpio11";'
+PASS audit token 'pinctrl-0 = <&panel_default>;'
+PASS audit token '"gpio64"'
+PASS audit token '"gpio69"'
+PASS audit token 'sm7150-samsung-a71.dts:2006'
+PASS audit token 'sm7150-samsung-a71.dts:2082'
+PASS audit token 'sm7150-samsung-a71.dts:2085'
+PASS audit token 'sm7150-samsung-a71.dts:2086'
+PASS audit token 'GPIO_ACTIVE_HIGH'
+PASS audit token 'GPIO_ACTIVE_LOW'
+PASS audit quotes tabulated line 'gpios = <&tlmm 91 GPIO_ACTIVE_LOW>;'
+PASS audit quotes tabulated line 'gpios = <&tlmm 93 GPIO_ACTIVE_LOW>;'
+PASS audit quotes tabulated line 'gpio = <&tlmm 69 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes tabulated line 'gpio = <&tlmm 64 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes tabulated line 'gpio = <&tlmm 4 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes tabulated line 'gpio = <&tlmm 56 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes tabulated line 'sda-gpios = <&tlmm 101 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes tabulated line 'scl-gpios = <&tlmm 102 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes tabulated line 'interrupt-parent = <&tlmm>;'
+PASS audit quotes tabulated line 'interrupt-parent = <&tlmm>;'
+PASS audit quotes tabulated line 'sda-gpios = <&tlmm 42 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes tabulated line 'scl-gpios = <&tlmm 43 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes tabulated line 'flash-gpios = <&tlmm 22 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes tabulated line 'torch-gpios = <&tlmm 24 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes tabulated line 'sda-gpios = <&tlmm 46 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes tabulated line 'scl-gpios = <&tlmm 47 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes tabulated line '&tlmm {'
+PASS audit quotes tabulated line 'reset-gpios = <&tlmm 119 GPIO_ACTIVE_LOW>;'
+PASS audit quotes tabulated line 'cd-gpios = <&tlmm 88 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes tabulated line 'reset-gpios = <&tlmm 58 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes tabulated line 'interrupt-parent = <&tlmm>;'
+PASS audit quotes tabulated line 'reset-gpios = <&tlmm 8 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes tabulated line 'interrupt-parent = <&tlmm>;'
+PASS audit quotes tabulated line 'reset-gpios = <&tlmm 11 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes tabulated line 'te-gpios = <&tlmm 10 GPIO_ACTIVE_HIGH>;'
+seed scratch removed: True
+SEED FAIL

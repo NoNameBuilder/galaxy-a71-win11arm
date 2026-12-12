@@ -1,0 +1,9 @@
+D2 COMPILE FIX (scratch only; patch file patches/silicbug1-d2-framebuffer-zero.patch untouched)
+Build error: Sec.c:36 error: called object type 'int' is not a function or function pointer
+Root cause: Mu_Basecore UefiBaseType.h:114 '#define EFI_SUCCESS RETURN_SUCCESS' (object macro = 0), no EFI_SUCCESS() function macro; EFI_ERROR(A) at :163 is function-like.
+Patch-stack validation was LIGHT/no-build (PATCHSTACK1-AUDIT.md:3), so D2 verbatim was never compiled.
+before: if (EFI_SUCCESS (Status) && FrameBufferRegion.Address != 0 && FrameBufferRegion.Length != 0) {
+after:  if (!EFI_ERROR (Status) && FrameBufferRegion.Address != 0 && FrameBufferRegion.Length != 0) {
+Semantics: !EFI_ERROR(Status) == (Status==EFI_SUCCESS); preserves D2 intent (zero-init + success guard before ZeroMem, SILICIUMBUG1-AUDIT.md D2 sketch).
+Sec.c sha256_after=61108ddc405bc507bdfad1e0b68078718e26e4e3ed31073a3601e5d9db3c980b
+CRLF note: Sec.c is CRLF in repo (174 CRLF); initial python text write stripped CRs breaking handoff reverse-check at build preflight. Restored CRLF line endings (binary write); reverse --check rc=0 after.

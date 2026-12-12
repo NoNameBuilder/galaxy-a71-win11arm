@@ -1,0 +1,58 @@
+binary=vendor/drivers/Drivers/Graphics/DXKM/qcdxkm7150.sys size=2875504 sha256=02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c
+Gmu ['0x1490ca', '0x149113', '0x14911f', '0x149134', '0x14914c', '0x14915b', '0x16a99a', '0x16a9cc', '0x16a9da', '0x16a9e6', '0x16aab6', '0x16aac2', '0x16aad7', '0x16aaef', '0x16aafe', '0x2a3148', '0x2a3150', '0x2a3160', '0x2a3d0f', '0x2a3d1f'] utf16 0
+PILRegistration ['0x2a3cc0'] utf16 0
+PILActivation ['0x2a3cd0'] utf16 0
+DisableGmuCG ['0x2a3d08'] utf16 0
+DisableGmuACD ['0x2a3d18'] utf16 0
+SecureUcode ['0x2a3ec8', '0x2a3ed8'] utf16 0
+SecureUcodeLoad ['0x2a3ec8'] utf16 0
+SecureUcodeAuthenticate ['0x2a3ed8'] utf16 0
+deep_window_capped=[0x2a3b0f,0x2a3e28) len=793 uncapped_end=0x2a3f1f cap=suc_start_0x2a3e28 missing=[0x2a3e28,0x2a3f1f)
+runs=34 ascii=31 utf16=3
+0x2a3b10 A 'VertexFetchInterruptsActive'
+0x2a3b30 A 'EnableTrash'
+0x2a3b40 A 'FlushTLBOnEverySubmit'
+0x2a3b68 U 'Offset'
+0x2a3b78 U 'Address'
+0x2a3b98 A 'DCVS\\%s'
+0x2a3ba0 A 'AlgMaxClampPstate'
+0x2a3bb8 A 'AlgMinClampPstate'
+0x2a3bd0 A 'UseDefaultModel'
+0x2a3be0 A 'IncreaseFilterBw'
+0x2a3bf8 A 'IncreaseFilterBwOffscreen'
+0x2a3c18 A 'DecreaseFilterBw'
+0x2a3c30 A 'DecreaseFilterBwOffscreen'
+0x2a3c50 A 'TargetBusyPct'
+0x2a3c60 A 'TargetBusyPctOffscreen'
+0x2a3c78 A 'SampleRate'
+0x2a3c88 A 'SampleRateOffscreen'
+0x2a3ca0 A 'GpuResetValue'
+0x2a3cb0 A 'BusResetValue'
+0x2a3cc0 A 'PILRegistration'
+0x2a3cd0 A 'PILActivation'
+0x2a3ce0 A 'SleepMode'
+0x2a3cf8 A 'DisableICG'
+0x2a3d08 A 'DisableGmuCG'
+0x2a3d18 A 'DisableGmuACD'
+0x2a3d28 A 'EnableFallbackToDisableSecureMode'
+0x2a3d50 A 'DisableCPCrashDump'
+0x2a3d68 A 'Preemption'
+0x2a3d78 A 'PreemptionCounter'
+0x2a3d90 A 'UcheClientId'
+0x2a3da0 A 'ClearPageFaultOnReset'
+0x2a3db8 A 'ICBID_MASTER_GFX3D'
+0x2a3dd0 A 'ICBID_SLAVE_EBI1'
+0x2a3de8 U 'GraphicsClientRegisterConfig'
+token Gmu A=2 U=0
+token GMU A=0 U=0
+token GX A=0 U=0
+token Gx A=0 U=0
+token VENUS A=0 U=0
+token Venus A=0 U=0
+token GPU A=0 U=0
+token Gpu A=1 U=0
+token PIL A=2 U=0
+token SecureUcode A=0 U=0
+token %s A=1 U=0
+token %d A=0 U=0
+token .mbn A=0 U=0

@@ -1,0 +1,58 @@
+SEED flipped DECDEF-VALUES-NAMED in /home/signalss/galaxy-a71-win11arm/tmp/phase-decdef1/seed/DECDEF1-AUDIT.md
+PASS DEC PcdFrameBufferWidth :39 exact gSiliciumPkgTokenSpaceGuid.PcdFrameBufferWidth|0|UINT32|0x0000A000
+PASS DEC PcdFrameBufferWidth unique non-comment def count=1
+PASS DEC PcdFrameBufferWidth no PcdFlexible token
+PASS DEC PcdFrameBufferHeight :40 exact gSiliciumPkgTokenSpaceGuid.PcdFrameBufferHeight|0|UINT32|0x0000A001
+PASS DEC PcdFrameBufferHeight unique non-comment def count=1
+PASS DEC PcdFrameBufferHeight no PcdFlexible token
+PASS DEC PcdFrameBufferColorDepth :41 exact gSiliciumPkgTokenSpaceGuid.PcdFrameBufferColorDepth|0|UINT8|0x0000A002
+PASS DEC PcdFrameBufferColorDepth unique non-comment def count=1
+PASS DEC PcdFrameBufferColorDepth no PcdFlexible token
+PASS DEC PcdVideoHorizontalResolution :1986 exact gEfiMdeModulePkgTokenSpaceGuid.PcdVideoHorizontalResolution|800|UINT32|0x40000009
+PASS DEC PcdVideoHorizontalResolution unique non-comment def count=1
+PASS DEC PcdVideoHorizontalResolution no PcdFlexible token
+PASS DEC PcdVideoVerticalResolution :1991 exact gEfiMdeModulePkgTokenSpaceGuid.PcdVideoVerticalResolution|600|UINT32|0x4000000a
+PASS DEC PcdVideoVerticalResolution unique non-comment def count=1
+PASS DEC PcdVideoVerticalResolution no PcdFlexible token
+PASS feed DSC 88-90,116-117 overrides '  gSiliciumPkgTokenSpaceGuid.PcdFrameBufferWidth|1080' '  gEfiMdeModulePkgTokenSpaceGuid.PcdVideoHorizontalResolution|4096'
+PASS feed DSC governing headers l37='[PcdsFixedAtBuild]' l97='[PcdsDynamicDefault]'
+PASS hakios DSC 88-90,116-117 overrides '  gSiliciumPkgTokenSpaceGuid.PcdFrameBufferWidth|1080' '  gEfiMdeModulePkgTokenSpaceGuid.PcdVideoHorizontalResolution|4096'
+PASS hakios DSC governing headers l37='[PcdsFixedAtBuild]' l97='[PcdsDynamicDefault]'
+PASS feed/hakios a71.dsc byte-identical
+PASS dsc.inc:107-109 Video defaults 0 ['[PcdsDynamicDefault]', '  gEfiMdeModulePkgTokenSpaceGuid.PcdVideoHorizontalResolution|0', '  gEfiMdeModulePkgTokenSpaceGuid.PcdVideoVerticalResolution|0']
+PASS dsc.inc FrameBuffer trio absent {'PcdFrameBufferWidth': 0, 'PcdFrameBufferHeight': 0, 'PcdFrameBufferColorDepth': 0}
+PASS SIL [Guids]:10 + GUID :11 gSiliciumPkgTokenSpaceGuid          = { 0x055720A6, 0xA739, 0x0047, { 0xBE, 0xC1, 0x67, 0xFC, 0x38, 0x34, 0x54, 0x53 } }
+PASS SIL [PcdsFixedAtBuild]:35
+PASS MDE [Guids]:253 + GUID :261 shared gEfiMdeModulePkgTokenSpaceGuid       = { 0xA1AFF049, 0xFDEB, 0x442a, { 0xB3, 0x20, 0x13, 0xAB, 0x4C, 0xB7, 0x2B, 0xBC }}
+PASS MDE class section :1972 Patchable/Dynamic/DynamicEx [PcdsPatchableInModule, PcdsDynamic, PcdsDynamicEx]
+PASS MDE Video lines have no FixedAtBuild/Flexible
+PASS SIL_DEC sha+size e1d346b8cd55a305e3b4ef3cb3f63471489c674b4343185d615474d5890a99a4
+PASS MDE_DEC sha+size e9ec98a74017dc5a15e7a23191e3c5658370464a9948e7a6201a5911f9827b31
+PASS DSC sha+size both ed82f9d778b5f1686f38a1ba926e68d7c3c4a7bc169d48863dc750f11f58cc53
+PASS INC sha+size 8938eec290b9e4c9e478c75f9ca948156b067a5e11e3b5bfb6dfeb2f2ee48132
+FAIL audit token DECDEF-VALUES-NAMED
+PASS audit token FBW_DEC=0
+PASS audit token FBH_DEC=0
+PASS audit token FBD_DEC=0
+PASS audit token VIDEOH_DEC=800
+PASS audit token VIDEOV_DEC=600
+PASS audit token FBW_DSC=1080
+PASS audit token FBH_DSC=2400
+PASS audit token FBD_DSC=32
+PASS audit token VIDEOH_DSC=4096
+PASS audit token VIDEOV_DSC=1080
+PASS audit token VIDEOH_INC=0
+PASS audit token VIDEOV_INC=0
+PASS audit token SIL_DEC_SHA=e1d346b8cd55a305e3b4ef3cb3f63471489c674b4343185d615474d5890a99a4
+PASS audit token MDE_DEC_SHA=e9ec98a74017dc5a15e7a23191e3c5658370464a9948e7a6201a5911f9827b31
+PASS audit token DSC_SHA=ed82f9d778b5f1686f38a1ba926e68d7c3c4a7bc169d48863dc750f11f58cc53
+PASS audit token INC_SHA=8938eec290b9e4c9e478c75f9ca948156b067a5e11e3b5bfb6dfeb2f2ee48132
+PASS audit token PcdFrameBufferWidth\|0\|UINT32\|0x0000A000
+PASS audit token PcdFrameBufferColorDepth\|0\|UINT8\|0x0000A002
+PASS audit token PcdVideoHorizontalResolution\|800\|UINT32\|0x40000009
+PASS audit token PcdVideoVerticalResolution\|600\|UINT32\|0x4000000a
+PASS audit token gEfiMdeModulePkgTokenSpaceGuid
+PASS audit token [PcdsPatchableInModule, PcdsDynamic, PcdsDynamicEx]
+PASS audit token [PcdsFixedAtBuild]
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-decdef1
+RESULT FAIL checks=56 failed=1 ['audit token DECDEF-VALUES-NAMED']

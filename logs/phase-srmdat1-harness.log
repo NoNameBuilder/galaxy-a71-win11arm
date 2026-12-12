@@ -1,0 +1,13 @@
+GPU13-Graphics files=31 dat=0 stem_srmstore=0 comp=0
+WIFI3-galaxy files=32398 dat=0 stem_srmstore=0 comp=0
+WIFI3-a71-mainline files=183026 dat=0 stem_srmstore=0 comp=0
+WIFI3-a71-uefi files=19064 dat=0 stem_srmstore=0 comp=0
+WIFI3-hakios files=1816 dat=0 stem_srmstore=0 comp=0
+WIFI3-hakios-devices files=1742 dat=0 stem_srmstore=0 comp=0
+WIFI3-artifacts files=5 dat=0 stem_srmstore=0 comp=0
+WIFI3-UniXNU files=14212 dat=0 stem_srmstore=0 comp=0
+WIFI3-UniXNU-sweet files=62 dat=0 stem_srmstore=0 comp=0
+WIFI3-xnu files=11477 dat=0 stem_srmstore=0 comp=0
+WIFI3-xnu-deps files=17611 dat=0 stem_srmstore=0 comp=0
+elapsed=0.60s cap=45.0s
+SRMDAT1-HARNESS PASS

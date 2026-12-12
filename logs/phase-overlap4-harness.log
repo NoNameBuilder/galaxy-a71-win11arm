@@ -1,0 +1,82 @@
+PASS  fd18 img sha MATCH pin 98132104...a41 size 1564672 (mismatch headline STOP if not)  981321046441cc57396c9d7c8743e624c9aba139efef1b8a871b74a6b46e4a41
+PASS  fd18 gzip EOF + unused DTB 388050 ks=1559353  ks=1559353
+PASS  fd18 embedded FD sha pinned size 3145728  e272a56637199fcd
+PASS  fd18 count=89 arr=0xc070 tbl pinned (MATCH FD18DESC1 or headline)  count=89 arr=0xc070 tbl=b3c605269ad0fc2710bd5d1d5bfab9cfd66edf80153362e3450997922f31d460
+PASS  fd18 pads zero
+PASS  fd18 img read-only hash stable (hash spot)
+PASS  a71.dsc:68 PcdSystemMemoryBase|0x80000000 live  gArmTokenSpaceGuid.PcdSystemMemoryBase|0x80000000
+PASS  MemoryInitPei.c:65 guard < PcdSystemMemoryBase + :66 continue live  if (CurrentRegion->Address < FixedPcdGet64 (PcdSystemMemoryBase)) {
+PASS  VALIDMAP1 token gArmTokenSpaceGuid.PcdSystemMemoryBase|0x800
+PASS  VALIDMAP1 token a71.dsc:68
+PASS  VALIDMAP1 token 0x80000000
+PASS  VALIDMAP1 token CurrentRegion->Address < FixedPcdGet64 (PcdS
+PASS  QTNEIGH1 QTIMER row verbatim cross-check  | idx84 | `QTIMER` | `0xd810` | `0x17c00000` | `0x110000` | 
+PASS  FD18DESC1 overlaps=4 token
+RUNNING-MAX pairs=4 sizes=[(('APSS_WDT_TMR1', 'QTIMER'), '0xf0000'), (('DISP_CC', 'MDSS'), '0x34000'), (('GPU_CC', 'GPU_CPR'), '0x6000'), (('IMEM Base', 'IMEM Cookie Base'), '0x1000')]
+INTERVAL pairs=4 [idx56 'GPU_CC' 0x05090000+0x10000 x idx57 'GPU_CPR' 0x0509a000+0x4000 = 0x4000] [idx87 'MDSS' 0x0ae00000+0x134000 x idx77 'DISP_CC' 0x0af00000+0x20000 = 0x20000] [idx42 'IMEM Base' 0x14680000+0x2b000 x idx43 'IMEM Cookie Base' 0x146aa000+0x1000 = 0x1000] [idx84 'QTIMER' 0x17c00000+0x100000 x idx85 'APSS_WDT_TMR1' 0x17c10000+0x1000 = 0x1000]
+PASS  running-max overlaps=4 (FD18DESC1)
+PASS  interval-intersect pairs=4 same unordered pair set
+PAIR1 idxA=56 nameA='GPU_CC' baseA=0x05090000 sizeA=0x10000 endA=0x050a0000 | idxB=57 nameB='GPU_CPR' baseB=0x0509a000 sizeB=0x4000 endB=0x0509e000 | excess(A_end-B_base)=0x6000 interval=0x4000 | guardA baseA < 0x80000000 guardB baseB < 0x80000000
+PASS  pair1 GPU_CC x1 idx56 0x05090000+0x10000 / GPU_CPR x1 idx57 0x0509a000+0x4000 records exact
+PASS  pair1 arithmetic excess 0x6000 interval 0x4000 exact  excess=0x6000 interval=0x4000
+PAIR2 idxA=87 nameA='MDSS' baseA=0x0ae00000 sizeA=0x134000 endA=0x0af34000 | idxB=77 nameB='DISP_CC' baseB=0x0af00000 sizeB=0x20000 endB=0x0af20000 | excess(A_end-B_base)=0x34000 interval=0x20000 | guardA baseA < 0x80000000 guardB baseB < 0x80000000
+PASS  pair2 MDSS x1 idx87 0x0ae00000+0x134000 / DISP_CC x1 idx77 0x0af00000+0x20000 records exact
+PASS  pair2 arithmetic excess 0x34000 interval 0x20000 exact  excess=0x34000 interval=0x20000
+PAIR3 idxA=42 nameA='IMEM Base' baseA=0x14680000 sizeA=0x2b000 endA=0x146ab000 | idxB=43 nameB='IMEM Cookie Base' baseB=0x146aa000 sizeB=0x1000 endB=0x146ab000 | excess(A_end-B_base)=0x1000 interval=0x1000 | guardA baseA < 0x80000000 guardB baseB < 0x80000000
+PASS  pair3 IMEM Base x1 idx42 0x14680000+0x2b000 / IMEM Cookie Base x1 idx43 0x146aa000+0x1000 records exact
+PASS  pair3 arithmetic excess 0x1000 interval 0x1000 exact  excess=0x1000 interval=0x1000
+PAIR4 idxA=84 nameA='QTIMER' baseA=0x17c00000 sizeA=0x100000 endA=0x17d00000 | idxB=85 nameB='APSS_WDT_TMR1' baseB=0x17c10000 sizeB=0x1000 endB=0x17c11000 | excess(A_end-B_base)=0xf0000 interval=0x1000 | guardA baseA < 0x80000000 guardB baseB < 0x80000000
+PASS  pair4 QTIMER x1 idx84 0x17c00000+0x100000 / APSS_WDT_TMR1 x1 idx85 0x17c10000+0x1000 records exact
+PASS  pair4 arithmetic excess 0xf0000 interval 0x1000 exact  excess=0xf0000 interval=0x1000
+PASS  QTIMER pair reproduces 0xf0000 excess (QTNEIGH1) or headline  got=983040
+GUARD validation-reachable pairs (current/lower >=0x80000000)=0/4 rows>=0/8 pairs-any>=0/4
+PASS  guard: all 8 pair bases < 0x80000000
+PASS  validation-reachable pairs count = 0/4 (current>=base)
+PASS  validation-reachable pairs-any count = 0/4
+PASS  audit token OVERLAP4-PAIRS-NAMED
+PASS  audit token 981321046441cc57396c9d7c8743e624c9aba139efef
+PASS  audit token e272a56637199fcdaab01320cd7f1da1f3d298661721
+PASS  audit token b3c605269ad0fc2710bd5d1d5bfab9cfd66edf801533
+PASS  audit token count=89
+PASS  audit token overlaps=4
+PASS  audit token 0x80000000
+PASS  audit token a71.dsc:68
+PASS  audit token validation-reachable
+PASS  audit token 0/4
+PASS  audit token < 0x80000000
+PASS  audit token 1564672
+PASS  audit token 3145728
+PASS  audit token 0xc070
+PASS  audit token GPU_CC
+PASS  audit token GPU_CPR
+PASS  audit token 0x05090000
+PASS  audit token 0x0509a000
+PASS  audit token 0x6000
+PASS  audit token 0x4000
+PASS  audit token MDSS
+PASS  audit token DISP_CC
+PASS  audit token 0x0ae00000
+PASS  audit token 0x0af00000
+PASS  audit token 0x34000
+PASS  audit token 0x20000
+PASS  audit token IMEM Base
+PASS  audit token IMEM Cookie Base
+PASS  audit token 0x14680000
+PASS  audit token 0x146aa000
+PASS  audit token 0x1000
+PASS  audit token 0x2b000
+PASS  audit token QTIMER
+PASS  audit token APSS_WDT_TMR1
+PASS  audit token 0x17c00000
+PASS  audit token 0x17c10000
+PASS  audit token 0x100000
+PASS  audit token 0xf0000
+PASS  audit token idx56
+PASS  audit token idx57
+PASS  audit token idx87
+PASS  audit token idx77
+PASS  audit token idx42
+PASS  audit token idx43
+PASS  audit token idx84
+PASS  audit token idx85
+RESULT PASS

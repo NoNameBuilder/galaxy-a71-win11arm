@@ -1,0 +1,12 @@
+GPU13-Graphics root=/home/signalss/galaxy-a71-win11arm/vendor/drivers/Drivers/Graphics files=31 dat_exact=0 stem_srmstore=0 comp=0 elapsed=0.0
+WIFI3-galaxy root=/home/signalss/galaxy-a71-win11arm files=32392 dat_exact=0 stem_srmstore=0 comp=0 elapsed=0.0
+WIFI3-a71-mainline root=/home/signalss/a71-mainline files=183026 dat_exact=0 stem_srmstore=0 comp=0 elapsed=0.4
+WIFI3-a71-uefi root=/home/signalss/a71/uefi files=19064 dat_exact=0 stem_srmstore=0 comp=0 elapsed=0.4
+WIFI3-hakios root=/home/signalss/a71/hakios files=1816 dat_exact=0 stem_srmstore=0 comp=0 elapsed=0.4
+WIFI3-hakios-devices root=/home/signalss/a71/hakios-devices files=1742 dat_exact=0 stem_srmstore=0 comp=0 elapsed=0.4
+WIFI3-artifacts root=/home/signalss/a71/artifacts files=5 dat_exact=0 stem_srmstore=0 comp=0 elapsed=0.4
+WIFI3-UniXNU root=/home/signalss/a71/UniXNU files=14212 dat_exact=0 stem_srmstore=0 comp=0 elapsed=0.5
+WIFI3-UniXNU-sweet root=/home/signalss/a71/UniXNU-sweet files=62 dat_exact=0 stem_srmstore=0 comp=0 elapsed=0.5
+WIFI3-xnu root=/home/signalss/a71/xnu-12377-hakios files=11477 dat_exact=0 stem_srmstore=0 comp=0 elapsed=0.5
+WIFI3-xnu-deps root=/home/signalss/a71/xnu-12377-hakios-deps files=17611 dat_exact=0 stem_srmstore=0 comp=0 elapsed=0.6
+TOTAL_ELAPSED 0.58

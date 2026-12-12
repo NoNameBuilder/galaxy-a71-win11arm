@@ -1,0 +1,2 @@
+CLEANUP rm -rf tmp/phase-wdtoffset1
+VERIFY absent tmp/phase-wdtoffset1 OK

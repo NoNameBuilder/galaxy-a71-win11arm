@@ -1,0 +1,51 @@
+PASS size 1885
+PASS lines 73
+PASS sha256 spot
+PASS hash stable in-run
+PASS segment :51 verbatim
+PASS segment :52 verbatim
+PASS segment :53 verbatim
+PASS segment :54 verbatim
+PASS segment :55 verbatim
+PASS segment :56 verbatim
+PASS segment :57 verbatim
+PASS segment :58 verbatim
+PASS segment :59 verbatim
+PASS segment :60 verbatim
+PASS segment :61 verbatim
+PASS segment :62 verbatim
+PASS :50 predecessor comment verbatim
+PASS token 'mov' x2 lines=[51, 54]
+PASS token 'sp' x1 lines=[51]
+PASS token 'mrs' x0 lines=[]
+PASS token 'msr' x0 lines=[]
+PASS token 'bl' x0 lines=[]
+PASS token 'b' x1 lines=[57]
+PASS token 'add' x0 lines=[]
+PASS setup-class lines exact (5)
+PASS :62 last segment line verbatim
+PASS :62 comment-class (not label/instruction)
+PASS :63 ldr SecEntry verbatim
+PASS boundary arithmetic 62+1=63, 63-51=12, len=12
+PASS MAINENTRY1-AUDIT.md quotes 'MAINENTRY-BODY-NAMED'
+PASS MAINENTRY1-AUDIT.md quotes 'ASM_PFX (MainEntryPoint):'
+PASS MAINENTRY1-AUDIT.md quotes '  mov   sp, x2'
+PASS MAINENTRY1-AUDIT.md quotes '1cb5a13059605947d4b8998279d054a68d788824407f2a19f6a8178509139e39'
+PASS SECENTRYLD1-AUDIT.md quotes 'SECENTRYLD-SEGMENT-NAMED'
+PASS SECENTRYLD1-AUDIT.md quotes '  ldr   x1, =ASM_PFX (SecEntry)'
+PASS SECENTRYLD1-AUDIT.md quotes '  // tree, so UniXNURamDiskDxe rejected it and no initrd volume ever appeared.'
+PASS SECENTRYLD1-AUDIT.md quotes '  mov   sp, x2'
+PASS verdict token in audit
+PASS audit quotes '  mov   sp, x2'
+PASS audit quotes '  // Clear Stack'
+PASS audit quotes '  mov   x3, xzr'
+PASS audit quotes '0:stp   x3, x3, [x0], #16'
+PASS audit quotes '  cmp   x0, x2'
+PASS audit quotes '  b.lt  0b'
+PASS audit quotes "  // Set Jump Location. SecEntry takes the previous stage's argument in x0,"
+PASS audit quotes '  // which is where the PCS puts the first parameter: it was being passed in x1'
+PASS audit quotes '  // and SecEntry then published the address of SecEntry itself as the device'
+PASS audit quotes '  // tree, so UniXNURamDiskDxe rejected it and no initrd volume ever appeared.'
+PASS audit quotes '  ldr   x1, =ASM_PFX (SecEntry)'
+PASS audit quotes '1cb5a13059605947d4b8998279d054a68d788824407f2a19f6a8178509139e39'
+RESULT PASS fails=0 target=/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Sec/AArch64/ModuleEntryPoint.S

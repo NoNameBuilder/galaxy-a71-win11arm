@@ -1,0 +1,2 @@
+PASS tmp/phase-changedesc1 absent after rm -rf (cleanup before postcleanup runs)
+PASS tmp/phase-changedesc1 absent final (after postcleanup seed rmdir)

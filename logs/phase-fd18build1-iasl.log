@@ -1,0 +1,323 @@
+iasl_rc=1
+
+Intel ACPI Component Architecture
+ASL+ Optimizing Compiler/Disassembler version 20251212
+Copyright (c) 2000 - 2025 Intel Corporation
+
+Use -h option for help information
+
+Option requires a single-character suboption: -o
+
+FIX rerun FD17 form: iasl -vw 6035 <patched DSL> cwd=/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1 (prior -o form rc1 retained above)
+
+Intel ACPI Component Architecture
+ASL+ Optimizing Compiler/Disassembler version 20251212
+Copyright (c) 2000 - 2025 Intel Corporation
+
+ASL Input:     /home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl -  162122 bytes    996 keywords      0 source lines
+AML Output:    /home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.aml -   16422 bytes    301 opcodes     695 named objects
+
+Compilation successful. 0 Errors, 0 Warnings, 99 Remarks, 369 Optimizations
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl     48:             Method (_CRS, 0, NotSerialized)
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.PEP0._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl     50:                 Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.PEP0._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    100:             Method (_CRS, 0, NotSerialized)
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.SPMI._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    102:                 Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.SPMI._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    108:                         Method (CONF, 0, NotSerialized)
+Remark   2120 -                               Control Method should be made Serialized due to creation of named objects within ^  (\_SB.SPMI.CONF)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    110:                             Name (XBUF, Buffer (0x1A)
+Remark   2173 -   Creation of named objects within a method is highly inefficient, use globals or method local variables instead ^  (\_SB.SPMI.CONF)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    135:             Method (PMCF, 0, NotSerialized)
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.PMIC.PMCF)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    137:             Name (CFG0, Package (0x04)
+Remark   2173 -                                                                                                  ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.PMIC.PMCF)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    171:             Method (_CRS, 0, NotSerialized)  // _CRS: Current Resource Settings
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.PM01._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    173:                 Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.PM01._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    203:             Method (_CRS, 0, NotSerialized)  // _CRS: Current Resource Settings
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.PMAP._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    205:                 Name (RBUF, Buffer (0x02)
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.PMAP._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    241:             Method (_GRT, 0, NotSerialized)  // _GRT: Get Real Time
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.PRTC._GRT)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    243:                 Name (BUFF, Buffer (0x1A){})
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.PRTC._GRT)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    245:                 CreateField (BUFF, 0x90, 0x20, ACT1)
+Remark   2089 -                                                                                                      Object is not referenced ^  (Name [ACT1] is within a method [_GRT])
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    246:                 CreateField (BUFF, 0xB0, 0x20, ACW1)
+Remark   2089 -                                                                                                      Object is not referenced ^  (Name [ACW1] is within a method [_GRT])
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    251:             Method (_SRT, 1, NotSerialized)  // _SRT: Set Real Time
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.PRTC._SRT)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    253:                 Name (BUFF, Buffer (0x32){})
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.PRTC._SRT)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    281:             Method (_CRS, 0, NotSerialized)
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.GIO0._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    283:                 Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.GIO0._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    291:             Method (OFNI, 0, NotSerialized)
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.GIO0.OFNI)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    293:                 Name (RBUF, Buffer (0x02) { "w" })
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.GIO0.OFNI)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    308:             Method (_CRS, 0, NotSerialized)
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.MMU0._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    310:                 Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.MMU0._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    407:             Method (_CRS, 0, NotSerialized)
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.MMU1._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    409:                 Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.MMU1._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    436:             Method (_CRS, 0, NotSerialized)
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.UFS0._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    438:                 Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.UFS0._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    467:             Method (_CRS, 0, NotSerialized)
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.SDC2._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    469:                 Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.SDC2._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    646:             Method (_CRS, 0, NotSerialized)
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.UARD._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    648:                 Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.UARD._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    668:             Method (_CRS, 0, NotSerialized)
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.SPI2._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    670:                 Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.SPI2._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    689:             Method (_CRS, 0, NotSerialized)
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.I2C3._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    691:                 Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.I2C3._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    710:             Method (_CRS, 0, NotSerialized)
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.SP07._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    712:                 Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.SP07._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    746:             Method (_CRS, 0, NotSerialized)
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.I2C1._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    748:                 Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.I2C1._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    767:             Method (_CRS, 0, NotSerialized)
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.I2C8._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    769:                 Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.I2C8._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    791:             Method (_CRS, 0, NotSerialized)  // _CRS: Current Resource Settings
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.TSC1._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    793:                 Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.TSC1._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    916:             Method (_CRS, 0, NotSerialized)  // _CRS: Current Resource Settings
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.SPK1._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    918:                 Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.SPK1._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    954:             Method (_CRS, 0, NotSerialized)
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.IC10._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl    956:                 Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.IC10._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1033:             Method (_CRS, 0, NotSerialized)
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.GPU0._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1035:                 Name (ABUF, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.GPU0._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1067:             Method (_CRS, 0, NotSerialized)  // _CRS: Current Resource Settings
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.ADC1._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1069:                 Name (INTB, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.ADC1._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1090:                 Name (NAM, Buffer (0x0A)
+Remark   2173 -                                                                                                     ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.ADC1._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1094:                 Name (VUSR, Buffer (0x0C)
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.ADC1._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1099:                 Name (VBTM, Buffer (0x0C)
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.ADC1._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1200:             Method (_CRS, 0, NotSerialized)  // _CRS: Current Resource Settings
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.ADC2._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1202:                 Name (INTB, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.ADC2._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1223:                 Name (NAM, Buffer (0x0A)
+Remark   2173 -                                                                                                     ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.ADC2._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1227:                 Name (VUSR, Buffer (0x0C)
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.ADC2._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1232:                 Name (VBTM, Buffer (0x0C)
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.ADC2._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1349:             Method (_CRS, 0, NotSerialized)
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.BTNS._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1351:                 Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.BTNS._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1428:         Method (_CRS, 0, NotSerialized)
+Remark   2120 -               Control Method should be made Serialized due to creation of named objects within ^  (\_SB.UAR4._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1430:             Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                  ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.UAR4._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1454:         Method (_CRS, 0, NotSerialized)
+Remark   2120 -               Control Method should be made Serialized due to creation of named objects within ^  (\_SB.BTH0._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1456:             Name (PBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                  ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.BTH0._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1480:         Method (_CRS, 0, NotSerialized)
+Remark   2120 -               Control Method should be made Serialized due to creation of named objects within ^  (\_SB.AMSS._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1482:             Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                  ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.AMSS._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1501:             Method (_CRS, 0, NotSerialized)
+Remark   2120 -                   Control Method should be made Serialized due to creation of named objects within ^  (\_SB.AMSS.QWLN._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1503:                 Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                      ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.AMSS.QWLN._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1589:         Method (_CRS, 0, NotSerialized)
+Remark   2120 -               Control Method should be made Serialized due to creation of named objects within ^  (\_SB.GLNK._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1591:             Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                  ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.GLNK._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   1809:         Method (CTPM, 0, NotSerialized)
+Remark   2120 -               Control Method should be made Serialized due to creation of named objects within ^  (\_SB.PEP0.CTPM)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   2589:         Method (_CRS, 0, NotSerialized)
+Remark   2120 -               Control Method should be made Serialized due to creation of named objects within ^  (\_SB.ADSP._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   2591:             Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                  ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.ADSP._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   2609:         Method (_CRS, 0, NotSerialized)
+Remark   2120 -               Control Method should be made Serialized due to creation of named objects within ^  (\_SB.CDSP._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   2611:             Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                  ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.CDSP._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   2727:         Method (_CRS, 0, NotSerialized)
+Remark   2120 -               Control Method should be made Serialized due to creation of named objects within ^  (\_SB.QSM._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   2729:             Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                  ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.QSM._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   2827:         Method (_CRS, 0, NotSerialized)
+Remark   2120 -               Control Method should be made Serialized due to creation of named objects within ^  (\_SB.GSI._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   2829:             Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                  ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.GSI._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   2859:         Method (_CRS, 0, NotSerialized)
+Remark   2120 -               Control Method should be made Serialized due to creation of named objects within ^  (\_SB.IPA._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   2861:             Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                  ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.IPA._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   2939:         Method (_CRS, 0, NotSerialized)
+Remark   2120 -               Control Method should be made Serialized due to creation of named objects within ^  (\_SB.BAM1._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   2941:             Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                  ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.BAM1._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   2958:         Method (_CRS, 0, NotSerialized)
+Remark   2120 -               Control Method should be made Serialized due to creation of named objects within ^  (\_SB.BAME._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   2960:             Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                  ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.BAME._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   2977:             Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                  ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.QGP0._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   2997:             Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                  ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.QGP1._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   3213:         Method (_CRS, 0, NotSerialized)
+Remark   2120 -               Control Method should be made Serialized due to creation of named objects within ^  (\_SB.CAMP._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   3215:             Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                  ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.CAMP._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   3268:         Method (PERF, 0, NotSerialized)
+Remark   2120 -               Control Method should be made Serialized due to creation of named objects within ^  (\_SB.CAMP.PERF)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   3270:             Name (EBUF, Package (0x01)
+Remark   2173 -                                                                                                  ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.CAMP.PERF)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   3414:         Method (_CRS, 0, NotSerialized)
+Remark   2120 -               Control Method should be made Serialized due to creation of named objects within ^  (\_SB.JPGE._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   3416:             Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                  ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.JPGE._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   3438:         Method (PERF, 0, NotSerialized)
+Remark   2120 -               Control Method should be made Serialized due to creation of named objects within ^  (\_SB.JPGE.PERF)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   3440:             Name (EBUF, Package (0x02)
+Remark   2173 -                                                                                                  ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.JPGE.PERF)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   3597:         Method (_CRS, 0, NotSerialized)
+Remark   2120 -               Control Method should be made Serialized due to creation of named objects within ^  (\_SB.MPCS._CRS)
+
+/home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.dsl   3599:             Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                                                  ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.MPCS._CRS)
+
+iasl_rc=0
+compiled MISSING
+iasl output alongside input: /home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/acpi/merged9/a71-merged9.aml size=16422 sha=b1ba38cf1b79e382d66f05332980021aacc940928a0a8deda329f93cc82e19b7
+copied_to_scratch_ref /home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/DSDT.aml sha=b1ba38cf1b79e382d66f05332980021aacc940928a0a8deda329f93cc82e19b7 match=True
+copied_to /home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/uefi/Silicium-ACPI/Platforms/Samsung/a71/DSDT.aml size=16422 sha=b1ba38cf1b79e382d66f05332980021aacc940928a0a8deda329f93cc82e19b7 match=True
+old_fd17_dsdt_sha=801873cae236f0475ebfafe332b08dfb33829aab3751806ee5c92b81cdaa23dc ne=True

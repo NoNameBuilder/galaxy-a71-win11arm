@@ -1,0 +1,2 @@
+scratch tmp/phase-keppatch1 absent=True
+seed copy removed by harness; dir removed (rmdir in harness, rm -rf no-op)

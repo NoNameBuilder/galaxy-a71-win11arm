@@ -1,0 +1,68 @@
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS opens/closes/xmls [213822, 228737, 234218, 239219, 244143, 249037]
+PASS panels + preceding PanelName offsets ['VirtioDSI', 'AMS622MR01', 'AMB667UM06', 'AMS667UK01', 'AMS646UJ01', 'AMS670TA01']
+PASS inners MATCH [17, 30, 282, 225, 219, 135]
+PASS body1 rows actual==DSIXML1 claim 1 actual=1
+PASS body2 rows actual==DSIXML1 claim 3 actual=3
+PASS body3 rows actual==DSIXML1 claim 23 actual=23
+PASS body4 rows actual==DSIXML1 claim 18 actual=18
+PASS body5 rows actual==DSIXML1 claim 17 actual=17
+PASS body6 rows actual==DSIXML1 claim 12 actual=12
+PASS hexbytes per body MATCH [3, 9, 94, 75, 73, 45]
+PASS body1 rows verbatim MATCH [(213839, '    32 00 00')]
+PASS body2 rows verbatim MATCH [(228754, ' FF a0'), (228761, ' FE 00 00 00'), (228774, ' 29 29 00')]
+PASS body1 first-bytes list 32
+PASS body2 first-bytes list FF,FE,29
+PASS body3 first9 lines MATCH
+PASS body4 first9 lines MATCH
+PASS body5 first9 lines MATCH
+PASS body6 first6 lines MATCH
+PASS body1 full-line prefix vs body3 =0 0
+PASS body2 full-line prefix vs body3 =0 0
+PASS body4 full-line prefix vs body3 =8 8
+PASS body5 full-line prefix vs body3 =8 8
+PASS body6 full-line prefix vs body3 =5 5
+PASS body3 prefix vs itself ref=23 23
+PASS body4 prefix reproduces BODY4REG1 8 8
+PASS body1 divergence row1 differs from body3 b1='    32 00 00' b3='05 11 00'
+PASS body2 divergence row1 differs from body3 b2=' FF a0' b3='05 11 00'
+PASS body4 divergence row9 differs from body3 b4='29 B9 00 00 14 18 00 00 00 10' b3='29 FC 5A 5A'
+PASS body5 divergence row9 differs from body3 b5='29 D7 00 00 0D 0A 0C 01' b3='29 FC 5A 5A'
+PASS body6 divergence row6 differs from body3 b6='29 F0 5A 5A' b3='29 2A 00 00 04 37'
+PASS divergence lines b4row9/b5row9/b6row6 vs b3 b4='29 B9 00 00 14 18 00 00 00 10' b5='29 D7 00 00 0D 0A 0C 01' b6='29 F0 5A 5A' b3r9='29 FC 5A 5A' b3r6='29 2A 00 00 04 37'
+PASS audit token ALLPREFIX-TABLE-NAMED
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token ALLPREFIX_OPENS=213822,228737,234218,239219,244143,249037
+PASS audit token ALLPREFIX_CLOSES=213856,228784,234517,239461,244379,249189
+PASS audit token ALLPREFIX_XMLS=211892,224460,230033,235034,239958,244854
+PASS audit token ALLPREFIX_PANELS=VirtioDSI,AMS622MR01,AMB667UM06,AMS667UK01,AMS646UJ01,AMS670TA01
+PASS audit token ALLPREFIX_PANELNAME_OFFS=211934,224498,230071,235072,239996,244892
+PASS audit token ALLPREFIX_INNERS=17,30,282,225,219,135
+PASS audit token ALLPREFIX_ROWS_ACTUAL=1,3,23,18,17,12
+PASS audit token ALLPREFIX_ROWS_CLAIM=1,3,23,18,17,12
+PASS audit token ALLPREFIX_HEXBYTES=3,9,94,75,73,45
+PASS audit token ALLPREFIX_PREFIX_B1=0
+PASS audit token ALLPREFIX_PREFIX_B2=0
+PASS audit token ALLPREFIX_PREFIX_B3_REF=23
+PASS audit token ALLPREFIX_PREFIX_B4=8
+PASS audit token ALLPREFIX_PREFIX_B5=8
+PASS audit token ALLPREFIX_PREFIX_B6=5
+PASS audit token ALLPREFIX_DIVERGENCE_B1=1
+PASS audit token ALLPREFIX_DIVERGENCE_B2=1
+PASS audit token ALLPREFIX_DIVERGENCE_B4=9
+PASS audit token ALLPREFIX_DIVERGENCE_B5=9
+PASS audit token ALLPREFIX_DIVERGENCE_B6=6
+PASS audit token ALLPREFIX_B1_FIRST=32
+PASS audit token ALLPREFIX_B2_FIRST=FF,FE,29
+PASS audit token ALLPREFIX_B1_ROW1_TOKENS=32,00,00
+PASS audit token ALLPREFIX_B2_ROW1_TOKENS=FF,a0
+PASS audit token ALLPREFIX_B2_ROW2_TOKENS=FE,00,00,00
+PASS audit token ALLPREFIX_B2_ROW3_TOKENS=29,29,00
+PASS audit token 29 B9 00 00 14 18 00 00 00 10
+PASS audit token 29 D7 00 00 0D 0A 0C 01
+PASS audit token 29 FC 5A 5A
+PASS audit token 29 2A 00 00 04 37
+PASS audit token 29 F0 5A 5A
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-allprefix1
+RESULT PASS checks=67 failed=0 []

@@ -1,0 +1,23 @@
+PASS  pin Silicon/Qualcomm/QcomPkg/Library/ErrataPatchesLib/ErrataPatchesLib.c sha+len+lines  93abd8ce8412 len=1618
+PASS  pin Silicon/Qualcomm/MooreaPkg/MooreaPkg.dsc.inc sha+len+lines  6c068ce30cc3 len=2144
+PASS  pin Silicon/Qualcomm/QcomPkg/QcomPkg.dsc.inc sha+len+lines  57986ebaec62 len=1705
+PASS  pin Platforms/Samsung/a71Pkg/a71.dsc sha+len+lines  ed82f9d778b5 len=5712
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/KernelErrataPatcherLib.c sha+len+lines  d493a1a32877 len=5243
+PASS  def :44 VOID :45 name :46 Base :47 End :48 { :49 #if :51 helper :52 #endif :53 }
+PASS  caller spot KEPPATCH1 :99 call-only token (drift none)
+PASS  helper/scan :15 #if :17 name :22 loop [Base,End) :24 read :26 mrs-comment :27 pattern 0xD5381020 :28 continue
+PASS  macro definition MooreaPkg.dsc.inc:20 = 0 verbatim
+PASS  a71 chain: a71.dsc:35 Moorea :20=0 :25 Qcom inc :37 ErrataPatchesLib->Qcom; a71 override x0
+PASS  scoped grep QcomErrataDir files=8 hits=[('Silicon/Qualcomm/QcomPkg/Library/ErrataPatchesLib/ErrataPatchesLib.c', 15), ('Silicon/Qualcomm/QcomPkg/Library/ErrataPatchesLib/ErrataPatchesLib.c', 49), ('Silicon/Qualcomm/QcomPkg/Library/ErrataPatchesLib/ShellCode.h', 14)]  n=8 hits=[('Silicon/Qualcomm/QcomPkg/Library/ErrataPatchesLib/ErrataPatchesLib.c', 15), ('Silicon/Qualcomm/QcomPkg/Library/ErrataPatchesLib/ErrataPatchesLib.c', 49), ('Silicon/Qualcomm/QcomPkg/Library/ErrataPatchesLib/ShellCode.h', 14)]
+PASS  scoped grep MooreaPkgDir files=6 hits=[('Silicon/Qualcomm/MooreaPkg/MooreaPkg.dsc.inc', 20)]  n=6 hits=[('Silicon/Qualcomm/MooreaPkg/MooreaPkg.dsc.inc', 20)]
+PASS  scoped grep QcomPkgDir files=81 hits=[('Silicon/Qualcomm/QcomPkg/Library/ErrataPatchesLib/ErrataPatchesLib.c', 15), ('Silicon/Qualcomm/QcomPkg/Library/ErrataPatchesLib/ErrataPatchesLib.c', 49), ('Silicon/Qualcomm/QcomPkg/Library/ErrataPatchesLib/ShellCode.h', 14), ('Silicon/Qualcomm/QcomPkg/QcomPkg.dsc.inc', 13)]  n=81 hits=[('Silicon/Qualcomm/QcomPkg/Library/ErrataPatchesLib/ErrataPatchesLib.c', 15), ('Silicon/Qualcomm/QcomPkg/Library/ErrataPatchesLib/ErrataPatchesLib.c', 49), ('Silicon/Qualcomm/QcomPkg/Library/ErrataPatchesLib/ShellCode.h', 14), ('Silicon/Qualcomm/QcomPkg/QcomPkg.dsc.inc', 13)]
+PASS  scoped grep a71PkgDir files=20 hits=[]  n=20 hits=[]
+PASS  scoped grep SiliciumPkgDir files=96 hits=[]  n=96 hits=[]
+PASS  CC_FLAGS propagation QcomPkg.dsc.inc:13 token
+PASS  guard :15 ±4 (:11-19): include AssemblyUtils/ShellCode, #if, VOID helper Base/End
+PASS  guard :49 ±4 (:45-53): name Base/End { #if comment helper #endif }
+PASS  write :31 comment :32 ARM64_INSTRUCTION=0xD2800000|reg x1; flush :35 WriteBack :36 Invalidate; DEBUG :39
+PASS  count token x0: 'Count' absent in def file (Current cursor only)
+PASS  a71 compiled effect x0: macro=0 ifdefs out helper :15-42 + call :49-52
+PASS  audit tokens present
+RESULT PASS

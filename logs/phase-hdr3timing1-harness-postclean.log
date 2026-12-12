@@ -1,0 +1,66 @@
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS block bounds 230033..234218 len4185 xml/open (4185, b'<?xml')
+PASS core 18 timing tags exact (tag@,val@,value) []
+PASS audit core row HorizontalActive
+PASS audit core row HorizontalFrontPorch
+PASS audit core row HorizontalBackPorch
+PASS audit core row HorizontalSyncPulse
+PASS audit core row HorizontalSyncSkew
+PASS audit core row HorizontalLeftBorder
+PASS audit core row HorizontalRightBorder
+PASS audit core row VerticalActive
+PASS audit core row VerticalFrontPorch
+PASS audit core row VerticalBackPorch
+PASS audit core row VerticalSyncPulse
+PASS audit core row VerticalSyncSkew
+PASS audit core row VerticalTopBorder
+PASS audit core row VerticalBottomBorder
+PASS audit core row DSIRefreshRate
+PASS audit core row DSIBitClockFrequency
+PASS audit core row DSITEvSyncStartPos
+PASS audit core row DSITEvSyncInitVal
+PASS DSITiming 26 pairs: 13 Override=True + 13 values exact (26, 13, [])
+PASS audit DSITiming frag DSITimingCLKZeroValue=0x
+PASS audit DSITiming frag DSITimingCLKPostValue=0x
+PASS audit DSITiming frag DSITimingHSRequestValue=
+PASS audit DSITiming frag DSITimingTASureValue=`0x
+PASS 1080 hits exact [230157, 230256]
+PASS 2400 hits exact [230162, 230711, 232233, 232278]
+PASS ctx16 @230157 exact+quoted owner=PanelDescription 'and Mode Panel (1080x2400 24bpp)</Pa'
+PASS ctx16 @230162 exact+quoted owner=PanelDescription 'ode Panel (1080x2400 24bpp)</PanelDe'
+PASS ctx16 @230256 exact+quoted owner=HorizontalActive 'ts="Dot Clocks">1080</HorizontalActi'
+PASS ctx16 @230711 exact+quoted owner=VerticalActive 'ts="Dot Clocks">2400</VerticalActive'
+PASS ctx16 @232233 exact+quoted owner=DSITEvSyncStartPos 'TEvSyncStartPos>2400</DSITEvSyncStar'
+PASS ctx16 @232278 exact+quoted owner=DSITEvSyncInitVal 'ITEvSyncInitVal>2400</DSITEvSyncInit'
+PASS hit owners contain hits (value spans) {230157: (230104, 230122, 'LSI Single DSI Command Mode Panel (1080x2400 24bpp)'), 230162: (230104, 230122, 'LSI Single DSI Command Mode Panel (1080x2400 24bpp)'), 230256: (230219, 230256, '1080'), 230711: (230676, 230711, '2400'), 232233: (232213, 232233, '2400'), 232278: (232259, 232278, '2400')}
+PASS PanelName tag230071 val230082 AMB667UM06 single (230071, 230082, 'AMB667UM06')
+PASS panel +-64 runs @230071 exact+quoted <=10 [(230007, 'dlen (%d), data_idx (%d)'), (230033, '<?xml version="1.0" encoding="utf-8"?><PanelName>AMB667UM06</PanelName><PanelDescription>LSI Single DS')]
+PASS panel +-64 runs @230082 exact+quoted <=10 [(230018, 'data_idx (%d)'), (230033, '<?xml version="1.0" encoding="utf-8"?><PanelName>AMB667UM06</PanelName><PanelDescription>LSI Single DSI Command M')]
+PASS panel +-64 separator \n\x00 @230031,230032 b'\n\x00'
+PASS audit name/id line <Group id="Active Timing">` @2
+PASS audit name/id line <Group id="Display Interface">
+PASS audit name/id line <Group id="DSI Interface">` @2
+PASS audit name/id line <DSIChannelId units="DSI_Chann
+PASS audit name/id line <DSIVirtualId units="DSI_Displ
+PASS block PanelID x0 0
+PASS block PanelId x0 0
+PASS block panel_id x0 0
+PASS Group ids exact
+PASS audit token HDR3TIMING-VALUES-NAMED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token HDR3TIMING_BLOCK_START=230033
+PASS audit token HDR3TIMING_BLOCK_END=234218
+PASS audit token HDR3TIMING_BLOCK_LEN=4185
+PASS audit token HDR3TIMING_CORE_TAGS=18
+PASS audit token HDR3TIMING_DSITIMING_PAIRS=26
+PASS audit token HDR3TIMING_1080_AT=230157,230256
+PASS audit token HDR3TIMING_2400_AT=230162,230711,232233,232278
+PASS audit token HDR3TIMING_PANELNAME_TAG=230071
+PASS audit token HDR3TIMING_PANELNAME_AT=230082
+PASS audit token HDR3TIMING_PANELNAME_VAL=AMB667UM06
+PASS audit token HDR3TIMING_HACT_VAL=230256
+PASS audit token HDR3TIMING_VACT_VAL=230711
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-hdr3timing1
+RESULT PASS checks=64 failed=0 []
+rc=0

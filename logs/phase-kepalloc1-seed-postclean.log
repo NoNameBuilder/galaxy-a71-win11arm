@@ -1,0 +1,20 @@
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/KernelErrataPatcherLib.c sha+len+lines  d493a1a32877 len=5243
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/KernelErrataPatcherLib.h sha+len+lines  542e4fec020f len=686
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/Winload.c sha+len+lines  ced29f86a002 len=6219
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/Winload.h sha+len+lines  db37b2a946b2 len=1273
+PASS  pin Silicon/Silicium/SiliciumPkg/Library/KernelErrataPatcherLib/MemoryAttribute.c sha+len+lines  cef98e82440d len=1445
+PASS  span :60-108 = 49 lines, :60 EFI_STATUS :61 EFIAPI :62 name :67 { :108 }
+PASS  sig params :63 Type :64 MemoryType :65 Pages :66 *Memory verbatim
+PASS  first-15 :60-74: :68 Status decl :70 comment :71 orig call :72 EFI_ERROR :73 return Status :74 }
+PASS  span tail :99 patch :107 return EFI_SUCCESS :108 close
+PASS  gate +-8 :69 blank :76 comment :77 KepParse(*Memory,Pages,MemoryType) :78 SUCCESS :82 restore :85 CRC=0
+PASS  protect actuals :92 FALSE :102 TRUE :99 between = WINLOADPROT1 stated (drift none), deltas vs :77 [+15,+22,+25]  77,92,99,102
+PASS  orig tokens mOrigAllocatePages file [21,71,82,167] span [71,82] (2 quoted in segment)
+PASS  MemoryType span [64,71,77] file [35,43,64,71,77]; EfiLoaderCode span x0 file [43] (NO-FILTER hook / callee-save filter)
+PASS  helper def :30 STATIC :32 name :44-45 setters (callee chain via :77)
+PASS  audit tokens present
+PASS  seed precondition: KepAllocatePagesHook present  0x5dc
+FAIL  KernelErrataPatcherLib.c sha pinned (seed copy)  e00e293b0dd4
+PASS  seed copy KepAllocatePagesHook count 2->1
+PASS  production KernelErrataPatcherLib.c untouched by seed
+RESULT FAIL (1): ['KernelErrataPatcherLib.c sha pinned (seed copy)']

@@ -1,0 +1,1 @@
+PASS VALIDMAP1 live checks (ValidateMemoryMap 41-82, caller :123<loop :126, PcdSystemMemoryBase a71.dsc:68=0x80000000, FD18 bases<base)

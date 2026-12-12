@@ -1,0 +1,5 @@
+scratch_path=tmp/phase-refreshclk1
+scratch_absent=yes
+harness_log=logs/phase-refreshclk1-harness.log
+seed_log=logs/phase-refreshclk1-seed.log (expected FAIL rc1)
+postclean_log=logs/phase-refreshclk1-harness-postclean.log

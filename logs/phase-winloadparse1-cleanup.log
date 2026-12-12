@@ -1,0 +1,4 @@
+scratch tmp/phase-winloadparse1/ removed (rm -rf, harness seed also self-removes)
+verified absent: test ! -e tmp/phase-winloadparse1 -> ABSENT
+post-cleanup runs follow: harness PASS + --seed FAIL rc1 (see -postclean logs)
+LIVE trees read-only; shas pinned in scripts/test-winloadparse1.py unchanged

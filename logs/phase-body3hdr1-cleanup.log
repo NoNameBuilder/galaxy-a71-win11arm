@@ -1,0 +1,2 @@
+scratch tmp/phase-body3hdr1/ absent (verified after harness, seed, and postclean runs)
+deliverables: BODY3HDR1-AUDIT.md scripts/test-body3hdr1.py logs/phase-body3hdr1-harness.log logs/phase-body3hdr1-seed.log logs/phase-body3hdr1-harness-postclean.log logs/phase-body3hdr1-cleanup.log

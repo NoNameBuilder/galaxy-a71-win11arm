@@ -1,0 +1,50 @@
+SEED flipped REGSET-SEQUENCE-NAMED in /home/signalss/galaxy-a71-win11arm/tmp/phase-regset1/seed/REGSET1-AUDIT.md
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS opens/closes/xmls [213822, 228737, 234218, 239219, 244143, 249037]
+PASS body3 bounds+accounting
+PASS post-close499 is not rows
+PASS inner rows 23 full-hex MATCH ROWFF1/ROWPARSE1 rows=23
+PASS first-byte counts {'05': 1, 'FF': 2, '29': 19, 'FE': 1}
+PASS hex bytes sum 94
+PASS sequence first-bytes MATCH 05,FF,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,FF,FE,29
+PASS sequence registers MATCH 11,0A,F0,35,F0,2A,2B,F0,FC,E5,ED,F0,FC,F0,53,51,F0,F0,B9,F0,6E,00,29
+PASS sequence total-lens MATCH 3,2,4,3,4,6,6,4,4,3,4,4,4,4,3,4,4,4,11,4,2,4,3
+PASS sequence payload-lens MATCH 1,0,2,1,2,4,4,2,2,1,2,2,2,2,1,2,2,2,9,2,0,2,1
+PASS register freq all23 15 distinct [('00', 1), ('0A', 1), ('11', 1), ('29', 1), ('2A', 1), ('2B', 1), ('35', 1), ('51', 1), ('53', 1), ('6E', 1), ('B9', 1), ('E5', 1), ('ED', 1), ('F0', 8), ('FC', 2)]
+PASS register freq 29-only 11 distinct [('29', 1), ('2A', 1), ('2B', 1), ('35', 1), ('51', 1), ('53', 1), ('B9', 1), ('E5', 1), ('ED', 1), ('F0', 8), ('FC', 2)]
+PASS F0 rows MATCH [(3, '5A5A'), (5, 'A5A5'), (8, '5A5A'), (12, 'A5A5'), (14, '5A5A'), (17, 'A5A5'), (18, '5A5A'), (20, 'A5A5')]
+PASS F0 payload sequence MATCH ['5A5A', 'A5A5', '5A5A', 'A5A5', '5A5A', 'A5A5', '5A5A', 'A5A5']
+PASS F0 rows all first=29 payload-len2
+PASS 29 first3 regs/payload(len-2) [(3, 'F0', 4, 2), (4, '35', 3, 1), (5, 'F0', 4, 2)]
+PASS 29 first3 long(len>=4) regs/payload(len-2) [(3, 'F0', 4, 2), (5, 'F0', 4, 2), (6, '2A', 6, 4)]
+FAIL audit token REGSET-SEQUENCE-NAMED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token REGSET_BODY3_OPEN=234218
+PASS audit token REGSET_BODY3_CLOSE=234517
+PASS audit token REGSET_BODY3_INNER=282
+PASS audit token REGSET_BODY3_ROWS=23
+PASS audit token REGSET_FIRST_29=19
+PASS audit token REGSET_FIRST_FF=2
+PASS audit token REGSET_FIRST_05=1
+PASS audit token REGSET_FIRST_FE=1
+PASS audit token REGSET_SEQ_FIRST=05,FF,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,FF,FE,29
+PASS audit token REGSET_SEQ_REGS=11,0A,F0,35,F0,2A,2B,F0,FC,E5,ED,F0,FC,F0,53,51,F0,F0,B9,F0,6E,00,29
+PASS audit token REGSET_SEQ_LEN=3,2,4,3,4,6,6,4,4,3,4,4,4,4,3,4,4,4,11,4,2,4,3
+PASS audit token REGSET_SEQ_PAYLEN=1,0,2,1,2,4,4,2,2,1,2,2,2,2,1,2,2,2,9,2,0,2,1
+PASS audit token REGSET_DISTINCT_ALL=15
+PASS audit token REGSET_DISTINCT_29=11
+PASS audit token REGSET_REG_F0=8
+PASS audit token REGSET_REG_FC=2
+PASS audit token REGSET_FREQ_ALL=00x1,0Ax1,11x1,29x1,2Ax1,2Bx1,35x1,51x1,53x1,6Ex1,B9x1,E5x1,EDx1,F0x8,FCx2
+PASS audit token REGSET_F0_ROWS=3,5,8,12,14,17,18,20
+PASS audit token REGSET_F0_PAYLOADS=5A5A,A5A5,5A5A,A5A5,5A5A,A5A5,5A5A,A5A5
+PASS audit token REGSET_SPOT_FIRST3_ROWS=3,4,5
+PASS audit token REGSET_SPOT_FIRST3_REGS=F0,35,F0
+PASS audit token REGSET_SPOT_FIRST3_PAYLOAD=2,1,2
+PASS audit token REGSET_SPOT_LONG3_ROWS=3,5,6
+PASS audit token REGSET_SPOT_LONG3_REGS=F0,F0,2A
+PASS audit token REGSET_SPOT_LONG3_PAYLOAD=2,2,4
+PASS audit token 17+282+18+499+4185=5001
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-regset1
+RESULT FAIL checks=48 failed=1 ['audit token REGSET-SEQUENCE-NAMED']

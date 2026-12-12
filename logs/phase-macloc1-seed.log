@@ -1,0 +1,2 @@
+live OK: sys 2604808 sha MATCH; MacLocation ascii x3 [0x1f6615,0x1f6664,0x1f668c] utf16 x1 [0x1df930]; per-hit runs 8+5+7+7, deduped 17 exact; adjacency exact per hit
+FAIL: audit token missing: 'MACLOC-HITS-NAMED'

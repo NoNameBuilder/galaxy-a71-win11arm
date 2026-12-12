@@ -1,0 +1,80 @@
+size=2875504 sha256=02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c
+
+=== #22 'FlushTLBOnEverySubmit' enc=A start=0x2a3b40 stored=21 entryEnd=0x2a3b55 slot=0x18 slotEnd=0x2a3b58 window=[0x2a3b20,0x2a3b95) len=117
+rawhex: 72757074734163746976650000000000456e61626c6554726173680000000000466c757368544c424f6e45766572795375626d69740000000a0000000000000020002c000a0000004f006600660073006500740000000000410064006400720065007300730000002c000000000000002500690000
+  @0x2a3b20 A len=11 'ruptsActive'
+  @0x2a3b2b Z len=5 '0000000000'
+  @0x2a3b30 A len=11 'EnableTrash'
+  @0x2a3b3b Z len=5 '0000000000'
+  @0x2a3b40 A len=21 'FlushTLBOnEverySubmit'
+  @0x2a3b55 Z len=3 '000000'
+  @0x2a3b58 U len=2 '\\x0a'
+  @0x2a3b5a Z len=6 '000000000000'
+  @0x2a3b60 U len=6 ' ,\\x0a'
+  @0x2a3b66 Z len=2 '0000'
+  @0x2a3b68 U len=12 'Offset'
+  @0x2a3b74 Z len=4 '00000000'
+  @0x2a3b78 U len=14 'Address'
+  @0x2a3b86 Z len=2 '0000'
+  @0x2a3b88 U len=2 ','
+  @0x2a3b8a Z len=6 '000000000000'
+  @0x2a3b90 U len=4 '%i'
+  @0x2a3b94 Z len=1 '00'
+prev #21 'EnableTrash' @0x2a3b30 A storedEnd=0x2a3b3b slotEnd=0x2a3b40 gapPrevEnd->anomStart=5 bytes hex=0000000000 class=zero
+next #23 'Offset' @0x2a3b68 U gapAnomEnd->nextStart=19 bytes hex=0000000a0000000000000020002c000a000000
+  anomEnd->slotEnd=3 hex=000000 interveningSlot=[0x2a3b58,0x2a3b68) len=16 hex=0a0000000000000020002c000a000000 segs=[(2767704, 'U', 2, '\\x0a'), (2767706, 'Z', 6, '000000000000'), (2767712, 'U', 6, ' ,\\x0a'), (2767718, 'Z', 2, '0000')]
+live anomaly bytes match=True
+live #21 match=True 'EnableTrash'
+live #23 match=True 'Offset'
+
+=== #24 'Address' enc=U start=0x2a3b78 stored=14 entryEnd=0x2a3b86 slot=0x10 slotEnd=0x2a3b88 window=[0x2a3b58,0x2a3bc6) len=110
+rawhex: 0a0000000000000020002c000a0000004f006600660073006500740000000000410064006400720065007300730000002c000000000000002500690000000000444356535c257300416c674d6178436c616d7050737461746500000000000000416c674d696e436c616d70507374
+  @0x2a3b58 U len=2 '\\x0a'
+  @0x2a3b5a Z len=6 '000000000000'
+  @0x2a3b60 U len=6 ' ,\\x0a'
+  @0x2a3b66 Z len=2 '0000'
+  @0x2a3b68 U len=12 'Offset'
+  @0x2a3b74 Z len=4 '00000000'
+  @0x2a3b78 U len=14 'Address'
+  @0x2a3b86 Z len=2 '0000'
+  @0x2a3b88 U len=2 ','
+  @0x2a3b8a Z len=6 '000000000000'
+  @0x2a3b90 U len=4 '%i'
+  @0x2a3b94 Z len=4 '00000000'
+  @0x2a3b98 A len=7 'DCVS\\%s'
+  @0x2a3b9f Z len=1 '00'
+  @0x2a3ba0 A len=17 'AlgMaxClampPstate'
+  @0x2a3bb1 Z len=7 '00000000000000'
+  @0x2a3bb8 A len=14 'AlgMinClampPst'
+prev #23 'Offset' @0x2a3b68 U storedEnd=0x2a3b74 slotEnd=0x2a3b78 gapPrevEnd->anomStart=4 bytes hex=00000000 class=zero
+next #25 'DCVS\\%s' @0x2a3b98 A gapAnomEnd->nextStart=18 bytes hex=00002c000000000000002500690000000000
+  anomEnd->slotEnd=2 hex=0000 interveningSlot=[0x2a3b88,0x2a3b98) len=16 hex=2c000000000000002500690000000000 segs=[(2767752, 'U', 2, ','), (2767754, 'Z', 6, '000000000000'), (2767760, 'U', 4, '%i'), (2767764, 'Z', 4, '00000000')]
+live anomaly bytes match=True
+live #23 match=True 'Offset'
+live #25 match=True 'DCVS\\%s'
+
+=== #41 'SleepMode' enc=A start=0x2a3ce0 stored=9 entryEnd=0x2a3ce9 slot=0x10 slotEnd=0x2a3cf0 window=[0x2a3cc0,0x2a3d29) len=105
+rawhex: 50494c526567697374726174696f6e0050494c41637469766174696f6e000000536c6565704d6f646500000000000000413678000000000044697361626c6549434700000000000044697361626c65476d7543470000000044697361626c65476d7541434400000045
+  @0x2a3cc0 A len=15 'PILRegistration'
+  @0x2a3ccf Z len=1 '00'
+  @0x2a3cd0 A len=13 'PILActivation'
+  @0x2a3cdd Z len=3 '000000'
+  @0x2a3ce0 A len=9 'SleepMode'
+  @0x2a3ce9 Z len=7 '00000000000000'
+  @0x2a3cf0 A len=3 'A6x'
+  @0x2a3cf3 Z len=5 '0000000000'
+  @0x2a3cf8 A len=10 'DisableICG'
+  @0x2a3d02 Z len=6 '000000000000'
+  @0x2a3d08 A len=12 'DisableGmuCG'
+  @0x2a3d14 Z len=4 '00000000'
+  @0x2a3d18 A len=13 'DisableGmuACD'
+  @0x2a3d25 Z len=3 '000000'
+  @0x2a3d28 A len=1 'E'
+prev #40 'PILActivation' @0x2a3cd0 A storedEnd=0x2a3cdd slotEnd=0x2a3ce0 gapPrevEnd->anomStart=3 bytes hex=000000 class=zero
+next #42 'DisableICG' @0x2a3cf8 A gapAnomEnd->nextStart=15 bytes hex=000000000000004136780000000000
+  anomEnd->slotEnd=7 hex=00000000000000 interveningSlot=[0x2a3cf0,0x2a3cf8) len=8 hex=4136780000000000 segs=[(2768112, 'A', 3, 'A6x'), (2768115, 'Z', 5, '0000000000')]
+live anomaly bytes match=True
+live #40 match=True 'PILActivation'
+live #42 match=True 'DisableICG'
+
+A6x slot raw: b'A6x\x00\x00\x00\x00\x00' 4136780000000000

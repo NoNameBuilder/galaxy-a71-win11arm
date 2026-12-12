@@ -1,0 +1,2 @@
+live OK: sys MATCH 784600 ec282849...; wlan_pd x1 @0x36d58, WlanPathMapping U x1 @0x36cd0; window 32 runs; slash x5; %s/%d x0; ext .mbn1/.elf4/.img0/.so0
+FAIL: audit token missing: 'msm/modem/wlan_pd'

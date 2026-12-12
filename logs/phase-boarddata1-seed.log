@@ -1,0 +1,2 @@
+live OK: sys 2604808 sha MATCH; BoardDataFilePath ascii x1 [0x1f65a5] utf16 x1 [0x1df8f0]; BoardDataFileName ascii x2 [0x1f65dd,0x1f7838] utf16 x1 [0x1df8c8]; per-hit runs 8+8+5+5+4, deduped 21 exact; adjacency exact per hit
+FAIL: audit token missing: 'BOARDDATA-NAMES-NAMED'

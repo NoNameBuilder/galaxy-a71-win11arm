@@ -1,0 +1,4 @@
+preflight rc=0
+a71Pkg -> /home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/uefi/Platforms/Samsung/a71Pkg
+applied handoff-and-seclog.patch
+

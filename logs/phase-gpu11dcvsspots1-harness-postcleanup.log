@@ -1,0 +1,14 @@
+PASS qcdxkm7150.sys size=2875504 sha256=02b3e5ab121a MATCH (no mismatch headline)
+PASS live byte-equal: anomalies #22/#24/#41 + prev/next #21/#23/#25/#40/#42 at GPU10 offsets
+PASS #22 gaps exact: prevEnd->start 5B zeros 0000000000; anomEnd->next 19B hex 0000000a00000000... (own-slot 3B zeros + intervening)
+PASS #22 intervening slot [0x2a3b58,0x2a3b68) 16B hex exact 0a0000000000000020002c000a000000
+PASS #22 window [0x2a3b20,0x2a3b95) segments cover all bytes, key segs present, no B runs (18 segs)
+PASS #24 gaps exact: prevEnd->start 4B zeros 00000000; anomEnd->next 18B hex 00002c0000000000... (own-slot 2B zeros + intervening)
+PASS #24 intervening slot [0x2a3b88,0x2a3b98) 16B hex exact 2c000000000000002500690000000000
+PASS #24 window [0x2a3b58,0x2a3bc6) segments cover all bytes, key segs present, no B runs (17 segs)
+PASS #41 gaps exact: prevEnd->start 3B zeros 000000; anomEnd->next 15B hex 0000000000000041... (own-slot 7B zeros + intervening)
+PASS #41 intervening slot [0x2a3cf0,0x2a3cf8) 8B hex exact 4136780000000000
+PASS #41 window [0x2a3cc0,0x2a3d29) segments cover all bytes, key segs present, no B runs (15 segs)
+PASS A6x slot literal b'A6x\x00x5' @0x2a3cf0 len3 A + 00x5, one 8B slot before DisableICG
+PASS GPU11DCVSSPOTS1-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

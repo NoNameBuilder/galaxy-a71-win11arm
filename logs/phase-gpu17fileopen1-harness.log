@@ -1,0 +1,29 @@
+PASS DXKM size=2875504 sha256 MATCH 02b3e5ab...
+PASS census 'CreateFile' A x1 U x0 offsets exact
+PASS census 'ZwCreateFile' A x1 U x0 offsets exact
+PASS census 'NtCreateFile' A x0 U x0 offsets exact
+PASS census 'ZwOpenFile' A x0 U x0 offsets exact
+PASS census 'OpenFile' A x0 U x0 offsets exact
+PASS census '\\SystemRoot' A x1 U x5 offsets exact
+PASS census '\\\\SystemRoot' A x0 U x0 offsets exact
+PASS census 'System32' A x0 U x3 offsets exact
+PASS census 'Drivers\\' A x2 U x4 offsets exact
+PASS census 'Drivers\\\\' A x0 U x0 offsets exact
+PASS overlap: CreateFile hit = ZwCreateFile hit +2 (one string, both tokens)
+PASS supplemental lowercase UTF-16LE: system32 x2, drivers\ x3 offsets exact
+PASS control SecureUcodeLoad A x1 @0x2a3ec8, U x0
+PASS first 3 hits by offset exact: \SystemRoot A @0x13da30, Drivers\ U @0x13e320, @0x142cd6
+PASS hit 0x13da30 window 0x13d9d0..0x13da90 runs exact x8
+PASS  hit 0x13da30 .mbn x0 ASCII+UTF-16LE in window
+PASS hit 0x13e320 window 0x13e2c0..0x13e380 runs exact x4
+PASS  hit 0x13e320 .mbn x0 ASCII+UTF-16LE in window
+PASS hit 0x142cd6 window 0x142c76..0x142d36 runs exact x2
+PASS  hit 0x142cd6 .mbn x0 ASCII+UTF-16LE in window
+PASS window runs total x14 (14 = 8/4/2, <=20 quoted; +2 full edge runs = 16 distinct)
+PASS path-like runs in first-3 windows exact x3 @0x13da30/0x13e2e0/0x142c76 verbatim
+PASS W2 left-edge full run UEFIDisplayInfo U @0x13e2b8 (DisplayInfo = tail)
+PASS W3 left-edge full path run @0x142c60 (in-window clipped form = tail)
+PASS distances vs SecureUcodeLoad @0x2a3ec8 exact for all 7 present classes
+PASS nearest present class to SC: Drivers\ A @0x2a2a28 -5280 (0x14a0), none within +-512B
+PASS GPU17FILEOPEN1-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

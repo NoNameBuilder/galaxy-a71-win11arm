@@ -1,0 +1,17 @@
+PASS binary size+sha MATCH size=323584 sha=d4c6d9b0..c1dde6
+PASS uint32 counts 640/480/1920/1080 (actuals) {640: 0, 480: 1, 1920: 2, 1080: 1}
+PASS single offsets (actuals) {640: [], 480: ['0x36c68'], 1920: ['0x2a6d8', '0x2a6e0'], 1080: ['0x2a6e4']}
+PASS adjacent pair offsets (actuals) {(640, 480): [], (480, 640): [], (1080, 1920): [], (1920, 1080): ['0x2a6e0']}
+PASS pair/single lists within cap20, shown complete
+PASS control table pairs MATCH PAIRTABLE1 [(4096, 2160), (3840, 2160), (2560, 1440), (1920, 1280), (1920, 1080), (1280, 720)]
+PASS control (1920,1080) offset 0x2a6e0 in table off=0x2a6e0 membership=Y
+PASS targeted pairs absent from table+file
+PASS derived verdict PAIR640-ONLY-TABLE
+PASS audit BIN_SIZE/BIN_SHA
+PASS audit counts V640/V480/V1920/V1080
+PASS audit single offsets
+PASS audit pair counts
+PASS audit pair offsets
+PASS audit control/table/verdict PAIR640-ONLY-TABLE
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-pair640
+RESULT PASS checks=16 failed=0 []

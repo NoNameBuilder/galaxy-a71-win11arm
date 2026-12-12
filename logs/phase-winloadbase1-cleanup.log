@@ -1,0 +1,3 @@
+scratch_absent= True
+post_seed_scratch_absent=True
+scratch=tmp/phase-winloadbase1 (removed by harness seed rmdir + explicit cleanup)

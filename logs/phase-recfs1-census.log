@@ -1,0 +1,393 @@
+size 67108864
+sha256_full 7aa499d0e54c297f4c1ac1db91a0c86cadc428f2b6c8722ed55d15cb01c468a9
+sha256_1mib 4f4927d12d04c32aeedd571beaf939faa147df08cfe812accb5e3e4a146c7bac
+magic b'ANDROID!'
+kernel_size=15187860 kernel_addr=0x8000 ramdisk_size=15535626 ramdisk_addr=0x1000000 second_size=0 second_addr=0x0 tags_addr=0x100 page_size=4096 header_version=2 os_version=0x200001a7
+name b''
+cmdline_len 254 b'androidboot.hardware=qcom androidboot.memcg=1 androidboot.usbcontroller=a600000.dwc3 console=null firmware_class.path=/vendor/firmware_mnt/image lpm_levels.sleep_disabled=1 msm_rtb.filter=0x237 nokasl'
+v1plus recovery_dtbo_size=2347008 offset=30728192 header_size=1660
+v2 dtb_size=336278 dtb_addr=0x1f00000
+header_padded=4096 kernel_offset=4096 ramdisk_offset=15192064 ramdisk_end=30727690
+kernel_magic16 1f8b0800000000000203ec7d097854d5
+ramdisk_magic16_hex 1f8b0800000000000003c4bd7b97ddb6
+ramdisk_magic16 b'\x1f\x8b\x08\x00\x00\x00\x00\x00\x00\x03\xc4\xbd{\x97\xdd\xb6'
+strings8_total=48941 twrp_strings=0 a71_strings=41
+raw_lower_twrp_count 0
+decompressed_len=35787264 eof=True unused_len=0 unconsumed=0
+cpio_magic_first6 b'070701'
+entries_incl_trailer 650
+files_excl_trailer 649
+top_counts {'(root)': 53, 'linkerconfig': 1, 'odm': 10, 'odm_dlkm': 1, 'res': 109, 'system': 474, 'vendor_dlkm': 1}
+twrp* 0 []
+fstab_glob 0 []
+fstab_any 1 ['system/etc/recovery.fstab']
+init_rc 2 ['init.recovery.qcom.rc', 'system/etc/init/hw/init.rc']
+ueventd 2 ['system/bin/ueventd', 'system/etc/ueventd.rc']
+sbin_adbd_exact 0 []
+adbd_any ['system/bin/adbd']
+init_any_basename ['init', 'init.recovery.qcom.rc', 'system/bin/init', 'system/etc/init', 'system/etc/init/hw/init.rc']
+first300_names:
+0 adb_keys
+1 apex
+2 bin
+3 bootstrap-apex
+4 bugreports
+5 cache
+6 config
+7 d
+8 data
+9 data_mirror
+10 debug_ramdisk
+11 default.prop
+12 dev
+13 efs
+14 etc
+15 init
+16 init.recovery.qcom.rc
+17 linkerconfig
+18 linkerconfig/ld.config.txt
+19 metadata
+20 mnt
+21 odm
+22 odm/app
+23 odm/bin
+24 odm/etc
+25 odm/firmware
+26 odm/framework
+27 odm/lib
+28 odm/lib64
+29 odm/overlay
+30 odm/priv-app
+31 odm/usr
+32 odm_dlkm
+33 odm_dlkm/etc
+34 odm_file_contexts
+35 odm_property_contexts
+36 oem
+37 plat_file_contexts
+38 plat_property_contexts
+39 plat_service_contexts
+40 postinstall
+41 proc
+42 product
+43 product_file_contexts
+44 product_property_contexts
+45 product_service_contexts
+46 prop.default
+47 res
+48 res/images
+49 res/images/erasing_text.png
+50 res/images/error_text.png
+51 res/images/fastbootd.png
+52 res/images/font.png
+53 res/images/font_menu.png
+54 res/images/ic_back.png
+55 res/images/ic_back_sel.png
+56 res/images/icon_error.png
+57 res/images/installing_security_text.png
+58 res/images/installing_text.png
+59 res/images/logo_image.png
+60 res/images/logo_image_switch.png
+61 res/images/loop00000.png
+62 res/images/loop00001.png
+63 res/images/loop00002.png
+64 res/images/loop00003.png
+65 res/images/loop00004.png
+66 res/images/loop00005.png
+67 res/images/loop00006.png
+68 res/images/loop00007.png
+69 res/images/loop00008.png
+70 res/images/loop00009.png
+71 res/images/loop00010.png
+72 res/images/loop00011.png
+73 res/images/loop00012.png
+74 res/images/loop00013.png
+75 res/images/loop00014.png
+76 res/images/loop00015.png
+77 res/images/loop00016.png
+78 res/images/loop00017.png
+79 res/images/loop00018.png
+80 res/images/loop00019.png
+81 res/images/loop00020.png
+82 res/images/loop00021.png
+83 res/images/loop00022.png
+84 res/images/loop00023.png
+85 res/images/loop00024.png
+86 res/images/loop00025.png
+87 res/images/loop00026.png
+88 res/images/loop00027.png
+89 res/images/loop00028.png
+90 res/images/loop00029.png
+91 res/images/loop00030.png
+92 res/images/loop00031.png
+93 res/images/loop00032.png
+94 res/images/loop00033.png
+95 res/images/loop00034.png
+96 res/images/loop00035.png
+97 res/images/loop00036.png
+98 res/images/loop00037.png
+99 res/images/loop00038.png
+100 res/images/loop00039.png
+101 res/images/loop00040.png
+102 res/images/loop00041.png
+103 res/images/loop00042.png
+104 res/images/loop00043.png
+105 res/images/loop00044.png
+106 res/images/loop00045.png
+107 res/images/loop00046.png
+108 res/images/loop00047.png
+109 res/images/loop00048.png
+110 res/images/loop00049.png
+111 res/images/loop00050.png
+112 res/images/loop00051.png
+113 res/images/loop00052.png
+114 res/images/loop00053.png
+115 res/images/loop00054.png
+116 res/images/loop00055.png
+117 res/images/loop00056.png
+118 res/images/loop00057.png
+119 res/images/loop00058.png
+120 res/images/loop00059.png
+121 res/images/loop00060.png
+122 res/images/loop00061.png
+123 res/images/loop00062.png
+124 res/images/loop00063.png
+125 res/images/loop00064.png
+126 res/images/loop00065.png
+127 res/images/loop00066.png
+128 res/images/loop00067.png
+129 res/images/loop00068.png
+130 res/images/loop00069.png
+131 res/images/loop00070.png
+132 res/images/loop00071.png
+133 res/images/loop00072.png
+134 res/images/loop00073.png
+135 res/images/loop00074.png
+136 res/images/loop00075.png
+137 res/images/loop00076.png
+138 res/images/loop00077.png
+139 res/images/loop00078.png
+140 res/images/loop00079.png
+141 res/images/loop00080.png
+142 res/images/loop00081.png
+143 res/images/loop00082.png
+144 res/images/loop00083.png
+145 res/images/loop00084.png
+146 res/images/loop00085.png
+147 res/images/loop00086.png
+148 res/images/loop00087.png
+149 res/images/loop00088.png
+150 res/images/loop00089.png
+151 res/images/loop00090.png
+152 res/images/no_command_text.png
+153 res/images/progress_empty.png
+154 res/images/progress_fill.png
+155 res/images/stage_empty.png
+156 res/images/stage_fill.png
+157 sdcard
+158 second_stage_resources
+159 sepolicy
+160 storage
+161 sys
+162 system
+163 system/bin
+164 system/bin/[
+165 system/bin/acpi
+166 system/bin/adbd
+167 system/bin/base64
+168 system/bin/basename
+169 system/bin/blkdiscard
+170 system/bin/blockdev
+171 system/bin/brctl
+172 system/bin/cal
+173 system/bin/cat
+174 system/bin/chattr
+175 system/bin/chcon
+176 system/bin/chgrp
+177 system/bin/chmod
+178 system/bin/chown
+179 system/bin/chroot
+180 system/bin/chrt
+181 system/bin/cksum
+182 system/bin/clear
+183 system/bin/cmp
+184 system/bin/comm
+185 system/bin/cp
+186 system/bin/cpio
+187 system/bin/cut
+188 system/bin/date
+189 system/bin/dd
+190 system/bin/defrag.f2fs
+191 system/bin/devmem
+192 system/bin/df
+193 system/bin/diff
+194 system/bin/dirname
+195 system/bin/dmesg
+196 system/bin/dos2unix
+197 system/bin/du
+198 system/bin/dump.erofs
+199 system/bin/dump.f2fs
+200 system/bin/e2fsck
+201 system/bin/e2fsdroid
+202 system/bin/echo
+203 system/bin/egrep
+204 system/bin/env
+205 system/bin/expand
+206 system/bin/expr
+207 system/bin/fallocate
+208 system/bin/false
+209 system/bin/fastbootd
+210 system/bin/fgrep
+211 system/bin/file
+212 system/bin/find
+213 system/bin/flock
+214 system/bin/fmt
+215 system/bin/free
+216 system/bin/fsck.erofs
+217 system/bin/fsck.f2fs
+218 system/bin/fsync
+219 system/bin/getconf
+220 system/bin/getenforce
+221 system/bin/getevent
+222 system/bin/getfattr
+223 system/bin/getopt
+224 system/bin/getprop
+225 system/bin/gpiodetect
+226 system/bin/gpiofind
+227 system/bin/gpioget
+228 system/bin/gpioinfo
+229 system/bin/gpioset
+230 system/bin/grep
+231 system/bin/groups
+232 system/bin/gunzip
+233 system/bin/gzip
+234 system/bin/head
+235 system/bin/hostname
+236 system/bin/hw
+237 system/bin/hw/android.hardware.health-service.samsung-recovery
+238 system/bin/hwclock
+239 system/bin/i2cdetect
+240 system/bin/i2cdump
+241 system/bin/i2cget
+242 system/bin/i2cset
+243 system/bin/i2ctransfer
+244 system/bin/iconv
+245 system/bin/id
+246 system/bin/ifconfig
+247 system/bin/init
+248 system/bin/inotifyd
+249 system/bin/insmod
+250 system/bin/install
+251 system/bin/ionice
+252 system/bin/iorenice
+253 system/bin/kill
+254 system/bin/killall
+255 system/bin/linker64
+256 system/bin/linker_asan64
+257 system/bin/linker_hwasan64
+258 system/bin/ln
+259 system/bin/load_policy
+260 system/bin/log
+261 system/bin/logger
+262 system/bin/logname
+263 system/bin/losetup
+264 system/bin/ls
+265 system/bin/lsattr
+266 system/bin/lsmod
+267 system/bin/lsof
+268 system/bin/lspci
+269 system/bin/lsusb
+270 system/bin/make_f2fs
+271 system/bin/md5sum
+272 system/bin/memeater
+273 system/bin/microcom
+274 system/bin/minadbd
+275 system/bin/mkdir
+276 system/bin/mke2fs
+277 system/bin/mkfifo
+278 system/bin/mkfs.erofs
+279 system/bin/mkfs.ext2
+280 system/bin/mkfs.ext3
+281 system/bin/mkfs.ext4
+282 system/bin/mknod
+283 system/bin/mkswap
+284 system/bin/mktemp
+285 system/bin/modinfo
+286 system/bin/modprobe
+287 system/bin/more
+288 system/bin/mount
+289 system/bin/mountpoint
+290 system/bin/mv
+291 system/bin/nano
+292 system/bin/nc
+293 system/bin/netcat
+294 system/bin/netstat
+295 system/bin/nice
+296 system/bin/nl
+297 system/bin/nohup
+298 system/bin/nproc
+299 system/bin/nsenter
+last20_names:
+system/lib64/libtinyxml2.so
+system/lib64/libunwindstack.so
+system/lib64/libutils.so
+system/lib64/libvendorsupport.so
+system/lib64/libvintf.so
+system/lib64/libvolume_manager.so
+system/lib64/libz.so
+system/lib64/libziparchive.so
+system_dlkm
+system_ext
+system_ext_file_contexts
+system_ext_property_contexts
+system_ext_service_contexts
+tmp
+vendor
+vendor_dlkm
+vendor_dlkm/etc
+vendor_file_contexts
+vendor_property_contexts
+vendor_service_contexts
+FSTAB system/etc/recovery.fstab bytes=3745 lines=38
+FSTABLINE: '#'
+FSTABLINE: '# Copyright (C) 2024 The LineageOS Project'
+FSTABLINE: '#'
+FSTABLINE: '# SPDX-License-Identifier: Apache-2.0'
+FSTABLINE: '#'
+FSTABLINE: ''
+FSTABLINE: '# Android fstab file.'
+FSTABLINE: '# The filesystem that contains the filesystem checker binary (typically /system) cannot'
+FSTABLINE: '# specify MF_CHECK, and must come before any filesystems that do specify MF_CHECK'
+FSTABLINE: ''
+FSTABLINE: '#<src>                                                 <mnt_point>               <type>  <mnt_flags and options>                            <fs_mgr_flags>'
+FSTABLINE: '/dev/block/bootdevice/by-name/boot                      /boot                  emmc    defaults                                             recoveryonly'
+FSTABLINE: '/dev/block/bootdevice/by-name/recovery                  /recovery              emmc    defaults                                             recoveryonly'
+FSTABLINE: 'system\t/system\text4\tro\twait,avb=vbmeta,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey,formattable'
+FSTABLINE: 'system\t/system\tf2fs\tro\twait,avb=vbmeta,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey,formattable'
+FSTABLINE: 'system_ext\t\t\t\t\t\t/system_ext\t\text4\tro,barrier=1\t\twait,logical,first_stage_mount'
+FSTABLINE: 'product\t/product\text4\tro\twait,logical,first_stage_mount'
+FSTABLINE: 'vendor\t/vendor\text4\tro\twait,logical,first_stage_mount'
+FSTABLINE: 'odm\t/odm\text4\tro\twait,logical,first_stage_mount'
+FSTABLINE: '/dev/block/platform/soc/1d84000.ufshc/by-name/vbmeta    /vbmeta                emmc    defaults                                             first_stage_mount'
+FSTABLINE: '/dev/block/platform/soc/1d84000.ufshc/by-name/metadata\t/metadata\text4\tnoatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic,sync\twait,first_stage_mount,formattable,check'
+FSTABLINE: '/dev/block/bootdevice/by-name/userdata\t/data\tf2fs\tnoatime,nosuid,nodev,discard,usrquota,grpquota,fsync_mode=nobarrier,reserve_root=32768,resgid=5678,inlinecrypt\tlatemount,wait,check,formattable,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,quota,reservedsize=128M,checkpoint=fs,fsverity'
+FSTABLINE: '/dev/block/bootdevice/by-name/persist\t/mnt/vendor/persist\text4\tnoatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic\twait,check'
+FSTABLINE: '/dev/block/bootdevice/by-name/misc\t/misc\temmc\tdefaults\tdefaults,first_stage_mount'
+FSTABLINE: '/dev/block/bootdevice/by-name/cache\t/cache\text4\tnoatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic\twait,check'
+FSTABLINE: '/dev/block/bootdevice/by-name/apnhlos                   /vendor/firmware_mnt   vfat    ro,context=u:object_r:firmware_file:s0,shortname=lower,uid=0,gid=1000,dmask=227,fmask=337 wait'
+FSTABLINE: '/dev/block/bootdevice/by-name/modem                     /vendor/firmware-modem vfat    ro,context=u:object_r:firmware_file:s0,shortname=lower,uid=0,gid=1000,dmask=227,fmask=337 wait'
+FSTABLINE: '/dev/block/bootdevice/by-name/efs\t/mnt/vendor/efs\text4\tnoatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic\twait,check'
+FSTABLINE: '/dev/block/bootdevice/by-name/sec_efs\t/efs\text4\tnoatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic\twait,check'
+FSTABLINE: '/dev/block/bootdevice/by-name/dsp                       /vendor/dsp            ext4    ro,nosuid,nodev,barrier=1                            wait'
+FSTABLINE: ''
+FSTABLINE: '#VOLD'
+FSTABLINE: '#/devices/platform/soc/1da4000.ufshc_card/host*                         /storage/sdcard1    vfat    nosuid,nodev    wait,voldmanaged=sdcard1:auto,encryptable=footer'
+FSTABLINE: '/devices/platform/soc/8804000.sdhci/mmc_host*                           auto                vfat    defaults        wait,voldmanaged=sdcard:auto,encryptable=userdata'
+FSTABLINE: '/devices/platform/soc/a600000.ssusb/a600000.dwc3/xhci-hcd.0.auto*       auto                auto    defaults        voldmanaged=usb:auto'
+FSTABLINE: ''
+FSTABLINE: '# ZRAM'
+FSTABLINE: '/dev/block/zram0                                        none                    swap    defaults        zramsize=50%'
+logfs_lines []
+twrp_in_names []
+twrp_content_files 2 ['system/bin/linker64', 'system/lib64/libc.so']
+lineage_content_file prop.default

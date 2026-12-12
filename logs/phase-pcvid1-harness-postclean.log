@@ -1,0 +1,2 @@
+PASS pcvid1: feed 39 lines (H20/V20), hakios 2, Mu 27; C12 INF16 DSC4 DEC2 UNI4; GraphicsConsole PcdGet32 reader + 5 PcdSet32S setters; DisplayDxe.efi name tokens 0/0; hashes ok
+scratch absent: True

@@ -1,0 +1,20 @@
+PASS DXKM size=2875504 sha256 MATCH 02b3e5ab...
+PASS census '\\SystemRoot' A x1 U x5 offsets exact
+PASS census '\\\\SystemRoot' A x0 U x0 offsets exact
+PASS census '\\SystemRoot\\%s' A x1 U x0 offsets exact
+PASS census 'SystemRoot' A x1 U x5 offsets exact
+PASS overlap: bare SystemRoot A hit = \SystemRoot A hit +1 (one string)
+PASS supplemental U \SystemRoot full runs exact x5 (@0x142fd0/0x143030/0x18a7c0/0x18b270/0x18b330, concrete .dat/.sys paths)
+PASS deep window 0x13d930..0x13db30 runs exact x19 (<=30)
+PASS class name/config offsets exact x7
+PASS class fmt-frag offsets exact x2
+PASS class firmware-path-fmt offsets exact x1
+PASS class diag/log offsets exact x9
+PASS sole path-like (backslash-containing) in-window run: \SystemRoot\%s @0x13da30
+PASS right-edge full run [Display #%i - Tertiary] @0x13db2a (in-window [Displ = head)
+PASS left-edge full run BacklightLockEvent U @0x13d910 extends to 0x13d934 (2-char in-window tail, unquoted)
+PASS in-window %s/%S format runs exact x3 verbatim (%s%s%s, \SystemRoot\%s, Kernel Mode Driver Created On: %s %s)
+PASS in-window %S x0 both encodings; raw %s ASCII x6, UTF-16LE x0
+PASS in-window extensions .bin/.mbn/.dat/.ini x0 ASCII+UTF-16LE each
+PASS GPU18SYSROOT1-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

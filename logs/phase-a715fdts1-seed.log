@@ -1,0 +1,55 @@
+PASS exists+size 133892 .sm7150-samsung-a71-uk01.dtb.dts.tmp
+PASS counts .sm7150-samsung-a71-uk01.dtb.dts.tmp (1, 32, 2, 37) == (1, 32, 2, 37)
+PASS exists+size 133460 .sm7150-samsung-a71.dtb.dts.tmp
+PASS counts .sm7150-samsung-a71.dtb.dts.tmp (1, 29, 2, 33) == (1, 29, 2, 33)
+PASS exists+size 911 sm7150-samsung-a71-uk01.dts
+PASS counts sm7150-samsung-a71-uk01.dts (1, 4, 1, 4) == (1, 4, 1, 4)
+PASS exists+size 59218 sm7150-samsung-a71.dts
+PASS counts sm7150-samsung-a71.dts (2, 15, 3, 16) == (2, 15, 3, 16)
+PASS exists+size 96217 sm7150.dtsi
+PASS counts sm7150.dtsi (0, 5, 0, 2) == (0, 5, 0, 2)
+PASS exists+size 422743 sm7150-sec-a71-eur-overlay-r00.dts
+PASS counts sm7150-sec-a71-eur-overlay-r00.dts (0, 10, 0, 53) == (0, 10, 0, 53)
+PASS exists+size 425114 sm7150-sec-a71-eur-overlay-r01.dts
+PASS counts sm7150-sec-a71-eur-overlay-r01.dts (0, 10, 0, 67) == (0, 10, 0, 67)
+PASS exists+size 433240 sm7150-sec-a71-eur-overlay-r02.dts
+PASS counts sm7150-sec-a71-eur-overlay-r02.dts (0, 10, 0, 77) == (0, 10, 0, 77)
+PASS exists+size 434062 sm7150-sec-a71-eur-overlay-r03.dts
+PASS counts sm7150-sec-a71-eur-overlay-r03.dts (0, 10, 0, 77) == (0, 10, 0, 77)
+PASS exists+size 449892 sm7150-sec-a71-eur-overlay-r04.dts
+PASS counts sm7150-sec-a71-eur-overlay-r04.dts (0, 10, 0, 137) == (0, 10, 0, 137)
+PASS exists+size 450080 sm7150-sec-a71-eur-overlay-r05.dts
+PASS counts sm7150-sec-a71-eur-overlay-r05.dts (0, 10, 0, 137) == (0, 10, 0, 137)
+PASS exists+size 454575 sm7150-sec-a71-eur-overlay-r06.dts
+PASS counts sm7150-sec-a71-eur-overlay-r06.dts (0, 10, 0, 139) == (0, 10, 0, 139)
+PASS exists+size 454763 sm7150-sec-a71-eur-overlay-r07.dts
+PASS counts sm7150-sec-a71-eur-overlay-r07.dts (0, 10, 0, 139) == (0, 10, 0, 139)
+PASS exists+size 458653 sm7150-sec-m51-eur-overlay-r00.dts
+PASS counts sm7150-sec-m51-eur-overlay-r00.dts (0, 3, 0, 122) == (0, 3, 0, 122)
+PASS exists+size 458935 sm7150-sec-m51-eur-overlay-r01.dts
+PASS counts sm7150-sec-m51-eur-overlay-r01.dts (0, 3, 0, 122) == (0, 3, 0, 122)
+PASS exists+size 497734 sm7150-sec-m51-eur-overlay-r02.dts
+PASS counts sm7150-sec-m51-eur-overlay-r02.dts (0, 3, 0, 215) == (0, 3, 0, 215)
+PASS exists+size 497976 sm7150-sec-m51-eur-overlay-r04.dts
+PASS counts sm7150-sec-m51-eur-overlay-r04.dts (0, 3, 0, 215) == (0, 3, 0, 215)
+PASS exists+size 498026 sm7150-sec-m51-eur-overlay-r05.dts
+PASS counts sm7150-sec-m51-eur-overlay-r05.dts (0, 3, 0, 207) == (0, 3, 0, 207)
+scanned=18 skipped_gt2mb=0 totals=(5, 180, 8, 1799)
+PASS totals (5, 180, 8, 1799)
+PASS skipped == 0
+PASS line sm7150-samsung-a71.dts:3
+PASS line sm7150-samsung-a71.dts:26
+PASS line sm7150-samsung-a71.dts:27
+PASS line sm7150-samsung-a71-uk01.dts:3
+PASS line .sm7150-samsung-a71-uk01.dtb.dts.tmp:4114
+PASS line .sm7150-samsung-a71-uk01.dtb.dts.tmp:4115
+PASS line .sm7150-samsung-a71.dtb.dts.tmp:4112
+PASS line sm7150-sec-a71-eur-overlay-r07.dts:4
+PASS a715f filename absent in qcom
+FAIL audit token 'A715FDTS-CONTENT-FOUND'
+PASS audit token 'sm7150-samsung-a715f.dts'
+PASS audit token 'model = "Samsung Galaxy A71 (SM-A715F)";'
+PASS audit token '1799'
+PASS audit token '18/18'
+seed scratch removed: True
+SEED FAIL

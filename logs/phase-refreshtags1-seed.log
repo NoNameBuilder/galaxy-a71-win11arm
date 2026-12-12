@@ -1,0 +1,65 @@
+SEED flipped REFRESHTAGS-VALUES-NAMED in /home/signalss/galaxy-a71-win11arm/tmp/phase-refreshtags1/seed/REFRESHTAGS1-AUDIT.md
+PASS efi size 323584 sha MATCH len=323584 sha=d4c6d9b0ee4e
+PASS DSIRefreshRate census x13 offsets exact [213712, 213737, 226161, 226186, 231742, 231767, 236743, 236768, 241667, 241692, 246561, 246586, 255788]
+PASS tag pairs x6 (tag@,val@,value) exact [(213711, 213727, '0x3c0000'), (226160, 226176, '0x3C0000'), (231741, 231757, '0x3C0000'), (236742, 236758, '0x3C0000'), (241666, 241682, '0x3C0000'), (246560, 246576, '0x3C0000')]
+PASS hdr3 [230033,234218) hits x2 pair value 0x3C0000 ([231742, 231767], [(231741, 231757, '0x3C0000')])
+PASS audit hdr3 tag/val row
+PASS hdr4 [235034,239219) hits x2 pair value 0x3C0000 ([236743, 236768], [(236742, 236758, '0x3C0000')])
+PASS audit hdr4 tag/val row
+PASS hdr5 [239958,244143) hits x2 pair value 0x3C0000 ([241667, 241692], [(241666, 241682, '0x3C0000')])
+PASS audit hdr5 tag/val row
+PASS hdr6 [244854,249037) hits x2 pair value 0x3C0000 ([246561, 246586], [(246560, 246576, '0x3C0000')])
+PASS audit hdr6 tag/val row
+PASS hdr3 re-verify MATCH REFRESHCLK1 (val@231757 0x3C0000) (231741, 231757, '0x3C0000')
+PASS hdr3 RefreshRate CI x2 @231745,231770 (REFRESHCLK1 census) [231745, 231770]
+PASS hit@213712 +-32 runs exact x1 (<=4) [(213680, '/DSILowPowerModeInBLLP>        <DSIRefreshRate>0x3c0000</DSIRefr')]
+PASS audit quotes hit@213712 runs
+PASS hit@213737 +-32 runs exact x1 (<=4) [(213705, '      <DSIRefreshRate>0x3c0000</DSIRefreshRate>    </Group>     ')]
+PASS audit quotes hit@213737 runs
+PASS hit@226161 +-32 runs exact x1 (<=4) [(226129, 's units="integer">4</DSILanes> <DSIRefreshRate>0x3C0000</DSIRefr')]
+PASS audit quotes hit@226161 runs
+PASS hit@226186 +-32 runs exact x1 (<=4) [(226154, 'anes> <DSIRefreshRate>0x3C0000</DSIRefreshRate> <DSICmdSwapInter')]
+PASS audit quotes hit@226186 runs
+PASS hit@231742 +-32 runs exact x1 (<=4) [(231710, 's units="integer">4</DSILanes> <DSIRefreshRate>0x3C0000</DSIRefr')]
+PASS audit quotes hit@231742 runs
+PASS hit@231767 +-32 runs exact x1 (<=4) [(231735, 'anes> <DSIRefreshRate>0x3C0000</DSIRefreshRate> <DSIBitClockFreq')]
+PASS audit quotes hit@231767 runs
+PASS hit@236743 +-32 runs exact x1 (<=4) [(236711, 's units="integer">4</DSILanes> <DSIRefreshRate>0x3C0000</DSIRefr')]
+PASS audit quotes hit@236743 runs
+PASS hit@236768 +-32 runs exact x1 (<=4) [(236736, 'anes> <DSIRefreshRate>0x3C0000</DSIRefreshRate> <DSIBitClockFreq')]
+PASS audit quotes hit@236768 runs
+PASS hit@241667 +-32 runs exact x1 (<=4) [(241635, 's units="integer">4</DSILanes> <DSIRefreshRate>0x3C0000</DSIRefr')]
+PASS audit quotes hit@241667 runs
+PASS hit@241692 +-32 runs exact x1 (<=4) [(241660, 'anes> <DSIRefreshRate>0x3C0000</DSIRefreshRate> <DSIBitClockFreq')]
+PASS audit quotes hit@241692 runs
+PASS hit@246561 +-32 runs exact x1 (<=4) [(246529, 's units="integer">4</DSILanes> <DSIRefreshRate>0x3C0000</DSIRefr')]
+PASS audit quotes hit@246561 runs
+PASS hit@246586 +-32 runs exact x1 (<=4) [(246554, 'anes> <DSIRefreshRate>0x3C0000</DSIRefreshRate> <DSIBitClockFreq')]
+PASS audit quotes hit@246586 runs
+PASS hit@255788 +-32 runs exact x1 (<=4) [(255788, 'DSIRefreshRate')]
+PASS audit quotes hit@255788 runs
+PASS standalone @255788 no pair + NUL after name b'DSIRefreshRate\x00\x00'
+PASS distinct values x2 exact ['0x3C0000', '0x3c0000']
+PASS distinct counts 5 uppercase / 1 lowercase
+PASS int(0x3C0000,16)=3932160 3932160
+PASS audit parse row 0x3C0000
+PASS int(0x3c0000,16)=3932160 3932160
+PASS audit parse row 0x3c0000
+FAIL audit token REFRESHTAGS-VALUES-NAMED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token REFRESHTAGS_HITS=13
+PASS audit token REFRESHTAGS_PAIRS=6
+PASS audit token REFRESHTAGS_STANDALONE=1
+PASS audit token REFRESHTAGS_HDR3_TAG=231741
+PASS audit token REFRESHTAGS_HDR3_VAL_AT=231757
+PASS audit token REFRESHTAGS_HDR3_VAL=0x3C0000
+PASS audit token REFRESHTAGS_HDR4_TAG=236742
+PASS audit token REFRESHTAGS_HDR4_VAL_AT=236758
+PASS audit token REFRESHTAGS_HDR5_TAG=241666
+PASS audit token REFRESHTAGS_HDR5_VAL_AT=241682
+PASS audit token REFRESHTAGS_HDR6_TAG=246560
+PASS audit token REFRESHTAGS_HDR6_VAL_AT=246576
+PASS audit token REFRESHTAGS_DISTINCT_INT=3932160
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-refreshtags1
+RESULT FAIL checks=63 failed=1 ['audit token REFRESHTAGS-VALUES-NAMED']

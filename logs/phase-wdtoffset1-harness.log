@@ -1,0 +1,47 @@
+PASS  SEC EOF ==40 lines  40
+PASS  SEC :6 <Library/IoLib.h>  #include <Library/IoLib.h>
+PASS  SEC :7 <Library/PlatformSecLib.h>  #include <Library/PlatformSecLib.h>
+PASS  SEC :8 <Library/MemoryMapHelperLib.h>  #include <Library/MemoryMapHelperLib.h>
+PASS  SEC :11 quoted PlatformRegisters.h  #include "PlatformRegisters.h"
+PASS  SEC :26 MmioWrite32 QTimerRegion.Address+APSS_WDT_OFFSET+APSS_WDT_ENABLE_OFFSET  MmioWrite32 (QTimerRegion.Address + APSS_WDT_OFFSET + APSS_WDT_ENABLE_OFFSET, 0x0);
+INCLUDE-RESOLVE  SEC:/home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg/Library/PlatformSecLib/PlatformSec.c :11 -> 'PlatformRegisters.h' -> /home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg/Library/PlatformSecLib/PlatformRegisters.h
+PASS  include resolves to PlatformRegisters.h beside SEC  /home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg/Library/PlatformSecLib/PlatformRegisters.h
+HASH  PlatformSec.c 43525fec015bab2d3f1f29b63f76a2bafbd8841905a34641c2c04c3170523139 /home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg/Library/PlatformSecLib/PlatformSec.c
+HASH  PlatformRegisters.h fb69529388f7f12d405e708a993571d50a2ae28facfa153433bca7a15f162386 /home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg/Library/PlatformSecLib/PlatformRegisters.h
+HASH  mpss.c 3ebd9823ab1275f06c022fb9b8bf24dda23e9b8a56c4f411c27ea12325d88a66 /home/signalss/a71/hakios/drivers/board/mpss.c
+PASS  HDR :7 APSS_WDT_OFFSET 0x10000 (MATCH)  #define APSS_WDT_OFFSET                  0x10000
+PASS  HDR :12 APSS_WDT_ENABLE_OFFSET 0x8 (MATCH)  #define APSS_WDT_ENABLE_OFFSET           0x8
+PASS  HDR :5/:10 watchdog comments  // WatchDog Timer Offset | // WatchDog Timer Registers
+PASS  arith 0x17c00000+0x10000+0x8 == 0x17c10008
+SCOPE RennellPkg root=/home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg files_text=7 lines=325 APSS_WDT_OFFSET=2 APSS_WDT_ENABLE_OFFSET=2 bare17c10008=0 bare0x17c10000=0 plus8=0
+HIT APSS_WDT_OFFSET /home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg/Library/PlatformSecLib/PlatformRegisters.h:7 #define APSS_WDT_OFFSET                  0x10000
+HIT APSS_WDT_OFFSET /home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg/Library/PlatformSecLib/PlatformSec.c:26 MmioWrite32 (QTimerRegion.Address + APSS_WDT_OFFSET + APSS_WDT_ENABLE_OFFSET, 0x0);
+HIT APSS_WDT_ENABLE_OFFSET /home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg/Library/PlatformSecLib/PlatformRegisters.h:12 #define APSS_WDT_ENABLE_OFFSET           0x8
+HIT APSS_WDT_ENABLE_OFFSET /home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg/Library/PlatformSecLib/PlatformSec.c:26 MmioWrite32 (QTimerRegion.Address + APSS_WDT_OFFSET + APSS_WDT_ENABLE_OFFSET, 0x0);
+PASS  RennellPkg token counts APSS_WDT_OFFSET/APSS_WDT_ENABLE_OFFSET == (2, 2)  actual=(2,2)
+PASS  RennellPkg bare 17c10008 ==0 and plus8 expr ==0  bare08=0 plus8=0
+PASS  RennellPkg 0x17c10000 lines == 0  actual=0
+SCOPE SiliciumPkg root=/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg files_text=103 lines=12709 APSS_WDT_OFFSET=0 APSS_WDT_ENABLE_OFFSET=0 bare17c10008=0 bare0x17c10000=0 plus8=0
+PASS  SiliciumPkg token counts APSS_WDT_OFFSET/APSS_WDT_ENABLE_OFFSET == (0, 0)  actual=(0,0)
+PASS  SiliciumPkg bare 17c10008 ==0 and plus8 expr ==0  bare08=0 plus8=0
+PASS  SiliciumPkg 0x17c10000 lines == 0  actual=0
+SCOPE hakios root=/home/signalss/a71/hakios files_text=1756 lines=621405 APSS_WDT_OFFSET=0 APSS_WDT_ENABLE_OFFSET=0 bare17c10008=0 bare0x17c10000=3 plus8=0
+BARE00 /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:137 | APSS shared / watchdog | `0x17C00000`, `0x17C10000` | SPI 0 | |
+BARE00 /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:928 reg = <0x17c10000 0x1000>;
+BARE00 /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c:105 {"APSS_WDT_TMR1", 0x17C10000, 0x00001000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE},
+PASS  hakios token counts APSS_WDT_OFFSET/APSS_WDT_ENABLE_OFFSET == (0, 0)  actual=(0,0)
+PASS  hakios bare 17c10008 ==0 and plus8 expr ==0  bare08=0 plus8=0
+PASS  hakios 0x17c10000 lines == 3  actual=3
+DEFS total=2 USES total=2
+DEF APSS_WDT_OFFSET /home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg/Library/PlatformSecLib/PlatformRegisters.h:7 #define APSS_WDT_OFFSET                  0x10000
+DEF APSS_WDT_ENABLE_OFFSET /home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg/Library/PlatformSecLib/PlatformRegisters.h:12 #define APSS_WDT_ENABLE_OFFSET           0x8
+USE APSS_WDT_OFFSET /home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg/Library/PlatformSecLib/PlatformSec.c:26 MmioWrite32 (QTimerRegion.Address + APSS_WDT_OFFSET + APSS_WDT_ENABLE_OFFSET, 0x0);
+USE APSS_WDT_ENABLE_OFFSET /home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg/Library/PlatformSecLib/PlatformSec.c:26 MmioWrite32 (QTimerRegion.Address + APSS_WDT_OFFSET + APSS_WDT_ENABLE_OFFSET, 0x0);
+PASS  exactly 1 define per token, at resolved header :7/:12  [('APSS_WDT_OFFSET', '/home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg/Library/PlatformSecLib/PlatformRegisters.h', 7), ('APSS_WDT_ENABLE_OFFSET', '/home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg/Library/PlatformSecLib/PlatformRegisters.h', 12)]
+PASS  non-define uses ==2 token hits on 1 line (PlatformSec.c:26)  [('APSS_WDT_OFFSET', '/home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg/Library/PlatformSecLib/PlatformSec.c', 26), ('APSS_WDT_ENABLE_OFFSET', '/home/signalss/a71/uefi/Silicon/Qualcomm/RennellPkg/Library/PlatformSecLib/PlatformSec.c', 26)]
+PASS  MPSS APSS_WDT_* token count ==0 and 17c10008 ==0 (token count only)  counts=(0,0)
+HASH-AFTER  PlatformSec.c 43525fec015bab2d3f1f29b63f76a2bafbd8841905a34641c2c04c3170523139
+HASH-AFTER  PlatformRegisters.h fb69529388f7f12d405e708a993571d50a2ae28facfa153433bca7a15f162386
+HASH-AFTER  mpss.c 3ebd9823ab1275f06c022fb9b8bf24dda23e9b8a56c4f411c27ea12325d88a66
+PASS  hash spot stable in-run (read-only trees)
+RESULT PASS fails=0 seed=False

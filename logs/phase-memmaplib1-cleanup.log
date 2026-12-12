@@ -1,0 +1,5 @@
+scratch tmp/phase-memmaplib1 deleted (rm -rf) after seed runs
+verified absent: True (test ! -e tmp/phase-memmaplib1, FINAL after post-cleanup seed re-created then deleted again)
+post-cleanup normal: PASS rc0 logs/phase-memmaplib1-harness-postcleanup.log
+post-cleanup seed: FAIL rc1 logs/phase-memmaplib1-seed-postcleanup.log
+source sha256 after: 3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99 (9123 B, unchanged pin)

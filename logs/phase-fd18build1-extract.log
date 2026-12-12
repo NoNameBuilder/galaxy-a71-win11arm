@@ -1,0 +1,50 @@
+extract rc=0
+source /home/signalss/galaxy-a71-win11arm/tmp/phase-fd18build1/stockbl/xbl.elf sha256 abd42e71ecc2f73148ded6aa9f17c860f3dd1d3cded9bcd660653510dc8f3500
+AdcDxe                 AdcDxe/AdcDxe.inf             PE  40960 depex  36 1a657e34fc8b099f
+ButtonsDxe             ButtonsDxe/ButtonsDxe.inf         PE  40960 depex  72 574db95c440dee25
+CPRDxe                 CPRDxe/CPRDxe.inf             PE  61440 depex  18 ae8037be93720701
+ChargerExDxe           ChargerExDxe/ChargerExDxe.inf       PE  36864 depex   2 d0c5ee5424e8ecc5
+ChipInfo               ChipInfoDxe/ChipInfoDxe.inf        PE  45056 depex  36 6df4d102fb8a3669
+CipherDxe              CipherDxe/CipherDxe.inf          PE  53248 depex   0 2af0ebfb67d12149
+ClockDxe               ClockDxe/ClockDxe.inf           PE 278528 depex  36 e06056650a571530
+CmdDbDxe               CmdDbDxe/CmdDbDxe.inf           PE  32768 depex   2 0051d64cf1161f44
+DALSys                 DALSYSDxe/DALSYSDxe.inf          PE 270336 depex  18 1bf9f3c0658d446f
+DALTLMM                TLMMDxe/TLMMDxe.inf            PE  36864 depex  18 35bdc918c09ecac7
+DDRInfoDxe             DDRInfoDxe/DDRInfoDxe.inf         PE  40960 depex   2 166811a101ab406f
+DisplayDxe             DisplayDxe/DisplayDxe.inf         PE 323584 depex 162 d4c6d9b0ee4e5b07
+EnvDxe                 EnvDxe/EnvDxe.inf             PE  65536 depex   2 10bb9c6c30444f27
+GpiDxe                 GpiDxe/GpiDxe.inf             PE  86016 depex 216 1941a83ad6c1e3d1
+HALIOMMU               HALIOMMUDxe/HALIOMMUDxe.inf        PE  45056 depex 216 b35833d93bf9386b
+HWIODxeDriver          HWIODxe/HWIODxe.inf            PE  32768 depex  18 8f804c0165e1a8a7
+HashDxe                HashDxe/HashDxe.inf            PE  57344 depex   0 f09d105373cbd389
+I2C                    I2CDxe/I2CDxe.inf             PE  36864 depex  72 e10f25cfa876ce31
+LimitsDxe              LimitsDxe/LimitsDxe.inf          PE  49152 depex   0 998be6c4ec099da7
+NpaDxe                 NpaDxe/NpaDxe.inf             PE  77824 depex   2 78d68853cc5d8356
+PILDxe                 PILDxe/PILDxe.inf             PE 106496 depex  18 6958c0f34b7c10b0
+PdcDxe                 PdcDxe/PdcDxe.inf             PE  36864 depex   2 e714b5274e0b7c7b
+PlatformInfoDxeDriver  PlatformInfoDxe/PlatformInfoDxe.inf    PE  32768 depex  18 42fd27cbc7988fe5
+PmicDxe                PmicDxe/PmicDxeLa.inf          PE 143360 depex  36 f09650f01f6eb42f
+QcomChargerDxeLA       QcomChargerDxe/QcomChargerDxeLA.inf   PE  32768 depex   2 370da119f0d83457
+RngDxe                 RNGDxe/RngDxe.inf             PE  32768 depex   0 bd858b8ba007cc83
+RpmhDxe                RpmhDxe/RpmhDxe.inf            PE  65536 depex  18 5e5d1e470bf7c1e5
+SPMI                   SPMIDxe/SPMIDxe.inf            PE  45056 depex   2 e1c5c51db4a4aac4
+ScmDxe                 TzDxe/ScmDxeLA.inf           PE  49152 depex  18 0888b0f9b3876e4e
+SdccDxe                SdccDxe/SdccDxe.inf            PE 110592 depex  36 16bd1c5072b2dfd2
+ShmBridgeDxe           ShmBridgeDxe/ShmBridgeDxeLA.inf     PE  40960 depex   2 74e8efd92836304c
+SmemDxe                SmemDxe/SmemDxe.inf            PE  36864 depex   2 b4d1c3f5c6752b4d
+TsensDxe               TsensDxe/TsensDxe.inf           PE  32768 depex  18 c3e396205a8e3176
+TzDxe                  TzDxe/TzDxeLA.inf            PE  61440 depex  18 f06c2ca039e4960f
+UFSDxe                 UFSDxe/UFSDxe.inf             PE 114688 depex  18 064d4a6b9c5c28cb
+ULogDxe                ULogDxe/ULogDxe.inf            PE  77824 depex   2 6ad7f46d84e36328
+UsbConfigDxe           UsbConfigDxe/UsbConfigDxe.inf       PE  65536 depex  54 3d39f5d9246ed989
+UsbDeviceDxe           UsbDeviceDxe/UsbDeviceDxe.inf       PE  53248 depex   2 256a5b42c6107768
+UsbMsdDxe              UsbMsdDxe/UsbMsdDxe.inf          PE  53248 depex   2 2518292faec7687c
+UsbPwrCtrlDxe          UsbPwrCtrlDxe/UsbPwrCtrlDxe.inf      PE  36864 depex   2 d530f999d30e5d58
+UsbfnDwc3Dxe           UsbfnDwc3Dxe/UsbfnDwc3Dxe.inf       PE 110592 depex 288 d492b0fe1170cef2
+Vib                    Vib/Vib.inf                PE  32768 depex  36 8e84a928c16c1653
+raw SecParti.cfg                             RawFiles/SecParti.cfg                    4668 f33c449bb2fdaf8b
+raw QcomChargerCfg.cfg                       RawFiles/QcomChargerCfg.cfg             12592 f97d4af7219addd1
+raw Panel_boe_amoled_fhd_plus_dsc_cmd.xml    RawFiles/Panel_boe_amoled_fhd_plus_dsc_cmd.xml   3073 0bab6ff60ad468b7
+extracted 42 drivers, missing 0: none
+
+

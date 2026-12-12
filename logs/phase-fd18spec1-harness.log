@@ -1,0 +1,10 @@
+source-audit tokens OK (PATCHSTACK1 clean order, GMU 74/0/38->77/0/42, FD17 build/pack/rev, FD17PREP1 entries=17)
+flash-table live entries=17
+D1 order=1 path=patches/sec-heap-lookup-fix.patch live=daa822eb96f2035963734a04c401fb6e7537928941bbb0278b25f6ac79a574df MATCH targets=['a/Silicon/Silicium/SiliciumPkg/Sec/Sec.c']
+D2 order=2 path=patches/silicbug1-d2-framebuffer-zero.patch live=bf5515f73a4c9b2e9d27ae4771ba370a3241f2cced340b3c8573052a5d639792 MATCH targets=['a/Silicon/Silicium/SiliciumPkg/Sec/Sec.c']
+D3 order=3 path=patches/silicbug1-d3-dram-unique.patch live=8465883d5f22ca386bc55af40efa7d86428fe94241db3b5a264b9696f4c5131f MATCH targets=['a/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c']
+D4 order=4 path=patches/silicbug1-d4-qtimer-skipdebug.patch live=1ee90d79a54f715a461bf2541083c572cfd75ab0c3ed50d23246e78d6a6d0828 MATCH targets=['a/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c', 'a/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c']
+D5 order=5 path=patches/silicbug1-d5-sec-deadloop.patch live=dc3bfb45656599deeda087529878609db252a92ed7baeca671770e0a7c24b055 MATCH targets=['a/Silicon/Silicium/SiliciumPkg/Sec/Sec.c']
+gpu-v2 order=A1 path=patches/merged10-gpu0-crs-v2.patch live=44f75e77dc742a21e780620a99c70dd2056629131a338eaa0ff18422c95f13bc MATCH targets=['a/acpi/merged9/a71-merged9.dsl']
+spec tokens OK
+RESULT PASS

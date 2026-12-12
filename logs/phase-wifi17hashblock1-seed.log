@@ -1,0 +1,2 @@
+live OK: INF MATCH 41340 e1f7c403...; span 465-473 x9 (5 nonblank/4 blank/3 comment); :466 Remote exact; Local x0 span+whole; adj 462-464/474-477 exact
+FAIL: audit token missing: 'HKR, WlanPathMapping, Remote, %REG_SZ%, \\rfs\\msm\\mpss\\readonly\\firmware\\image\\wlanmdsp.mbn'

@@ -1,0 +1,7 @@
+scratch /home/signalss/galaxy-a71-win11arm/tmp/phase-locatebyname1 exists=False (required False)
+3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99  /home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c  pinned_match=True
+3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99  /home/signalss/a71/hakios-devices/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c  pinned_match=True
+ec9c5e0f7b9a23fabb8ad7316906742139e0c8f8e49fec74f91a7822b41d5c79  /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryMapHelperLib/MemoryMapHelper.c  pinned_match=True
+9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754  /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Sec/Sec.c  pinned_match=True
+d651109ce13d4c39b463476aef0bd62bab366c0841711b7d088f23708497a7a5  /home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/Application/HakiShim/HakiShim.c  pinned_match=True
+RESULT cleanup PASS scratch absent, hashes stable

@@ -1,0 +1,86 @@
+PASS  fd18 img sha MATCH pin size 1564672 (mismatch headline STOP if not)  981321046441cc57396c9d7c8743e624c9aba139efef1b8a871b74a6b46e4a41
+PASS  fd18 gzip EOF + unused DTB 388050 ks=1559353  ks=1559353
+PASS  fd18 embedded FD sha pinned size 3145728  e272a56637199fcd
+PASS  fd18 count=89 arr=0xc070 tbl pinned  count=89 arr=0xc070 tbl=b3c605269ad0fc2710bd5d1d5bfab9cfd66edf80153362e3450997922f31d460
+PASS  fd18 pads zero
+PASS  fd18 img read-only hash stable
+PASS  fd17 img sha MATCH pin size 1564672 (mismatch headline STOP if not)  f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56
+PASS  fd17 gzip EOF + unused DTB 388050 ks=1559184  ks=1559184
+PASS  fd17 embedded FD sha pinned size 3145728  1521ec9d51ec47df
+PASS  fd17 count=89 arr=0xc070 tbl pinned  count=89 arr=0xc070 tbl=71271130f2f56ee962eda908b85a7e7ec4c9ffcf9ea7e44e0229181da945e7eb
+PASS  fd17 pads zero
+PASS  fd17 img read-only hash stable
+PASS  heap identical idx28 0x9a917000+0x12e9000 both exact
+CHANGED idx=84 name='QTIMER' off17=0xd810 off18=0xd810 fd17 0x17c00000+0x110000 fd18 0x17c00000+0x100000 delta_len=-0x10000 fields17=(2, 1, 1024, 11, 6) fields18=(2, 1, 1024, 11, 6)
+PASS  changed-range=1 exactly idx84 QTIMER same name/addr/fields, len diff only  changed_idx=[84]
+PASS  QTIMER exact fd17 0x17c00000+0x110000 fd18 0x17c00000+0x100000 delta -0x10000
+PASS  D4 patch token D4 -- skipped-overlap DEBUG + QTIMER coarse-entr
+PASS  D4 patch token QTIMER length 0x00110000 -> 0x00100000
+PASS  D4 patch token -  {"QTIMER", 0x17C00000, 0x00110000
+PASS  D4 patch token +  {"QTIMER", 0x17C00000, 0x00100000
+PASS  D2 patch is ClearFrameBuffer Sec.c fix, no QTIMER descriptor target
+PASS  changed name QTIMER matches D4 target, not D2 (Display Reserved/Sec.c)
+PASS  D3 patch +line {"DRAM Above Kernel 2", 0xA4C00000, 0x0B5000
+PASS  D3 patch +line {"DRAM Above Kernel 3", 0xB0400000, 0x09C000
+PASS  D3 patch +line {"DRAM Above Kernel 4", 0xC0000000, 0x020000
+PASS  D3 patch +line {"DRAM Above Kernel 5", 0xE7800000, 0x088000
+PASS  D3 patch +line {"DRAM Above Payload 2", 0x105900000, 0xF720
+DIFF common=83 only_fd18=6 only_fd17=6
+ONLY-FD18 positional: [(5, 'DRAM Above Kernel 2', '0xa4c00000', '0xb500000'), (8, 'DRAM Above Kernel 3', '0xb0400000', '0x9c00000'), (10, 'DRAM Above Kernel 4', '0xc0000000', '0x2000000'), (12, 'DRAM Above Kernel 5', '0xe7800000', '0x8800000'), (16, 'DRAM Above Payload 2', '0x105900000', '0xf7200000'), (84, 'QTIMER', '0x17c00000', '0x100000')]
+ONLY-FD17 positional: [(5, 'DRAM Above Kernel', '0xa4c00000', '0xb500000'), (8, 'DRAM Above Kernel', '0xb0400000', '0x9c00000'), (10, 'DRAM Above Kernel', '0xc0000000', '0x2000000'), (12, 'DRAM Above Kernel', '0xe7800000', '0x8800000'), (16, 'DRAM Above Payload', '0x105900000', '0xf7200000'), (84, 'QTIMER', '0x17c00000', '0x110000')]
+PASS  diff common=83 only_fd18=6 only_fd17=6
+PASS  only_fd18 positional list exact = 5 D3 new names + QTIMER(0x100000)  [(5, 'DRAM Above Kernel 2', 2764046336, 189792256), (8, 'DRAM Above Kernel 3', 2956984320, 163577856), (10, 'DRAM Above Kernel 4', 3221225472, 33554432), (12, 'DRAM Above Kernel 5', 3883925504, 142606336), (16, 'DRAM Above Payload 2', 4388290560, 4146069504), (84, 'QTIMER', 398458880, 1048576)]
+PASS  only_fd17 positional list exact = 4x bare Kernel + bare Payload + QTIMER(0x110000)  [(5, 'DRAM Above Kernel', 2764046336, 189792256), (8, 'DRAM Above Kernel', 2956984320, 163577856), (10, 'DRAM Above Kernel', 3221225472, 33554432), (12, 'DRAM Above Kernel', 3883925504, 142606336), (16, 'DRAM Above Payload', 4388290560, 4146069504), (84, 'QTIMER', 398458880, 1114112)]
+PASS  only lists == tuple-multiset diff elements (positional tuples)
+PASS  renamed=5 idx [5,8,10,12,16] same addr/len/fields  renamed_idx=[5, 8, 10, 12, 16]
+PASS  renamed idx5 'DRAM Above Kernel'->'DRAM Above Kernel 2' same addr/len/fields
+PASS  renamed idx8 'DRAM Above Kernel'->'DRAM Above Kernel 3' same addr/len/fields
+PASS  renamed idx10 'DRAM Above Kernel'->'DRAM Above Kernel 4' same addr/len/fields
+PASS  renamed idx12 'DRAM Above Kernel'->'DRAM Above Kernel 5' same addr/len/fields
+PASS  renamed idx16 'DRAM Above Payload'->'DRAM Above Payload 2' same addr/len/fields
+PASS  arithmetic 83 common + 5 renamed pairs + 1 changed pair = 89 positional
+PASS  only arithmetic: only18=5renamed-new+1QTIMER-newlen; only17=4Kernelbare+1Payloadbare+1QTIMER-oldlen; new/removed ranges=0
+DISTINCT only18_names={'DRAM Above Kernel 2': 1, 'DRAM Above Kernel 3': 1, 'DRAM Above Kernel 4': 1, 'DRAM Above Kernel 5': 1, 'DRAM Above Payload 2': 1, 'QTIMER': 1} distinct=6 only17_names={'DRAM Above Kernel': 4, 'DRAM Above Payload': 1, 'QTIMER': 1} distinct=3 fd17_census Kernel=5 Payload=2 distinct=84 fd18_census distinct=89 max=1
+PASS  distinct-name method: only18 distinct names=6, only17 distinct names=3 (Kernel x4 tuples collapse)
+PASS  census fd17 Kernel x5 Payload x2 distinct=84; fd18 distinct=89 D3/new names x1 each
+PASS  positional diff idx [5,8,10,12,16,84]  diff_idx=[5, 8, 10, 12, 16, 84]
+OVERLAPS fd18=4 fd17=4 fd18_sizes=[(('APSS_WDT_TMR1', 'QTIMER'), '0xf0000'), (('DISP_CC', 'MDSS'), '0x34000'), (('GPU_CC', 'GPU_CPR'), '0x6000'), (('IMEM Base', 'IMEM Cookie Base'), '0x1000')]
+PASS  overlaps=4 both, fd18 sizes exact QTIMER pair 0xf0000 fd17 0x100000
+PASS  audit token CHANGEDESC-NAMED
+PASS  audit token 981321046441cc57396c9d7c8743e624c9aba139efef
+PASS  audit token f155fde385ac2758ebed2dca18b40861b4107ceaea8d
+PASS  audit token idx84
+PASS  audit token QTIMER
+PASS  audit token 0x17c00000
+PASS  audit token 0x110000
+PASS  audit token 0x100000
+PASS  audit token delta
+PASS  audit token -0x10000
+PASS  audit token common=83
+PASS  audit token only_fd18=6
+PASS  audit token only_fd17=6
+PASS  audit token changed-range=1
+PASS  audit token renamed=5
+PASS  audit token DRAM Above Kernel 2
+PASS  audit token DRAM Above Kernel 3
+PASS  audit token DRAM Above Kernel 4
+PASS  audit token DRAM Above Kernel 5
+PASS  audit token DRAM Above Payload 2
+PASS  audit token 0xa4c00000
+PASS  audit token 0xb0400000
+PASS  audit token 0xc0000000
+PASS  audit token 0xe7800000
+PASS  audit token 0x105900000
+PASS  audit token idx28
+PASS  audit token 0x9a917000
+PASS  audit token 0x12e9000
+PASS  audit token overlaps=4
+PASS  audit token distinct=89
+PASS  audit token distinct=84
+PASS  audit token 0xf0000
+PASS  audit token silicbug1-d4-qtimer-skipdebug.patch
+PASS  audit token silicbug1-d2-framebuffer-zero.patch
+PASS  audit token ClearFrameBuffer
+PASS  audit token 1564672
+PASS  audit token 3145728
+RESULT PASS

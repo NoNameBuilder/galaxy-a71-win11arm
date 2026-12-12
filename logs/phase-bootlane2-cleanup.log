@@ -1,0 +1,4 @@
+tmp/phase-bootlane2 exists: False
+Scratch deleted after harness+seed runs; verified absent (test ! -e before post-cleanup runs, and python exists() check after).
+Post-cleanup: harness PASS rc0 (logs/phase-bootlane2-harness-postcleanup.log), seed FAIL rc1 (logs/phase-bootlane2-seed-postcleanup.log).
+Images read-only throughout (live sha == pinned §1 before/after).

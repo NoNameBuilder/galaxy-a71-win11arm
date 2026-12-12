@@ -1,0 +1,2 @@
+live OK: rows 1/2/5 MATCH; anchors x4 MATCH; bdwlan30/regdb/lowercase-data.msc absent; DIRID13 :137-138 + Local :97 + Remote :466 exact; syslit x1 @0x1f7908; wlan_pd x1 @0x36d58
+FAIL: audit token missing: '\\SystemRoot\\System32\\DRIVERS\\bdwlan30.bin'

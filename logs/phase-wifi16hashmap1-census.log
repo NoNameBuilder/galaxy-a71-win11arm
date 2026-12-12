@@ -1,0 +1,95 @@
+INF vendor/drivers/Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.inf size=41340 sha256=e1f7c4035c8b4cf99abf53dee4f94765f2d99b93be6053b4ef232863827c26ab bom=fffe
+lines=509
+sections=56
+section 13:[Version]
+section 22:[DestinationDirs]
+section 25:[SourceDisksNames]
+section 28:[SourceDisksFiles]
+section 32:[ControlFlags]
+section 39:[Manufacturer]
+section 42:[WDTFSOCDeviceCategory]
+section 45:[Standard.NTARM64.10.0...16299]
+section 64:[Standard.NTARM64.10.0...18912]
+section 83:[SUBSYS_TI_Device.NT]
+section 88:[SUBSYS_TI_Device.NT.HW]
+section 91:[SUBSYS_Device.NT]
+section 96:[SUBSYS_Device.NT.HW]
+section 99:[SUBSYS_TI_Device_ADSP.NT]
+section 104:[SUBSYS_TI_Device_ADSP.NT.HW]
+section 107:[SUBSYS_Device_ADSP.NT]
+section 112:[SUBSYS_Device_ADSP.NT.HW]
+section 116:[SUBSYS_TI_Device.NT.Services]
+section 119:[SUBSYS_Device.NT.Services]
+section 122:[SUBSYS_TI_Device_ADSP.NT.Services]
+section 125:[SUBSYS_Device_ADSP.NT.Services]
+section 128:[SUBSYS_Device_AMSS_MSM.NT]
+section 133:[SUBSYS_Device_AMSS_MSM.NT.HW]
+section 136:[SUBSYS_Device_AMSS_MSM_MQBI.NT]
+section 141:[SUBSYS_Device_AMSS_MSM_MQBI.NT.HW]
+section 144:[SUBSYS_Device_AMSS_APQ_A.NT]
+section 149:[SUBSYS_Device_AMSS_APQ_A.NT.HW]
+section 152:[SUBSYS_TI_Device_AMSS_MPTM.NT]
+section 155:[SUBSYS_TI_Device_AMSS_MPTM.NT.HW]
+section 158:[SUBSYS_Device_AMSS_MPTM.NT]
+section 161:[SUBSYS_Device_AMSS_MPTM.NT.HW]
+section 165:[SUBSYS_Device_AMSS_MSM.NT.Services]
+section 168:[SUBSYS_Device_AMSS_MSM_MQBI.NT.Services]
+section 171:[SUBSYS_Device_AMSS_APQ_A.NT.Services]
+section 174:[SUBSYS_TI_Device_AMSS_MPTM.NT.Services]
+section 177:[SUBSYS_Device_AMSS_MPTM.NT.Services]
+section 180:[SUBSYSACL]
+section 183:[Drivers_Dir]
+section 188:[AMSS_PDInfo]
+section 193:[AMSS_Children_MSM]
+section 250:[AMSS_Children_MSM_MQBI]
+section 291:[AMSS_Children_APQ_A]
+section 304:[ADSP_PDInfo]
+section 309:[ADSP_Children]
+section 368:[SUBSYSReg]
+section 402:[SUBSYSReg_AMSS_COMMON]
+section 417:[SUBSYSReg_AMSS_MSM]
+section 420:[SUBSYSReg_AMSS_APQ_A]
+section 424:[SUBSYSReg_AMSS_MPTM]
+section 435:[SUBSYS_TI_Service_Inst]
+section 442:[SUBSYS_Service_Inst]
+section 450:[SUBSYSINST]
+section 460:[SUBSYS_Device.NT.Wdf]
+section 462:[SUBSYS_wdfsect]
+section 465:[WLAN_Hashmapping]
+section 474:[Strings]
+token wlan_pd lines=9 occ=10 at=[190, 191, 203, 231, 260, 280, 301, 506, 507]
+token modem lines=9 occ=9 at=[54, 73, 381, 405, 425, 432, 489, 491, 507]
+token rfs lines=1 occ=1 at=[466]
+token hashmapping lines=4 occ=4 at=[134, 142, 150, 465]
+token wlanpathmapping lines=1 occ=1 at=[466]
+token remote lines=1 occ=1 at=[466]
+token local lines=2 occ=2 at=[475, 485]
+token msm/modem lines=1 occ=1 at=[507]
+token wlanmdsp lines=1 occ=1 at=[466]
+family_union lines=22 at=[54, 73, 134, 142, 150, 190, 191, 203, 231, 260, 280, 301, 381, 405, 425, 432, 465, 466, 489, 491, 506, 507]
+inspan_nonblank=[465, 466, 468, 469, 470]
+54: ;Modem Configurations
+73: ;Modem Configurations
+134: AddReg = SUBSYSACL, AMSS_Children_MSM, WLAN_Hashmapping, AMSS_PDInfo
+142: AddReg = SUBSYSACL, AMSS_Children_MSM_MQBI, WLAN_Hashmapping, AMSS_PDInfo
+150: AddReg = SUBSYSACL, AMSS_Children_APQ_A, WLAN_Hashmapping, AMSS_PDInfo
+190: HKR, PDInfo\0, "PDName", %REG_SZ%,    %WLAN_PD_NAME%
+191: HKR, PDInfo\0, "GUID",   %REG_SZ%,    %GUID_WLAN_PD%
+203: HKR, Desktop\0, "SurpriseRemovePD", %REG_SZ%,    %GUID_WLAN_PD%
+231: HKR, Mobile\0, "SurpriseRemovePD", %REG_SZ%,    %GUID_WLAN_PD%
+260: HKR, Desktop\0, "SurpriseRemovePD", %REG_SZ%,    %GUID_WLAN_PD%
+280: HKR, Mobile\0, "SurpriseRemovePD", %REG_SZ%,    %GUID_WLAN_PD%
+301: HKR, Desktop\0, "SurpriseRemovePD", %REG_SZ%,    %GUID_WLAN_PD%
+381: ;SHUT--Flag to enable modem shutdown (1 is enabled, 0 is disabled)
+405: ;SHUT--Flag to enable modem shutdown (1 is enabled, 0 is disabled)
+425: ;VLMT--Mappings for Modem Proc from performance percentage to thermal mitigation level
+432: HKR, AMSS_MPTM, "QMIDeviceName", %REG_SZ%, "modem"
+465: [WLAN_Hashmapping]
+466: HKR, WlanPathMapping, Remote, %REG_SZ%, \rfs\msm\mpss\readonly\firmware\image\wlanmdsp.mbn
+489: AMSS.DeviceDesc           = "Snapdragon (TM) X15 LTE Modem"
+491: AMSSMPThermal.DeviceDesc  = "Qualcomm(R) Modem Limiting Thermal Device"
+506: GUID_WLAN_PD  = "{AAC57310-BE12-4727-8523-76C215D1EC39}"
+507: WLAN_PD_NAME  = "msm/modem/wlan_pd"
+468: ;***************************************************************************************************************************
+469: ;    DONOT DELETE THE EMPTY PLACEHOLDERS BELOW. THEY WILL BE AUTOPOPULATED DURING BUILD TIME
+470: ;***************************************************************************************************************************

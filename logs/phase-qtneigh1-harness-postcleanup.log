@@ -1,0 +1,82 @@
+PASS  fd18 img sha MATCH pin size 1564672 (mismatch headline STOP if not)  981321046441cc57396c9d7c8743e624c9aba139efef1b8a871b74a6b46e4a41
+PASS  fd18 gzip EOF + unused DTB 388050 ks=1559353  ks=1559353
+PASS  fd18 embedded FD sha pinned size 3145728  e272a56637199fcd
+PASS  fd18 count=89 arr=0xc070 tbl pinned  count=89 arr=0xc070 tbl=b3c605269ad0fc2710bd5d1d5bfab9cfd66edf80153362e3450997922f31d460
+PASS  fd18 pads zero
+PASS  fd18 img read-only hash stable
+PASS  fd17 img sha MATCH pin size 1564672 (mismatch headline STOP if not)  f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56
+PASS  fd17 gzip EOF + unused DTB 388050 ks=1559184  ks=1559184
+PASS  fd17 embedded FD sha pinned size 3145728  1521ec9d51ec47df
+PASS  fd17 count=89 arr=0xc070 tbl pinned  count=89 arr=0xc070 tbl=71271130f2f56ee962eda908b85a7e7ec4c9ffcf9ea7e44e0229181da945e7eb
+PASS  fd17 pads zero
+PASS  fd17 img read-only hash stable
+PASS  desc counts MATCH FD18DESC1 89/89  fd18=89 fd17=89
+ROW fd17 idx82 off=0xd780 'APSS_GIC500_GICD' addr=0x17a00000 len=0x10000 fields=(2, 1, 1024, 11, 6) end=0x17a10000
+PASS  fd17 idx82 APSS_GIC500_GICD addr=0x17a00000 len=0x10000 fields=(2,1,0x400,11,6) off=0xd780 pad0
+ROW fd17 idx83 off=0xd7c8 'APSS_GIC500_GICR' addr=0x17a60000 len=0x100000 fields=(2, 1, 1024, 11, 6) end=0x17b60000
+PASS  fd17 idx83 APSS_GIC500_GICR addr=0x17a60000 len=0x100000 fields=(2,1,0x400,11,6) off=0xd7c8 pad0
+ROW fd17 idx84 off=0xd810 'QTIMER' addr=0x17c00000 len=0x110000 fields=(2, 1, 1024, 11, 6) end=0x17d10000
+PASS  fd17 idx84 QTIMER addr=0x17c00000 len=0x110000 fields=(2,1,0x400,11,6) off=0xd810 pad0
+ROW fd17 idx85 off=0xd858 'APSS_WDT_TMR1' addr=0x17c10000 len=0x1000 fields=(2, 1, 1024, 11, 6) end=0x17c11000
+PASS  fd17 idx85 APSS_WDT_TMR1 addr=0x17c10000 len=0x1000 fields=(2,1,0x400,11,6) off=0xd858 pad0
+ROW fd17 idx86 off=0xd8a0 'APSS_ACTPM_WRAP' addr=0x18300000 len=0xb0000 fields=(2, 1, 1024, 11, 6) end=0x183b0000
+PASS  fd17 idx86 APSS_ACTPM_WRAP addr=0x18300000 len=0xb0000 fields=(2,1,0x400,11,6) off=0xd8a0 pad0
+ROW fd18 idx82 off=0xd780 'APSS_GIC500_GICD' addr=0x17a00000 len=0x10000 fields=(2, 1, 1024, 11, 6) end=0x17a10000
+PASS  fd18 idx82 APSS_GIC500_GICD addr=0x17a00000 len=0x10000 fields=(2,1,0x400,11,6) off=0xd780 pad0
+ROW fd18 idx83 off=0xd7c8 'APSS_GIC500_GICR' addr=0x17a60000 len=0x100000 fields=(2, 1, 1024, 11, 6) end=0x17b60000
+PASS  fd18 idx83 APSS_GIC500_GICR addr=0x17a60000 len=0x100000 fields=(2,1,0x400,11,6) off=0xd7c8 pad0
+ROW fd18 idx84 off=0xd810 'QTIMER' addr=0x17c00000 len=0x100000 fields=(2, 1, 1024, 11, 6) end=0x17d00000
+PASS  fd18 idx84 QTIMER addr=0x17c00000 len=0x100000 fields=(2,1,0x400,11,6) off=0xd810 pad0
+ROW fd18 idx85 off=0xd858 'APSS_WDT_TMR1' addr=0x17c10000 len=0x1000 fields=(2, 1, 1024, 11, 6) end=0x17c11000
+PASS  fd18 idx85 APSS_WDT_TMR1 addr=0x17c10000 len=0x1000 fields=(2,1,0x400,11,6) off=0xd858 pad0
+ROW fd18 idx86 off=0xd8a0 'APSS_ACTPM_WRAP' addr=0x18300000 len=0xb0000 fields=(2, 1, 1024, 11, 6) end=0x183b0000
+PASS  fd18 idx86 APSS_ACTPM_WRAP addr=0x18300000 len=0xb0000 fields=(2,1,0x400,11,6) off=0xd8a0 pad0
+PASS  fd17 QTIMER exactly x1 at idx84 0x17c00000+0x110000 fields (2,1,0x400,11,6)  hits=[(84, '0x17c00000', '0x110000')]
+PASS  fd18 QTIMER exactly x1 at idx84 0x17c00000+0x100000 fields (2,1,0x400,11,6)  hits=[(84, '0x17c00000', '0x100000')]
+PASS  fd17 APSS_WDT_TMR1 name-verified exactly x1 at idx85 base 0x17c10000 len 0x1000  hits=[(85, '0x17c10000', '0x1000')]
+ARITH fd17 QTIMER end=0x17d10000 WDT base=0x17c10000 excess(end-base)=0x100000 interval_overlap=0x1000 qtimer_len=0x110000 wdt_end=0x17c11000
+PASS  fd17 QTIMER end 0x17d10000 excess vs WDT base 0x100000 (WDT wholly inside QTIMER)
+PASS  fd18 APSS_WDT_TMR1 name-verified exactly x1 at idx85 base 0x17c10000 len 0x1000  hits=[(85, '0x17c10000', '0x1000')]
+ARITH fd18 QTIMER end=0x17d00000 WDT base=0x17c10000 excess(end-base)=0xf0000 interval_overlap=0x1000 qtimer_len=0x100000 wdt_end=0x17c11000
+PASS  fd18 QTIMER end 0x17d00000 excess vs WDT base 0xf0000 (WDT wholly inside QTIMER)
+PASS  excess FD17 0x100000 -> FD18 0xf0000 delta -0x10000  {'fd17': 1048576, 'fd18': 983040}
+OVERLAPS fd18=4 fd17=4 fd18_sizes=[(('APSS_WDT_TMR1', 'QTIMER'), '0xf0000'), (('DISP_CC', 'MDSS'), '0x34000'), (('GPU_CC', 'GPU_CPR'), '0x6000'), (('IMEM Base', 'IMEM Cookie Base'), '0x1000')] fd17_sizes=[(('APSS_WDT_TMR1', 'QTIMER'), '0x100000'), (('DISP_CC', 'MDSS'), '0x34000'), (('GPU_CC', 'GPU_CPR'), '0x6000'), (('IMEM Base', 'IMEM Cookie Base'), '0x1000')]
+PASS  overlap-pair count total 4/4 exact sizes (FD18DESC1 running-max method)
+PASS  audit token QTNEIGH-ROWS-NAMED
+PASS  audit token 981321046441cc57396c9d7c8743e624c9aba139efef
+PASS  audit token f155fde385ac2758ebed2dca18b40861b4107ceaea8d
+PASS  audit token e272a56637199fcdaab01320cd7f1da1f3d298661721
+PASS  audit token 1521ec9d51ec47df04c37faa09582e7478dbd7f1dd2d
+PASS  audit token count=89
+PASS  audit token APSS_GIC500_GICD
+PASS  audit token APSS_GIC500_GICR
+PASS  audit token APSS_WDT_TMR1
+PASS  audit token APSS_ACTPM_WRAP
+PASS  audit token QTIMER
+PASS  audit token idx82
+PASS  audit token idx83
+PASS  audit token idx84
+PASS  audit token idx85
+PASS  audit token idx86
+PASS  audit token 0x17a00000
+PASS  audit token 0x17a60000
+PASS  audit token 0x17c00000
+PASS  audit token 0x17c10000
+PASS  audit token 0x18300000
+PASS  audit token 0x110000
+PASS  audit token 0x100000
+PASS  audit token 0x10000
+PASS  audit token 0xb0000
+PASS  audit token (2, 1, 0x400, 11, 6)
+PASS  audit token 0x17d10000
+PASS  audit token 0x17d00000
+PASS  audit token 0xf0000
+PASS  audit token overlaps=4
+PASS  audit token 1564672
+PASS  audit token 3145728
+PASS  audit token 0xd780
+PASS  audit token 0xd7c8
+PASS  audit token 0xd810
+PASS  audit token 0xd858
+PASS  audit token 0xd8a0
+RESULT PASS

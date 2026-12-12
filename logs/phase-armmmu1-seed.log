@@ -1,0 +1,67 @@
+SEED scratch /home/signalss/galaxy-a71-win11arm/tmp/phase-armmmu1/seed-MemoryInitPei.c ArmConfigureMmu->ArmConfigureMmuX at :146 FAIL-by-design
+HASH /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c 4891 dced274a5e31484b647e643fa255439a9a6f6eb5fc210671233614ed80ef2edb
+PASS  sha MemoryInitPei.c MATCH
+PASS  bytes MemoryInitPei.c 4891  4891
+HASH /home/signalss/a71/uefi/Mu_Basecore/UefiCpuPkg/Library/ArmMmuLib/AArch64/ArmMmuLibCore.c 33384 bf3be06245f00c6d1b24b94eb0068f607387780966297070836799fea2aa3521
+PASS  sha ArmMmuLibCore.c MATCH
+PASS  bytes ArmMmuLibCore.c 33384  33384
+HASH /home/signalss/a71/uefi/Mu_Basecore/UefiCpuPkg/Include/Library/ArmMmuLib.h 5029 4571fbc4375caa5e753a2921d84eab6b28165813d6bb2247be7ca5fb8c009adb
+PASS  sha ArmMmuLib.h MATCH
+PASS  bytes ArmMmuLib.h 5029  5029
+HASH /home/signalss/a71/uefi/Mu_Basecore/ArmPlatformPkg/MemoryInitPei/MemoryInitPeiLib.c 7325 dc5e6ff9d3ae922d1e3b26daee38a4bbab7065754de791232090f13a4ed97af2
+PASS  sha MemoryInitPeiLib.c MATCH
+PASS  bytes MemoryInitPeiLib.c 7325  7325
+PASS  pei line count 158  158
+PASS  pei :8 include ArmMmuLib.h  '#include <Library/ArmMmuLib.h>'
+PASS  pei :145 // Configure MMU  '  // Configure MMU'
+FAIL  pei :146 ArmConfigureMmu verbatim MATCH MEMPEIMTAIL1  '  Status = ArmConfigureMmuX (MemoryTable, &TranslationTableBase, &TranslationTableSize);'
+PASS  pei :147-149 error gate/return  '  if (EFI_ERROR (Status)) {'
+PASS  pei inf :28 ArmMmuLib  '  ArmMmuLib'
+PASS  def :712-713 EFI_STATUS/EFIAPI  'EFI_STATUS'
+PASS  def first15 :714-:728 verbatim  diff=[]
+PASS  def param :715 *MemoryTable  '  IN  ARM_MEMORY_REGION_DESCRIPTOR  *MemoryTable,'
+PASS  def param :716 **TranslationTableBase OPTIONAL  '  OUT VOID                          **TranslationTableBase OPTIONAL,'
+PASS  def param :717 *TranslationTableSize OPTIONAL  '  OUT UINTN                         *TranslationTableSize OPTIONAL'
+PASS  def close :901 return / :903 label / :905 return Status / :906 }  '}'
+PASS  def span 712-906 (195 lines)
+PASS  hdr proto :15-21  'ArmConfigureMmu ('
+PASS  hdr param :20 spacing 2sp OPTIONAL  '  OUT UINTN                         *TranslationTableSize  OPTIONAL'
+PASS  def debug strings :781/:809 x1 each
+PASS  first15 :714-728 GetHobList x0  0
+PASS  whole def :712-906 GetHobList x0  0
+PASS  first15 :714-728 BuildStackHob x0  0
+PASS  whole def :712-906 BuildStackHob x0  0
+PASS  first15 :714-728 Hob x0  0
+PASS  whole def :712-906 Hob x0  0
+PASS  whole def AllocatePages x1 (later, not first15)
+PASS  armplat :36 ArmConfigureMmu verbatim  '  Status = ArmConfigureMmu (MemoryTable, &TranslationTableBase, &TranslationTableSize);'
+PASS  armplat :24-28 InitMmu wrapper  'InitMmu ('
+PASS  armplat :207 InitMmu (MemoryTable); indirect  '  InitMmu (MemoryTable);'
+PASS  armplat :12 include ArmMmuLib.h  '#include <Library/ArmMmuLib.h>'
+PASS  scope ArmPkg files=183 hits=0 actual  files=183 hits=0 []
+PASS  scope ArmPkg hits x0 []  []
+PASS  scope SiliciumPkg files=96 hits=1 actual  files=96 hits=1 [('/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c', 146)]
+PASS  scope SiliciumPkg hit == MemoryInitPei.c:146  [('/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c', 146)]
+PASS  scope Mu_Basecore files=6955 hits=5 actual  files=6955 hits=5 [('/home/signalss/a71/uefi/Mu_Basecore/ArmPlatformPkg/MemoryInitPei/MemoryInitPeiLib.c', 36), ('/home/signalss/a71/uefi/Mu_Basecore/UefiCpuPkg/Library/ArmMmuLib/AArch64/ArmMmuLibCore.c', 714), ('/home/signalss/a71/uefi/Mu_Basecore/UefiCpuPkg/Library/ArmMmuLib/AArch64/ArmMmuLibCore.c', 781)]
+PASS  scope Mu hits == def714/proto17/armplat36/str781/str809  [('/home/signalss/a71/uefi/Mu_Basecore/ArmPlatformPkg/MemoryInitPei/MemoryInitPeiLib.c', 36), ('/home/signalss/a71/uefi/Mu_Basecore/UefiCpuPkg/Include/Library/ArmMmuLib.h', 17), ('/home/signalss/a71/uefi/Mu_Basecore/UefiCpuPkg/Library/ArmMmuLib/AArch64/ArmMmuLibCore.c', 714), ('/home/signalss/a71/uefi/Mu_Basecore/UefiCpuPkg/Library/ArmMmuLib/AArch64/ArmMmuLibCore.c', 781), ('/home/signalss/a71/uefi/Mu_Basecore/UefiCpuPkg/Library/ArmMmuLib/AArch64/ArmMmuLibCore.c', 809)]
+PASS  audit token 'ARMMMU-DEF-NAMED'
+PASS  audit token 'ArmConfigureMmu ('
+PASS  audit token 'dced274a5e31'
+PASS  audit token 'bf3be06245f0'
+PASS  audit token 'ARM_MEMORY_REGION_DESCRIPTOR *MemoryTable,'
+PASS  audit token '**TranslationTableBase OPTIONAL,'
+PASS  audit token '*TranslationTableSize OPTIONAL'
+PASS  audit token 'Status = ArmConfigureMmu (MemoryTable, &TranslationTableBase'
+PASS  audit token 'GetHobList'
+PASS  audit token 'BuildStackHob'
+PASS  audit token '712-906'
+PASS  prior MEMPEIMTAIL1-AUDIT.md exists
+PASS  prior MEMPEIMTAIL1-AUDIT.md token 'ArmConfigureMmu (MemoryTable, &TranslationTableBas'
+PASS  prior MEMPEIMTAIL1-AUDIT.md token 'dced274a'
+PASS  prior MEMPEIMTAIL1-AUDIT.md token 'MemoryInitPei.c:133-158'
+PASS  prior HOBADD1-AUDIT.md exists
+PASS  prior HOBADD1-AUDIT.md token 'MemoryInitPei.c:102-158'
+PASS  prior HOBADD1-AUDIT.md token 'ArmConfigureMmu'
+PASS  prior HOBADD1-AUDIT.md token 'MemoryPeim'
+SEED-CLEANUP /home/signalss/galaxy-a71-win11arm/tmp/phase-armmmu1/seed-MemoryInitPei.c
+RESULT FAIL n=1 ['pei :146 ArmConfigureMmu verbatim MATCH MEMPEIMTAIL1']

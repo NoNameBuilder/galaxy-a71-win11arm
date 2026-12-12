@@ -1,0 +1,62 @@
+PASS  orig img size+sha pinned  1488896 82aad9fb61a6
+PASS  orig BootShim sha + gzip EOF + unused 388050
+PASS  orig FD sha+size pinned  b908c6658121
+PASS  orig inner len+sha pinned  6664200 665ba6c76afb
+PASS  orig inner FFS count=92  92
+PASS  orig BdsDxe present type 0x07
+PASS  orig BdsDxe PE len+sha pinned  len=415744
+PASS  orig ascii RFS x0 @[]  got []
+PASS  orig ascii Rfs x0 @[]  got []
+PASS  orig ascii Modify x0 @[]  got []
+PASS  orig ascii RemoteFile x0 @[]  got []
+PASS  orig ascii FileSystem x2 @['0x54407', '0x54430']  got ['0x54407', '0x54430']
+PASS  fd2 img size+sha pinned  1517568 c4ff708b7f6a
+PASS  fd2 BootShim sha + gzip EOF + unused 388050
+PASS  fd2 FD sha+size pinned  0c30ac8a31ef
+PASS  fd2 inner len+sha pinned  8896520 3e985b629a2a
+PASS  fd2 inner FFS count=94  94
+PASS  fd2 BdsDxe present type 0x07
+PASS  fd2 BdsDxe PE len+sha pinned  len=435200
+PASS  fd2 ascii RFS x1 @['0x5681d']  got ['0x5681d']
+PASS  fd2 ascii Rfs x2 @['0x54ce7', '0x553f7']  got ['0x54ce7', '0x553f7']
+PASS  fd2 ascii Modify x1 @['0x56816']  got ['0x56816']
+PASS  fd2 ascii RemoteFile x0 @[]  got []
+PASS  fd2 ascii FileSystem x2 @['0x54d5f', '0x54da8']  got ['0x54d5f', '0x54da8']
+PASS  fd16 img size+sha pinned  1564672 daf48e92b02f
+PASS  fd16 BootShim sha + gzip EOF + unused 388050
+PASS  fd16 FD sha+size pinned  1b12a6d27987
+PASS  fd16 inner len+sha pinned  9232392 a6a29c24b164
+PASS  fd16 inner FFS count=97  97
+PASS  fd16 BdsDxe present type 0x07
+PASS  fd16 BdsDxe PE len+sha pinned  len=437760
+PASS  fd16 ascii RFS x1 @['0x56c75']  got ['0x56c75']
+PASS  fd16 ascii Rfs x2 @['0x550e7', '0x557f7']  got ['0x550e7', '0x557f7']
+PASS  fd16 ascii Modify x1 @['0x56c6e']  got ['0x56c6e']
+PASS  fd16 ascii RemoteFile x0 @[]  got []
+PASS  fd16 ascii FileSystem x2 @['0x5515f', '0x551a8']  got ['0x5515f', '0x551a8']
+PASS  fd17 img size+sha pinned  1564672 f155fde385ac
+PASS  fd17 BootShim sha + gzip EOF + unused 388050
+PASS  fd17 FD sha+size pinned  1521ec9d51ec
+PASS  fd17 inner len+sha pinned  9232392 060d51b06c20
+PASS  fd17 inner FFS count=97  97
+PASS  fd17 BdsDxe present type 0x07
+PASS  fd17 BdsDxe PE len+sha pinned  len=437760
+PASS  fd17 ascii RFS x1 @['0x56c75']  got ['0x56c75']
+PASS  fd17 ascii Rfs x2 @['0x550e7', '0x557f7']  got ['0x550e7', '0x557f7']
+PASS  fd17 ascii Modify x1 @['0x56c6e']  got ['0x56c6e']
+PASS  fd17 ascii RemoteFile x0 @[]  got []
+PASS  fd17 ascii FileSystem x2 @['0x5515f', '0x551a8']  got ['0x5515f', '0x551a8']
+PASS  MATCH EXITBS1 fd2 window [0x567a4:0x56da4) runs=29  runs=29
+PASS  MATCH EXITBS1 fd2 Modify-RFS run @0x56808 SCM-locate @0x569a0 Call-EBS @0x56a00
+PASS  MATCH EXITBS1 orig cluster SFS run @0x55e60, three FD2-only interior strings x0 whole PE
+PASS  orig Modify-RFS/RFS-family tokens x0 whole PE (no same-token window)
+PASS  fd2 +-128B window [0x5679d:0x5689d) runs=5 exact (first/last edge-truncated)  runs=[(354205, 'ailed to Create a New FV Boot Option! Status = %r'), (354256, '%a: Failed to Initialize Boot Load Option! Status = %r'), (354312, '%a: Failed to Modify RFS Protection! Status = %r'), (354368, '[KEP] Failed to Unprotect Winload .text Section! Status = %r'), (354432, '[KEP] Failed to Reprotect Win')]
+PASS  fd2 Rfs runs PrepareRfsProtection @0x54ce0 ProtectRfsSharedArea @0x553f0
+PASS  fd16 Modify-RFS phrase x1 @0x56c64 RFS @0x56c75 Modify-RFS run @0x56c60 (present)  phrase=['0x56c64']
+PASS  fd17 Modify-RFS phrase x1 @0x56c64 RFS @0x56c75 Modify-RFS run @0x56c60 (present)  phrase=['0x56c64']
+PASS  RfsProtection.c:38 ProtectRfsSharedArea() fn (exact line)
+PASS  RfsProtection.c:91 ScmSipSysCall HYP_MEM_PROTECT_ASSIGN (exact line)
+PASS  RfsProtection.c:93 Modify-RFS DEBUG == PE phrase (exact line)
+PASS  PBM:119-122 DeviceBootManagerBdsEntry calls ProtectRfsSharedArea() (exact lines)
+PASS  audit tokens present
+RESULT PASS

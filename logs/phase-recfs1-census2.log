@@ -1,0 +1,27 @@
+sbin_names []
+root_names ['adb_keys', 'apex', 'bin', 'bootstrap-apex', 'bugreports', 'cache', 'config', 'd', 'data', 'data_mirror', 'debug_ramdisk', 'default.prop', 'dev', 'efs', 'etc', 'init', 'init.recovery.qcom.rc', 'linkerconfig', 'metadata', 'mnt', 'odm', 'odm_dlkm', 'odm_file_contexts', 'odm_property_contexts', 'oem', 'plat_file_contexts', 'plat_property_contexts', 'plat_service_contexts', 'postinstall', 'proc', 'product', 'product_file_contexts', 'product_property_contexts', 'product_service_contexts', 'prop.default', 'res', 'sdcard', 'second_stage_resources', 'sepolicy', 'storage', 'sys', 'system', 'system_dlkm', 'system_ext', 'system_ext_file_contexts', 'system_ext_property_contexts', 'system_ext_service_contexts', 'tmp', 'vendor', 'vendor_dlkm', 'vendor_file_contexts', 'vendor_property_contexts', 'vendor_service_contexts']
+system/bin/linker64 at 41709 ctx_hex 20256d00737461636b5f6d74655f72696e673a6d61696e005457525000637264726f6964002f64656275675f72616d6469736b00 ctx_repr b' %m\x00stack_mte_ring:main\x00TWRP\x00crdroid\x00/debug_ramdisk\x00'
+system/bin/linker64 strings>=4_twrp [b'TWRP']
+system/bin/linker64 strings>=8_twrp_count 0
+system/lib64/libc.so at 135152 ctx_hex 456e636f64656450005349474855500053494754535450005457525000454f504e4f54535550500053494753544f5000454c4f4f ctx_repr b'EncodedP\x00SIGHUP\x00SIGTSTP\x00TWRP\x00EOPNOTSUPP\x00SIGSTOP\x00ELOO'
+system/lib64/libc.so strings>=4_twrp [b'TWRP']
+system/lib64/libc.so strings>=8_twrp_count 0
+top_first300 {'(root)': 42, 'linkerconfig': 1, 'odm': 10, 'odm_dlkm': 1, 'res': 109, 'system': 137} sum 300
+marker_modesizes
+init 16
+init.recovery.qcom.rc 3319
+system/bin/adbd 2289336
+system/bin/ueventd 4
+system/etc/init/hw/init.rc 7316
+system/etc/recovery.fstab 3745
+system/etc/ueventd.rc 3557
+decompressed_raw_twrp_count 2
+decompressed_strings8_twrp 0
+init.recovery.qcom.rc 16 in_first300 True
+system/etc/init/hw/init.rc 403 in_first300 False
+system/bin/ueventd 370 in_first300 False
+system/etc/ueventd.rc 562 in_first300 False
+system/bin/adbd 166 in_first300 True
+system/etc/recovery.fstab 456 in_first300 False
+sbin/adbd -1 in_first300 False
+fstab_byname_lines_check

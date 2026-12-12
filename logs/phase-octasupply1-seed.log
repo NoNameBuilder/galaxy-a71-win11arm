@@ -1,0 +1,65 @@
+PASS board dts exists
+PASS size 59218 got=59218
+PASS sha256 MATCH got=a3375aa9b2d19e5b420b477076a49300528b7ba117c9ff8d90bb3fd534060bed
+PASS total lines 2454 got=2454
+PASS :2213 supply ref got='vddi-supply = <&panel_vddi>;'
+PASS :2214 supply ref got='vddr-supply = <&panel_vddr>;'
+PASS def panel_vddi only at :778 got=[778]
+PASS def panel_vddr only at :786 got=[786]
+PASS panel_vddi block :778-784 verbatim span=['panel_vddi: fixed_reg_octa_vddi {', 'compatible = "regulator-fixed";', 'regulator-name = "vddi";', 'gpio = <&tlmm 69 GPIO_ACTIVE_HIGH>;', 'enable-active-high;', 'regulator-boot-on;', '};']
+PASS panel_vddi span <=15 got=7
+PASS panel_vddi voltage ABSENT (no microvolt in span)
+PASS panel_vddi no min/max voltage lines
+PASS panel_vddr block :786-792 verbatim span=['panel_vddr: fixed_reg_octa_vddr {', 'compatible = "regulator-fixed";', 'regulator-name = "vddr";', 'gpio = <&tlmm 64 GPIO_ACTIVE_HIGH>;', 'enable-active-high;', 'regulator-boot-on;', '};']
+PASS panel_vddr span <=15 got=7
+PASS panel_vddr voltage ABSENT (no microvolt in span)
+PASS panel_vddr no min/max voltage lines
+PASS sm7150.dtsi exists
+PASS tlmm ±5 span 11 lines got=11
+PASS tlmm sm7150.dtsi:1294-1304 verbatim span=['required-opps = <&rpmhpd_opp_turbo>;', '};', '};', '};', '', 'tlmm: pinctrl@3500000 {', 'compatible = "qcom,sm7150-tlmm";', 'reg = <0 0x03500000 0 0x300000>,', '<0 0x03900000 0 0x300000>,', '<0 0x03d00000 0 0x300000>;', 'reg-names = "west", "north", "south";']
+PASS tlmm compatible :1300 got='compatible = "qcom,sm7150-tlmm";'
+FAIL audit token 'OCTASUPPLY-BLOCKS-NAMED'
+PASS audit token 'a3375aa9b2d19e5b420b477076a49300528b7ba117c9ff8d90bb3fd534060bed'
+PASS audit token '59218'
+PASS audit token '/home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a71.dts'
+PASS audit token '/home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/sm7150.dtsi'
+PASS audit token '2454'
+PASS audit token 'panel_vddi: fixed_reg_octa_vddi {'
+PASS audit token 'panel_vddr: fixed_reg_octa_vddr {'
+PASS audit token 'gpio = <&tlmm 69 GPIO_ACTIVE_HIGH>;'
+PASS audit token 'gpio = <&tlmm 64 GPIO_ACTIVE_HIGH>;'
+PASS audit token 'regulator-name = "vddi";'
+PASS audit token 'regulator-name = "vddr";'
+PASS audit token 'regulator-min-microvolt'
+PASS audit token 'Voltage microvolt literals'
+PASS audit token 'pinctrl@3500000'
+PASS audit token 'compatible = "qcom,sm7150-tlmm";'
+PASS audit token 'sm7150.dtsi:1299'
+PASS audit token 'vddi-supply = <&panel_vddi>;'
+PASS audit token 'vddr-supply = <&panel_vddr>;'
+PASS audit quotes block line 'panel_vddi: fixed_reg_octa_vddi {'
+PASS audit quotes block line 'compatible = "regulator-fixed";'
+PASS audit quotes block line 'regulator-name = "vddi";'
+PASS audit quotes block line 'gpio = <&tlmm 69 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes block line 'enable-active-high;'
+PASS audit quotes block line 'regulator-boot-on;'
+PASS audit quotes block line '};'
+PASS audit quotes block line 'panel_vddr: fixed_reg_octa_vddr {'
+PASS audit quotes block line 'compatible = "regulator-fixed";'
+PASS audit quotes block line 'regulator-name = "vddr";'
+PASS audit quotes block line 'gpio = <&tlmm 64 GPIO_ACTIVE_HIGH>;'
+PASS audit quotes block line 'enable-active-high;'
+PASS audit quotes block line 'regulator-boot-on;'
+PASS audit quotes block line '};'
+PASS audit quotes tlmm line 'required-opps = <&rpmhpd_opp_turbo>;'
+PASS audit quotes tlmm line '};'
+PASS audit quotes tlmm line '};'
+PASS audit quotes tlmm line '};'
+PASS audit quotes tlmm line 'tlmm: pinctrl@3500000 {'
+PASS audit quotes tlmm line 'compatible = "qcom,sm7150-tlmm";'
+PASS audit quotes tlmm line 'reg = <0 0x03500000 0 0x300000>,'
+PASS audit quotes tlmm line '<0 0x03900000 0 0x300000>,'
+PASS audit quotes tlmm line '<0 0x03d00000 0 0x300000>;'
+PASS audit quotes tlmm line 'reg-names = "west", "north", "south";'
+seed scratch removed: True
+SEED FAIL
