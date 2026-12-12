@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+import os, sys, shutil, subprocess
+P = "/home/signalss/galaxy-a71-win11arm"
+AUDIT = os.path.join(P, "ASSETS165-AUDIT.md")
+DF = 7800680448; DFE = 7799042048; GATE = 7441920000
+TOKENS = ['DF_FREE 7800680448', '7800680448-7441920000=358760448', '7799042048-7800680448=-1638400', '7799042048-7441920000=357122048', '7800680448-7801466880=-786432', '7800680448-7804329984=-3649536', '7800680448-7810478080=-9797632', '7800680448-7809806336=-9125888', '7800680448-7805325312=-4644864', '7800680448-7800160256=520192', '7800680448-7773982720=26697728', '7800680448-7805583360=-4902912', '7800680448-7810498560=-9818112', '7800680448-7816433664=-15753216', '7800680448-7822098432=-21417984', '356787644-356787644=0', '1564672', '178e77456dd6293acb52d7cb56d6aca2bd24464a', '178e7745', '178e774', '74dc6b17baab25dfb168ef098eaaa00c2b8c5807', '74dc6b17', '74dc6b1', 'ec580bf31f4f7f1ee5c1ca159e530644e26a2ec8', 'ec580bf3', 'ec580bf', 'b0ba53a8e0443aa5300f2dc1bab5a1160bb5de0f', 'b0ba53a8', 'b0ba53a', 'PUSH227 may land', 'PUSH226 may land', '5b82dc20', '5b82dc2045243305b93114e22672c43c219dbe6ab7360e84c913698d8ae5db15', '10cd638f06e752286a80b03b6876df42b1b00ee26a00d0da84fec43b7699dd0d', 'IMG_COUNT 15', 'FEEDS_COUNT 2', 'mu_basecore-89034cbb', 'mu_basecore-8f10084c', 'readlink=mu_basecore-89034cbb', '1366644356', 'STALE_CANDIDATE_COUNT 0', 'single snapshots not growth evidence', '2026-12-12T20:26:37+02:00', '2026-12-12T21:56:52+02:00', '2026-12-12T20:26:51+02:00', '2026-12-12T07:26:07.165753+02:00', '2026-12-12T07:26:10.724562+02:00', '13.008', '14.512', '13.012', '46829', '52244', '46843', '13.007', '14.511', '13.011', '46826', '52241', '46840', '13.028', '14.532', '13.031', '13.025', '14.529', '13.029', '46899', '52314', '46913', '13.042', '14.546', '13.046', '`TMPIMAGE172-AUDIT.md` ABSENT at start snapshot', '`TMPIMAGE172-AUDIT.md` PRESENT at end snapshot (21644 B)', '`STATUS136-AUDIT.md` ABSENT at start+end snapshots', '`ASSETS164-AUDIT.md` PRESENT at start+end snapshots (17351 B)', '`PUSH226-AUDIT.md` PRESENT at start+end snapshots (4420 B)', '`PUSH227-AUDIT.md` ABSENT at start+end snapshots', '`TMPIMAGE171-AUDIT.md` PRESENT at start+end snapshots (20731 B)', '`STATUS135-AUDIT.md` PRESENT at start+end snapshots (42122 B)', '`PUSH225-AUDIT.md` PRESENT at start+end snapshots (4322 B)', '`HEALTH163-AUDIT.md` PRESENT at start+end snapshots (21359 B)', '`RELEASE142-AUDIT.md` PRESENT at start+end snapshots (27078 B)', '`ASSETS165-AUDIT.md` ABSENT at start+end snapshots', '`Mu-a71-boot-r09rev.img` PRESENT', '`Mu-a71-boot12.img` PRESENT', '`Mu-a71-boot12-fd12.img` PRESENT', 'depth1_file_sum=16173', 'depth1_file_sum=0', '`tmp/phase-fd10` PRESENT', '`tmp/phase-drivers2` PRESENT', '`tmp/phase-pack10` PRESENT', 'DF_FREE_LIVE', 'HEAD_SHORT_LIVE', 'SCRATCH_ABSENT_OK', '7801466880', '7804329984', '7810478080', '7809806336', '7805325312', '7800160256', '7773982720', '7805583360', '7810498560', '7816433664', '7822098432', '358760448', '357122048', '-1638400', 'Mu-a71-boot-bisect.img', 'Mu-a71-boot-memmaprev.img', 'Mu-a71-boot-pristine.img', 'Mu-a71-boot-r08rev.img', 'Mu-a71-boot-r09rev.img', 'Mu-a71-boot-r11rev.img', 'Mu-a71-boot-seclog.img', 'Mu-a71-boot.img', 'Mu-a71-boot10.img', 'Mu-a71-boot11.img', 'Mu-a71-boot12-fd12.img', 'Mu-a71-boot12.img', 'Mu-a71-boot9.img', 'a71-esp-rehearsal.img', 'a71-winpe.img']
+IMGS = ['Mu-a71-boot-bisect.img', 'Mu-a71-boot-memmaprev.img', 'Mu-a71-boot-pristine.img', 'Mu-a71-boot-r08rev.img', 'Mu-a71-boot-r09rev.img', 'Mu-a71-boot-r11rev.img', 'Mu-a71-boot-seclog.img', 'Mu-a71-boot.img', 'Mu-a71-boot10.img', 'Mu-a71-boot11.img', 'Mu-a71-boot12-fd12.img', 'Mu-a71-boot12.img', 'Mu-a71-boot9.img', 'a71-esp-rehearsal.img', 'a71-winpe.img']
+TOKENS = list(dict.fromkeys(TOKENS))
+def check(text): return [t for t in TOKENS if t not in text]
+def live():
+    fails = []
+    out = os.path.join(P, "out")
+    imgs = sorted(n for n in os.listdir(out) if n.endswith(".img"))
+    print("IMG_COUNT_LIVE", len(imgs))
+    if imgs != sorted(IMGS): fails.append(f"img set {imgs}")
+    for n in ["Mu-a71-boot-r09rev.img","Mu-a71-boot12.img","Mu-a71-boot12-fd12.img"]:
+        sz = os.stat(os.path.join(out, n)).st_size; print("STAT", n, sz)
+        if sz != 1564672: fails.append(f"size {n} {sz}")
+    feeds = "/home/signalss/a71/UniXNU/out/feeds"; print("FEEDS_LIVE", sorted(os.listdir(feeds)))
+    mu = os.path.join(feeds, "mu_basecore-89034cbb"); ln = os.path.join(feeds, "mu_basecore-8f10084c")
+    if os.path.islink(mu) or not os.path.isdir(mu): fails.append("mu not real dir")
+    if not os.path.islink(ln) or os.readlink(ln) != "mu_basecore-89034cbb": fails.append("symlink")
+    for d in ["phase-fd10","phase-drivers2","phase-pack10"]:
+        if not os.path.isdir(os.path.join(P,"tmp",d)): fails.append(f"reclaim {d}")
+    st = os.statvfs(P); print("DF_FREE_LIVE", st.f_bavail*st.f_frsize)
+    h = subprocess.run(["git","-C",P,"rev-parse","--short","HEAD"],capture_output=True,text=True).stdout.strip(); print("HEAD_SHORT_LIVE", h)
+    for n in ["TMPIMAGE172-AUDIT.md","STATUS136-AUDIT.md"]:
+        fp=os.path.join(P,n); print("SIBLING_LIVE", n, os.path.getsize(fp) if os.path.exists(fp) else "ABSENT")
+    return fails
+def main():
+    if "--seed" in sys.argv:
+        text = open(AUDIT).read(); scratch = os.path.join(P,"tmp","phase-assets165"); os.makedirs(scratch, exist_ok=True)
+        seed = os.path.join(scratch,"seed-audit.md"); open(seed,"w").write(text.replace(f"DF_FREE {DF}", f"DF_FREE {DF+1}"))
+        fails = check(open(seed).read()); shutil.rmtree(scratch, ignore_errors=True)
+        print("SEED_FAILS", fails[:5]); print("SCRATCH_ABSENT_OK", not os.path.exists(scratch)); print("RESULT FAIL" if fails else "RESULT PASS")
+        return 1 if fails else 0
+    text = open(AUDIT).read(); fails = check(text) + live(); print("TOKEN_FAILS", fails); print("RESULT PASS" if not fails else "RESULT FAIL")
+    return 0 if not fails else 1
+if __name__ == "__main__": sys.exit(main())
