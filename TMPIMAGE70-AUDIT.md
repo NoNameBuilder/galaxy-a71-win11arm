@@ -1,0 +1,356 @@
+# TMPIMAGE70 audit — `tmp/phase-*` census #70 (REPORT ONLY)
+
+Lane TMPIMAGE70. REPORT ONLY — delete NOTHING this lane,
+auto-delete NOT authorized here (coordinator decides on any
+spec below). NO EMULATION/QEMU, NO builds, no git ops. Python
+harness only (`nice -n 10` ≤90s; `du -sb` per dir ≤60s budget,
+all completed rc0 no timeout/partial; depth≤2 listing, names/sizes/
+mtimes only, no content reads inside `tmp/` dirs; Deep walk
+indicator not collected this lane per depth≤2 cap, `du -sb`
+captures below-depth2 bytes). Scratch only
+`tmp/phase-tmpimage70/` (census script, removed at end, verified
+absent). Logs: `logs/phase-tmpimage70-*.log`. Harness:
+`scripts/test-tmpimage70.py`.
+
+Sources read: `TMPIMAGE69-AUDIT.md` (30 dirs excl. own, 8 nonzero
+7681827 B depth≤2 / 1366828851 B du at its snapshot, 22 zero,
+stale 0, stockxbl keeper 4194304 B; HOLD trio fd10 15.946h /
+drivers2 17.450h / pack10 15.950h remaining at its probe, crossings
+2026-12-12T20:26:37+02:00 fd10 / 2026-12-12T21:56:52+02:00
+drivers2 / 2026-12-12T20:26:51+02:00 pack10,
+conditional 1366644356 B), `ASSETS75-AUDIT.md` sibling
+snapshot-or-absent (PRESENT at census probe below 21649 B, logs 8,
+scratch ABSENT; carried DF tokens from TMPIMAGE69 probe
+8403927040, TMPIMAGE68 probe 8412061696, ASSETS74 start
+8417214464, ASSETS74 end 8416505856, TMPIMAGE67 probe 8421810176,
+TMPIMAGE66 probe 8427536384, ASSETS73 start 8423161856, ASSETS73
+end 8421191680, TMPIMAGE65 probe 8427184128, TMPIMAGE64 probe
+8442720256, TMPIMAGE63 probe 8446853120, TMPIMAGE62 probe
+8456630272, TMPIMAGE61 probe 8462839808, TMPIMAGE60 probe
+8465141760, ASSETS72 start token 8426840064, ASSETS75 start token
+8409247744, ASSETS75 end token 8408662016),
+live `tmp/` listdir + census log.
+Primary evidence: `logs/phase-tmpimage70-census.log` (probe
+2026-12-12T04:31:11+02:00, cutoff 2026-12-11T04:31:11+02:00).
+
+Sibling briefed in-flight snapshot at probe (census SIBLING):
+release60 audit PRESENT 28800 logs 3 scratch ABSENT;
+status68 audit PRESENT 44216 logs 6 scratch ABSENT;
+assets75 audit PRESENT 21649 logs 8 scratch ABSENT;
+devsess10 audit PRESENT 18366 logs 6 scratch ABSENT;
+hangsynth60 audit ABSENT logs 0 scratch ABSENT;
+health88 audit ABSENT logs 15 scratch PRESENT;
+push161 audit ABSENT logs 0 scratch ABSENT;
+tmpimage70 audit ABSENT logs 1 scratch PRESENT;
+tmpimage69 audit PRESENT 19665 logs 6 scratch ABSENT.
+ACTIVE_NAMES phase-release60 phase-status68 phase-assets75
+phase-devsess10 phase-hangsynth60 phase-health88 phase-push161
+phase-tmpimage70.
+Briefed-ACTIVE present as `phase-*` dir at census snapshot:
+1 of 7 briefed excl. own (health88 0 ZERO ACTIVE briefed;
+release60/status68/assets75/devsess10/hangsynth60/push161 no dir
+at snapshot; audits present for
+release60/status68/assets75/devsess10, absent for
+hangsynth60/health88/push161/tmpimage70, as above).
+Own `phase-tmpimage70` excluded from counts.
+Churn TMPIMAGE69 probe (04:29:51) -> this probe (04:31:11):
+`phase-assets75` 2522 B dir gone;
+`phase-hangsynth59` 39244 B dir gone;
+`phase-health87` 16439 B dir gone;
+`phase-push160` 0 B dir gone;
+`phase-status68` 8482 B dir gone;
+new `phase-health88` 0 B (ACTIVE briefed zero).
+Volatile — snapshot only.
+
+Disk watch: census-live DF_FREE_LIVE 8404451328 at probe
+(census log). TMPIMAGE69 probe token 8403927040, TMPIMAGE68 probe
+token 8412061696, ASSETS74 start token 8417214464, ASSETS74 end
+token 8416505856, TMPIMAGE67 probe token 8421810176, TMPIMAGE66
+probe token 8427536384, ASSETS73 start token 8423161856, ASSETS73
+end token 8421191680, TMPIMAGE65 probe token 8427184128,
+TMPIMAGE64 probe token 8442720256, TMPIMAGE63 probe token
+8446853120, TMPIMAGE62 probe token 8456630272, TMPIMAGE61 probe
+token 8462839808, TMPIMAGE60 probe token 8465141760, ASSETS72
+start token 8426840064, ASSETS75 start token 8409247744,
+ASSETS75 end token 8408662016 carried here in arithmetic
+(older tokens above).
+Arithmetic: 8404451328-8403927040=524288
+Arithmetic: 8404451328-8412061696=-7610368
+Arithmetic: 8404451328-8417214464=-12763136
+Arithmetic: 8404451328-8416505856=-12054528
+Arithmetic: 8404451328-8421810176=-17358848
+Arithmetic: 8404451328-8427536384=-23085056
+Arithmetic: 8404451328-8423161856=-18710528
+Arithmetic: 8404451328-8421191680=-16740352
+Arithmetic: 8404451328-8427184128=-22732800
+Arithmetic: 8404451328-8442720256=-38268928
+Arithmetic: 8404451328-8446853120=-42401792
+Arithmetic: 8404451328-8456630272=-52178944
+Arithmetic: 8404451328-8462839808=-58388480
+Arithmetic: 8404451328-8465141760=-60690432
+Arithmetic: 8404451328-8426840064=-22388736
+Arithmetic: 8404451328-8409247744=-4796416
+Arithmetic: 8404451328-8408662016=-4210688
+Live free above TMPIMAGE69 probe by 524288 B; DF volatile, no
+per-lane attribution, re-measure live before any build. Notable:
+8404451328 token carried for next census.
+
+## Tokens as found (census snapshot)
+
+- PHASE_DIRS_EXCL_OWN 26
+- NONZERO_PHASE_DIRS_LIVE 4
+- ZERO_PHASE_DIRS_LIVE 22
+- NONZERO_TOTAL_BYTES_DEPTH2 7615140
+- NONZERO_TOTAL_BYTES_DU 1366762164
+- ALL_PHASE_DU_TOTAL 1367084995
+- STALE_CANDIDATE_COUNT 0
+- STALE_CANDIDATE_TOTAL_BYTES 0
+- STALE_CANDIDATE_TOTAL_BYTES_DEPTH2 0
+- STALE_CANDIDATE_TOTAL_BYTES_DU 0
+- STOCKXBL_PRESENT True
+- STOCKXBL_XBL_ELF_PRESENT True
+
+Sizes reported two ways where they differ materially:
+depth≤2 (getsize-sum of depth1 files + depth2 files in
+immediate subdirs, TMPIMAGE1-69 method, comparable across
+censuses) and `du -sb` (full tree apparent size). Zero count
+is depth≤2 zero (22; incl. `phase-muperfect` du 322831 below
+depth2). `phase-*.txt`
+files and other non-dir `tmp/` entries excluded from phase-*
+dir counts. Own scratch `phase-tmpimage70` excluded.
+
+Classification rule applied exactly as briefed: ACTIVE =
+briefed in-flight lanes (release60/status68/assets75/devsess10/
+hangsynth60/health88/push161 + own — present as dir
+at snapshot: health88 0 ZERO ACTIVE briefed);
+STALE-CANDIDATE = not active/keeper AND mtime older than 24h
+at probe (cutoff above; both dir mtime and newest depth≤2
+mtime checked, exact mtimes in table; >24h rule applied
+exactly, newest<cutoff = stale), EXCEPT fd10/drivers2/pack10
+use TMPRECLAIM1/TMPIMAGE24 guard times — probe < crossing =
+HOLD-not-stale (below), probe past crossing + untouched would
+be STALE-SPEC (below); KEEPER = `tmp/stockxbl/xbl.elf`
+(below, never candidate); ZERO = depth≤2 size 0. All other
+<24h dirs are ACTIVE-UNKNOWN, conservatively not candidates
+this lane (incl. phase-ipa,
+not briefed ACTIVE this lane; assets75/hangsynth59/health87/
+push160/status68 gone vs TMPIMAGE69, health88 ACTIVE briefed).
+
+## Delta vs TMPIMAGE69
+
+Guard trio + `phase-ipa` + `phase-muperfect`
+unchanged at depth≤2 and du (exact): `tmp/phase-fd10` 1668659
+du 929689528, `tmp/phase-drivers2` 11997 du 430722241,
+`tmp/phase-pack10` 5816676 du 6232587, `tmp/phase-ipa` 117808
+du 117808, `tmp/phase-muperfect` 0 du 322831 — all
+PRESENT-UNCHANGED (dir mtimes + depth≤2 sizes unchanged).
+Newest reporting incl. depth≤2 dir entries as TMPIMAGE69:
+drivers2 newest 2026-12-11T21:56:52+02:00 (`.git` depth2 dir),
+fd10 newest 2026-12-11T20:26:13+02:00 (`work/edk2-conf` depth2
+dir), muperfect newest 23:00:03. Sizes/du/dir mtimes identical;
+guard crossings below govern.
+Gone vs TMPIMAGE69 snapshot: `tmp/phase-assets75` 2522,
+`tmp/phase-hangsynth59` 39244, `tmp/phase-health87` 16439,
+`tmp/phase-push160` 0, `tmp/phase-status68` 8482.
+New at census snapshot: `phase-health88` 0 (ACTIVE briefed zero).
+Phase dirs excl. own 30 -> 26 (-4 net: +1 new -5 gone).
+Depth≤2 nonzero total 7681827 -> 7615140 (-66687; gone assets75
+-2522, gone hangsynth59 -39244, gone health87 -16439, gone
+status68 -8482, gone push160 -0, new health88 +0, net -66687).
+Arithmetic: 7615140-7681827=-66687
+Arithmetic: 1366762164-1366828851=-66687
+Arithmetic: 1367084995-1367151682=-66687
+Arithmetic: 26-30=-4
+Arithmetic: 4-8=-4
+Arithmetic: 22-22=0
+Arithmetic: 2522+39244+16439+8482=66687
+Arithmetic: -2522-39244-16439-8482=-66687
+Arithmetic: 11997+1668659+117808+5816676=7615140
+Arithmetic: 430722241+929689528+117808+6232587=1366762164
+Arithmetic: 1366762164+322831=1367084995
+DU nonzero total 1366828851 -> 1366762164 (-66687). All-phase du
+total 1367151682 -> 1367084995 (-66687). Zero count 22 -> 22
+(depth≤2; gone nonzero assets75/hangsynth59/health87/status68,
+gone zero push160, new zero health88).
+FD10/drivers2 du >> depth2 from deep trees below depth2.
+Churn during census minutes is volatile — snapshot only.
+
+## Census table (all phase-* dirs excl. own scratch)
+
+Dir mtime = `tmp/<dir>` mtime; Newest = newest mtime among
+dir + depth≤2 entries. Age at probe 04:31:11. Files = depth≤2
+file count this lane (no Deep column, see header).
+
+| Dir | du -sb B | Depth≤2 B | Files | Dir mtime | Newest mtime | Class |
+|---|---:|---:|---:|---|---|---|
+| tmp/phase-amssrecover | 0 | 0 | 0 | 2026-12-12T01:16:07+02:00 | 2026-12-12T01:16:07+02:00 | ZERO (ACTIVE-UNKNOWN <24h) |
+| tmp/phase-audiostk | 0 | 0 | 0 | 2026-12-11T22:53:57+02:00 | 2026-12-11T22:53:57+02:00 | ZERO (ACTIVE-UNKNOWN <24h) |
+| tmp/phase-checkfix | 0 | 0 | 0 | 2026-12-11T20:39:06+02:00 | 2026-12-11T20:39:06+02:00 | ZERO (ACTIVE-UNKNOWN <24h) |
+| tmp/phase-dispdxe | 0 | 0 | 0 | 2026-12-11T22:57:47+02:00 | 2026-12-11T22:57:47+02:00 | ZERO (ACTIVE-UNKNOWN <24h) |
+| tmp/phase-drivers2 | 430722241 | 11997 | 5 | 2026-12-11T19:05:26+02:00 | 2026-12-11T21:56:52+02:00 | HOLD-not-stale (guard crossing 2026-12-12T21:56:52+02:00, 17.428h remaining) |
+| tmp/phase-fd10 | 929689528 | 1668659 | 12 | 2026-12-11T20:26:08+02:00 | 2026-12-11T20:26:13+02:00 | HOLD-not-stale (guard crossing 2026-12-12T20:26:37+02:00, 15.924h remaining) |
+| tmp/phase-fd10prep | 0 | 0 | 0 | 2026-12-11T22:59:36+02:00 | 2026-12-11T22:59:36+02:00 | ZERO (ACTIVE-UNKNOWN <24h) |
+| tmp/phase-fd11prep | 0 | 0 | 0 | 2026-12-11T22:59:37+02:00 | 2026-12-11T22:59:37+02:00 | ZERO (ACTIVE-UNKNOWN <24h) |
+| tmp/phase-hang | 0 | 0 | 0 | 2026-12-11T22:59:40+02:00 | 2026-12-11T22:59:40+02:00 | ZERO (ACTIVE-UNKNOWN <24h) |
+| tmp/phase-health88 | 0 | 0 | 0 | 2026-12-12T04:30:59+02:00 | 2026-12-12T04:30:59+02:00 | ZERO ACTIVE briefed (briefed in-flight, zero) |
+| tmp/phase-heap2int | 0 | 0 | 0 | 2026-12-11T22:59:41+02:00 | 2026-12-11T22:59:41+02:00 | ZERO (ACTIVE-UNKNOWN <24h) |
+| tmp/phase-ipa | 117808 | 117808 | 2 | 2026-12-11T19:42:46+02:00 | 2026-12-11T19:42:46+02:00 | ACTIVE-UNKNOWN (<24h, 8.807h) |
+| tmp/phase-merge7 | 0 | 0 | 0 | 2026-12-11T23:00:01+02:00 | 2026-12-11T23:00:01+02:00 | ZERO (ACTIVE-UNKNOWN <24h) |
+| tmp/phase-merge8 | 0 | 0 | 0 | 2026-12-11T22:59:57+02:00 | 2026-12-11T22:59:57+02:00 | ZERO (ACTIVE-UNKNOWN <24h) |
+| tmp/phase-muperfect | 322831 | 0 | 0 | 2026-12-11T23:00:02+02:00 | 2026-12-11T23:00:03+02:00 | ZERO depth≤2 (ACTIVE-UNKNOWN <24h; du nonzero below depth2) |
+| tmp/phase-pack10 | 6232587 | 5816676 | 3 | 2026-12-11T20:26:51+02:00 | 2026-12-11T20:26:51+02:00 | HOLD-not-stale (guard crossing 2026-12-12T20:26:51+02:00, 15.928h remaining) |
+| tmp/phase-preinj | 0 | 0 | 0 | 2026-12-11T23:20:51+02:00 | 2026-12-11T23:20:51+02:00 | ZERO (ACTIVE-UNKNOWN <24h) |
+| tmp/phase-prodimg | 0 | 0 | 0 | 2026-12-11T23:26:58+02:00 | 2026-12-11T23:26:58+02:00 | ZERO (ACTIVE-UNKNOWN <24h) |
+| tmp/phase-rtcflash | 0 | 0 | 0 | 2026-12-11T23:02:55+02:00 | 2026-12-11T23:02:55+02:00 | ZERO (ACTIVE-UNKNOWN <24h) |
+| tmp/phase-seclog | 0 | 0 | 0 | 2026-12-11T23:02:56+02:00 | 2026-12-11T23:02:56+02:00 | ZERO (ACTIVE-UNKNOWN <24h) |
+| tmp/phase-spkamp | 0 | 0 | 0 | 2026-12-11T23:02:57+02:00 | 2026-12-11T23:02:57+02:00 | ZERO (ACTIVE-UNKNOWN <24h) |
+| tmp/phase-taswin | 0 | 0 | 0 | 2026-12-11T23:02:59+02:00 | 2026-12-11T23:02:59+02:00 | ZERO (ACTIVE-UNKNOWN <24h) |
+| tmp/phase-touch | 0 | 0 | 0 | 2026-12-11T19:50:13+02:00 | 2026-12-11T19:50:13+02:00 | ZERO (ACTIVE-UNKNOWN <24h) |
+| tmp/phase-wimstage | 0 | 0 | 0 | 2026-12-11T23:26:58+02:00 | 2026-12-11T23:26:58+02:00 | ZERO (ACTIVE-UNKNOWN <24h) |
+| tmp/phase-winhostspec | 0 | 0 | 0 | 2026-12-11T21:20:57+02:00 | 2026-12-11T21:20:57+02:00 | ZERO (ACTIVE-UNKNOWN <24h) |
+| tmp/phase-winpechk | 0 | 0 | 0 | 2026-12-12T01:02:22+02:00 | 2026-12-12T01:02:22+02:00 | ZERO (ACTIVE-UNKNOWN <24h) |
+
+Totals: PHASE_DIRS_EXCL_OWN 26 (NONZERO_PHASE_DIRS_LIVE 4,
+ZERO_PHASE_DIRS_LIVE 22 depth≤2; briefed-ACTIVE dirs present
+health88 at snapshot).
+Nonzero depth≤2 total 7615140 B; nonzero `du -sb` total
+1366762164 B (fd10 + drivers2 deep trees dominate; muperfect
+du 322831 below depth2 excluded from nonzero-depth2 total —
+incl. it all-phase du total 1367084995 B). Oldest dir is
+phase-drivers2 2026-12-11T19:05:26+02:00; oldest depth≤2 newest
+(excl. guard-deep) is phase-ipa 2026-12-11T19:42:46+02:00 (8.807h old);
+drivers2 newest incl. depth2 dir is 2026-12-11T21:56:52+02:00
+(6.572h old); every dir is <24h
+by both dir and newest measures, none crosses
+cutoff 2026-12-11T04:31:11+02:00. All `du -sb` rc0, no
+timeout/partial (DU_PARTIALS []).
+
+## KEEPER
+
+`tmp/stockxbl` PRESENT (isdir), `tmp/stockxbl/xbl.elf`
+PRESENT, 4194304 B, mtime 2024-02-29T09:57:41+02:00
+(preserved stock mtime, not activity). STOCKXBL_PRESENT True,
+STOCKXBL_XBL_ELF_PRESENT True. KEEPER — LIVE build input,
+NEVER a candidate, excluded from all phase-* counts/totals.
+
+## Stale-candidate spec list (coordinator decides — NONE)
+
+No dir meets STALE-CANDIDATE (not-active/keeper AND >24h,
+with fd10/drivers2/pack10 HOLD-not-stale per guard times):
+every non-active dir is <24h old by dir mtime and by newest
+depth≤2 mtime (exact mtimes in table), and the three guard
+dirs are HOLD (below). Spec list empty:
+
+| Path | Size B (du / depth≤2) |
+|---|---:|
+| (none) | 0 |
+
+STALE_CANDIDATE_COUNT 0, STALE_CANDIDATE_TOTAL_BYTES 0
+(0 B on either measure). Nothing deleted this lane.
+
+## Updated reclaim timing spec (no deletion — coordinator decides)
+
+Carried from TMPIMAGE69/TMPIMAGE20/TMPRECLAIM1, re-timed live
+at probe 04:31:11 (hours-to-crossing recomputed from guard
+crossing minus probe; live newest+24h computed from live
+newest mtime). Guard trio byte-identical + dir-mtime-identical
++ depth≤2-identical (du identical too) to TMPIMAGE69 tokens
+(untouched vs TMPIMAGE69); probe is BEFORE every crossing, so
+verdict is HOLD, not STALE-SPEC, reclaimable now 0 B.
+
+| Path | du -sb B (live, rc0) | Depth≤2 B | Guard crossing (TMPRECLAIM1) | Live newest+24h (depth≤2 newest) | Hours remaining at probe | Verdict now |
+|---|---|---:|---|---|---:|---|
+| /home/signalss/galaxy-a71-win11arm/tmp/phase-fd10 | 929689528 | 1668659 | 2026-12-12T20:26:37+02:00 | 2026-12-12T20:26:13+02:00 | 15.924 | HOLD-not-stale |
+| /home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2 | 430722241 | 11997 | 2026-12-12T21:56:52+02:00 | 2026-12-12T21:56:52+02:00 | 17.428 | HOLD-not-stale |
+| /home/signalss/galaxy-a71-win11arm/tmp/phase-pack10 | 6232587 | 5816676 | 2026-12-12T20:26:51+02:00 | 2026-12-12T20:26:51+02:00 | 15.928 | HOLD-not-stale |
+
+Arithmetic: 929689528+430722241=1360411769
+Arithmetic: 1360411769+6232587=1366644356
+Arithmetic: 1668659+11997+5816676=7497332
+Total conditional reclaimable 1366644356 B — unchanged,
+reclaimable NOW 0 B.
+
+Crossing status: probe 2026-12-12T04:31:11+02:00 is before
+2026-12-12T20:26:37+02:00 (fd10, 15.924h), before
+2026-12-12T21:56:52+02:00 (drivers2, 17.428h), and before
+2026-12-12T20:26:51+02:00 (pack10, 15.928h). Live depth≤2
+newest+24h for fd10 is 2026-12-12T20:26:13+02:00 (24s before
+guard crossing); drivers2 live depth≤2 newest+24h
+(incl. depth2 `.git` dir mtime) 2026-12-12T21:56:52+02:00
+equals guard crossing; pack10 live crossing
+equals guard crossing. If a future probe is past a crossing
+AND du/depth2/dir-mtime/newest unchanged (untouched), that dir
+becomes STALE-SPEC with guard sizes above (fd10 929689528,
+drivers2 430722241, pack10 6232587, conditional total
+1366644356); if touched, re-time from new newest mtime.
+
+Timing spec: re-census AFTER each crossing above before any
+deletion decision. At execution all guards must pass or
+verdict reverts to HOLD: G1 re-run `du -sb` == token size
+(929689528 / 430722241 / 6232587); G2 now ≥ crossing AND
+newest mtime unchanged (re-walk depth≤4-ish, TMPRECLAIM1
+newest files); G3 recheck audits/logs <1h — stem still
+matches no active lane (briefed set then-current, not
+release60/status68/assets75/devsess10/hangsynth60/health88/
+push161/tmpimage70 unless superseded explicitly); G4 path ≠ tmp/stockxbl
+and tmp/stockxbl/xbl.elf (4194304) still present untouched;
+G5 coordinator approval; G6 drivers2 only — confirm
+vendor/drivers pristine copy suffices (moorea-pristine
+re-extraction source caution) else HOLD. Then spec words
+only: `rm -rf -- <exact path>` per TMPRECLAIM1. NOT executed
+this lane. RECLAIMABLE-GUARD-SPEC only after crossing+G1..G6.
+Token: reclaim-after-crossings+G1..G6
+
+Note for a future census: 2026-12-11-evening dirs cross 24h
+on 2026-12-12 evening if owners do not clean them first
+(ipa 19:42:46, touch 19:50:13, then fd10/pack10 20:26,
+checkfix 20:39, winhostspec 21:20, drivers2 guard 21:56) —
+re-census then. Prior TMPIMAGE69 hours 15.946/17.450/15.950 at
+its probe carried for continuity.
+
+## Harness / seed / cleanup
+
+`scripts/test-tmpimage70.py` (stdlib, `nice -n 10`): audit
+tokens (stockxbl present, 1366644356 token, plus totals above:
+PHASE_DIRS_EXCL_OWN 26, NONZERO_PHASE_DIRS_LIVE 4,
+ZERO_PHASE_DIRS_LIVE 22 with regex guards,
+NONZERO_TOTAL_BYTES_DEPTH2 7615140,
+NONZERO_TOTAL_BYTES_DU 1366762164, ALL_PHASE_DU_TOTAL 1367084995,
+STALE_CANDIDATE_COUNT 0, STALE_CANDIDATE_TOTAL_BYTES 0,
+conditional total 1366644356 + arithmetic tokens,
+STOCKXBL_PRESENT True, STOCKXBL_XBL_ELF_PRESENT True, 4194304(B),
+guard crossings 2026-12-12T20:26:37+02:00 /
+2026-12-12T21:56:52+02:00 / 2026-12-12T20:26:51+02:00, hours
+remaining 15.924/17.428/15.928,
+prior 15.946/17.450/15.950,
+HOLD-not-stale, STALE-SPEC,
+RECLAIMABLE-GUARD-SPEC, reclaim-after-crossings+G1..G6 token,
+ACTIVE dirname tokens tmp/phase-release60
+tmp/phase-status68 tmp/phase-assets75
+tmp/phase-devsess10 tmp/phase-hangsynth60
+tmp/phase-health88 tmp/phase-push161 tmp/phase-tmpimage70
+tmp/phase-fd10 tmp/phase-drivers2
+tmp/phase-pack10 tmp/phase-ipa tmp/phase-hangsynth59
+tmp/phase-health87 tmp/phase-push160
+tmp/phase-tmpimage69
+tmp/stockxbl/xbl.elf,
+delta arithmetic 7615140-7681827=-66687,
+1366762164-1366828851=-66687, 1367084995-1367151682=-66687,
+26-30=-4, 4-8=-4, 22-22=0,
+8404451328, 8403927040, 8412061696, 8417214464, 8416505856, 8421810176, 8427536384, 8423161856, 8421191680, 8426840064, 8409247744, 8408662016,
+28800, 44216, 21649, 18366, 19665, 2522, 39244, 16439, 8482,
+REPORT ONLY); live assert
+(`tmp/stockxbl/xbl.elf` present as file, size 4194304).
+
+- Normal: PASS rc0 (`logs/phase-tmpimage70-harness.log`).
+- Seed `--seed` (copy in `tmp/phase-tmpimage70/seed-audit.md`,
+  size token flipped 1366644356→1366644357, all occurrences
+  in copy): FAIL rc1 expected (`logs/phase-tmpimage70-seed.log`);
+  seed copy self-cleans.
+- Post-cleanup rerun: PASS rc0
+  (`logs/phase-tmpimage70-harness-postclean.log`), seed FAIL
+  rc1 (`logs/phase-tmpimage70-seed-postclean.log`), scratch
+  absent verified (`logs/phase-tmpimage70-cleanup.log`).
+
+Deliverables only: this audit, `scripts/test-tmpimage70.py`,
+`logs/phase-tmpimage70-*.log`.
