@@ -181,7 +181,7 @@ def main(argv=None):
         if total_sectors < min_total_sectors:
             return fail(f"--size-bytes {a.size_bytes} B ({total_sectors} sectors) below minimum "
                         f"{min_total_bytes} B ({min_total_sectors} sectors) = 34 front + ESP {ESP_SECTORS} "
-                        f"+ Windows {win_sectors} (ISO {ist.st_size} B ceil/512) "
+                        f"+ Windows {win_sectors} ({('--windows-bytes ' + str(a.windows_bytes) + ' B') if a.windows_bytes is not None else ('ISO ' + str(ist.st_size) + ' B')} ceil/512) "
                         f"+ userdata_min_incl_future_pe {PE_SECTORS + MIN_USERDATA_SECTORS} "
                         f"(pe {PE_SECTORS} created later by scripts/deploy-winpe-pe.py "
                         f"+ userdata remainder min {MIN_USERDATA_SECTORS}) + {TAIL_SECTORS} tail")

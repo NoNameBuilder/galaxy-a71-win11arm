@@ -41,8 +41,14 @@ by this lane. Scratch only `tmp/phase-runner1/`.
 - `--list`: RUN set == live glob-minus-excluded (before/after snapshot),
   contains `test-runner1.py`, SKIP-EXCLUDED == present excluded,
   excluded ∩ run set empty.
-- `--only test-safety1` (+ report in scratch): exactly 1 result, PASS,
-  summary PASS=1 FAIL=0 TIMEOUT=0; report JSON parses.
+- `--only test-safety1` (+ report in scratch): exactly 1 dispatched,
+  report parses, runner rc faithfully propagates the test rc. NOTE: mid-lane
+  a concurrent lane edited TEST-GUIDE.md (census 204->238), so test-safety1
+  snapshot-FAILs after that edit (standalone FAIL 9 checks, census total
+  238 vs embedded 204); before that edit the pre-full harness run below
+  logged safety1 PASS=1. Safety1 is another lane's snapshot, not fixed here.
+- `--only test-fuzz2`: exactly 1 result, summary PASS=1 FAIL=0 TIMEOUT=0
+  (fast text-token harness used for the PASS=1 dispatch assert).
 - `--only nonexistent-runner1-zzz`: rc2 clean, no traceback.
 - `--only test-guide35.py`: rc2 clean, excluded never run.
 - `--timeout abc` / `--timeout 0`: rc2 clean.
@@ -54,21 +60,1117 @@ by this lane. Scratch only `tmp/phase-runner1/`.
   name appears in this audit; a complete report <=1MB is retained as
   deliverable, larger is deleted after summarising here.
 
-Outcomes: see `logs/phase-runner1-*.log` (seed rc1 + unit PASS appended
-pre-full-run; final post-audit harness run appended after FULL-SUITE).
+Outcomes: `logs/phase-runner1-harness.log` — seed rc1, pre-full unit PASS
+(incl. safety1 PASS=1), then final post-audit unit run appended after
+FULL-SUITE. In the full run itself test-runner1.py FAILed nested because
+safety1 had just broken under the concurrent TEST-GUIDE edit (see above);
+the harness was then hardened to assert faithful exact-1 dispatch on
+safety1 plus PASS=1 on test-fuzz2, and the final standalone run PASSes.
 
 ## FULL-SUITE
 
-PENDING at draft time; replaced with actuals after the run:
-`nice -n 10 python3 scripts/run-host-tests.py --timeout 30 --report tmp/phase-runner1/full-report.json`
-Fuzz audits above + HARNSWEEP-AUDIT (187 run in 803.2s, avg ~4.3s incl.
-120s timeouts) suggested roughly 1-3h worst case; actual wall below.
-Snapshot-scoped FAILs expected (stale tokens etc.) — listed honestly,
-not fixed in this lane.
+Command (actual): `nice -n 10 python3 scripts/run-host-tests.py --timeout 30 --report tmp/phase-runner1/full-report.json`
+Log: `logs/phase-runner1-full.log` (runner rc=1, expected: FAIL+TIMEOUT>0).
 
-full_summary PENDING
+full_summary PASS=1713 FAIL=1063 TIMEOUT=17 DISCOVERED=2797
+
+- Discovered: 2797 (runnable 2793, SKIP-EXCLUDED 4)
+- PASS=1713 FAIL=1063 TIMEOUT=17
+- Wall: 1431.225s (23.9 min), per-test timeout 30s, sequential.
+- Snapshot-scoped FAILs listed honestly below, not fixed in this lane.
+  Fail head line = first captured stderr/stdout line, verbatim (many
+  harnesses print PASS/INFO first; head line is not a diagnosis).
+  Concurrent lanes were active during the run (discovered 2794 at lane
+  start -> 2797 at full-run start -> 2805 at post-run check; disk-free
+  and TEST-GUIDE census changed mid-run), so counts are a snapshot.
+
+### Every FAIL/TIMEOUT (1080), in runner order
+
+- FAIL test-assets10.py rc=1 dur=0.462 :: PASS ASSETS10-AUDIT.md present
+- FAIL test-assets100.py rc=1 dur=0.405 :: PASS ASSETS100-AUDIT.md present
+- FAIL test-assets101.py rc=1 dur=0.11 :: PASS ASSETS101-AUDIT.md present
+- FAIL test-assets102.py rc=1 dur=0.122 :: PASS ASSETS102-AUDIT.md present
+- FAIL test-assets103.py rc=1 dur=0.144 :: PASS ASSETS103-AUDIT.md present
+- FAIL test-assets104.py rc=1 dur=0.088 :: PASS ASSETS104-AUDIT.md present
+- FAIL test-assets105.py rc=1 dur=0.09 :: PASS ASSETS105-AUDIT.md present
+- FAIL test-assets106.py rc=1 dur=0.092 :: PASS ASSETS106-AUDIT.md present
+- FAIL test-assets107.py rc=1 dur=0.289 :: PASS ASSETS107-AUDIT.md present
+- FAIL test-assets108.py rc=1 dur=0.279 :: PASS ASSETS108-AUDIT.md present
+- FAIL test-assets109.py rc=1 dur=0.104 :: PASS ASSETS109-AUDIT.md present
+- FAIL test-assets11.py rc=1 dur=0.102 :: PASS ASSETS11-AUDIT.md present
+- FAIL test-assets110.py rc=1 dur=0.097 :: PASS ASSETS110-AUDIT.md present
+- FAIL test-assets111.py rc=1 dur=0.134 :: PASS ASSETS111-AUDIT.md present
+- FAIL test-assets112.py rc=1 dur=0.262 :: PASS ASSETS112-AUDIT.md present
+- FAIL test-assets113.py rc=1 dur=0.081 :: PASS ASSETS113-AUDIT.md present
+- FAIL test-assets114.py rc=1 dur=0.097 :: PASS ASSETS114-AUDIT.md present
+- FAIL test-assets115.py rc=1 dur=0.136 :: PASS ASSETS115-AUDIT.md present
+- FAIL test-assets116.py rc=1 dur=0.127 :: PASS ASSETS116-AUDIT.md present
+- FAIL test-assets117.py rc=1 dur=0.238 :: PASS ASSETS117-AUDIT.md present
+- FAIL test-assets118.py rc=1 dur=0.189 :: PASS ASSETS118-AUDIT.md present
+- FAIL test-assets119.py rc=1 dur=0.122 :: PASS ASSETS119-AUDIT.md present
+- FAIL test-assets12.py rc=1 dur=0.105 :: PASS ASSETS12-AUDIT.md present
+- FAIL test-assets120.py rc=1 dur=0.121 :: PASS ASSETS120-AUDIT.md present
+- FAIL test-assets121.py rc=1 dur=0.14 :: PASS ASSETS121-AUDIT.md present
+- FAIL test-assets122.py rc=1 dur=0.084 :: PASS ASSETS122-AUDIT.md present
+- FAIL test-assets123.py rc=1 dur=0.231 :: PASS ASSETS123-AUDIT.md present
+- FAIL test-assets124.py rc=1 dur=0.091 :: PASS ASSETS124-AUDIT.md present
+- FAIL test-assets125.py rc=1 dur=0.074 :: PASS ASSETS125-AUDIT.md present
+- FAIL test-assets126.py rc=1 dur=0.126 :: PASS ASSETS126-AUDIT.md present
+- FAIL test-assets127.py rc=1 dur=0.195 :: PASS ASSETS127-AUDIT.md present
+- FAIL test-assets128.py rc=1 dur=0.181 :: PASS ASSETS128-AUDIT.md present
+- FAIL test-assets129.py rc=1 dur=0.128 :: PASS ASSETS129-AUDIT.md present
+- FAIL test-assets13.py rc=1 dur=0.079 :: PASS ASSETS13-AUDIT.md present
+- FAIL test-assets130.py rc=1 dur=0.136 :: PASS ASSETS130-AUDIT.md present
+- FAIL test-assets131.py rc=1 dur=0.225 :: PASS ASSETS131-AUDIT.md present
+- FAIL test-assets132.py rc=1 dur=0.109 :: PASS ASSETS132-AUDIT.md present
+- FAIL test-assets133.py rc=1 dur=0.16 :: PASS ASSETS133-AUDIT.md present
+- FAIL test-assets134.py rc=1 dur=0.113 :: PASS ASSETS134-AUDIT.md present
+- FAIL test-assets135.py rc=1 dur=0.112 :: PASS ASSETS135-AUDIT.md present
+- FAIL test-assets136.py rc=1 dur=0.125 :: PASS ASSETS136-AUDIT.md present
+- FAIL test-assets137.py rc=1 dur=0.117 :: PASS ASSETS137-AUDIT.md present
+- FAIL test-assets138.py rc=1 dur=0.172 :: PASS ASSETS138-AUDIT.md present
+- FAIL test-assets139.py rc=1 dur=0.153 :: PASS ASSETS139-AUDIT.md present
+- FAIL test-assets14.py rc=1 dur=0.133 :: PASS ASSETS14-AUDIT.md present
+- FAIL test-assets140.py rc=1 dur=0.163 :: PASS ASSETS140-AUDIT.md present
+- FAIL test-assets141.py rc=1 dur=0.127 :: PASS ASSETS141-AUDIT.md present
+- FAIL test-assets142.py rc=1 dur=0.108 :: PASS ASSETS142-AUDIT.md present
+- FAIL test-assets143.py rc=1 dur=0.118 :: PASS ASSETS143-AUDIT.md present
+- FAIL test-assets144.py rc=1 dur=0.105 :: PASS ASSETS144-AUDIT.md present
+- FAIL test-assets145.py rc=1 dur=0.115 :: PASS ASSETS145-AUDIT.md present
+- FAIL test-assets146.py rc=1 dur=0.124 :: PASS ASSETS146-AUDIT.md present
+- FAIL test-assets147.py rc=1 dur=0.131 :: PASS ASSETS147-AUDIT.md present
+- FAIL test-assets148.py rc=1 dur=0.126 :: PASS ASSETS148-AUDIT.md present
+- FAIL test-assets149.py rc=1 dur=0.1 :: PASS ASSETS149-AUDIT.md present
+- FAIL test-assets15.py rc=1 dur=0.108 :: PASS ASSETS15-AUDIT.md present
+- FAIL test-assets150.py rc=1 dur=0.098 :: PASS ASSETS150-AUDIT.md present
+- FAIL test-assets151.py rc=1 dur=0.13 :: PASS ASSETS151-AUDIT.md present
+- FAIL test-assets152.py rc=1 dur=0.159 :: PASS ASSETS152-AUDIT.md present
+- FAIL test-assets153.py rc=1 dur=0.176 :: PASS ASSETS153-AUDIT.md present
+- FAIL test-assets154.py rc=1 dur=0.178 :: PASS ASSETS154-AUDIT.md present
+- FAIL test-assets155.py rc=1 dur=0.14 :: PASS ASSETS155-AUDIT.md present
+- FAIL test-assets156.py rc=1 dur=0.238 :: PASS ASSETS156-AUDIT.md present
+- FAIL test-assets157.py rc=1 dur=0.099 :: PASS ASSETS157-AUDIT.md present
+- FAIL test-assets158.py rc=1 dur=0.063 :: IMG_COUNT_LIVE 18
+- FAIL test-assets159.py rc=1 dur=0.065 :: IMG_COUNT_LIVE 18
+- FAIL test-assets16.py rc=1 dur=0.104 :: PASS ASSETS16-AUDIT.md present
+- FAIL test-assets160.py rc=1 dur=0.079 :: IMG_COUNT_LIVE 18
+- FAIL test-assets161.py rc=1 dur=0.083 :: IMG_COUNT_LIVE 18
+- FAIL test-assets162.py rc=1 dur=0.151 :: IMG_COUNT_LIVE 18
+- FAIL test-assets163.py rc=1 dur=0.19 :: IMG_COUNT_LIVE 18
+- FAIL test-assets164.py rc=1 dur=0.058 :: IMG_COUNT_LIVE 18
+- FAIL test-assets165.py rc=1 dur=0.071 :: IMG_COUNT_LIVE 18
+- FAIL test-assets166.py rc=1 dur=0.076 :: IMG_COUNT_LIVE 18
+- FAIL test-assets167.py rc=1 dur=0.084 :: IMG_COUNT_LIVE 18
+- FAIL test-assets168.py rc=1 dur=0.056 :: IMG_COUNT_LIVE 18
+- FAIL test-assets169.py rc=1 dur=0.058 :: IMG_COUNT_LIVE 18
+- FAIL test-assets17.py rc=1 dur=0.087 :: PASS ASSETS17-AUDIT.md present
+- FAIL test-assets170.py rc=1 dur=0.063 :: IMG_COUNT_LIVE 18
+- FAIL test-assets171.py rc=1 dur=0.069 :: IMG_COUNT_LIVE 18
+- FAIL test-assets172.py rc=1 dur=0.071 :: DF_FREE_LIVE 46718038016
+- FAIL test-assets173.py rc=1 dur=0.053 :: DF_FREE_LIVE 46714892288
+- FAIL test-assets174.py rc=1 dur=0.064 :: DF_FREE_LIVE 46726287360
+- FAIL test-assets175.py rc=1 dur=0.065 :: DF_FREE_LIVE 46724186112
+- FAIL test-assets176.py rc=1 dur=0.078 :: DF_FREE_LIVE 46723137536
+- FAIL test-assets177.py rc=1 dur=0.076 :: DF_FREE_LIVE 46729277440
+- FAIL test-assets178.py rc=1 dur=0.057 :: DF_FREE_LIVE 46724784128
+- FAIL test-assets179.py rc=1 dur=0.069 :: DF_FREE_LIVE 46722572288
+- FAIL test-assets18.py rc=1 dur=0.36 :: PASS ASSETS18-AUDIT.md present
+- FAIL test-assets180.py rc=1 dur=0.55 :: DF_FREE_LIVE 46688108544
+- FAIL test-assets181.py rc=1 dur=0.105 :: DF_FREE_LIVE 46677217280
+- FAIL test-assets182.py rc=1 dur=0.063 :: DF_FREE_LIVE 46673022976
+- FAIL test-assets183.py rc=1 dur=0.076 :: DF_FREE_LIVE 46669877248
+- FAIL test-assets184.py rc=1 dur=0.066 :: DF_FREE_LIVE 46651518976
+- FAIL test-assets185.py rc=1 dur=0.077 :: DF_FREE_LIVE 46649421824
+- FAIL test-assets186.py rc=1 dur=0.086 :: DF_FREE_LIVE 46648373248
+- FAIL test-assets187.py rc=1 dur=0.069 :: DF_FREE_LIVE 46646276096
+- FAIL test-assets188.py rc=1 dur=0.082 :: DF_FREE_LIVE 46639378432
+- FAIL test-assets189.py rc=1 dur=0.055 :: DF_FREE_LIVE 46635184128
+- FAIL test-assets19.py rc=1 dur=0.133 :: PASS ASSETS19-AUDIT.md present
+- FAIL test-assets190.py rc=1 dur=0.052 :: DF_FREE_LIVE 46623649792
+- FAIL test-assets191.py rc=1 dur=0.134 :: DF_FREE_LIVE 46618406912
+- FAIL test-assets192.py rc=1 dur=0.057 :: DF_FREE_LIVE 46626058240
+- FAIL test-assets193.py rc=1 dur=0.047 :: DF_FREE_LIVE 46623961088
+- FAIL test-assets194.py rc=1 dur=0.058 :: DF_FREE_LIVE 46620815360
+- FAIL test-assets195.py rc=1 dur=0.053 :: DF_FREE_LIVE 46615572480
+- FAIL test-assets196.py rc=1 dur=0.063 :: DF_FREE_LIVE 46612426752
+- FAIL test-assets197.py rc=1 dur=0.077 :: DF_FREE_LIVE 46609281024
+- FAIL test-assets198.py rc=1 dur=0.065 :: DF_FREE_LIVE 46607183872
+- FAIL test-assets199.py rc=1 dur=0.066 :: DF_FREE_LIVE 46606135296
+- FAIL test-assets2.py rc=1 dur=0.787 :: PASS ASSETS2-AUDIT.md present
+- FAIL test-assets20.py rc=1 dur=0.073 :: PASS ASSETS20-AUDIT.md present
+- FAIL test-assets200.py rc=1 dur=0.055 :: DF_FREE_LIVE 46569791488
+- FAIL test-assets201.py rc=1 dur=0.074 :: DF_FREE_LIVE 46564548608
+- FAIL test-assets202.py rc=1 dur=0.053 :: DF_FREE_LIVE 46560354304
+- FAIL test-assets203.py rc=1 dur=0.058 :: DF_FREE_LIVE 46558121984
+- FAIL test-assets204.py rc=1 dur=0.046 :: DF_FREE_LIVE 46554976256
+- FAIL test-assets205.py rc=1 dur=0.048 :: DF_FREE_LIVE 46554591232
+- FAIL test-assets206.py rc=1 dur=0.05 :: DF_FREE_LIVE 46545317888
+- FAIL test-assets207.py rc=1 dur=0.084 :: DF_FREE_LIVE 46542172160
+- FAIL test-assets208.py rc=1 dur=0.062 :: DF_FREE_LIVE 46540075008
+- FAIL test-assets209.py rc=1 dur=0.234 :: DF_FREE_LIVE 46530617344
+- FAIL test-assets21.py rc=1 dur=0.101 :: PASS ASSETS21-AUDIT.md present
+- FAIL test-assets210.py rc=1 dur=0.069 :: DF_FREE_LIVE 46522228736
+- FAIL test-assets211.py rc=1 dur=0.104 :: DF_FREE_LIVE 46523617280
+- FAIL test-assets212.py rc=1 dur=0.076 :: DF_FREE_LIVE 46522568704
+- FAIL test-assets213.py rc=1 dur=0.059 :: DF_FREE_LIVE 46518292480
+- FAIL test-assets214.py rc=1 dur=0.062 :: DF_FREE_LIVE 46513049600
+- FAIL test-assets215.py rc=1 dur=0.072 :: DF_FREE_LIVE 46495604736
+- FAIL test-assets216.py rc=1 dur=0.103 :: DF_FREE_LIVE 46491410432
+- FAIL test-assets217.py rc=1 dur=0.058 :: DF_FREE_LIVE 46489313280
+- FAIL test-assets218.py rc=1 dur=0.052 :: DF_FREE_LIVE 46486167552
+- FAIL test-assets219.py rc=1 dur=0.068 :: DF_FREE_LIVE 46484070400
+- FAIL test-assets22.py rc=1 dur=0.092 :: PASS ASSETS22-AUDIT.md present
+- FAIL test-assets220.py rc=1 dur=0.081 :: DF_FREE_LIVE 46476730368
+- FAIL test-assets221.py rc=1 dur=0.078 :: DF_FREE_LIVE 46474633216
+- FAIL test-assets222.py rc=1 dur=0.072 :: DF_FREE_LIVE 46472536064
+- FAIL test-assets223.py rc=1 dur=0.082 :: DF_FREE_LIVE 46468341760
+- FAIL test-assets224.py rc=1 dur=0.076 :: DF_FREE_LIVE 46466244608
+- FAIL test-assets225.py rc=1 dur=0.047 :: DF_FREE_LIVE 46464147456
+- FAIL test-assets226.py rc=1 dur=0.051 :: DF_FREE_LIVE 46462050304
+- FAIL test-assets227.py rc=1 dur=0.046 :: DF_FREE_LIVE 46458904576
+- FAIL test-assets228.py rc=1 dur=0.066 :: DF_FREE_LIVE 46454300672
+- FAIL test-assets229.py rc=1 dur=0.055 :: DF_FREE_LIVE 46451154944
+- FAIL test-assets23.py rc=1 dur=0.106 :: PASS ASSETS23-AUDIT.md present
+- FAIL test-assets230.py rc=1 dur=0.076 :: DF_FREE_LIVE 46450139136
+- FAIL test-assets231.py rc=1 dur=0.071 :: DF_FREE_LIVE 46467063808
+- FAIL test-assets232.py rc=1 dur=0.063 :: DF_FREE_LIVE 46468124672
+- FAIL test-assets233.py rc=1 dur=0.06 :: DF_FREE_LIVE 46466777088
+- FAIL test-assets234.py rc=1 dur=0.086 :: DF_FREE_LIVE 46468034560
+- FAIL test-assets235.py rc=1 dur=0.055 :: DF_FREE_LIVE 46464032768
+- FAIL test-assets236.py rc=1 dur=0.061 :: DF_FREE_LIVE 46460936192
+- FAIL test-assets237.py rc=1 dur=0.076 :: DF_FREE_LIVE 46460936192
+- FAIL test-assets238.py rc=1 dur=0.073 :: DF_FREE_LIVE 46465069056
+- FAIL test-assets239.py rc=1 dur=0.071 :: DF_FREE_LIVE 46465069056
+- FAIL test-assets24.py rc=1 dur=0.087 :: PASS ASSETS24-AUDIT.md present
+- FAIL test-assets240.py rc=1 dur=0.061 :: DF_FREE_LIVE 46472282112
+- FAIL test-assets241.py rc=1 dur=0.088 :: DF_FREE_LIVE 46470881280
+- FAIL test-assets242.py rc=1 dur=0.054 :: DF_FREE_LIVE 46471139328
+- FAIL test-assets243.py rc=1 dur=0.075 :: DF_FREE_LIVE 46471139328
+- FAIL test-assets244.py rc=1 dur=0.072 :: DF_FREE_LIVE 46466531328
+- FAIL test-assets245.py rc=1 dur=0.07 :: DF_FREE_LIVE 46466531328
+- FAIL test-assets246.py rc=1 dur=0.061 :: DF_FREE_LIVE 46466531328
+- FAIL test-assets247.py rc=1 dur=0.059 :: DF_FREE_LIVE 46466531328
+- FAIL test-assets248.py rc=1 dur=0.059 :: DF_FREE_LIVE 46466531328
+- FAIL test-assets249.py rc=1 dur=0.073 :: DF_FREE_LIVE 46466531328
+- FAIL test-assets25.py rc=1 dur=0.109 :: PASS ASSETS25-AUDIT.md present
+- FAIL test-assets250.py rc=1 dur=0.071 :: DF_FREE_LIVE 46468497408
+- FAIL test-assets251.py rc=1 dur=0.074 :: DF_FREE_LIVE 46468497408
+- FAIL test-assets252.py rc=1 dur=0.091 :: DF_FREE_LIVE 46472196096
+- FAIL test-assets253.py rc=1 dur=0.092 :: DF_FREE_LIVE 46470819840
+- FAIL test-assets254.py rc=1 dur=0.056 :: DF_FREE_LIVE 46470819840
+- FAIL test-assets255.py rc=1 dur=0.062 :: DF_FREE_LIVE 46468993024
+- FAIL test-assets256.py rc=1 dur=0.077 :: DF_FREE_LIVE 46468993024
+- FAIL test-assets257.py rc=1 dur=0.06 :: DF_FREE_LIVE 46468993024
+- FAIL test-assets258.py rc=1 dur=0.066 :: DF_FREE_LIVE 46468993024
+- FAIL test-assets259.py rc=1 dur=0.069 :: DF_FREE_LIVE 46468993024
+- FAIL test-assets26.py rc=1 dur=0.087 :: PASS ASSETS26-AUDIT.md present
+- FAIL test-assets260.py rc=1 dur=0.055 :: DF_FREE_LIVE 46466498560
+- FAIL test-assets261.py rc=1 dur=0.052 :: DF_FREE_LIVE 46466498560
+- FAIL test-assets262.py rc=1 dur=0.063 :: DF_FREE_LIVE 46465028096
+- FAIL test-assets263.py rc=1 dur=0.063 :: DF_FREE_LIVE 46465028096
+- FAIL test-assets264.py rc=1 dur=0.064 :: DF_FREE_LIVE 46466494464
+- FAIL test-assets265.py rc=1 dur=0.075 :: DF_FREE_LIVE 46466494464
+- FAIL test-assets266.py rc=1 dur=0.063 :: DF_FREE_LIVE 46466494464
+- FAIL test-assets267.py rc=1 dur=0.074 :: DF_FREE_LIVE 46464974848
+- FAIL test-assets268.py rc=1 dur=0.053 :: DF_FREE_LIVE 46464974848
+- FAIL test-assets269.py rc=1 dur=0.071 :: DF_FREE_LIVE 46464970752
+- FAIL test-assets27.py rc=1 dur=0.097 :: PASS ASSETS27-AUDIT.md present
+- FAIL test-assets270.py rc=1 dur=0.064 :: DF_FREE_LIVE 46464970752
+- FAIL test-assets271.py rc=1 dur=0.069 :: DF_FREE_LIVE 46464970752
+- FAIL test-assets272.py rc=1 dur=0.061 :: DF_FREE_LIVE 46464970752
+- FAIL test-assets273.py rc=1 dur=0.069 :: DF_FREE_LIVE 46464970752
+- FAIL test-assets274.py rc=1 dur=0.072 :: DF_FREE_LIVE 46464970752
+- FAIL test-assets275.py rc=1 dur=0.095 :: DF_FREE_LIVE 46464970752
+- FAIL test-assets276.py rc=1 dur=0.095 :: DF_FREE_LIVE 46464966656
+- FAIL test-assets277.py rc=1 dur=0.058 :: DF_FREE_LIVE 46464950272
+- FAIL test-assets278.py rc=1 dur=0.085 :: DF_FREE_LIVE 46454153216
+- FAIL test-assets279.py rc=1 dur=0.089 :: DF_FREE_LIVE 46454128640
+- FAIL test-assets28.py rc=1 dur=0.079 :: PASS ASSETS28-AUDIT.md present
+- FAIL test-assets280.py rc=1 dur=0.084 :: DF_FREE_LIVE 46454095872
+- FAIL test-assets281.py rc=1 dur=0.067 :: DF_FREE_LIVE 46454095872
+- FAIL test-assets282.py rc=1 dur=0.071 :: DF_FREE_LIVE 46454091776
+- FAIL test-assets283.py rc=1 dur=0.06 :: DF_FREE_LIVE 46454087680
+- FAIL test-assets284.py rc=1 dur=0.08 :: DF_FREE_LIVE 46454050816
+- FAIL test-assets285.py rc=1 dur=0.095 :: DF_FREE_LIVE 46454034432
+- FAIL test-assets286.py rc=1 dur=0.102 :: DF_FREE_LIVE 46454034432
+- FAIL test-assets287.py rc=1 dur=0.071 :: DF_FREE_LIVE 46454034432
+- FAIL test-assets288.py rc=1 dur=0.061 :: DF_FREE_LIVE 46454013952
+- FAIL test-assets289.py rc=1 dur=0.073 :: DF_FREE_LIVE 46453997568
+- FAIL test-assets29.py rc=1 dur=0.109 :: PASS ASSETS29-AUDIT.md present
+- FAIL test-assets290.py rc=1 dur=0.089 :: DF_FREE_LIVE 46469201920
+- FAIL test-assets291.py rc=1 dur=0.043 :: DF_FREE_LIVE 46469185536
+- FAIL test-assets292.py rc=1 dur=0.075 :: DF_FREE_LIVE 46469169152
+- FAIL test-assets293.py rc=1 dur=0.073 :: DF_FREE_LIVE 46469156864
+- FAIL test-assets294.py rc=1 dur=0.074 :: DF_FREE_LIVE 46469156864
+- FAIL test-assets295.py rc=1 dur=0.075 :: DF_FREE_LIVE 46466351104
+- FAIL test-assets296.py rc=1 dur=0.12 :: DF_FREE_LIVE 46466314240
+- FAIL test-assets297.py rc=1 dur=0.062 :: DF_FREE_LIVE 46466314240
+- FAIL test-assets298.py rc=1 dur=0.168 :: DF_FREE_LIVE 46462795776
+- FAIL test-assets299.py rc=1 dur=0.083 :: DF_FREE_LIVE 46462771200
+- FAIL test-assets3.py rc=1 dur=0.068 :: PASS ASSETS3-AUDIT.md present
+- FAIL test-assets30.py rc=1 dur=0.103 :: PASS ASSETS30-AUDIT.md present
+- FAIL test-assets300.py rc=1 dur=0.085 :: DF_FREE_LIVE 46464352256
+- FAIL test-assets301.py rc=1 dur=0.059 :: DF_FREE_LIVE 46464331776
+- FAIL test-assets302.py rc=1 dur=0.064 :: DF_FREE_LIVE 46464331776
+- FAIL test-assets303.py rc=1 dur=0.067 :: DF_FREE_LIVE 46470029312
+- FAIL test-assets304.py rc=1 dur=0.069 :: DF_FREE_LIVE 46467227648
+- FAIL test-assets305.py rc=1 dur=0.06 :: DF_FREE_LIVE 46468653056
+- FAIL test-assets306.py rc=1 dur=0.081 :: DF_FREE_LIVE 46464331776
+- FAIL test-assets307.py rc=1 dur=0.106 :: DF_FREE_LIVE 46464331776
+- FAIL test-assets308.py rc=1 dur=0.066 :: DF_FREE_LIVE 46469873664
+- FAIL test-assets309.py rc=1 dur=0.054 :: DF_FREE_LIVE 46465318912
+- FAIL test-assets31.py rc=1 dur=0.095 :: PASS ASSETS31-AUDIT.md present
+- FAIL test-assets310.py rc=1 dur=0.077 :: DF_FREE_LIVE 46467469312
+- FAIL test-assets311.py rc=1 dur=0.079 :: DF_FREE_LIVE 46467469312
+- FAIL test-assets312.py rc=1 dur=0.068 :: DF_FREE_LIVE 46464806912
+- FAIL test-assets313.py rc=1 dur=0.07 :: DF_FREE_LIVE 46466220032
+- FAIL test-assets314.py rc=1 dur=0.088 :: DF_FREE_LIVE 46466220032
+- FAIL test-assets315.py rc=1 dur=0.096 :: DF_FREE_LIVE 46468648960
+- FAIL test-assets316.py rc=1 dur=0.077 :: DF_FREE_LIVE 46467194880
+- FAIL test-assets317.py rc=1 dur=0.076 :: DF_FREE_LIVE 46467194880
+- FAIL test-assets32.py rc=1 dur=0.095 :: PASS ASSETS32-AUDIT.md present
+- FAIL test-assets33.py rc=1 dur=0.091 :: PASS ASSETS33-AUDIT.md present
+- FAIL test-assets34.py rc=1 dur=0.119 :: PASS ASSETS34-AUDIT.md present
+- FAIL test-assets35.py rc=1 dur=0.107 :: PASS ASSETS35-AUDIT.md present
+- FAIL test-assets36.py rc=1 dur=0.082 :: PASS ASSETS36-AUDIT.md present
+- FAIL test-assets37.py rc=1 dur=0.08 :: PASS ASSETS37-AUDIT.md present
+- FAIL test-assets38.py rc=1 dur=0.102 :: PASS ASSETS38-AUDIT.md present
+- FAIL test-assets39.py rc=1 dur=0.079 :: PASS ASSETS39-AUDIT.md present
+- FAIL test-assets4.py rc=1 dur=0.076 :: PASS ASSETS4-AUDIT.md present
+- FAIL test-assets40.py rc=1 dur=0.084 :: PASS ASSETS40-AUDIT.md present
+- FAIL test-assets41.py rc=1 dur=0.103 :: PASS ASSETS41-AUDIT.md present
+- FAIL test-assets42.py rc=1 dur=0.099 :: PASS ASSETS42-AUDIT.md present
+- FAIL test-assets43.py rc=1 dur=0.103 :: PASS ASSETS43-AUDIT.md present
+- FAIL test-assets44.py rc=1 dur=0.093 :: PASS ASSETS44-AUDIT.md present
+- FAIL test-assets45.py rc=1 dur=0.103 :: PASS ASSETS45-AUDIT.md present
+- FAIL test-assets46.py rc=1 dur=0.079 :: PASS ASSETS46-AUDIT.md present
+- FAIL test-assets47.py rc=1 dur=0.096 :: PASS ASSETS47-AUDIT.md present
+- FAIL test-assets48.py rc=1 dur=0.106 :: PASS ASSETS48-AUDIT.md present
+- FAIL test-assets49.py rc=1 dur=0.084 :: PASS ASSETS49-AUDIT.md present
+- FAIL test-assets5.py rc=1 dur=0.089 :: PASS ASSETS5-AUDIT.md present
+- FAIL test-assets50.py rc=1 dur=0.104 :: PASS ASSETS50-AUDIT.md present
+- FAIL test-assets51.py rc=1 dur=0.081 :: PASS ASSETS51-AUDIT.md present
+- FAIL test-assets52.py rc=1 dur=0.098 :: PASS ASSETS52-AUDIT.md present
+- FAIL test-assets53.py rc=1 dur=0.1 :: PASS ASSETS53-AUDIT.md present
+- FAIL test-assets54.py rc=1 dur=0.096 :: PASS ASSETS54-AUDIT.md present
+- FAIL test-assets55.py rc=1 dur=0.109 :: PASS ASSETS55-AUDIT.md present
+- FAIL test-assets56.py rc=1 dur=0.096 :: PASS ASSETS56-AUDIT.md present
+- FAIL test-assets57.py rc=1 dur=0.09 :: PASS ASSETS57-AUDIT.md present
+- FAIL test-assets58.py rc=1 dur=0.081 :: PASS ASSETS58-AUDIT.md present
+- FAIL test-assets59.py rc=1 dur=0.082 :: PASS ASSETS59-AUDIT.md present
+- FAIL test-assets6.py rc=1 dur=0.072 :: PASS ASSETS6-AUDIT.md present
+- FAIL test-assets60.py rc=1 dur=0.092 :: PASS ASSETS60-AUDIT.md present
+- FAIL test-assets61.py rc=1 dur=0.095 :: PASS ASSETS61-AUDIT.md present
+- FAIL test-assets62.py rc=1 dur=0.093 :: PASS ASSETS62-AUDIT.md present
+- FAIL test-assets63.py rc=1 dur=0.11 :: PASS ASSETS63-AUDIT.md present
+- FAIL test-assets64.py rc=1 dur=0.118 :: PASS ASSETS64-AUDIT.md present
+- FAIL test-assets65.py rc=1 dur=0.119 :: PASS ASSETS65-AUDIT.md present
+- FAIL test-assets66.py rc=1 dur=0.121 :: PASS ASSETS66-AUDIT.md present
+- FAIL test-assets67.py rc=1 dur=0.101 :: PASS ASSETS67-AUDIT.md present
+- FAIL test-assets68.py rc=1 dur=0.1 :: PASS ASSETS68-AUDIT.md present
+- FAIL test-assets69.py rc=1 dur=0.101 :: PASS ASSETS69-AUDIT.md present
+- FAIL test-assets7.py rc=1 dur=0.096 :: PASS ASSETS7-AUDIT.md present
+- FAIL test-assets70.py rc=1 dur=0.11 :: PASS ASSETS70-AUDIT.md present
+- FAIL test-assets71.py rc=1 dur=0.115 :: PASS ASSETS71-AUDIT.md present
+- FAIL test-assets72.py rc=1 dur=0.107 :: PASS ASSETS72-AUDIT.md present
+- FAIL test-assets73.py rc=1 dur=0.124 :: PASS ASSETS73-AUDIT.md present
+- FAIL test-assets74.py rc=1 dur=0.129 :: PASS ASSETS74-AUDIT.md present
+- FAIL test-assets75.py rc=1 dur=0.103 :: PASS ASSETS75-AUDIT.md present
+- FAIL test-assets76.py rc=1 dur=0.107 :: PASS ASSETS76-AUDIT.md present
+- FAIL test-assets77.py rc=1 dur=0.113 :: PASS ASSETS77-AUDIT.md present
+- FAIL test-assets78.py rc=1 dur=0.102 :: PASS ASSETS78-AUDIT.md present
+- FAIL test-assets79.py rc=1 dur=0.128 :: PASS ASSETS79-AUDIT.md present
+- FAIL test-assets8.py rc=1 dur=0.122 :: PASS ASSETS8-AUDIT.md present
+- FAIL test-assets80.py rc=1 dur=0.124 :: PASS ASSETS80-AUDIT.md present
+- FAIL test-assets81.py rc=1 dur=0.113 :: PASS ASSETS81-AUDIT.md present
+- FAIL test-assets82.py rc=1 dur=0.089 :: PASS ASSETS82-AUDIT.md present
+- FAIL test-assets83.py rc=1 dur=0.139 :: PASS ASSETS83-AUDIT.md present
+- FAIL test-assets84.py rc=1 dur=0.109 :: PASS ASSETS84-AUDIT.md present
+- FAIL test-assets85.py rc=1 dur=0.135 :: PASS ASSETS85-AUDIT.md present
+- FAIL test-assets86.py rc=1 dur=0.159 :: PASS ASSETS86-AUDIT.md present
+- FAIL test-assets87.py rc=1 dur=0.129 :: PASS ASSETS87-AUDIT.md present
+- FAIL test-assets88.py rc=1 dur=0.141 :: PASS ASSETS88-AUDIT.md present
+- FAIL test-assets89.py rc=1 dur=0.11 :: PASS ASSETS89-AUDIT.md present
+- FAIL test-assets9.py rc=1 dur=0.087 :: PASS ASSETS9-AUDIT.md present
+- FAIL test-assets90.py rc=1 dur=0.239 :: PASS ASSETS90-AUDIT.md present
+- FAIL test-assets91.py rc=1 dur=0.094 :: PASS ASSETS91-AUDIT.md present
+- FAIL test-assets92.py rc=1 dur=0.09 :: PASS ASSETS92-AUDIT.md present
+- FAIL test-assets93.py rc=1 dur=0.098 :: PASS ASSETS93-AUDIT.md present
+- FAIL test-assets94.py rc=1 dur=0.128 :: PASS ASSETS94-AUDIT.md present
+- FAIL test-assets95.py rc=1 dur=0.118 :: PASS ASSETS95-AUDIT.md present
+- FAIL test-assets96.py rc=1 dur=0.154 :: PASS ASSETS96-AUDIT.md present
+- FAIL test-assets97.py rc=1 dur=0.128 :: PASS ASSETS97-AUDIT.md present
+- FAIL test-assets98.py rc=1 dur=0.082 :: PASS ASSETS98-AUDIT.md present
+- FAIL test-assets99.py rc=1 dur=0.094 :: PASS ASSETS99-AUDIT.md present
+- FAIL test-audint.py rc=1 dur=4.044 :: stage-drivers sha256=9d873d38645b322852cace8ef5da89005771c56230ccffe4cb45bbe6493e7bc5
+- FAIL test-audio-acpi.py rc=1 dur=0.116 :: FAIL merged5 exists: acpi/merged5/a71-merged5.dsl
+- FAIL test-audstack.py rc=1 dur=0.234 :: audstack patch targets=['scripts/stage-drivers.py']
+- FAIL test-audwin.py rc=1 dur=0.08 :: vendor INFs total=110 bsp(excl fingertips556a)=109
+- TIMEOUT test-bootmgr.py rc=None dur=30.017 :: INFO  bootmgr harness seed_only=False img=/home/signalss/galaxy-a71-win11arm/out/a71-winpe.img
+- FAIL test-chksum2.py rc=1 dur=1.41 :: --- source (basecore feed) ---
+- FAIL test-cleanup.py rc=1 dur=0.528 :: FAIL deleted-tracked==0: deleted-tracked=['EL3CNT1-AUDIT.md', 'scripts/test-el3cnt1.py'] rc=0 err=
+- FAIL test-diskguard.py rc=1 dur=0.205 :: PASS DISKGUARD-AUDIT.md present
+- FAIL test-docpush.py rc=1 dur=1.538 :: PASS local HEAD exists b3659f83b404
+- TIMEOUT test-dsdtfix.py rc=None dur=30.105 :: PASS  candidate-merged8-present  acpi/merged8/a71-merged8.dsl
+- FAIL test-dwc3-hunt.py rc=1 dur=6.367 :: mode: POSITIVE (usable stock pair found externally, FD11 vendoring required)
+- FAIL test-dxepost.py rc=1 dur=0.686 :: FD11: /home/signalss/galaxy-a71-win11arm/out/SILICIUM_UEFI-windows11.fd
+- FAIL test-efirt.py rc=1 dur=21.134 :: FD11: /home/signalss/galaxy-a71-win11arm/out/SILICIUM_UEFI-windows11.fd sha256=b6444567515dec196b9ff4b470385e938053e1e95f454dacd1640df720132a82
+- TIMEOUT test-espdest.py rc=None dur=30.122 :: INFO  espdest harness seed_only=False img=/home/signalss/galaxy-a71-win11arm/out/a71-winpe.img
+- FAIL test-fd11prep.py rc=1 dur=0.293 :: FD11PREP harness start 2026-12-12T13:22:11.589589+00:00
+- FAIL test-fdmemmap.py rc=1 dur=0.66 :: PASS FD2 audit embeds sha 0c30ac8a31ef
+- FAIL test-feedhash.py rc=1 dur=0.114 :: FAIL expected feed dir present live (audit records ABSENT)
+- FAIL test-feedrestore.py rc=1 dur=0.05 :: FAIL: live feed dir present (audit says FEED_ABSENT; update audit+harness); live feed GenFw present+exec (audit says absent; update audit+harness)
+- FAIL test-feedrestore2.py rc=1 dur=0.147 :: FAIL: live feed dir present (audit says FEED_ABSENT; update audit+harness); live feed GenFw present+exec (audit says absent; update audit+harness)
+- FAIL test-feedrestore3.py rc=1 dur=0.145 :: FAIL feed token: mu_basecore present live, audit records ABSENT (stale)
+- FAIL test-feedrestore4.py rc=1 dur=0.13 :: FAIL expected feed mu_basecore-8f10084c present live, audit records ABSENT/PIN-MISMATCH
+- FAIL test-feedrestore5.py rc=1 dur=0.1 :: FAIL sweet board sha256 != after c9b5e82dfeb0957dd108c1a5fbcef6786f47f6594c192097cde3a5b81da8eb4c live e2485a67ce5ef5ec498acacdf518ba6ed9ef635066e6e06ca187568b3e443191
+- FAIL test-flashcmd.py rc=1 dur=0.814 :: PASS FLASHCMD-AUDIT.md present
+- FAIL test-flashdry.py rc=1 dur=0.091 :: PASS FLASHDRY-AUDIT.md present
+- FAIL test-fuzz8.py rc=1 dur=3.791 :: ok   seed(internal): flipped prodimg_cases=152->151 rejected
+- FAIL test-fuzzfix1.py rc=1 dur=3.307 :: ok   live checker sha256=b66dba1d50bfdf9751d57c2bb1ba4b5c1b570757e61108947c1a28589796744f
+- TIMEOUT test-fuzzfix4.py rc=None dur=30.095 :: timeout>30s
+- FAIL test-genfwdiag.py rc=1 dur=5.69 :: PASS  config var names only (4 expected)  A71_CLANG_BIN,A71_STOCK_XBL,MU_EDK2_DIR,MU_SILICIUM_SRC
+- FAIL test-gpu-imm.py rc=2 dur=1.893 :: FAIL missing-input /home/signalss/galaxy-a71-win11arm/acpi/merged5/a71-merged5.dsl
+- TIMEOUT test-guide12.py rc=None dur=30.288 :: timeout>30s
+- FAIL test-guide7.py rc=1 dur=0.154 :: PASS live severity blocks-user=5 exp=5
+- FAIL test-guide8.py rc=1 dur=0.067 :: PASS live R1 do-not-reflash verbatim
+- FAIL test-hangsynth10.py rc=1 dur=0.285 :: ok    audit: DELTA-ROWS token present
+- FAIL test-hangsynth101.py rc=1 dur=0.147 :: present: PITGATE19-AUDIT.md 8670 B
+- FAIL test-hangsynth121.py rc=1 dur=0.088 :: present: DEVSESS27-AUDIT.md 18843 B
+- FAIL test-hangsynth122.py rc=1 dur=0.119 :: present: DEVSESS27-AUDIT.md 18843 B
+- FAIL test-hangsynth25.py rc=1 dur=0.125 :: ok    audit: DELTA-ROWS token present
+- FAIL test-hangsynth26.py rc=1 dur=0.126 :: ok    audit: DELTA-ROWS token present
+- FAIL test-hangsynth27.py rc=1 dur=0.099 :: ok    audit: DELTA-ROWS token present
+- FAIL test-hangsynth28.py rc=1 dur=0.128 :: ok    audit: DELTA-ROWS token present
+- FAIL test-hangsynth29.py rc=1 dur=0.102 :: ok    audit: DELTA-ROWS token present
+- FAIL test-hangsynth96.py rc=1 dur=0.068 :: snapshot-or-absent: STOCKSESS20-AUDIT.md PRESENT 13762 B (newer than carried STOCKSESS19 — v96 audit states absent, recheck)
+- FAIL test-hangsynth97.py rc=1 dur=0.059 :: snapshot-or-absent: PITGATE19-AUDIT.md PRESENT 8670 B (newer than carried PITGATE18 — v97 audit states absent, recheck)
+- FAIL test-heap2int.py rc=1 dur=0.314 :: HEAP2INT harness start 2026-12-12T13:25:49.907866+00:00
+- FAIL test-hostguide.py rc=1 dur=5.607 :: mode=static seed=False
+- TIMEOUT test-image-rehearsal.py rc=None dur=30.042 :: INFO  image=/home/signalss/galaxy-a71-win11arm/out/a71-esp-rehearsal.img seed=False
+- FAIL test-manifest.py rc=1 dur=0.329 :: FAIL  live-script-sha  9d873d38645b...
+- FAIL test-mcfg.py rc=1 dur=0.086 :: FAIL vendor mcfg: vendor snapshot SEC07150 must be 0 (residual)
+- FAIL test-mcfgint.py rc=1 dur=0.192 :: stage-drivers sha256=9d873d38645b322852cace8ef5da89005771c56230ccffe4cb45bbe6493e7bc5
+- FAIL test-mcfgstack.py rc=1 dur=0.255 :: mcfgstack patch targets=['scripts/stage-drivers.py']
+- FAIL test-merge8.py rc=1 dur=3.499 :: PASS merged8 exists /home/signalss/galaxy-a71-win11arm/acpi/merged8/a71-merged8.dsl
+- FAIL test-merged6.py rc=1 dur=0.077 :: PASS merged6 exists /home/signalss/galaxy-a71-win11arm/acpi/merged6/a71-merged6.dsl
+- FAIL test-muperfect.py rc=1 dur=0.785 :: Traceback (most recent call last):
+- FAIL test-pilwin.py rc=1 dur=0.211 :: PASS merged8 DSL exists: acpi/merged8/a71-merged8.dsl
+- FAIL test-pit.py rc=1 dur=0.086 :: boot10 size=1533952 boot9 size=1533952 boot8 size=1519616 winpe size=1677721600
+- TIMEOUT test-preinjected-wim.py rc=None dur=30.108 :: INFO  preinj harness seed_only=False skip_regression=False work=/home/signalss/galaxy-a71-win11arm/tmp/phase-preinj/test
+- FAIL test-prodimg.py rc=1 dur=0.922 :: PASS  exists-scripts/wim-stage.py
+- TIMEOUT test-prodimg1.py rc=None dur=30.096 :: PASS  audit-tokens-present  missing=[]
+- FAIL test-prodimg2.py rc=1 dur=0.16 :: PASS  exists-scripts/test-production-e2e.py
+- TIMEOUT test-prodreh.py rc=None dur=30.003 :: INFO  prodreh harness seed_only=False work=/home/signalss/galaxy-a71-win11arm/tmp/phase-prodreh/test
+- TIMEOUT test-production-e2e.py rc=None dur=30.097 :: INFO  e2e harness seed_only=False work=/home/signalss/galaxy-a71-win11arm/tmp/phase-prodimg2/test
+- FAIL test-production-image.py rc=1 dur=2.027 :: INFO  test work=/home/signalss/galaxy-a71-win11arm/tmp/phase-prodimg/test
+- FAIL test-push100.py rc=1 dur=1.093 :: PASS commit-exists 4957a0e296c01e4cf7a63f2428174331b262ce6c
+- FAIL test-push101.py rc=1 dur=0.886 :: PASS commit-exists c33cb634b9b46a817c299c46d4bbd1c5ae936d6d
+- FAIL test-push102.py rc=1 dur=0.97 :: PASS commit-exists a26d8dfe18f47f12c175bfd148b911990c722da1
+- FAIL test-push103.py rc=1 dur=1.084 :: PASS commit-exists bf52108bbc0f6ed2bcbc68ed7c6aae6b4ed74a82
+- FAIL test-push104.py rc=1 dur=1.739 :: PASS commit-exists 47a4417dc54f1f81f8ce7a7c4adb774008c4ad1e
+- FAIL test-push105.py rc=1 dur=1.26 :: PASS commit-exists cfaed56c3095fb202d6ed5aeda1cf3788b495ca4
+- FAIL test-push106.py rc=1 dur=1.152 :: PASS commit-exists 9fec3005707ef52f2b2e74ff91ef5d7262f15b67
+- FAIL test-push107.py rc=1 dur=1.431 :: PASS commit-exists 049529e9523938a8b7847abbaa2f2c5e4d8ab500
+- FAIL test-push108.py rc=1 dur=0.802 :: PASS commit-exists a44c0df1e006649f9793c61c4b75dedd2299fe07
+- FAIL test-push109.py rc=1 dur=0.878 :: PASS commit-exists cf0de37932b7994cd2f2f56567ccb8eaa2ecd8cd
+- FAIL test-push110.py rc=1 dur=0.776 :: PASS commit-exists d70cea05a5043b663fe39578218da6fc434b43ac
+- FAIL test-push111.py rc=1 dur=0.741 :: PASS commit-exists b6042383062a6455b8b85cbc05b0f2b918824f1a
+- FAIL test-push112.py rc=1 dur=0.977 :: PASS commit-exists 2bc972ca1fc2d0df02424020ba29d56ebafee0e0
+- FAIL test-push113.py rc=1 dur=1.517 :: PASS commit-exists 379080ff2e25b7c17c1b809ffc3fecaefa3c7af5
+- FAIL test-push114.py rc=1 dur=0.815 :: PASS commit-exists 89853522153b77d73100e099cfa066f9b43da329
+- FAIL test-push115.py rc=1 dur=1.42 :: PASS commit-exists 77aab12020539101096e68872dcdd302ceebc2d6
+- FAIL test-push116.py rc=1 dur=0.788 :: PASS commit-exists d70d53af101727418b31ff8ac7774d4b31f17714
+- FAIL test-push117.py rc=1 dur=0.828 :: PASS commit-exists 3d2d196c99ee5a6f044ef9824cc8a3eeb1e18263
+- FAIL test-push118.py rc=1 dur=0.915 :: PASS commit-exists 6623a28dc3429570888c9027a68548c1d25acddb
+- FAIL test-push119.py rc=1 dur=1.067 :: PASS commit-exists 7c05f151f2e9d278df7400ed230eb3ccae8faa78
+- FAIL test-push120.py rc=1 dur=0.877 :: PASS commit-exists d588535fab70649c2aecb8de506a7b6cf8a80d44
+- FAIL test-push121.py rc=1 dur=0.854 :: PASS commit-exists 7e0be3d9ba2eb95cd1dd5998d82441c3dded0982
+- FAIL test-push122.py rc=1 dur=1.0 :: PASS commit-exists 57fc992a9e0eb7e0fd4a42033f3d180cce5ca3e9
+- FAIL test-push123.py rc=1 dur=0.975 :: PASS commit-exists b8e4ece84c0993c56f4427569741788a10cbe5e0
+- FAIL test-push124.py rc=1 dur=0.995 :: PASS commit-exists 3e1bd6fa3311565dfdea996cb86f5771c17e11ce
+- FAIL test-push125.py rc=1 dur=0.905 :: PASS commit-exists 99f10af58291a209d548079b0be723a8c8e86e9a
+- FAIL test-push126.py rc=1 dur=0.761 :: PASS commit-exists a74fa3aac9b4ef19c61e4896070187029e179c22
+- FAIL test-push127.py rc=1 dur=0.829 :: PASS commit-exists 66d94f14dcb3d9d8533bd7d8d1f95c1981aa91fd
+- FAIL test-push128.py rc=1 dur=0.892 :: PASS commit-exists 18c2c157e88fc3a32bead2d06fbc8dc8801627df
+- FAIL test-push129.py rc=1 dur=0.816 :: PASS commit-exists ff56483d7290681bc24d6e169fa31a1ce10124b4
+- FAIL test-push130.py rc=1 dur=0.857 :: PASS commit-exists db1a2cbdfe1d7bb3082b9ddee93f464afbf501fe
+- FAIL test-push131.py rc=1 dur=0.795 :: PASS commit-exists 6fddf1ff67c655cfd2b5851734c6d0db7f347e01
+- FAIL test-push132.py rc=1 dur=1.568 :: PASS commit-exists 79b8ffe5996e591fda3bd304638d98c3d291a3cd
+- FAIL test-push133.py rc=1 dur=0.944 :: PASS commit-exists 67ce7cfc66987afd50232f12793205ddcb69a432
+- FAIL test-push134.py rc=1 dur=0.994 :: PASS commit-exists ce99d7d2c812f3ff5ee9bb6a31a156826d7b3618
+- FAIL test-push135.py rc=1 dur=2.038 :: PASS commit-exists 21f52228c47fe68576884334584304d372cc4968
+- FAIL test-push136.py rc=1 dur=0.938 :: PASS commit-exists c7a74b7612ad88c2dc9dca0f94d50ef3b5e1a77d
+- FAIL test-push137.py rc=1 dur=0.978 :: PASS commit-exists d49afff77607e5071d812178de04157ae1e52f20
+- FAIL test-push138.py rc=1 dur=0.982 :: PASS commit-exists 64d04a4d8df5554e151c28472936edb837608dfd
+- FAIL test-push139.py rc=1 dur=0.798 :: PASS commit-exists 81c8971ca81dbc9c36ba66bb6abccfe7f995abc1
+- FAIL test-push140.py rc=1 dur=0.737 :: PASS commit-exists e3180cbcbdeb660c7423fb1886c77937876f5751
+- FAIL test-push141.py rc=1 dur=0.898 :: PASS commit-exists 8544b4bd45734b124bad122a0ddce7279c72b3f9
+- FAIL test-push142.py rc=1 dur=1.744 :: PASS commit-exists a1ac6c99b64872cabd0f8de4dc9bfa31a1553161
+- FAIL test-push143.py rc=1 dur=0.934 :: PASS commit-exists 4b9aa4e6db3279c5b8bb3e5cb08f52ed2a922e26
+- FAIL test-push144.py rc=1 dur=1.183 :: PASS commit-exists 7d50c6777875c35514fdb660418dac860ac672c1
+- FAIL test-push145.py rc=1 dur=1.034 :: PASS commit-exists 1012d9218b5cd65384d8b5bf00e735eff4133cba
+- FAIL test-push146.py rc=1 dur=0.987 :: PASS commit-exists 8ae011a4b8514125334b00d241b5fa0be702be27
+- FAIL test-push147.py rc=1 dur=1.186 :: PASS commit-exists 81c31db69e1547977e41dd4fb9ef935fbd3b32f3
+- FAIL test-push148.py rc=1 dur=1.214 :: PASS commit-exists f729b9ca40d202533dd0dbd9f7f6de445833b8fd
+- FAIL test-push149.py rc=1 dur=1.257 :: PASS commit-exists 5697ab052c771dddb8291590d781476292344283
+- FAIL test-push150.py rc=1 dur=0.914 :: PASS commit-exists 3188f0d043262e27b0ffe9d49d43cc076e34fbf2
+- FAIL test-push151.py rc=1 dur=0.793 :: PASS commit-exists ccc4109dce5d96328411ab428ec9b1c6d59e8169
+- FAIL test-push152.py rc=1 dur=0.858 :: PASS commit-exists e03038d972bb46fe2891ed22a5241445754d254d
+- FAIL test-push153.py rc=1 dur=0.974 :: PASS commit-exists c0e2c639188cbcc371b5e4228f37469c50739356
+- FAIL test-push154.py rc=1 dur=0.711 :: PASS commit-exists 5efe6ea39e8687e0f57edc74187e46877770c1e6
+- FAIL test-push155.py rc=1 dur=0.871 :: PASS commit-exists 9c16c7472f13bdea40eab67cb9bec95db2085b72
+- FAIL test-push156.py rc=1 dur=0.857 :: PASS commit-exists 45e85b69841dcbdc028d101bf7cfe6bd4cc573d9
+- FAIL test-push157.py rc=1 dur=0.81 :: PASS commit-exists ac4bf5bff93ac13dc7669b9856747d065c78863f
+- FAIL test-push158.py rc=1 dur=0.881 :: PASS commit-exists 8c766bfb89689084da9d1e55b34c3a530088ac76
+- FAIL test-push159.py rc=1 dur=0.855 :: PASS commit-exists 88539c51d96bc075d0d8d3593b4fab2a32d5b63c
+- FAIL test-push160.py rc=1 dur=1.173 :: PASS commit-exists cfdbd53255a7923924e467483b7e52ccb9d1950f
+- FAIL test-push161.py rc=1 dur=0.9 :: PASS commit-exists d8f87e528cec20dd158bd5cbac672e2c0bd57567
+- FAIL test-push162.py rc=1 dur=1.186 :: PASS commit-exists cc38b5bb577b829aeac3ee33512d49beff0aa393
+- FAIL test-push163.py rc=1 dur=0.985 :: PASS commit-exists 9c3d5ffa410b84f2a90885fe2502bff4c666758b
+- FAIL test-push164.py rc=1 dur=0.658 :: PASS commit-exists 36cbb9636f2256aaafe85f37249f2a323549e95e
+- FAIL test-push165.py rc=1 dur=0.806 :: PASS commit-exists 091054c9523f6d7ae5a0162f50cc8c838f351d98
+- FAIL test-push166.py rc=1 dur=0.689 :: PASS commit-exists e2f0f378e48cb02227fdeff5a667e41b9a825358
+- FAIL test-push167.py rc=1 dur=0.92 :: PASS commit-exists 833de04f4028ba68b1c5e0a9177dd7489f63cb5b
+- FAIL test-push168.py rc=1 dur=0.945 :: PASS commit-exists be06d14c86055b5476bb9d2747a003d036633f9b
+- FAIL test-push169.py rc=1 dur=0.755 :: PASS commit-exists 093a3aec29c966d0f660da13fcca2df228e27078
+- FAIL test-push170.py rc=1 dur=1.06 :: PASS commit-exists d6082534691f6b80a3ef6f6f07087d28ff6b56cb
+- FAIL test-push171.py rc=1 dur=1.278 :: PASS commit-exists d4e3dd061f59b11c9003feb315d0917d55b0ca76
+- FAIL test-push172.py rc=1 dur=0.835 :: PASS commit-exists d658c63bb6397e1021b272e12fea61d62c19354b
+- FAIL test-push173.py rc=1 dur=0.886 :: PASS commit-exists 43107844183c2db253e5dc80dbba13461bbedc7f
+- FAIL test-push174.py rc=1 dur=0.919 :: PASS commit-exists 32c1a8d8a76c0588da8f17704df887df88386cb4
+- FAIL test-push175.py rc=1 dur=1.043 :: PASS commit-exists ee07a9ba0b0383d7fccb56ba4f691f6b29c7f25a
+- FAIL test-push176.py rc=1 dur=1.048 :: PASS commit-exists af53e403713e7e749e434890088656a83caba748
+- FAIL test-push177.py rc=1 dur=0.946 :: PASS commit-exists a98e535f2469e7af21b3d5e37414e3c68392b586
+- FAIL test-push178.py rc=1 dur=0.941 :: PASS commit-exists edfd92234d65c254de5f243a84cb297ac6d8d1f9
+- FAIL test-push179.py rc=1 dur=0.909 :: PASS commit-exists 8f8701d67909d456afa73c868cc72b939420fab1
+- FAIL test-push18.py rc=1 dur=0.97 :: PASS commit-exists b1bafde218f414364d336fb6ad57caebf039bb6f
+- FAIL test-push180.py rc=1 dur=0.756 :: PASS commit-exists 8f7c5182865b59b64c8642c014e6b6817e86bc23
+- FAIL test-push181.py rc=1 dur=0.924 :: PASS commit-exists de3948362bd730439c2c831342b6714c22606d04
+- FAIL test-push182.py rc=1 dur=0.785 :: PASS commit-exists c10d4bc49235b1f6d8df6560ee1a59bb21cb5bd2
+- FAIL test-push183.py rc=1 dur=0.781 :: PASS commit-exists 81a61ef697866bde912abf4cabe3df993bfe2d26
+- FAIL test-push184.py rc=1 dur=0.844 :: PASS commit-exists f126b665e9719c4106ae0d35727b0cf772b92724
+- FAIL test-push185.py rc=1 dur=0.952 :: PASS commit-exists fd10e1ea54a120cda0bdddc00d653707e3d911b4
+- FAIL test-push186.py rc=1 dur=0.81 :: PASS commit-exists 6ba012e9a1378bd96f3a83325801fcd8ab7e1f35
+- FAIL test-push187.py rc=1 dur=0.851 :: PASS commit-exists d89975f1b3abdb7c7eabf63c33137f122be85991
+- FAIL test-push188.py rc=1 dur=0.999 :: PASS commit-exists bab4323c622dc8e8413d3308c8aab2bbf9b2e344
+- FAIL test-push189.py rc=1 dur=1.085 :: PASS commit-exists 734e6ab1271e2e0bb0a49171027612666fdbaa8d
+- FAIL test-push19.py rc=1 dur=1.014 :: PASS commit-exists 00e825795e01f7502930012fcd46324fc0d50cb2
+- FAIL test-push190.py rc=1 dur=0.777 :: PASS commit-exists 010b8177d0ba24b3c1a23accaa5e1540a7774f51
+- FAIL test-push191.py rc=1 dur=0.879 :: PASS commit-exists 977939417929662d845c80a97eacc12ce922d913
+- FAIL test-push192.py rc=1 dur=0.821 :: PASS commit-exists 4eb0bd0302050585f76168a26bdf5b7940336770
+- FAIL test-push193.py rc=1 dur=0.744 :: PASS commit-exists 67566c6d297be3c4ddb700d1294692d533bcf411
+- FAIL test-push194.py rc=1 dur=0.897 :: PASS commit-exists afac6fd4f94dd2ead073879c58c213d6e3fff67b
+- FAIL test-push195.py rc=1 dur=1.047 :: PASS commit-exists 2833b38d51106d1894d5cb548f5fa50b9e0f9c24
+- FAIL test-push196.py rc=1 dur=0.795 :: PASS commit-exists 329b31ec857478b29510eb0e336f76d547dc5f0b
+- FAIL test-push197.py rc=1 dur=0.851 :: PASS commit-exists 24df06a69a2937cf9f18dbc8788b46e7671af0f1
+- FAIL test-push198.py rc=1 dur=0.688 :: PASS commit-exists 3a13fea440d8c50295ae8aafbf9112c0821d7a5f
+- FAIL test-push199.py rc=1 dur=0.914 :: PASS commit-exists 96d31c0a3fe152080698bc9cd83d2ee00f9a65d2
+- FAIL test-push2.py rc=1 dur=1.1 :: PASS head-readable b3659f83b404a10d5e95f233d6d9a82e2ff3f22a
+- FAIL test-push20.py rc=1 dur=0.614 :: PASS commit-exists 45e166320c017b513167ae81d745fe85b3c0bcdd
+- FAIL test-push200.py rc=1 dur=0.756 :: PASS commit-exists 7239865004e928306c729bdf495ce47e1eb37e12
+- FAIL test-push201.py rc=1 dur=0.914 :: PASS commit-exists 6231dd3d31c28a9bc84118d822d6ab51a1738b3c
+- FAIL test-push202.py rc=1 dur=0.778 :: PASS commit-exists 5fa9171aa4d9dcf7eb2c8fa500d73356ee19979e
+- FAIL test-push203.py rc=1 dur=0.806 :: PASS commit-exists 4481fe66e71a1f7cd4d0548ef80120da930c76ce
+- FAIL test-push204.py rc=1 dur=1.105 :: PASS commit-exists ae81de85c30e2a5265484745f43c100df4dfb82a
+- FAIL test-push205.py rc=1 dur=1.129 :: PASS commit-exists 455ac0a32fe78e7f2d379f28f5c4575b286f9230
+- FAIL test-push206.py rc=1 dur=1.132 :: PASS commit-exists 8418d2bc6359b623c503d46559228c1565f6ea1f
+- FAIL test-push207.py rc=1 dur=0.898 :: PASS commit-exists ee6509f2b4ad563c4187b2c5ebf3a6d566f79510
+- FAIL test-push208.py rc=1 dur=0.842 :: PASS commit-exists fba9b95da71113e90fa38c6813ecdde2b51949cd
+- FAIL test-push209.py rc=1 dur=1.251 :: PASS commit-exists a978ebad7b1bcfffa6ca84c35cf84f5949951e99
+- FAIL test-push21.py rc=1 dur=0.993 :: PASS commit-exists 1faaef4119fc8f52cfdaefd00bb28854ccb31587
+- FAIL test-push210.py rc=1 dur=1.444 :: PASS commit-exists 253b0e49796818e2684e4449d04b18ab2a030281
+- FAIL test-push211.py rc=1 dur=1.169 :: PASS commit-exists 9b82943028066302ccad63b343d586807c9932da
+- FAIL test-push212.py rc=1 dur=0.978 :: PASS commit-exists 437b933caa2ab39f2e68739c390f9240540a5a6b
+- FAIL test-push213.py rc=1 dur=0.928 :: PASS commit-exists 009c477a449a1fbaadc9e71482cc885f16ab98ff
+- FAIL test-push214.py rc=1 dur=0.838 :: PASS commit-exists 9f1a63bbc616fb0cc4f5dc882052480826226c56
+- FAIL test-push215.py rc=1 dur=0.974 :: PASS commit-exists 21075aadaf61351bb5a35ae4a086986483411e1b
+- FAIL test-push216.py rc=1 dur=0.762 :: PASS commit-exists 15978e1ad645d28ea456b66d77dfd1746214739e
+- FAIL test-push217.py rc=1 dur=0.751 :: PASS commit-exists e276c21e949809d542cccb3b30e7c306f558fbc9
+- FAIL test-push218.py rc=1 dur=1.238 :: PASS commit-exists debe2b90149ce9f3cb9ed2e55775b64c36700bc6
+- FAIL test-push219.py rc=1 dur=0.683 :: PASS commit-exists 2a64f82874cc876a5285328833c4f2f6d7e3f73a
+- FAIL test-push22.py rc=1 dur=0.739 :: PASS commit-exists a820da747789b6064ec87b3ff04240f983b78a48
+- FAIL test-push220.py rc=1 dur=0.756 :: PASS commit-exists ef72667ca6c1926331402b69b3ece30be2c56a0f
+- FAIL test-push221.py rc=1 dur=0.918 :: PASS commit-exists e4a84422b318396791844ca5145c050a64f6d06d
+- FAIL test-push222.py rc=1 dur=0.756 :: PASS commit-exists 48d610439d81755b8c3f5e5fc09e04e59b72aecb
+- FAIL test-push223.py rc=1 dur=0.812 :: PASS commit-exists b0ba53a8e0443aa5300f2dc1bab5a1160bb5de0f
+- FAIL test-push224.py rc=1 dur=0.892 :: PASS commit-exists ec580bf31f4f7f1ee5c1ca159e530644e26a2ec8
+- FAIL test-push225.py rc=1 dur=0.929 :: PASS commit-exists 74dc6b17baab25dfb168ef098eaaa00c2b8c5807
+- FAIL test-push226.py rc=1 dur=0.907 :: PASS commit-exists 178e77456dd6293acb52d7cb56d6aca2bd24464a
+- FAIL test-push227.py rc=1 dur=0.761 :: PASS commit-exists 9a483dfe1cec786fc26dc355e25907ff7e03d99b
+- FAIL test-push228.py rc=1 dur=0.786 :: PASS commit-exists 67187280a58b5349dda8b4e67b6e7c73b024ab10
+- FAIL test-push229.py rc=1 dur=0.72 :: PASS commit-exists 40d57714f1b59f7132a9eba0db8d054095780421
+- FAIL test-push23.py rc=1 dur=0.743 :: PASS commit-exists 353881875e4a0622e67475593ef7a6e91a758c6f
+- FAIL test-push230.py rc=1 dur=0.719 :: PASS commit-exists fb043f043a1b461c2142c02deaaffe4ab57be320
+- FAIL test-push231.py rc=1 dur=1.127 :: PASS commit-exists 0c07af97866a1133a8acaa23a5c8ae37c56579ac
+- FAIL test-push232.py rc=1 dur=0.761 :: PASS commit-exists abaa5edc9a314386a75e4422dfe3fca5ed8b737c
+- FAIL test-push233.py rc=1 dur=0.842 :: PASS commit-exists a2aa749d164da4df6faaab91f65fe6ef3becaf55
+- FAIL test-push234.py rc=1 dur=0.833 :: PASS commit-exists 2e7d736edfa59509ec5025d7c664f8d6a2c4f77f
+- FAIL test-push235.py rc=1 dur=0.778 :: PASS commit-exists 106f87e2628c54c5cf884cc8444c5c431adb8d8d
+- FAIL test-push236.py rc=1 dur=0.745 :: PASS commit-exists 9f6aa7f446d6d734eb48143b6feb99d0d99c5a52
+- FAIL test-push237.py rc=1 dur=1.184 :: PASS commit-exists a3078cf82f89862211c657b8a780f5773d711774
+- FAIL test-push238.py rc=1 dur=0.874 :: PASS commit-exists 7d53cd4c9c24e4e6f2d6a5a319a96479d2ce992f
+- FAIL test-push239.py rc=1 dur=0.906 :: PASS commit-exists 922e45fc4ac9995de5bff6fe60388457b6404590
+- FAIL test-push24.py rc=1 dur=1.047 :: PASS commit-exists 96825e776f5d61b335cd5fcd4c7ad0c8db6ce345
+- FAIL test-push240.py rc=1 dur=0.854 :: PASS commit-exists d9d4d043dd335c2238209c6cd0811a5a7e02c3ca
+- FAIL test-push241.py rc=1 dur=0.716 :: PASS commit-exists 1697f04ed7f02a5a87d6e59b9d61bb4053fa67a1
+- FAIL test-push242.py rc=1 dur=0.819 :: PASS commit-exists d7cae828732e1e0595b637fa171eeadd80a7375a
+- FAIL test-push243.py rc=1 dur=1.321 :: PASS commit-exists 43511cb63f493157bea60e95539d6c957073e8ad
+- FAIL test-push244.py rc=1 dur=1.212 :: PASS commit-exists 49b2ba07352a89f295970abaac9808fe93c69c1d
+- FAIL test-push245.py rc=1 dur=6.943 :: PASS commit-exists ceb62d36a35f3e13f57d17ab534cae2bcde97ac4
+- FAIL test-push246.py rc=1 dur=1.817 :: PASS commit-exists 80fde4b4462bc844b062c417a60634980ff70c55
+- FAIL test-push247.py rc=1 dur=0.745 :: PASS commit-exists eb4e9d3e6b9b49121ef0b82a6ea8e5f4aa9bccef
+- FAIL test-push248.py rc=1 dur=0.684 :: PASS commit-exists 36925baae5644921d928475fb7de253ab37776fd
+- FAIL test-push249.py rc=1 dur=0.89 :: PASS commit-exists 159c2d4fe1cc7454448015c3d9ad5a972ec7b77b
+- FAIL test-push25.py rc=1 dur=0.678 :: PASS commit-exists 58f71fbf1e46c5ed426f772714618a952926aa9b
+- FAIL test-push250.py rc=1 dur=0.893 :: PASS commit-exists 9e44f179874847c369589714d11e4745a37d5726
+- FAIL test-push251.py rc=1 dur=1.149 :: PASS commit-exists 21bbaf8a2caf9f324c745787262741a194301691
+- FAIL test-push252.py rc=1 dur=0.705 :: PASS commit-exists 8cedc7c2b622812724b135cfc5d0c3a45fc6dd5e
+- FAIL test-push253.py rc=1 dur=0.672 :: PASS commit-exists 8c4651fc5e7d3dca37d0f4d139cf042f42ae9ea4
+- FAIL test-push254.py rc=1 dur=0.625 :: PASS commit-exists f5e76ef2ff62d4b93269f930b0fccdd2c9c91ba2
+- FAIL test-push255.py rc=1 dur=0.681 :: PASS commit-exists 627871049c702d252f444767e810e6df7c1eb1ca
+- FAIL test-push256.py rc=1 dur=0.69 :: PASS commit-exists 602e99cc7348bc19f929ecffda51e51e50c3ee0b
+- FAIL test-push257.py rc=1 dur=0.834 :: PASS commit-exists 284f6d29fdc953532a21600ef5806147f109bac4
+- FAIL test-push258.py rc=1 dur=0.676 :: PASS commit-exists 15b63f7062dd51c688103bc94a31935d64574298
+- FAIL test-push259.py rc=1 dur=0.936 :: PASS commit-exists 45cb09838371c3630578f654411dc52fe5c5a62e
+- FAIL test-push26.py rc=1 dur=1.152 :: PASS commit-exists c9b477c06086250d9f32628bf37826cc1b6e4273
+- FAIL test-push260.py rc=1 dur=0.87 :: PASS commit-exists fc7953ca69fb8db4e7d1e2268cc8a4fb642c3466
+- FAIL test-push261.py rc=1 dur=0.996 :: PASS commit-exists 0a1a50d0490fe816f3232a587f84af70e4927d56
+- FAIL test-push262.py rc=1 dur=1.062 :: PASS commit-exists c2f0b33ff3276807a9fe69e0d1c612009b6a37a1
+- FAIL test-push263.py rc=1 dur=1.035 :: PASS commit-exists 9e99e450a89a692f4df4c74cdd0f9071b978b7bf
+- FAIL test-push264.py rc=1 dur=0.931 :: PASS commit-exists f84f38cf356fcb10d8dc0ec121b129b1e02f12b5
+- FAIL test-push265.py rc=1 dur=0.742 :: PASS commit-exists feb60d108e2e7c20cf703b6fd4b6ed97dd92158b
+- FAIL test-push266.py rc=1 dur=2.061 :: PASS commit-exists 8aa079a3f3e44afeeba4351f2322b1c39e68e6ea
+- FAIL test-push267.py rc=1 dur=1.202 :: PASS commit-exists 5f90a4accbfacb0f80ce26c36d89a0763f912228
+- FAIL test-push268.py rc=1 dur=1.405 :: PASS commit-exists 264f7b626ea32d810e3d61b95503499060a5b7e9
+- FAIL test-push269.py rc=1 dur=1.191 :: PASS commit-exists 45a46e7e0153881456d57857bda42b5ddef50dfe
+- FAIL test-push27.py rc=1 dur=0.883 :: PASS commit-exists 54750685b785a80a5f6e27265e4803fc6a78b4e2
+- FAIL test-push270.py rc=1 dur=1.327 :: PASS commit-exists cc7d3b72e13d81dbe7806c77c9e9bf4a2c2d4502
+- FAIL test-push271.py rc=1 dur=0.765 :: PASS commit-exists 046a34b9228f93cce79e75a876f78657bfd7aa2c
+- FAIL test-push272.py rc=1 dur=1.074 :: PASS commit-exists 665422da681519d4ce2d3dd39496efdf21e08213
+- FAIL test-push273.py rc=1 dur=0.868 :: PASS commit-exists 6fcbe888d16a76a77953317f0918697dbc47a608
+- FAIL test-push274.py rc=1 dur=1.174 :: PASS commit-exists 303e82028936ecff8c1f0aa0588822cfece1d4ce
+- FAIL test-push275.py rc=1 dur=0.946 :: PASS commit-exists b87a07d649c86db12d5c660d68a6fdccafe02101
+- FAIL test-push276.py rc=1 dur=0.998 :: PASS commit-exists a46b3071d168a57264537c157d3ee805ef354f69
+- FAIL test-push277.py rc=1 dur=0.816 :: PASS commit-exists 812d238c0b2a8b1291003bcd96236df9684fac51
+- FAIL test-push278.py rc=1 dur=1.496 :: PASS commit-exists 8b5323cad066a27b19a7bdfde76b8de566e48cd6
+- FAIL test-push279.py rc=1 dur=1.439 :: PASS commit-exists b8c0526d6b57ea861315a1d973c8a16d2bd278f4
+- FAIL test-push28.py rc=1 dur=0.915 :: PASS commit-exists 255f3afdb8adcf049c220ddfb3ff2ca39034e504
+- FAIL test-push280.py rc=1 dur=0.99 :: PASS commit-exists 48c0dff12bbf47398384741b8a6b48fd0dbf271b
+- FAIL test-push281.py rc=1 dur=0.967 :: PASS commit-exists b8ef0e6e9037d529bbc87f6e7a4b429ca9ea0c4a
+- FAIL test-push282.py rc=1 dur=0.974 :: PASS commit-exists 5052183091236757247c70d546acdd4816f83e7a
+- FAIL test-push283.py rc=1 dur=1.082 :: PASS commit-exists e49d1e39c00f724de7ab3d487144a3ec11a6e409
+- FAIL test-push284.py rc=1 dur=0.95 :: PASS commit-exists a054e7cbd894af1e6326720647ec171a6dc00c55
+- FAIL test-push285.py rc=1 dur=1.159 :: PASS commit-exists cf409d2e149c0891a872f258aa3ba640863dab27
+- FAIL test-push286.py rc=1 dur=0.822 :: PASS commit-exists 168450908fcc009dd38e9354535186e448ae90c5
+- FAIL test-push287.py rc=1 dur=0.957 :: PASS commit-exists 02b8b911b30f575552769d24127ce2cc0b00c618
+- FAIL test-push288.py rc=1 dur=0.901 :: PASS commit-exists 90108f5aabf8acbd276bb27956e3c9510a58f085
+- FAIL test-push289.py rc=1 dur=0.791 :: PASS commit-exists efb36023bb45727d245b83479d39736c3a5250cd
+- FAIL test-push29.py rc=1 dur=0.649 :: PASS commit-exists 3032e45e1f4ec597fd09e91ba416d53051bc2f50
+- FAIL test-push290.py rc=1 dur=1.584 :: PASS commit-exists c4c2eedf77eee9a0f4e3c2be7be2394e85ef0c9c
+- FAIL test-push291.py rc=1 dur=1.116 :: PASS commit-exists 1e2bc1ae1bb9bf6dfad044cb6d41c9b751b39ca5
+- FAIL test-push292.py rc=1 dur=1.157 :: PASS commit-exists 2651c077c5e64a976ab8f81b47167e13b2d0c94b
+- FAIL test-push293.py rc=1 dur=1.137 :: PASS commit-exists 052739acc5e0033be362b0cd9f55ceedf240a307
+- FAIL test-push294.py rc=1 dur=1.047 :: PASS commit-exists 83b26d76eb5294a1666d985582b7bcd3c1f9f8b2
+- FAIL test-push295.py rc=1 dur=1.004 :: PASS commit-exists 1c025a60d27608f4427fccb4072dd4f9fe483401
+- FAIL test-push296.py rc=1 dur=0.862 :: PASS commit-exists e28abd0a2b9e58a7cf0b262728c19a219999fe2e
+- FAIL test-push297.py rc=1 dur=1.014 :: PASS commit-exists 1da7ca692e6807399931b205906b8fea4625cb73
+- FAIL test-push298.py rc=1 dur=1.216 :: PASS commit-exists 78804753edcc5090b748c4ad85ee2f88d1893a62
+- FAIL test-push299.py rc=1 dur=0.825 :: PASS commit-exists 5a9f9a653b970576cb4b732a6039686bdcc1090d
+- FAIL test-push30.py rc=1 dur=0.361 :: PASS commit-exists 88c91d754de8204d933a085c8362fc8819abda84
+- FAIL test-push300.py rc=1 dur=4.09 :: PASS commit-exists 22f5a8287764be60913a0e1199ef5286bfdf9cb9
+- FAIL test-push301.py rc=1 dur=0.908 :: PASS commit-exists 31625b10a5c3c1c4945df1c90d28f764ba30c9ce
+- FAIL test-push302.py rc=1 dur=0.898 :: PASS commit-exists 954e2cfba64019f82c70ec0ead31e60fdf25ffc0
+- FAIL test-push303.py rc=1 dur=0.888 :: PASS commit-exists c9a00b1d7519dcf8d36727ae2cb5142fb4e3bdea
+- FAIL test-push304.py rc=1 dur=0.764 :: PASS commit-exists 23b1aab30056216d645b9d2b0308b74334e4c622
+- FAIL test-push305.py rc=1 dur=0.758 :: PASS commit-exists b05a20147283bc93b26ea093abdf3135f4655439
+- FAIL test-push306.py rc=1 dur=1.088 :: PASS commit-exists 084b8602c93b7afb3c05d294901737e15c15b150
+- FAIL test-push307.py rc=1 dur=0.905 :: PASS commit-exists 675777aca4a5e95bbbb20a860ea43317ce3c2fcd
+- FAIL test-push308.py rc=1 dur=0.892 :: PASS commit-exists 7fe8a5e2a3f1c98255cf861d20526f6ed666fa51
+- FAIL test-push309.py rc=1 dur=1.194 :: PASS commit-exists 5a3fd42a9b6881da75b1e794daf1f53ade8be223
+- FAIL test-push31.py rc=1 dur=0.791 :: PASS commit-exists 20a78e95b97e43c3a91f5726bc9e8afa65a69bbd
+- FAIL test-push310.py rc=1 dur=1.988 :: PASS commit-exists e3a889c3ea8739e3022764b65fe7e9b6d64bb15f
+- FAIL test-push311.py rc=1 dur=0.579 :: PASS commit-exists 51b5981fc18f32f29436e2dc46e14815040d69a4
+- FAIL test-push312.py rc=1 dur=0.842 :: PASS commit-exists 62d86e9520239bfe2eca67df3c2bf5b4b7cf298c
+- FAIL test-push313.py rc=1 dur=0.701 :: PASS commit-exists 2dd786ee093cd00cbae83662243f9d1343ab0442
+- FAIL test-push314.py rc=1 dur=2.706 :: PASS commit-exists 451ba728982b6820e2fc14e4eb093ed23d8ac89c
+- FAIL test-push315.py rc=1 dur=2.292 :: PASS commit-exists 7564aa7ec437ca04f751583c3fcf84a77c224c98
+- FAIL test-push316.py rc=1 dur=0.917 :: PASS commit-exists 7dade916729b866e0e002ee50d21e131d666a44c
+- FAIL test-push317.py rc=1 dur=0.598 :: PASS commit-exists 24345ae1435fedf1264af37af4244d9eeec4c22a
+- FAIL test-push318.py rc=1 dur=1.931 :: PASS commit-exists 897e79cd00d160359fec77611728cadb8a8714a5
+- FAIL test-push319.py rc=1 dur=0.832 :: PASS commit-exists 48c32e66559a0783056b7e75e84bec406b473792
+- FAIL test-push32.py rc=1 dur=0.895 :: PASS commit-exists 354b9fe692ee3fcf513999284935eb6c30d0535b
+- FAIL test-push320.py rc=1 dur=0.853 :: PASS commit-exists f48f69eda5f0bd8bddb9b263b6a54e5e35b54096
+- FAIL test-push321.py rc=1 dur=0.762 :: PASS commit-exists 2093a462536e7c0b38b2ed21b71738c9fe4962f7
+- FAIL test-push322.py rc=1 dur=1.996 :: PASS commit-exists 6c13e0a8b84fbf0df949b245a05cc0a40f798135
+- FAIL test-push323.py rc=1 dur=0.77 :: PASS commit-exists 7e180a82417c24bff539a6f5d1c60d70e83d09c8
+- FAIL test-push324.py rc=1 dur=0.617 :: PASS commit-exists ae218326a120ab0f988219b8033d9b9945cfd6e2
+- FAIL test-push325.py rc=1 dur=1.764 :: PASS commit-exists a0f01ec0aab01c24c5092e8b6ad2b9eefbf675b2
+- FAIL test-push326.py rc=1 dur=0.909 :: PASS commit-exists 9edaaec91712d04cab09b27cff78703a10d0553f
+- FAIL test-push327.py rc=1 dur=0.789 :: PASS commit-exists ad03f8f35512296ef8025c33f94076ca59ab743a
+- TIMEOUT test-push328.py rc=None dur=30.041 :: timeout>30s
+- TIMEOUT test-push329.py rc=None dur=30.102 :: timeout>30s
+- FAIL test-push33.py rc=1 dur=1.885 :: PASS commit-exists 4a2e9694894dfa60b5a067385ebd16c156f4c7c6
+- FAIL test-push330.py rc=1 dur=1.255 :: PASS commit-exists 44ab9709d1d72e7c549d85a1fddbdb107a457a10
+- FAIL test-push331.py rc=1 dur=1.124 :: PASS commit-exists 026ef168f671ea580af0f823b48f5d2f673b2926
+- FAIL test-push332.py rc=1 dur=0.867 :: PASS commit-exists 5cde681d6c1c01f8625ed87e625ce0d644ead12a
+- FAIL test-push333.py rc=1 dur=0.599 :: PASS commit-exists 45f930a234a6776dfc14f185b738e604ccb5483a
+- FAIL test-push334.py rc=1 dur=2.109 :: PASS commit-exists 388d1dd8b4407f13e76aae492765a3e042a04d4f
+- FAIL test-push335.py rc=1 dur=0.709 :: PASS commit-exists 317853676a03ac8ce21b8472a3edd9191a884d3b
+- FAIL test-push336.py rc=1 dur=0.965 :: PASS commit-exists a6111b0fb07f061d2d81dec4e81dd174581eebd3
+- FAIL test-push338.py rc=1 dur=0.975 :: PASS commit-exists 557b60032b5744a6ae76e494475619ac3242c8b1
+- FAIL test-push339.py rc=1 dur=0.495 :: PASS commit-exists d0d66e86cd9374293bf3539889df59f609e15b5b
+- FAIL test-push34.py rc=1 dur=2.081 :: PASS commit-exists ddbdd13e49a4df0e2188ac00a1fc9e2a52bca433
+- FAIL test-push35.py rc=1 dur=0.574 :: PASS commit-exists 41e8b03975cb2a014e23e867b11011eb55a001a4
+- FAIL test-push36.py rc=1 dur=1.762 :: PASS commit-exists fed09660dfe9b5f85774159726cc45b1d83f6bab
+- FAIL test-push37.py rc=1 dur=3.031 :: PASS commit-exists 6ae2fbbf5baa0df17917800cea6f9a20d434dcc3
+- FAIL test-push38.py rc=1 dur=0.667 :: PASS commit-exists 9e3f7f928d358f0e28255a18ac04260943f920ec
+- FAIL test-push39.py rc=1 dur=0.562 :: PASS commit-exists 91e00a737bb22fa2d9cd352ef0a25b87bf0269f5
+- FAIL test-push4.py rc=1 dur=0.273 :: PASS commit-exists 13d6308f868feb3ae88da0e24007e58f0f1a9f10
+- FAIL test-push40.py rc=1 dur=2.056 :: PASS commit-exists 087b5333e3716d11643379c4281e76a96a92966d
+- FAIL test-push41.py rc=1 dur=0.889 :: PASS commit-exists ca593b019faab9592979869b2de293ddab2fc382
+- FAIL test-push42.py rc=1 dur=1.016 :: PASS commit-exists 6488defa5a20ea93951b311653982d29ab442049
+- FAIL test-push43.py rc=1 dur=0.88 :: PASS commit-exists c82cfe4dcfdb2c6bb8eb3d87f67b4bafe72e280f
+- FAIL test-push43prep.py rc=1 dur=10.258 :: PASS audit-exists /home/signalss/galaxy-a71-win11arm/PUSH43PREP-AUDIT.md
+- TIMEOUT test-push44.py rc=None dur=30.084 :: timeout>30s
+- TIMEOUT test-push45.py rc=None dur=30.102 :: timeout>30s
+- FAIL test-push46.py rc=1 dur=1.31 :: PASS commit-exists 08268619d05374932c5dc1bb7b660a8c47c561f4
+- FAIL test-push47.py rc=1 dur=0.609 :: PASS commit-exists 797086d3226352dc66c4d9ce2e0663a824d25669
+- FAIL test-push48.py rc=1 dur=0.558 :: PASS commit-exists afeb32793683111d9b54507987de67cfcddbf396
+- FAIL test-push49.py rc=1 dur=0.76 :: PASS commit-exists 2cc24e623188840e43e95844c2b0ea555608b04c
+- FAIL test-push5.py rc=1 dur=0.564 :: PASS commit-exists 5ef94e691d5da3c33abbd263ec216f6fdca22868
+- FAIL test-push50.py rc=1 dur=0.581 :: PASS commit-exists cfeacfc83f6a43bb1a49687581e8466df8a38c45
+- FAIL test-push51.py rc=1 dur=0.624 :: PASS commit-exists 132016bfa5b0817cb228c2609276178027286b3a
+- FAIL test-push51prep2.py rc=1 dur=0.547 :: FAIL head-eq-cfeacfc8 b3659f83b404
+- FAIL test-push52.py rc=1 dur=0.558 :: PASS commit-exists 4f6ddfae39710200061daa04dc6ef0f4a76c800b
+- FAIL test-push53.py rc=1 dur=0.52 :: PASS commit-exists 99327f32d3b22ee8fb933e1d7406d0814140bbd0
+- FAIL test-push54.py rc=1 dur=0.597 :: PASS commit-exists 3efd81bdaa6a535caa9ba4949799ca22d7145b7e
+- FAIL test-push55.py rc=1 dur=0.551 :: PASS commit-exists e049a5df79390bb454dabfd2b08937689b03ce10
+- FAIL test-push56.py rc=1 dur=0.559 :: PASS commit-exists a43b0f201d6ba649189affeeb5feccfe6ef5e472
+- FAIL test-push57.py rc=1 dur=0.618 :: PASS commit-exists cfb1c885ba6c5656ffa72f89949d4736fdfb9f8b
+- FAIL test-push58.py rc=1 dur=0.617 :: PASS commit-exists fa0bdd5e615c6729b820bdfd1f1c2b77f85eda0c
+- FAIL test-push59.py rc=1 dur=0.581 :: PASS commit-exists cdf131e57fe0677df196d11bda4c353bb37bf728
+- FAIL test-push6.py rc=1 dur=0.523 :: PASS commit-exists 2b5e14990a38255c4ca4cb30b0b2043baadded5c
+- FAIL test-push60.py rc=1 dur=0.666 :: PASS commit-exists b7b7a7c9de06c6c2cf493e86ade265c43cdbcb89
+- FAIL test-push61.py rc=1 dur=0.591 :: PASS commit-exists 6125c0fc69cb499560e1166a4f24194dea12dea8
+- FAIL test-push62.py rc=1 dur=0.547 :: PASS commit-exists 160bfcc865c3c85c14a55ebf688e5e352a8e9616
+- FAIL test-push63.py rc=1 dur=0.739 :: PASS commit-exists 18a124567a8a9a280763d909247298d36da66da6
+- FAIL test-push64.py rc=1 dur=0.622 :: PASS commit-exists d37c81d6b0be1e7de5f022f63584bde6cf9806d4
+- FAIL test-push65.py rc=1 dur=0.598 :: PASS commit-exists f01afbd31759e542d3233267e3cdce2837a1d552
+- FAIL test-push66.py rc=1 dur=0.701 :: PASS commit-exists 78a3132d3d6293d75abafd00be13c21b53386f35
+- FAIL test-push67.py rc=1 dur=0.726 :: PASS commit-exists fab1f9ebcef8130e69492f1f30967b2d0c7d1fbd
+- FAIL test-push68.py rc=1 dur=0.741 :: PASS commit-exists 00db29474a8c2257831dd97934a9c2c3b7bdbad0
+- FAIL test-push69.py rc=1 dur=0.68 :: PASS commit-exists d857df486d82f6c7fa3ccec4c6ffbb844a864b5d
+- FAIL test-push7.py rc=1 dur=0.568 :: PASS commit-exists 83ee59b2b5b710c243c8a5648a5d0c6c6ddc4ad5
+- FAIL test-push70.py rc=1 dur=0.648 :: PASS commit-exists 3d7d7c902f9992bbad4cda6745ff3f12d6797857
+- FAIL test-push71.py rc=1 dur=0.62 :: PASS commit-exists d2aefdd9ccdcb85524cfb731084e32aa1ff74e0f
+- FAIL test-push72.py rc=1 dur=0.672 :: PASS commit-exists 6e7197fe97d22d2fd2017609345b3bae710f7e97
+- FAIL test-push73.py rc=1 dur=0.835 :: PASS commit-exists 2e0f16eafe1389e96840382ed7554c31eccbd681
+- FAIL test-push74.py rc=1 dur=0.614 :: PASS commit-exists 75489cfd59bcef1c8ba4b6279cdfa7fda0392e7c
+- FAIL test-push75b.py rc=1 dur=0.681 :: PASS commit-exists 60420237502ef9c4d2612994a6a9f87a0f6368fd
+- FAIL test-push76.py rc=1 dur=0.632 :: PASS commit-exists d5e45c14620f6ece996fe91a160fe3c172698473
+- FAIL test-push77.py rc=1 dur=0.672 :: PASS commit-exists 165af4d2f5e7ce8d83e8c421bbfc36322a5f2aec
+- FAIL test-push78.py rc=1 dur=0.734 :: PASS commit-exists c8772353a42a45680e0e2192825bd9189b33508e
+- FAIL test-push79.py rc=1 dur=0.703 :: PASS commit-exists 4d903151c80664a52c03a27ea4cd289f67d14fad
+- FAIL test-push8.py rc=1 dur=0.581 :: PASS commit-exists 5cea624f3179d168b925e5e5029b02b91e628460
+- FAIL test-push80.py rc=1 dur=0.858 :: PASS commit-exists b968953cc8d13b14f8e41f26eef5221f55cf2819
+- FAIL test-push81.py rc=1 dur=0.763 :: PASS commit-exists d3881cfd61eace21e6a2bb939c3215f6222a7639
+- FAIL test-push82.py rc=1 dur=0.673 :: PASS commit-exists 8cd976b6dcdb02047c42cb3d1fbf5422646d4262
+- FAIL test-push83.py rc=1 dur=1.17 :: PASS commit-exists 61f97bdb203a8fbcf61cbb2268f463f811d12f4b
+- FAIL test-push84.py rc=1 dur=0.795 :: PASS commit-exists e0712727e63d37a92d0b02495f60bb5413ca32ac
+- FAIL test-push85.py rc=1 dur=0.769 :: PASS commit-exists 26d5306df357c7a059ed7aec70574463528b26c0
+- FAIL test-push86.py rc=1 dur=0.628 :: PASS commit-exists 960ecee87b7b72546361a71f92bdba2f47f404a8
+- FAIL test-push87.py rc=1 dur=0.603 :: PASS commit-exists 400e40c29dd01aea86f4e4f0d278031dfb25dc23
+- FAIL test-push88.py rc=1 dur=0.971 :: PASS commit-exists f50df086f2993c50c8ab26fca62e0d833c62973a
+- FAIL test-push89.py rc=1 dur=0.629 :: PASS commit-exists 3e27fd582091cb146f951722faacf58194908477
+- FAIL test-push90.py rc=1 dur=0.951 :: PASS commit-exists 84870d99ac404bcda847639cff7d57cdd74061c6
+- FAIL test-push91.py rc=1 dur=0.861 :: PASS commit-exists 0953a546e20ed4baebbedf989f2e6b5441884bfb
+- FAIL test-push92.py rc=1 dur=0.786 :: PASS commit-exists f64ad2cf3942f5dcb5a7256470c5e753de25d4d5
+- FAIL test-push93.py rc=1 dur=0.81 :: PASS commit-exists 240ce0004e26efe61e7883767b38ca3c11e7f55e
+- FAIL test-push94.py rc=1 dur=0.764 :: PASS commit-exists 5e6dd2632961290f9612cbd513736c1de51dea1e
+- FAIL test-push95.py rc=1 dur=0.772 :: PASS commit-exists 05e684c9c88101872cb9221e7a3dfe5c769779d7
+- FAIL test-push96.py rc=1 dur=1.091 :: PASS commit-exists c674b55fb20da3011b0b362d5526584d2ff22cdb
+- FAIL test-push97.py rc=1 dur=0.915 :: PASS commit-exists 166e9b1681b4465e3e829619feb18c0c58c8a820
+- FAIL test-push98.py rc=1 dur=1.496 :: PASS commit-exists 6c2731a4b0c413f01c3b792b55fae87614217a1f
+- FAIL test-push99.py rc=1 dur=1.049 :: PASS commit-exists 4a55e37d971ca62f3f8fde3b6bb5a26e52ce88e9
+- FAIL test-r09fd2.py rc=1 dur=0.461 :: FAIL  STOP img absent (no PASS pack)  /home/signalss/galaxy-a71-win11arm/out/Mu-a71-boot-r09rev.img
+- FAIL test-r09fd3.py rc=1 dur=0.419 :: FAIL  STOP img absent (no PASS pack)  /home/signalss/galaxy-a71-win11arm/out/Mu-a71-boot-r09rev.img
+- FAIL test-release100.py rc=1 dur=0.181 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release101.py rc=1 dur=0.19 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release102.py rc=1 dur=0.156 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release103.py rc=1 dur=0.154 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release104.py rc=1 dur=0.221 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release105.py rc=1 dur=0.164 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release106.py rc=1 dur=0.149 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release107.py rc=1 dur=0.156 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release108.py rc=1 dur=0.12 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release109.py rc=1 dur=0.134 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release110.py rc=1 dur=0.137 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release111.py rc=1 dur=0.111 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release112.py rc=1 dur=0.108 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release113.py rc=1 dur=0.092 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release114.py rc=1 dur=0.144 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release115.py rc=1 dur=0.099 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release116.py rc=1 dur=0.124 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release117.py rc=1 dur=0.136 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release118.py rc=1 dur=0.179 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release119.py rc=1 dur=0.128 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release12.py rc=1 dur=0.069 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release120.py rc=1 dur=0.102 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release121.py rc=1 dur=0.131 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release122.py rc=1 dur=0.173 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release123.py rc=1 dur=0.203 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release124.py rc=1 dur=0.152 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release125.py rc=1 dur=0.114 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release126.py rc=1 dur=0.121 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release127.py rc=1 dur=0.136 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release128.py rc=1 dur=0.146 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release129.py rc=1 dur=0.126 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release13.py rc=1 dur=0.072 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release130.py rc=1 dur=0.176 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release131.py rc=1 dur=0.157 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release132.py rc=1 dur=0.135 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release133.py rc=1 dur=0.128 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release134.py rc=1 dur=0.128 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release135.py rc=1 dur=0.154 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release136.py rc=1 dur=0.133 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release137.py rc=1 dur=0.112 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release138.py rc=1 dur=0.138 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release139.py rc=1 dur=0.149 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release14.py rc=1 dur=0.137 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release140.py rc=1 dur=0.157 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release141.py rc=1 dur=0.118 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release142.py rc=1 dur=0.136 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release143.py rc=1 dur=0.163 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release144.py rc=1 dur=0.134 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release145.py rc=1 dur=0.209 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release146.py rc=1 dur=0.107 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release147.py rc=1 dur=0.176 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release148.py rc=1 dur=0.171 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release149.py rc=1 dur=0.138 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release15.py rc=1 dur=0.122 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release150.py rc=1 dur=0.115 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release151.py rc=1 dur=0.142 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release152.py rc=1 dur=0.163 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release153.py rc=1 dur=0.185 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release154.py rc=1 dur=0.126 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release155.py rc=1 dur=0.14 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release156.py rc=1 dur=0.134 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release157.py rc=1 dur=0.157 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release158.py rc=1 dur=0.164 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release159.py rc=1 dur=0.158 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release16.py rc=1 dur=0.068 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release160.py rc=1 dur=0.178 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release161.py rc=1 dur=0.131 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release162.py rc=1 dur=0.153 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release163.py rc=1 dur=0.162 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release164.py rc=1 dur=0.179 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release165.py rc=1 dur=0.156 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release166.py rc=1 dur=0.215 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release167.py rc=1 dur=0.162 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release168.py rc=1 dur=0.121 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release169.py rc=1 dur=0.143 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release17.py rc=1 dur=0.062 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release170.py rc=1 dur=0.118 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release171.py rc=1 dur=0.117 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release172.py rc=1 dur=0.143 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release173.py rc=1 dur=0.116 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release174.py rc=1 dur=0.121 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release175.py rc=1 dur=0.195 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release176.py rc=1 dur=0.192 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release177.py rc=1 dur=0.205 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release178.py rc=1 dur=0.142 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release179.py rc=1 dur=0.115 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release18.py rc=1 dur=0.091 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release180.py rc=1 dur=0.155 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release181.py rc=1 dur=0.158 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release182.py rc=1 dur=0.139 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release183.py rc=1 dur=0.149 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release184.py rc=1 dur=0.106 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release185.py rc=1 dur=0.109 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release186.py rc=1 dur=0.118 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release187.py rc=1 dur=0.109 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release188.py rc=1 dur=0.126 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release189.py rc=1 dur=0.177 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release19.py rc=1 dur=0.095 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release190.py rc=1 dur=0.171 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release191.py rc=1 dur=0.109 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release192.py rc=1 dur=0.124 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release193.py rc=1 dur=0.166 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release194.py rc=1 dur=0.147 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release195.py rc=1 dur=0.14 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release196.py rc=1 dur=0.178 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release197.py rc=1 dur=0.233 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release198.py rc=1 dur=0.493 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release199.py rc=1 dur=0.156 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release2.py rc=1 dur=0.106 :: ok    audit: GATE-CRITERIA token present
+- FAIL test-release20.py rc=1 dur=0.129 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release200.py rc=1 dur=0.197 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release201.py rc=1 dur=0.108 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release202.py rc=1 dur=0.19 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release203.py rc=1 dur=0.239 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release204.py rc=1 dur=0.14 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release205.py rc=1 dur=0.146 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release206.py rc=1 dur=0.227 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release207.py rc=1 dur=0.192 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release208.py rc=1 dur=0.212 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release209.py rc=1 dur=0.217 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release21.py rc=1 dur=0.066 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release210.py rc=1 dur=0.194 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release211.py rc=1 dur=0.116 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release212.py rc=1 dur=0.123 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release213.py rc=1 dur=0.102 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release214.py rc=1 dur=0.137 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release215.py rc=1 dur=0.121 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release216.py rc=1 dur=0.185 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release217.py rc=1 dur=0.148 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release218.py rc=1 dur=0.142 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release219.py rc=1 dur=0.147 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release22.py rc=1 dur=0.069 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release220.py rc=1 dur=0.121 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release221.py rc=1 dur=0.15 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release222.py rc=1 dur=0.111 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release223.py rc=1 dur=0.161 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release224.py rc=1 dur=0.128 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release225.py rc=1 dur=0.119 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release226.py rc=1 dur=0.109 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release227.py rc=1 dur=0.113 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release228.py rc=1 dur=0.103 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release229.py rc=1 dur=0.12 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release23.py rc=1 dur=0.063 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release230.py rc=1 dur=0.142 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release231.py rc=1 dur=0.124 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release232.py rc=1 dur=0.156 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release233.py rc=1 dur=0.118 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release234.py rc=1 dur=0.108 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release235.py rc=1 dur=0.116 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release236.py rc=1 dur=0.109 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release237.py rc=1 dur=0.13 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release238.py rc=1 dur=0.125 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release239.py rc=1 dur=0.189 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release24.py rc=1 dur=0.094 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release240.py rc=1 dur=0.149 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release241.py rc=1 dur=0.153 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release242.py rc=1 dur=0.122 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release243.py rc=1 dur=0.199 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release244.py rc=1 dur=0.136 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release245.py rc=1 dur=0.127 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release246.py rc=1 dur=0.165 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release247.py rc=1 dur=0.118 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release248.py rc=1 dur=0.12 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release249.py rc=1 dur=0.228 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release25.py rc=1 dur=0.068 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release250.py rc=1 dur=0.172 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release251.py rc=1 dur=0.12 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release252.py rc=1 dur=0.176 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release253.py rc=1 dur=0.123 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release254.py rc=1 dur=0.089 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release255.py rc=1 dur=0.139 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release256.py rc=1 dur=0.123 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release257.py rc=1 dur=0.107 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release258.py rc=1 dur=0.124 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release259.py rc=1 dur=0.193 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release26.py rc=1 dur=0.061 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release260.py rc=1 dur=0.163 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release261.py rc=1 dur=0.19 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release262.py rc=1 dur=0.136 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release263.py rc=1 dur=0.205 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release264.py rc=1 dur=0.122 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release265.py rc=1 dur=0.138 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release266.py rc=1 dur=0.186 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release267.py rc=1 dur=0.142 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release268.py rc=1 dur=0.17 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release269.py rc=1 dur=0.141 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release27.py rc=1 dur=0.101 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release270.py rc=1 dur=0.122 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release271.py rc=1 dur=0.126 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release272.py rc=1 dur=0.176 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release273.py rc=1 dur=0.156 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release274.py rc=1 dur=0.174 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release275.py rc=1 dur=0.128 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release276.py rc=1 dur=0.16 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release277.py rc=1 dur=0.168 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release278.py rc=1 dur=0.163 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release279.py rc=1 dur=0.165 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release28.py rc=1 dur=0.091 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release280.py rc=1 dur=0.202 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release281.py rc=1 dur=0.133 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release282.py rc=1 dur=0.168 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release283.py rc=1 dur=0.104 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release284.py rc=1 dur=0.162 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release285.py rc=1 dur=0.165 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release286.py rc=1 dur=0.127 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release287.py rc=1 dur=0.107 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release288.py rc=1 dur=0.115 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release289.py rc=1 dur=0.115 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release29.py rc=1 dur=0.11 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release290.py rc=1 dur=0.167 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release291.py rc=1 dur=0.114 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release292.py rc=1 dur=0.17 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release293.py rc=1 dur=0.122 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release294.py rc=1 dur=0.15 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release295.py rc=1 dur=0.122 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release30.py rc=1 dur=0.11 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release31.py rc=1 dur=0.123 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release32.py rc=1 dur=0.125 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release33.py rc=1 dur=0.188 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release34.py rc=1 dur=0.134 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release35.py rc=1 dur=0.141 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release36.py rc=1 dur=0.144 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release37.py rc=1 dur=0.198 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release38.py rc=1 dur=0.122 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release39.py rc=1 dur=0.111 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release40.py rc=1 dur=0.139 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release41.py rc=1 dur=0.119 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release42.py rc=1 dur=0.138 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release43.py rc=1 dur=0.141 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release44.py rc=1 dur=0.143 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release45.py rc=1 dur=0.111 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release46.py rc=1 dur=0.124 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release47.py rc=1 dur=0.17 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release48.py rc=1 dur=0.145 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release49.py rc=1 dur=0.181 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release50.py rc=1 dur=0.182 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release51.py rc=1 dur=0.216 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release52.py rc=1 dur=0.133 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release53.py rc=1 dur=0.146 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release54.py rc=1 dur=0.157 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release55.py rc=1 dur=0.149 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release56.py rc=1 dur=0.134 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release57.py rc=1 dur=0.15 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release58.py rc=1 dur=0.145 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release59.py rc=1 dur=0.176 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release6.py rc=1 dur=0.058 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release60.py rc=1 dur=0.237 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release61.py rc=1 dur=0.155 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release62.py rc=1 dur=0.153 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release63.py rc=1 dur=0.154 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release64.py rc=1 dur=0.123 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release65.py rc=1 dur=0.128 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release66.py rc=1 dur=0.141 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release67.py rc=1 dur=0.145 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release68.py rc=1 dur=0.133 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release69.py rc=1 dur=0.114 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release7.py rc=1 dur=0.062 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release70.py rc=1 dur=0.132 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release71.py rc=1 dur=0.161 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release72.py rc=1 dur=0.16 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release73.py rc=1 dur=0.139 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release74.py rc=1 dur=0.185 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release75.py rc=1 dur=0.138 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release76.py rc=1 dur=0.119 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release77.py rc=1 dur=0.179 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release78.py rc=1 dur=0.187 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release79.py rc=1 dur=0.111 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release8.py rc=1 dur=0.11 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release80.py rc=1 dur=0.141 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release81.py rc=1 dur=0.148 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release82.py rc=1 dur=0.105 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release83.py rc=1 dur=0.121 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release84.py rc=1 dur=0.114 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release85.py rc=1 dur=0.137 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release86.py rc=1 dur=0.114 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release87.py rc=1 dur=0.153 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release88.py rc=1 dur=0.113 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release89.py rc=1 dur=0.141 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release9.py rc=1 dur=1.079 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7'] == ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release90.py rc=1 dur=0.172 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release91.py rc=1 dur=0.156 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release92.py rc=1 dur=0.163 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release93.py rc=1 dur=0.145 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release94.py rc=1 dur=0.123 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release95.py rc=1 dur=0.162 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release96.py rc=1 dur=0.121 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release97.py rc=1 dur=0.152 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release98.py rc=1 dur=0.129 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-release99.py rc=1 dur=0.115 :: ok    gate rows sequential ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'G7']
+- FAIL test-relrc1.py rc=1 dur=0.053 :: ok    token 'VERDICT: RELEASE49-CURRENT' present
+- FAIL test-rtcsurya.py rc=1 dur=4.709 :: RTCSURYA task1-files=6 totals=(11, 38, 5) seed-failures=7 seed-discriminators=1
+- FAIL test-runbook.py rc=1 dur=0.098 :: PASS doc token: Download/power buttons verbatim (TEST-GUIDE)
+- FAIL test-runner1.py rc=1 dur=0.836 :: PASS runner tokens present (excluded set, flags, default=60)
+- FAIL test-safety1.py rc=1 dur=0.088 :: PASS SAFETY1-AUDIT.md present
+- FAIL test-scmdiag.py rc=1 dur=0.164 :: PASS  audit tokens present (see misses above)
+- FAIL test-sdslot-acpi.py rc=1 dur=0.112 :: FAIL input /home/signalss/galaxy-a71-win11arm/acpi/merged5/a71-merged5.dsl MISSING
+- FAIL test-sensors-acpi.py rc=1 dur=0.052 :: PASS merged6 exists: acpi/merged6/a71-merged6.dsl
+- FAIL test-shafix103.py rc=1 dur=0.279 :: file /home/signalss/galaxy-a71-win11arm/SHAFIX103-AUDIT.md lines=39
+- FAIL test-shafix108.py rc=1 dur=0.079 :: file /home/signalss/galaxy-a71-win11arm/SHAFIX108-AUDIT.md lines=51
+- FAIL test-shafix84.py rc=1 dur=0.173 :: file /home/signalss/galaxy-a71-win11arm/SHAFIX84-AUDIT.md lines=142
+- FAIL test-shafix87.py rc=1 dur=0.152 :: file /home/signalss/galaxy-a71-win11arm/SHAFIX87-AUDIT.md lines=78
+- FAIL test-shafix88.py rc=1 dur=0.142 :: file /home/signalss/galaxy-a71-win11arm/SHAFIX88-AUDIT.md lines=84
+- FAIL test-shafix89.py rc=1 dur=0.192 :: file /home/signalss/galaxy-a71-win11arm/SHAFIX89-AUDIT.md lines=129
+- FAIL test-shafix91.py rc=1 dur=0.861 :: file /home/signalss/galaxy-a71-win11arm/SHAFIX91-AUDIT.md lines=111
+- FAIL test-shafix92.py rc=1 dur=0.175 :: file /home/signalss/galaxy-a71-win11arm/SHAFIX92-AUDIT.md lines=120
+- FAIL test-shafix93.py rc=1 dur=0.243 :: file /home/signalss/galaxy-a71-win11arm/SHAFIX93-AUDIT.md lines=37
+- FAIL test-shafix97.py rc=1 dur=0.096 :: file /home/signalss/galaxy-a71-win11arm/SHAFIX97-AUDIT.md lines=35
+- FAIL test-shafix98.py rc=1 dur=0.126 :: file /home/signalss/galaxy-a71-win11arm/SHAFIX98-AUDIT.md lines=36
+- FAIL test-shafix99.py rc=1 dur=0.278 :: file /home/signalss/galaxy-a71-win11arm/SHAFIX99-AUDIT.md lines=38
+- FAIL test-specx.py rc=1 dur=0.058 :: PASS present ASSETS2-AUDIT.md
+- FAIL test-status1.py rc=1 dur=0.031 :: SIZE acpi/HANGSYNTH7-AUDIT.md 11769
+- FAIL test-status222.py rc=1 dur=0.042 :: DISK_GATE_LIVE free=45383041024 gate=7441920000 margin=37941121024 verdict=PASS (snapshot-only, not asserted; gate watch)
+- FAIL test-status223.py rc=1 dur=0.043 :: DISK_GATE_LIVE free=45383036928 gate=7441920000 margin=37941116928 verdict=PASS (snapshot-only, not asserted; gate watch)
+- FAIL test-status224.py rc=1 dur=0.046 :: DISK_GATE_LIVE free=45383008256 gate=7441920000 margin=37941088256 verdict=PASS (snapshot-only, not asserted; gate watch)
+- FAIL test-status225.py rc=1 dur=0.094 :: DISK_GATE_LIVE free=45386018816 gate=7441920000 margin=37944098816 verdict=PASS DISK-GATE PASS (snapshot-only, not asserted; gate watch)
+- FAIL test-status226.py rc=1 dur=0.047 :: DISK_GATE_LIVE free=45386948608 gate=7441920000 margin=37945028608 verdict=PASS DISK-GATE PASS (snapshot-only, not asserted; gate watch)
+- FAIL test-status227.py rc=1 dur=0.05 :: DISK_GATE_LIVE free=45386973184 gate=7441920000 margin=37945053184 verdict=PASS DISK-GATE PASS (snapshot-only, not asserted; gate watch)
+- FAIL test-status228.py rc=1 dur=0.052 :: DISK_GATE_LIVE free=45374275584 gate=7441920000 margin=37932355584 verdict=PASS DISK-GATE PASS (snapshot-only, not asserted; gate watch)
+- FAIL test-status229.py rc=1 dur=0.124 :: DISK_GATE_LIVE free=45364559872 gate=7441920000 margin=37922639872 verdict=PASS DISK-GATE PASS (snapshot-only, not asserted; gate watch)
+- FAIL test-status230.py rc=1 dur=0.038 :: DISK_GATE_LIVE free=45362741248 gate=7441920000 margin=37920821248 verdict=PASS DISK-GATE PASS (snapshot-only, not asserted; gate watch)
+- FAIL test-status231.py rc=1 dur=0.051 :: DISK_GATE_LIVE free=45362679808 gate=7441920000 margin=37920759808 verdict=PASS DISK-GATE PASS (snapshot-only, not asserted; gate watch)
+- FAIL test-status232.py rc=1 dur=0.041 :: DISK_GATE_LIVE free=45364158464 gate=7441920000 margin=37922238464 verdict=PASS DISK-GATE PASS (snapshot-only, not asserted; gate watch)
+- FAIL test-status233.py rc=1 dur=0.042 :: DISK_GATE_LIVE free=45364158464 gate=7441920000 margin=37922238464 verdict=PASS DISK-GATE PASS (snapshot-only, not asserted; gate watch)
+- FAIL test-status43.py rc=1 dur=0.074 :: SIZE STATUS42-AUDIT.md 58610
+- FAIL test-taswimint.py rc=1 dur=0.289 :: INFO taswimint work=/home/signalss/galaxy-a71-win11arm/tmp/phase-taswimint/test
+- TIMEOUT test-testguide-push.py rc=None dur=30.104 :: timeout>30s
+- FAIL test-testguide.py rc=1 dur=0.063 :: PASS [guide] referenced path exists: /home/signalss/Downloads/BL_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5.zip
+- FAIL test-tmpimage.py rc=1 dur=0.053 :: PASS TMPIMAGE-AUDIT.md present
+- FAIL test-tmpimage2.py rc=1 dur=0.028 :: FAIL fails=['LIVE:phase-image-present']
+- FAIL test-tmpimage315.py rc=1 dur=0.034 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage316.py rc=1 dur=0.026 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage317.py rc=1 dur=0.026 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage318.py rc=1 dur=0.024 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage319.py rc=1 dur=0.03 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage320.py rc=1 dur=0.03 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage321.py rc=1 dur=0.026 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage322.py rc=1 dur=0.028 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage323.py rc=1 dur=0.026 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage324.py rc=1 dur=0.024 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage325.py rc=1 dur=0.025 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage326.py rc=1 dur=0.025 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage327.py rc=1 dur=0.028 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage328.py rc=1 dur=0.025 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage329.py rc=1 dur=0.025 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage330.py rc=1 dur=0.033 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage331.py rc=1 dur=0.026 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage332.py rc=1 dur=0.025 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage333.py rc=1 dur=0.027 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage334.py rc=1 dur=0.028 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage335.py rc=1 dur=0.028 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage336.py rc=1 dur=0.024 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage337.py rc=1 dur=0.024 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage338.py rc=1 dur=0.026 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage339.py rc=1 dur=0.026 :: FAIL fails=['tmp/phase-drivers2 unexpectedly present (TRIO_ABSENT)']
+- FAIL test-tmpimage4.py rc=1 dur=0.032 :: FAIL fails=['TMPRM2 target present tmp/phase-prodimg2', 'TMPRM2 target present tmp/phase-fd9']
+- FAIL test-tmprm1.py rc=1 dur=0.055 :: PASS TMPRM1-AUDIT.md present
+- FAIL test-tmprm2.py rc=1 dur=0.059 :: PASS TMPRM2-AUDIT.md present
+- FAIL test-tmprm3.py rc=1 dur=0.056 :: PASS TMPRM3-AUDIT.md present
+- FAIL test-touchint.py rc=1 dur=0.42 :: INFO touchint work=/home/signalss/galaxy-a71-win11arm/tmp/phase-touchint/test
+- FAIL test-touchwin.py rc=1 dur=0.062 :: FAIL input perfect3 not found: /home/signalss/galaxy-a71-win11arm/acpi/perfect3/a71-perfect3.dsl
+- FAIL test-uke-port2.py rc=1 dur=21.966 :: INFO NO Windows driver compile attempted/claimed (no MSVC ARM64/WDK on this Linux host)
+- FAIL test-ukeint.py rc=1 dur=0.662 :: INFO ukeint work=/home/signalss/galaxy-a71-win11arm/tmp/phase-ukeint/test
+- FAIL test-verify2.py rc=1 dur=0.379 :: INFO verify2 work=/home/signalss/galaxy-a71-win11arm/tmp/phase-verify2/test
+- FAIL test-verify3.py rc=1 dur=0.526 :: INFO verify3 work=/home/signalss/galaxy-a71-win11arm/tmp/phase-verify3/test
+- FAIL test-verify4.py rc=1 dur=0.154 :: FAIL  stage-drivers-sha-eq-expected  9d873d38645b322852cace8ef5da89005771c56230ccffe4cb45bbe6493e7bc5 expected=7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39
+- FAIL test-wim-stage.py rc=1 dur=1.918 :: INFO  wim-stage harness seed_only=False work=/home/signalss/galaxy-a71-win11arm/tmp/phase-wimstage/test
+- FAIL test-winimg.py rc=1 dur=0.929 :: INFO  winimg harness seed_only=False work=/home/signalss/galaxy-a71-win11arm/tmp/phase-winimg/test
+- TIMEOUT test-winpe-real1.py rc=None dur=30.025 :: SRC size=1677721600 win_off=838878208 win_len=838825984 win_end=1677704192 pe_cap=838825984
+- TIMEOUT test-winpebuild.py rc=None dur=30.023 :: INFO  winpebuild harness seed_only=False img=/home/signalss/galaxy-a71-win11arm/out/a71-winpe.img
+- FAIL test-winpeint.py rc=1 dur=0.75 :: INFO  winpeint harness work=/home/signalss/galaxy-a71-win11arm/tmp/phase-winpeint/test
+- FAIL test-winpesynth.py rc=1 dur=0.073 :: INFO  winpesynth harness work=/home/signalss/galaxy-a71-win11arm/tmp/phase-winpesynth/test
 
 ## Appendix — full report summary
 
-PENDING (summary copied from report JSON; full JSON retained in
-scratch only if <=1MB, else deleted after this summary).
+- Report: `tmp/phase-runner1/full-report.json` 453991B (<=1MB: retained deliverable).
+- JSON keys: complete/timeout_s/only/wall_s/discovered/excluded_hardcoded/skip_excluded/results[2793]/summary.
+- summary={"PASS": 1713, "FAIL": 1063, "TIMEOUT": 17, "SKIP-EXCLUDED": 4, "RUN": 2793, "DISCOVERED": 2797} wall_s=1431.225 timeout_s=30
+- Full per-test lines: `logs/phase-runner1-full.log`.
+

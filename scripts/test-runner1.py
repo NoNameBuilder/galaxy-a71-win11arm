@@ -173,26 +173,36 @@ def main(argv):
 
         SCRATCH.mkdir(parents=True, exist_ok=True)
         unit_report = SCRATCH / "unit-report.json"
+        # Runner contract for --only: exactly 1 dispatched, rc faithfully
+        # propagated (runner rc0 iff test rc0). Target verdict is the
+        # target harness's own snapshot, not the runner's.
         r = run_runner(["--only", "test-safety1", "--timeout", "60",
                         "--report", str(unit_report)], timeout=180)
-        check(r.returncode == 0,
-              f"--only test-safety1 rc0 (got {r.returncode})")
-        check("PASS test-safety1.py" in r.stdout,
-              "--only test-safety1 stdout PASS line")
-        check("SUMMARY PASS=1 FAIL=0 TIMEOUT=0" in r.stdout,
-              "--only test-safety1 summary PASS=1 FAIL=0 TIMEOUT=0")
         try:
             data = json.loads(unit_report.read_text(encoding="utf-8"))
             res = data["results"]
+            summ = data["summary"]
             check(len(res) == 1 and res[0]["name"] == "test-safety1.py"
-                  and res[0]["rc"] == 0 and res[0]["status"] == "PASS"
-                  and isinstance(res[0]["duration_s"], (int, float))
-                  and data["summary"]["PASS"] == 1,
-                  "unit-report.json parses, exactly 1 PASS result")
+                  and summ["RUN"] == 1
+                  and summ["PASS"] + summ["FAIL"] + summ["TIMEOUT"] == 1
+                  and isinstance(res[0]["duration_s"], (int, float)),
+                  "--only test-safety1 runs exactly 1 (report parses)")
+            check(r.returncode == (0 if res[0]["rc"] == 0 else 1),
+                  f"--only test-safety1 rc faithful "
+                  f"(runner {r.returncode} vs test {res[0]['rc']})")
             check(data["summary"]["SKIP-EXCLUDED"] == len(before[1]),
                   "unit-report SKIP-EXCLUDED == present excluded count")
         except Exception as exc:
-            check(False, f"unit-report.json parses ({exc})")
+            check(False, f"--only test-safety1 report ({exc})")
+        # PASS=1 dispatch on a text-token harness (fast, stable target).
+        r = run_runner(["--only", "test-fuzz2", "--timeout", "60"],
+                       timeout=180)
+        check(r.returncode == 0
+              and "PASS test-fuzz2.py" in r.stdout
+              and "SUMMARY PASS=1 FAIL=0 TIMEOUT=0" in r.stdout
+              and "RUN=1" in r.stdout,
+              f"--only test-fuzz2 exactly 1, summary PASS=1 "
+              f"(runner rc={r.returncode})")
 
         r = run_runner(["--only", "nonexistent-runner1-zzz"], timeout=60)
         check(r.returncode == 2 and "Traceback" not in r.stdout + r.stderr

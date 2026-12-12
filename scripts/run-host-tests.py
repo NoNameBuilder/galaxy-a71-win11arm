@@ -10,9 +10,10 @@ Excluded (never run, always listed):
   test-guide35.py, test-outcome4.py, test-specx2.py, test-guide33.py
 
 Report rule: no report file by default (stdout only). --report PATH
-only on explicit request, and only under repo root (resolved); outside
--> clean rc2 before any test runs. Harness reports go in
-tmp/phase-runner1/.
+only on explicit request, and only under repo root (resolved); outside,
+empty, a directory, a .py file, an over-long component, or a parent
+chain blocked by a non-directory -> clean rc2 before any test runs.
+Harness reports go in tmp/phase-runner1/.
 
 Exit: 0 iff FAIL+TIMEOUT==0 else 1. Runner-own errors: clean rc2,
 no traceback.
@@ -40,6 +41,9 @@ def _pos_int(text):
     if value <= 0:
         raise argparse.ArgumentTypeError(
             f"timeout must be positive: {text!r}")
+    if value > 86400:
+        raise argparse.ArgumentTypeError(
+            f"timeout too large (max 86400): {text!r}")
     return value
 
 
@@ -52,12 +56,38 @@ def _head_line(stdout, stderr, fallback):
 
 
 def _validate_report(raw):
-    path = Path(raw)
+    if not raw:
+        raise ValueError(
+            "--report path must not be empty "
+            "(rule: explicit --report only, under repo root)")
+    path = Path(raw).expanduser()
     resolved = path.resolve() if path.is_absolute() else (ROOT / path).resolve()
-    if not resolved.is_relative_to(ROOT.resolve()):
+    root = ROOT.resolve()
+    if not resolved.is_relative_to(root):
         raise ValueError(
             f"--report path outside repo root refused: {raw} "
             f"(rule: explicit --report only, under repo root)")
+    if resolved.is_dir():
+        raise ValueError(
+            f"--report path is a directory refused: {raw} "
+            f"(rule: explicit --report only, under repo root)")
+    if resolved.suffix.lower() == ".py":
+        raise ValueError(
+            f"--report path must not overwrite a .py file refused: {raw} "
+            f"(rule: explicit --report only, under repo root)")
+    rel_parts = resolved.relative_to(root).parts
+    for part in rel_parts:
+        if len(part.encode("utf-8", "surrogateescape")) > 255:
+            raise ValueError(
+                f"--report path component too long refused: {raw} "
+                f"(rule: explicit --report only, under repo root)")
+    cur = root
+    for part in rel_parts[:-1]:
+        cur = cur / part
+        if cur.exists() and not cur.is_dir():
+            raise ValueError(
+                f"--report parent is not a directory refused: {raw} "
+                f"(rule: explicit --report only, under repo root)")
     return resolved
 
 
@@ -79,11 +109,14 @@ def main(argv=None):
                              "must be under repo root)")
     args = parser.parse_args(argv)
 
-    if args.list and args.report:
+    if any(p == "" for p in args.only):
+        parser.error("--only pattern must not be empty")
+
+    if args.list and args.report is not None:
         parser.error("--report cannot be combined with --list")
 
     report_path = None
-    if args.report:
+    if args.report is not None:
         try:
             report_path = _validate_report(args.report)
         except (OSError, RuntimeError, ValueError) as exc:
