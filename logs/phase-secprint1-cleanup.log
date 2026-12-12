@@ -1,0 +1,2 @@
+scratch_existed_before_cleanup=False
+scratch_absent_after_cleanup=True

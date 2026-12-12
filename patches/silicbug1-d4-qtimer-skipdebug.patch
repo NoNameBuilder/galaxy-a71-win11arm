@@ -1,0 +1,28 @@
+# SILICBUG3 / SILICIUMBUG1 D4 -- skipped-overlap DEBUG + QTIMER coarse-entry shrink (exportable patch, NOT-APPLIED)
+# Defect: ValidateMemoryMap skips all sub-PcdSystemMemoryBase pairs (MemoryInitPei.c:64-67), hiding 4 MMIO overlaps; QTIMER 0x17C00000+0x110000 (MemoryMapLib.c:104) overlaps APSS_WDT_TMR1 0x17C10000+0x1000 (:105). PcdSystemMemoryBase=0x80000000 (a71.dsc:68).
+# Severity/reachability per SILICIUMBUG1-AUDIT.md D4: LOW. Device space only, never reaches GCD; no boot-hang path proven. Other 3 overlaps (GPU_CC/GPU_CPR, MDSS/DISP_CC, IMEM Base/Cookie) untouched.
+# Fix: (1) MemoryInitPei.c skip branch prints overlap with the verbatim pre-existing DEBUG statement from the checked branch (MemoryInitPei.c:71, same EFI_D_ERROR/format/args, same EndAddress>NextRegion->Address condition as :70); no IsInvalid/CpuDeadLoop (skip is intentional per :64 comment). Count-only summary rejected: no precedent format in file, per-pair print at :71 is the in-function reporting form. (2) QTIMER length 0x00110000 -> 0x00100000 (= 0x17C10000-0x17C00000 from :104/:105); both entries AddDev/MMIO/UNCACHEABLE/MmIO/NS_DEVICE so mapped union unchanged; two-entry tail would be zero-length (WDT end 0x17C11000 == old QTIMER end).
+# NOT-APPLIED by SILICBUG3 (scratch copies only). FD17 owns applying. Sources: /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c sha256 dced274a5e31484b647e643fa255439a9a6f6eb5fc210671233614ed80ef2edb; /home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c sha256 3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99
+--- a/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c
++++ b/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c
+@@ -63,6 +63,9 @@
+ 
+     // Skip Register Regions
+     if (CurrentRegion->Address < FixedPcdGet64 (PcdSystemMemoryBase)) {
++      if (EndAddress > NextRegion->Address) {
++        DEBUG ((EFI_D_ERROR, "\"%a\" (0x%llx) and \"%a\" (0x%llx) Overlap!\n", CurrentRegion->Name, CurrentRegion->Address, NextRegion->Name, NextRegion->Address));
++      }
+       continue;
+     }
+ 
+--- a/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
++++ b/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+@@ -101,7 +101,7 @@
+   {"APSS_RSC_RSCCR", 0x18200000, 0x00030000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE},
+   {"APSS_GIC500_GICD", 0x17A00000, 0x00010000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE},
+   {"APSS_GIC500_GICR", 0x17A60000, 0x00100000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE},
+-  {"QTIMER", 0x17C00000, 0x00110000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE},
++  {"QTIMER", 0x17C00000, 0x00100000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE},
+   {"APSS_WDT_TMR1", 0x17C10000, 0x00001000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE},
+   {"APSS_ACTPM_WRAP", 0x18300000, 0x000B0000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE},
+   {"MDSS", 0x0AE00000, 0x00134000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE},

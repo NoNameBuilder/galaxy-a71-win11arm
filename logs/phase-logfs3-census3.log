@@ -1,0 +1,501 @@
+== artifacts partitions dir ==
+4194304 /home/signalss/a71/artifacts/android/partitions/full-20261202/xbl.elf
+
+== grep logfs48/50 sdd16 by-name/logfs scoped ==
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:116: `SpecialLogPartition = "LOGFS:"`, is in the stock text but cannot be
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:117: represented in the numeric descriptor. **Pending:** no `logfs` entry
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:122: Two entries deliberately differ from stock: `EnableLogFsSyncInRetail` is `1`
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:123: (stock `0`), intended so the bootloader's log also lands on `logfs`; with
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:124: no `logfs` in the `sda` GPT that destination is **pending** verification
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:285: There is no physical `vendor`, `system`, `logfs`, `logdump`, or `abl`
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:185: stock value. Two keys are allowed to differ: EnableLogFsSyncInRetail
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:186: was 1 where stock says 0 (firmware writing the logfs partition, which
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:221: check(table.get("EnableLogFsSyncInRetail") == stock.get("EnableLogFsSyncInRetail") == 0,
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:222: "EnableLogFsSyncInRetail is stock 0", f"table {table.get('EnableLogFsSyncInRetail')}")
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:1191: """The loader must never write Samsung's logfs partition on the A71.
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:1194: A hardcoded u"logfs" entry there made the loader write its staged log
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:1195: over logfs block 0 on every kernel return, whatever LOG_PARTITION the
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:1196: board was built with (the A71 rule is logfs read-only, pulls via dd).
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:1198: wants logfs writes passes -DLOG_PARTITION='u"logfs"' explicitly.
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:1222: check('u"logfs"' not in code and '"logfs"' not in code.replace('u"logfs"', ""),
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:1223: "no logfs literal in loader code")
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:2535: p = sub.add_parser("logstore", help="check the loader never writes the logfs partition")
+scope /home/signalss/a71/hakios/arch/arm64/boot/dts/a71 hits=18
+/home/signalss/a71/tmp/work/device-pull/last_kmsg-boot4.txt:3089: BDS: LogFs sync skipped, Unsupported
+/home/signalss/a71/tmp/work/device-pull/last_kmsg-boot4.txt:6183: BDS: LogFs sync skipped, Unsupported
+/home/signalss/a71/tmp/work/device-pull/last_kmsg-boot4.txt:9229: BDS: LogFs sync skipped, Unsupported
+/home/signalss/a71/tmp/work/device-pull/last_kmsg-boot4.txt:10652: <6>[    2.739953]  [1: kworker/u16:11:  339]  sdd: sdd1 sdd2 sdd3 sdd4 sdd5 sdd6 sdd7 sdd8 sdd9 sdd10 sdd11 sdd12 sdd13 sdd14 sdd15 sdd16 sdd17 sdd18 sdd19 sdd20 sdd21 sdd22 sdd23 sdd24 sdd25 sdd26 sdd27 sdd28
+/home/signalss/a71/tmp/work/device-pull/last_kmsg-boot4.txt:15991: BDS: LogFs sync skipped, Unsupported
+/home/signalss/a71/tmp/work/device-pull/last_kmsg-boot4.txt:19050: BDS: LogFs sync skipped, Unsupported
+/home/signalss/a71/tmp/work/device-pull/last_kmsg-boot3.txt:872: BDS: LogFs sync skipped, Unsupported
+/home/signalss/a71/tmp/work/device-pull/slack51.txt:305: brw-r-----  1        0 /dev/ufs_logfs
+/home/signalss/a71/tmp/work/device-pull/slack51.txt:306: crw-r-----  1        0 /dev/rufs_logfs
+/home/signalss/a71/tmp/work/device-pull/slack51.txt:1138: brw-r-----  1        0 /dev/ufs_logfs
+/home/signalss/a71/tmp/work/device-pull/slack51.txt:1139: crw-r-----  1        0 /dev/rufs_logfs
+/home/signalss/a71/tmp/work/device-pull/last_kmsg-boot2.txt:3051: BDS: LogFs sync skipped, Unsupported
+/home/signalss/a71/tmp/work/device-pull/last_kmsg.txt:5162: BDS: LogFs sync skipped, Unsupported
+/home/signalss/a71/tmp/work/device-pull/last_kmsg.txt:6162: BDS: LogFs sync skipped, Unsupported
+/home/signalss/a71/tmp/work/device-pull/last_kmsg.txt:7604: <6>[    2.774508]  [5: kworker/u16:13:  341]  sdd: sdd1 sdd2 sdd3 sdd4 sdd5 sdd6 sdd7 sdd8 sdd9 sdd10 sdd11 sdd12 sdd13 sdd14 sdd15 sdd16 sdd17 sdd18 sdd19 sdd20 sdd21 sdd22 sdd23 sdd24 sdd25 sdd26 sdd27 sdd28
+/home/signalss/a71/tmp/work/device-pull/last_kmsg.txt:13810: BDS: LogFs sync skipped, Unsupported
+/home/signalss/a71/tmp/work/device-pull/last_kmsg.txt:15682: BDS: LogFs sync skipped, Unsupported
+/home/signalss/a71/tmp/work/device-pull/last_kmsg.txt:16682: BDS: LogFs sync skipped, Unsupported
+scope /home/signalss/a71/tmp/work/device-pull hits=18
+/home/signalss/galaxy-a71-win11arm/WINPE-AUDIT.md:58: it by modifying simpleinit.static.uefi.cfg in logfs partition” and
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:1: # LOGFS2-AUDIT — close LOGFS1 evidence gaps M1–M6 host-side (lane LOGFS2)
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:5: copy), `nice -n 10`. Scratch only `tmp/phase-logfs2/` (cleaned at end).
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:6: Builds on `LOGFS1-AUDIT.md` M1–M6 (lines 152-157).
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:10: - `VERDICT=LOGFS2-GAPS-NAMED`
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:23: - `LOGFS_A71_HIT=A71-SPECIFIC LOGFS_A71_LOCATION=UNKNOWN-OTHER-LUN`
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:24: - `TREE3 hakios_all=1816 hakios_fstab_named=0 hakios_scope_files=171 hakios_logfs_lines=8 hakios_byname_lines=0`
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:25: - `TREE3 unixnu_all=14187 unixnu_fstab_named=0 unixnu_scope_files=1980 unixnu_logfs_lines=98 unixnu_byname_lines=6`
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:26: - `A71SUBTREE files=54 logfs_lines=20`
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:29: ## 1. Downloads recovery candidates (LOGFS1 §2 files)
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:33: `logs/phase-logfs2-census.log`, `logs/phase-logfs2-census2.log`.
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:50: Exact path (LOGFS1 token): `AP_ZIP_PATH` above, size 5853721210 B.
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:60: `PIT-AUDIT.md:53` "| RECOVERY | — | — | UNKNOWN | absent |" (LOGFS1 M4).
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:68: 100663296 exceeds it by 17583384 B (oversize — do not flash; LOGFS1 spec
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:71: ## 3. logfs A715F location (scoped hakios/UniXNU trees)
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:77: - fstab-named files: 0 in both trees. logfs-named files: 0 in both.
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:79: - UniXNU scope 1980 files: `logfs` 98 lines, by-name 6 lines — **all**
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:81: e.g. `:270` "mount -o ro /dev/block/by-name/logfs /dev/logfs_ro".
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:83: - hakios scope 171 files: `logfs` 8 lines, by-name 0.
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:85: {.md,.py,.c,.h,.toml,.cfg,.txt,.sh} ≤2 MiB): 54 files, 20 logfs lines
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:86: → `LOGFS_A71_HIT=A71-SPECIFIC`. Key quotes:
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:87: - `hardware-baseline.md:116-120` "`SpecialLogPartition = \"LOGFS:\"`, is in
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:88: the stock text… **Pending:** no `logfs` entry exists in the `sda` GPT
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:92: `logfs`, `logdump`, or `abl` entry in this GPT… `abl` partition is on
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:94: - `hardware-baseline.md:122-125` `EnableLogFsSyncInRetail` stock `0`
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:95: (port sets `1`) so bootloader log lands on logfs; "with no `logfs` in
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:98: logfs partition on the A71… (the A71 rule is logfs read-only, pulls via dd)."
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:100: → `LOGFS_A71_LOCATION=UNKNOWN-OTHER-LUN`: evidenced NOT in sda GPT
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:101: idx 1–32; stock XBL names `LOGFS:`; other-LUN resolution unverified.
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:105: | gap | LOGFS2 status | exact missing item |
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:107: | M1 logfs location | OPEN (narrowed) | device node/LUN/by-name path on A715F where `LOGFS:` resolves (or proof it resolves nowhere), + size. Excluded: sda GPT idx 1–32. |
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:112: | M6 logfs inventory/format | OPEN | A715F logfs file list/format; only generic cfg quote + "pulls via dd" rule. |
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:114: `M_CLOSED=1 M_OPEN=5`. Verdict `LOGFS2-GAPS-NAMED`.
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:116: ## 5. Protocol deltas vs LOGFS1 §3 (only these)
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:118: 1. Step 4 discovery: expect **no** logfs in sda GPT; record the full
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:120: probed exact logfs name if present. (Commands otherwise unchanged.)
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:121: 2. Read-only pull corroborated by hakios A71 rule "logfs read-only,
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:122: pulls via dd" — LOGFS1 read-only `cat` pull stands; never write.
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:130: - `scripts/test-logfs2.py` (stdlib, `nice -n 10`, ≤45 s): live re-hash
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:134: (PIT/STOCKBOOT/baseline/verify.py/odin/LOGFS1 M-list).
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:136: `tmp/phase-logfs2/` copy → FAIL rc1, production audit untouched,
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:138: - Logs: `logs/phase-logfs2-census.log`, `logs/phase-logfs2-census2.log`,
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:139: `logs/phase-logfs2-harness.log`, `logs/phase-logfs2-seed.log`,
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:140: `logs/phase-logfs2-postclean.log`, `logs/phase-logfs2-cleanup.log`.
+/home/signalss/galaxy-a71-win11arm/LOGFS2-AUDIT.md:141: - Scratch `tmp/phase-logfs2/` (incl. extracted `recovery.img.lz4` copy)
+/home/signalss/galaxy-a71-win11arm/LOGFS1-AUDIT.md:1: # LOGFS1-AUDIT — on-device log pull path via TWRP recovery + adb (lane LOGFS1)
+/home/signalss/galaxy-a71-win11arm/LOGFS1-AUDIT.md:5: Boot-log priority. Scratch only `tmp/phase-logfs1/` (cleaned at end).
+/home/signalss/galaxy-a71-win11arm/LOGFS1-AUDIT.md:9: - `VERDICT=LOGFS-EVIDENCE-GAP`
+/home/signalss/galaxy-a71-win11arm/LOGFS1-AUDIT.md:10: - `LOGFS_A71_LOCATION=UNKNOWN`
+/home/signalss/galaxy-a71-win11arm/LOGFS1-AUDIT.md:14: - `PROJ_MD_TOKEN_LINES logfs=1 twrp=2 recovery=573 userdata=211` (root `*.md`, excl. this file)
+/home/signalss/galaxy-a71-win11arm/LOGFS1-AUDIT.md:15: - `PROJ_MD_FILES_WITH logfs=1 twrp=2 recovery=223 userdata=51`
+/home/signalss/galaxy-a71-win11arm/LOGFS1-AUDIT.md:16: - `UNIXNU_SCOPED_FILES=1386 UNIXNU_LINES logfs=76 twrp=364 recovery=3255 userdata=2527`
+/home/signalss/galaxy-a71-win11arm/LOGFS1-AUDIT.md:17: - `HAKIOS_SCOPED_FILES=33 HAKIOS_LINES logfs=0 twrp=0 recovery=5 userdata=2`
+/home/signalss/galaxy-a71-win11arm/LOGFS1-AUDIT.md:24: ## 1. logfs evidence
+/home/signalss/galaxy-a71-win11arm/LOGFS1-AUDIT.md:31: `Documentation/` `*.md` (33 files). Logs: `logs/phase-logfs1-census.log`.
+/home/signalss/galaxy-a71-win11arm/LOGFS1-AUDIT.md:33: Counts as tokens above. Project quoted lines (all logfs/twrp hits, ≤15):
+/home/signalss/galaxy-a71-win11arm/LOGFS1-AUDIT.md:35: 1. `WINPE-AUDIT.md:57-58` "edk2-msm uses SimpleInit as boot manager. You can configure / it by modifying simpleinit.static.uefi.cfg in logfs partition"
+/home/signalss/galaxy-a71-win11arm/LOGFS1-AUDIT.md:39: UniXNU quoted lines show a LOGFS *partition* — on houji (Xiaomi), NOT A71:
+/home/signalss/galaxy-a71-win11arm/LOGFS1-AUDIT.md:41: 4. `/home/signalss/a71/UniXNU/docs/devices/houji-hannana-26.md:571` "logfs 出厂即 FAT12...原厂 sda13/8MiB vfat...SpecialLogPartition=LOGFS" (houji factory logfs = sda13, 8 MiB FAT12)
+/home/signalss/galaxy-a71-win11arm/LOGFS1-AUDIT.md:42: 5. `houji-hannana-26.md:588` "本机 recovery=原厂 Xiaomi HyperOS Recovery(非 OrangeFox),logfs 读回端(OrangeFox root adb)前提不成立" (houji recovery ≠ TWRP)
+scope /home/signalss/galaxy-a71-win11arm hits=86
+
+== device-pull logfs bin stat ==
+logfs48.bin 8388608 7c2e20aa4de58837
+logfs50.bin 8388608 7c2e20aa4de58837
+logfs48.txt 163708 02594231953bd2b5
+ txt lines 3978 first5 ['+--------------------------------------------------+', '|  HakiOS                                          |', '+--------------------------------------------------+', '  Open XNU boot environment  /  POCO X5 Pro', 'XNULOADER v3  |  UEFI recovery'] last3 ['FX|=', 'KA7A', '** Stackshot Succeeded ** Bytes Traced 5619 (Uncompressed 17152) **']
+logfs50.txt 163708 02594231953bd2b5
+ txt lines 3978 first5 ['+--------------------------------------------------+', '|  HakiOS                                          |', '+--------------------------------------------------+', '  Open XNU boot environment  /  POCO X5 Pro', 'XNULOADER v3  |  UEFI recovery'] last3 ['FX|=', 'KA7A', '** Stackshot Succeeded ** Bytes Traced 5619 (Uncompressed 17152) **']
+
+== GPT parse correct ==
+/home/signalss/a71/artifacts/android/gpt-head.bin 163840 hdr_offs [4096]
+ hdr@4096 cur=1 backup=31218687 fist=6 last=31218654 entLBA=2 num=36 esz=128
+  abs_ent start=8192 n=32 log=[] r32=[(32, 'userdata', 2475264, 31218654, 117732929536)] r1=(1, 'modemst1', 264, 775, 2097152)
+  after_hdr start=8192 n=32 log=[] r32=[(32, 'userdata', 2475264, 31218654, 117732929536)] r1=(1, 'modemst1', 264, 775, 2097152)
+/home/signalss/a71/artifacts/android/gpt-tail.bin 12288 hdr_offs [8192]
+ hdr@8192 cur=31218687 backup=1 fist=6 last=31218654 entLBA=31218655 num=36 esz=128
+/home/signalss/a71/tmp/work/device-pull/gpt-sda-tail-before-rename.bin 163922 hdr_offs [159744]
+ hdr@159744 cur=31218687 backup=1 fist=6 last=31218654 entLBA=31218655 num=36 esz=128
+/home/signalss/a71/tmp/work/device-pull/gpt-after-rename.bin 41039 hdr_offs [0]
+ hdr@0 cur=1 backup=31218687 fist=6 last=31218654 entLBA=2 num=36 esz=128
+  after_hdr start=4096 n=32 log=[] r32=[(32, 'darwin', 2475264, 31218654, 117732929536)] r1=(1, 'modemst1', 264, 775, 2097152)
+
+== ramdisk cpio ==
+ks=15187860 rs=15535626 page=4096 ram_off_calc=15192064 magic@calc=b'\x1f\x8b\x08\x00'
+gzip@15192064 out=35787264 eof=True unused=4096 head=b'070701000493e00000a1a400000000000000000000000100000000000000'
+cpio files 650
+CPIO system/bin/ueventd size=4
+CPIO system/etc/cgroups.json size=111
+CPIO system/etc/init size=0
+CPIO system/etc/init/android.hardware.health-service.samsung-recovery.rc size=243
+CPIO system/etc/init/hw size=0
+CPIO system/etc/init/hw/init.rc size=7316
+CPIO system/etc/init/servicemanager.recovery.rc size=187
+CPIO system/etc/ld.config.txt size=356
+CPIO system/etc/mke2fs.conf.recovery size=1157
+CPIO system/etc/mkshrc size=417
+CPIO system/etc/nano size=0
+CPIO system/etc/nano/Makefile.am size=873
+CPIO system/etc/nano/ada.nanorc size=1263
+CPIO system/etc/nano/asm.nanorc size=801
+CPIO system/etc/nano/autoconf.nanorc size=649
+CPIO system/etc/nano/awk.nanorc size=1487
+CPIO system/etc/nano/c.nanorc size=1971
+CPIO system/etc/nano/changelog.nanorc size=857
+CPIO system/etc/nano/cmake.nanorc size=859
+CPIO system/etc/nano/css.nanorc size=518
+CPIO system/etc/nano/default.nanorc size=839
+CPIO system/etc/nano/elisp.nanorc size=1142
+CPIO system/etc/nano/email.nanorc size=340
+CPIO system/etc/nano/fortran.nanorc size=1996
+CPIO system/etc/nano/go.nanorc size=1446
+CPIO system/etc/nano/groff.nanorc size=790
+CPIO system/etc/nano/guile.nanorc size=596
+CPIO system/etc/nano/haskell.nanorc size=1009
+CPIO system/etc/nano/html.nanorc size=1286
+CPIO system/etc/nano/java.nanorc size=654
+CPIO system/etc/nano/javascript.nanorc size=850
+CPIO system/etc/nano/json.nanorc size=805
+CPIO system/etc/nano/lua.nanorc size=2461
+CPIO system/etc/nano/makefile.nanorc size=552
+CPIO system/etc/nano/man.nanorc size=912
+CPIO system/etc/nano/markdown.nanorc size=947
+CPIO system/etc/nano/nanohelp.nanorc size=591
+CPIO system/etc/nano/nanorc size=7397
+CPIO system/etc/nano/nanorc.nanorc size=4388
+CPIO system/etc/nano/nftables.nanorc size=907
+CPIO system/etc/nano/objc.nanorc size=1540
+CPIO system/etc/nano/ocaml.nanorc size=849
+CPIO system/etc/nano/patch.nanorc size=677
+CPIO system/etc/nano/perl.nanorc size=2143
+CPIO system/etc/nano/php.nanorc size=1160
+CPIO system/etc/nano/po.nanorc size=1370
+CPIO system/etc/nano/povray.nanorc size=675
+CPIO system/etc/nano/python.nanorc size=1462
+CPIO system/etc/nano/ruby.nanorc size=1388
+CPIO system/etc/nano/rust.nanorc size=1078
+CPIO system/etc/nano/sh.nanorc size=1611
+CPIO system/etc/nano/spec.nanorc size=2194
+CPIO system/etc/nano/sql.nanorc size=2444
+CPIO system/etc/nano/tcl.nanorc size=2206
+CPIO system/etc/nano/tex.nanorc size=202
+CPIO system/etc/nano/texinfo.nanorc size=864
+CPIO system/etc/nano/xml.nanorc size=721
+CPIO system/etc/nano/yaml.nanorc size=1368
+CPIO system/etc/recovery.fstab size=3745
+CPIO system/etc/security size=0
+CPIO system/etc/security/otacerts.zip size=1179
+CPIO system/etc/terminfo size=0
+CPIO system/etc/terminfo/x size=0
+CPIO system/etc/terminfo/x/xterm size=3977
+CPIO system/etc/terminfo/x/xterm+256color size=1098
+CPIO system/etc/terminfo/x/xterm+256color2 size=1090
+CPIO system/etc/terminfo/x/xterm+256setaf size=972
+CPIO system/etc/terminfo/x/xterm+88color size=1066
+CPIO system/etc/terminfo/x/xterm+88color2 size=1058
+CPIO system/etc/terminfo/x/xterm+acs size=445
+CPIO system/etc/terminfo/x/xterm+alt+title size=182
+CPIO system/etc/terminfo/x/xterm+alt1049 size=144
+CPIO system/etc/terminfo/x/xterm+alt47 size=152
+CPIO system/etc/terminfo/x/xterm+app size=422
+CPIO system/etc/terminfo/x/xterm+app+pc size=398
+CPIO system/etc/terminfo/x/xterm+decedit size=484
+CPIO system/etc/terminfo/x/xterm+direct size=1063
+CPIO system/etc/terminfo/x/xterm+direct16 size=1131
+CPIO system/etc/terminfo/x/xterm+direct2 size=1065
+CPIO system/etc/terminfo/x/xterm+direct256 size=1185
+CPIO system/etc/terminfo/x/xterm+edit size=418
+CPIO system/etc/terminfo/x/xterm+focus size=132
+CPIO system/etc/terminfo/x/xterm+indirect size=1064
+CPIO system/etc/terminfo/x/xterm+kbs size=164
+CPIO system/etc/terminfo/x/xterm+keypad size=612
+CPIO system/etc/terminfo/x/xterm+meta size=276
+CPIO system/etc/terminfo/x/xterm+noalt size=130
+CPIO system/etc/terminfo/x/xterm+noapp size=420
+CPIO system/etc/terminfo/x/xterm+nofkeys size=2420
+CPIO system/etc/terminfo/x/xterm+nopcfkeys size=808
+CPIO system/etc/terminfo/x/xterm+osc104 size=660
+CPIO system/etc/terminfo/x/xterm+pc+edit size=404
+CPIO system/etc/terminfo/x/xterm+pcc0 size=824
+CPIO system/etc/terminfo/x/xterm+pcc1 size=824
+CPIO system/etc/terminfo/x/xterm+pcc2 size=876
+CPIO system/etc/terminfo/x/xterm+pcc3 size=902
+CPIO system/etc/terminfo/x/xterm+pce2 size=1066
+CPIO system/etc/terminfo/x/xterm+pcf0 size=1011
+CPIO system/etc/terminfo/x/xterm+pcf2 size=1049
+CPIO system/etc/terminfo/x/xterm+pcfkeys size=2036
+CPIO system/etc/terminfo/x/xterm+r6f2 size=1094
+CPIO system/etc/terminfo/x/xterm+sl size=374
+CPIO system/etc/terminfo/x/xterm+sl-alt size=376
+CPIO system/etc/terminfo/x/xterm+sl-twm size=402
+CPIO system/etc/terminfo/x/xterm+sm+1002 size=930
+CPIO system/etc/terminfo/x/xterm+sm+1003 size=928
+CPIO system/etc/terminfo/x/xterm+sm+1005 size=883
+CPIO system/etc/terminfo/x/xterm+sm+1006 size=869
+CPIO system/etc/terminfo/x/xterm+titlestack size=150
+CPIO system/etc/terminfo/x/xterm+tmux size=176
+CPIO system/etc/terminfo/x/xterm+tmux2 size=162
+CPIO system/etc/terminfo/x/xterm+vt+edit size=464
+CPIO system/etc/terminfo/x/xterm+x10mouse size=853
+CPIO system/etc/terminfo/x/xterm+x11hilite size=903
+CPIO system/etc/terminfo/x/xterm+x11mouse size=871
+CPIO system/etc/terminfo/x/xterm-1002 size=3980
+CPIO system/etc/terminfo/x/xterm-1003 size=3978
+CPIO system/etc/terminfo/x/xterm-1005 size=3971
+CPIO system/etc/terminfo/x/xterm-1006 size=3957
+CPIO system/etc/terminfo/x/xterm-16color size=4217
+CPIO system/etc/terminfo/x/xterm-24 size=1533
+CPIO system/etc/terminfo/x/xterm-256color size=4071
+CPIO system/etc/terminfo/x/xterm-88color size=4039
+CPIO system/etc/terminfo/x/xterm-8bit size=1913
+CPIO system/etc/terminfo/x/xterm-basic size=1828
+CPIO system/etc/terminfo/x/xterm-bold size=1592
+CPIO system/etc/terminfo/x/xterm-color size=1551
+CPIO system/etc/terminfo/x/xterm-direct size=4028
+CPIO system/etc/terminfo/x/xterm-direct16 size=4104
+CPIO system/etc/terminfo/x/xterm-direct2 size=4018
+CPIO system/etc/terminfo/x/xterm-direct256 size=4158
+CPIO system/etc/terminfo/x/xterm-hp size=2652
+CPIO system/etc/terminfo/x/xterm-mono size=1489
+CPIO system/etc/terminfo/x/xterm-new size=3971
+CPIO system/etc/terminfo/x/xterm-nic size=3987
+CPIO system/etc/terminfo/x/xterm-noapp size=3933
+CPIO system/etc/terminfo/x/xterm-old size=1493
+CPIO system/etc/terminfo/x/xterm-p370 size=3957
+CPIO system/etc/terminfo/x/xterm-p371 size=3991
+CPIO system/etc/terminfo/x/xterm-pcolor size=1658
+CPIO system/etc/terminfo/x/xterm-r5 size=1301
+CPIO system/etc/terminfo/x/xterm-r6 size=1491
+CPIO system/etc/terminfo/x/xterm-sco size=2620
+CPIO system/etc/terminfo/x/xterm-sun size=2784
+CPIO system/etc/terminfo/x/xterm-utf8 size=3994
+CPIO system/etc/terminfo/x/xterm-vt220 size=2476
+CPIO system/etc/terminfo/x/xterm-vt52 size=537
+CPIO system/etc/terminfo/x/xterm-x10mouse size=3953
+CPIO system/etc/terminfo/x/xterm-x11hilite size=3981
+CPIO system/etc/terminfo/x/xterm-x11mouse size=3965
+CPIO system/etc/terminfo/x/xterm-xf86-v32 size=2006
+CPIO system/etc/terminfo/x/xterm-xf86-v33 size=1996
+CPIO system/etc/terminfo/x/xterm-xf86-v333 size=2006
+CPIO system/etc/terminfo/x/xterm-xf86-v40 size=2212
+CPIO system/etc/terminfo/x/xterm-xf86-v43 size=2226
+CPIO system/etc/terminfo/x/xterm-xf86-v44 size=2260
+CPIO system/etc/terminfo/x/xterm-xfree86 size=2240
+CPIO system/etc/terminfo/x/xterm-xi size=1986
+CPIO system/etc/terminfo/x/xterm.js size=3499
+CPIO system/etc/terminfo/x/xterm1 size=3961
+CPIO system/etc/terminfo/x/xtermc size=1644
+CPIO system/etc/terminfo/x/xtermm size=1477
+CPIO system/etc/terminfo/x/xterms size=1533
+CPIO system/etc/terminfo/x/xterms-sun size=2800
+CPIO system/etc/ueventd.rc size=3557
+CPIO system/etc/vintf size=0
+CPIO system/etc/vintf/manifest size=0
+CPIO system/etc/vintf/manifest/android.hardware.health-service.samsung.xml size=302
+---FSTAB system/etc/recovery.fstab---
+#
+# Copyright (C) 2024 The LineageOS Project
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Android fstab file.
+# The filesystem that contains the filesystem checker binary (typically /system) cannot
+# specify MF_CHECK, and must come before any filesystems that do specify MF_CHECK
+
+#<src>                                                 <mnt_point>               <type>  <mnt_flags and options>                            <fs_mgr_flags>
+/dev/block/bootdevice/by-name/boot                      /boot                  emmc    defaults                                             recoveryonly
+/dev/block/bootdevice/by-name/recovery                  /recovery              emmc    defaults                                             recoveryonly
+system	/system	ext4	ro	wait,avb=vbmeta,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey,formattable
+system	/system	f2fs	ro	wait,avb=vbmeta,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey,formattable
+system_ext						/system_ext		ext4	ro,barrier=1		wait,logical,first_stage_mount
+product	/product	ext4	ro	wait,logical,first_stage_mount
+vendor	/vendor	ext4	ro	wait,logical,first_stage_mount
+odm	/odm	ext4	ro	wait,logical,first_stage_mount
+/dev/block/platform/soc/1d84000.ufshc/by-name/vbmeta    /vbmeta                emmc    defaults                                             first_stage_mount
+/dev/block/platform/soc/1d84000.ufshc/by-name/metadata	/metadata	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic,sync	wait,first_stage_mount,formattable,check
+/dev/block/bootdevice/by-name/userdata	/data	f2fs	noatime,nosuid,nodev,discard,usrquota,grpquota,fsync_mode=nobarrier,reserve_root=32768,resgid=5678,inlinecrypt	latemount,wait,check,formattable,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,quota,reservedsize=128M,checkpoint=fs,fsverity
+/dev/block/bootdevice/by-name/persist	/mnt/vendor/persist	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic	wait,check
+/dev/block/bootdevice/by-name/misc	/misc	emmc	defaults	defaults,first_stage_mount
+/dev/block/bootdevice/by-name/cache	/cache	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic	wait,check
+/dev/block/bootdevice/by-name/apnhlos                   /vendor/firmware_mnt   vfat    ro,context=u:object_r:firmware_file:s0,shortname=lower,uid=0,gid=1000,dmask=227,fmask=337 wait
+/dev/block/bootdevice/by-name/modem                     /vendor/firmware-modem vfat    ro,context=u:object_r:firmware_file:s0,shortname=lower,uid=0,gid=1000,dmask=227,fmask=337 wait
+/dev/block/bootdevice/by-name/efs	/mnt/vendor/efs	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic	wait,check
+/dev/block/bootdevice/by-name/sec_efs	/efs	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic	wait,check
+
+TOKEN logfs files=[]
+by-name plat_file_contexts:63: /dev/block/by-name/zoned_device	u:object_r:zoned_block_device:s0
+by-name plat_file_contexts:162: /dev/sys/block/by-name/rootdisk(/.*)?	u:object_r:rootdisk_sysdev:s0
+by-name plat_file_contexts:163: /dev/sys/block/by-name/userdata(/.*)?	u:object_r:userdata_sysdev:s0
+by-name plat_file_contexts:164: /dev/sys/fs/by-name/userdata(/.*)?	u:object_r:userdata_sysdev:s0
+by-name system/bin/fastbootd:253:  /fstab. slotselect avb okay SetupDmLinearOverUblk: Snapshot device (via ublk+dm-linear) for  Should not create a snapshot device for  Could not map image device:  Check failed: update_status.merge_phase() == MergePhase::FIRST_PHASE Failed to switch snapshot to a second-phase mer
+by-name system/bin/fastbootd:256:  system/core/fs_mgr/libfstab/fstab.cpp recoveryonly latemount voldmanaged= fstab/compatible string_view::substr system/core/fs_mgr/libsnapshot/snapshot.cpp Cancelling update from state:   at  MapUserspaceCowDmUser: AttachDmUser success for  Snapshot:  block_merge_switchover  has 
+by-name system/bin/fastbootd:257:  Erasing succeeded Unable to do OEM command  _ sys.powerctl reboot-fastboot sys.usb.ffs.io_uring_enabled /dev/block/by-name 1 popen /system/bin/dmesg hardware/interfaces/health/utils/libhealthshim/shim.cpp (): failed to read fstab from dt /system/bin/recovery Warning: length= fla
+by-name system/bin/fastbootd:270:  , data_length: Not creating new threads for compression. Failed to seek to footer position. pwritev failed for CowOperationV2. Expected:  AddXorBlocks: offset  , compression bound:  , found  writing sequence buffer failed incorrect header check invalid code -- missing end-of-blo
+by-name system/bin/fastbootd:1034:                                             }  w           p           n           k           k         q  j   g       m   F     "  r          z   9               S               a                            /mnt/scratch_ota_metadata_super /dev/b
+by-name system/bin/init:340:  Keyword needed, but not provided invalid precision width/precision is not integer getpwnam failed  stopped by signal  waitpid for  hostname ioctl(..., SIOCGIFFLAGS, ...) failed interface  invalid log level  /apex/apex-info-list.xml swapoff() failed persist.device_config.memory_s
+by-name system/bin/init:344: ---  /data/misc/update_engine_log/rollback_logs.txt unknown process epoll_create1 failed epoll_wait failed system/core/init/keychords.cpp Could not add watch for  last valid run-time capability is larger than CAP_LAST_CAP ' redefined in  namespace must be 'pid' or 'mnt' memcg.lim
+by-name system/bin/init:348:  UmountScratch failed #trans= ERROR condition untrue on return from LockSlow wake_list != kPerThreadSynchNull block not big enough for even one level next->header.magic == Magic(kMagicUnallocated, &next->header) !is_closed_ implicit-conversion {} requires at least {} argument{} '
+by-name system/bin/init:350:  selinux_setup Could not switch to "default" mount namespace:  system/core/init/util.cpp --recursive /system/bin/recovery alternate form a floating-point mark_post_data mkdir enablefilecrypto Could not start service:  .verified.hash_alg /proc/cmdline 1 servicemanager , defaulting
+by-name system/bin/init:353:  Userspace snapshots disabled for testing ReaderLock blocking  external/abseil-cpp/absl/base/internal/spinlock.h unordered freelist backup_bytes_ == 0 external/protobuf/src/google/protobuf/message_lite.cc external/protobuf/src/google/protobuf/wire_format_lite.cc String field k is
+by-name system/bin/init:358:  ota FATAL Enqueue to empty list failed pthread_getschedparam failed: %d Could not dup child_fd poll() of subcontext socket failed, continuing ro. no unknown format specifier SubcontextReply.Failure Require None  <mode> <uid> <gid> encryption=Require -- The format specifier shoul
+by-name system/bin/init:364:  Could not create logical partition:  Scratch device:  UNKNOWN - Duplicate log sinks are not supported  %p failed to open /proc/%d/status in GetProcessInfoFromProcPidFd basic_string Forked subcontext for ' Unable to serialize message zeros should not appear here Unable to read fi
+by-name system/bin/init:1472:                                             }  w           p           n           k           k         q  j   g       m   F     "  r          z   9               S               a                            /mnt/scratch_ota_metadata_super /dev/b
+by-name system/bin/recovery:1155:  Empty wipe ab partition list  -  ... charge_status  NOT_CHARGING Error in reading klog last_ format_volume: failed to open  -O ext4_create_fs_aux_info Found filesystem with parameters:  fields, got  , (): failed to access() DSU booted indicator lowerdir= /by-name ro.boot. minTar
+by-name system/bin/recovery:1174:  selinux_android_restorecon_common system/core/fs_mgr/libsnapshot/snapshot.cpp Cancelling update from state:   at  MapUserspaceCowDmUser: AttachDmUser success for  Snapshot:  block_merge_switchover  has unexpected state:  Could not read snapshot device table:  Failed to wait for 
+by-name system/bin/recovery:1179:  ntfs p gfs squashfs sqsh btrfs .ko security _ /sideload/exit Failed to read message from minadbd Error exit from the fuse process:  Package is for source build   but package has timestamp  Error in  build.tools.releasetools.OtaMetadata.property_files Failed to fsync  Error ge
+by-name system/bin/recovery:1235:   new spl:  ro.build.expect.baseband  with size  512 /dev/block/by-name/ critical error: %s: failed to read superblock: %s
+by-name system/bin/recovery:5126: 7)@I+1GMO                                                                                  no error \ at end of pattern \c at end of pattern unrecognized character follows \ numbers out of order in {} quantifier number too big in {} quantifier mis
+by-name system/etc/recovery.fstab:12: /dev/block/bootdevice/by-name/boot                      /boot                  emmc    defaults                                             recoveryonly
+by-name system/etc/recovery.fstab:13: /dev/block/bootdevice/by-name/recovery                  /recovery              emmc    defaults                                             recoveryonly
+by-name system/etc/recovery.fstab:20: /dev/block/platform/soc/1d84000.ufshc/by-name/vbmeta    /vbmeta                emmc    defaults                                             first_stage_mount
+by-name system/etc/recovery.fstab:21: /dev/block/platform/soc/1d84000.ufshc/by-name/metadata	/metadata	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic,sync	wait,first_stage_mount,formattable,check
+by-name system/etc/recovery.fstab:22: /dev/block/bootdevice/by-name/userdata	/data	f2fs	noatime,nosuid,nodev,discard,usrquota,grpquota,fsync_mode=nobarrier,reserve_root=32768,resgid=5678,inlinecrypt	latemount,wait,check,formattable,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,quota,reservedsize=128
+by-name system/etc/recovery.fstab:23: /dev/block/bootdevice/by-name/persist	/mnt/vendor/persist	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic	wait,check
+by-name system/etc/recovery.fstab:24: /dev/block/bootdevice/by-name/misc	/misc	emmc	defaults	defaults,first_stage_mount
+by-name system/etc/recovery.fstab:25: /dev/block/bootdevice/by-name/cache	/cache	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic	wait,check
+by-name system/etc/recovery.fstab:26: /dev/block/bootdevice/by-name/apnhlos                   /vendor/firmware_mnt   vfat    ro,context=u:object_r:firmware_file:s0,shortname=lower,uid=0,gid=1000,dmask=227,fmask=337 wait
+by-name system/etc/recovery.fstab:27: /dev/block/bootdevice/by-name/modem                     /vendor/firmware-modem vfat    ro,context=u:object_r:firmware_file:s0,shortname=lower,uid=0,gid=1000,dmask=227,fmask=337 wait
+by-name system/etc/recovery.fstab:28: /dev/block/bootdevice/by-name/efs	/mnt/vendor/efs	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic	wait,check
+by-name system/etc/recovery.fstab:29: /dev/block/bootdevice/by-name/sec_efs	/efs	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic	wait,check
+by-name system/etc/recovery.fstab:30: /dev/block/bootdevice/by-name/dsp                       /vendor/dsp            ext4    ro,nosuid,nodev,barrier=1                            wait
+by-name system/lib64/libbootloader_message.so:84:  /fstab. slotselect avb okay mul-overflow  fields, got  , (): failed to access() DSU booted indicator lowerdir= /by-name ro.boot. hardware.platform boot_devices nosuid Warning: zramsize= flag malformed:  reservedsize= Warning: device does not exist :  failed to open %s: %s  	 ove
+by-name system/lib64/libbootloader_message.so:86:  (): failed to read fstab from dt /system/bin/recovery Warning: length= flag malformed:  /dev/block/by-name /proc/cmdline failed to find /misc partition out_of_range was thrown in -fno-exceptions mode with message "%s" Error updating for slotselect (): failed to load fstab from k
+by-name system/lib64/libfs_mgr.so:253:  597 649 mul-overflow /sys/class/block/%s/mq/0/nr_tags Skipping '  is wiped and  lowerdir= %u:%u  was not cleanly shutdown;  , -Qusrquota,grpquota,prjquota Disabling quotas on  ro.preventative_fsck Unable to parse encryption options on  -O ext4 metadata_csum on  Failed to run /sy
+by-name system/lib64/libfs_mgr.so:275:  Didn't generate uevent for [  to be deleted No slaves in  Could not set loop direct IO %08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x ReadFstabFromFile bind first_stage_mount forcefdeorfbe= fileencryption logicalblk= /dev/block/bootdevice/by-name vbmeta.size No vbmeta images i
+by-name system/lib64/libfs_mgr.so:290:  inotify_init1 failed encryptFstab %llu Current ext4 casefolding not supported by kernel ,usrquota,grpquota,prjquota check_fs swapon_all must be called after mmd.enabled_aconfig system property is initialized /system/bin/recovery File system type ' extra_attr Could not read parti
+by-name system/lib64/libfs_mgr.so:329:  basic_string Encryption failed  in fstab mkswap failed for  veritymode getfilecon  open failed:   instead of  ) failed encrypt (): mount(  (executable not in system image)  took  512 e2fsdroid returned  Created logical partition  /dev/block/by-name/ exfat unknown fs_type "  >/de
+by-name system/lib64/libfs_mgr.so:362:  1377 unlocked androidboot.veritymode.managed  /mnt/scratch scratch_gsi overlay /dev/block/by-name/ /system/bin/make_f2fs /system/bin/mke2fs work upper /metadata/gsi/remount/lp_metadata /mnt/scratch /dev/remount lowerdir= overlay  	 upperdir= workdir= 
+by-name system/lib64/libfs_mgr.so:363: ro.vndk.version        /vendor/               lowerdir=              /dev/block/by-name/userdata /avb _gsi userdata_gsi /proc/mounts /metadata/gsi/dsu/booted /metadata/gsi/dsu/lp_names /system/system_ext/etc/init/config/skip_mount.cfg /metadata/vold/metadata_encryption/dsu/ /me
+by-name system/lib64/liblp.so:92:  All partitions must have the same logical block size. No super partition was specified. Not enough free space to expand partition:  Overlapping extents detected; cannot layout temporary super image Failed to fsync  Device size must be a multiple of the block size,   is not align
+by-name system/lib64/libvolume_manager.so:134:  /dev/block/volmgr/%s /storage/emulated /proc/%d/fd  ro.kernel.qemu bootable/recovery/volume_manager/VolumeManager.cpp bootable/recovery/volume_manager/fs/Exfat.cpp shared encryptable= ' CDROM jfs BD swap _BHRfS_M Check failed: mCreated Found a CDROM:  /sys/module/mmc_block/param
+by-name system/lib64/libvolume_manager.so:136:  ntfs (): failed to read fstab from dt /system/bin/recovery Warning: length= flag malformed:  /dev/block/by-name /proc/cmdline p gfs squashfs sqsh btrfs .ko Skip first change ??? out_of_range was thrown in -fno-exceptions mode with message "%s" Failed to exec  silence change r
+by-name vendor_file_contexts:672: /dev/block/platform/.+/by-name/(cache|CACHE)?		     u:object_r:cache_block_device:s0
+by-name vendor_file_contexts:769: /dev/block/platform/soc/7c4000.sdhci/by-name/fsc                                u:object_r:vendor_modem_efs_partition_device:s0
+by-name vendor_file_contexts:770: /dev/block/platform/soc/7c4000.sdhci/by-name/fsg                                u:object_r:vendor_modem_efs_partition_device:s0
+by-name vendor_file_contexts:771: /dev/block/platform/soc/7c4000.sdhci/by-name/ssd                                u:object_r:vendor_ssd_block_device:s0
+by-name vendor_file_contexts:772: /dev/block/platform/soc/7c4000.sdhci/by-name/rpm                                u:object_r:vendor_rpmb_device:s0
+by-name vendor_file_contexts:773: /dev/block/platform/soc/7c4000.sdhci/by-name/frp                                u:object_r:frp_block_device:s0
+by-name vendor_file_contexts:774: /dev/block/platform/soc/7c4000.sdhci/by-name/dip                                u:object_r:vendor_dip_device:s0
+by-name vendor_file_contexts:775: /dev/block/platform/soc/7c4000.sdhci/by-name/boot                              u:object_r:boot_block_device:s0
+by-name vendor_file_contexts:776: /dev/block/platform/soc/7c4000.sdhci/by-name/misc                               u:object_r:misc_block_device:s0
+by-name vendor_file_contexts:777: /dev/block/platform/soc/7c4000.sdhci/by-name/mdtp                               u:object_r:vendor_mdtp_device:s0
+by-name vendor_file_contexts:778: /dev/block/platform/soc/7c4000.sdhci/by-name/msadp                              u:object_r:vendor_mba_debug_dev:s0
+by-name vendor_file_contexts:779: /dev/block/platform/soc/7c4000.sdhci/by-name/cache                              u:object_r:cache_block_device:s0
+by-name vendor_file_contexts:780: /dev/block/platform/soc/7c4000.sdhci/by-name/super                              u:object_r:super_block_device:s0
+by-name vendor_file_contexts:781: /dev/block/platform/soc/7c4000.sdhci/by-name/system                            u:object_r:system_block_device:s0
+by-name vendor_file_contexts:782: /dev/block/platform/soc/7c4000.sdhci/by-name/tz_[ab]           u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:783: /dev/block/platform/soc/7c4000.sdhci/by-name/logdump                           u:object_r:vendor_logdump_partition:s0
+by-name vendor_file_contexts:784: /dev/block/platform/soc/7c4000.sdhci/by-name/storsec                            u:object_r:boot_block_device:s0
+by-name vendor_file_contexts:785: /dev/block/platform/soc/7c4000.sdhci/by-name/persist                            u:object_r:vendor_persist_block_device:s0
+by-name vendor_file_contexts:786: /dev/block/platform/soc/7c4000.sdhci/by-name/rawdump                            u:object_r:vendor_rawdump_block_device:s0
+by-name vendor_file_contexts:787: /dev/block/platform/soc/7c4000.sdhci/by-name/abl_[ab]          u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:788: /dev/block/platform/soc/7c4000.sdhci/by-name/hyp_[ab]          u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:789: /dev/block/platform/soc/7c4000.sdhci/by-name/rpm_[ab]          u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:790: /dev/block/platform/soc/7c4000.sdhci/by-name/xbl_[ab]          u:object_r:vendor_xbl_block_device:s0
+by-name vendor_file_contexts:791: /dev/block/platform/soc/7c4000.sdhci/by-name/aop_[ab]          u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:792: /dev/block/platform/soc/7c4000.sdhci/by-name/dsp_[ab]          u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:793: /dev/block/platform/soc/7c4000.sdhci/by-name/metadata                            u:object_r:metadata_block_device:s0
+by-name vendor_file_contexts:794: /dev/block/platform/soc/7c4000.sdhci/by-name/userdata                          u:object_r:userdata_block_device:s0
+by-name vendor_file_contexts:795: /dev/block/platform/soc/7c4000.sdhci/by-name/modemst1                           u:object_r:vendor_modem_efs_partition_device:s0
+by-name vendor_file_contexts:796: /dev/block/platform/soc/7c4000.sdhci/by-name/modemst2                           u:object_r:vendor_modem_efs_partition_device:s0
+by-name vendor_file_contexts:797: /dev/block/platform/soc/7c4000.sdhci/by-name/recovery                           u:object_r:recovery_block_device:s0
+by-name vendor_file_contexts:798: /dev/block/platform/soc/7c4000.sdhci/by-name/apdp_[ab]         u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:799: /dev/block/platform/soc/7c4000.sdhci/by-name/boot_[ab]         u:object_r:boot_block_device:s0
+by-name vendor_file_contexts:800: /dev/block/platform/soc/7c4000.sdhci/by-name/pmic_[ab]         u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:801: /dev/block/platform/soc/7c4000.sdhci/by-name/dtbo_[ab]         u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:802: /dev/block/platform/soc/7c4000.sdhci/by-name/mdtp_[ab]         u:object_r:vendor_mdtp_device:s0
+by-name vendor_file_contexts:803: /dev/block/platform/soc/7c4000.sdhci/by-name/modem_[ab]        u:object_r:vendor_modem_block_device:s0
+by-name vendor_file_contexts:804: /dev/block/platform/soc/7c4000.sdhci/by-name/msadp_[ab]        u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:805: /dev/block/platform/soc/7c4000.sdhci/by-name/qupfw_[ab]        u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:806: /dev/block/platform/soc/7c4000.sdhci/by-name/cmnlib_[ab]       u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:807: /dev/block/platform/soc/7c4000.sdhci/by-name/devcfg_[ab]       u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:808: /dev/block/platform/soc/7c4000.sdhci/by-name/system_[ab]       u:object_r:system_block_device:s0
+by-name vendor_file_contexts:809: /dev/block/platform/soc/7c4000.sdhci/by-name/vendor_[ab]       u:object_r:system_block_device:s0
+by-name vendor_file_contexts:810: /dev/block/platform/soc/7c4000.sdhci/by-name/vbmeta_[ab]       u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:811: /dev/block/platform/soc/7c4000.sdhci/by-name/storsec_[ab]      u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:812: /dev/block/platform/soc/7c4000.sdhci/by-name/imagefv_[ab]      u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:813: /dev/block/platform/soc/7c4000.sdhci/by-name/cmnlib64_[ab]     u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:814: /dev/block/platform/soc/7c4000.sdhci/by-name/recovery_[ab]     u:object_r:recovery_block_device:s0
+by-name vendor_file_contexts:815: /dev/block/platform/soc/7c4000.sdhci/by-name/keymaster_[ab]    u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:816: /dev/block/platform/soc/7c4000.sdhci/by-name/bluetooth_[ab]    u:object_r:vendor_modem_block_device:s0
+by-name vendor_file_contexts:817: /dev/block/platform/soc/7c4000.sdhci/by-name/mdtpsecapp_[ab]   u:object_r:vendor_mdtp_device:s0
+by-name vendor_file_contexts:818: /dev/block/platform/soc/7c4000.sdhci/by-name/xbl_config_[ab]   u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:819: /dev/block/platform/soc/7c4000.sdhci/by-name/uefisecapp_[ab]   u:object_r:vendor_uefi_block_device:s0
+by-name vendor_file_contexts:820: /dev/block/platform/soc/7c4000.sdhci/by-name/vbmeta_system_[ab]     u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:827: /dev/block/platform/soc/1d84000.ufshc/by-name/fsc                                u:object_r:vendor_modem_efs_partition_device:s0
+by-name vendor_file_contexts:828: /dev/block/platform/soc/1d84000.ufshc/by-name/fsg                                u:object_r:vendor_modem_efs_partition_device:s0
+by-name vendor_file_contexts:829: /dev/block/platform/soc/1d84000.ufshc/by-name/ssd                                u:object_r:vendor_ssd_block_device:s0
+by-name vendor_file_contexts:830: /dev/block/platform/soc/1d84000.ufshc/by-name/rpm                                u:object_r:vendor_rpmb_device:s0
+by-name vendor_file_contexts:831: /dev/block/platform/soc/1d84000.ufshc/by-name/frp                                u:object_r:frp_block_device:s0
+by-name vendor_file_contexts:832: /dev/block/platform/soc/1d84000.ufshc/by-name/dip                                u:object_r:vendor_dip_device:s0
+by-name vendor_file_contexts:833: /dev/block/platform/soc/1d84000.ufshc/by-name/boot                              u:object_r:boot_block_device:s0
+by-name vendor_file_contexts:834: /dev/block/platform/soc/1d84000.ufshc/by-name/misc                               u:object_r:misc_block_device:s0
+by-name vendor_file_contexts:835: /dev/block/platform/soc/1d84000.ufshc/by-name/mdtp                               u:object_r:vendor_mdtp_device:s0
+by-name vendor_file_contexts:836: /dev/block/platform/soc/1d84000.ufshc/by-name/msadp                              u:object_r:vendor_mba_debug_dev:s0
+by-name vendor_file_contexts:837: /dev/block/platform/soc/1d84000.ufshc/by-name/cache                              u:object_r:cache_block_device:s0
+by-name vendor_file_contexts:838: /dev/block/platform/soc/1d84000.ufshc/by-name/super                              u:object_r:super_block_device:s0
+by-name vendor_file_contexts:839: /dev/block/platform/soc/1d84000.ufshc/by-name/system                            u:object_r:system_block_device:s0
+by-name vendor_file_contexts:840: /dev/block/platform/soc/1d84000.ufshc/by-name/logdump                           u:object_r:vendor_logdump_partition:s0
+by-name vendor_file_contexts:841: /dev/block/platform/soc/1d84000.ufshc/by-name/rawdump                            u:object_r:vendor_rawdump_block_device:s0
+by-name vendor_file_contexts:842: /dev/block/platform/soc/1d84000.ufshc/by-name/persist           u:object_r:vendor_persist_block_device:s0
+by-name vendor_file_contexts:843: /dev/block/platform/soc/1d84000.ufshc/by-name/tz_[ab]           u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:844: /dev/block/platform/soc/1d84000.ufshc/by-name/metadata                            u:object_r:metadata_block_device:s0
+by-name vendor_file_contexts:845: /dev/block/platform/soc/1d84000.ufshc/by-name/userdata                          u:object_r:userdata_block_device:s0
+by-name vendor_file_contexts:846: /dev/block/platform/soc/1d84000.ufshc/by-name/modemst1                           u:object_r:vendor_modem_efs_partition_device:s0
+by-name vendor_file_contexts:847: /dev/block/platform/soc/1d84000.ufshc/by-name/modemst2                           u:object_r:vendor_modem_efs_partition_device:s0
+by-name vendor_file_contexts:848: /dev/block/platform/soc/1d84000.ufshc/by-name/recovery                           u:object_r:recovery_block_device:s0
+by-name vendor_file_contexts:849: /dev/block/platform/soc/1d84000.ufshc/by-name/abl_[ab]          u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:850: /dev/block/platform/soc/1d84000.ufshc/by-name/aop_[ab]          u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:851: /dev/block/platform/soc/1d84000.ufshc/by-name/dsp_[ab]          u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:852: /dev/block/platform/soc/1d84000.ufshc/by-name/hyp_[ab]          u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:853: /dev/block/platform/soc/1d84000.ufshc/by-name/rpm_[ab]          u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:854: /dev/block/platform/soc/1d84000.ufshc/by-name/xbl_[ab]          u:object_r:vendor_xbl_block_device:s0
+by-name vendor_file_contexts:855: /dev/block/platform/soc/1d84000.ufshc/by-name/apdp_[ab]         u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:856: /dev/block/platform/soc/1d84000.ufshc/by-name/boot_[ab]         u:object_r:boot_block_device:s0
+by-name vendor_file_contexts:857: /dev/block/platform/soc/1d84000.ufshc/by-name/dtbo_[ab]         u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:858: /dev/block/platform/soc/1d84000.ufshc/by-name/mdtp_[ab]         u:object_r:vendor_mdtp_device:s0
+by-name vendor_file_contexts:859: /dev/block/platform/soc/1d84000.ufshc/by-name/pmic_[ab]         u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:860: /dev/block/platform/soc/1d84000.ufshc/by-name/modem_[ab]        u:object_r:vendor_modem_block_device:s0
+by-name vendor_file_contexts:861: /dev/block/platform/soc/1d84000.ufshc/by-name/msadp_[ab]        u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:862: /dev/block/platform/soc/1d84000.ufshc/by-name/qupfw_[ab]        u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:863: /dev/block/platform/soc/1d84000.ufshc/by-name/cmnlib_[ab]       u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:864: /dev/block/platform/soc/1d84000.ufshc/by-name/devcfg_[ab]       u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:865: /dev/block/platform/soc/1d84000.ufshc/by-name/system_[ab]       u:object_r:system_block_device:s0
+by-name vendor_file_contexts:866: /dev/block/platform/soc/1d84000.ufshc/by-name/vbmeta_[ab]       u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:867: /dev/block/platform/soc/1d84000.ufshc/by-name/vendor_[ab]       u:object_r:system_block_device:s0
+by-name vendor_file_contexts:868: /dev/block/platform/soc/1d84000.ufshc/by-name/imagefv_[ab]      u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:869: /dev/block/platform/soc/1d84000.ufshc/by-name/cmnlib64_[ab]     u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:870: /dev/block/platform/soc/1d84000.ufshc/by-name/recovery_[ab]         u:object_r:recovery_block_device:s0
+by-name vendor_file_contexts:871: /dev/block/platform/soc/1d84000.ufshc/by-name/bluetooth_[ab]    u:object_r:vendor_modem_block_device:s0
+by-name vendor_file_contexts:872: /dev/block/platform/soc/1d84000.ufshc/by-name/keymaster_[ab]    u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:873: /dev/block/platform/soc/1d84000.ufshc/by-name/mdtpsecapp_[ab]   u:object_r:vendor_mdtp_device:s0
+by-name vendor_file_contexts:874: /dev/block/platform/soc/1d84000.ufshc/by-name/xbl_config_[ab]   u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:875: /dev/block/platform/soc/1d84000.ufshc/by-name/uefisecapp_[ab]   u:object_r:vendor_uefi_block_device:s0
+by-name vendor_file_contexts:876: /dev/block/platform/soc/1d84000.ufshc/by-name/vbmeta_system_[ab]    u:object_r:vendor_custom_ab_block_device:s0
+by-name vendor_file_contexts:1145: /dev/block/platform/soc/1d84000\.ufshc/by-name/dsp           u:object_r:dsp_block_device:s0
+by-name vendor_file_contexts:1146: /dev/block/platform/soc/1d84000\.ufshc/by-name/efs           u:object_r:efs_block_device:s0
+by-name vendor_file_contexts:1147: /dev/block/platform/soc/1d84000\.ufshc/by-name/fsc           u:object_r:vendor_modem_efs_partition_device:s0
+by-name vendor_file_contexts:1148: /dev/block/platform/soc/1d84000\.ufshc/by-name/fsg           u:object_r:vendor_modem_efs_partition_device:s0
+by-name vendor_file_contexts:1149: /dev/block/platform/soc/1d84000\.ufshc/by-name/omr           u:object_r:metadata_block_device:s0
+by-name vendor_file_contexts:1150: /dev/block/platform/soc/1d84000\.ufshc/by-name/ssd           u:object_r:ssdblk_device:s0
+by-name vendor_file_contexts:1155: /dev/block/platform/soc/1d84000\.ufshc/by-name/bota          u:object_r:botablk_device:s0
+by-name vendor_file_contexts:1156: /dev/block/platform/soc/1d84000\.ufshc/by-name/dtbo          u:object_r:boot_block_device:s0
+by-name vendor_file_contexts:1161: /dev/block/platform/soc/1d84000\.ufshc/by-name/cache         u:object_r:cache_block_device:s0
+by-name vendor_file_contexts:1162: /dev/block/platform/soc/1d84000\.ufshc/by-name/debug         u:object_r:debug_block_device:s0
+by-name vendor_file_contexts:1163: /dev/block/platform/soc/1d84000\.ufshc/by-name/param         u:object_r:paramblk_device:s0
+by-name vendor_file_contexts:1166: /dev/block/platform/soc/1d84000\.ufshc/by-name/config        u:object_r:frp_block_device:s0
+by-name vendor_file_contexts:1167: /dev/block/platform/soc/1d84000\.ufshc/by-name/hidden        u:object_r:hiddenblk_device:s0
+by-name vendor_file_contexts:1168: /dev/block/platform/soc/1d84000\.ufshc/by-name/steady        u:object_r:steady_block_device:s0
+by-name vendor_file_contexts:1169: /dev/block/platform/soc/1d84000\.ufshc/by-name/vbmeta        u:object_r:boot_block_device:s0
+by-name vendor_file_contexts:1170: /dev/block/platform/soc/1d84000\.ufshc/by-name/vendor        u:object_r:system_block_device:s0
+by-name vendor_file_contexts:1172: /dev/block/platform/soc/1d84000\.ufshc/by-name/sec_efs       u:object_r:sec_efs_block_device:s0
+by-name vendor_file_contexts:1175: /dev/block/platform/soc/1d84000\.ufshc/by-name/modemst1      u:object_r:vendor_modem_efs_partition_device:s0
+by-name vendor_file_contexts:1176: /dev/block/platform/soc/1d84000\.ufshc/by-name/modemst2      u:object_r:vendor_modem_efs_partition_device:s0
+by-name vendor_file_contexts:1177: /dev/block/platform/soc/1d84000\.ufshc/by-name/userdata      u:object_r:userdata_block_device:s0
+by-name vendor_file_contexts:1178: /dev/block/platform/soc/1d84000\.ufshc/by-name/persistent    u:object_r:frp_block_device:s0
+TOKEN by-name files=['plat_file_contexts', 'system/bin/fastbootd', 'system/bin/init', 'system/bin/recovery', 'system/etc/recovery.fstab', 'system/lib64/libbootloader_message.so', 'system/lib64/libfs_mgr.so', 'system/lib64/liblp.so', 'system/lib64/libvolume_manager.so', 'vendor_file_contexts']
+cpio log-named: [('res/images/logo_image.png', 43351), ('res/images/logo_image_switch.png', 59111), ('system/bin/log', 6), ('system/bin/logger', 6), ('system/bin/logname', 6), ('system/etc/nano/changelog.nanorc', 857), ('system/lib64/liblog.so', 65048), ('system/lib64/liblogwrap.so', 22840)]

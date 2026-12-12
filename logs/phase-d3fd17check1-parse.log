@@ -1,0 +1,87 @@
+PASS  fd17 img sha pinned size 1564672  f155fde385ac
+PASS  reserved2 patch sha pinned 9a560660  9a560660440c
+PASS  gzip EOF + unused DTB 388050  ks=1559184
+PASS  embedded FD sha pinned size 3145728  1521ec9d51ec47df04c37faa09582e7478dbd7f1dd2d5f07ce5b8699a040775c
+PASS  descriptor count=89 arr=0xc070  count=89 arr=0xc070
+PASS  table sha pinned 71271130  71271130f2f56ee962eda908b85a7e7ec4c9ffcf9ea7e44e0229181da945e7eb
+PASS  pads zero all
+PASS  heap idx28 off0xc850 0x9a917000+0x12e9000
+FREQ distinct=84 total=89 dup_names=2
+DUP count=5 name='DRAM Above Kernel' idx=3 base=0xa2b00000 len=0x1500000 off=0xc148 idx=5 base=0xa4c00000 len=0xb500000 off=0xc1d8 idx=8 base=0xb0400000 len=0x9c00000 off=0xc2b0 idx=10 base=0xc0000000 len=0x2000000 off=0xc340 idx=12 base=0xe7800000 len=0x8800000 off=0xc3d0
+DUP count=2 name='DRAM Above Payload' idx=14 base=0xf4000000 len=0xc000000 off=0xc460 idx=16 base=0x105900000 len=0xf7200000 off=0xc4f0
+PASS  dup census exact: Kernel x5 idx3,5,8,10,12 + Payload x2 idx14,16 only  distinct=84 dups={'DRAM Above Kernel': [(3, '0xa2b00000', '0x1500000'), (5, '0xa4c00000', '0xb500000'), (8, '0xb0400000', '0x9c00000'), (10, '0xc0000000', '0x2000000'), (12, '0xe7800000', '0x8800000')], 'DRAM Above Payload': [(14, '0xf4000000', '0xc000000'), (16, '0x105900000', '0xf7200000')]}
+PASS  new D3 names absent x0 each  DRAM Above Kernel 2=0 DRAM Above Kernel 3=0 DRAM Above Kernel 4=0 DRAM Above Kernel 5=0 DRAM Above Payload 2=0
+D3 seg=Kernel 1 base=0xa2b00000 len=0x1500000 idx=3 actual='DRAM Above Kernel' old_total=5 new_expected='DRAM Above Kernel' new_actual_count=5 patch_line=True
+PASS  D3 Kernel 1 actual bare old at 0xa2b00000, new 'DRAM Above Kernel' count=5
+D3 seg=Kernel 2 base=0xa4c00000 len=0xb500000 idx=5 actual='DRAM Above Kernel' old_total=5 new_expected='DRAM Above Kernel 2' new_actual_count=0 patch_line=True
+PASS  D3 Kernel 2 actual bare old at 0xa4c00000, new 'DRAM Above Kernel 2' count=0
+D3 seg=Kernel 3 base=0xb0400000 len=0x9c00000 idx=8 actual='DRAM Above Kernel' old_total=5 new_expected='DRAM Above Kernel 3' new_actual_count=0 patch_line=True
+PASS  D3 Kernel 3 actual bare old at 0xb0400000, new 'DRAM Above Kernel 3' count=0
+D3 seg=Kernel 4 base=0xc0000000 len=0x2000000 idx=10 actual='DRAM Above Kernel' old_total=5 new_expected='DRAM Above Kernel 4' new_actual_count=0 patch_line=True
+PASS  D3 Kernel 4 actual bare old at 0xc0000000, new 'DRAM Above Kernel 4' count=0
+D3 seg=Kernel 5 base=0xe7800000 len=0x8800000 idx=12 actual='DRAM Above Kernel' old_total=5 new_expected='DRAM Above Kernel 5' new_actual_count=0 patch_line=True
+PASS  D3 Kernel 5 actual bare old at 0xe7800000, new 'DRAM Above Kernel 5' count=0
+D3 seg=Payload 1 base=0xf4000000 len=0xc000000 idx=14 actual='DRAM Above Payload' old_total=2 new_expected='DRAM Above Payload' new_actual_count=2 patch_line=True
+PASS  D3 Payload 1 actual bare old at 0xf4000000, new 'DRAM Above Payload' count=2
+D3 seg=Payload 2 base=0x105900000 len=0xf7200000 idx=16 actual='DRAM Above Payload' old_total=2 new_expected='DRAM Above Payload 2' new_actual_count=0 patch_line=True
+PASS  D3 Payload 2 actual bare old at 0x105900000, new 'DRAM Above Payload 2' count=0
+RES2 name='DRAM Above Kernel' base=0xa2b00000 len=0x1500000 idx=3 present=Y patch_plus=True
+PASS  RES2 present 'DRAM Above Kernel' @0xa2b00000+0x1500000
+RES2 name='CDSP SEC' base=0xa4000000 len=0xc00000 idx=4 present=Y patch_plus=True
+PASS  RES2 present 'CDSP SEC' @0xa4000000+0xc00000
+RES2 name='DRAM Above Kernel' base=0xa4c00000 len=0xb500000 idx=5 present=Y patch_plus=True
+PASS  RES2 present 'DRAM Above Kernel' @0xa4c00000+0xb500000
+RES2 name='TIMA Region' base=0xb0100000 len=0x100000 idx=6 present=Y patch_plus=True
+PASS  RES2 present 'TIMA Region' @0xb0100000+0x100000
+RES2 name='RKP Region' base=0xb0200000 len=0x200000 idx=7 present=Y patch_plus=True
+PASS  RES2 present 'RKP Region' @0xb0200000+0x200000
+RES2 name='DRAM Above Kernel' base=0xb0400000 len=0x9c00000 idx=8 present=Y patch_plus=True
+PASS  RES2 present 'DRAM Above Kernel' @0xb0400000+0x9c00000
+RES2 name='Modem Shared' base=0xba000000 len=0x6000000 idx=9 present=Y patch_plus=True
+PASS  RES2 present 'Modem Shared' @0xba000000+0x6000000
+RES2 name='DRAM Above Kernel' base=0xc0000000 len=0x2000000 idx=10 present=Y patch_plus=True
+PASS  RES2 present 'DRAM Above Kernel' @0xc0000000+0x2000000
+RES2 name='Camera Mem' base=0xc2000000 len=0x25800000 idx=11 present=Y patch_plus=True
+PASS  RES2 present 'Camera Mem' @0xc2000000+0x25800000
+RES2 name='DRAM Above Kernel' base=0xe7800000 len=0x8800000 idx=12 present=Y patch_plus=True
+PASS  RES2 present 'DRAM Above Kernel' @0xe7800000+0x8800000
+RES2 name='DRAM Above Payload' base=0xf4000000 len=0xc000000 idx=14 present=Y patch_plus=True
+PASS  RES2 present 'DRAM Above Payload' @0xf4000000+0xc000000
+RES2 name='SEC DEBUG RDX' base=0x100000000 len=0x5900000 idx=15 present=Y patch_plus=True
+PASS  RES2 present 'SEC DEBUG RDX' @0x100000000+0x5900000
+RES2 name='DRAM Above Payload' base=0x105900000 len=0xf7200000 idx=16 present=Y patch_plus=True
+PASS  RES2 present 'DRAM Above Payload' @0x105900000+0xf7200000
+RES2-NAME 'CDSP SEC' total=1 present=Y
+RES2-NAME 'Camera Mem' total=1 present=Y
+RES2-NAME 'DRAM Above Kernel' total=5 present=Y
+RES2-NAME 'DRAM Above Payload' total=2 present=Y
+RES2-NAME 'Modem Shared' total=1 present=Y
+RES2-NAME 'RKP Region' total=1 present=Y
+RES2-NAME 'SEC DEBUG RDX' total=1 present=Y
+RES2-NAME 'TIMA Region' total=1 present=Y
+PASS  RES2 distinct created names 8 all present
+PASS  img read-only hash stable
+PASS  audit token D3FD17-DUPLICATES-PRESENT
+PASS  audit token f155fde385ac2758ebed2dca18b40861b4107ceaea8d
+PASS  audit token 1521ec9d51ec47df04c37faa09582e7478dbd7f1dd2d
+PASS  audit token 71271130f2f56ee962eda908b85a7e7ec4c9ffcf9ea7
+PASS  audit token 9a560660440c4405f981ab30332422380862f248073d
+PASS  audit token count=89
+PASS  audit token distinct=84
+PASS  audit token DRAM Above Kernel" x5
+PASS  audit token DRAM Above Payload" x2
+PASS  audit token DRAM Above Kernel 2
+PASS  audit token DRAM Above Kernel 3
+PASS  audit token DRAM Above Kernel 4
+PASS  audit token DRAM Above Kernel 5
+PASS  audit token DRAM Above Payload 2
+PASS  audit token 0xa2b00000
+PASS  audit token 0xa4c00000
+PASS  audit token 0xb0400000
+PASS  audit token 0xc0000000
+PASS  audit token 0xe7800000
+PASS  audit token 0xf4000000
+PASS  audit token 0x105900000
+PASS  audit token idx28
+PASS  audit token 0x9a917000
+RESULT PASS

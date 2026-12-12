@@ -1,0 +1,32 @@
+PASS  fd17 img size 1564672 + FD sha pinned  1521ec9d51ec
+PASS  fd17 DisplayDxe unique type0x07 FFS 323770  [(7, 323770)]
+PASS  fd17 PE 323584 sha pinned
+PASS  fd17 DEPEX 126B sha pinned  c0ddd232d91c
+PASS  fd17 DEPEX GUIDs count=7 exact ordered set  n=7
+PASS  fd16 img size 1564672 + FD sha pinned  1b12a6d27987
+PASS  fd16 DisplayDxe unique type0x07 FFS 323806  [(7, 323806)]
+PASS  fd16 PE 323584 sha pinned
+PASS  fd16 DEPEX 162B sha pinned  1160a8a2f29f
+PASS  fd16 DEPEX GUIDs count=9 exact ordered set  n=9
+PASS  PE identical both
+PASS  only-FD17 empty / only-FD16 pair / common 7  only17=[] only16=['47861DFF-556F-4269-9B28-062EC3ECB30D', 'A966CC4F-EE6C-424D-A762-8ED3B5A4A501']
+PASS  producer /home/signalss/a71/hakios-devices/a71/uefi: text files=102 0 hits, Binaries 80 0 hits  files=102 hits={'A966CC4F-EE6C-424D-A762-8ED3B5A4A501': 0, '47861DFF-556F-4269-9B28-062EC3ECB30D': 0} binfiles=80 bhits={'A966CC4F-EE6C-424D-A762-8ED3B5A4A501': 0, '47861DFF-556F-4269-9B28-062EC3ECB30D': 0}
+PASS  live tree depex 126B fixed sha /home/signalss/a71/hakios-devices/a71/uefi
+PASS  producer /home/signalss/a71/uefi: text files=11282 0 hits, Binaries 80 0 hits  files=11282 hits={'A966CC4F-EE6C-424D-A762-8ED3B5A4A501': 0, '47861DFF-556F-4269-9B28-062EC3ECB30D': 0} binfiles=80 bhits={'A966CC4F-EE6C-424D-A762-8ED3B5A4A501': 0, '47861DFF-556F-4269-9B28-062EC3ECB30D': 0}
+PASS  live tree depex 126B fixed sha /home/signalss/a71/uefi
+PASS  DEPEX1 quoted-semantics tokens
+PASS  audit token 'FD17DEPEX-DELTA-NAMED'
+PASS  audit token 'A966CC4F-EE6C-424D-A762-8ED3B5A4A501'
+PASS  audit token '47861DFF-556F-4269-9B28-062EC3ECB30D'
+PASS  audit token 'NO-PRODUCER-IN-SCOPE'
+PASS  audit token 'NO-DISPATCH-EFFECT-APRIORI-BYPASS'
+PASS  audit token 'c0ddd232d91c06b28271166b6bb19cf313a94d89'
+PASS  audit token '1160a8a2f29f1ca18fa4b8384384536925bac483'
+PASS  audit token 'd4c6d9b0ee4e5b07300841832ef9a43bdfc3231e'
+PASS  audit token '126'
+PASS  audit token '162'
+PASS  audit token '323770'
+PASS  audit token '323806'
+PASS  audit token 'only-FD17'
+PASS  audit token 'only-FD16'
+RESULT PASS

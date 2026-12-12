@@ -1,0 +1,75 @@
+== E: full FD memmap substack (msa,fw,res,res2,modem,heap,heap2) THEN five ==
+E:pre a71pkg-memmap-msa.patch rc=0 clean
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+E:pre a71pkg-memmap-fwregions.patch rc=0 clean
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+E:pre a71pkg-memmap-reserved.patch rc=0 OFFSET
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 succeeded at 57 (offset -6 lines).
+E:pre a71pkg-memmap-reserved2.patch rc=0 clean
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+E:pre a71pkg-memmap-modem.patch rc=0 OFFSET
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 succeeded at 70 (offset 26 lines).
+E:pre memmap-heap-fix.patch rc=0 OFFSET
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 succeeded at 100 (offset 6 lines).
+E:pre memmap-heap2-fix.patch rc=1 REJECT
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 FAILED at 106.
+  | 1 out of 1 hunk FAILED -- saving rejects to file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c.rej
+E:five sec-heap-lookup-fix.patch rc=0 clean
+  | patching file Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+E:five silicbug1-d2-framebuffer-zero.patch rc=0 clean
+  | patching file Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+E:five silicbug1-d3-dram-unique.patch rc=0 clean
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+E:five silicbug1-d4-qtimer-skipdebug.patch rc=0 OFFSET
+  | patching file Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 succeeded at 162 (offset 61 lines).
+E:five silicbug1-d5-sec-deadloop.patch rc=0 OFFSET
+  | patching file Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+  | Hunk #1 succeeded at 108 (offset 5 lines).
+  | Hunk #2 succeeded at 123 (offset 5 lines).
+  | Hunk #3 succeeded at 136 (offset 5 lines).
+  | Hunk #4 succeeded at 153 (offset 5 lines).
+  | Hunk #5 succeeded at 161 (offset 5 lines).
+
+== F: pre4 (msa,fw,res,res2) THEN five THEN post3 ==
+F:pre a71pkg-memmap-msa.patch rc=0 clean
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+F:pre a71pkg-memmap-fwregions.patch rc=0 clean
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+F:pre a71pkg-memmap-reserved.patch rc=0 OFFSET
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 succeeded at 57 (offset -6 lines).
+F:pre a71pkg-memmap-reserved2.patch rc=0 clean
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+F:five sec-heap-lookup-fix.patch rc=0 clean
+  | patching file Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+F:five silicbug1-d2-framebuffer-zero.patch rc=0 clean
+  | patching file Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+F:five silicbug1-d3-dram-unique.patch rc=0 clean
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+F:five silicbug1-d4-qtimer-skipdebug.patch rc=0 OFFSET
+  | patching file Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 succeeded at 150 (offset 49 lines).
+F:five silicbug1-d5-sec-deadloop.patch rc=0 OFFSET
+  | patching file Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+  | Hunk #1 succeeded at 108 (offset 5 lines).
+  | Hunk #2 succeeded at 123 (offset 5 lines).
+  | Hunk #3 succeeded at 136 (offset 5 lines).
+  | Hunk #4 succeeded at 153 (offset 5 lines).
+  | Hunk #5 succeeded at 161 (offset 5 lines).
+F:post a71pkg-memmap-modem.patch rc=0 OFFSET
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 succeeded at 70 (offset 26 lines).
+F:post memmap-heap-fix.patch rc=0 OFFSET
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 succeeded at 100 (offset 6 lines).
+F:post memmap-heap2-fix.patch rc=1 REJECT
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 FAILED at 106.
+  | 1 out of 1 hunk FAILED -- saving rejects to file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c.rej

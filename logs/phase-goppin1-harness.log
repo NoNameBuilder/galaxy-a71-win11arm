@@ -1,0 +1,56 @@
+PASS scope feed_a71Pkg walk/scanned/brace/same/ml got=(25, 25, 1, 2, 2) exp=(25, 25, 1, 2, 2)
+PASS scope hakios_a71Pkg walk/scanned/brace/same/ml got=(24, 24, 1, 2, 2) exp=(24, 24, 1, 2, 2)
+PASS scope feed_Platforms walk/scanned/brace/same/ml got=(1014, 1014, 1, 2, 2) exp=(1014, 1014, 1, 2, 2)
+PASS scope Mu_QcomDrivers walk/scanned/brace/same/ml got=(4, 4, 0, 0, 0) exp=(4, 4, 0, 0, 0)
+PASS scope SimpleFbDxe walk/scanned/brace/same/ml got=(2, 2, 0, 0, 0) exp=(2, 2, 0, 0, 0)
+PASS scope GraphicsConsoleDxe walk/scanned/brace/same/ml got=(7, 7, 0, 0, 0) exp=(7, 7, 0, 0, 0)
+PASS scope DisplayDxeBin walk/scanned/brace/same/ml got=(3, 3, 0, 0, 0) exp=(3, 3, 0, 0, 0)
+PASS scope ProtocolHdrDir walk/scanned/brace/same/ml got=(252, 252, 0, 0, 0) exp=(252, 252, 0, 0, 0)
+PASS scope Silicon_broad walk/scanned/brace/same/ml got=(6786, 3036, 0, 0, 0) exp=(6786, 3036, 0, 0, 0)
+PASS scope Mu_Basecore_broad walk/scanned/brace/same/ml got=(8826, 6536, 0, 0, 0) exp=(8826, 6536, 0, 0, 0)
+PASS feed brace hit a71.dsc:113 [('/home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/a71.dsc', 113, '# rotation: 1080*2400 < table[0] 4096*2160) QueryMode(0) = {4096,1080}.')]
+PASS feed same lines 111,113 [('/home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/a71.dsc', 111, '# see HRes=4096, VRes=width(1080), PixelFormat=height(2400). For this'), ('/home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/a71.dsc', 113, '# rotation: 1080*2400 < table[0] 4096*2160) QueryMode(0) = {4096,1080}.')]
+PASS feed ml pairs 111->112,116->117 [('/home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/a71.dsc', 111, 112), ('/home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/a71.dsc', 116, 117)]
+PASS hakios brace hit a71.dsc:113 [('/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/uefi/Platforms/Samsung/a71Pkg/a71.dsc', 113, '# rotation: 1080*2400 < table[0] 4096*2160) QueryMode(0) = {4096,1080}.')]
+PASS hakios same lines 111,113 [('/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/uefi/Platforms/Samsung/a71Pkg/a71.dsc', 111, '# see HRes=4096, VRes=width(1080), PixelFormat=height(2400). For this'), ('/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/uefi/Platforms/Samsung/a71Pkg/a71.dsc', 113, '# rotation: 1080*2400 < table[0] 4096*2160) QueryMode(0) = {4096,1080}.')]
+PASS hakios ml pairs 111->112,116->117 [('/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/uefi/Platforms/Samsung/a71Pkg/a71.dsc', 111, 112), ('/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/uefi/Platforms/Samsung/a71Pkg/a71.dsc', 116, 117)]
+PASS feed/hakios a71.dsc byte-identical
+PASS a71.dsc:111 HRes/VRes/PF prose
+PASS a71.dsc:113 QueryMode brace
+PASS a71.dsc:116-117 PCD pin pair '  gEfiMdeModulePkgTokenSpaceGuid.PcdVideoHorizontalResolution|4096' '  gEfiMdeModulePkgTokenSpaceGuid.PcdVideoVerticalResolution|1080'
+PASS no third brace element {4096,1080,2400} in a71.dsc
+PASS no struct type token in +-15 window
+PASS SiliciumPkg.dsc.inc:108-109 defaults 0
+PASS GraphicsConsole.c:417-418 PcdGet32 pair
+PASS GraphicsConsole.c QueryMode loop + Info compare
+PASS header MODE_INFORMATION field lines/order [(63, 'UINT32                       Version;'), (67, 'UINT32                       HorizontalResolution;'), (71, 'UINT32                       VerticalResolution;'), (76, 'EFI_GRAPHICS_PIXEL_FORMAT    PixelFormat;'), (81, 'EFI_PIXEL_BITMASK            PixelInformation;'), (85, 'UINT32                       PixelsPerScanLine;')]
+PASS header close + QueryMode typedef Info
+PASS header PROTOCOL_MODE MaxMode/Mode lines
+PASS a71.dsc sha+size (feed==hakios) ed82f9d778b5f1686f38a1ba926e68d7c3c4a7bc169d48863dc750f11f58cc53
+PASS GraphicsOutput.h sha+size 1f63d49ac45dbc1c00464cff900c61952610d648e551e478428ef2ff601f4092
+PASS DisplayDxe.efi sha+size d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS bin ASCII tokens 4096/brace/QueryMode=0, 1080=12, 2400=16 {b'4096': 0, b'{4096,1080}': 0, b'QueryMode': 0, b'1080': 12, b'2400': 16}
+PASS audit token GOPPIN-SITE-NAMED
+PASS audit token BRACE_FEED=1
+PASS audit token BRACE_HAKIOS=1
+PASS audit token BRACE_PLATFORMS=1
+PASS audit token BRACE_SILICON=0
+PASS audit token BRACE_MU=0
+PASS audit token SAME_FEED=2
+PASS audit token ML_FEED=2
+PASS audit token PIN_LINE=113
+PASS audit token PIN_PCD_H=116
+PASS audit token PIN_PCD_V=117
+PASS audit token BIN_4096=0
+PASS audit token BIN_BRACE=0
+PASS audit token BIN_1080=12
+PASS audit token BIN_2400=16
+PASS audit token DSC_SHA=ed82f9d778b5f1686f38a1ba926e68d7c3c4a7bc169d48863dc750f11f58cc53
+PASS audit token HDR_SHA=1f63d49ac45dbc1c00464cff900c61952610d648e551e478428ef2ff601f4092
+PASS audit token EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token QueryMode(0) = {4096,1080}
+PASS audit token PcdVideoHorizontalResolution|4096
+PASS audit token PcdVideoVerticalResolution|1080
+PASS audit token PixelFormat=height(2400)
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-goppin1
+RESULT PASS checks=55 failed=0 []

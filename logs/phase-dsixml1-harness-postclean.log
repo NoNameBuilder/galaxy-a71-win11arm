@@ -1,0 +1,42 @@
+PASS efi size 323584 sha MATCH DSIINIT1 len=323584 sha=d4c6d9b0ee4e
+PASS opens/closes/xmls [213822, 228737, 234218, 239219, 244143, 249037] / [213856, 228784, 234517, 239461, 244379, 249189] / [211892, 224460, 230033, 235034, 239958, 244854]
+PASS gaps + slice6 cap
+PASS PanelName offsets/values [(211934, 'VirtioDSI'), (224498, 'AMS622MR01'), (230071, 'AMB667UM06'), (235072, 'AMS667UK01'), (239996, 'AMS646UJ01'), (244892, 'AMS670TA01')]
+PASS descriptions ['DSI Model (640x480 24bpp)', 'LSI Single DSI Vidoe Mode Panel (1080x1920 24bpp)', 'LSI Single DSI Command Mode Panel (1080x2400 24bpp)', 'LSI Single DSI Command Mode Panel (1080x2400 24bpp)', 'LSI Single DSI Command Mode Panel (1080x2400 24bpp)', 'LSI Single DSI Command Mode Panel (1080x2400 24bpp)']
+PASS header lens
+PASS inner sizes [17, 30, 282, 225, 219, 135]
+PASS inner hex rows
+PASS xml-to-close tags
+PASS slice lens
+PASS slice tag counts [145, 147, 147, 147, 147, 10]
+PASS S6E3FA9 all 14 offsets [210112, 210193, 210336, 210417, 210560, 210641, 229248, 229326, 229510, 229699, 234864, 234920, 234976, 235015]
+PASS slice S6E offsets
+PASS slice S6E counts
+PASS slice panel tokens exact (<=12/body) [['AMS622MR01'], ['PBA_BOOTING_FHD_init', 'display_panel_power_up_PBA_BOOTING', 'PBA_BOOTING', 'S6E3FA9_AMB667UM06_FHD_octa_init', 'display_panel_power_up_S6E3FA9_AMB667UM06', 'display_panel_power_down_S6E3FA9_AMB667UM06', 'check_support_panel_S6E3FA9_AMB667UM06', 'panel_type', 'panel_color', 'AMB667UM06'], ['S6E3FA9_AMS667UK01_FHD_octa_init', 'display_panel_power_up_S6E3FA9_AMS667UK01', 'display_panel_power_down_S6E3FA9_AMS667UK01', 'check_support_panel_S6E3FA9_AMS667UK01', 'AMS667UK01'], ['ANA6705_AMS667UK01_FHD_octa_init', 'display_panel_power_up_ANA6705_AMS667UK01', 'display_panel_power_down_ANA6705_AMS667UK01', 'check_support_panel_ANA6705_AMS667UK01', 'AMS646UJ01'], ['ANA6705_AMS670TD01_FHD_octa_init', 'display_panel_power_up_ANA6705_AMS670TD01', 'display_panel_power_down_ANA6705_AMS670TD01', 'check_support_panel_ANA6705_AMS670TD01', 'AMS670TA01'], []]
+PASS slice token counts
+PASS S6E runs 14 exact 14
+PASS samsung_panel global + slices 0
+PASS S6E/samsung in hdr+inner =0 all
+PASS hdr default/first/selected absent (ci)
+PASS hdr Active=5 timing all
+PASS DisplayPrimaryFlags hdr values
+PASS audit token DSIXML-BODIES-NAMED
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token DISPLAYDXE_EFI_SIZE=323584
+PASS audit token DSIXML_OPEN=6
+PASS audit token DSIXML_CLOSE=6
+PASS audit token DSIXML_PANELNAME=6
+PASS audit token DSIXML_S6E3FA9=14
+PASS audit token DSIXML_SAMSUNG_PANEL=3
+PASS audit token DSIXML_OPENS=213822,228737,234218,239219,244143,249037
+PASS audit token DSIXML_GAPS=14915,5481,5001,4924,4894
+PASS audit token DSIXML_SLICE6_CAP=2048
+PASS audit token DSIXML_INNER_ROWS=1,3,23,18,17,12
+PASS audit token DSIXML_XML_TO_CLOSE_TAGS=79,143,139,139,139,139
+PASS audit token DSIXML_SLICE_S6E=0,4,4,0,0,0
+PASS audit token DSIXML_SLICE_PANELTOK=1,10,5,5,5,0
+PASS audit token DSIXML_TRUE_PANELS=VirtioDSI,AMS622MR01,AMB667UM06,AMS667UK01,AMS646UJ01,AMS670TA01
+PASS audit token 210112 S6E3FA9_AMS667UK01_FHD_cmd
+PASS audit token 234864 S6E3FA9_AMS667UK01_FHD_octa_init
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-dsixml1
+RESULT PASS checks=41 failed=0 []

@@ -1,0 +1,42 @@
+PASS MODE_INFORMATION field order Version/HRes/VRes/PF/PixelInfo/PPL [62, 66, 70, 75, 80, 84]
+PASS PROTOCOL_MODE field order MaxMode/Mode/Info/SizeOfInfo/FBBase/FBSize [226, 230, 234, 238, 243, 248]
+PASS PROTOCOL field order QueryMode/SetMode/Blt/Mode [257, 258, 259, 263]
+PASS QueryMode typedef returns MODE_INFORMATION**
+PASS a71.dsc:26 USE_CUSTOM=1
+PASS DXE.inc:66-70 branch
+PASS a71.dsc:88-90 PcdFrameBuffer 1080/2400/32 (dead)
+PASS a71.dsc:116-117 PcdVideo 4096/1080 (live pin)
+PASS a71.dsc quirk comment tokens
+PASS Panel XML 1080x2400 lines
+PASS RAW.inc no Panel
+PASS SimpleFb.c PCD->Mode (dead)
+PASS DisplayDxe source .c/.h = 0 (NO-MODE-SOURCE) []
+PASS DisplayDxe.efi size+sha d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS bin text counts 1080/2400/4096/QueryMode/SetMode/MaxMode {'1080': 12, '2400': 16, '4096': 0, 'QueryMode': 0, 'SetMode': 4, 'MaxMode': 0, 'HorizontalResolution': 1, 'VerticalResolution': 1, 'PixelFormat': 5, 'PixelsPerScanLine': 0, 'HorizontalActive': 13, 'VerticalActive': 13, 'GraphicsOutput': 1, 'S6E3FA9': 14, '24bpp': 6, '2160': 0}
+PASS bin text counts HRes/VRes/PF/PPL/HActive/VActive/GOP {'1080': 12, '2400': 16, '4096': 0, 'QueryMode': 0, 'SetMode': 4, 'MaxMode': 0, 'HorizontalResolution': 1, 'VerticalResolution': 1, 'PixelFormat': 5, 'PixelsPerScanLine': 0, 'HorizontalActive': 13, 'VerticalActive': 13, 'GraphicsOutput': 1, 'S6E3FA9': 14, '24bpp': 6, '2160': 0}
+PASS bin utf16le 1080/4096 = 0
+PASS bin mode strings present ascii>=4=1773
+PASS bin embedded AMB667UM06 XML 1080x2400
+PASS FD17 img size+sha f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56
+PASS FD17 FD sha 1521ec9d51ec47df04c37faa09582e7478dbd7f1dd2d5f07ce5b8699a040775c
+PASS FD17 inner len+sha len=9232392
+PASS FD17 DisplayDxe FFS row + PE==tree rows=1 depex=126
+PASS FD17 PE token counts == tree
+PASS audit token GOPMODE-FIELDS-NAMED
+PASS audit token BIN_1080=12
+PASS audit token BIN_2400=16
+PASS audit token BIN_4096_TEXT=0
+PASS audit token BIN_QUERYMODE=0
+PASS audit token BIN_SETMODE=4
+PASS audit token BIN_MAXMODE=0
+PASS audit token BIN_HORIZONTALACTIVE=13
+PASS audit token BIN_VERTICALACTIVE=13
+PASS audit token SRC_C_H=0
+PASS audit token HorizontalResolution
+PASS audit token VerticalResolution
+PASS audit token PcdVideoHorizontalResolution|4096
+PASS audit token PcdFrameBufferWidth|1080
+PASS audit token QueryMode(0) = {4096,1080}
+PASS audit token NO-MODE-SOURCE
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-gopmode1
+RESULT PASS checks=41 failed=0 []

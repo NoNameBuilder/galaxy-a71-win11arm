@@ -1,0 +1,372 @@
+size=151800 sha=6a0a2d71d19da0a5d9c8ce76b97ec792bc2980bc18ff5945e31b6a54a24d1b81
+strings_total=1294 A=1250 U=44
+
+TOKEN 'TZ_PIL_INIT_ID(0x%llx)' hits=2
+  0x11c40 A 'INFO: SMC Id TZ_PIL_INIT_ID(0x%llx) successfully completed in SKExt.'
+  0x11c90 A 'ERROR: SMC Id TZ_PIL_INIT_ID(0x%llx) failed with error code 0x%x.'
+
+TOKEN 'TZ_PIL_INIT_ID' hits=5
+  0x11c18 A 'INFO: Received SMC TZ_PIL_INIT_ID.'
+  0x11c40 A 'INFO: SMC Id TZ_PIL_INIT_ID(0x%llx) successfully completed in SKExt.'
+  0x11c90 A 'ERROR: SMC Id TZ_PIL_INIT_ID(0x%llx) failed with error code 0x%x.'
+  0x12510 A 'Received SMC TZ_PIL_INIT_ID for proc 0x%llx.'
+  0x12708 A 'Finished SMC TZ_PIL_INIT_ID for proc 0x%llx.'
+
+TOKEN 'for proc 0x%llx' hits=5
+  0x12510 A 'Received SMC TZ_PIL_INIT_ID for proc 0x%llx.'
+  0x12560 A '%s: ERROR: A valid SHMBridge already exists for proc 0x%llx, PIL_INIT_ID call made before teardown.'
+  0x12708 A 'Finished SMC TZ_PIL_INIT_ID for proc 0x%llx.'
+  0x12b78 A '%s: Received SMC TZ_PIL_UNLOCK_XPU_ID for proc 0x%llx.'
+  0x12d10 A '%s: Finished SMC TZ_PIL_UNLOCK_XPU_ID for proc 0x%llx.'
+
+TOKEN 'Received SMC TZ_PIL_INIT_ID' hits=2
+  0x11c18 A 'INFO: Received SMC TZ_PIL_INIT_ID.'
+  0x12510 A 'Received SMC TZ_PIL_INIT_ID for proc 0x%llx.'
+
+TOKEN 'SCM' hits=1
+  0x117a0 A '%s: ERROR: First SMC to SKExtension is not memory donate SMC from SCM driver.'
+
+TOKEN 'MPSS' hits=0
+
+TOKEN 'WCNSS' hits=0
+
+TOKEN 'MDSP' hits=0
+
+TOKEN 'ADSP' hits=0
+
+TOKEN 'GPU' hits=2
+  0x18520 A 'gpu_ucode_set_state'
+  0x2354f A 'GPupA'
+
+TOKEN 'SUBSYS' hits=20
+  0x11f50 A 'INFO: Received SMC TZ_PIL_IS_SUBSYS_SUPPORTED_ID.'
+  0x11f88 A 'INFO: Received SMC TZ_PIL_IS_SUBSYS_MANDATED_ID.'
+  0x120a0 A 'INFO: Received SMC TZ_SUBSYS_SET_STATE_ID.'
+  0x120d0 A 'INFO: SMC Id TZ_SUBSYS_SET_STATE_ID(0x%llx) successfully completed in SKExt.'
+  0x12120 A 'ERROR: SMC Id TZ_SUBSYS_SET_STATE_ID(0x%llx) failed with error code 0x%x.'
+  0x12840 A '%s: ERROR: Failure bringing subsystem (0x%llx) out of reset (err code:0x%x).'
+  0x128e0 A '%s: ERROR: Cannot find SHMBridge info for the subsystem(internal error) proc:0x%llx.'
+  0x12bb0 A '%s: INFO: Successfully unlocked subsystem for proc type 0x%llx.'
+  0x12c00 A '%s: ERROR: Cannot find SHMBridge info for the subsystem(internal error).'
+  0x12ca0 A '%s: ERROR: Failure unlocking subsystem (0x%llx) with err code:0x%x. SHMBridge with TZ will not be removed.'
+  0x13f48 A '%s: ERROR: Found mapped PIL subsys states (error code:0x%x).'
+  0x14108 A 'ERROR: Subsystem 0x%x: state: 0x%x'
+  0x17eb0 A '%s Map to subsys VM failed'
+  0x18080 A 'PILSubsys_bringUp'
+  0x180a8 A 'PILSubsys_tearDown'
+  0x180c0 A 'PILSubsys_setState'
+  0x180d8 A 'PILSubsys_memAssign'
+  0x18108 A 'PILSubsys_verifyMetadata'
+  0x18170 A 'Error shutting down subsystem [%d]'
+  0x18380 A '%s Map subsys region failed'
+
+TOKEN 'GFXSUC' hits=0
+
+TOKEN 'MODEM' hits=0
+
+TOKEN 'VENUS' hits=0
+
+TOKEN 'SLPI' hits=1
+  0x18590 A '%s SLPI xPU setup failed'
+
+TOKEN 'CDSP' hits=2
+  0x183a0 A 'cdsp_bring_up'
+  0x183b0 A 'cdsp_tear_down'
+
+TOKEN 'PMSS' hits=0
+
+TOKEN 'proc' hits=33
+  0x116e0 A 'ERROR: Exception occurred in processing SMC (0x%llx) at address (0x%llx) with exception code(0x%x).'
+  0x118f0 A '%s: ERROR: Failure processing assign rules in ACPI(error code:0x%x).'
+  0x11b80 A 'ERROR: Processing SMC Id 0x%llx failed in process_hyp_mem_protect_assign.'
+  0x12350 A '%s: INFO: Allocated Node 0x%llx proc 0x%x'
+  0x12380 A '%s: INFO: Added bridge map for proc_type:0x%llx base:0x%llx size:0x%llx handle:0x%llx.'
+  0x123f0 A '%s: WARN: Cannot find SHMBridges for given proc_type (0x%llx).'
+  0x124a0 A '%s: INFO: Deleting Node 0x%llx proc 0x%x'
+  0x124d0 A '%s: ERROR: Failure finding SHMBridge map node(proc:0x%llx).'
+  0x12510 A 'Received SMC TZ_PIL_INIT_ID for proc 0x%llx.'
+  0x12560 A '%s: ERROR: A valid SHMBridge already exists for proc 0x%llx, PIL_INIT_ID call made before teardown.'
+  0x12708 A 'Finished SMC TZ_PIL_INIT_ID for proc 0x%llx.'
+  0x12760 A '%s: INFO: Received SMC TZ_PIL_AUTH_RESET_ID for proc_type 0x%llx.'
+  0x127f8 A '%s: INFO: SHMBridge created sucessfully for proc:0x%llx'
+  0x128e0 A '%s: ERROR: Cannot find SHMBridge info for the subsystem(internal error) proc:0x%llx.'
+  0x12940 A '%s: INFO: Finished SMC TZ_PIL_AUTH_RESET_ID for proc_type 0x%llx.'
+  0x129a8 A '%s: Received SMC TZ_PIL_MEM_ID for proc 0x%x.'
+  0x12a40 A '%s: INFO: Successfully added memory region(base:0x%llx size:0x%llx) to bridge map for proc:0x%llx.'
+  0x12b28 A '%s: Finished SMC TZ_PIL_MEM_ID for proc 0x%x.'
+  0x12b78 A '%s: Received SMC TZ_PIL_UNLOCK_XPU_ID for proc 0x%llx.'
+  0x12bb0 A '%s: INFO: Successfully unlocked subsystem for proc type 0x%llx.'
+  0x12c50 A '%s: INFO: Successfully destroyed SHMBridge for proc type 0x%llx.'
+  0x12d10 A '%s: Finished SMC TZ_PIL_UNLOCK_XPU_ID for proc 0x%llx.'
+  0x12d68 A '%s: INFO: state:0x%x proc:0x%x.'
+  0x13ef0 A 'ProcessTrustletResume'
+  0x14d70 A '%s: ERROR: Failure processing assignment operation with error code:0x%x.'
+  0x15848 A 'ProcessAssignOperation'
+  0x15960 A '%s: INFO: Processing mem assign operation.'
+  0x15e60 A '%s: ERROR: Failure finding previously assigned region list of this transaction.Assign cannot proceed without validation.'
+  0x16438 A 'process_hyp_mem_protect_assign'
+  0x16f50 A 'ProcessAssignRulesInACPI'
+  0x17f68 A '%s Enabling processor failed'
+  0x183c8 A 'hyp_acpi_preprocess_image'
+  0x184c0 A 'Failure preprocessing ACPI table.'
+
+TOKEN 'pil_init' hits=10
+  0x11c18 A 'INFO: Received SMC TZ_PIL_INIT_ID.'
+  0x11c40 A 'INFO: SMC Id TZ_PIL_INIT_ID(0x%llx) successfully completed in SKExt.'
+  0x11c90 A 'ERROR: SMC Id TZ_PIL_INIT_ID(0x%llx) failed with error code 0x%x.'
+  0x12510 A 'Received SMC TZ_PIL_INIT_ID for proc 0x%llx.'
+  0x12540 A 'call_pil_init_image_api_ns'
+  0x12560 A '%s: ERROR: A valid SHMBridge already exists for proc 0x%llx, PIL_INIT_ID call made before teardown.'
+  0x12650 A '%s: ERROR: Failure calling pil_init_image_api_ns(retval:0x%x).'
+  0x12708 A 'Finished SMC TZ_PIL_INIT_ID for proc 0x%llx.'
+  0x18198 A 'pil_init_image_api_ns'
+  0x18250 A 'pil_init_image_to_tz'
+
+=== WINDOW W1_TZ_PIL_INIT_ID_success center=0x11c40 +- 256 range=[0x11b40,0x11d40] ===
+count=8
+0x11b40 A 'PROFILE:: HYP_MEM_PROTECT_ASSIGN : Took %lld usec'
+0x11b80 A 'ERROR: Processing SMC Id 0x%llx failed in process_hyp_mem_protect_assign.'
+0x11bd0 A 'INFO: HYP_MEM_PROTECT_ASSIGN (0x%llx) successfully completed in SKExt.'
+0x11c18 A 'INFO: Received SMC TZ_PIL_INIT_ID.'
+0x11c40 A 'INFO: SMC Id TZ_PIL_INIT_ID(0x%llx) successfully completed in SKExt.'
+0x11c90 A 'ERROR: SMC Id TZ_PIL_INIT_ID(0x%llx) failed with error code 0x%x.'
+0x11cd8 A 'INFO: Received SMC TZ_PIL_AUTH_RESET_ID.'
+0x11d10 A 'INFO: SMC Id TZ_PIL_AUTH_RESET_ID(0x%llx) successfully completed in SKExt.'
+
+=== WINDOW W2_for_proc center=0x12510 +- 256 range=[0x12410,0x12610] ===
+count=9
+0x12430 A 'RemoveFromSHMBridgeMap'
+0x12450 A '%s: ERROR: Remove API called before adding any SS->SHMBridge map entries.'
+0x124a0 A '%s: INFO: Deleting Node 0x%llx proc 0x%x'
+0x124d0 A '%s: ERROR: Failure finding SHMBridge map node(proc:0x%llx).'
+0x12510 A 'Received SMC TZ_PIL_INIT_ID for proc 0x%llx.'
+0x12540 A 'call_pil_init_image_api_ns'
+0x12560 A '%s: ERROR: A valid SHMBridge already exists for proc 0x%llx, PIL_INIT_ID call made before teardown.'
+0x125c8 A '%s: ERROR: faliure creating SHMBridge (retval:0x%x).'
+0x12600 A '%s: ERROR: faliure adding SHMBridge info into map.(retval:0x%x).'
+
+=== WINDOW W3_SCM center=0x117a0 +- 128 range=[0x11720,0x11820] ===
+count=6
+0x11748 A 'QcSkExt8180.exe'
+0x11758 A 'DoSecureMode'
+0x11768 A '%s: INFO: STARTING ETW LOGGING FOR QCSK EXTENSION: %s'
+0x117a0 A '%s: ERROR: First SMC to SKExtension is not memory donate SMC from SCM driver.'
+0x117f0 A '1.0.2160.0000'
+0x11800 A 'INFO: TRUSTLET %s LAUNCHED WITH VERSION %s.'
+
+=== DISTANCES ===
+W3_SCM 0x117a0 to W1 center 0x11c40 delta=0x4a0 (1184B)
+W3 to W2 center 0x12510 delta=0xd70
+W1 to W2 delta=0x8d0
+
+=== CONTEXT EXPANDED (strings overlapping window ranges, show start in +-512 for gap check) ===
+center 0x11c40 pre128:
+  0x11ac0 A 'INFO: SMC Id TZ_TREE_SKEXT_INFO_ID(0x%llx) successfully completed in SKExt.'
+  0x11b10 A 'INFO: Received SMC HYP_MEM_PROTECT_ASSIGN.'
+center 0x11c40 post128:
+  0x11d60 A 'ERROR: SMC Id TZ_PIL_AUTH_RESET_ID(0x%llx) failed with error code 0x%x.'
+  0x11db0 A 'INFO: Received SMC TZ_PIL_MEM_ID.'
+center 0x12510 pre128:
+  0x123d8 A 'GetSHMBridgeID'
+  0x123f0 A '%s: WARN: Cannot find SHMBridges for given proc_type (0x%llx).'
+center 0x12510 post128:
+  0x12650 A '%s: ERROR: Failure calling pil_init_image_api_ns(retval:0x%x).'
+  0x12690 A '%s: ERROR: faliure deleting SHMBridge (retval:0x%x).'
+center 0x117a0 pre128:
+  0x116e0 A 'ERROR: Exception occurred in processing SMC (0x%llx) at address (0x%llx) with exception code(0x%x).'
+center 0x117a0 post128:
+  0x11830 A '%s: ERROR: Received duplicate SHMBridge SMC from TrEE.'
+  0x11868 A '%s: ERROR: Validating AddressRanges Failed.'
+  0x118a0 A '%s: ERROR: Failure mapping HWIO regions to SKExtension(error code:0x%x).'
+
+=== FORMAT TOKENS PER WINDOW ===
+W1 format_occurrences=7
+  0x11b40 %lld in 'PROFILE:: HYP_MEM_PROTECT_ASSIGN : Took %lld usec'
+  0x11b80 %llx in 'ERROR: Processing SMC Id 0x%llx failed in process_hyp_mem_protect_assign.'
+  0x11bd0 %llx in 'INFO: HYP_MEM_PROTECT_ASSIGN (0x%llx) successfully completed in SKExt.'
+  0x11c40 %llx in 'INFO: SMC Id TZ_PIL_INIT_ID(0x%llx) successfully completed in SKExt.'
+  0x11c90 %llx in 'ERROR: SMC Id TZ_PIL_INIT_ID(0x%llx) failed with error code 0x%x.'
+  0x11c90 %x in 'ERROR: SMC Id TZ_PIL_INIT_ID(0x%llx) failed with error code 0x%x.'
+  0x11d10 %llx in 'INFO: SMC Id TZ_PIL_AUTH_RESET_ID(0x%llx) successfully completed in SKExt.'
+  counts={'%lld': 1, '%llx': 5, '%x': 1}
+W2 format_occurrences=13
+  0x12450 %s in '%s: ERROR: Remove API called before adding any SS->SHMBridge map entries.'
+  0x124a0 %s in '%s: INFO: Deleting Node 0x%llx proc 0x%x'
+  0x124a0 %llx in '%s: INFO: Deleting Node 0x%llx proc 0x%x'
+  0x124a0 %x in '%s: INFO: Deleting Node 0x%llx proc 0x%x'
+  0x124d0 %s in '%s: ERROR: Failure finding SHMBridge map node(proc:0x%llx).'
+  0x124d0 %llx in '%s: ERROR: Failure finding SHMBridge map node(proc:0x%llx).'
+  0x12510 %llx in 'Received SMC TZ_PIL_INIT_ID for proc 0x%llx.'
+  0x12560 %s in '%s: ERROR: A valid SHMBridge already exists for proc 0x%llx, PIL_INIT_ID call made before teardown.'
+  0x12560 %llx in '%s: ERROR: A valid SHMBridge already exists for proc 0x%llx, PIL_INIT_ID call made before teardown.'
+  0x125c8 %s in '%s: ERROR: faliure creating SHMBridge (retval:0x%x).'
+  0x125c8 %x in '%s: ERROR: faliure creating SHMBridge (retval:0x%x).'
+  0x12600 %s in '%s: ERROR: faliure adding SHMBridge info into map.(retval:0x%x).'
+  0x12600 %x in '%s: ERROR: faliure adding SHMBridge info into map.(retval:0x%x).'
+  counts={'%s': 6, '%llx': 4, '%x': 3}
+W3 format_occurrences=5
+  0x11768 %s in '%s: INFO: STARTING ETW LOGGING FOR QCSK EXTENSION: %s'
+  0x11768 %s in '%s: INFO: STARTING ETW LOGGING FOR QCSK EXTENSION: %s'
+  0x117a0 %s in '%s: ERROR: First SMC to SKExtension is not memory donate SMC from SCM driver.'
+  0x11800 %s in 'INFO: TRUSTLET %s LAUNCHED WITH VERSION %s.'
+  0x11800 %s in 'INFO: TRUSTLET %s LAUNCHED WITH VERSION %s.'
+  counts={'%s': 5}
+
+=== PROC TOKENS PER WINDOW ===
+W1
+  proc: 1 [('0x11b80', 'A', 'ERROR: Processing SMC Id 0x%llx failed in process_hyp_mem_protect_assign.')]
+  PIL: 5 [('0x11c18', 'A', 'INFO: Received SMC TZ_PIL_INIT_ID.'), ('0x11c40', 'A', 'INFO: SMC Id TZ_PIL_INIT_ID(0x%llx) successfully completed in SKExt.'), ('0x11c90', 'A', 'ERROR: SMC Id TZ_PIL_INIT_ID(0x%llx) failed with error code 0x%x.'), ('0x11cd8', 'A', 'INFO: Received SMC TZ_PIL_AUTH_RESET_ID.'), ('0x11d10', 'A', 'INFO: SMC Id TZ_PIL_AUTH_RESET_ID(0x%llx) successfully completed in SKExt.')]
+  TZ: 5 [('0x11c18', 'A', 'INFO: Received SMC TZ_PIL_INIT_ID.'), ('0x11c40', 'A', 'INFO: SMC Id TZ_PIL_INIT_ID(0x%llx) successfully completed in SKExt.'), ('0x11c90', 'A', 'ERROR: SMC Id TZ_PIL_INIT_ID(0x%llx) failed with error code 0x%x.'), ('0x11cd8', 'A', 'INFO: Received SMC TZ_PIL_AUTH_RESET_ID.'), ('0x11d10', 'A', 'INFO: SMC Id TZ_PIL_AUTH_RESET_ID(0x%llx) successfully completed in SKExt.')]
+  SMC: 6 [('0x11b80', 'A', 'ERROR: Processing SMC Id 0x%llx failed in process_hyp_mem_protect_assign.'), ('0x11c18', 'A', 'INFO: Received SMC TZ_PIL_INIT_ID.'), ('0x11c40', 'A', 'INFO: SMC Id TZ_PIL_INIT_ID(0x%llx) successfully completed in SKExt.'), ('0x11c90', 'A', 'ERROR: SMC Id TZ_PIL_INIT_ID(0x%llx) failed with error code 0x%x.'), ('0x11cd8', 'A', 'INFO: Received SMC TZ_PIL_AUTH_RESET_ID.'), ('0x11d10', 'A', 'INFO: SMC Id TZ_PIL_AUTH_RESET_ID(0x%llx) successfully completed in SKExt.')]
+W2
+  proc: 4 [('0x124a0', 'A', '%s: INFO: Deleting Node 0x%llx proc 0x%x'), ('0x124d0', 'A', '%s: ERROR: Failure finding SHMBridge map node(proc:0x%llx).'), ('0x12510', 'A', 'Received SMC TZ_PIL_INIT_ID for proc 0x%llx.'), ('0x12560', 'A', '%s: ERROR: A valid SHMBridge already exists for proc 0x%llx, PIL_INIT_ID call made before teardown.')]
+  PIL: 3 [('0x12510', 'A', 'Received SMC TZ_PIL_INIT_ID for proc 0x%llx.'), ('0x12540', 'A', 'call_pil_init_image_api_ns'), ('0x12560', 'A', '%s: ERROR: A valid SHMBridge already exists for proc 0x%llx, PIL_INIT_ID call made before teardown.')]
+  TZ: 1 [('0x12510', 'A', 'Received SMC TZ_PIL_INIT_ID for proc 0x%llx.')]
+  SMC: 1 [('0x12510', 'A', 'Received SMC TZ_PIL_INIT_ID for proc 0x%llx.')]
+W3
+  SMC: 1 [('0x117a0', 'A', '%s: ERROR: First SMC to SKExtension is not memory donate SMC from SCM driver.')]
+  SCM: 1 [('0x117a0', 'A', '%s: ERROR: First SMC to SKExtension is not memory donate SMC from SCM driver.')]
+
+=== BINARY-WIDE PROC TOKENS ===
+MPSS: 0
+WCNSS: 0
+MDSP: 0
+ADSP: 0
+GPU: 2
+  0x18520 A 'gpu_ucode_set_state'
+  0x2354f A 'GPupA'
+SUBSYS: 20
+  0x11f50 A 'INFO: Received SMC TZ_PIL_IS_SUBSYS_SUPPORTED_ID.'
+  0x11f88 A 'INFO: Received SMC TZ_PIL_IS_SUBSYS_MANDATED_ID.'
+  0x120a0 A 'INFO: Received SMC TZ_SUBSYS_SET_STATE_ID.'
+  0x120d0 A 'INFO: SMC Id TZ_SUBSYS_SET_STATE_ID(0x%llx) successfully completed in SKExt.'
+  0x12120 A 'ERROR: SMC Id TZ_SUBSYS_SET_STATE_ID(0x%llx) failed with error code 0x%x.'
+  0x12840 A '%s: ERROR: Failure bringing subsystem (0x%llx) out of reset (err code:0x%x).'
+  0x128e0 A '%s: ERROR: Cannot find SHMBridge info for the subsystem(internal error) proc:0x%llx.'
+  0x12bb0 A '%s: INFO: Successfully unlocked subsystem for proc type 0x%llx.'
+  0x12c00 A '%s: ERROR: Cannot find SHMBridge info for the subsystem(internal error).'
+  0x12ca0 A '%s: ERROR: Failure unlocking subsystem (0x%llx) with err code:0x%x. SHMBridge with TZ will not be removed.'
+  0x13f48 A '%s: ERROR: Found mapped PIL subsys states (error code:0x%x).'
+  0x14108 A 'ERROR: Subsystem 0x%x: state: 0x%x'
+  0x17eb0 A '%s Map to subsys VM failed'
+  0x18080 A 'PILSubsys_bringUp'
+  0x180a8 A 'PILSubsys_tearDown'
+  0x180c0 A 'PILSubsys_setState'
+  0x180d8 A 'PILSubsys_memAssign'
+  0x18108 A 'PILSubsys_verifyMetadata'
+  0x18170 A 'Error shutting down subsystem [%d]'
+  0x18380 A '%s Map subsys region failed'
+GFXSUC: 0
+MODEM: 0
+VENUS: 0
+SLPI: 1
+  0x18590 A '%s SLPI xPU setup failed'
+CDSP: 2
+  0x183a0 A 'cdsp_bring_up'
+  0x183b0 A 'cdsp_tear_down'
+SPSS: 2
+  0x18538 A 'spss_bring_up'
+  0x18570 A 'spss_tear_down'
+PGCM: 0
+IMEM: 0
+proc: 33
+  0x116e0 A 'ERROR: Exception occurred in processing SMC (0x%llx) at address (0x%llx) with exception code(0x%x).'
+  0x118f0 A '%s: ERROR: Failure processing assign rules in ACPI(error code:0x%x).'
+  0x11b80 A 'ERROR: Processing SMC Id 0x%llx failed in process_hyp_mem_protect_assign.'
+  0x12350 A '%s: INFO: Allocated Node 0x%llx proc 0x%x'
+  0x12380 A '%s: INFO: Added bridge map for proc_type:0x%llx base:0x%llx size:0x%llx handle:0x%llx.'
+  0x123f0 A '%s: WARN: Cannot find SHMBridges for given proc_type (0x%llx).'
+  0x124a0 A '%s: INFO: Deleting Node 0x%llx proc 0x%x'
+  0x124d0 A '%s: ERROR: Failure finding SHMBridge map node(proc:0x%llx).'
+  0x12510 A 'Received SMC TZ_PIL_INIT_ID for proc 0x%llx.'
+  0x12560 A '%s: ERROR: A valid SHMBridge already exists for proc 0x%llx, PIL_INIT_ID call made before teardown.'
+  0x12708 A 'Finished SMC TZ_PIL_INIT_ID for proc 0x%llx.'
+  0x12760 A '%s: INFO: Received SMC TZ_PIL_AUTH_RESET_ID for proc_type 0x%llx.'
+  0x127f8 A '%s: INFO: SHMBridge created sucessfully for proc:0x%llx'
+  0x128e0 A '%s: ERROR: Cannot find SHMBridge info for the subsystem(internal error) proc:0x%llx.'
+  0x12940 A '%s: INFO: Finished SMC TZ_PIL_AUTH_RESET_ID for proc_type 0x%llx.'
+  0x129a8 A '%s: Received SMC TZ_PIL_MEM_ID for proc 0x%x.'
+  0x12a40 A '%s: INFO: Successfully added memory region(base:0x%llx size:0x%llx) to bridge map for proc:0x%llx.'
+  0x12b28 A '%s: Finished SMC TZ_PIL_MEM_ID for proc 0x%x.'
+  0x12b78 A '%s: Received SMC TZ_PIL_UNLOCK_XPU_ID for proc 0x%llx.'
+  0x12bb0 A '%s: INFO: Successfully unlocked subsystem for proc type 0x%llx.'
+PIL: 62
+  0x11c18 A 'INFO: Received SMC TZ_PIL_INIT_ID.'
+  0x11c40 A 'INFO: SMC Id TZ_PIL_INIT_ID(0x%llx) successfully completed in SKExt.'
+  0x11c90 A 'ERROR: SMC Id TZ_PIL_INIT_ID(0x%llx) failed with error code 0x%x.'
+  0x11cd8 A 'INFO: Received SMC TZ_PIL_AUTH_RESET_ID.'
+  0x11d10 A 'INFO: SMC Id TZ_PIL_AUTH_RESET_ID(0x%llx) successfully completed in SKExt.'
+  0x11d60 A 'ERROR: SMC Id TZ_PIL_AUTH_RESET_ID(0x%llx) failed with error code 0x%x.'
+  0x11db0 A 'INFO: Received SMC TZ_PIL_MEM_ID.'
+  0x11de0 A 'INFO: SMC Id TZ_PIL_MEM_ID(0x%llx) successfully completed in SKExt.'
+  0x11e30 A 'ERROR: SMC Id TZ_PIL_MEM_ID(0x%llx) failed with error code 0x%x.'
+  0x11e78 A 'INFO: Received SMC TZ_PIL_UNLOCK_XPU_ID.'
+  0x11eb0 A 'INFO: SMC Id TZ_PIL_UNLOCK_XPU_ID(0x%llx) successfully completed in SKExt.'
+  0x11f00 A 'ERROR: SMC Id TZ_PIL_UNLOCK_XPU_ID(0x%llx) failed with error code 0x%x.'
+  0x11f50 A 'INFO: Received SMC TZ_PIL_IS_SUBSYS_SUPPORTED_ID.'
+  0x11f88 A 'INFO: Received SMC TZ_PIL_IS_SUBSYS_MANDATED_ID.'
+  0x12510 A 'Received SMC TZ_PIL_INIT_ID for proc 0x%llx.'
+  0x12540 A 'call_pil_init_image_api_ns'
+  0x12560 A '%s: ERROR: A valid SHMBridge already exists for proc 0x%llx, PIL_INIT_ID call made before teardown.'
+  0x12650 A '%s: ERROR: Failure calling pil_init_image_api_ns(retval:0x%x).'
+  0x12708 A 'Finished SMC TZ_PIL_INIT_ID for proc 0x%llx.'
+  0x12738 A 'call_pil_auth_reset_api_ns'
+TZ: 38
+  0x11ac0 A 'INFO: SMC Id TZ_TREE_SKEXT_INFO_ID(0x%llx) successfully completed in SKExt.'
+  0x11c18 A 'INFO: Received SMC TZ_PIL_INIT_ID.'
+  0x11c40 A 'INFO: SMC Id TZ_PIL_INIT_ID(0x%llx) successfully completed in SKExt.'
+  0x11c90 A 'ERROR: SMC Id TZ_PIL_INIT_ID(0x%llx) failed with error code 0x%x.'
+  0x11cd8 A 'INFO: Received SMC TZ_PIL_AUTH_RESET_ID.'
+  0x11d10 A 'INFO: SMC Id TZ_PIL_AUTH_RESET_ID(0x%llx) successfully completed in SKExt.'
+  0x11d60 A 'ERROR: SMC Id TZ_PIL_AUTH_RESET_ID(0x%llx) failed with error code 0x%x.'
+  0x11db0 A 'INFO: Received SMC TZ_PIL_MEM_ID.'
+  0x11de0 A 'INFO: SMC Id TZ_PIL_MEM_ID(0x%llx) successfully completed in SKExt.'
+  0x11e30 A 'ERROR: SMC Id TZ_PIL_MEM_ID(0x%llx) failed with error code 0x%x.'
+  0x11e78 A 'INFO: Received SMC TZ_PIL_UNLOCK_XPU_ID.'
+  0x11eb0 A 'INFO: SMC Id TZ_PIL_UNLOCK_XPU_ID(0x%llx) successfully completed in SKExt.'
+  0x11f00 A 'ERROR: SMC Id TZ_PIL_UNLOCK_XPU_ID(0x%llx) failed with error code 0x%x.'
+  0x11f50 A 'INFO: Received SMC TZ_PIL_IS_SUBSYS_SUPPORTED_ID.'
+  0x11f88 A 'INFO: Received SMC TZ_PIL_IS_SUBSYS_MANDATED_ID.'
+  0x11fc0 A 'INFO: Received SMC TZ_MEM_PROTECT_VIDEO_VAR.'
+  0x11ff0 A 'INFO:  SMC Id TZ_MEM_PROTECT_VIDEO_VAR(0x%llx) successfully completed in SKExt.'
+  0x12050 A 'ERROR: SMC Id TZ_MEM_PROTECT_VIDEO_VAR(0x%llx) failed with error code 0x%x.'
+  0x120a0 A 'INFO: Received SMC TZ_SUBSYS_SET_STATE_ID.'
+  0x120d0 A 'INFO: SMC Id TZ_SUBSYS_SET_STATE_ID(0x%llx) successfully completed in SKExt.'
+SMC: 57
+  0x116e0 A 'ERROR: Exception occurred in processing SMC (0x%llx) at address (0x%llx) with exception code(0x%x).'
+  0x117a0 A '%s: ERROR: First SMC to SKExtension is not memory donate SMC from SCM driver.'
+  0x11830 A '%s: ERROR: Received duplicate SHMBridge SMC from TrEE.'
+  0x11ac0 A 'INFO: SMC Id TZ_TREE_SKEXT_INFO_ID(0x%llx) successfully completed in SKExt.'
+  0x11b10 A 'INFO: Received SMC HYP_MEM_PROTECT_ASSIGN.'
+  0x11b80 A 'ERROR: Processing SMC Id 0x%llx failed in process_hyp_mem_protect_assign.'
+  0x11c18 A 'INFO: Received SMC TZ_PIL_INIT_ID.'
+  0x11c40 A 'INFO: SMC Id TZ_PIL_INIT_ID(0x%llx) successfully completed in SKExt.'
+  0x11c90 A 'ERROR: SMC Id TZ_PIL_INIT_ID(0x%llx) failed with error code 0x%x.'
+  0x11cd8 A 'INFO: Received SMC TZ_PIL_AUTH_RESET_ID.'
+  0x11d10 A 'INFO: SMC Id TZ_PIL_AUTH_RESET_ID(0x%llx) successfully completed in SKExt.'
+  0x11d60 A 'ERROR: SMC Id TZ_PIL_AUTH_RESET_ID(0x%llx) failed with error code 0x%x.'
+  0x11db0 A 'INFO: Received SMC TZ_PIL_MEM_ID.'
+  0x11de0 A 'INFO: SMC Id TZ_PIL_MEM_ID(0x%llx) successfully completed in SKExt.'
+  0x11e30 A 'ERROR: SMC Id TZ_PIL_MEM_ID(0x%llx) failed with error code 0x%x.'
+  0x11e78 A 'INFO: Received SMC TZ_PIL_UNLOCK_XPU_ID.'
+  0x11eb0 A 'INFO: SMC Id TZ_PIL_UNLOCK_XPU_ID(0x%llx) successfully completed in SKExt.'
+  0x11f00 A 'ERROR: SMC Id TZ_PIL_UNLOCK_XPU_ID(0x%llx) failed with error code 0x%x.'
+  0x11f50 A 'INFO: Received SMC TZ_PIL_IS_SUBSYS_SUPPORTED_ID.'
+  0x11f88 A 'INFO: Received SMC TZ_PIL_IS_SUBSYS_MANDATED_ID.'
+SCM: 1
+  0x117a0 A '%s: ERROR: First SMC to SKExtension is not memory donate SMC from SCM driver.'
+WLAN: 0
+wlanmdsp: 0
+.mbn: 0
+VedPil: 0
+pil_init_image: 4
+  0x12540 A 'call_pil_init_image_api_ns'
+  0x12650 A '%s: ERROR: Failure calling pil_init_image_api_ns(retval:0x%x).'
+  0x18198 A 'pil_init_image_api_ns'
+  0x18250 A 'pil_init_image_to_tz'
+call_pil: 5
+  0x12540 A 'call_pil_init_image_api_ns'
+  0x12738 A 'call_pil_auth_reset_api_ns'
+  0x12988 A 'call_pil_mem_area_api_ns'
+  0x12b58 A 'call_pil_unlock_area_api_ns'
+  0x12d48 A 'call_pil_set_state_api_ns'

@@ -1,0 +1,252 @@
+/home/signalss/a71/artifacts/android/gpt-head.bin 163840 5baa27ff4c1682938c522445ff21237a5c4d2b4858063371090a4b33e7d5571b hdr 4096
+ cur 1 bak 31218687 pelba 2 num 36 esz 128
+ sec 4096 eoff 8192 pop 32 logrows []
+  idx16 (16, 'dqmdbg', 42507, 46602, 16777216) idx32 (32, 'userdata', 2475264, 31218654, 117732929536)
+   (1, 'modemst1', 264, 775, 2097152)
+   (2, 'modemst2', 776, 1287, 2097152)
+   (3, 'fsc', 1288, 1288, 4096)
+   (4, 'ssd', 1289, 1290, 8192)
+   (5, 'persist', 1291, 9482, 33554432)
+   (6, 'efs', 9483, 14602, 20971520)
+   (7, 'param', 14603, 17674, 12582912)
+   (8, 'debug', 17675, 20234, 10485760)
+   (9, 'sec_efs', 20235, 25354, 20971520)
+   (10, 'misc', 25355, 25610, 1048576)
+   (11, 'keystore', 25611, 25738, 524288)
+   (12, 'bota', 25739, 35978, 41943040)
+   (13, 'fota', 35979, 41354, 22020096)
+   (14, 'persistent', 41355, 41482, 524288)
+   (15, 'steady', 41483, 42506, 4194304)
+   (16, 'dqmdbg', 42507, 46602, 16777216)
+   (17, 'apnhlos', 46603, 70922, 99614720)
+   (18, 'modem', 70923, 92682, 89128960)
+   (19, 'dsp', 92683, 100874, 33554432)
+   (20, 'dtbo', 100875, 103434, 10485760)
+   (21, 'boot', 103435, 119818, 67108864)
+   (22, 'recovery', 119819, 140015, 82726912)
+   (23, 'vbmeta_samsung', 140016, 140031, 65536)
+   (24, 'metadata', 140032, 148223, 33554432)
+   (25, 'super', 148224, 2114303, 8053063680)
+   (26, 'prism', 2114304, 2293503, 734003200)
+   (27, 'optics', 2293504, 2344703, 209715200)
+   (28, 'cache', 2344704, 2447103, 419430400)
+   (29, 'hidden', 2447104, 2449663, 10485760)
+   (30, 'omr', 2449664, 2462463, 52428800)
+   (31, 'spu', 2462464, 2475263, 52428800)
+   (32, 'userdata', 2475264, 31218654, 117732929536)
+/home/signalss/a71/artifacts/android/gpt-tail.bin 12288 5d354c9d30951a3b2e6beeaf0d710e0c913c2f480e2f23407d37115b24fc0599 hdr 8192
+ cur 31218687 bak 1 pelba 31218655 num 36 esz 128
+ ENTRIES-ABSENT/BAD
+/home/signalss/a71/tmp/work/device-pull/gpt-head.bin 163840 5baa27ff4c1682938c522445ff21237a5c4d2b4858063371090a4b33e7d5571b hdr 4096
+ cur 1 bak 31218687 pelba 2 num 36 esz 128
+ sec 4096 eoff 8192 pop 32 logrows []
+  idx16 (16, 'dqmdbg', 42507, 46602, 16777216) idx32 (32, 'userdata', 2475264, 31218654, 117732929536)
+   (1, 'modemst1', 264, 775, 2097152)
+   (2, 'modemst2', 776, 1287, 2097152)
+   (3, 'fsc', 1288, 1288, 4096)
+   (4, 'ssd', 1289, 1290, 8192)
+   (5, 'persist', 1291, 9482, 33554432)
+   (6, 'efs', 9483, 14602, 20971520)
+   (7, 'param', 14603, 17674, 12582912)
+   (8, 'debug', 17675, 20234, 10485760)
+   (9, 'sec_efs', 20235, 25354, 20971520)
+   (10, 'misc', 25355, 25610, 1048576)
+   (11, 'keystore', 25611, 25738, 524288)
+   (12, 'bota', 25739, 35978, 41943040)
+   (13, 'fota', 35979, 41354, 22020096)
+   (14, 'persistent', 41355, 41482, 524288)
+   (15, 'steady', 41483, 42506, 4194304)
+   (16, 'dqmdbg', 42507, 46602, 16777216)
+   (17, 'apnhlos', 46603, 70922, 99614720)
+   (18, 'modem', 70923, 92682, 89128960)
+   (19, 'dsp', 92683, 100874, 33554432)
+   (20, 'dtbo', 100875, 103434, 10485760)
+   (21, 'boot', 103435, 119818, 67108864)
+   (22, 'recovery', 119819, 140015, 82726912)
+   (23, 'vbmeta_samsung', 140016, 140031, 65536)
+   (24, 'metadata', 140032, 148223, 33554432)
+   (25, 'super', 148224, 2114303, 8053063680)
+   (26, 'prism', 2114304, 2293503, 734003200)
+   (27, 'optics', 2293504, 2344703, 209715200)
+   (28, 'cache', 2344704, 2447103, 419430400)
+   (29, 'hidden', 2447104, 2449663, 10485760)
+   (30, 'omr', 2449664, 2462463, 52428800)
+   (31, 'spu', 2462464, 2475263, 52428800)
+   (32, 'userdata', 2475264, 31218654, 117732929536)
+/home/signalss/a71/tmp/work/device-pull/gpt-sda-head-before-rename.bin 163922 0a0fc75645ac55e55fc3a4f193a34f810f68948fe4befe719c0374fa9c18bbf1 hdr 4096
+ cur 1 bak 31218687 pelba 2 num 36 esz 128
+ sec 4096 eoff 8192 pop 32 logrows []
+  idx16 (16, 'dqmdbg', 42507, 46602, 16777216) idx32 (32, 'userdata', 2475264, 31218654, 117732929536)
+   (1, 'modemst1', 264, 775, 2097152)
+   (2, 'modemst2', 776, 1287, 2097152)
+   (3, 'fsc', 1288, 1288, 4096)
+   (4, 'ssd', 1289, 1290, 8192)
+   (5, 'persist', 1291, 9482, 33554432)
+   (6, 'efs', 9483, 14602, 20971520)
+   (7, 'param', 14603, 17674, 12582912)
+   (8, 'debug', 17675, 20234, 10485760)
+   (9, 'sec_efs', 20235, 25354, 20971520)
+   (10, 'misc', 25355, 25610, 1048576)
+   (11, 'keystore', 25611, 25738, 524288)
+   (12, 'bota', 25739, 35978, 41943040)
+   (13, 'fota', 35979, 41354, 22020096)
+   (14, 'persistent', 41355, 41482, 524288)
+   (15, 'steady', 41483, 42506, 4194304)
+   (16, 'dqmdbg', 42507, 46602, 16777216)
+   (17, 'apnhlos', 46603, 70922, 99614720)
+   (18, 'modem', 70923, 92682, 89128960)
+   (19, 'dsp', 92683, 100874, 33554432)
+   (20, 'dtbo', 100875, 103434, 10485760)
+   (21, 'boot', 103435, 119818, 67108864)
+   (22, 'recovery', 119819, 140015, 82726912)
+   (23, 'vbmeta_samsung', 140016, 140031, 65536)
+   (24, 'metadata', 140032, 148223, 33554432)
+   (25, 'super', 148224, 2114303, 8053063680)
+   (26, 'prism', 2114304, 2293503, 734003200)
+   (27, 'optics', 2293504, 2344703, 209715200)
+   (28, 'cache', 2344704, 2447103, 419430400)
+   (29, 'hidden', 2447104, 2449663, 10485760)
+   (30, 'omr', 2449664, 2462463, 52428800)
+   (31, 'spu', 2462464, 2475263, 52428800)
+   (32, 'userdata', 2475264, 31218654, 117732929536)
+/home/signalss/a71/tmp/work/device-pull/gpt-sda-tail-before-rename.bin 163922 6d96ab433eebf7f026d04a8463eff6dc77a164c0132c5281d151bd1f116c7d45 hdr 159744
+ cur 31218687 bak 1 pelba 31218655 num 36 esz 128
+ sec 4096 eoff 28672 pop 32 logrows []
+  idx16 (16, 'dqmdbg', 42507, 46602, 16777216) idx32 (32, 'userdata', 2475264, 31218654, 117732929536)
+   (1, 'modemst1', 264, 775, 2097152)
+   (2, 'modemst2', 776, 1287, 2097152)
+   (3, 'fsc', 1288, 1288, 4096)
+   (4, 'ssd', 1289, 1290, 8192)
+   (5, 'persist', 1291, 9482, 33554432)
+   (6, 'efs', 9483, 14602, 20971520)
+   (7, 'param', 14603, 17674, 12582912)
+   (8, 'debug', 17675, 20234, 10485760)
+   (9, 'sec_efs', 20235, 25354, 20971520)
+   (10, 'misc', 25355, 25610, 1048576)
+   (11, 'keystore', 25611, 25738, 524288)
+   (12, 'bota', 25739, 35978, 41943040)
+   (13, 'fota', 35979, 41354, 22020096)
+   (14, 'persistent', 41355, 41482, 524288)
+   (15, 'steady', 41483, 42506, 4194304)
+   (16, 'dqmdbg', 42507, 46602, 16777216)
+   (17, 'apnhlos', 46603, 70922, 99614720)
+   (18, 'modem', 70923, 92682, 89128960)
+   (19, 'dsp', 92683, 100874, 33554432)
+   (20, 'dtbo', 100875, 103434, 10485760)
+   (21, 'boot', 103435, 119818, 67108864)
+   (22, 'recovery', 119819, 140015, 82726912)
+   (23, 'vbmeta_samsung', 140016, 140031, 65536)
+   (24, 'metadata', 140032, 148223, 33554432)
+   (25, 'super', 148224, 2114303, 8053063680)
+   (26, 'prism', 2114304, 2293503, 734003200)
+   (27, 'optics', 2293504, 2344703, 209715200)
+   (28, 'cache', 2344704, 2447103, 419430400)
+   (29, 'hidden', 2447104, 2449663, 10485760)
+   (30, 'omr', 2449664, 2462463, 52428800)
+   (31, 'spu', 2462464, 2475263, 52428800)
+   (32, 'userdata', 2475264, 31218654, 117732929536)
+/home/signalss/a71/tmp/work/device-pull/gpt-after-rename.bin 41039 893d7446b0697cd342bd570eee2ab7b373e6d9c152adf1be83bc49288352d810 hdr 0
+ cur 1 bak 31218687 pelba 2 num 36 esz 128
+ sec 4096 eoff 4096 pop 32 logrows []
+  idx16 (16, 'dqmdbg', 42507, 46602, 16777216) idx32 (32, 'darwin', 2475264, 31218654, 117732929536)
+   (1, 'modemst1', 264, 775, 2097152)
+   (2, 'modemst2', 776, 1287, 2097152)
+   (3, 'fsc', 1288, 1288, 4096)
+   (4, 'ssd', 1289, 1290, 8192)
+   (5, 'persist', 1291, 9482, 33554432)
+   (6, 'efs', 9483, 14602, 20971520)
+   (7, 'param', 14603, 17674, 12582912)
+   (8, 'debug', 17675, 20234, 10485760)
+   (9, 'sec_efs', 20235, 25354, 20971520)
+   (10, 'misc', 25355, 25610, 1048576)
+   (11, 'keystore', 25611, 25738, 524288)
+   (12, 'bota', 25739, 35978, 41943040)
+   (13, 'fota', 35979, 41354, 22020096)
+   (14, 'persistent', 41355, 41482, 524288)
+   (15, 'steady', 41483, 42506, 4194304)
+   (16, 'dqmdbg', 42507, 46602, 16777216)
+   (17, 'apnhlos', 46603, 70922, 99614720)
+   (18, 'modem', 70923, 92682, 89128960)
+   (19, 'dsp', 92683, 100874, 33554432)
+   (20, 'dtbo', 100875, 103434, 10485760)
+   (21, 'boot', 103435, 119818, 67108864)
+   (22, 'recovery', 119819, 140015, 82726912)
+   (23, 'vbmeta_samsung', 140016, 140031, 65536)
+   (24, 'metadata', 140032, 148223, 33554432)
+   (25, 'super', 148224, 2114303, 8053063680)
+   (26, 'prism', 2114304, 2293503, 734003200)
+   (27, 'optics', 2293504, 2344703, 209715200)
+   (28, 'cache', 2344704, 2447103, 419430400)
+   (29, 'hidden', 2447104, 2449663, 10485760)
+   (30, 'omr', 2449664, 2462463, 52428800)
+   (31, 'spu', 2462464, 2475263, 52428800)
+   (32, 'darwin', 2475264, 31218654, 117732929536)
+/home/signalss/a71/tmp/work/device-pull/gpt-tail.bin 12288 5d354c9d30951a3b2e6beeaf0d710e0c913c2f480e2f23407d37115b24fc0599 hdr 8192
+ cur 31218687 bak 1 pelba 31218655 num 36 esz 128
+ ENTRIES-ABSENT/BAD
+/home/signalss/a71/tmp/harvest2/out/gpt-tail.bin 163840 0a12fe277c5520d62148e9d8dad59037b9af53a448c025cfe7f3b2035f25715a hdr 159744
+ cur 31218687 bak 1 pelba 31218655 num 36 esz 128
+ sec 4096 eoff 28672 pop 32 logrows []
+  idx16 (16, 'dqmdbg', 42507, 46602, 16777216) idx32 (32, 'darwin', 2475264, 31218654, 117732929536)
+   (1, 'modemst1', 264, 775, 2097152)
+   (2, 'modemst2', 776, 1287, 2097152)
+   (3, 'fsc', 1288, 1288, 4096)
+   (4, 'ssd', 1289, 1290, 8192)
+   (5, 'persist', 1291, 9482, 33554432)
+   (6, 'efs', 9483, 14602, 20971520)
+   (7, 'param', 14603, 17674, 12582912)
+   (8, 'debug', 17675, 20234, 10485760)
+   (9, 'sec_efs', 20235, 25354, 20971520)
+   (10, 'misc', 25355, 25610, 1048576)
+   (11, 'keystore', 25611, 25738, 524288)
+   (12, 'bota', 25739, 35978, 41943040)
+   (13, 'fota', 35979, 41354, 22020096)
+   (14, 'persistent', 41355, 41482, 524288)
+   (15, 'steady', 41483, 42506, 4194304)
+   (16, 'dqmdbg', 42507, 46602, 16777216)
+   (17, 'apnhlos', 46603, 70922, 99614720)
+   (18, 'modem', 70923, 92682, 89128960)
+   (19, 'dsp', 92683, 100874, 33554432)
+   (20, 'dtbo', 100875, 103434, 10485760)
+   (21, 'boot', 103435, 119818, 67108864)
+   (22, 'recovery', 119819, 140015, 82726912)
+   (23, 'vbmeta_samsung', 140016, 140031, 65536)
+   (24, 'metadata', 140032, 148223, 33554432)
+   (25, 'super', 148224, 2114303, 8053063680)
+   (26, 'prism', 2114304, 2293503, 734003200)
+   (27, 'optics', 2293504, 2344703, 209715200)
+   (28, 'cache', 2344704, 2447103, 419430400)
+   (29, 'hidden', 2447104, 2449663, 10485760)
+   (30, 'omr', 2449664, 2462463, 52428800)
+   (31, 'spu', 2462464, 2475263, 52428800)
+   (32, 'darwin', 2475264, 31218654, 117732929536)
+/home/signalss/galaxy-a71-win11arm/tmp/phase-winpe-real1/disk.img.bak-gpt 22016 8c35ed77d232dd0645a701a8a00039df0cf22c69f50f67c53c40dc256e2f4d71 hdr 512
+ cur 1 bak 2097151 pelba 2 num 32 esz 128
+ sec 4096 eoff 4608 pop 2 logrows []
+  idx16 None idx32 None
+   (5, 'ESP', 34, 262177, 1073741824)
+   (6, 'userdata', 262178, 2097117, 7515914240)
+---project bins---
+/home/signalss/galaxy-a71-win11arm/vendor/drivers/Drivers/Camera/Platform/com.qti.tuned.default.bin 8271216
+/home/signalss/galaxy-a71-win11arm/vendor/drivers/Drivers/SOC/SMMU/SMMC.bin 618
+/home/signalss/galaxy-a71-win11arm/vendor/drivers/Drivers/SOC/SMMU/SMMCpatched.bin 484
+/home/signalss/galaxy-a71-win11arm/vendor/drivers/Drivers/WLAN/bdwlan.bin 26328
+/home/signalss/galaxy-a71-win11arm/vendor/drivers/Drivers/Bluetooth/BTFMUART/apnv10.bin 1243
+/home/signalss/galaxy-a71-win11arm/vendor/drivers/Drivers/Bluetooth/BTFMUART/crnv20.bin 3936
+/home/signalss/galaxy-a71-win11arm/vendor/drivers/Drivers/Bluetooth/BTFMUART/crnv21.bin 4710
+/home/signalss/galaxy-a71-win11arm/vendor/drivers/Drivers/Bluetooth/BTFMUART/apnv11.bin 4875
+/home/signalss/galaxy-a71-win11arm/vendor/drivers/Drivers/Bluetooth/BTFMUART/crnv11.bin 2798
+/home/signalss/galaxy-a71-win11arm/vendor/drivers/Extensions/Subsystems/Compute/RCDS.bin 1172
+/home/signalss/galaxy-a71-win11arm/vendor/drivers/Extensions/Subsystems/Modem/RAMS.bin 884
+/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Drivers/Camera/Platform/com.qti.tuned.default.bin 8271216
+/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Drivers/SOC/SMMU/SMMC.bin 618
+/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Drivers/SOC/SMMU/SMMCpatched.bin 484
+/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Drivers/WLAN/bdwlan.bin 26328
+/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Drivers/Bluetooth/BTFMUART/apnv10.bin 1243
+/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Drivers/Bluetooth/BTFMUART/crnv20.bin 3936
+/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Drivers/Bluetooth/BTFMUART/crnv21.bin 4710
+/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Drivers/Bluetooth/BTFMUART/apnv11.bin 4875
+/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Drivers/Bluetooth/BTFMUART/crnv11.bin 2798
+/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Extensions/Subsystems/Compute/RCDS.bin 1172
+/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Extensions/Subsystems/Modem/RAMS.bin 884
+/home/signalss/galaxy-a71-win11arm/tmp/phase-wimstage/test/fake-drivers/NotADriver/blob.bin 12

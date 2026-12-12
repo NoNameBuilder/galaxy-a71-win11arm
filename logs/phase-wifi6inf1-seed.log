@@ -1,0 +1,2 @@
+live INF parse OK: 4 INFs, dest13 fw entries=3 (wlanmdsp.mbn/bdwlan.bin/data.msc), bdwlan30/regdb/.ini=0
+FAIL: audit token missing: 'WlanFWFiles      = 13'

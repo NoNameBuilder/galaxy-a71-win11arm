@@ -1,0 +1,62 @@
+PASS  orig img size+sha pinned  1488896 82aad9fb61a6
+PASS  orig shim sha + gzip EOF unused388050
+PASS  orig FD sha+size pinned  b908c6658121
+PASS  orig inner len+sha pinned modules=92  6664200 665ba6c76afb
+PASS  orig APRIORI count=71  n=71
+PASS  orig GUID->UI-name names exact pair absent-or-present
+PASS  orig img read-only hash stable
+PASS  fd2 img size+sha pinned  1517568 c4ff708b7f6a
+PASS  fd2 shim sha + gzip EOF unused388050
+PASS  fd2 FD sha+size pinned  0c30ac8a31ef
+PASS  fd2 inner len+sha pinned modules=94  8896520 3e985b629a2a
+PASS  fd2 APRIORI count=71  n=71
+PASS  fd2 GUID->UI-name names exact pair absent-or-present
+PASS  fd2 img read-only hash stable
+PASS  fd16 img size+sha pinned  1564672 daf48e92b02f
+PASS  fd16 shim sha + gzip EOF unused388050
+PASS  fd16 FD sha+size pinned  1b12a6d27987
+PASS  fd16 inner len+sha pinned modules=97  9232392 a6a29c24b164
+PASS  fd16 APRIORI count=73  n=73
+PASS  fd16 GUID->UI-name names exact pair absent-or-present
+PASS  fd16 img read-only hash stable
+PASS  fd17 img size+sha pinned  1564672 f155fde385ac
+PASS  fd17 shim sha + gzip EOF unused388050
+PASS  fd17 FD sha+size pinned  1521ec9d51ec
+PASS  fd17 inner len+sha pinned modules=97  9232392 060d51b06c20
+PASS  fd17 APRIORI count=73  n=73
+PASS  fd17 GUID->UI-name names exact pair absent-or-present
+PASS  fd17 img read-only hash stable
+PASS  orig XhciPciEmulation ABSENT guid+name+APRIORI  guidhits=0
+PASS  orig XhciDxe ABSENT guid+name+APRIORI  guidhits=0
+PASS  fd2 XhciPciEmulation ABSENT guid+name+APRIORI  guidhits=0
+PASS  fd2 XhciDxe ABSENT guid+name+APRIORI  guidhits=0
+PASS  fd16 XhciPciEmulation PRESENT idx63 FFS41266 PE40960 sha pinned type0x07 peoff0xe58  idx=[63] ffs=41266 pe=40960
+PASS  fd16 XhciPciEmulation APRIORI idx53  apidx=53
+PASS  fd16 XhciDxe PRESENT idx64 FFS98352 PE98304 sha pinned type0x07 peoff0xe58  idx=[64] ffs=98352 pe=98304
+PASS  fd16 XhciDxe APRIORI idx54  apidx=54
+PASS  fd17 XhciPciEmulation PRESENT idx63 FFS41266 PE40960 sha pinned type0x07 peoff0xe58  idx=[63] ffs=41266 pe=40960
+PASS  fd17 XhciPciEmulation APRIORI idx53  apidx=53
+PASS  fd17 XhciDxe PRESENT idx64 FFS98352 PE98304 sha pinned type0x07 peoff0xe58  idx=[64] ffs=98352 pe=98304
+PASS  fd17 XhciDxe APRIORI idx54  apidx=54
+PASS  fd16==fd17 XhciPciEmulation FFS+PE byte-identical  ffs_sha=4a1902155ae0 pe_sha=2b6b7290b9dd off16=5214400 off17=5214368
+PASS  fd16==fd17 XhciDxe FFS+PE byte-identical  ffs_sha=af3d11165a86 pe_sha=63cc92a03b62 off16=5255672 off17=5255640
+PASS  fd17 XhciDxe PE census dwc3=0 DWC3=0 usb_lo=19 USB=8 xhci_lo=21 Xhci=17 XHCI=1  {'dwc3': 0, 'DWC3': 0, 'usb_lo': 19, 'USB': 8, 'xhci_lo': 21, 'Xhci': 17, 'XHCI': 1}
+PASS  fd16 XhciDxe PE census == fd17  filt16=32 filt17=32
+PASS  fd17 XhciPciEmulation PE census dwc3=0 usb_lo=3 xhci_lo=10 (host-mode string there, not XhciDxe)  emu_filt=10 dxe_filt=32
+DXE quoted<=15: ['XhciDxe', 'Xhci.c', '%a:%d ASSERT: (!(XHC_REG_BIT_IS_SET (Xhc, XHC_USBSTS_OFFSET, XHC_USBSTS_CNR)))', '/local/mnt/workspace/CRMBuilds/BOOT.XF.3.1.1-00014-SC7180XWZB-1_20210623_055902/b/HY11_CompileTest/boot_images/QcomPkg/Drivers/XhciDxe/Xhci.c', '%a:%d ASSERT: (Index < Xhc->UsbDevContext[SlotId].DevDesc.NumConfigurations)', "XHCI: Don't support multi-TT feature for Hub now. (force to disable MTT)", 'XhcCreateUsbHc: BulkPollTimer creation failed with status %r', 'XhcCreateUsbHc: ControlPollTimer creation failed with status %r', 'XhcDriverBindingStart: failed to create USB2_HC', '%a:%d ASSERT: (XhcIsHalt (Xhc))', 'XhcDriverBindingStart: failed to install USB2_HC Protocol', 'XhcDriverBindingStart: failed to install USB Port test Protocol', 'XhcDriverBindingStart: failed to locate UsbConfig protocol', 'XhcDriverBindingStop: failed to uninstall QcomUsbPortTestProtocol', '/local/mnt/workspace/CRMBuilds/BOOT.XF.3.1.1-00014-SC7180XWZB-1_20210623_055902/b/HY11_CompileTest/boot_images/QcomPkg/Drivers/XhciDxe/XhciReg.c']
+PASS  audit token XHCI-PAIR-NAMED
+PASS  audit token BEB12BEE-F6E1-11E1-9FB8-6C626DE4AEB1
+PASS  audit token B7F50E91-A759-412C-ADE4-DCD03E7F7C28
+PASS  audit token 98352
+PASS  audit token 41266
+PASS  audit token 98304
+PASS  audit token 40960
+PASS  audit token af3d11165a86f247c5576d72c7a8da63590e58bee428
+PASS  audit token 63cc92a03b6274ea7f0afa21b5eb7c16d7d252fa4cf1
+PASS  audit token 4a1902155ae0c667be307da679f19ff086ffb86b00c2
+PASS  audit token 2b6b7290b9ddadd6c8c7e62a4e238ec445e37d992d31
+PASS  audit token dwc3=0
+PASS  audit token a71pkg-dwc3-host
+PASS  audit token R20
+PASS  audit token UNKNOWN=0
+RESULT PASS

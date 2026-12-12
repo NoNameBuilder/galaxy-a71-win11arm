@@ -1,0 +1,56 @@
+orig img=1488896 sha=82aad9fb61a666f9bed2690724eaacd032bdd5ae4c9c18706e9c2db8dfb07188 fd=3145728 b908c66581218b2f500acc383b9b5a4d24cb557e60a9db745a8bd97f1ceec721 inner=6664200 665ba6c76afb058b9873327ed6807b12a854fe709ed69b763b651ae4e0b1d8a6 modules=92
+  APRIORI count=71 emu_idx=-1 dxe_idx=-1
+  B7F50E91-A759-412C-ADE4-DCD03E7F7C28 ABSENT (name-search=[])
+  BEB12BEE-F6E1-11E1-9FB8-6C626DE4AEB1 ABSENT (name-search=[])
+FD2 img=1517568 sha=c4ff708b7f6a5de6fd764cf42b9462c72225ae7c489f314770ea9dc5fbcd5c82 fd=3145728 0c30ac8a31ef3a4b5460fd7c67fec76bea1ac57c1745c0d3abbe377d40a0c82f inner=8896520 3e985b629a2aff01d41cb6fcb30763cd94b0eced5303856bf83137314f517c9c modules=94
+  APRIORI count=71 emu_idx=-1 dxe_idx=-1
+  B7F50E91-A759-412C-ADE4-DCD03E7F7C28 ABSENT (name-search=[])
+  BEB12BEE-F6E1-11E1-9FB8-6C626DE4AEB1 ABSENT (name-search=[])
+FD16 img=1564672 sha=daf48e92b02f971b05ef127f0d384d13c80e126b0bbb2a70f33b186bc7dc398a fd=3145728 1b12a6d27987ad483dff83df5a90605fbdcc35f3ae3d22e5251b506e6e6fe36d inner=9232392 a6a29c24b164fa028cc16e9bc598d7b296e624acda6e93ffc7ac6842f12bc270 modules=97
+  APRIORI count=73 emu_idx=53 dxe_idx=54
+  B7F50E91-A759-412C-ADE4-DCD03E7F7C28 PRESENT idx=64 name='XhciDxe' type=0x07 FFSoff=5255672 FFSsize=98352 FFSsha=af3d11165a86f247c5576d72c7a8da63590e58bee428c3ea17e31a4291dd6ccb secs=[('0x10', 98304), ('0x15', 16)]
+    PE len=98304 sha=63cc92a03b6274ea7f0afa21b5eb7c16d7d252fa4cf15fff8c59b613c95b2b95 peoff=0xe58
+    tok b'dwc3' count=0
+    tok b'DWC3' count=0
+    tok b'usb' count=0
+    tok b'USB' count=8
+    tok b'xhci' count=0
+    tok b'XHCI' count=1
+    tok b'Xhci' count=17
+    ascii>=4 filt=32 quoted15=['XhciDxe', 'Xhci.c', '%a:%d ASSERT: (!(XHC_REG_BIT_IS_SET (Xhc, XHC_USBSTS_OFFSET, XHC_USBSTS_CNR)))', '/local/mnt/workspace/CRMBuilds/BOOT.XF.3.1.1-00014-SC7180XWZB-1_20210623_055902/b/HY11_CompileTest/boot_images/QcomPkg/Drivers/XhciDxe/Xhci.c', '%a:%d ASSERT: (Index < Xhc->UsbDevContext[SlotId].DevDesc.NumConfigurations)', "XHCI: Don't support multi-TT feature for Hub now. (force to disable MTT)", 'XhcCreateUsbHc: BulkPollTimer creation failed with status %r', 'XhcCreateUsbHc: ControlPollTimer creation failed with status %r', 'XhcDriverBindingStart: failed to create USB2_HC', '%a:%d ASSERT: (XhcIsHalt (Xhc))', 'XhcDriverBindingStart: failed to install USB2_HC Protocol', 'XhcDriverBindingStart: failed to install USB Port test Protocol', 'XhcDriverBindingStart: failed to locate UsbConfig protocol', 'XhcDriverBindingStop: failed to uninstall QcomUsbPortTestProtocol', '/local/mnt/workspace/CRMBuilds/BOOT.XF.3.1.1-00014-SC7180XWZB-1_20210623_055902/b/HY11_CompileTest/boot_images/QcomPkg/Drivers/XhciDxe/XhciReg.c']
+    lower dwc3=0 usb=19 xhci=21
+  BEB12BEE-F6E1-11E1-9FB8-6C626DE4AEB1 PRESENT idx=63 name='XhciPciEmulation' type=0x07 FFSoff=5214400 FFSsize=41266 FFSsha=4a1902155ae0c667be307da679f19ff086ffb86b00c2b71bcbee7bf8599fd45c secs=[('0x13', 234), ('0x10', 40960), ('0x15', 34)]
+    PE len=40960 sha=2b6b7290b9ddadd6c8c7e62a4e238ec445e37d992d31ca3a6f8743aaf8918ba6 peoff=0xe58
+    tok b'dwc3' count=0
+    tok b'DWC3' count=0
+    tok b'usb' count=0
+    tok b'USB' count=3
+    tok b'xhci' count=0
+    tok b'XHCI' count=0
+    tok b'Xhci' count=10
+    ascii>=4 filt=10 quoted15=['XhciPciEmulation', 'XhciPciEmulation.c', '/local/mnt/workspace/CRMBuilds/BOOT.XF.3.1.1-00014-SC7180XWZB-1_20210623_055902/b/HY11_CompileTest/boot_images/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulation.c', 'XhcPciEmulationDriverBindingStart: Unable to open USB Config Protocol, Status =  (0x%x)', 'XhcPciEmulationDriverBindingStart: Unable to configure USB in host mode, Status =  (0x%x)', 'XhciPciEmulationDriverBindingStart: InstallMultipleProtocolInterfaces failed. Status = 0x%x', 'XhciPciEmulationEntryPoint UninstallProtocolInterfaces for device path failed.', 'XhcPciEmulationDriverBindingStop: Unable to close USB Config Protocol, Status =  (0x%x)', 'XhciPciRootBridgeIo.c', '/local/mnt/workspace/CRMBuilds/BOOT.XF.3.1.1-00014-SC7180XWZB-1_20210623_055902/b/HY11_CompileTest/boot_images/Build/RennellWP_Core/DEBUG_CLANG40LINUX/AARCH64/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe/DEBUG/XhciPciEmulation.dll']
+    lower dwc3=0 usb=3 xhci=10
+FD17 img=1564672 sha=f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56 fd=3145728 1521ec9d51ec47df04c37faa09582e7478dbd7f1dd2d5f07ce5b8699a040775c inner=9232392 060d51b06c20b12bed205ba3976d169ab075401fdbfc6031da4d8016b21bcfbc modules=97
+  APRIORI count=73 emu_idx=53 dxe_idx=54
+  B7F50E91-A759-412C-ADE4-DCD03E7F7C28 PRESENT idx=64 name='XhciDxe' type=0x07 FFSoff=5255640 FFSsize=98352 FFSsha=af3d11165a86f247c5576d72c7a8da63590e58bee428c3ea17e31a4291dd6ccb secs=[('0x10', 98304), ('0x15', 16)]
+    PE len=98304 sha=63cc92a03b6274ea7f0afa21b5eb7c16d7d252fa4cf15fff8c59b613c95b2b95 peoff=0xe58
+    tok b'dwc3' count=0
+    tok b'DWC3' count=0
+    tok b'usb' count=0
+    tok b'USB' count=8
+    tok b'xhci' count=0
+    tok b'XHCI' count=1
+    tok b'Xhci' count=17
+    ascii>=4 filt=32 quoted15=['XhciDxe', 'Xhci.c', '%a:%d ASSERT: (!(XHC_REG_BIT_IS_SET (Xhc, XHC_USBSTS_OFFSET, XHC_USBSTS_CNR)))', '/local/mnt/workspace/CRMBuilds/BOOT.XF.3.1.1-00014-SC7180XWZB-1_20210623_055902/b/HY11_CompileTest/boot_images/QcomPkg/Drivers/XhciDxe/Xhci.c', '%a:%d ASSERT: (Index < Xhc->UsbDevContext[SlotId].DevDesc.NumConfigurations)', "XHCI: Don't support multi-TT feature for Hub now. (force to disable MTT)", 'XhcCreateUsbHc: BulkPollTimer creation failed with status %r', 'XhcCreateUsbHc: ControlPollTimer creation failed with status %r', 'XhcDriverBindingStart: failed to create USB2_HC', '%a:%d ASSERT: (XhcIsHalt (Xhc))', 'XhcDriverBindingStart: failed to install USB2_HC Protocol', 'XhcDriverBindingStart: failed to install USB Port test Protocol', 'XhcDriverBindingStart: failed to locate UsbConfig protocol', 'XhcDriverBindingStop: failed to uninstall QcomUsbPortTestProtocol', '/local/mnt/workspace/CRMBuilds/BOOT.XF.3.1.1-00014-SC7180XWZB-1_20210623_055902/b/HY11_CompileTest/boot_images/QcomPkg/Drivers/XhciDxe/XhciReg.c']
+    lower dwc3=0 usb=19 xhci=21
+  BEB12BEE-F6E1-11E1-9FB8-6C626DE4AEB1 PRESENT idx=63 name='XhciPciEmulation' type=0x07 FFSoff=5214368 FFSsize=41266 FFSsha=4a1902155ae0c667be307da679f19ff086ffb86b00c2b71bcbee7bf8599fd45c secs=[('0x13', 234), ('0x10', 40960), ('0x15', 34)]
+    PE len=40960 sha=2b6b7290b9ddadd6c8c7e62a4e238ec445e37d992d31ca3a6f8743aaf8918ba6 peoff=0xe58
+    tok b'dwc3' count=0
+    tok b'DWC3' count=0
+    tok b'usb' count=0
+    tok b'USB' count=3
+    tok b'xhci' count=0
+    tok b'XHCI' count=0
+    tok b'Xhci' count=10
+    ascii>=4 filt=10 quoted15=['XhciPciEmulation', 'XhciPciEmulation.c', '/local/mnt/workspace/CRMBuilds/BOOT.XF.3.1.1-00014-SC7180XWZB-1_20210623_055902/b/HY11_CompileTest/boot_images/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulation.c', 'XhcPciEmulationDriverBindingStart: Unable to open USB Config Protocol, Status =  (0x%x)', 'XhcPciEmulationDriverBindingStart: Unable to configure USB in host mode, Status =  (0x%x)', 'XhciPciEmulationDriverBindingStart: InstallMultipleProtocolInterfaces failed. Status = 0x%x', 'XhciPciEmulationEntryPoint UninstallProtocolInterfaces for device path failed.', 'XhcPciEmulationDriverBindingStop: Unable to close USB Config Protocol, Status =  (0x%x)', 'XhciPciRootBridgeIo.c', '/local/mnt/workspace/CRMBuilds/BOOT.XF.3.1.1-00014-SC7180XWZB-1_20210623_055902/b/HY11_CompileTest/boot_images/Build/RennellWP_Core/DEBUG_CLANG40LINUX/AARCH64/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe/DEBUG/XhciPciEmulation.dll']
+    lower dwc3=0 usb=3 xhci=10

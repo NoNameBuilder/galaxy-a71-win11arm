@@ -1,0 +1,10 @@
+project files 31633 bin_files 23 bin_bytes_head64k_MiB 0.2
+project BIN_EFI_PART_hits64k 0
+a71 files 97455 bin_files 200 bin_bytes_head64k_MiB 9.9
+a71 BIN_EFI_PART_hits64k 6
+  4096 163840 /home/signalss/a71/artifacts/android/gpt-head.bin
+  8192 12288 /home/signalss/a71/artifacts/android/gpt-tail.bin
+  0 41039 /home/signalss/a71/tmp/work/device-pull/gpt-after-rename.bin
+  4096 163840 /home/signalss/a71/tmp/work/device-pull/gpt-head.bin
+  4096 163922 /home/signalss/a71/tmp/work/device-pull/gpt-sda-head-before-rename.bin
+  8192 12288 /home/signalss/a71/tmp/work/device-pull/gpt-tail.bin

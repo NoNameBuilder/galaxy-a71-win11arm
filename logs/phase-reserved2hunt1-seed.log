@@ -1,0 +1,113 @@
+PIN-BEFORE /home/signalss/galaxy-a71-win11arm/patches/a71pkg-memmap-reserved2.patch 9a560660440c4405f981ab30332422380862f248073d2899990722028f380b67
+PIN-BEFORE /home/signalss/galaxy-a71-win11arm/patches/a71pkg-memmap-reserved.patch 8c76122e3894f82930642e41c1e4389038ede05fef61deac47ef8c1381308dfd
+PIN-BEFORE /home/signalss/galaxy-a71-win11arm/patches/silicbug1-d3-dram-unique.patch 8465883d5f22ca386bc55af40efa7d86428fe94241db3b5a264b9696f4c5131f
+PIN-BEFORE /home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c 3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99
+PATCHES reserved* listing: ['a71pkg-memmap-reserved.patch', 'a71pkg-memmap-reserved2.patch']
+FDSCRIPT reserved2 substring count=5
+CENSUS patches path=/home/signalss/galaxy-a71-win11arm/patches files=66 raw=4 rel_memmap_post=2
+  HIT /home/signalss/galaxy-a71-win11arm/patches/memmap-heap2-fix.patch:2: # Stack order: fwregions -> reserved -> reserved2 -> modem -> heap-fix -> this note.
+  HIT /home/signalss/galaxy-a71-win11arm/patches/silicbug1-d3-dram-unique.patch:2: # Defect: post-reserved2 table has 5x "DRAM Above Kernel" + 2x "DRAM Above Payload" (patches/a71pkg-memmap-reserved2.patch:18-27,40-42); LocateMemoryRegionByName returns first matc
+  HIT /home/signalss/galaxy-a71-win11arm/patches/silicbug1-d3-dram-unique.patch:4: # Fix per SILICIUMBUG1-AUDIT.md D3 rename branch: segment 1 keeps bare name (preserves first-match return), segments 2/3/4/5 and Payload 2 get numeric suffixes in source order = ad
+  HIT /home/signalss/galaxy-a71-win11arm/patches/silicbug1-d3-dram-unique.patch:5: # APPLY ORDER: after patches/a71pkg-memmap-reserved2.patch (post-reserved2 MemoryMapLib.c; contexts disjoint from memmap-modem/memmap-heap-fix). Does NOT apply to pristine (names u
+CENSUS hakios-devices path=/home/signalss/a71/hakios-devices files=1676 raw=12 rel_memmap_post=0
+  HIT /home/signalss/a71/hakios-devices/fs/apfs/apfs_format.h:205: uint64_t sm_reserved2;
+  HIT /home/signalss/a71/hakios-devices/kernel/patches/0007-vfs.patch:335: +		.vfc_reserved2 = 0,
+  HIT /home/signalss/a71/hakios-devices/kernel/patches/0007-vfs.patch:359: +		.vfc_reserved2 = 0,
+  HIT /home/signalss/a71/hakios-devices/kernel/deps/hostinc/mach-o/loader.h:446: uint32_t	reserved2;	/* reserved (for count or sizeof) */
+  HIT /home/signalss/a71/hakios-devices/kernel/deps/hostinc/mach-o/loader.h:460: uint32_t	reserved2;	/* reserved (for count or sizeof) */
+  HIT /home/signalss/a71/hakios-devices/kernel/deps/hostinc/mach-o/loader.h:491: * stubs is stored in the reserved2 field of the section structure.
+  HIT /home/signalss/a71/hakios-devices/kernel/deps/hostinc/mach-o/loader.h:499: the reserved2 field */
+  HIT /home/signalss/a71/hakios-devices/kernel/deps/hostinc/mach-o/loader.h:839: uint32_t	reserved2;
+  HIT /home/signalss/a71/hakios-devices/kernel/deps/hostinc/mach-o/loader.h:856: uint64_t	reserved2;
+  HIT /home/signalss/a71/hakios-devices/drivers/board/ipa.c:216: uint16_t        reserved2;
+  HIT /home/signalss/a71/hakios-devices/drivers/iokit/MiniIOSurface.cpp:1705: uint32_t reserved2;
+  HIT /home/signalss/a71/hakios-devices/arch/arm64/boot/src/xnu.h:50: uint32_t offset, align, reloff, nreloc, flags, reserved1, reserved2, reserved3;
+CENSUS hakios path=/home/signalss/a71/hakios files=1687 raw=12 rel_memmap_post=0
+  HIT /home/signalss/a71/hakios/fs/apfs/apfs_format.h:205: uint64_t sm_reserved2;
+  HIT /home/signalss/a71/hakios/kernel/patches/0007-vfs.patch:335: +		.vfc_reserved2 = 0,
+  HIT /home/signalss/a71/hakios/kernel/patches/0007-vfs.patch:359: +		.vfc_reserved2 = 0,
+  HIT /home/signalss/a71/hakios/kernel/deps/hostinc/mach-o/loader.h:446: uint32_t	reserved2;	/* reserved (for count or sizeof) */
+  HIT /home/signalss/a71/hakios/kernel/deps/hostinc/mach-o/loader.h:460: uint32_t	reserved2;	/* reserved (for count or sizeof) */
+  HIT /home/signalss/a71/hakios/kernel/deps/hostinc/mach-o/loader.h:491: * stubs is stored in the reserved2 field of the section structure.
+  HIT /home/signalss/a71/hakios/kernel/deps/hostinc/mach-o/loader.h:499: the reserved2 field */
+  HIT /home/signalss/a71/hakios/kernel/deps/hostinc/mach-o/loader.h:839: uint32_t	reserved2;
+  HIT /home/signalss/a71/hakios/kernel/deps/hostinc/mach-o/loader.h:856: uint64_t	reserved2;
+  HIT /home/signalss/a71/hakios/drivers/board/ipa.c:216: uint16_t        reserved2;
+  HIT /home/signalss/a71/hakios/drivers/iokit/MiniIOSurface.cpp:1705: uint32_t reserved2;
+  HIT /home/signalss/a71/hakios/arch/arm64/boot/src/xnu.h:50: uint32_t offset, align, reloff, nreloc, flags, reserved1, reserved2, reserved3;
+CENSUS uefi-original path=/home/signalss/a71/uefi files=18123 raw=11 rel_memmap_post=0
+  HIT /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Bus/Usb/UsbNetwork/NetworkCommon/PxeFunction.c:1665: PxeSw->reserved2[0] = 0;
+  HIT /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Bus/Usb/UsbNetwork/NetworkCommon/PxeFunction.c:1666: PxeSw->reserved2[1] = 0;
+  HIT /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Bus/Usb/UsbNetwork/NetworkCommon/PxeFunction.c:1667: PxeSw->reserved2[2] = 0;
+  HIT /home/signalss/a71/uefi/Mu_Basecore/MdePkg/Include/Uefi/UefiPxe.h:818: PXE_UINT8     reserved2[3];   ///< zero, not used.
+  HIT /home/signalss/a71/uefi/Mu_Basecore/MdePkg/Include/IndustryStandard/Tpm20.h:1714: UINT32    reserved20_24          : 5;
+  HIT /home/signalss/a71/uefi/Mu_Basecore/SecurityPkg/Library/TcgStorageCoreLib/TcgStorageUtil.c:297: DEBUG ((DEBUG_INFO, "Method status reserved2 = 0x%02X (expected 0)\n", Reserved1));
+  HIT /home/signalss/a71/uefi/Silicon/Samsung/SamsungPkg/Drivers/SpeedyDxe/Speedy.h:123: UINT32 reserved2[2];
+  HIT /home/signalss/a71/uefi/Silicon/Samsung/SamsungPkg/Drivers/HsI2cDxe/HsI2c.h:163: UINT32 reserved2[2];
+  HIT /home/signalss/a71/uefi/Common/Mu/AdvLoggerPkg/Application/DecodeUefiLog/DecodeUefiLog.py:440: InFile.read(5)                 # skip reserved2 field
+  HIT /home/signalss/a71/uefi/Common/Mu/AdvLoggerPkg/Application/DecodeUefiLog/DecodeUefiLog.py:458: InFile.read(3)                 # skip reserved2 field
+  HIT /home/signalss/a71/uefi/Common/Mu/AdvLoggerPkg/Application/DecodeUefiLog/DecodeUefiLog.py:532: InFile.read(3)                 # skip reserved2 field
+CENSUS feed-mu_basecore path=/home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c files=10495 raw=34 rel_memmap_post=0
+  HIT /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/MdeModulePkg/Bus/Usb/UsbNetwork/NetworkCommon/PxeFunction.c:1665: PxeSw->reserved2[0] = 0;
+  HIT /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/MdeModulePkg/Bus/Usb/UsbNetwork/NetworkCommon/PxeFunction.c:1666: PxeSw->reserved2[1] = 0;
+  HIT /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/MdeModulePkg/Bus/Usb/UsbNetwork/NetworkCommon/PxeFunction.c:1667: PxeSw->reserved2[2] = 0;
+  HIT /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Include/Uefi/UefiPxe.h:818: PXE_UINT8     reserved2[3];   ///< zero, not used.
+  HIT /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Include/IndustryStandard/Tpm20.h:1714: UINT32    reserved20_24          : 5;
+  HIT /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/SecurityPkg/Library/TcgStorageCoreLib/TcgStorageUtil.c:297: DEBUG ((DEBUG_INFO, "Method status reserved2 = 0x%02X (expected 0)\n", Reserved1));
+  HIT /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/library/spdm_requester_lib/libspdm_req_negotiate_algorithms.c:17: uint8_t reserved2[12];
+  HIT /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/library/spdm_requester_lib/libspdm_req_negotiate_algorithms.c:34: uint8_t reserved2[11];
+  HIT /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/library/spdm_responder_lib/libspdm_rsp_algorithms.c:21: uint8_t reserved2[11];
+  HIT /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/include/industry_standard/cxl_idekm.h:80: uint8_t reserved2;
+  HIT /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/include/industry_standard/cxl_idekm.h:118: uint8_t reserved2;
+  HIT /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/include/industry_standard/cxl_idekm.h:133: uint8_t reserved2;
+  HIT /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/include/industry_standard/cxl_idekm.h:144: uint8_t reserved2;
+  HIT /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/include/industry_standard/cxl_idekm.h:155: uint8_t reserved2;
+  HIT /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/include/industry_standard/cxl_idekm.h:166: uint8_t reserved2;
+  HIT /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/include/industry_standard/spdm_storage_binding.h:26: uint8_t reserved2[7];
+  HIT /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/include/industry_standard/cxl_tsp.h:94: uint16_t reserved2;
+  HIT /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/include/industry_standard/cxl_tsp.h:194: uint16_t reserved2;
+  HIT /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/include/industry_standard/cxl_tsp.h:249: uint16_t reserved2;
+  HIT /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/SecurityPkg/DeviceSecurity/SpdmLib/libspdm/include/industry_standard/cxl_tsp.h:341: uint8_t reserved2[6];
+  HIT ... +14 more (all struct-field reserved2, see audit)
+D3CONTEXT preimage=21 present=6 missing=15
+  PRESENT '  // The boot shim copies the XNUP payload here before the firmware starts'
+  PRESENT '  // (mkboot.py boot image; PAYLOAD_BASE/PAYLOAD_MAX_SIZE in the loader).'
+  PRESENT '  // Reserved, not Conventional: DXE must not allocate over the copy before'
+  PRESENT '  {"AOP CMD DB", 0x85F20000, 0x00020000, AddMem, MEM_RES, UNCACHEABLE, Reserv, UNCACHED_UNBUFFERED_XN},'
+  PRESENT '  {"SMEM", 0x86000000, 0x00200000, AddMem, MEM_RES, UNCACHEABLE, Reserv, UNCACHED_UNBUFFERED_XN},'
+  PRESENT '  {"Removed Region (QTEE/TZApps)", 0x86200000, 0x02D00000, AddMem, MEM_RES, UNCACHEABLE, Reserv, UNCACHED_UNBUFFERED_XN},'
+  MISSING '  // +0x6000000+0x2000000+0x25800000+0x8800000.'
+  MISSING '  {"DRAM Above Kernel", 0xA2B00000, 0x01500000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},'
+  MISSING '  {"CDSP SEC", 0xA4000000, 0x00C00000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},'
+  MISSING '  {"DRAM Above Kernel", 0xA4C00000, 0x0B500000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},'
+  MISSING '  {"TIMA Region", 0xB0100000, 0x00100000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},'
+  MISSING '  {"RKP Region", 0xB0200000, 0x00200000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},'
+  MISSING '  {"DRAM Above Kernel", 0xB0400000, 0x09C00000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},'
+  MISSING '  {"Modem Shared", 0xBA000000, 0x06000000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},'
+  MISSING '  {"DRAM Above Kernel", 0xC0000000, 0x02000000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},'
+  MISSING '  {"Camera Mem", 0xC2000000, 0x25800000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},'
+  MISSING '  {"DRAM Above Kernel", 0xE7800000, 0x08800000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},'
+  MISSING '  // 0xC000000+0x5900000+0xF7200000.'
+  MISSING '  {"DRAM Above Payload", 0xF4000000, 0x0C000000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},'
+  MISSING '  {"SEC DEBUG RDX", 0x100000000, 0x05900000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},'
+  MISSING '  {"DRAM Above Payload", 0x105900000, 0xF7200000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},'
+SEED mode: flipped D3 patch copy at /home/signalss/galaxy-a71-win11arm/tmp/phase-reserved2hunt1/seed/silicbug1-d3.seed.patch (must FAIL rc1)
+D3-alone PATCH silicbug1-d3-dram-unique.patch rc=1
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 FAILED at 45.
+  | Hunk #2 FAILED at 66.
+  | 2 out of 2 hunks FAILED -- saving rejects to file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c.rej
+RESERVED2 PATCH a71pkg-memmap-reserved2.patch rc=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+D3-after-reserved2 PATCH silicbug1-d3.seed.patch rc=0
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+FINALTOKEN DRAM Above Kernel 2@0xA4C00000 count=0
+FINALTOKEN DRAM Above Kernel 3@0xB0400000 count=1
+FINALTOKEN DRAM Above Kernel 4@0xC0000000 count=1
+FINALTOKEN DRAM Above Kernel 5@0xE7800000 count=1
+FINALTOKEN DRAM Above Payload 2@0x105900000 count=1
+FINAL Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c lines=149 braces=84/84
+FAIL: reject files left: ['Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c.rej']
+FAIL: final token count DRAM Above Kernel 2@0xA4C00000 = 0 != 1
+checks: pins before/after, reserved* listing, fd-script tokens, census per scope (files/raw/rel pinned), D3 preimage 21=present6+missing15 vs pristine, scratch D3-alone rc1 -> reserved2 rc0 -> D3 rc0, final tokens/lines149/braces84, audit tokens
+RESULT FAIL (2 failures)

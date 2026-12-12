@@ -1,0 +1,42 @@
+PASS qcdxkm7150.sys size=2875504 sha256=02b3e5ab121a
+PASS whole-file VedPil ASCII x14 offsets exact ['0x2ad1ce', '0x2ad1e3', '0x2ad1fe', '0x2ad213', '0x2ad26a', '0x2ad2b2', '0x2ad590', '0x2ad5c8', '0x2ad60f', '0x2ad647', '0x2adeee', '0x2adf26', '0x2ae70e', '0x2ae73e'] MATCH GPU2SYS1; UTF16 x0
+PASS whole-file PIL exact x9 offsets exact ['0x2a3cc0', '0x2a3cd0', '0x2ad244', '0x2ad28c', '0x2ad4a6', '0x2ad574', '0x2ad5ac', '0x2ad5f4', '0x2ad62c'] MATCH GPU2SYS1
+PASS whole-file Gmu ASCII x20 offsets exact MATCH GPU2SYS1; UTF16 x0
+PASS whole-file Gpu x4 / GPU x10 offsets exact (all far from VedPil hits)
+PASS clusters x4 (gap>0x100) sizes 6/4/2/2 first-hits 0x2ad1ce/0x2ad590/0x2adeee/0x2ae70e (got [6, 4, 2, 2])
+PASS within-cluster spans <0x200; C1->C2 gap 0x2de (>0x100 split)
+PASS distinct VedPil-containing runs x12 starts exact ['0x2ad1c8', '0x2ad1f8', '0x2ad238', '0x2ad280', '0x2ad568', '0x2ad5a0', '0x2ad5e8', '0x2ad620', '0x2adee8', '0x2adf20', '0x2ae708', '0x2ae738']
+PASS all x12 VedPil runs are FATAL:... failed in ... error strings (role class c)
+PASS w1 window 0x2ad14e..0x2ad24e runs exact x7 (got 7: match)
+PASS w2 window 0x2ad163..0x2ad263 runs exact x6 (got 6: match)
+PASS w3 window 0x2ad17e..0x2ad27e runs exact x5 (got 5: match)
+PASS u window 0x2ad14e..0x2ad27e runs exact x7 (got 7: match)
+PASS c2 window 0x2ad510..0x2ad610 runs exact x5 (got 5: match)
+PASS c3 window 0x2ade6e..0x2adf6e runs exact x6 (got 6: match)
+PASS c4 window 0x2ae68e..0x2ae78e runs exact x5 (got 5: match)
+PASS audit table rows U7+C2x5+C3x6+C4x5 = 23 <=30 (W1/W2/W3 clips = same runs, asserted above)
+PASS UTF-16LE runs x0 in all windows W1/W2/W3/U/C2/C3/C4 (all runs ASCII)
+PASS w1 raw VedPil/PIL/Gmu/Gpu/GPU/%s == (4, 1, 0, 0, 0, 1) (got (4, 1, 0, 0, 0, 1))
+PASS w1 run-ci vedpil x2 / pil x3 (pil-ci includes VedPil-internal Pil)
+PASS w2 raw VedPil/PIL/Gmu/Gpu/GPU/%s == (4, 1, 0, 0, 0, 1) (got (4, 1, 0, 0, 0, 1))
+PASS w2 run-ci vedpil x2 / pil x3 (pil-ci includes VedPil-internal Pil)
+PASS w3 raw VedPil/PIL/Gmu/Gpu/GPU/%s == (5, 1, 0, 0, 0, 1) (got (5, 1, 0, 0, 0, 1))
+PASS w3 run-ci vedpil x3 / pil x3 (pil-ci includes VedPil-internal Pil)
+PASS u raw VedPil/PIL/Gmu/Gpu/GPU/%s == (5, 1, 0, 0, 0, 1) (got (5, 1, 0, 0, 0, 1))
+PASS u run-ci vedpil x3 / pil x3 (pil-ci includes VedPil-internal Pil)
+PASS c2 raw VedPil/PIL/Gmu/Gpu/GPU/%s == (2, 3, 0, 0, 0, 0) (got (2, 3, 0, 0, 0, 0))
+PASS c2 run-ci vedpil x2 / pil x3 (pil-ci includes VedPil-internal Pil)
+PASS c3 raw VedPil/PIL/Gmu/Gpu/GPU/%s == (2, 0, 0, 0, 0, 0) (got (2, 0, 0, 0, 0, 0))
+PASS c3 run-ci vedpil x2 / pil x2 (pil-ci includes VedPil-internal Pil)
+PASS c4 raw VedPil/PIL/Gmu/Gpu/GPU/%s == (2, 0, 0, 0, 0, 0) (got (2, 0, 0, 0, 0, 0))
+PASS c4 run-ci vedpil x2 / pil x2 (pil-ci includes VedPil-internal Pil)
+PASS W1 VedPil raw offsets rel 0x80,0x95,0xb0,0xc5 (abs 0x2ad1ce..0x2ad213); PIL rel 0xf6 (abs 0x2ad244)
+PASS Gmu/Gpu/GPU (ci) x0 in all window runs — no GMU/GPU co-occurrence
+PASS .mbn/.elf/.mdt/.bin/qcvss/qcdxkmsuc/7150/sampleap/%d x0 raw A+U and runs, all windows
+PASS only %s token: x1 @0x2ad195 in W1/W2/W3/U (VedHfiSessionInit FW Version:%s), x0 in C2/C3/C4
+PASS loader tokens present in windows: VedPilLoad/VedPilLoadAndReset/VedPilUnload/IOCTL_PIL_TZ_AUTH_IMAGE_AND_RESET/IOCTL_PIL_TZ_LOAD_IMAGE/IOCTL_PIL_UNLOAD_IMAGE
+PASS no standalone loader-name run in U/C2/C3/C4 (loader names only inside FATAL:...failed in... strings)
+PASS peripheral names: Venus C2x2/C4x2 runs, VideoCore C3x4/C4x4 runs; U x0 Venus/Video (VedHfi only)
+PASS LOADPATH basis: U ends IOCTL_PIL_TZ_AUTH_IMAGE_AND_RESET/VedPilLoadAndReset run; PIL raw inside each W1/W2/W3
+PASS GPU6VEDPIL1-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

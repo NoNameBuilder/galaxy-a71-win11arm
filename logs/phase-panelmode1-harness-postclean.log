@@ -1,0 +1,39 @@
+PASS UM06 node :13-18
+PASS UM06 porches top :20-27
+PASS UM06 borders/framerate/clock top :29-35
+PASS UM06 mode/swap tokens :48/:59/:92
+PASS UM06 fhd active :1192-1198
+PASS UM06 fhd porches/clock :1200-1211
+PASS UM06 negatives hactive/vactive/video/rotat/flip/mirror/clock-timing =0, panel-width x1
+PASS UM07 node/width/height/clock
+PASS AMS node/width/height/clock(no split)
+PASS GraphicsOutput.h :67/:71/:76/:85
+PASS a71.dsc dead Pcd :88-90
+PASS a71.dsc live pin :116-117 + quirk
+PASS hakios board.dts panel-mode/model, no timings
+PASS hakios init.inc:4 links vendor dtsi :1225-1264
+PASS mainline panel@0 compatible, fb 1080/2400, no dtsi timings
+PASS UniXNU/UniXNU-sweet S6E3FA9 files = 0 hits=0
+PASS overlay r07 hex = 1080/2400/1176500000 (fhd) + cmd
+PASS audit token PANELMODE-COMPARE-NAMED
+PASS audit token DTSI_W=1080
+PASS audit token DTSI_H=2400
+PASS audit token GOP_H=4096
+PASS audit token GOP_V=1080
+PASS audit token GOP_PF=2400
+PASS audit token DEAD_W=1080
+PASS audit token DEAD_H=2400
+PASS audit token HACTIVE_TOKEN=0
+PASS audit token CMD_MODE=1
+PASS audit token VIDEO_MODE_TOKEN=0
+PASS audit token ROTATE_TOKEN=0
+PASS audit token qcom,mdss-dsi-panel-width = <1080>;
+PASS audit token qcom,mdss-dsi-panel-height = <2400>;
+PASS audit token qcom,mdss-dsi-panel-type = "dsi_cmd_mode";
+PASS audit token PcdVideoHorizontalResolution|4096
+PASS audit token PcdFrameBufferWidth|1080
+PASS audit token ss_dsi_panel_S6E3FA9_AMB667UM06_FHD
+PASS audit token ss_dsi_panel_S6E3FA9_AMB667UM07_FHD
+PASS audit token ss_dsi_panel_S6E3FA9_AMS667UK01_FHD
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-panelmode1
+RESULT PASS checks=38 failed=0 []

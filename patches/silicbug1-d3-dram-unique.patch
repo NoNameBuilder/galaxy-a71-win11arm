@@ -1,0 +1,36 @@
+# SILICBUG3 / SILICIUMBUG1 D3 -- MemoryMapLib.c duplicate DRAM names made unique (exportable patch, NOT-APPLIED)
+# Defect: post-reserved2 table has 5x "DRAM Above Kernel" + 2x "DRAM Above Payload" (patches/a71pkg-memmap-reserved2.patch:18-27,40-42); LocateMemoryRegionByName returns first match only (MemoryMapHelper.c:21-31), so a future lookup silently sees only segment 1.
+# Severity/reachability per SILICIUMBUG1-AUDIT.md D3: LOW latent. No in-tree lookup of either name exists (uefi grep: MemoryMapLib.c:36,43 + HakiShim.c:392 comment only).
+# Fix per SILICIUMBUG1-AUDIT.md D3 rename branch: segment 1 keeps bare name (preserves first-match return), segments 2/3/4/5 and Payload 2 get numeric suffixes in source order = address order (reserved2 added addrs ascending; ValidateMemoryMap sorts by Address, MemoryInitPei.c:29-36,53). Addresses/lengths/types unchanged. Assert branch rejected: it would CpuDeadLoop on the current built89 table (MemoryInitPei.c:71-81).
+# APPLY ORDER: after patches/a71pkg-memmap-reserved2.patch (post-reserved2 MemoryMapLib.c; contexts disjoint from memmap-modem/memmap-heap-fix). Does NOT apply to pristine (names unique x1 there, sha below).
+# NOT-APPLIED by SILICBUG3 (scratch copy only). FD17 owns applying. Source: /home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c sha256 3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99
+--- a/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
++++ b/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+@@ -45,14 +45,14 @@
+   // +0x6000000+0x2000000+0x25800000+0x8800000.
+   {"DRAM Above Kernel", 0xA2B00000, 0x01500000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+   {"CDSP SEC", 0xA4000000, 0x00C00000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
+-  {"DRAM Above Kernel", 0xA4C00000, 0x0B500000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
++  {"DRAM Above Kernel 2", 0xA4C00000, 0x0B500000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+   {"TIMA Region", 0xB0100000, 0x00100000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
+   {"RKP Region", 0xB0200000, 0x00200000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
+-  {"DRAM Above Kernel", 0xB0400000, 0x09C00000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
++  {"DRAM Above Kernel 3", 0xB0400000, 0x09C00000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+   {"Modem Shared", 0xBA000000, 0x06000000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
+-  {"DRAM Above Kernel", 0xC0000000, 0x02000000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
++  {"DRAM Above Kernel 4", 0xC0000000, 0x02000000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+   {"Camera Mem", 0xC2000000, 0x25800000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
+-  {"DRAM Above Kernel", 0xE7800000, 0x08800000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
++  {"DRAM Above Kernel 5", 0xE7800000, 0x08800000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+   // The boot shim copies the XNUP payload here before the firmware starts
+   // (mkboot.py boot image; PAYLOAD_BASE/PAYLOAD_MAX_SIZE in the loader).
+   // Reserved, not Conventional: DXE must not allocate over the copy before
+@@ -66,7 +66,7 @@
+   // 0xC000000+0x5900000+0xF7200000.
+   {"DRAM Above Payload", 0xF4000000, 0x0C000000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+   {"SEC DEBUG RDX", 0x100000000, 0x05900000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
+-  {"DRAM Above Payload", 0x105900000, 0xF7200000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
++  {"DRAM Above Payload 2", 0x105900000, 0xF7200000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+   {"AOP CMD DB", 0x85F20000, 0x00020000, AddMem, MEM_RES, UNCACHEABLE, Reserv, UNCACHED_UNBUFFERED_XN},
+   {"SMEM", 0x86000000, 0x00200000, AddMem, MEM_RES, UNCACHEABLE, Reserv, UNCACHED_UNBUFFERED_XN},
+   {"Removed Region (QTEE/TZApps)", 0x86200000, 0x02D00000, AddMem, MEM_RES, UNCACHEABLE, Reserv, UNCACHED_UNBUFFERED_XN},

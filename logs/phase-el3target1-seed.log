@@ -1,0 +1,21 @@
+OK  patch sha: actual='408a7a2bb00c932bbe7d78d9b2b6eb863d6317cd1fe1836122dea804e07200a2' expected='408a7a2bb00c932bbe7d78d9b2b6eb863d6317cd1fe1836122dea804e07200a2'
+OK  patch hdr ---: actual=1 expected=1
+OK  patch hdr +++: actual=1 expected=1
+OK  patch PlatformAssemblyInitialize: actual=1 expected=1
+OK  patch cntfrq_el0: actual=2 expected=2
+OK  patch cnthctl_el2: actual=2 expected=2
+OK  patch 19200000: actual=1 expected=1
+OK  patch msr-cntfrq: actual=1 expected=1
+OK  patch msr-cnthctl: actual=1 expected=1
+OK  patch CurrentEL: actual=1 expected=1
+OK  patch cbnz: actual=1 expected=1
+FAIL seed PlatformAssemblyInitialize: actual=0 expected=1
+OK  seed Nothing: actual=1 expected=1
+OK  seed cntfrq_el0: actual=0 expected=0
+OK  seed cnthctl_el2: actual=0 expected=0
+OK  seed 19200000: actual=0 expected=0
+OK  seed msr-cntfrq: actual=0 expected=0
+OK  seed msr-cnthctl: actual=0 expected=0
+OK  seed CurrentEL: actual=0 expected=0
+OK  seed cbnz: actual=0 expected=0
+RESULT FAIL failures=1

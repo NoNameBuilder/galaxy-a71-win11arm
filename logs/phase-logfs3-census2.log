@@ -1,0 +1,234 @@
+== PIT parse ==
+pit size 23324 sha256 c6b94c4933ff8da78d04230f5f3bb0858aaf655eaac3c835d4d7ce770b1823c8
+header: ['Entry Count: 74', 'CPU/bootloader tag: SM7150', 'Logic unit count: 4']
+parsed entries 74
+PIT e=0 L30 id=1 fileoff=0 offblk=264 cntblk=512 bytes4096=2097152 name=MODEMST1 flash=nvrebuild1.bin
+PIT e=1 L45 id=2 fileoff=0 offblk=776 cntblk=512 bytes4096=2097152 name=MODEMST2 flash=nvrebuild2.bin
+PIT e=2 L60 id=3 fileoff=0 offblk=1288 cntblk=1 bytes4096=4096 name=FSC flash=
+PIT e=3 L75 id=4 fileoff=0 offblk=1289 cntblk=2 bytes4096=8192 name=SSD flash=
+PIT e=4 L90 id=5 fileoff=0 offblk=1291 cntblk=8192 bytes4096=33554432 name=PERSIST flash=persist.img
+PIT e=5 L105 id=6 fileoff=0 offblk=9483 cntblk=5120 bytes4096=20971520 name=EFS flash=efs.img
+PIT e=6 L120 id=7 fileoff=0 offblk=14603 cntblk=3072 bytes4096=12582912 name=PARAM flash=param.bin
+PIT e=7 L135 id=8 fileoff=0 offblk=17675 cntblk=2560 bytes4096=10485760 name=DEBUG flash=
+PIT e=8 L150 id=9 fileoff=0 offblk=20235 cntblk=5120 bytes4096=20971520 name=SEC_EFS flash=sec_efs.img
+PIT e=9 L165 id=10 fileoff=0 offblk=25355 cntblk=256 bytes4096=1048576 name=MISC flash=misc.bin
+PIT e=10 L180 id=11 fileoff=0 offblk=25611 cntblk=128 bytes4096=524288 name=KEYSTORE flash=
+PIT e=11 L195 id=12 fileoff=0 offblk=25739 cntblk=10240 bytes4096=41943040 name=BOTA flash=
+PIT e=12 L210 id=13 fileoff=0 offblk=35979 cntblk=5376 bytes4096=22020096 name=FOTA flash=
+PIT e=13 L225 id=14 fileoff=0 offblk=41355 cntblk=128 bytes4096=524288 name=PERSISTENT flash=
+PIT e=14 L240 id=15 fileoff=0 offblk=41483 cntblk=1024 bytes4096=4194304 name=STEADY flash=steady.bin
+PIT e=15 L255 id=16 fileoff=0 offblk=42507 cntblk=4096 bytes4096=16777216 name=DQMDBG flash=dqmdbg.img.ext4
+PIT e=16 L270 id=17 fileoff=0 offblk=46603 cntblk=24320 bytes4096=99614720 name=APNHLOS flash=NON-HLOS.bin
+PIT e=17 L285 id=18 fileoff=0 offblk=70923 cntblk=21760 bytes4096=89128960 name=MODEM flash=modem.bin
+PIT e=18 L300 id=19 fileoff=0 offblk=92683 cntblk=8192 bytes4096=33554432 name=DSP flash=dspso.bin
+PIT e=19 L315 id=20 fileoff=0 offblk=100875 cntblk=2560 bytes4096=10485760 name=DTBO flash=dtbo.img
+PIT e=20 L330 id=21 fileoff=0 offblk=103435 cntblk=16384 bytes4096=67108864 name=BOOT flash=boot.img
+PIT e=21 L345 id=22 fileoff=0 offblk=119819 cntblk=20197 bytes4096=82726912 name=RECOVERY flash=recovery.img
+PIT e=22 L360 id=23 fileoff=0 offblk=140016 cntblk=16 bytes4096=65536 name=VBMETA_SAMSUNG flash=vbmeta_samsung.img
+PIT e=23 L375 id=24 fileoff=0 offblk=140032 cntblk=8192 bytes4096=33554432 name=METADATA flash=metadata.img
+PIT e=24 L390 id=25 fileoff=0 offblk=148224 cntblk=1966080 bytes4096=8053063680 name=SUPER flash=super.img
+PIT e=25 L405 id=26 fileoff=0 offblk=2114304 cntblk=179200 bytes4096=734003200 name=PRISM flash=prism.img
+PIT e=26 L420 id=27 fileoff=0 offblk=2293504 cntblk=51200 bytes4096=209715200 name=OPTICS flash=optics.img
+PIT e=27 L435 id=28 fileoff=0 offblk=2344704 cntblk=102400 bytes4096=419430400 name=CACHE flash=cache.img
+PIT e=28 L450 id=29 fileoff=0 offblk=2447104 cntblk=2560 bytes4096=10485760 name=HIDDEN flash=hidden.img
+PIT e=29 L465 id=30 fileoff=0 offblk=2449664 cntblk=12800 bytes4096=52428800 name=OMR flash=omr.img
+PIT e=30 L480 id=31 fileoff=0 offblk=2462464 cntblk=12800 bytes4096=52428800 name=SPU flash=spu.img
+PIT e=31 L495 id=32 fileoff=0 offblk=2475264 cntblk=0 bytes4096=0 name=USERDATA flash=userdata.img
+PIT e=32 L510 id=70 fileoff=0 offblk=0 cntblk=6 bytes4096=24576 name=PGPT0 flash=pgpt0.img
+PIT e=33 L525 id=71 fileoff=0 offblk=6 cntblk=3 bytes4096=12288 name=PIT flash=SM7150.pit
+PIT e=34 L540 id=72 fileoff=0 offblk=9 cntblk=255 bytes4096=1044480 name=MD5 flash=md5.img
+PIT e=35 L555 id=73 fileoff=0 offblk=3838971 cntblk=5 bytes4096=20480 name=SGPT0 flash=sgpt0.img
+PIT e=36 L570 id=33 fileoff=1 offblk=6 cntblk=1024 bytes4096=4194304 name=XBL flash=xbl.elf
+PIT e=37 L585 id=34 fileoff=1 offblk=1030 cntblk=64 bytes4096=262144 name=XBL_CONFIG flash=xbl_config.elf
+PIT e=38 L600 id=74 fileoff=1 offblk=0 cntblk=6 bytes4096=24576 name=PGPT1 flash=pgpt1.img
+PIT e=39 L615 id=75 fileoff=1 offblk=2043 cntblk=5 bytes4096=20480 name=SGPT1 flash=sgpt1.img
+PIT e=40 L630 id=35 fileoff=2 offblk=6 cntblk=1024 bytes4096=4194304 name=XBL flash=xbl.elf
+PIT e=41 L645 id=36 fileoff=2 offblk=1030 cntblk=64 bytes4096=262144 name=XBL_CONFIG flash=xbl_config.elf
+PIT e=42 L660 id=76 fileoff=2 offblk=0 cntblk=6 bytes4096=24576 name=PGPT2 flash=pgpt2.img
+PIT e=43 L675 id=77 fileoff=2 offblk=2043 cntblk=5 bytes4096=20480 name=SGPT2 flash=sgpt2.img
+PIT e=44 L690 id=37 fileoff=3 offblk=6 cntblk=256 bytes4096=1048576 name=DDR flash=
+PIT e=45 L705 id=38 fileoff=3 offblk=262 cntblk=1024 bytes4096=4194304 name=TZ flash=tz.mbn
+PIT e=46 L720 id=39 fileoff=3 offblk=1286 cntblk=512 bytes4096=2097152 name=FSG flash=
+PIT e=47 L735 id=40 fileoff=3 offblk=1798 cntblk=128 bytes4096=524288 name=AOP flash=aop.mbn
+PIT e=48 L750 id=41 fileoff=3 offblk=1926 cntblk=1024 bytes4096=4194304 name=ABL flash=abl.elf
+PIT e=49 L765 id=42 fileoff=3 offblk=2950 cntblk=1 bytes4096=4096 name=DEVINFO flash=
+PIT e=50 L780 id=43 fileoff=3 offblk=2951 cntblk=256 bytes4096=1048576 name=BLUETOOTH flash=BTFM.bin
+PIT e=51 L795 id=44 fileoff=3 offblk=3207 cntblk=96 bytes4096=393216 name=BKSECAPP flash=bksecapp.mbn
+PIT e=52 L810 id=45 fileoff=3 offblk=3303 cntblk=128 bytes4096=524288 name=KEYMASTER flash=keymaster64.mbn
+PIT e=53 L825 id=46 fileoff=3 offblk=3431 cntblk=128 bytes4096=524288 name=CMNLIB flash=cmnlib.mbn
+PIT e=54 L840 id=47 fileoff=3 offblk=3559 cntblk=128 bytes4096=524288 name=CMNLIB64 flash=cmnlib64.mbn
+PIT e=55 L855 id=48 fileoff=3 offblk=3687 cntblk=64 bytes4096=262144 name=APDP flash=apdp.mbn
+PIT e=56 L870 id=49 fileoff=3 offblk=3751 cntblk=64 bytes4096=262144 name=MSADP flash=msadp.mbn
+PIT e=57 L885 id=50 fileoff=3 offblk=3815 cntblk=1 bytes4096=4096 name=DPO flash=
+PIT e=58 L900 id=51 fileoff=3 offblk=3816 cntblk=1 bytes4096=4096 name=LIMITS flash=
+PIT e=59 L915 id=52 fileoff=3 offblk=3817 cntblk=2048 bytes4096=8388608 name=LOGFS flash=logfs_ufs_8mb.bin
+PIT e=60 L930 id=53 fileoff=3 offblk=5865 cntblk=32 bytes4096=131072 name=DEVCFG flash=devcfg.mbn
+PIT e=61 L945 id=54 fileoff=3 offblk=5897 cntblk=128 bytes4096=524288 name=STORSEC flash=storsec.mbn
+PIT e=62 L960 id=55 fileoff=3 offblk=6025 cntblk=16 bytes4096=65536 name=VBMETA flash=vbmeta.img
+PIT e=63 L975 id=56 fileoff=3 offblk=6041 cntblk=32 bytes4096=131072 name=QUPFW flash=qupv3fw.elf
+PIT e=64 L990 id=57 fileoff=3 offblk=6073 cntblk=8 bytes4096=32768 name=SECDATA flash=sec.elf
+PIT e=65 L1005 id=58 fileoff=3 offblk=6081 cntblk=512 bytes4096=2097152 name=VK flash=vaultkeeper.mbn
+PIT e=66 L1020 id=59 fileoff=3 offblk=6593 cntblk=512 bytes4096=2097152 name=BTD flash=
+PIT e=67 L1035 id=60 fileoff=3 offblk=7105 cntblk=256 bytes4096=1048576 name=HYP flash=hyp.mbn
+PIT e=68 L1050 id=61 fileoff=3 offblk=7361 cntblk=128 bytes4096=524288 name=PMIC flash=pmic.elf
+PIT e=69 L1065 id=62 fileoff=3 offblk=7489 cntblk=512 bytes4096=2097152 name=EM flash=engmode.mbn
+PIT e=70 L1080 id=63 fileoff=3 offblk=8001 cntblk=512 bytes4096=2097152 name=UEFISECAPP flash=uefi_sec.mbn
+PIT e=71 L1095 id=64 fileoff=3 offblk=8513 cntblk=0 bytes4096=0 name=PAD flash=
+PIT e=72 L1110 id=79 fileoff=3 offblk=0 cntblk=6 bytes4096=24576 name=PGPT3 flash=pgpt3.img
+PIT e=73 L1125 id=80 fileoff=3 offblk=14253 cntblk=5 bytes4096=20480 name=SGPT3 flash=sgpt3.img
+LOGFS rows: [{'entry': 59, 'line': 915, 'Binary Type': '0 (AP)', 'Device Type': '8 (UFS)', 'Identifier': '52', 'Partition Block Size/Offset': '3817', 'Partition Block Count': '2048', 'File Offset (Obsolete)': '3', 'Partition Name': 'LOGFS', 'Flash Filename': 'logfs_ufs_8mb.bin'}]
+GROUP fileoff=0 n=36 names=['MODEMST1', 'MODEMST2', 'FSC', 'SSD', 'PERSIST', 'EFS', 'PARAM', 'DEBUG', 'SEC_EFS', 'MISC', 'KEYSTORE', 'BOTA', 'FOTA', 'PERSISTENT', 'STEADY', 'DQMDBG', 'APNHLOS', 'MODEM', 'DSP', 'DTBO', 'BOOT', 'RECOVERY', 'VBMETA_SAMSUNG', 'METADATA', 'SUPER', 'PRISM', 'OPTICS', 'CACHE', 'HIDDEN', 'OMR', 'SPU', 'USERDATA', 'PGPT0', 'PIT', 'MD5', 'SGPT0']
+ CORE ordinal ABL/LOGFS: []
+GROUP fileoff=1 n=4 names=['XBL', 'XBL_CONFIG', 'PGPT1', 'SGPT1']
+ CORE ordinal ABL/LOGFS: []
+GROUP fileoff=2 n=4 names=['XBL', 'XBL_CONFIG', 'PGPT2', 'SGPT2']
+ CORE ordinal ABL/LOGFS: []
+GROUP fileoff=3 n=30 names=['DDR', 'TZ', 'FSG', 'AOP', 'ABL', 'DEVINFO', 'BLUETOOTH', 'BKSECAPP', 'KEYMASTER', 'CMNLIB', 'CMNLIB64', 'APDP', 'MSADP', 'DPO', 'LIMITS', 'LOGFS', 'DEVCFG', 'STORSEC', 'VBMETA', 'QUPFW', 'SECDATA', 'VK', 'BTD', 'HYP', 'PMIC', 'EM', 'UEFISECAPP', 'PAD', 'PGPT3', 'SGPT3']
+ CORE ordinal ABL/LOGFS: [(5, 'ABL'), (16, 'LOGFS')]
+
+== filename sweep sdd/lun/pgpt in a71 (excl .git, uefi/Build) ==
+391 /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf
+53248 /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.efi
+2 /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.depex
+391 /home/signalss/a71/tmp/micbias3/val-dev/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf
+2 /home/signalss/a71/tmp/micbias3/val-dev/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.depex
+391 /home/signalss/a71/tmp/micbias3/fin-hak/arch/arm64/boot/dts/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf
+2 /home/signalss/a71/tmp/micbias3/fin-hak/arch/arm64/boot/dts/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.depex
+391 /home/signalss/a71/tmp/micbias3/fin-dev/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf
+2 /home/signalss/a71/tmp/micbias3/fin-dev/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.depex
+391 /home/signalss/a71/tmp/micbias3/val-hak/arch/arm64/boot/dts/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf
+2 /home/signalss/a71/tmp/micbias3/val-hak/arch/arm64/boot/dts/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.depex
+391 /home/signalss/a71/tmp/micslave2/val-dev/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf
+2 /home/signalss/a71/tmp/micslave2/val-dev/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.depex
+391 /home/signalss/a71/tmp/micslave2/val-hak/arch/arm64/boot/dts/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf
+2 /home/signalss/a71/tmp/micslave2/val-hak/arch/arm64/boot/dts/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.depex
+391 /home/signalss/a71/tmp/micslave2/val2-dev/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf
+2 /home/signalss/a71/tmp/micslave2/val2-dev/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.depex
+391 /home/signalss/a71/tmp/swrtxfn/val-dev/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf
+2 /home/signalss/a71/tmp/swrtxfn/val-dev/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.depex
+391 /home/signalss/a71/tmp/swrtxfn/fin-hak/arch/arm64/boot/dts/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf
+2 /home/signalss/a71/tmp/swrtxfn/fin-hak/arch/arm64/boot/dts/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.depex
+391 /home/signalss/a71/tmp/swrtxfn/fin-dev/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf
+2 /home/signalss/a71/tmp/swrtxfn/fin-dev/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.depex
+391 /home/signalss/a71/tmp/swrtxfn/val-hak/arch/arm64/boot/dts/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf
+2 /home/signalss/a71/tmp/swrtxfn/val-hak/arch/arm64/boot/dts/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.depex
+47579 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Bus/Pci/SdMmcPciHcDxe/SdDevice.c
+21357 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Bus/Sd/SdDxe/SdDxe.h
+32218 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Bus/Sd/SdDxe/SdDxe.c
+270 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Bus/Sd/SdDxe/SdDxeExtra.uni
+3912 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Bus/Sd/SdDxe/SdDiskInfo.h
+1762 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Bus/Sd/SdDxe/SdDxe.inf
+4374 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Bus/Sd/SdDxe/SdDiskInfo.c
+639 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Bus/Sd/SdDxe/SdDxe.uni
+9605 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/UefiCpuPkg/Test/UnitTest/EfiMpServicesPpiProtocol/EfiMpServiceProtocolUnitTest.c
+1006 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/UefiCpuPkg/Test/UnitTest/EfiMpServicesPpiProtocol/EfiMpServiceProtocolShellUnitTest.inf
+484024 /home/signalss/a71/UniXNU/docs/devices/gta4l-gta4lunix.md
+470561 /home/signalss/a71/UniXNU/docs/.vitepress/device-records/gta4l-gta4lunix.toml
+483457 /home/signalss/a71/UniXNU/docs/zh/devices/gta4l-gta4lunix.md
+391 /home/signalss/a71/hakios-devices/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf
+53248 /home/signalss/a71/hakios-devices/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.efi
+2 /home/signalss/a71/hakios-devices/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.depex
+391 /home/signalss/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf
+53248 /home/signalss/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.efi
+2 /home/signalss/a71/uefi/Binaries/a71/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.depex
+47579 /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Bus/Pci/SdMmcPciHcDxe/SdDevice.c
+21357 /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Bus/Sd/SdDxe/SdDxe.h
+32218 /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Bus/Sd/SdDxe/SdDxe.c
+270 /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Bus/Sd/SdDxe/SdDxeExtra.uni
+3912 /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Bus/Sd/SdDxe/SdDiskInfo.h
+1762 /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Bus/Sd/SdDxe/SdDxe.inf
+4374 /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Bus/Sd/SdDxe/SdDiskInfo.c
+639 /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Bus/Sd/SdDxe/SdDxe.uni
+9605 /home/signalss/a71/uefi/Mu_Basecore/UefiCpuPkg/Test/UnitTest/EfiMpServicesPpiProtocol/EfiMpServiceProtocolUnitTest.c
+1006 /home/signalss/a71/uefi/Mu_Basecore/UefiCpuPkg/Test/UnitTest/EfiMpServicesPpiProtocol/EfiMpServiceProtocolShellUnitTest.inf
+1004 /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf
+8937 /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Drivers/UsbMsdDxe/UsbMsdDxe.c
+3268 /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Drivers/UsbMsdDxe/UsbMsdDesc.h
+3509 /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Drivers/UsbMsdDxe/UsbMsdDesc.c
+7258 /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Drivers/UsbMsdDxe/UsbMsdDxe.h
+4910 /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Drivers/UsbMsdDxe/UsbMsdDiskInfo.c
+9993 /home/signalss/a71/xnu-12377-hakios-deps/sdk/iPhoneOS16.5.xnu.sdk/usr/include/libxml/xmlunicode.h
+35662 /home/signalss/a71/xnu-12377-hakios-deps/sdk/iPhoneOS16.5.xnu.sdk/System/Library/Frameworks/ImageCaptureCore.framework/Headers/ICScannerFunctionalUnits.h
+764 /home/signalss/a71/xnu-12377-hakios-deps/sdk/iPhoneOS16.5.xnu.sdk/System/Library/Frameworks/Intents.framework/Headers/INWorkoutGoalUnitType.h
+1750 /home/signalss/a71/xnu-12377-hakios-deps/sdk/iPhoneOS16.5.xnu.sdk/System/Library/Frameworks/Intents.framework/Headers/INWorkoutGoalUnitTypeResolutionResult.h
+548 /home/signalss/a71/xnu-12377-hakios-deps/sdk/iPhoneOS16.5.xnu.sdk/System/Library/PrivateFrameworks/PersonalUnderstanding.framework/PersonalUnderstanding.tbd
+1158 /home/signalss/a71/xnu-12377-hakios-deps/sdk/iPhoneOS16.5.xnu.sdk/System/Library/PrivateFrameworks/ContextualUnderstanding.framework/ContextualUnderstanding.tbd
+10556 /home/signalss/a71/xnu-12377-hakios-deps/stage1/MacOSX13.3.sdk/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/IOKit/sbp2/IOFireWireSBP2LUN.h
+4206 /home/signalss/a71/xnu-12377-hakios-deps/stage1/MacOSX13.3.sdk/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/IOKit/scsi/SCSICmds_REPORT_LUNS_Definitions.h
+10556 /home/signalss/a71/xnu-12377-hakios-deps/stage1/MacOSX13.3.sdk/System/Library/Frameworks/Kernel.framework/Versions/Current/Headers/IOKit/sbp2/IOFireWireSBP2LUN.h
+4206 /home/signalss/a71/xnu-12377-hakios-deps/stage1/MacOSX13.3.sdk/System/Library/Frameworks/Kernel.framework/Versions/Current/Headers/IOKit/scsi/SCSICmds_REPORT_LUNS_Definitions.h
+10556 /home/signalss/a71/xnu-12377-hakios-deps/stage1/MacOSX13.3.sdk/System/Library/Frameworks/Kernel.framework/Headers/IOKit/sbp2/IOFireWireSBP2LUN.h
+4206 /home/signalss/a71/xnu-12377-hakios-deps/stage1/MacOSX13.3.sdk/System/Library/Frameworks/Kernel.framework/Headers/IOKit/scsi/SCSICmds_REPORT_LUNS_Definitions.h
+10556 /home/signalss/a71/xnu-12377-hakios-deps/MacOSX26.5.sdk/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/IOKit/sbp2/IOFireWireSBP2LUN.h
+4206 /home/signalss/a71/xnu-12377-hakios-deps/MacOSX26.5.sdk/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/IOKit/scsi/SCSICmds_REPORT_LUNS_Definitions.h
+10556 /home/signalss/a71/xnu-12377-hakios-deps/MacOSX26.5.sdk/System/Library/Frameworks/Kernel.framework/Versions/Current/Headers/IOKit/sbp2/IOFireWireSBP2LUN.h
+4206 /home/signalss/a71/xnu-12377-hakios-deps/MacOSX26.5.sdk/System/Library/Frameworks/Kernel.framework/Versions/Current/Headers/IOKit/scsi/SCSICmds_REPORT_LUNS_Definitions.h
+10556 /home/signalss/a71/xnu-12377-hakios-deps/MacOSX26.5.sdk/System/Library/Frameworks/Kernel.framework/Headers/IOKit/sbp2/IOFireWireSBP2LUN.h
+4206 /home/signalss/a71/xnu-12377-hakios-deps/MacOSX26.5.sdk/System/Library/Frameworks/Kernel.framework/Headers/IOKit/scsi/SCSICmds_REPORT_LUNS_Definitions.h
+49152 /home/signalss/galaxy-a71-win11arm/tmp/phase-dwc3/hunt-edk2-sm7150/Dxe/all/UsbMsdDxe.efi
+sweep hits 79
+device-pull listing:
+5103944 abl-fvmain.bin
+5103944 abl-raw-lzma-3078.bin
+4194304 abl-stock.bin
+8863744 boot-head.bin
+16777216 boothead-now.bin
+22504960 dt.tar
+41039 gpt-after-rename.bin
+163840 gpt-head.bin
+163922 gpt-sda-head-before-rename.bin
+163922 gpt-sda-tail-before-rename.bin
+12288 gpt-tail.bin
+174427 last_kmsg-boot2.txt
+61897 last_kmsg-boot3.txt
+1644372 last_kmsg-boot4.txt
+2097136 last_kmsg.txt
+1048660 log-panic-direct.bin
+1048660 log-panic-direct2.bin
+1048576 log-panic-displaydxe.bin
+1048576 log-panic-postwrite.bin
+1048576 log-panic.bin
+1048576 log-panic2.bin
+1048660 log-panic3.bin
+2097236 log-staged-direct.bin
+2097236 log-staged-direct2.bin
+2097152 log-staged-displaydxe.bin
+2097152 log-staged-displaydxe5.bin
+2097152 log-staged-postwrite.bin
+2097152 log-staged.bin
+2097152 log-staged2.bin
+2097236 log-staged3.bin
+8388608 logfs48.bin
+163708 logfs48.txt
+8388608 logfs50.bin
+163708 logfs50.txt
+94208 payload-loader.efi
+4194304 slack51.bin
+103706 slack51.txt
+5702 slack52-parse.txt
+4194304 slack52.bin
+5690 slack52v2-parse.txt
+4194304 slack52v2.bin
+6179 slack53-parse.txt
+4194304 slack53.bin
+4194304 slack54.bin
+4194304 slack55.bin
+4194304 slack57.bin
+4194304 slack58.bin
+4194304 slack59.bin
+4194304 slack60.bin
+4194304 steady48.bin
+artifacts/android listing:
+22504960 dt.tar
+163840 gpt-head.bin
+12288 gpt-tail.bin
+2097136 last_kmsg.txt
+4096 partitions
+
+== GPT tails/backup parse ==
+GPT /home/signalss/a71/artifacts/android/gpt-tail.bin size=12288 sha=5d354c9d30951a3b hdr_off=8192
+ hdr curLBA=31218687 backupLBA=1 firstUsable=6 lastUsable=31218654 entLBA=5472643079096769330 num=3005968032 esz=537657405
+  after_hdr start=12288 rows=0 logfs=[] last3=[] idx32=[]
+  before_hdr_entries_end_at_hdr start=-1616180971598068768 rows=0 logfs=[] last3=[] idx32=[]
+GPT /home/signalss/a71/artifacts/android/gpt-head.bin size=163840 sha=5baa27ff4c168293 hdr_off=4096
+ hdr curLBA=1 backupLBA=31218687 firstUsable=6 lastUsable=31218654 entLBA=5472643079096769330 num=3005968032 esz=537657405

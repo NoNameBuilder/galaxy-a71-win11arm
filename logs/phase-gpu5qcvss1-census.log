@@ -1,0 +1,91 @@
+qcdxkm7150.sys size=2875504 sha256=02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c
+qcvss7150.mbn(STAGED) size=1159200 sha256=da69392bbbb13acb6bb1cf339a449a04f23341cbdf841b3c681ee00adebcaf1d
+== PW 0x2b5f90..0x2b6190 runs x10
+0x2b5fb0 A VIDEO_AXI_PORT_BW
+0x2b6020 A VIDEO_LLC_AXI_PORT_BW
+0x2b6090 U qcvss8974.mbn
+0x2b60b0 U qcvss8626.mbn
+0x2b60d0 U qcvss8916.mbn
+0x2b60f0 U qcvss8994.mbn
+0x2b6110 U qcvss8909.mbn
+0x2b6130 U qcvss8996.mbn
+0x2b6150 U qcvss8952.mbn
+0x2b6170 U qcvss8953.mbn
+  tok 7150: run-ci=0 rawA=0 rawU=0
+  tok 0x7150: run-ci=0 rawA=0 rawU=0
+  tok SM7150: run-ci=0 rawA=0 rawU=0
+  tok PIL: run-ci=0 rawA=0 rawU=0
+  tok VedPil: run-ci=0 rawA=0 rawU=0
+  tok Gmu: run-ci=0 rawA=0 rawU=0
+  tok load: run-ci=0 rawA=0 rawU=0
+  tok authenticate: run-ci=0 rawA=0 rawU=0
+  tok secure: run-ci=0 rawA=0 rawU=0
+  tok sampleap: run-ci=0 rawA=0 rawU=0
+  tok %s: run-ci=0 rawA=0 rawU=0
+  tok %d: run-ci=0 rawA=0 rawU=0
+  tok chipfamily: run-ci=0 rawA=0 rawU=0
+  tok chipid: run-ci=0 rawA=0 rawU=0
+  tok chip_id: run-ci=0 rawA=0 rawU=0
+  tok platform: run-ci=0 rawA=0 rawU=0
+  tok socid: run-ci=0 rawA=0 rawU=0
+== CW 0x2b5f90..0x2b6310 runs x15
+0x2b5fb0 A VIDEO_AXI_PORT_BW
+0x2b6020 A VIDEO_LLC_AXI_PORT_BW
+0x2b6090 U qcvss8974.mbn
+0x2b60b0 U qcvss8626.mbn
+0x2b60d0 U qcvss8916.mbn
+0x2b60f0 U qcvss8994.mbn
+0x2b6110 U qcvss8909.mbn
+0x2b6130 U qcvss8996.mbn
+0x2b6150 U qcvss8952.mbn
+0x2b6170 U qcvss8953.mbn
+0x2b6190 U qcvss8998.mbn
+0x2b61b0 U qcvss850.mbn
+0x2b61d0 U qcvss8180.mbn
+0x2b61f0 U qcvss7180.mbn
+0x2b6210 U qcvss8280.mbn
+  tok 7150: run-ci=0 rawA=0 rawU=0
+  tok 0x7150: run-ci=0 rawA=0 rawU=0
+  tok SM7150: run-ci=0 rawA=0 rawU=0
+  tok PIL: run-ci=0 rawA=0 rawU=0
+  tok VedPil: run-ci=0 rawA=0 rawU=0
+  tok Gmu: run-ci=0 rawA=0 rawU=0
+  tok load: run-ci=0 rawA=0 rawU=0
+  tok authenticate: run-ci=0 rawA=0 rawU=0
+  tok secure: run-ci=0 rawA=0 rawU=0
+  tok sampleap: run-ci=0 rawA=0 rawU=0
+  tok %s: run-ci=0 rawA=0 rawU=0
+  tok %d: run-ci=0 rawA=0 rawU=0
+  tok chipfamily: run-ci=0 rawA=0 rawU=0
+  tok chipid: run-ci=0 rawA=0 rawU=0
+  tok chip_id: run-ci=0 rawA=0 rawU=0
+  tok platform: run-ci=0 rawA=0 rawU=0
+  tok socid: run-ci=0 rawA=0 rawU=0
+== TAIL 0x2b6110..0x2b6310 runs x9
+0x2b6110 U qcvss8909.mbn
+0x2b6130 U qcvss8996.mbn
+0x2b6150 U qcvss8952.mbn
+0x2b6170 U qcvss8953.mbn
+0x2b6190 U qcvss8998.mbn
+0x2b61b0 U qcvss850.mbn
+0x2b61d0 U qcvss8180.mbn
+0x2b61f0 U qcvss7180.mbn
+0x2b6210 U qcvss8280.mbn
+  tok 7150: run-ci=0 rawA=0 rawU=0
+  tok 0x7150: run-ci=0 rawA=0 rawU=0
+  tok SM7150: run-ci=0 rawA=0 rawU=0
+  tok PIL: run-ci=0 rawA=0 rawU=0
+  tok VedPil: run-ci=0 rawA=0 rawU=0
+  tok Gmu: run-ci=0 rawA=0 rawU=0
+  tok load: run-ci=0 rawA=0 rawU=0
+  tok authenticate: run-ci=0 rawA=0 rawU=0
+  tok secure: run-ci=0 rawA=0 rawU=0
+  tok sampleap: run-ci=0 rawA=0 rawU=0
+  tok %s: run-ci=0 rawA=0 rawU=0
+  tok %d: run-ci=0 rawA=0 rawU=0
+  tok chipfamily: run-ci=0 rawA=0 rawU=0
+  tok chipid: run-ci=0 rawA=0 rawU=0
+  tok chip_id: run-ci=0 rawA=0 rawU=0
+  tok platform: run-ci=0 rawA=0 rawU=0
+  tok socid: run-ci=0 rawA=0 rawU=0
+whole: 7150 A/U 0 0 VedPil A 14 Gmu A 20 PIL A 9 SecureUcodeLoad A 1 SecureUcodeAuthenticate A 1

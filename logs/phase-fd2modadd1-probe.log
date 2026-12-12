@@ -1,0 +1,10 @@
+orig inner 6664200 665ba6c76afb058b9873327ed6807b12a854fe709ed69b763b651ae4e0b1d8a6 count 92
+orig idx=78 off=4711464 guid=64478724-56DA-44F8-A2D8-0ADCE48D4F4D name='HakiShim' type=0x9 size=55348 ffs_sha=77b28ec8b9fc27aba70136ba27ff35e940bfabeb59672f7e1aa2647e76aea122 secs=[('0x15', 18, 'cf7435adc6222615'), ('0x10', 55296, '89a57af6cc24a405')]
+orig xhci_guids_present [] xhci_names []
+orig apriori 71 contains_added [] contains_hakishim False
+fd2 inner 8896520 3e985b629a2aff01d41cb6fcb30763cd94b0eced5303856bf83137314f517c9c count 94
+fd2 idx=81 off=6622024 guid=9622E42C-8E38-4A08-9E8F-54F784652F6B name='AcpiTableDxe' type=0x7 size=96338 ffs_sha=28c5c04f4d5d1571c9cd084adf457155878b7381ff536aaa1de377081a3ab0b6 secs=[('0x13', 18, '0022af439073edb1'), ('0x10', 96256, '9a74611fc74ba00b'), ('0x15', 26, 'ca0099665a63258b')]
+fd2 idx=82 off=6718368 guid=CB933912-DF8F-4305-B1F9-7B44FA11395C name='AcpiPlatform' type=0x7 size=71778 ffs_sha=44b04cb5e6b5f9492ea15ffd08e674216d31ddb6801f708502186c82960ff7ed secs=[('0x13', 36, '616d136f42a097c5'), ('0x10', 71680, 'd6a541cb8f23b2eb'), ('0x15', 26, '973884bb8aed6565')]
+fd2 idx=83 off=6790152 guid=7E374E25-8E01-4FEE-87F2-390C23C606CD name='AcpiTables' type=0x2 size=15310 ffs_sha=1e8067edecd47348efc42d96205fc25799c3011232649da3f2e87ea0229ea065 secs=[('0x19', 61, 'b388c764d05d5f96'), ('0x19', 11250, '10b8f8f5c6ffa646'), ('0x19', 724, '93bafa3b9318910e'), ('0x19', 348, '91ec9472366047a6'), ('0x19', 276, 'e5e1cad2b6b35007'), ('0x19', 64, '8a2f3c6d08a63700'), ('0x19', 156, '723f7568abd1aa7e'), ('0x19', 1921, '23de5c3c4bc10441'), ('0x19', 414, 'b95192141c85a850'), ('0x15', 22, 'bec4143d1910f598')]
+fd2 xhci_guids_present [] xhci_names []
+fd2 apriori 71 contains_added [] contains_hakishim False

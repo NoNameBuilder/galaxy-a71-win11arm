@@ -1,0 +1,20 @@
+PASS qcdxkm7150.sys size=2875504 sha256=02b3e5ab121a
+PASS suc window 0x2a3d28..0x2a3f28 runs exact x16 (got 16: match)
+PASS qcvss window 0x2b5f90..0x2b6190 runs exact x10 (got 10: match)
+PASS sampleap window 0x2a65b0..0x2a67b0 runs exact x10 (got 10: match)
+PASS suc+qcvss runs total 26 <=40 (got 16+10)
+PASS sampleap runs 10 <=15 (got 10)
+PASS 7150/0x7150/SM7150 window raw+run x0 all windows; whole-file 7150 raw x0 both encodings
+PASS suc(ci) in suc window = qcdxkmsuc table x4 only (got [(2768424, 'U', 'qcdxkmsuc850.mbn'), (2768464, 'U', 'qcdxkmsuc8180.mbn'), (2768504, 'U', 'qcdxkmsuc7180.mbn'), (2768544, 'U', 'qcdxkmsuc8280.mbn')])
+PASS suc bracket tokens GraphicsClientRegisterConfig@0x2a3de8 SecureUcodeLoad@0x2a3ec8 SecureUcodeAuthenticate@0x2a3ed8
+PASS suc window Gmu/VedPil/PIL(ci)/signed/verify/trustzone x0
+PASS suc window auth(ci) x1 (Authenticate), secure(ci) x3
+PASS SecureUcodeLoad/Authenticate whole-file ASCII x1 each
+PASS qcvss window suc/Gmu/VedPil/PIL/auth/secure/SCM x0 (VIDEO_* + filenames only)
+PASS sampleap window SCM runs x8, secure(ci) x3, suc/Gmu x0
+PASS chipfamily/chipid/chip_id/platform/socid/SM7150 x0 all windows
+PASS %s/%d format tokens x0 all windows (no dynamic filename construction in windows)
+PASS suc suffixes present 850/8180/7180/8280 (7150 absent)
+PASS qcvss window suffixes present first-8 8974..8953 (table extends beyond window, GPU3MBN1)
+PASS GPU4SUC1-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

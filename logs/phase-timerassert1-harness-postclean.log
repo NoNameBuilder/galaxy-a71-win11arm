@@ -1,0 +1,28 @@
+ok   assert-token-x1 got 1
+ok   getter-source 
+ok   GetPlatformTimerFreq-lines-x3 got 3
+ok   NanoSecondDelay-caller 
+ok   GetTimeInNanoSecond-caller 
+ok   feed-phy-reg-read-x1 
+ok   feed-phy-no-pcd-fallback 
+ok   uefi-phy-pcd-fallback-x1 
+ok   ArmReadCntFrq-mrs-cntfrq 
+ok   PcdArmArchTimerFreq-scoped-x0 got 0
+ok   PcdTimerFreqOverwrite-dec-default0 
+ok   PcdTimerFreqOverwrite-a71-dsc-overrides-x0 got 0
+ok   USE_PHYSICAL_TIMER=1 
+ok   phy-lib-mapping 
+ok   TimerLib-mapping 
+ok   PcdFrameBufferDelay-10000 
+ok   setter-occurrences-x3-defdecl-only got 3 ['ArmGenericTimerCounterLib.h', 'ArmGenericTimerPhyCounterLib.c', 'ArmGenericTimerVirtCounterLib.c']
+ok   19200000-live-scoped-x0 got 0
+ok   19200000-patch-x1 
+ok   live-PlatformHelper-stub 
+ok   Sec.c-debug-newline 
+ok   Sec.c-no-direct-delay-calls 
+ok   FB-MicroSecondDelay-x1 
+ok   DisplayReserved-descriptor 
+ok   SecLog-no-TimerLib 
+ok   SECTE1-tokens 
+ok   audit-token-verdict 
+RESULT PASS

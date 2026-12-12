@@ -1,0 +1,20 @@
+bakgpt hdr 512 cur 1 bak 2097151 pelba 2 num 32 esz 128
+1 ESP 34 262177 134217728
+2 userdata 262178 2097117 939489280
+915 --- Entry #59 ---
+916 Binary Type: 0 (AP)
+917 Device Type: 8 (UFS)
+918 Identifier: 52
+919 Attributes: 5 (Read/Write)
+920 Update Attributes: 1 (FOTA)
+921 Partition Block Size/Offset: 3817
+922 Partition Block Count: 2048
+923 File Offset (Obsolete): 3
+924 File Size (Obsolete): 0
+925 Partition Name: LOGFS
+926 Flash Filename: logfs_ufs_8mb.bin
+927 FOTA Filename: 
+7593 <6>[    2.773925]  [2: kworker/u16:10:  338]  sdc: sdc1 sdc2
+7594 <6>[    2.774013]  [3:  kworker/u16:9:  327]  sdb: sdb1 sdb2
+7599 <6>[    2.774411]  [4:  kworker/u16:8:  321]  sda: sda1 sda2 sda3 sda4 sda5 sda6 sda7 sda8 sda9 sda10 sda11 sda12 sda13 sda14 sda15 sda16 sda17 sda18 sda19 sda2
+7604 <6>[    2.774508]  [5: kworker/u16:13:  341]  sdd: sdd1 sdd2 sdd3 sdd4 sdd5 sdd6 sdd7 sdd8 sdd9 sdd10 sdd11 sdd12 sdd13 sdd14 sdd15 sdd16 sdd17 sdd18 sdd19 sdd2

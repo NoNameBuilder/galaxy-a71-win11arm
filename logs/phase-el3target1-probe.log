@@ -1,0 +1,102 @@
+== SECPRINT1 /home/signalss/galaxy-a71-win11arm/SECPRINT1-AUDIT.md exists=True sha=e080b2dc510b16d44d71f641311f9e6ca5d04c9ca376013fe9da34b4afa46ba8
+  8 x 'PlatformAssemblyInitialize'
+  4 x 'cntfrq_el0'
+  4 x 'cnthctl_el2'
+  5 x '19200000'
+  1 x 'msr   cntfrq_el0'
+  1 x 'msr   cnthctl_el2'
+  3 x 'CurrentEL'
+  3 x 'cbnz'
+  1 x '// Nothing to do Here.'
+  1 x 'bl    ASM_PFX (PlatformAssemblyInitialize)'
+  1 x 'blr   x1'
+  1 x 'ldr   x1, =ASM_PFX (SecEntry)'
+  3 x '_ModuleEntryPoint'
+  6 x 'SecEntry'
+  3 x 'el3-cnt-enable'
+  1 x '0x73030'
+== CNTFRQ1 /home/signalss/galaxy-a71-win11arm/CNTFRQ1-AUDIT.md exists=True sha=1d17311c5c6976fd8764a823792d8d10f5d24a4f6b4b087e532b30095df7c75e
+  3 x 'PlatformAssemblyInitialize'
+  9 x 'cntfrq_el0'
+  6 x 'cnthctl_el2'
+  14 x '19200000'
+  1 x 'CurrentEL'
+  2 x 'cbnz'
+  2 x '// Nothing to do Here.'
+  1 x '_ModuleEntryPoint'
+  14 x 'el3-cnt-enable'
+  1 x 'APPLIES'
+  1 x '2caf2056c6df35389b9c36490ed05b64c61224cae23d37e63d5ce0aec4dbb441'
+  2 x '0x73030'
+== FD17HAKIOS1 /home/signalss/galaxy-a71-win11arm/FD17HAKIOS1-AUDIT.md exists=True sha=5ad4347682405233ade7e61018a4bb0dc20bfe04bd9094578b7ca047b5ac94c5
+  1 x 'cntfrq_el0'
+  1 x 'cnthctl_el2'
+  1 x '19200000'
+  1 x '// Nothing to do Here.'
+  2 x 'el3-cnt-enable'
+  19 x 'APPLIES'
+  1 x '0ae47b9'
+  4 x '85f10e2'
+== patch /home/signalss/galaxy-a71-win11arm/patches/el3-cnt-enable.patch exists=True sha=408a7a2bb00c932bbe7d78d9b2b6eb863d6317cd1fe1836122dea804e07200a2
+  1 x 'PlatformAssemblyInitialize'
+  2 x 'cntfrq_el0'
+  2 x 'cnthctl_el2'
+  1 x '19200000'
+  1 x 'msr   cntfrq_el0'
+  1 x 'msr   cnthctl_el2'
+  1 x 'CurrentEL'
+  1 x 'cbnz'
+  1 x '// Nothing to do Here.'
+== MooreaLive /home/signalss/a71/uefi/Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S exists=True sha=a550e2262b9426ae46e2e1da5225ec57d1a1740c0ed79845c06c5f4ed6137db8
+  1 x 'PlatformAssemblyInitialize'
+  1 x '// Nothing to do Here.'
+== MEP live /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Sec/AArch64/ModuleEntryPoint.S exists=True sha=1cb5a13059605947d4b8998279d054a68d788824407f2a19f6a8178509139e39
+  2 x 'PlatformAssemblyInitialize'
+  1 x 'bl    ASM_PFX (PlatformAssemblyInitialize)'
+  1 x 'blr   x1'
+  1 x 'ldr   x1, =ASM_PFX (SecEntry)'
+  1 x '_ModuleEntryPoint'
+  5 x 'SecEntry'
+== maplog /home/signalss/galaxy-a71-win11arm/logs/phase-fd17hakios1-mapping.log exists=True sha=3b34d99d6b01e9f896569e855fee4be36c590b94710343b9f434ea85b397114b
+  1 x 'PlatformAssemblyInitialize'
+  1 x '// Nothing to do Here.'
+  3 x 'el3-cnt-enable'
+  15 x 'APPLIES'
+== map2log /home/signalss/galaxy-a71-win11arm/logs/phase-fd17hakios1-mapping2.log exists=True sha=fa0b3e16a3cfb2b38cd67fb5fe618e8ea2e06b494277515b08465fa1c7c05425
+  1 x 'cntfrq_el0'
+  1 x 'cnthctl_el2'
+  1 x '19200000'
+  1 x '2caf2056c6df35389b9c36490ed05b64c61224cae23d37e63d5ce0aec4dbb441'
+== git FD17rev Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S lines=10
+  1 x 'PlatformAssemblyInitialize'
+  1 x '// Nothing to do Here.'
+  L8: ASM_FUNC (PlatformAssemblyInitialize)
+== git FD17rev Silicon/Silicium/SiliciumPkg/Sec/AArch64/ModuleEntryPoint.S lines=63
+  1 x 'PlatformAssemblyInitialize'
+  1 x 'bl    ASM_PFX (PlatformAssemblyInitialize)'
+  1 x 'blr   x0'
+  1 x 'ldr   x0, =ASM_PFX (SecEntry)'
+  1 x '_ModuleEntryPoint'
+  1 x 'SecEntry'
+  L17:   bl    ASM_PFX (PlatformAssemblyInitialize)
+  L54:   ldr   x0, =ASM_PFX (SecEntry)
+  L60:   blr   x0
+== git HEAD Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S lines=10
+  1 x 'PlatformAssemblyInitialize'
+  1 x '// Nothing to do Here.'
+  L8: ASM_FUNC (PlatformAssemblyInitialize)
+== git HEAD Silicon/Silicium/SiliciumPkg/Sec/AArch64/ModuleEntryPoint.S lines=73
+  2 x 'PlatformAssemblyInitialize'
+  1 x 'bl    ASM_PFX (PlatformAssemblyInitialize)'
+  1 x 'blr   x1'
+  1 x 'ldr   x1, =ASM_PFX (SecEntry)'
+  1 x '_ModuleEntryPoint'
+  5 x 'SecEntry'
+  L17:   // callee-saved register; PlatformAssemblyInitialize and ArmEnableVFP may
+  L18:   // clobber x0. SecEntry receives it as its first argument and publishes it as
+  L23:   bl    ASM_PFX (PlatformAssemblyInitialize)
+  L59:   // Set Jump Location. SecEntry takes the previous stage's argument in x0,
+  L61:   // and SecEntry then published the address of SecEntry itself as the device
+  L63:   ldr   x1, =ASM_PFX (SecEntry)
+  L70:   blr   x1
+hakios-devices@85f10e2 files=1676 PlatformHelper.S=0 ModuleEntryPoint.S=0

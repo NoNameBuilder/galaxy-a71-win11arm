@@ -1,0 +1,7 @@
+lane SDDGPT1 cleanup
+scratch removed: tmp/phase-sddgpt1 (project) ABSENT
+stray outside project removed: /home/signalss/tmp/phase-sddgpt1 ABSENT, /home/signalss/logs/phase-sddgpt1-census0.log removed
+post-cleanup harness: logs/phase-sddgpt1-postclean.log RESULT PASS rc=0
+seed: logs/phase-sddgpt1-seed.log FAIL rc1 as required, seed copy self-removed
+deliverables: SDDGPT1-AUDIT.md, scripts/test-sddgpt1.py, logs/phase-sddgpt1-*.log
+verdict: SDDGPT-NOT-ON-DISK

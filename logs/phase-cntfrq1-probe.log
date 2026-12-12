@@ -1,0 +1,344 @@
+== orig img=1488896 sha=82aad9fb61a666f9bed2690724eaacd032bdd5ae4c9c18706e9c2db8dfb07188 FDlen=3145728 FDsha=b908c66581218b2f500acc383b9b5a4d24cb557e60a9db745a8bd97f1ceec721 outer=2
+ SEC FFS off=0x48 size=360376 sha=dabeb0ef1e09482cc06460ca2db4e451a59783de0805c0d004cc85c697d5e710 secs=[('0x18', 240), ('0x12', 360104)] TElen=360104 TEsha=1338b760ce238630626eeec5a069950c8a3d776842cdf18ceb3d648425124b42 gzipEOF=True unused=388050
+  b'ArmArchTimerLib.c' count=0 offs=[]
+  b'TimerFreq != 0' count=0 offs=[]
+  b'TimerFreq' count=0 offs=[]
+  b'ArmGenericTimer' count=0 offs=[]
+  b'GetPlatformTimerFreq' count=0 offs=[]
+  b'19200000' count=0 offs=[]
+  b'cntfrq_el0' count=0 offs=[]
+  b'cnthctl_el2' count=0 offs=[]
+  b'PlatformHelper' count=0 offs=[]
+  ascii>=8 strings total=334 unique=272 Timer-containing=[]
+  TE sig=0x5a56 nsec=79 entry=0x57000 basecode=0x1000 dd=(0, 0, 42392, 28)
+== FD2 img=1517568 sha=c4ff708b7f6a5de6fd764cf42b9462c72225ae7c489f314770ea9dc5fbcd5c82 FDlen=3145728 FDsha=0c30ac8a31ef3a4b5460fd7c67fec76bea1ac57c1745c0d3abbe377d40a0c82f outer=2
+ SEC FFS off=0x48 size=495544 sha=eeea3a8d9c28bc1e1091e8218d3708857aa13ee6e33a3cc5dd9a5d67c7d38be1 secs=[('0x18', 240), ('0x12', 495272)] TElen=495272 TEsha=451d762c609ccec8b4b2564012723c7025723c7ce4d047331d349f5853eea5f7 gzipEOF=True unused=388050
+  b'ArmArchTimerLib.c' count=1 offs=['0xa920']
+  b'TimerFreq != 0' count=1 offs=['0xaae8']
+  b'TimerFreq' count=1 offs=['0xaae8']
+  b'ArmGenericTimer' count=0 offs=[]
+  b'GetPlatformTimerFreq' count=0 offs=[]
+  b'19200000' count=0 offs=[]
+  b'cntfrq_el0' count=0 offs=[]
+  b'cnthctl_el2' count=0 offs=[]
+  b'PlatformHelper' count=0 offs=[]
+  ascii>=8 strings total=368 unique=276 Timer-containing=['ArmArchTimerLib.c', 'TimerFreq != 0']
+  TE sig=0x5a56 nsec=111 entry=0x78000 basecode=0x2000 dd=(0, 0, 47240, 28)
+== FD16 img=1564672 sha=daf48e92b02f971b05ef127f0d384d13c80e126b0bbb2a70f33b186bc7dc398a FDlen=3145728 FDsha=1b12a6d27987ad483dff83df5a90605fbdcc35f3ae3d22e5251b506e6e6fe36d outer=2
+ SEC FFS off=0x48 size=499640 sha=98669ea541a9ee644e05407558e54feae36ad868200dd3af8890885be5e15187 secs=[('0x18', 240), ('0x12', 499368)] TElen=499368 TEsha=c0dc86a06c7a1f7ef214c9a4c3371c3e378832a56c079fc74a59b80d8e4535e5 gzipEOF=True unused=388050
+  b'ArmArchTimerLib.c' count=1 offs=['0xa920']
+  b'TimerFreq != 0' count=1 offs=['0xaae8']
+  b'TimerFreq' count=1 offs=['0xaae8']
+  b'ArmGenericTimer' count=0 offs=[]
+  b'GetPlatformTimerFreq' count=0 offs=[]
+  b'19200000' count=0 offs=[]
+  b'cntfrq_el0' count=0 offs=[]
+  b'cnthctl_el2' count=0 offs=[]
+  b'PlatformHelper' count=0 offs=[]
+  ascii>=8 strings total=384 unique=287 Timer-containing=['ArmArchTimerLib.c', 'TimerFreq != 0']
+  TE sig=0x5a56 nsec=111 entry=0x79000 basecode=0x2000 dd=(0, 0, 47240, 28)
+== FD17 img=1564672 sha=f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56 FDlen=3145728 FDsha=1521ec9d51ec47df04c37faa09582e7478dbd7f1dd2d5f07ce5b8699a040775c outer=2
+ SEC FFS off=0x48 size=499640 sha=1d6c5e030c4dbd234527bbbf14e7035d33f568fbe5b20158500c13fc0f54d131 secs=[('0x18', 240), ('0x12', 499368)] TElen=499368 TEsha=bf6aa25d11d7b3d4d1d7eccd71335492db31719ec1d153339c728ae8ec6bc33c gzipEOF=True unused=388050
+  b'ArmArchTimerLib.c' count=1 offs=['0xa920']
+  b'TimerFreq != 0' count=1 offs=['0xaae8']
+  b'TimerFreq' count=1 offs=['0xaae8']
+  b'ArmGenericTimer' count=0 offs=[]
+  b'GetPlatformTimerFreq' count=0 offs=[]
+  b'19200000' count=0 offs=[]
+  b'cntfrq_el0' count=0 offs=[]
+  b'cnthctl_el2' count=0 offs=[]
+  b'PlatformHelper' count=0 offs=[]
+  ascii>=8 strings total=384 unique=287 Timer-containing=['ArmArchTimerLib.c', 'TimerFreq != 0']
+  TE sig=0x5a56 nsec=111 entry=0x79000 basecode=0x2000 dd=(0, 0, 47288, 28)
+
+== PlatformHelper.S live copies (glob, light) ==
+/home/signalss/a71/uefi 35
+ /home/signalss/a71/uefi/Silicon/Samsung/S5E8895Pkg/Library/PlatformSecLib/AArch64/PlatformHelper.S len=212 sha=a550e2262b94
+   |//
+   |// Copyright (c) 2012-2013, ARM Limited. All rights reserved.
+   |// SPDX-License-Identifier: BSD-2-Clause-Patent
+   |//
+   |
+   |#include <AsmMacroLib.h>
+   |
+   |ASM_FUNC (PlatformAssemblyInitialize)
+   |  // Nothing to do Here.
+   |  ret
+   tok cntfrq_el0=0
+   tok cnthctl_el2=0
+   tok 19200000=0
+   tok msr=0
+   tok cntvcr=0
+   tok CNTHCTL=0
+   tok Nothing to do=1
+ /home/signalss/a71/uefi/Silicon/Samsung/S5E7870Pkg/Library/PlatformSecLib/AArch64/PlatformHelper.S len=212 sha=a550e2262b94
+   |//
+   |// Copyright (c) 2012-2013, ARM Limited. All rights reserved.
+   |// SPDX-License-Identifier: BSD-2-Clause-Patent
+   |//
+   |
+   |#include <AsmMacroLib.h>
+   |
+   |ASM_FUNC (PlatformAssemblyInitialize)
+   |  // Nothing to do Here.
+   |  ret
+   tok cntfrq_el0=0
+   tok cnthctl_el2=0
+   tok 19200000=0
+   tok msr=0
+   tok cntvcr=0
+   tok CNTHCTL=0
+   tok Nothing to do=1
+ /home/signalss/a71/uefi/Silicon/Samsung/S5E9820Pkg/Library/PlatformSecLib/AArch64/PlatformHelper.S len=212 sha=a550e2262b94
+   |//
+   |// Copyright (c) 2012-2013, ARM Limited. All rights reserved.
+   |// SPDX-License-Identifier: BSD-2-Clause-Patent
+   |//
+   |
+   |#include <AsmMacroLib.h>
+   |
+   |ASM_FUNC (PlatformAssemblyInitialize)
+   |  // Nothing to do Here.
+   |  ret
+   tok cntfrq_el0=0
+   tok cnthctl_el2=0
+   tok 19200000=0
+   tok msr=0
+   tok cntvcr=0
+   tok CNTHCTL=0
+   tok Nothing to do=1
+ /home/signalss/a71/uefi/Silicon/Samsung/S5E9810Pkg/Library/PlatformSecLib/AArch64/PlatformHelper.S len=212 sha=a550e2262b94
+   |//
+   |// Copyright (c) 2012-2013, ARM Limited. All rights reserved.
+   |// SPDX-License-Identifier: BSD-2-Clause-Patent
+   |//
+   |
+   |#include <AsmMacroLib.h>
+   |
+   |ASM_FUNC (PlatformAssemblyInitialize)
+   |  // Nothing to do Here.
+   |  ret
+   tok cntfrq_el0=0
+   tok cnthctl_el2=0
+   tok 19200000=0
+   tok msr=0
+   tok cntvcr=0
+   tok CNTHCTL=0
+   tok Nothing to do=1
+ /home/signalss/a71/uefi/Silicon/Samsung/S5E9830Pkg/Library/PlatformSecLib/AArch64/PlatformHelper.S len=212 sha=a550e2262b94
+   |//
+   |// Copyright (c) 2012-2013, ARM Limited. All rights reserved.
+   |// SPDX-License-Identifier: BSD-2-Clause-Patent
+   |//
+   |
+   |#include <AsmMacroLib.h>
+   |
+   |ASM_FUNC (PlatformAssemblyInitialize)
+   |  // Nothing to do Here.
+   |  ret
+   tok cntfrq_el0=0
+   tok cnthctl_el2=0
+   tok 19200000=0
+   tok msr=0
+   tok cntvcr=0
+   tok CNTHCTL=0
+   tok Nothing to do=1
+ /home/signalss/a71/uefi/Silicon/Samsung/S5E9945Pkg/Library/PlatformSecLib/AArch64/PlatformHelper.S len=212 sha=a550e2262b94
+   |//
+   |// Copyright (c) 2012-2013, ARM Limited. All rights reserved.
+   |// SPDX-License-Identifier: BSD-2-Clause-Patent
+   |//
+   |
+   |#include <AsmMacroLib.h>
+   |
+   |ASM_FUNC (PlatformAssemblyInitialize)
+   |  // Nothing to do Here.
+   |  ret
+   tok cntfrq_el0=0
+   tok cnthctl_el2=0
+   tok 19200000=0
+   tok msr=0
+   tok cntvcr=0
+   tok CNTHCTL=0
+   tok Nothing to do=1
+ /home/signalss/a71/uefi/Silicon/Samsung/S5E7885Pkg/Library/PlatformSecLib/AArch64/PlatformHelper.S len=203 sha=943a6d7cc652
+   |//
+   |// Copyright (c) 2012-2013, ARM Limited. All rights reserved.
+   |// SPDX-License-Identifier: BSD-2-Clause-Patent
+   |//
+   |
+   |#include <AsmMacroLib.h>
+   |
+   |ASM_FUNC (PlatformAssemblyInitialize)
+   |	// Nothing to do
+   |	ret
+   tok cntfrq_el0=0
+   tok cnthctl_el2=0
+   tok 19200000=0
+   tok msr=0
+   tok cntvcr=0
+   tok CNTHCTL=0
+   tok Nothing to do=1
+ /home/signalss/a71/uefi/Silicon/MediaTek/MT6768Pkg/Library/PlatformSecLib/AArch64/PlatformHelper.S len=339 sha=4a4022d6d19e
+   |//
+   |// Copyright (c) 2012-2013, ARM Limited. All rights reserved.
+   |// SPDX-License-Identifier: BSD-2-Clause-Patent
+   |//
+   |
+   |#include <AsmMacroLib.h>
+   |
+   |ASM_FUNC (PlatformAssemblyInitialize)
+   |  EL1_OR_EL2 (x0)
+   |1:ret
+   |// Switch to EL1
+   |2:mov x0, #(1 << 31)
+   |  msr hcr_el2, x0
+   |
+   |  msr elr_el2, x30
+   |
+   |  mov x0, #0x3C5 // EL1h
+   |  msr spsr_el2, x0
+   |  isb
+   |  eret
+   tok cntfrq_el0=0
+   tok cnthctl_el2=0
+   tok 19200000=0
+   tok msr=3
+   tok cntvcr=0
+   tok CNTHCTL=0
+   tok Nothing to do=0
+ /home/signalss/a71/uefi/Silicon/MediaTek/MT6789Pkg/Library/PlatformSecLib/AArch64/PlatformHelper.S len=212 sha=a550e2262b94
+   |//
+   |// Copyright (c) 2012-2013, ARM Limited. All rights reserved.
+   |// SPDX-License-Identifier: BSD-2-Clause-Patent
+   |//
+   |
+   |#include <AsmMacroLib.h>
+   |
+   |ASM_FUNC (PlatformAssemblyInitialize)
+   |  // Nothing to do Here.
+   |  ret
+   tok cntfrq_el0=0
+   tok cnthctl_el2=0
+   tok 19200000=0
+   tok msr=0
+   tok cntvcr=0
+   tok CNTHCTL=0
+   tok Nothing to do=1
+ /home/signalss/a71/uefi/Silicon/MediaTek/MT6735Pkg/Library/PlatformSecLib/AArch64/PlatformHelper.S len=339 sha=4a4022d6d19e
+   |//
+   |// Copyright (c) 2012-2013, ARM Limited. All rights reserved.
+   |// SPDX-License-Identifier: BSD-2-Clause-Patent
+   |//
+   |
+   |#include <AsmMacroLib.h>
+   |
+   |ASM_FUNC (PlatformAssemblyInitialize)
+   |  EL1_OR_EL2 (x0)
+   |1:ret
+   |// Switch to EL1
+   |2:mov x0, #(1 << 31)
+   |  msr hcr_el2, x0
+   |
+   |  msr elr_el2, x30
+   |
+   |  mov x0, #0x3C5 // EL1h
+   |  msr spsr_el2, x0
+   |  isb
+   |  eret
+   tok cntfrq_el0=0
+   tok cnthctl_el2=0
+   tok 19200000=0
+   tok msr=3
+   tok cntvcr=0
+   tok CNTHCTL=0
+   tok Nothing to do=0
+/home/signalss/a71/hakios-devices 0
+/home/signalss/a71/hakios 0
+
+== patch file tokens ==
+cntfrq_el0 2
+cnthctl_el2 2
+19200000 1
+msr 2
+CurrentEL 1
+BIT0 | BIT1 1
+--- a/Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S
++++ b/Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S
+@@ -6,5 +6,20 @@
+ #include <AsmMacroLib.h>
+ 
+ ASM_FUNC (PlatformAssemblyInitialize)
+-  // Nothing to do Here.
++  // Enable EL1 physical-counter access at EL2 (CNTHCTL_EL2 EL1PCTEN|EL1PCEN,
++  // MdePkg/Include/AArch64/AArch64.h:107-108) and program CNTFRQ_EL0 when the
++  // previous stage left it zero, before any TimerLib code polls CNTPCT_EL0.
++  // CNTCR.EN is EL3-owned (XBL) and cannot be set from here.
++  mrs   x0, CurrentEL
++  cmp   x0, #0x8
++  b.ne  1f
++  mrs   x1, cnthctl_el2
++  orr   x1, x1, #(BIT0 | BIT1)
++  msr   cnthctl_el2, x1
++1:
++  mrs   x0, cntfrq_el0
++  cbnz  x0, 2f
++  ldr   x0, =19200000
++  msr   cntfrq_el0, x0
++2:
+   ret
+
+
+== scoped greps (MooreaPkg + a71Pkg uefi, .S/.c/.h) ==
+/home/signalss/a71/uefi/Silicon/Qualcomm/MooreaPkg files 5
+  cntfrq_el0: total=0 files=[]
+  ArmWriteCntFrq: total=0 files=[]
+  ArmGenericTimerSetTimerFreq: total=0 files=[]
+  cnthctl_el2: total=0 files=[]
+  cntvcr: total=0 files=[]
+  CNTVCR: total=0 files=[]
+  19200000: total=0 files=[]
+  PlatformAssemblyInitialize: total=1 files=[('/home/signalss/a71/uefi/Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S', 1)]
+/home/signalss/a71/uefi/Platforms/Samsung/a71Pkg files 13
+  cntfrq_el0: total=0 files=[]
+  ArmWriteCntFrq: total=0 files=[]
+  ArmGenericTimerSetTimerFreq: total=0 files=[]
+  cnthctl_el2: total=0 files=[]
+  cntvcr: total=0 files=[]
+  CNTVCR: total=0 files=[]
+  19200000: total=0 files=[]
+  PlatformAssemblyInitialize: total=0 files=[]
+
+== feed ArmArchTimerLib / PhyCounter specific files ==
+/home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/ArmPkg/Library/ArmArchTimerLib/ArmArchTimerLib.c True
+  ArmArchTimerLib.c:26:GetPlatformTimerFreq (
+  ArmArchTimerLib.c:30:UINTN  TimerFreq;
+  ArmArchTimerLib.c:32:TimerFreq = ArmGenericTimerGetTimerFreq ();
+  ArmArchTimerLib.c:34:ASSERT (TimerFreq != 0);
+  ArmArchTimerLib.c:36:return TimerFreq;
+  ArmArchTimerLib.c:111:TimerTicks64 = MulDivWithRounding (NanoSeconds, GetPlatformTimerFreq (), 1000000000U, TRUE);
+  ArmArchTimerLib.c:222:return (UINT64)ArmGenericTimerGetTimerFreq ();
+  ArmArchTimerLib.c:247:return MulDivWithRounding (Ticks, 1000000000U, GetPlatformTimerFreq (), FALSE);
+/home/signalss/a71/uefi/Mu_Basecore/ArmPkg/Library/ArmArchTimerLib/ArmArchTimerLib.c True
+  ArmArchTimerLib.c:26:GetPlatformTimerFreq (
+  ArmArchTimerLib.c:30:UINTN  TimerFreq;
+  ArmArchTimerLib.c:32:TimerFreq = ArmGenericTimerGetTimerFreq ();
+  ArmArchTimerLib.c:34:ASSERT (TimerFreq != 0);
+  ArmArchTimerLib.c:36:return TimerFreq;
+  ArmArchTimerLib.c:111:TimerTicks64 = MulDivWithRounding (NanoSeconds, GetPlatformTimerFreq (), 1000000000U, TRUE);
+  ArmArchTimerLib.c:222:return (UINT64)ArmGenericTimerGetTimerFreq ();
+  ArmArchTimerLib.c:247:return MulDivWithRounding (Ticks, 1000000000U, GetPlatformTimerFreq (), FALSE);
+/home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/ArmPkg/Library/ArmGenericTimerPhyCounterLib/ArmGenericTimerPhyCounterLib.c True
+  49:ArmGenericTimerSetTimerFreq (
+  53:ArmWriteCntFrq (FreqInHz);
+  62:return ArmReadCntFrq ();
+/home/signalss/a71/uefi/Mu_Basecore/ArmPkg/Library/ArmGenericTimerPhyCounterLib/ArmGenericTimerPhyCounterLib.c True
+  49:ArmGenericTimerSetTimerFreq (
+  53:ArmWriteCntFrq (FreqInHz);
+  64:Freq = ArmReadCntFrq ();
+  66:Freq = FixedPcdGet64 (PcdTimerFreqOverwrite);
+
+== SetTimerFreq callers scoped ArmPkg feed + uefi Silicon/Platforms (count) ==
+/home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/ArmPkg [('/home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/ArmPkg/Include/Library/ArmGenericTimerCounterLib.h', 1), ('/home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/ArmPkg/Library/ArmGenericTimerVirtCounterLib/ArmGenericTimerVirtCounterLib.c', 1), ('/home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/ArmPkg/Library/ArmGenericTimerPhyCounterLib/ArmGenericTimerPhyCounterLib.c', 1)]
+/home/signalss/a71/uefi/Silicon []
+/home/signalss/a71/uefi/Platforms []

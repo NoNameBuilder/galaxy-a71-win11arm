@@ -1,0 +1,33 @@
+PASS  orig img sha pinned  82aad9fb61a6
+PASS  orig FD sha+size pinned
+PASS  orig inner len+sha pinned  len=6664200 sha=665ba6c76afb
+PASS  orig inner count=92  92
+PASS  fd2 img sha pinned  c4ff708b7f6a
+PASS  fd2 FD sha+size pinned
+PASS  fd2 inner len+sha pinned  len=8896520 sha=3e985b629a2a
+PASS  fd2 inner count=94  94
+PASS  only-orig={HakiShim} only-fd2=3ACC common=91
+PASS  HakiShim orig type0x09 size55348 off4711464 name  0x9 55348 @4711464
+PASS  HakiShim FFS sha + PE 55296 sha pinned
+PASS  HakiShim sections=[0x15,0x10] DEPEX=0 GUIDs=0 (MODULE-ONLY)
+PASS  HakiShim absent FD2 (GUID+name)
+PASS  orig APRIORI 71 sha pinned HakiShim absent
+PASS  fd2 APRIORI 71 sha pinned HakiShim absent
+PASS  PE ascii>=6 count=208 uni>=4 count=9  asc=208 uni=9
+PASS  PE uni set = payload path + 8 HakiShim: prints (exact)  ['HakiShim: loader returned %r', 'HakiShim: no %u pages: %r', 'HakiShim: no volume with %s: %r', 'HakiShim: open %s: %r', 'HakiShim: payload %u bytes at %x', 'HakiShim: payload GetInfo: %r', "HakiShim: payload is %u bytes, the loader's window is %u", 'HakiShim: payload read: %r', '\\EFI\\HakiOS\\haki.payload']
+PASS  PE display/fb/dt/LoadImage byte tokens all 0  {'Display': 0, 'display': 0, 'framebuffer': 0, 'Framebuffer': 0, 'GraphicsConsole': 0, 'GOP': 0, 'ConSplitter': 0, 'DeviceTree': 0, 'Fdt': 0, 'DTB': 0, 'LoadImage': 0}
+PASS  PE loader/payload/alloc tokens present >=1  {'loader.efi': 2, 'HAKISHIM: ': 1, 'AllocatePages': 1, 'AllocateAddressPages': 1, 'payload: ': 16, 'loader: ': 18}
+PASS  PE b'loader.efi' count=2 b'HAKISHIM: ' count=1
+PASS  PE asc representative tokens present (8)  []
+PASS  orig BdsDxe PE HakiShim strings=2  HakiShim=2
+PASS  fd2 BdsDxe PE HakiShim strings=0  HakiShim=0
+PASS  live a71Pkg HakiShim grep hits=29 files=8 (SOURCE-PRESENT)  hits=29 files=8
+PASS  INF sha pinned (b1762e86..) + module lines
+PASS  C sha pinned + role lines (payload base/manual map/entry)
+PASS  DSC:153+FDF:87+DeviceBootManagerLib boot-option tokens
+PASS  windows-acpi patch sha + R03/R04 removal lines
+PASS  audit tokens present
+SEED  flipped byte at inner off 0x47e45c in /home/signalss/galaxy-a71-win11arm/tmp/phase-hakishim1/seed-inner.bin
+FAIL  HakiShim FFS sha pinned (seed copy)  83581991005c
+PASS  production orig img untouched by seed
+RESULT FAIL (1): ['HakiShim FFS sha pinned (seed copy)']

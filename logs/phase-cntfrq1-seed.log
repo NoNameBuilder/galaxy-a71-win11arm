@@ -1,0 +1,64 @@
+PASS  orig img size+sha pinned  1488896 82aad9fb61a6
+PASS  orig shim+gzipEOF+FD pinned
+PASS  orig outer SEC first FFS @0x48
+PASS  orig SEC FFS size+sha+sections pinned  off=0x48 size=360376
+PASS  orig SEC TE size+sha pinned
+PASS  orig TE hdr VZ/AA64/nsec/entry  nsec=79 entry=0x57000
+PASS  orig ascii>=8 unique pinned + Timer strings  uniq=272 timer=[]
+PASS  orig ArmArchTimerLib.c count pinned  absent
+PASS  orig TimerFreq != 0 count pinned  absent
+PASS  orig SEC <Q19200000> count pinned  absent
+PASS  orig TE register-name strings absent
+PASS  FD2 img size+sha pinned  1517568 c4ff708b7f6a
+PASS  FD2 shim+gzipEOF+FD pinned
+PASS  FD2 outer SEC first FFS @0x48
+PASS  FD2 SEC FFS size+sha+sections pinned  off=0x48 size=495544
+PASS  FD2 SEC TE size+sha pinned
+PASS  FD2 TE hdr VZ/AA64/nsec/entry  nsec=111 entry=0x78000
+PASS  FD2 ascii>=8 unique pinned + Timer strings  uniq=276 timer=['ArmArchTimerLib.c', 'TimerFreq != 0']
+PASS  FD2 ArmArchTimerLib.c count pinned  off=0xa920
+PASS  FD2 TimerFreq != 0 count pinned  off=0xaae8
+PASS  FD2 SEC <Q19200000> count pinned  absent
+PASS  FD2 TE register-name strings absent
+PASS  FD16 img size+sha pinned  1564672 daf48e92b02f
+PASS  FD16 shim+gzipEOF+FD pinned
+PASS  FD16 outer SEC first FFS @0x48
+PASS  FD16 SEC FFS size+sha+sections pinned  off=0x48 size=499640
+PASS  FD16 SEC TE size+sha pinned
+PASS  FD16 TE hdr VZ/AA64/nsec/entry  nsec=111 entry=0x79000
+PASS  FD16 ascii>=8 unique pinned + Timer strings  uniq=287 timer=['ArmArchTimerLib.c', 'TimerFreq != 0']
+PASS  FD16 ArmArchTimerLib.c count pinned  off=0xa920
+PASS  FD16 TimerFreq != 0 count pinned  off=0xaae8
+PASS  FD16 SEC <Q19200000> count pinned  fd_off=0x73030
+PASS  FD16 TE register-name strings absent
+PASS  FD17 img size+sha pinned  1564672 f155fde385ac
+PASS  FD17 shim+gzipEOF+FD pinned
+PASS  FD17 outer SEC first FFS @0x48
+PASS  FD17 SEC FFS size+sha+sections pinned  off=0x48 size=499640
+PASS  FD17 SEC TE size+sha pinned
+PASS  FD17 TE hdr VZ/AA64/nsec/entry  nsec=111 entry=0x79000
+PASS  FD17 ascii>=8 unique pinned + Timer strings  uniq=287 timer=['ArmArchTimerLib.c', 'TimerFreq != 0']
+PASS  FD17 ArmArchTimerLib.c count pinned  off=0xa920
+PASS  FD17 TimerFreq != 0 count pinned  off=0xaae8
+PASS  FD17 SEC <Q19200000> count pinned  fd_off=0x73030
+PASS  FD17 TE register-name strings absent
+PASS  patch cntfrq x2 cnthctl x2 19200000 x1
+PASS  patch msr cntfrq set-if-zero + msr cnthctl + CurrentEL
+PASS  live Moorea PlatformHelper.S stub only
+PASS  MooreaPkg scoped files+zeros (cntfrq/cnthctl/cntvcr/19200000/setter)  files=5 pasm=1 tot={'cntfrq_el0': 0, 'cnthctl_el2': 0, 'cntvcr': 0, 'CNTVCR': 0, '19200000': 0, 'ArmWriteCntFrq': 0, 'ArmGenericTimerSetTimerFreq': 0}
+PASS  a71Pkg scoped files+zeros (cntfrq/cnthctl/cntvcr/19200000/setter)  files=13 pasm=0 tot={'cntfrq_el0': 0, 'cnthctl_el2': 0, 'cntvcr': 0, 'CNTVCR': 0, '19200000': 0, 'ArmWriteCntFrq': 0, 'ArmGenericTimerSetTimerFreq': 0}
+PASS  feed ArmPkg SetTimerFreq = 3 files x1 (header/Phy/Virt defs)  [('/home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/ArmPkg/Include/Library/ArmGenericTimerCounterLib.h', 1), ('/home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/ArmPkg/Library/ArmGenericTimerVirtCounterLib/ArmGenericTimerVirtCounterLib.c', 1), ('/home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/ArmPkg/Library/ArmGenericTimerPhyCounterLib/ArmGenericTimerPhyCounterLib.c', 1)]
+PASS  feed Phy ArmWriteCntFrq x1 + ArmReadCntFrq return
+PASS  uefi Silicon SetTimerFreq callers 0 files  []
+PASS  uefi Platforms SetTimerFreq callers 0 files  []
+PASS  feed ArmArchTimerLib ASSERT TimerFreq x1 + mrs chain tokens
+PASS  TIMERASSERT1-AUDIT.md tokens
+PASS  FD16BUILD-AUDIT.md tokens
+PASS  FD17HAKIOS1-AUDIT.md tokens
+PASS  SECTE1-AUDIT.md tokens
+PASS  FD17BIN1-AUDIT.md tokens
+PASS  CNTFRQ1-AUDIT.md tokens
+SEED  flipped byte at TE off 0xaae8 in /home/signalss/galaxy-a71-win11arm/tmp/phase-cntfrq1/seed-te.bin
+FAIL  FD17 SEC TE sha pinned (seed copy)  3d21857ac774
+PASS  production FD17 img untouched by seed
+RESULT FAIL (1): ['FD17 SEC TE sha pinned (seed copy)']

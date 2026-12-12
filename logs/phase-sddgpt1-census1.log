@@ -1,0 +1,124 @@
+DIR /home/signalss/a71/artifacts/android
+dt.tar 22504960
+gpt-head.bin 163840
+gpt-tail.bin 12288
+last_kmsg.txt 2097136
+DIR /home/signalss/a71/tmp/work/device-pull
+abl-fvmain.bin 5103944
+abl-raw-lzma-3078.bin 5103944
+abl-stock.bin 4194304
+boot-head.bin 8863744
+boothead-now.bin 16777216
+dt.tar 22504960
+gpt-after-rename.bin 41039
+gpt-head.bin 163840
+gpt-sda-head-before-rename.bin 163922
+gpt-sda-tail-before-rename.bin 163922
+gpt-tail.bin 12288
+last_kmsg-boot2.txt 174427
+last_kmsg-boot3.txt 61897
+last_kmsg-boot4.txt 1644372
+last_kmsg.txt 2097136
+log-panic-direct.bin 1048660
+log-panic-direct2.bin 1048660
+log-panic-displaydxe.bin 1048576
+log-panic-postwrite.bin 1048576
+log-panic.bin 1048576
+log-panic2.bin 1048576
+log-panic3.bin 1048660
+log-staged-direct.bin 2097236
+log-staged-direct2.bin 2097236
+log-staged-displaydxe.bin 2097152
+log-staged-displaydxe5.bin 2097152
+log-staged-postwrite.bin 2097152
+log-staged.bin 2097152
+log-staged2.bin 2097152
+log-staged3.bin 2097236
+logfs48.bin 8388608
+logfs48.txt 163708
+logfs50.bin 8388608
+logfs50.txt 163708
+payload-loader.efi 94208
+slack51.bin 4194304
+slack51.txt 103706
+slack52-parse.txt 5702
+slack52.bin 4194304
+slack52v2-parse.txt 5690
+slack52v2.bin 4194304
+slack53-parse.txt 6179
+slack53.bin 4194304
+slack54.bin 4194304
+slack55.bin 4194304
+slack57.bin 4194304
+slack58.bin 4194304
+slack59.bin 4194304
+slack60.bin 4194304
+steady48.bin 4194304
+DIR /home/signalss/a71/tmp/harvest2/out
+gpt-tail.bin 163840
+modem-extra.tar 5313536
+modem-set.tar 61577728
+sha256sums.txt 245
+summary.txt 4903
+---project bak-gpt---
+/home/signalss/galaxy-a71-win11arm/tmp/phase-winpe-real1/disk.img.bak-gpt 22016
+SCAN64K /home/signalss/a71/artifacts/android/dt.tar size 22504960 EFI_PART_offs []
+SCAN64K /home/signalss/a71/artifacts/android/gpt-head.bin size 163840 EFI_PART_offs [4096]
+SCAN64K /home/signalss/a71/artifacts/android/gpt-tail.bin size 12288 EFI_PART_offs [8192]
+SCAN64K /home/signalss/a71/artifacts/android/last_kmsg.txt size 2097136 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/abl-fvmain.bin size 5103944 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/abl-raw-lzma-3078.bin size 5103944 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/abl-stock.bin size 4194304 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/boot-head.bin size 8863744 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/boothead-now.bin size 16777216 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/dt.tar size 22504960 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/gpt-after-rename.bin size 41039 EFI_PART_offs [0]
+SCAN64K /home/signalss/a71/tmp/work/device-pull/gpt-head.bin size 163840 EFI_PART_offs [4096]
+SCAN64K /home/signalss/a71/tmp/work/device-pull/gpt-sda-head-before-rename.bin size 163922 EFI_PART_offs [4096]
+SCAN64K /home/signalss/a71/tmp/work/device-pull/gpt-sda-tail-before-rename.bin size 163922 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/gpt-tail.bin size 12288 EFI_PART_offs [8192]
+SCAN64K /home/signalss/a71/tmp/work/device-pull/last_kmsg-boot2.txt size 174427 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/last_kmsg-boot3.txt size 61897 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/last_kmsg-boot4.txt size 1644372 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/last_kmsg.txt size 2097136 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/log-panic-direct.bin size 1048660 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/log-panic-direct2.bin size 1048660 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/log-panic-displaydxe.bin size 1048576 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/log-panic-postwrite.bin size 1048576 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/log-panic.bin size 1048576 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/log-panic2.bin size 1048576 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/log-panic3.bin size 1048660 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/log-staged-direct.bin size 2097236 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/log-staged-direct2.bin size 2097236 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/log-staged-displaydxe.bin size 2097152 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/log-staged-displaydxe5.bin size 2097152 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/log-staged-postwrite.bin size 2097152 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/log-staged.bin size 2097152 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/log-staged2.bin size 2097152 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/log-staged3.bin size 2097236 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/logfs48.bin size 8388608 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/logfs48.txt size 163708 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/logfs50.bin size 8388608 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/logfs50.txt size 163708 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/payload-loader.efi size 94208 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/slack51.bin size 4194304 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/slack51.txt size 103706 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/slack52-parse.txt size 5702 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/slack52.bin size 4194304 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/slack52v2-parse.txt size 5690 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/slack52v2.bin size 4194304 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/slack53-parse.txt size 6179 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/slack53.bin size 4194304 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/slack54.bin size 4194304 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/slack55.bin size 4194304 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/slack57.bin size 4194304 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/slack58.bin size 4194304 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/slack59.bin size 4194304 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/slack60.bin size 4194304 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/work/device-pull/steady48.bin size 4194304 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/harvest2/out/gpt-tail.bin size 163840 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/harvest2/out/modem-extra.tar size 5313536 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/harvest2/out/modem-set.tar size 61577728 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/harvest2/out/sha256sums.txt size 245 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/harvest2/out/summary.txt size 4903 EFI_PART_offs []
+SCAN64K /home/signalss/a71/tmp/harvest2/out/summary.txt size 4903 EFI_PART_offs []

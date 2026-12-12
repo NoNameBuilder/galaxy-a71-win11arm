@@ -1,0 +1,73 @@
+2875504 02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c
+
+== suc window 0x2a3d28..0x2a3f28 runs=16 ==
+0x002a3d28 A 'EnableFallbackToDisableSecureMode'
+0x002a3d50 A 'DisableCPCrashDump'
+0x002a3d68 A 'Preemption'
+0x002a3d78 A 'PreemptionCounter'
+0x002a3d90 A 'UcheClientId'
+0x002a3da0 A 'ClearPageFaultOnReset'
+0x002a3db8 A 'ICBID_MASTER_GFX3D'
+0x002a3dd0 A 'ICBID_SLAVE_EBI1'
+0x002a3de8 U 'GraphicsClientRegisterConfig'
+0x002a3e28 U 'qcdxkmsuc850.mbn'
+0x002a3e50 U 'qcdxkmsuc8180.mbn'
+0x002a3e78 U 'qcdxkmsuc7180.mbn'
+0x002a3ea0 U 'qcdxkmsuc8280.mbn'
+0x002a3ec8 A 'SecureUcodeLoad'
+0x002a3ed8 A 'SecureUcodeAuthenticate'
+0x002a3eee U 'e\\Callback\\PEPLTVRGFXRestrict'
+
+== qcvss window 0x2b5f90..0x2b6190 runs=10 ==
+0x002b5fb0 A 'VIDEO_AXI_PORT_BW'
+0x002b6020 A 'VIDEO_LLC_AXI_PORT_BW'
+0x002b6090 U 'qcvss8974.mbn'
+0x002b60b0 U 'qcvss8626.mbn'
+0x002b60d0 U 'qcvss8916.mbn'
+0x002b60f0 U 'qcvss8994.mbn'
+0x002b6110 U 'qcvss8909.mbn'
+0x002b6130 U 'qcvss8996.mbn'
+0x002b6150 U 'qcvss8952.mbn'
+0x002b6170 U 'qcvss8953.mbn'
+
+== sampleap window 0x2a65b0..0x2a67b0 runs=10 ==
+0x002a65b0 A 'SCMInterface in CryptoInitSCM 0x%.8x 0x%.8x '
+0x002a65e0 A 'ActivateInterfaceCb failed for hSCMInterface in CryptoInitSCM'
+0x002a6620 A 'ActivateInterfaceCb failed for hSCMInterface in CryptoInitSCM 0x%.8x 0x%.8x '
+0x002a6670 A 'CryptoInitSCM Failed '
+0x002a6688 A 'CryptoInitSCM Failed  0x%.8x 0x%.8x '
+0x002a66b0 A 'sampleap.mbn'
+0x002a66c0 U 'C:\\Data\\Test\\bin\\sampleap.mbn'
+0x002a6700 A 'Sending IOCTL_SCM_SECURE_APP_START_COMMAND'
+0x002a6730 A 'IOCTL_SCM_SECURE_APP_START_COMMAND failed secLoadRes.status ntStatus '
+0x002a6778 A 'IOCTL_SCM_SECURE_APP_START_COMMAND failed secLoadRes.sta'
+size 2875504 sha 02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c
+
+suc 0x2a3d28-0x2a3f28 runs=16 bytes_before_first=0x0 firstbyte=0x45 last_run_end_trunc_check
+  'suc' rawA=0 rawU=4 run_ci=4 in=[('0x2a3e28', 'U', 'qcdxkmsuc850.mbn'), ('0x2a3e50', 'U', 'qcdxkmsuc8180.mbn'), ('0x2a3e78', 'U', 'qcdxkmsuc7180.mbn'), ('0x2a3ea0', 'U', 'qcdxkmsuc8280.mbn')]
+  'SUC' rawA=0 rawU=0 run_ci=4 in=[('0x2a3e28', 'U', 'qcdxkmsuc850.mbn'), ('0x2a3e50', 'U', 'qcdxkmsuc8180.mbn'), ('0x2a3e78', 'U', 'qcdxkmsuc7180.mbn'), ('0x2a3ea0', 'U', 'qcdxkmsuc8280.mbn')]
+  'auth' rawA=0 rawU=0 run_ci=1 in=[('0x2a3ed8', 'A', 'SecureUcodeAuthenticate')]
+  'Auth' rawA=1 rawU=0 run_ci=1 in=[('0x2a3ed8', 'A', 'SecureUcodeAuthenticate')]
+  'Secure' rawA=3 rawU=0 run_ci=3 in=[('0x2a3d28', 'A', 'EnableFallbackToDisableSecureMode'), ('0x2a3ec8', 'A', 'SecureUcodeLoad'), ('0x2a3ed8', 'A', 'SecureUcodeAuthenticate')]
+  'secure' rawA=0 rawU=0 run_ci=3 in=[('0x2a3d28', 'A', 'EnableFallbackToDisableSecureMode'), ('0x2a3ec8', 'A', 'SecureUcodeLoad'), ('0x2a3ed8', 'A', 'SecureUcodeAuthenticate')]
+  '.mbn' rawA=0 rawU=4 run_ci=4 in=[('0x2a3e28', 'U', 'qcdxkmsuc850.mbn'), ('0x2a3e50', 'U', 'qcdxkmsuc8180.mbn'), ('0x2a3e78', 'U', 'qcdxkmsuc7180.mbn'), ('0x2a3ea0', 'U', 'qcdxkmsuc8280.mbn')]
+  '850' rawA=0 rawU=1 run_ci=1 in=[('0x2a3e28', 'U', 'qcdxkmsuc850.mbn')]
+  '8180' rawA=0 rawU=1 run_ci=1 in=[('0x2a3e50', 'U', 'qcdxkmsuc8180.mbn')]
+  '7180' rawA=0 rawU=1 run_ci=1 in=[('0x2a3e78', 'U', 'qcdxkmsuc7180.mbn')]
+  '8280' rawA=0 rawU=1 run_ci=1 in=[('0x2a3ea0', 'U', 'qcdxkmsuc8280.mbn')]
+  first run offset==ws? True last run end 0x2a3f28
+
+qcvss 0x2b5f90-0x2b6190 runs=10 bytes_before_first=0x0 firstbyte=0x3 last_run_end_trunc_check
+  '.mbn' rawA=0 rawU=8 run_ci=8 in=[('0x2b6090', 'U', 'qcvss8974.mbn'), ('0x2b60b0', 'U', 'qcvss8626.mbn'), ('0x2b60d0', 'U', 'qcvss8916.mbn'), ('0x2b60f0', 'U', 'qcvss8994.mbn'), ('0x2b6110', 'U', 'qcvss8909.mbn'), ('0x2b6130', 'U', 'qcvss8996.mbn'), ('0x2b6150', 'U', 'qcvss8952.mbn'), ('0x2b6170', 'U', 'qcvss8953.mbn')]
+  first run offset==ws? False last run end 0x2b618a
+
+sampleap 0x2a65b0-0x2a67b0 runs=10 bytes_before_first=0x68 firstbyte=0x53 last_run_end_trunc_check
+  'Secure' rawA=0 rawU=0 run_ci=3 in=[('0x2a6700', 'A', 'Sending IOCTL_SCM_SECURE_APP_START_COMMAND'), ('0x2a6730', 'A', 'IOCTL_SCM_SECURE_APP_START_COMMAND failed secLoadRes.status ntStatus '), ('0x2a6778', 'A', 'IOCTL_SCM_SECURE_APP_START_COMMAND failed secLoadRes.sta')]
+  'secure' rawA=0 rawU=0 run_ci=3 in=[('0x2a6700', 'A', 'Sending IOCTL_SCM_SECURE_APP_START_COMMAND'), ('0x2a6730', 'A', 'IOCTL_SCM_SECURE_APP_START_COMMAND failed secLoadRes.status ntStatus '), ('0x2a6778', 'A', 'IOCTL_SCM_SECURE_APP_START_COMMAND failed secLoadRes.sta')]
+  'SCM' rawA=11 rawU=0 run_ci=11 in=[('0x2a65b0', 'A', 'SCMInterface in CryptoInitSCM 0x%.8x 0x%.8x '), ('0x2a65e0', 'A', 'ActivateInterfaceCb failed for hSCMInterface in CryptoInitSCM'), ('0x2a6620', 'A', 'ActivateInterfaceCb failed for hSCMInterface in CryptoInitSCM 0x%.8x 0x%.8x '), ('0x2a6670', 'A', 'CryptoInitSCM Failed '), ('0x2a6688', 'A', 'CryptoInitSCM Failed  0x%.8x 0x%.8x '), ('0x2a6700', 'A', 'Sending IOCTL_SCM_SECURE_APP_START_COMMAND'), ('0x2a6730', 'A', 'IOCTL_SCM_SECURE_APP_START_COMMAND failed secLoadRes.status ntStatus '), ('0x2a6778', 'A', 'IOCTL_SCM_SECURE_APP_START_COMMAND failed secLoadRes.sta')]
+  '.mbn' rawA=1 rawU=1 run_ci=2 in=[('0x2a66b0', 'A', 'sampleap.mbn'), ('0x2a66c0', 'U', 'C:\\Data\\Test\\bin\\sampleap.mbn')]
+  first run offset==ws? True last run end 0x2a67b0
+b'SecureUcodeLoad' ['0x2a3ec8'] U []
+b'SecureUcodeAuthenticate' ['0x2a3ed8'] U []
+b'GraphicsClientRegisterConfig' [] U ['0x2a3de8']
+sampleap-sucLastStart 0x2810

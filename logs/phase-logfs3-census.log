@@ -1,0 +1,646 @@
+== FILENAME SWEEP gpt|pit|fstab|partition (excl .git) ==
+project total_files= 31450
+NAME project 3240 /home/signalss/galaxy-a71-win11arm/scripts/make-gpt.py
+NAME project 23324 /home/signalss/galaxy-a71-win11arm/tmp/phase-flash-pit.txt
+NAME project 22016 /home/signalss/galaxy-a71-win11arm/tmp/phase-winpe-real1/disk.img.bak-gpt
+NAME project 389 /home/signalss/galaxy-a71-win11arm/tmp/out/fz10esc7/junk-pit.txt
+NAME project 298 /home/signalss/galaxy-a71-win11arm/tmp/out/fz10esc7/pit.txt
+NAME project 6213 /home/signalss/galaxy-a71-win11arm/scripts/__pycache__/make-gpt.cpython-314.pyc
+hakios total_files= 1816
+unixnu total_files= 14187
+NAME unixnu 6937 /home/signalss/a71/UniXNU/scripts/dual_sys/gpt.py
+NAME unixnu 16421 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/FatPkg/FatPei/Gpt.c
+NAME unixnu 3178 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Include/Library/GptLib.h
+NAME unixnu 1548 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/GptLib/GptLib.inf
+NAME unixnu 15882 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/GptLib/Gpt.c
+NAME unixnu 3145 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/GptLib/UnitTest/GptLibUnitTestCommon.h
+NAME unixnu 29906 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/GptLib/UnitTest/GptLibUnitTest.c
+NAME unixnu 9102 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/GptLib/UnitTest/GptLibUnitTestCommon.c
+NAME unixnu 1093 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/GptLib/UnitTest/GptLibUnitTestHost.inf
+NAME unixnu 10725 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Universal/Disk/PartitionDxe/Gpt.c
+NAME unixnu 5169 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdePkg/Include/Uefi/UefiGpt.h
+NAME unixnu 964 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdePkg/Include/Guid/Gpt.h
+NAME unixnu 5554 /home/signalss/a71/UniXNU/package/Scripts/mk-gpt-disk.py
+NAME unixnu 62 /home/signalss/a71/UniXNU/docs/devices/fuxi-0721gpt.md
+NAME unixnu 62 /home/signalss/a71/UniXNU/docs/zh/devices/fuxi-0721gpt.md
+a71top total_files= 106033
+NAME a71top 15649 /home/signalss/a71/tmp/emmcgpt/emmcgpt.patch
+NAME a71top 1502 /home/signalss/a71/tmp/work/darwin_gpt_test.py
+NAME a71top 18507 /home/signalss/a71/tmp/darwinname/grep-gpt-rename.txt
+NAME a71top 1946 /home/signalss/a71/tmp/darwinname/grep-gpttail.txt
+NAME a71top 6107 /home/signalss/a71/tmp/gptfull/parse_gpt.py
+NAME a71top 2692 /home/signalss/a71/tmp/userdataname/gpt_synth_test.py
+NAME a71top 7610 /home/signalss/a71/tmp/sdhcigpt/sdhcigpt.patch
+NAME a71top 163840 /home/signalss/a71/tmp/harvest2/out/gpt-tail.bin
+NAME a71top 163922 /home/signalss/a71/tmp/work/device-pull/gpt-sda-tail-before-rename.bin
+NAME a71top 12288 /home/signalss/a71/tmp/work/device-pull/gpt-tail.bin
+NAME a71top 41039 /home/signalss/a71/tmp/work/device-pull/gpt-after-rename.bin
+NAME a71top 163840 /home/signalss/a71/tmp/work/device-pull/gpt-head.bin
+NAME a71top 163922 /home/signalss/a71/tmp/work/device-pull/gpt-sda-head-before-rename.bin
+NAME a71top 6937 /home/signalss/a71/UniXNU/scripts/dual_sys/gpt.py
+NAME a71top 16421 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/FatPkg/FatPei/Gpt.c
+NAME a71top 3178 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Include/Library/GptLib.h
+NAME a71top 1548 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/GptLib/GptLib.inf
+NAME a71top 15882 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/GptLib/Gpt.c
+NAME a71top 3145 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/GptLib/UnitTest/GptLibUnitTestCommon.h
+NAME a71top 29906 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/GptLib/UnitTest/GptLibUnitTest.c
+NAME a71top 9102 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/GptLib/UnitTest/GptLibUnitTestCommon.c
+NAME a71top 1093 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/GptLib/UnitTest/GptLibUnitTestHost.inf
+NAME a71top 10725 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Universal/Disk/PartitionDxe/Gpt.c
+NAME a71top 5169 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdePkg/Include/Uefi/UefiGpt.h
+NAME a71top 964 /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdePkg/Include/Guid/Gpt.h
+NAME a71top 5554 /home/signalss/a71/UniXNU/package/Scripts/mk-gpt-disk.py
+NAME a71top 62 /home/signalss/a71/UniXNU/docs/devices/fuxi-0721gpt.md
+NAME a71top 62 /home/signalss/a71/UniXNU/docs/zh/devices/fuxi-0721gpt.md
+NAME a71top 12288 /home/signalss/a71/artifacts/android/gpt-tail.bin
+NAME a71top 163840 /home/signalss/a71/artifacts/android/gpt-head.bin
+NAME a71top 16421 /home/signalss/a71/uefi/Mu_Basecore/FatPkg/FatPei/Gpt.c
+NAME a71top 3178 /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Include/Library/GptLib.h
+NAME a71top 1548 /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Library/GptLib/GptLib.inf
+NAME a71top 15882 /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Library/GptLib/Gpt.c
+NAME a71top 3145 /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Library/GptLib/UnitTest/GptLibUnitTestCommon.h
+NAME a71top 29906 /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Library/GptLib/UnitTest/GptLibUnitTest.c
+NAME a71top 9102 /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Library/GptLib/UnitTest/GptLibUnitTestCommon.c
+NAME a71top 1093 /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Library/GptLib/UnitTest/GptLibUnitTestHost.inf
+NAME a71top 10725 /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Universal/Disk/PartitionDxe/Gpt.c
+NAME a71top 5169 /home/signalss/a71/uefi/Mu_Basecore/MdePkg/Include/Uefi/UefiGpt.h
+NAME a71top 964 /home/signalss/a71/uefi/Mu_Basecore/MdePkg/Include/Guid/Gpt.h
+NAME a71top 106 /home/signalss/a71/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Library/GptLib/GptLib/GptLib.makefile
+NAME a71top 4803 /home/signalss/a71/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Library/GptLib/GptLib/OUTPUT/Gpt.obj.deps
+NAME a71top 20340 /home/signalss/a71/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Library/GptLib/GptLib/OUTPUT/Gpt.obj
+NAME a71top 22064 /home/signalss/a71/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Library/GptLib/GptLib/OUTPUT/GptLib.lib
+NAME a71top 6383 /home/signalss/a71/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe/OUTPUT/Gpt.obj.deps
+NAME a71top 28940 /home/signalss/a71/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe/OUTPUT/Gpt.obj
+NAME a71top 35 /home/signalss/a71/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Acpi/AcpiTableDxe/AcpiTableDxe/OUTPUT/AcpiTableDxe.txt
+NAME a71top 108 /home/signalss/a71/uefi/Build/a71Pkg/RELEASE_CLANGPDB/AARCH64/MdeModulePkg/Library/GptLib/GptLib/GptLib.makefile
+NAME a71top 3820 /home/signalss/a71/uefi/Build/a71Pkg/RELEASE_CLANGPDB/AARCH64/MdeModulePkg/Library/GptLib/GptLib/OUTPUT/Gpt.obj.deps
+NAME a71top 15036 /home/signalss/a71/uefi/Build/a71Pkg/RELEASE_CLANGPDB/AARCH64/MdeModulePkg/Library/GptLib/GptLib/OUTPUT/Gpt.obj
+NAME a71top 15574 /home/signalss/a71/uefi/Build/a71Pkg/RELEASE_CLANGPDB/AARCH64/MdeModulePkg/Library/GptLib/GptLib/OUTPUT/GptLib.lib
+NAME a71top 5106 /home/signalss/a71/uefi/Build/a71Pkg/RELEASE_CLANGPDB/AARCH64/MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe/OUTPUT/Gpt.obj.deps
+NAME a71top 17272 /home/signalss/a71/uefi/Build/a71Pkg/RELEASE_CLANGPDB/AARCH64/MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe/OUTPUT/Gpt.obj
+NAME a71top 35 /home/signalss/a71/uefi/Build/a71Pkg/RELEASE_CLANGPDB/AARCH64/MdeModulePkg/Universal/Acpi/AcpiTableDxe/AcpiTableDxe/OUTPUT/AcpiTableDxe.txt
+NAME a71top 3220 /home/signalss/a71/xnu-12377-hakios-deps/sdk/iPhoneOS16.5.xnu.sdk/usr/include/fstab.h
+
+== GPT BIN PARSE candidates (gpt-named <=2MiB + baseline artifacts search) ==
+gpt_bin_candidates= 56
+GPTFILE /home/signalss/a71/UniXNU/docs/devices/fuxi-0721gpt.md size=62 sha16=4dc2b34a5f16996a magic=b'[0721GPT/UniXNU-'
+  GPTROW NOT-PARSED; head strings: ['[0721GPT/UniXNU-fuxi](https://github.com/0721GPT/UniXNU-fuxi)']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/UniXNU/docs/zh/devices/fuxi-0721gpt.md size=62 sha16=4dc2b34a5f16996a magic=b'[0721GPT/UniXNU-'
+  GPTROW NOT-PARSED; head strings: ['[0721GPT/UniXNU-fuxi](https://github.com/0721GPT/UniXNU-fuxi)']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/FatPkg/FatPei/Gpt.c size=16421 sha16=f8db58c88cd24ef6 magic=b'/** @file\r\n  Rou'
+  GPTROW NOT-PARSED; head strings: ['/** @file', '  Routines supporting partition discovery and', '  logical device reading', 'Copyright (c) 2019 Intel Corporation. All rights reserved.<BR>', 'SPDX-License-Identifier: BSD-2-Clause-Patent']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Include/Library/GptLib.h size=3178 sha16=78ad702e8b5db139 magic=b'/** @file\r\n  Sha'
+  GPTROW NOT-PARSED; head strings: ['/** @file', '  Shared GUID Partition Table (GPT) parsing and validation routines.', '  These routines decode and validate a disk partitioned with the GPT scheme', '  as described in the UEFI specification. They are shared between the', '  Partition driver (which installs child handles) and other consumers that']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/GptLib/Gpt.c size=15882 sha16=ed4f62a4ce03ba80 magic=b'/** @file\r\n  Dec'
+  GPTROW NOT-PARSED; head strings: ['/** @file', '  Decode a hard disk partitioned with the GPT scheme in the UEFI 2.0', '  specification.', '  Caution: This file requires additional review when modified.', '  This driver will have external input - disk partition.']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/GptLib/GptLib.inf size=1548 sha16=bbc7d1f5e4c5ad2a magic=b'## @file\r\n#  Sha'
+  GPTROW NOT-PARSED; head strings: ['## @file', '#  Shared GUID Partition Table (GPT) parsing and validation library.', '#  Provides the GPT table parsing, validation and restore routines that are', '#  shared between the Partition driver and other consumers that must parse the', '#  same on-disk GPT layout.']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/GptLib/UnitTest/GptLibUnitTest.c size=29906 sha16=73f439acee6570b8 magic=b'/** @file\r\n  Hos'
+  GPTROW NOT-PARSED; head strings: ['/** @file', '  Host-based unit tests for GptLib.', '  These tests exercise PartitionValidGptTable(), PartitionCheckGptEntry()', '  and PartitionRestoreGptTable() against an in-memory mock disk, covering', '  both well-formed GPT structures and malformed ones an attacker may']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/GptLib/UnitTest/GptLibUnitTestCommon.c size=9102 sha16=802f1c9cf538ab5e magic=b'/** @file\r\n  Sha'
+  GPTROW NOT-PARSED; head strings: ['/** @file', '  Shared mock disk and GPT construction helpers used by the GptLib', '  host-based unit tests.', '  Copyright (c) 2026, SUSE LLC. All rights reserved.<BR>', '  SPDX-License-Identifier: BSD-2-Clause-Patent']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/GptLib/UnitTest/GptLibUnitTestCommon.h size=3145 sha16=2478ac13561471b6 magic=b'/** @file\r\n  Sha'
+  GPTROW NOT-PARSED; head strings: ['/** @file', '  Shared mock disk and GPT construction helpers used by the GptLib', '  host-based unit tests.', '  Copyright (c) 2026, SUSE LLC. All rights reserved.<BR>', '  SPDX-License-Identifier: BSD-2-Clause-Patent']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Library/GptLib/UnitTest/GptLibUnitTestHost.inf size=1093 sha16=7c9e9a6c87eb5c3f magic=b'## @file\r\n# Host'
+  GPTROW NOT-PARSED; head strings: ['## @file', '# Host-based unit tests for GptLib.', '# Exercises PartitionValidGptTable(), PartitionCheckGptEntry() and', '# PartitionRestoreGptTable() against an in-memory mock disk, covering both', '# well-formed GPT structures and malformed ones an attacker may present.']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdeModulePkg/Universal/Disk/PartitionDxe/Gpt.c size=10725 sha16=b9da66c8995c2e40 magic=b'/** @file\r\n  Ins'
+  GPTROW NOT-PARSED; head strings: ['/** @file', '  Install GPT partition child handles for the Partition driver.', '  Caution: This file requires additional review when modified.', '  This driver will have external input - disk partition.', '  This external input must be validated carefully to avoid security issue like']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdePkg/Include/Guid/Gpt.h size=964 sha16=346417e2ca1b1fc1 magic=b'/** @file\r\n  Gui'
+  GPTROW NOT-PARSED; head strings: ['/** @file', '  Guids used for the GPT (GUID Partition Table)', '  GPT defines a new disk partitioning scheme and also describes', '  usage of the legacy Master Boot Record (MBR) partitioning scheme.', '  Copyright (c) 2006 - 2018, Intel Corporation. All rights reserved.<BR>']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdePkg/Include/Uefi/UefiGpt.h size=5169 sha16=cc924f8228df2b1e magic=b'/** @file\r\n  EFI'
+  GPTROW NOT-PARSED; head strings: ['/** @file', '  EFI Guid Partition Table Format Definition.', 'Copyright (c) 2006 - 2019, Intel Corporation. All rights reserved.<BR>', 'SPDX-License-Identifier: BSD-2-Clause-Patent', '#pragma once']
+  EFI_PART_offset= 399
+GPTFILE /home/signalss/a71/UniXNU/package/Scripts/mk-gpt-disk.py size=5554 sha16=d97d47820b037d72 magic=b'#!/usr/bin/env p'
+  GPTROW NOT-PARSED; head strings: ['#!/usr/bin/env python3', '"""Build a GPT test disk whose named partition starts with a FAT32 volume.', 'Layout (all sizes in MiB):', ' "misc"       --misc MiB, empty', ' <--name>     the rest of the disk:']
+  EFI_PART_offset= 1705
+GPTFILE /home/signalss/a71/UniXNU/scripts/dual_sys/gpt.py size=6937 sha16=d0864fd6f7caf3ff magic=b'"""Validate a co'
+  GPTROW NOT-PARSED; head strings: ['"""Validate a conventional GPT and reserve the tail of userdata for UniXNU."""', 'import struct', 'import uuid', 'import zlib', 'from decimal import Decimal, InvalidOperation']
+  EFI_PART_offset= 1018
+GPTFILE /home/signalss/a71/artifacts/android/gpt-head.bin size=163840 sha16=5baa27ff4c168293 magic=b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  GPTROW (4096, 1, 'modemst1', 264, 775, 2097152)
+  GPTROW (4096, 2, 'modemst2', 776, 1287, 2097152)
+  GPTROW (4096, 3, 'fsc', 1288, 1288, 4096)
+  GPTROW (4096, 4, 'ssd', 1289, 1290, 8192)
+  GPTROW (4096, 5, 'persist', 1291, 9482, 33554432)
+  GPTROW (4096, 6, 'efs', 9483, 14602, 20971520)
+  GPTROW (4096, 7, 'param', 14603, 17674, 12582912)
+  GPTROW (4096, 8, 'debug', 17675, 20234, 10485760)
+  GPTROW (4096, 9, 'sec_efs', 20235, 25354, 20971520)
+  GPTROW (4096, 10, 'misc', 25355, 25610, 1048576)
+  GPTROW (4096, 11, 'keystore', 25611, 25738, 524288)
+  GPTROW (4096, 12, 'bota', 25739, 35978, 41943040)
+  GPTROW (4096, 13, 'fota', 35979, 41354, 22020096)
+  GPTROW (4096, 14, 'persistent', 41355, 41482, 524288)
+  GPTROW (4096, 15, 'steady', 41483, 42506, 4194304)
+  GPTROW (4096, 16, 'dqmdbg', 42507, 46602, 16777216)
+  GPTROW (4096, 17, 'apnhlos', 46603, 70922, 99614720)
+  GPTROW (4096, 18, 'modem', 70923, 92682, 89128960)
+  GPTROW (4096, 19, 'dsp', 92683, 100874, 33554432)
+  GPTROW (4096, 20, 'dtbo', 100875, 103434, 10485760)
+  GPTROW (4096, 21, 'boot', 103435, 119818, 67108864)
+  GPTROW (4096, 22, 'recovery', 119819, 140015, 82726912)
+  GPTROW (4096, 23, 'vbmeta_samsung', 140016, 140031, 65536)
+  GPTROW (4096, 24, 'metadata', 140032, 148223, 33554432)
+  GPTROW (4096, 25, 'super', 148224, 2114303, 8053063680)
+  GPTROW (4096, 26, 'prism', 2114304, 2293503, 734003200)
+  GPTROW (4096, 27, 'optics', 2293504, 2344703, 209715200)
+  GPTROW (4096, 28, 'cache', 2344704, 2447103, 419430400)
+  GPTROW (4096, 29, 'hidden', 2447104, 2449663, 10485760)
+  GPTROW (4096, 30, 'omr', 2449664, 2462463, 52428800)
+  GPTROW (4096, 31, 'spu', 2462464, 2475263, 52428800)
+  GPTROW (4096, 32, 'userdata', 2475264, 31218654, 117732929536)
+  EFI_PART_offset= 4096
+GPTFILE /home/signalss/a71/artifacts/android/gpt-tail.bin size=12288 sha16=5d354c9d30951a3b magic=b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  GPTROW NOT-PARSED; head strings: []
+  EFI_PART_offset= 8192
+GPTFILE /home/signalss/a71/tmp/darwinname/grep-gpt-rename.txt size=18507 sha16=8f78b1cfb8c77b2b magic=b'/home/signalss/a'
+  GPTROW NOT-PARSED; head strings: ['/home/signalss/a71/tmp/gptfull/report.md-4-Sources parsed: canonical pair `artif', '/home/signalss/a71/tmp/gptfull/report.md:5:`tmp/work/device-pull/`), plus `tmp/w', '/home/signalss/a71/tmp/gptfull/report.md:6:`gpt-after-rename.bin`. Sector size d', '/home/signalss/a71/tmp/gptfull/report.md-7-entries at LBA 2, first-usable LBA 6,', '/home/signalss/a71/tmp/gptfull/report.md-8-`98101B32-BBE2-4BF2-A06E-2BB33D000C20']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/tmp/darwinname/grep-gpttail.txt size=1946 sha16=02573f47b400ca83 magic=b'25-| sizeOfEntry'
+  GPTROW NOT-PARSED; head strings: ['25-| sizeOfEntry (84) | 128 |', '26:| entries CRC32 (88) | stored `0x737efeab`, calc `0x737efeab` ', ' **OK** |', '28:Layout sanity: bytes before entries (LBAs 31218648', '31218654) all zero; entries end at offset 33280; gap to header zero; bytes after']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/tmp/emmcgpt/emmcgpt.patch size=15649 sha16=a100a3a292f10a95 magic=b'diff --git a/dri'
+  GPTROW NOT-PARSED; head strings: ['diff --git a/drivers/board/sdhci.c b/drivers/board/sdhci.c', 'index b5987b95..25027ef5 100644', '--- a/drivers/board/sdhci.c', '+++ b/drivers/board/sdhci.c', '@@ -41,7 +41,7 @@']
+  EFI_PART_offset= 1078
+GPTFILE /home/signalss/a71/tmp/gptfull/parse_gpt.py size=6107 sha16=bb1c0b1a4e3046c8 magic=b'#!/usr/bin/env p'
+  GPTROW NOT-PARSED; head strings: ['#!/usr/bin/env python3', '"""Parse A71 sda GPT dumps (4K sectors), stdlib only. Read-only."""', 'import hashlib, struct, uuid, zlib', 'from pathlib import Path', 'ROOT = Path(__file__).resolve().parents[2]  # /home/signalss/a71']
+  EFI_PART_offset= 667
+GPTFILE /home/signalss/a71/tmp/harvest2/out/gpt-tail.bin size=163840 sha16=0a12fe277c5520d6 magic=b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  GPTROW NOT-PARSED; head strings: []
+  EFI_PART_offset= 159744
+GPTFILE /home/signalss/a71/tmp/sdhcigpt/sdhcigpt.patch size=7610 sha16=cf4a987ae07fc37e magic=b'--- a/drivers/bo'
+  GPTROW NOT-PARSED; head strings: ['--- a/drivers/board/sdhci.c', '+++ b/drivers/board/sdhci.c', '@@ -4,6 +4,13 @@', "  * sdmmc=1    the GCC SDCC2 clocks on (below) and the host controller's", '  *            version and capability registers read and said. Nothing else:']
+  EFI_PART_offset= 4127
+GPTFILE /home/signalss/a71/tmp/userdataname/gpt_synth_test.py size=2692 sha16=073e6b0d61f20c1f magic=b'import binascii,'
+  GPTROW NOT-PARSED; head strings: ['import binascii, importlib.util, struct, uuid', "spec = importlib.util.spec_from_file_location('dw', '/home/signalss/a71/hakios/d", 'dw = importlib.util.module_from_spec(spec)', 'spec.loader.exec_module(dw)', "print('identity: lun', dw.LUN, 'part', dw.PARTN, 'first', dw.FIRST, 'last', dw.L"]
+  EFI_PART_offset= 1195
+GPTFILE /home/signalss/a71/tmp/work/darwin_gpt_test.py size=1502 sha16=10f89f100c76b30f magic=b'import binascii,'
+  GPTROW NOT-PARSED; head strings: ['import binascii, importlib.util, struct, uuid', "p='/home/signalss/a71/hakios/darwin/tools/darwin-write.py'", "s=importlib.util.spec_from_file_location('dw',p); m=importlib.util.module_from_s", 'BS=4096; N=128; ES=128', 'table=bytearray(N*ES)']
+  EFI_PART_offset= 485
+GPTFILE /home/signalss/a71/tmp/work/device-pull/gpt-after-rename.bin size=41039 sha16=893d7446b0697cd3 magic=b'EFI PART\x00\x00\x01\x00\\\x00\x00\x00'
+  GPTROW NOT-PARSED; head strings: ['EFI PART']
+  EFI_PART_offset= 0
+GPTFILE /home/signalss/a71/tmp/work/device-pull/gpt-head.bin size=163840 sha16=5baa27ff4c168293 magic=b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  GPTROW (4096, 1, 'modemst1', 264, 775, 2097152)
+  GPTROW (4096, 2, 'modemst2', 776, 1287, 2097152)
+  GPTROW (4096, 3, 'fsc', 1288, 1288, 4096)
+  GPTROW (4096, 4, 'ssd', 1289, 1290, 8192)
+  GPTROW (4096, 5, 'persist', 1291, 9482, 33554432)
+  GPTROW (4096, 6, 'efs', 9483, 14602, 20971520)
+  GPTROW (4096, 7, 'param', 14603, 17674, 12582912)
+  GPTROW (4096, 8, 'debug', 17675, 20234, 10485760)
+  GPTROW (4096, 9, 'sec_efs', 20235, 25354, 20971520)
+  GPTROW (4096, 10, 'misc', 25355, 25610, 1048576)
+  GPTROW (4096, 11, 'keystore', 25611, 25738, 524288)
+  GPTROW (4096, 12, 'bota', 25739, 35978, 41943040)
+  GPTROW (4096, 13, 'fota', 35979, 41354, 22020096)
+  GPTROW (4096, 14, 'persistent', 41355, 41482, 524288)
+  GPTROW (4096, 15, 'steady', 41483, 42506, 4194304)
+  GPTROW (4096, 16, 'dqmdbg', 42507, 46602, 16777216)
+  GPTROW (4096, 17, 'apnhlos', 46603, 70922, 99614720)
+  GPTROW (4096, 18, 'modem', 70923, 92682, 89128960)
+  GPTROW (4096, 19, 'dsp', 92683, 100874, 33554432)
+  GPTROW (4096, 20, 'dtbo', 100875, 103434, 10485760)
+  GPTROW (4096, 21, 'boot', 103435, 119818, 67108864)
+  GPTROW (4096, 22, 'recovery', 119819, 140015, 82726912)
+  GPTROW (4096, 23, 'vbmeta_samsung', 140016, 140031, 65536)
+  GPTROW (4096, 24, 'metadata', 140032, 148223, 33554432)
+  GPTROW (4096, 25, 'super', 148224, 2114303, 8053063680)
+  GPTROW (4096, 26, 'prism', 2114304, 2293503, 734003200)
+  GPTROW (4096, 27, 'optics', 2293504, 2344703, 209715200)
+  GPTROW (4096, 28, 'cache', 2344704, 2447103, 419430400)
+  GPTROW (4096, 29, 'hidden', 2447104, 2449663, 10485760)
+  GPTROW (4096, 30, 'omr', 2449664, 2462463, 52428800)
+  GPTROW (4096, 31, 'spu', 2462464, 2475263, 52428800)
+  GPTROW (4096, 32, 'userdata', 2475264, 31218654, 117732929536)
+  EFI_PART_offset= 4096
+GPTFILE /home/signalss/a71/tmp/work/device-pull/gpt-sda-head-before-rename.bin size=163922 sha16=0a0fc75645ac55e5 magic=b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  GPTROW (4096, 1, 'modemst1', 264, 775, 2097152)
+  GPTROW (4096, 2, 'modemst2', 776, 1287, 2097152)
+  GPTROW (4096, 3, 'fsc', 1288, 1288, 4096)
+  GPTROW (4096, 4, 'ssd', 1289, 1290, 8192)
+  GPTROW (4096, 5, 'persist', 1291, 9482, 33554432)
+  GPTROW (4096, 6, 'efs', 9483, 14602, 20971520)
+  GPTROW (4096, 7, 'param', 14603, 17674, 12582912)
+  GPTROW (4096, 8, 'debug', 17675, 20234, 10485760)
+  GPTROW (4096, 9, 'sec_efs', 20235, 25354, 20971520)
+  GPTROW (4096, 10, 'misc', 25355, 25610, 1048576)
+  GPTROW (4096, 11, 'keystore', 25611, 25738, 524288)
+  GPTROW (4096, 12, 'bota', 25739, 35978, 41943040)
+  GPTROW (4096, 13, 'fota', 35979, 41354, 22020096)
+  GPTROW (4096, 14, 'persistent', 41355, 41482, 524288)
+  GPTROW (4096, 15, 'steady', 41483, 42506, 4194304)
+  GPTROW (4096, 16, 'dqmdbg', 42507, 46602, 16777216)
+  GPTROW (4096, 17, 'apnhlos', 46603, 70922, 99614720)
+  GPTROW (4096, 18, 'modem', 70923, 92682, 89128960)
+  GPTROW (4096, 19, 'dsp', 92683, 100874, 33554432)
+  GPTROW (4096, 20, 'dtbo', 100875, 103434, 10485760)
+  GPTROW (4096, 21, 'boot', 103435, 119818, 67108864)
+  GPTROW (4096, 22, 'recovery', 119819, 140015, 82726912)
+  GPTROW (4096, 23, 'vbmeta_samsung', 140016, 140031, 65536)
+  GPTROW (4096, 24, 'metadata', 140032, 148223, 33554432)
+  GPTROW (4096, 25, 'super', 148224, 2114303, 8053063680)
+  GPTROW (4096, 26, 'prism', 2114304, 2293503, 734003200)
+  GPTROW (4096, 27, 'optics', 2293504, 2344703, 209715200)
+  GPTROW (4096, 28, 'cache', 2344704, 2447103, 419430400)
+  GPTROW (4096, 29, 'hidden', 2447104, 2449663, 10485760)
+  GPTROW (4096, 30, 'omr', 2449664, 2462463, 52428800)
+  GPTROW (4096, 31, 'spu', 2462464, 2475263, 52428800)
+  GPTROW (4096, 32, 'userdata', 2475264, 31218654, 117732929536)
+  EFI_PART_offset= 4096
+GPTFILE /home/signalss/a71/tmp/work/device-pull/gpt-sda-tail-before-rename.bin size=163922 sha16=6d96ab433eebf7f0 magic=b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  GPTROW NOT-PARSED; head strings: []
+  EFI_PART_offset= 159744
+GPTFILE /home/signalss/a71/tmp/work/device-pull/gpt-tail.bin size=12288 sha16=5d354c9d30951a3b magic=b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  GPTROW NOT-PARSED; head strings: []
+  EFI_PART_offset= 8192
+GPTFILE /home/signalss/a71/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Library/GptLib/GptLib/GptLib.makefile size=106 sha16=99a9a849e86a268d magic=b'/home/signalss/a'
+  GPTROW NOT-PARSED; head strings: ['/home/signalss/a71/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Library']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Library/GptLib/GptLib/OUTPUT/Gpt.obj size=20340 sha16=306648b6790d41af magic=b'BC\xc0\xde5\x14\x00\x00\x05\x00\x00\x00b\x0c0$'
+  GPTROW NOT-PARSED; head strings: ['H2TPT ', 'C,0[4 ', '/home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/MdeModulePkg/Library/Gp']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Library/GptLib/GptLib/OUTPUT/Gpt.obj.deps size=4803 sha16=2234cf546d7f3d5a magic=b'/home/signalss/a'
+  GPTROW NOT-PARSED; head strings: ['/home/signalss/a71/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Library', '  /home/signalss/a71/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Libra', '  /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Include/PiDxe.', '  /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Include/Uefi/U', '  /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Include/Base.h']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Library/GptLib/GptLib/OUTPUT/GptLib.lib size=22064 sha16=e7a17ba85ec665c1 magic=b'!<arch>\n/       '
+  GPTROW NOT-PARSED; head strings: ['!<arch>', '/               0           0     0     0       692       `', 'PartitionValidGptTable', 'PartitionRestoreGptTable', 'PartitionCheckGptEntry']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe/OUTPUT/Gpt.obj size=28940 sha16=4a7422d6e69e21d8 magic=b'BC\xc0\xde5\x14\x00\x00\x05\x00\x00\x00b\x0c0$'
+  GPTROW NOT-PARSED; head strings: ['H2TPT ', '/home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/MdeModulePkg/Universal/']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe/OUTPUT/Gpt.obj.deps size=6383 sha16=dbdb83f5437ba8ff magic=b'/home/signalss/a'
+  GPTROW NOT-PARSED; head strings: ['/home/signalss/a71/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Univers', '  /home/signalss/a71/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Unive', '  /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Include/Uefi.h', '  /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Include/Uefi/U', '  /home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Include/Base.h']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Build/a71Pkg/RELEASE_CLANGPDB/AARCH64/MdeModulePkg/Library/GptLib/GptLib/GptLib.makefile size=108 sha16=6868e11a2d997bc2 magic=b'/home/signalss/a'
+  GPTROW NOT-PARSED; head strings: ['/home/signalss/a71/uefi/Build/a71Pkg/RELEASE_CLANGPDB/AARCH64/MdeModulePkg/Libra']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Build/a71Pkg/RELEASE_CLANGPDB/AARCH64/MdeModulePkg/Library/GptLib/GptLib/OUTPUT/Gpt.obj size=15036 sha16=553a88ec41d9fe8f magic=b'BC\xc0\xde5\x14\x00\x00\x05\x00\x00\x00b\x0c0$'
+  GPTROW NOT-PARSED; head strings: ['H2TPT ', '/home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Library/GptLib/Gpt.c/home/signa', '$5Tc5X']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Build/a71Pkg/RELEASE_CLANGPDB/AARCH64/MdeModulePkg/Library/GptLib/GptLib/OUTPUT/Gpt.obj.deps size=3820 sha16=2d88484377926ab0 magic=b'/home/signalss/a'
+  GPTROW NOT-PARSED; head strings: ['/home/signalss/a71/uefi/Build/a71Pkg/RELEASE_CLANGPDB/AARCH64/MdeModulePkg/Libra', '  /home/signalss/a71/uefi/Build/a71Pkg/RELEASE_CLANGPDB/AARCH64/MdeModulePkg/Lib', '  /home/signalss/a71/uefi/Mu_Basecore/MdePkg/Include/PiDxe.h \\', '  /home/signalss/a71/uefi/Mu_Basecore/MdePkg/Include/Uefi/UefiBaseType.h \\', '  /home/signalss/a71/uefi/Mu_Basecore/MdePkg/Include/Base.h \\']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Build/a71Pkg/RELEASE_CLANGPDB/AARCH64/MdeModulePkg/Library/GptLib/GptLib/OUTPUT/GptLib.lib size=15574 sha16=7f0ebd2b5f6e349d magic=b'!<arch>\n/       '
+  GPTROW NOT-PARSED; head strings: ['!<arch>', '/               0           0     0     0       88        `', 'PartitionValidGptTable', 'PartitionRestoreGptTable', 'PartitionCheckGptEntry']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Build/a71Pkg/RELEASE_CLANGPDB/AARCH64/MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe/OUTPUT/Gpt.obj size=17272 sha16=69e1e590e9a59b55 magic=b'BC\xc0\xde5\x14\x00\x00\x05\x00\x00\x00b\x0c0$'
+  GPTROW NOT-PARSED; head strings: ['H2TPT ', '/home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Universal/Disk/PartitionDxe/Gpt', 'Mu_Basecore/MdeModulePkg/Universal/Disk/PartitionDxe/Gpt.cPartitionInstallGptChi']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Build/a71Pkg/RELEASE_CLANGPDB/AARCH64/MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe/OUTPUT/Gpt.obj.deps size=5106 sha16=39c730d87a24f40f magic=b'/home/signalss/a'
+  GPTROW NOT-PARSED; head strings: ['/home/signalss/a71/uefi/Build/a71Pkg/RELEASE_CLANGPDB/AARCH64/MdeModulePkg/Unive', '  /home/signalss/a71/uefi/Build/a71Pkg/RELEASE_CLANGPDB/AARCH64/MdeModulePkg/Uni', '  /home/signalss/a71/uefi/Mu_Basecore/MdePkg/Include/Uefi.h \\', '  /home/signalss/a71/uefi/Mu_Basecore/MdePkg/Include/Uefi/UefiBaseType.h \\', '  /home/signalss/a71/uefi/Mu_Basecore/MdePkg/Include/Base.h \\']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Mu_Basecore/FatPkg/FatPei/Gpt.c size=16421 sha16=f8db58c88cd24ef6 magic=b'/** @file\r\n  Rou'
+  GPTROW NOT-PARSED; head strings: ['/** @file', '  Routines supporting partition discovery and', '  logical device reading', 'Copyright (c) 2019 Intel Corporation. All rights reserved.<BR>', 'SPDX-License-Identifier: BSD-2-Clause-Patent']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Include/Library/GptLib.h size=3178 sha16=78ad702e8b5db139 magic=b'/** @file\r\n  Sha'
+  GPTROW NOT-PARSED; head strings: ['/** @file', '  Shared GUID Partition Table (GPT) parsing and validation routines.', '  These routines decode and validate a disk partitioned with the GPT scheme', '  as described in the UEFI specification. They are shared between the', '  Partition driver (which installs child handles) and other consumers that']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Library/GptLib/Gpt.c size=15882 sha16=ed4f62a4ce03ba80 magic=b'/** @file\r\n  Dec'
+  GPTROW NOT-PARSED; head strings: ['/** @file', '  Decode a hard disk partitioned with the GPT scheme in the UEFI 2.0', '  specification.', '  Caution: This file requires additional review when modified.', '  This driver will have external input - disk partition.']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Library/GptLib/GptLib.inf size=1548 sha16=bbc7d1f5e4c5ad2a magic=b'## @file\r\n#  Sha'
+  GPTROW NOT-PARSED; head strings: ['## @file', '#  Shared GUID Partition Table (GPT) parsing and validation library.', '#  Provides the GPT table parsing, validation and restore routines that are', '#  shared between the Partition driver and other consumers that must parse the', '#  same on-disk GPT layout.']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Library/GptLib/UnitTest/GptLibUnitTest.c size=29906 sha16=73f439acee6570b8 magic=b'/** @file\r\n  Hos'
+  GPTROW NOT-PARSED; head strings: ['/** @file', '  Host-based unit tests for GptLib.', '  These tests exercise PartitionValidGptTable(), PartitionCheckGptEntry()', '  and PartitionRestoreGptTable() against an in-memory mock disk, covering', '  both well-formed GPT structures and malformed ones an attacker may']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Library/GptLib/UnitTest/GptLibUnitTestCommon.c size=9102 sha16=802f1c9cf538ab5e magic=b'/** @file\r\n  Sha'
+  GPTROW NOT-PARSED; head strings: ['/** @file', '  Shared mock disk and GPT construction helpers used by the GptLib', '  host-based unit tests.', '  Copyright (c) 2026, SUSE LLC. All rights reserved.<BR>', '  SPDX-License-Identifier: BSD-2-Clause-Patent']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Library/GptLib/UnitTest/GptLibUnitTestCommon.h size=3145 sha16=2478ac13561471b6 magic=b'/** @file\r\n  Sha'
+  GPTROW NOT-PARSED; head strings: ['/** @file', '  Shared mock disk and GPT construction helpers used by the GptLib', '  host-based unit tests.', '  Copyright (c) 2026, SUSE LLC. All rights reserved.<BR>', '  SPDX-License-Identifier: BSD-2-Clause-Patent']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Library/GptLib/UnitTest/GptLibUnitTestHost.inf size=1093 sha16=7c9e9a6c87eb5c3f magic=b'## @file\r\n# Host'
+  GPTROW NOT-PARSED; head strings: ['## @file', '# Host-based unit tests for GptLib.', '# Exercises PartitionValidGptTable(), PartitionCheckGptEntry() and', '# PartitionRestoreGptTable() against an in-memory mock disk, covering both', '# well-formed GPT structures and malformed ones an attacker may present.']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Universal/Disk/PartitionDxe/Gpt.c size=10725 sha16=b9da66c8995c2e40 magic=b'/** @file\r\n  Ins'
+  GPTROW NOT-PARSED; head strings: ['/** @file', '  Install GPT partition child handles for the Partition driver.', '  Caution: This file requires additional review when modified.', '  This driver will have external input - disk partition.', '  This external input must be validated carefully to avoid security issue like']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Mu_Basecore/MdePkg/Include/Guid/Gpt.h size=964 sha16=346417e2ca1b1fc1 magic=b'/** @file\r\n  Gui'
+  GPTROW NOT-PARSED; head strings: ['/** @file', '  Guids used for the GPT (GUID Partition Table)', '  GPT defines a new disk partitioning scheme and also describes', '  usage of the legacy Master Boot Record (MBR) partitioning scheme.', '  Copyright (c) 2006 - 2018, Intel Corporation. All rights reserved.<BR>']
+  EFI_PART_offset= -1
+GPTFILE /home/signalss/a71/uefi/Mu_Basecore/MdePkg/Include/Uefi/UefiGpt.h size=5169 sha16=cc924f8228df2b1e magic=b'/** @file\r\n  EFI'
+  GPTROW NOT-PARSED; head strings: ['/** @file', '  EFI Guid Partition Table Format Definition.', 'Copyright (c) 2006 - 2019, Intel Corporation. All rights reserved.<BR>', 'SPDX-License-Identifier: BSD-2-Clause-Patent', '#pragma once']
+  EFI_PART_offset= 399
+GPTFILE /home/signalss/galaxy-a71-win11arm/scripts/__pycache__/make-gpt.cpython-314.pyc size=6213 sha16=02cb2d5382d8c790 magic=b'+\x0e\r\n\x00\x00\x00\x00\x95Y\x1dk\xa8\x0c\x00\x00'
+  GPTROW NOT-PARSED; head strings: ['Create a GPT disk image: ESP + Windows partitions, CRC-correct.', 'Pure stdlib. Partitions stay zeroed; build.sh populates them.', 'ponytail: zero-filled partitions, add content copy when ISO present.', 'z$C12A7328-F81F-11D2-BA4B-00A0C93EC93Bz$EBD0A0A2-B9E5-4433-87C0-68B6B6B644A7c', 'crc32)']
+  EFI_PART_offset= 1683
+GPTFILE /home/signalss/galaxy-a71-win11arm/scripts/make-gpt.py size=3240 sha16=8bd7f07505481ae7 magic=b'#!/usr/bin/env p'
+  GPTROW NOT-PARSED; head strings: ['#!/usr/bin/env python3', '"""Create a GPT disk image: ESP + Windows partitions, CRC-correct.', 'Pure stdlib. Partitions stay zeroed; build.sh populates them.', 'ponytail: zero-filled partitions, add content copy when ISO present.', 'import argparse, struct, uuid, zlib']
+  EFI_PART_offset= 917
+GPTFILE /home/signalss/galaxy-a71-win11arm/tmp/phase-winpe-real1/disk.img.bak-gpt size=22016 sha16=8c35ed77d232dd06 magic=b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  GPTROW (512, 1, 'ESP', 34, 262177, 134217728)
+  GPTROW (512, 2, 'userdata', 262178, 2097117, 939489280)
+  EFI_PART_offset= 512
+
+== TEXT partition-table dumps: baseline + PIT-like in project/hakios A71 ==
+text_table_candidates= 71
+TEXTCAND /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PIT-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITCAPTURE1-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE1-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE10-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE11-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE12-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE13-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE14-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE15-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE16-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE17-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE18-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE19-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE2-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE20-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE21-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE22-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE23-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE24-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE25-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE26-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE27-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE28-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE29-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE3-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE30-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE31-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE32-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE33-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE34-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE35-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE36-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE37-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE38-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE39-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE4-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE40-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE41-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE42-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE43-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE44-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE45-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE46-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE47-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE48-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE49-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE5-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE50-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE51-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE52-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE53-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE54-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE6-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE7-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE8-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITGATE9-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITPARSE-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITPARSE2-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITPARSE3-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITPARSE4-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITPARSE5-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/PITWEB-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/WEBPIT1-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/WEBPIT2-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/WEBPIT3-AUDIT.md
+TEXTCAND /home/signalss/galaxy-a71-win11arm/logs/phase-suiterun2-baseline-rereport.txt
+TEXTCAND /home/signalss/galaxy-a71-win11arm/tmp/out/fz10esc7/junk-pit.txt
+TEXTCAND /home/signalss/galaxy-a71-win11arm/tmp/out/fz10esc7/pit.txt
+TEXTCAND /home/signalss/galaxy-a71-win11arm/tmp/phase-flash-pit.txt
+TEXTCAND /home/signalss/galaxy-a71-win11arm/tmp_baseline.txt
+
+== BASELINE GPT parse (md table) ==
+264: ## Partitions (`sda` GPT)
+265: 
+266: Measured from the device GPT pull (4096-byte LBAs). 36 entries, 32
+267: populated (idx 1–32, contiguous), idx 33–36 empty, A-only/slotless.
+268: 
+269: | idx | name | LBA (4 KiB) | Size |
+270: | --- | --- | --- | --- |
+271: | 1–2 | `modemst1`, `modemst2` | 264..775, 776..1287 | 2 MiB each |
+272: | 18 | `modem` | 70923..92682 | 85 MiB (89128960 B) |
+273: | 20 | `dtbo` | 100875..103434 | 10 MiB |
+274: | 21 | `boot` | 103435..119818 | 64 MiB (67108864 B) |
+275: | 22 | `recovery` | 119819..140015 | 82726912 B |
+276: | 23 | `vbmeta_samsung` | 140016..140031 | 65536 B |
+277: | 25 | `super` | 148224..2114303 | 7680 MiB (8053063680 B) |
+278: | 32 | `darwin` (pre-rename `userdata`) | 2475264..31218654 | 117732929536 B |
+279: 
+280: Partition 32 (`/dev/block/sda32`) type and unique GUID are both
+281: `1B81E7E6-F50D-419B-A739-2AEEF8DA3335`. Current primary and backup
+282: name it `darwin` (post-rename pull, entries CRC `0x737efeab`); the
+283: canonical `artifacts/android/gpt-head.bin` is the pre-rename
+284: (`userdata`, CRC `0xa0eefd56`) copy. The rename changes only that name.
+285: There is no physical `vendor`, `system`, `logfs`, `logdump`, or `abl`
+286: entry in this GPT: `vendor`/`system` are logical, inside `super`, and
+287: the `abl` partition is on `sdd5`, a different LUN. The boot slack
+288: at 48 MiB + 4 MiB fits inside the 64 MiB `boot` partition with 12 MiB
+289: to spare.
+290: 
+baseline_logfs_lines:
+116: `SpecialLogPartition = "LOGFS:"`, is in the stock text but cannot be
+117: represented in the numeric descriptor. **Pending:** no `logfs` entry
+122: Two entries deliberately differ from stock: `EnableLogFsSyncInRetail` is `1`
+123: (stock `0`), intended so the bootloader's log also lands on `logfs`; with
+124: no `logfs` in the `sda` GPT that destination is **pending** verification
+285: There is no physical `vendor`, `system`, `logfs`, `logdump`, or `abl`
+
+== LUN / sdd / sdb mentions in hakios A71 subtree ==
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/board.dts:198: speed-fuse = <0x41a2>;            // qcom,gpu-speed-bin <0x41a0 0x1fe00000 21> (live.dts:17110, sdmmagpie-gpu.dtsi:135); bin field starts at byte 2, bits 5.. (mainline sdm630.dtsi reg <0x41a2 0x2> bits <5 8>)
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/darwin-root.md:31: | block device | `/dev/block/sda32`, `/dev/block/by-name/userdata` |
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/darwin-root.md:180: appear until the recovery rescans, so the write below uses `/dev/block/sda32` and confirms what it
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/darwin-root.md:193: GUIDs above, node `/dev/block/sda32` — was created 2026-12-08 from
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:119: below), so whether that name resolves on another LUN, or not at all on
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:125: on another LUN; and `EnableUfsIOC`
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:280: Partition 32 (`/dev/block/sda32`) type and unique GUID are both
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:287: the `abl` partition is on `sdd5`, a different LUN. The boot slack
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:302: There is an `abl` partition (`/dev/block/sdd5`, GPT GUID
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:2451: check(d.get("lun") == 0, "identity is on logical unit 0 (the kernel's write gate requires it)",
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:6296: mas_xm_sdc2: mas-xm-sdc2 {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:6298: label = "mas-xm-sdc2";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:6310: mas_xm_sdc4: mas-xm-sdc4 {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:6312: label = "mas-xm-sdc4";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:7433: slv_qhs_sdc2: slv-qhs-sdc2 {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:7435: label = "slv-qhs-sdc2";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:7443: slv_qhs_sdc4: slv-qhs-sdc4 {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:7445: label = "slv-qhs-sdc4";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12035: sdc1_clk_on: sdc1_clk_on {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12039: pins = "sdc1_clk";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12045: sdc1_clk_off: sdc1_clk_off {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12049: pins = "sdc1_clk";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12055: sdc1_cmd_on: sdc1_cmd_on {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12059: pins = "sdc1_cmd";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12065: sdc1_cmd_off: sdc1_cmd_off {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12069: pins = "sdc1_cmd";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12076: sdc1_data_on: sdc1_data_on {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12080: pins = "sdc1_data";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12086: sdc1_data_off: sdc1_data_off {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12090: pins = "sdc1_data";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12096: sdc1_rclk_on: sdc1_rclk_on {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12100: pins = "sdc1_rclk";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12105: sdc1_rclk_off: sdc1_rclk_off {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12109: pins = "sdc1_rclk";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12114: sdc2_clk_on: sdc2_clk_on {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12118: pins = "sdc2_clk";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12124: sdc2_clk_off: sdc2_clk_off {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12128: pins = "sdc2_clk";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12134: sdc2_cmd_on: sdc2_cmd_on {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12138: pins = "sdc2_cmd";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12144: sdc2_cmd_off: sdc2_cmd_off {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12148: pins = "sdc2_cmd";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12154: sdc2_data_on: sdc2_data_on {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12158: pins = "sdc2_data";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12164: sdc2_data_off: sdc2_data_off {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12168: pins = "sdc2_data";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12174: sdc2_cd_on: cd_on {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:12189: sdc2_cd_off: cd_off {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:18295: mas_xm_sdc2 = "/soc/ad-hoc-bus/mas-xm-sdc2";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:18296: mas_xm_sdc4 = "/soc/ad-hoc-bus/mas-xm-sdc4";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:18390: slv_qhs_sdc2 = "/soc/ad-hoc-bus/slv-qhs-sdc2";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:18391: slv_qhs_sdc4 = "/soc/ad-hoc-bus/slv-qhs-sdc4";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:18650: sdc1_clk_on = "/soc/pinctrl@3400000/sdc1_clk_on";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:18651: sdc1_clk_off = "/soc/pinctrl@3400000/sdc1_clk_off";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:18652: sdc1_cmd_on = "/soc/pinctrl@3400000/sdc1_cmd_on";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:18653: sdc1_cmd_off = "/soc/pinctrl@3400000/sdc1_cmd_off";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:18654: sdc1_data_on = "/soc/pinctrl@3400000/sdc1_data_on";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:18655: sdc1_data_off = "/soc/pinctrl@3400000/sdc1_data_off";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:18656: sdc1_rclk_on = "/soc/pinctrl@3400000/sdc1_rclk_on";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:18657: sdc1_rclk_off = "/soc/pinctrl@3400000/sdc1_rclk_off";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:18658: sdc2_clk_on = "/soc/pinctrl@3400000/sdc2_clk_on";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:18659: sdc2_clk_off = "/soc/pinctrl@3400000/sdc2_clk_off";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:18660: sdc2_cmd_on = "/soc/pinctrl@3400000/sdc2_cmd_on";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:18661: sdc2_cmd_off = "/soc/pinctrl@3400000/sdc2_cmd_off";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:18662: sdc2_data_on = "/soc/pinctrl@3400000/sdc2_data_on";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:18663: sdc2_data_off = "/soc/pinctrl@3400000/sdc2_data_off";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:18664: sdc2_cd_on = "/soc/pinctrl@3400000/cd_on";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live.dts:18665: sdc2_cd_off = "/soc/pinctrl@3400000/cd_off";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:2838: pinctrl-0 = <&sdc1_clk_on>, <&sdc1_cmd_on>, <&sdc1_data_on>, <&sdc1_rclk_on>;
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:2839: pinctrl-1 = <&sdc1_clk_off>, <&sdc1_cmd_off>, <&sdc1_data_off>, <&sdc1_rclk_off>;
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:2855: pinctrl-0 = <&sdc2_clk_on>, <&sdc2_cmd_on>, <&sdc2_data_on>, <&sdc2_cd_on>;
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:2856: pinctrl-1 = <&sdc2_clk_off>, <&sdc2_cmd_off>, <&sdc2_data_off>, <&sdc2_cd_off>;
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:4979: sdc2_cd_on: cd_on {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:4994: sdc2_cd_off: cd_off {
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:7953: sdc2_cd_on = "/fragment@85/__overlay__/cd_on";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:7954: sdc2_cd_off = "/fragment@85/__overlay__/cd_off";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:8097: sdc1_clk_on = "/fragment@32/__overlay__:pinctrl-0:0";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:8098: sdc1_cmd_on = "/fragment@32/__overlay__:pinctrl-0:4";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:8099: sdc1_data_on = "/fragment@32/__overlay__:pinctrl-0:8";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:8100: sdc1_rclk_on = "/fragment@32/__overlay__:pinctrl-0:12";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:8101: sdc1_clk_off = "/fragment@32/__overlay__:pinctrl-1:0";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:8102: sdc1_cmd_off = "/fragment@32/__overlay__:pinctrl-1:4";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:8103: sdc1_data_off = "/fragment@32/__overlay__:pinctrl-1:8";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:8104: sdc1_rclk_off = "/fragment@32/__overlay__:pinctrl-1:12";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:8108: sdc2_clk_on = "/fragment@33/__overlay__:pinctrl-0:0";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:8109: sdc2_cmd_on = "/fragment@33/__overlay__:pinctrl-0:4";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:8110: sdc2_data_on = "/fragment@33/__overlay__:pinctrl-0:8";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:8111: sdc2_clk_off = "/fragment@33/__overlay__:pinctrl-1:0";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:8112: sdc2_cmd_off = "/fragment@33/__overlay__:pinctrl-1:4";
+/home/signalss/a71/hakios/arch/arm64/boot/dts/a71/tmp/live-panel.dts:8113: sdc2_data_off = "/fragment@33/__overlay__:pinctrl-1:8";
+A71SUB_LUN_FILES=61 LUN_LINES=90
+
+== FSTAB / RC / UEVENTD census ==
+hakios files=1816 fstab_named=0 ueventd_named=0 rc_named=0
+ hakios cfg_logfs_lines=0 cfg_byname_lines=0 cfg_scope_files=0
+unixnu files=14187 fstab_named=0 ueventd_named=0 rc_named=0
+ unixnu cfg_logfs_lines=0 cfg_byname_lines=0 cfg_scope_files=0
+a71sub files=215 fstab_named=0 ueventd_named=0 rc_named=0
+ a71sub cfg_logfs_lines=0 cfg_byname_lines=0 cfg_scope_files=0
+a71top_artifacts files=5 fstab_named=0 ueventd_named=0 rc_named=0
+ a71top_artifacts cfg_logfs_lines=0 cfg_byname_lines=0 cfg_scope_files=0
+
+== HAKIOS whole scoped logfs/by-name (LOGFS2 exts recreate) ==
+hakios scope=171 logfs=8 logfs_byname=0
+unixnu scope=1980 logfs=98 logfs_byname=6
+  /home/signalss/a71/UniXNU/docs/devices/odin-3364789753.md:148: - First action on the next sighting of unit 11b5d7c3: scripts/read-boot-trace.py pull - stock recovery is rooted and mounts logfs read-only, so this reads the v10 run that already happened at 08:25 without booting anything, and sha256sum /dev/block/by-name/boo
+  /home/signalss/a71/UniXNU/docs/devices/odin-3364789753.md:270: Command: <code>adb shell id; adb shell 'mount -o ro /dev/block/by-name/logfs /dev/logfs_ro; ls -l /dev/logfs_ro'; adb pull each UefiLog*.txt; python3.13 scripts/read-boot-trace.py parse &lt;dir&gt;; fastboot getvar product/current-slot/slot-successful:a/slot-r
+  /home/signalss/a71/UniXNU/docs/.vitepress/device-records/odin-3364789753.toml:44: next_action = ["First action on the next sighting of unit 11b5d7c3: scripts/read-boot-trace.py pull - stock recovery is rooted and mounts logfs read-only, so this reads the v10 run that already happened at 08:25 without booting anything, and sha256sum /dev/blo
+  /home/signalss/a71/UniXNU/docs/.vitepress/device-records/odin-3364789753.toml:81: { kind = "device", reference = "FACTS.md", command = "adb shell id; adb shell 'mount -o ro /dev/block/by-name/logfs /dev/logfs_ro; ls -l /dev/logfs_ro'; adb pull each UefiLog*.txt; python3.13 scripts/read-boot-trace.py parse <dir>; fastboot getvar product/curr
+  /home/signalss/a71/UniXNU/docs/zh/devices/odin-3364789753.md:148: - First action on the next sighting of unit 11b5d7c3: scripts/read-boot-trace.py pull - stock recovery is rooted and mounts logfs read-only, so this reads the v10 run that already happened at 08:25 without booting anything, and sha256sum /dev/block/by-name/boo
+  /home/signalss/a71/UniXNU/docs/zh/devices/odin-3364789753.md:270: Command: <code>adb shell id; adb shell 'mount -o ro /dev/block/by-name/logfs /dev/logfs_ro; ls -l /dev/logfs_ro'; adb pull each UefiLog*.txt; python3.13 scripts/read-boot-trace.py parse &lt;dir&gt;; fastboot getvar product/current-slot/slot-successful:a/slot-r
+
+== recovery(1).img strings census ==
+size 67108864 magic b'ANDROID!'
+bootimg fields kernel_size,kaddr,ramdisk_size,raddr,second_size= (15187860, 32768, 15535626, 16777216, 0)
+ints@36..68 (4096, 2, 536871335, 0, 0, 0, 0, 1919184481)
+RAWCOUNT logfs=0
+RAWCOUNT LOGFS=0
+RAWCOUNT by-name=0
+RAWCOUNT by_name=0
+RAWCOUNT fstab=0
+RAWCOUNT /dev/block=0
+RAWCOUNT sda=32
+RAWCOUNT sdb=6
+RAWCOUNT sdc=306
+RAWCOUNT sdd=11
+RAWCOUNT bootdevice=0
+RAWCOUNT blockdevice=0
+RAWCOUNT a71=70
+raw_strings_ge6= 87974
+ RAWSTR_TOTAL b'logfs'=0
+ RAWSTR_TOTAL b'by-name'=0
+ RAWSTR_TOTAL b'fstab'=0
+ RAWSTR_TOTAL b'/dev/block/settings'=0
+ RAWSTR_TOTAL b'bootdevice'=0
+ RAWSTR_TOTAL b'/dev/block'=0
+gzip_magic_offsets:
+[4096, 15192064]
+ GZIP@4096 decompressed_chunk=6219956 eof=False unused=0 head=b'\x00\x00\x86\x14\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00\x00\x00\x00p"\x03\x00\x00\x00\x00\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xef\xec\xef\xec\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00ARMd\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  GZIPCOUNT logfs=0
+  GZIPCOUNT by-name=0
+  GZIPCOUNT fstab=0
+  GZIPCOUNT /dev/block=0
+  GZIPSTR b'logfs' []
+  GZIPSTR b'fstab' []
+  GZIPSTR b'by-name' []
+  GZIP fstab-ish strings []
+ GZIP@15192064 decompressed_chunk=4912893 eof=False unused=0 head=b'070701000493e00000a1a4000000000000000000000001000000000000001e000000000000000000000000000000000000000900000000adb_keys\x00\x00'
+  GZIPCOUNT logfs=0
+  GZIPCOUNT by-name=4
+  GZIPCOUNT fstab=3
+  GZIPCOUNT /dev/block=13
+  GZIPSTR b'logfs' []
+  GZIPSTR b'fstab' ['/fstab\\..*          u:object_r:rootfs:s0', 'ro.boot.fstab_suffix         u:object_r:exported_default_prop:s0 exact string', 'ro.postinstall.fstab.prefix=/system']
+  GZIPSTR b'by-name' ['/dev/block/by-name/zoned_device', '/dev/sys/block/by-name/rootdisk(/.*)?', '/dev/sys/block/by-name/userdata(/.*)?', '/dev/sys/fs/by-name/userdata(/.*)?']
+  GZIP fstab-ish strings ['/fstab\\..*          u:object_r:rootfs:s0', 'ro.boot.fstab_suffix         u:object_r:exported_default_prop:s0 exact string', 'ro.postinstall.fstab.prefix=/system']
+lz4_legacy_magic_count 0 lz4_frame_magic 0
+cpio_magic_count_070701 0
+
+== PIT file project tmp ==
+/home/signalss/galaxy-a71-win11arm/tmp/phase-flash-pit.txt True 23324
+Heimdall v2.2.2
+
+Copyright (c) 2010-2017 Benjamin Dobell, Glass Echidna https://glassechidna.com.au
+Copyright (c) 2021-2024 Henrik Grimler
+This software is provided free of charge. Copying and redistribution is encouraged.
+
+Initialising connection...
+Detecting device...
+Claiming interface...
+Initialising protocol...
+Protocol initialisation successful.
+
+Beginning session...
+
+Some devices may take up to 2 minutes to respond.
+Please be patient!
+
+Session begun.
+
+Downloading device's PIT file...
+PIT file download successful.
+
+--- PIT Header ---
+Entry Count: 74
+Unknown string: COM_TAR2
+CPU/bootloade

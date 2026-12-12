@@ -1,0 +1,33 @@
+PASS audit token 'VERDICT=LOGFS4-PROTOCOL-READY'
+PASS audit token 'LOGFS_DEVICE=/dev/block/sdd16 LOGFS_LUN=3 LOGFS_INDEX=16 LOGFS_SIZE=8388608 LOGFS_PIT_ENTRY=59 LOGFS_PIT_CNTBLK=2048 LOGFS_BLOCK=4096 RECOVERY_PARTITION_SIZE=82726912'
+PASS audit token 'LOGFS_FSTYPE=UNKNOWN-FSTYPE PROTOCOL_STEPS=9'
+PASS audit token 'HAKIOS files=1816 scope=171 logfs_lines=8 sdd16_lines=0 logfs_fstype_lines=0 mkfs_lines=0'
+PASS audit token 'UNIXNU files=14187 scope=1980 logfs_lines=98 sdd16_lines=0 logfs_fstype_lines=24 mkfs_lines=6 mkfs_logfs_lines=3 a71_fstype_lines=0'
+PASS audit token 'A71SUB scope=54 logfs_lines=20 sdd16_lines=0 logfs_fstype_lines=0 mkfs_lines=0'
+PASS audit token 'RECOVERY1_CPIO_FILES=650 RECOVERY1_FSTAB_LINES=38 RECOVERY1_FSTAB_LOGFS_LINES=0 RECOVERY1_FSTAB_SDD16_LINES=0'
+PASS audit token 'PIT_LOGFS_LINES=2 PIT_FSTYPE_FIELD=ABSENT'
+PASS audit token 'HOUJI_FAT12_LINES=9 HOUJI_FSTYPE_TRANSFERABLE=NO'
+PASS audit token 'BIN48_SIZE=8388608 BIN48_SHA256=7c2e20aa4de588376570e7edcffa5412aedd707f2d0460b0919bbd216749477b BIN48_FAT_STRINGS=0 BIN48_EXT_MAGIC_COUNT=0 BIN48_SIG510=3136 BIN48_NONZERO4K=63 BIN48_STRINGS8=3878 BIN48_CLASS=RAW-LOG-TEXT-CURRENT-CONTENT'
+PASS audit token 'DD_IF=/dev/block/sdd16 DD_OF=/sdcard/logfs-sdd16.bin DD_BS=4096 DD_COUNT=2048'
+PASS audit token 'TWRP_INSTALLED=UNKNOWN RECOVERY_KEYS=UNKNOWN-KEYS FBE_EVIDENCE=ABSENT BYNAME_SDD_GPT=UNVERIFIED'
+hakios 1816 171 {'logfs': 8}
+PASS hakios fstype census
+unixnu 14187 1980 {'logfs': 98, 'logfs_fstype': 24, 'mkfs_any': 6, 'mkfs_logfs': 3}
+PASS unixnu fstype census a71=0
+a71sub 215 54 {'logfs': 20}
+PASS a71sub fstype census
+PASS houji fat12_lines=9
+PASS houji:571 FAT12 sda13 (not a71 sdd16)
+PASS baseline :116 LOGFS: :302 sdd5
+PASS baseline sdd16=0 mkfs=0 vfat=0
+PASS PIT logfs lines=2 (#925-926)
+PASS recovery1 cpio=650 fstab=38 logfs=0 sdd16=0
+PASS logfs48.bin size=8388608
+PASS logfs50.bin size=8388608
+PASS logfs48==50 sha256
+PASS bin48 FAT/ext magic absent sig510=3136
+PASS bin48 nonzero4k=63
+PASS bin48 strings>=8=3878
+PASS dd 2048x4096=8388608
+PASS no seed leftover
+RESULT PASS

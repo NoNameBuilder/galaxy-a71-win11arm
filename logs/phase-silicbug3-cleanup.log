@@ -1,0 +1,4 @@
+scratch /home/signalss/galaxy-a71-win11arm/tmp/phase-silicbug3 exists after delete: False
+/home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c sha256=3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99 pin_match=True
+/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c sha256=dced274a5e31484b647e643fa255439a9a6f6eb5fc210671233614ed80ef2edb pin_match=True
+/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryMapHelperLib/MemoryMapHelper.c sha256=ec9c5e0f7b9a23fabb8ad7316906742139e0c8f8e49fec74f91a7822b41d5c79 pin_match=True

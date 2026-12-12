@@ -1,0 +1,11 @@
+SCRATCH_ABSENT=YES tmp/phase-logfs4
+-rw-r--r-- 1 signalss signalss 11276 Dec 12 18:11 LOGFS4-AUDIT.md
+-rw-r--r-- 1 signalss signalss   325 Dec 12 18:10 logs/phase-logfs4-census3.log
+-rw-r--r-- 1 signalss signalss 20899 Dec 12 18:10 logs/phase-logfs4-census.log
+-rw-r--r-- 1 signalss signalss    36 Dec 12 18:12 logs/phase-logfs4-cleanup.log
+-rw-r--r-- 1 signalss signalss  2072 Dec 12 18:11 logs/phase-logfs4-harness.log
+-rw-r--r-- 1 signalss signalss  2072 Dec 12 18:12 logs/phase-logfs4-postclean.log
+-rw-r--r-- 1 signalss signalss  1406 Dec 12 18:12 logs/phase-logfs4-seed.log
+-rw-r--r-- 1 signalss signalss  7792 Dec 12 18:11 scripts/test-logfs4.py
+?? LOGFS4-AUDIT.md
+?? scripts/test-logfs4.py

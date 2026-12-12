@@ -1,0 +1,53 @@
+SEED flipped SIMPLEFB-BRANCH-NAMED in /home/signalss/galaxy-a71-win11arm/tmp/phase-simplefb1/seed/SIMPLEFB1-AUDIT.md
+PASS feed scope 13 files ext counts files=13 {'.dec': 1, '.dsc': 1, '.fdf': 1, '.inc': 3, '.inf': 7}
+PASS feed token totals USE=4 DisplayDxe=7 SimpleFbDxe=4 {'USE_CUSTOM_DISPLAY_DRIVER': 4, 'USE_CUSTOM': 4, 'DisplayDxe': 7, 'SimpleFbDxe': 4, 'PcdFrameBufferWidth': 1, 'PcdFrameBufferHeight': 1, 'PcdFrameBufferColorDepth': 1, 'PcdVideoHorizontalResolution': 1, 'PcdVideoVerticalResolution': 1}
+PASS feed per-ext USE/Display/SimpleFb {'.dec': (1, {'USE_CUSTOM_DISPLAY_DRIVER': 0, 'USE_CUSTOM': 0, 'DisplayDxe': 0, 'SimpleFbDxe': 0, 'PcdFrameBufferWidth': 0, 'PcdFrameBufferHeight': 0, 'PcdFrameBufferColorDepth': 0, 'PcdVideoHorizontalResolution': 0, 'PcdVideoVerticalResolution': 0}), '.dsc': (1, {'USE_CUSTOM_DISPLAY_DRIVER': 1, 'USE_CUSTOM': 1, 'DisplayDxe': 2, 'SimpleFbDxe': 0, 'PcdFrameBufferWidth': 1, 'PcdFrameBufferHeight': 1, 'PcdFrameBufferColorDepth': 1, 'PcdVideoHorizontalResolution': 1, 'PcdVideoVerticalResolution': 1}), '.fdf': (1, {'USE_CUSTOM_DISPLAY_DRIVER': 0, 'USE_CUSTOM': 0, 'DisplayDxe': 0, 'SimpleFbDxe': 0, 'PcdFrameBufferWidth': 0, 'PcdFrameBufferHeight': 0, 'PcdFrameBufferColorDepth': 0, 'PcdVideoHorizontalResolution': 0, 'PcdVideoVerticalResolution': 0}), '.inc': (3, {'USE_CUSTOM_DISPLAY_DRIVER': 3, 'USE_CUSTOM': 3, 'DisplayDxe': 5, 'SimpleFbDxe': 4, 'PcdFrameBufferWidth': 0, 'PcdFrameBufferHeight': 0, 'PcdFrameBufferColorDepth': 0, 'PcdVideoHorizontalResolution': 0, 'PcdVideoVerticalResolution': 0}), '.inf': (7, {'USE_CUSTOM_DISPLAY_DRIVER': 0, 'USE_CUSTOM': 0, 'DisplayDxe': 0, 'SimpleFbDxe': 0, 'PcdFrameBufferWidth': 0, 'PcdFrameBufferHeight': 0, 'PcdFrameBufferColorDepth': 0, 'PcdVideoHorizontalResolution': 0, 'PcdVideoVerticalResolution': 0})}
+PASS hakios scope 13 files ext counts files=13 {'.dec': 1, '.dsc': 1, '.fdf': 1, '.inc': 3, '.inf': 7}
+PASS hakios token totals USE=4 DisplayDxe=7 SimpleFbDxe=4 {'USE_CUSTOM_DISPLAY_DRIVER': 4, 'USE_CUSTOM': 4, 'DisplayDxe': 7, 'SimpleFbDxe': 4, 'PcdFrameBufferWidth': 1, 'PcdFrameBufferHeight': 1, 'PcdFrameBufferColorDepth': 1, 'PcdVideoHorizontalResolution': 1, 'PcdVideoVerticalResolution': 1}
+PASS hakios per-ext USE/Display/SimpleFb {'.dec': (1, {'USE_CUSTOM_DISPLAY_DRIVER': 0, 'USE_CUSTOM': 0, 'DisplayDxe': 0, 'SimpleFbDxe': 0, 'PcdFrameBufferWidth': 0, 'PcdFrameBufferHeight': 0, 'PcdFrameBufferColorDepth': 0, 'PcdVideoHorizontalResolution': 0, 'PcdVideoVerticalResolution': 0}), '.dsc': (1, {'USE_CUSTOM_DISPLAY_DRIVER': 1, 'USE_CUSTOM': 1, 'DisplayDxe': 2, 'SimpleFbDxe': 0, 'PcdFrameBufferWidth': 1, 'PcdFrameBufferHeight': 1, 'PcdFrameBufferColorDepth': 1, 'PcdVideoHorizontalResolution': 1, 'PcdVideoVerticalResolution': 1}), '.fdf': (1, {'USE_CUSTOM_DISPLAY_DRIVER': 0, 'USE_CUSTOM': 0, 'DisplayDxe': 0, 'SimpleFbDxe': 0, 'PcdFrameBufferWidth': 0, 'PcdFrameBufferHeight': 0, 'PcdFrameBufferColorDepth': 0, 'PcdVideoHorizontalResolution': 0, 'PcdVideoVerticalResolution': 0}), '.inc': (3, {'USE_CUSTOM_DISPLAY_DRIVER': 3, 'USE_CUSTOM': 3, 'DisplayDxe': 5, 'SimpleFbDxe': 4, 'PcdFrameBufferWidth': 0, 'PcdFrameBufferHeight': 0, 'PcdFrameBufferColorDepth': 0, 'PcdVideoHorizontalResolution': 0, 'PcdVideoVerticalResolution': 0}), '.inf': (7, {'USE_CUSTOM_DISPLAY_DRIVER': 0, 'USE_CUSTOM': 0, 'DisplayDxe': 0, 'SimpleFbDxe': 0, 'PcdFrameBufferWidth': 0, 'PcdFrameBufferHeight': 0, 'PcdFrameBufferColorDepth': 0, 'PcdVideoHorizontalResolution': 0, 'PcdVideoVerticalResolution': 0})}
+PASS feed a71.dsc:26 flag=1 at line 26
+PASS feed a71.dsc sibling PCDs 88-90/116-117
+PASS feed DSC [Components] no display module
+PASS feed DXE.inc branch 47/52/66-70
+PASS feed APRIORI.inc branch 81-85
+PASS feed a71.fdf includes 82-83
+PASS feed a71.dec empty
+PASS hakios a71.dsc:26 flag=1 at line 26
+PASS hakios a71.dsc sibling PCDs 88-90/116-117
+PASS hakios DSC [Components] no display module
+PASS hakios DXE.inc branch 47/52/66-70
+PASS hakios APRIORI.inc branch 81-85
+PASS hakios a71.fdf includes 82-83
+PASS hakios a71.dec empty
+PASS feed==hakios dsc/fdf/DXE/APRIORI sha
+PASS feed DisplayDxe bin dir 3 files .c/.h=0 ['DisplayDxe.depex', 'DisplayDxe.efi', 'DisplayDxe.inf']
+PASS feed DisplayDxe.inf binary INF no Sources
+PASS feed DisplayDxe.efi 323584 sha PE@0xe58 S6E=14 len=323584 peoff=0xe58 sha=d4c6d9b0ee4e
+PASS hakios DisplayDxe bin dir 3 files .c/.h=0 ['DisplayDxe.depex', 'DisplayDxe.efi', 'DisplayDxe.inf']
+PASS hakios DisplayDxe.inf binary INF no Sources
+PASS hakios DisplayDxe.efi 323584 sha PE@0xe58 S6E=14 len=323584 peoff=0xe58 sha=d4c6d9b0ee4e
+PASS SimpleFb source INF [Sources] GUID GOP
+PASS FD17 img size+sha f155fde385ac
+PASS FD17 FD sha
+PASS FD17 inner len+sha FFS=97 len=9232392 rows=97
+PASS FD17 DisplayDxe FFS DEPEX126 PE=stock sha dd=1 depex=126 pe=d4c6d9b0ee4e
+PASS FD17 SimpleFb absent name+guid=0
+PASS FD16 img size+sha daf48e92b02f
+PASS FD16 FD sha
+PASS FD16 inner len+sha FFS=97 len=9232392 rows=97
+PASS FD16 DisplayDxe FFS DEPEX162 PE=stock sha dd=1 depex=162 pe=d4c6d9b0ee4e
+PASS FD16 SimpleFb absent name+guid=0
+FAIL audit token SIMPLEFB-BRANCH-NAMED
+PASS audit token FEED_SCOPE_FILES=13
+PASS audit token FEED_USE_CUSTOM_DISPLAY_DRIVER=4
+PASS audit token HAKIOS_USE_CUSTOM_DISPLAY_DRIVER=4
+PASS audit token FEED_DISPLAYDXE_TOK=7
+PASS audit token FEED_SIMPLEFBDXE_TOK=4
+PASS audit token DISPLAYDXE_SOURCE_C_H=0
+PASS audit token DISPLAYDXE_EFI_SHA=d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS audit token FD17_DISPLAYDXE_FFS=323770
+PASS audit token FD17_DEPEX=126
+PASS audit token FD17_SIMPLEFB_FFS=0
+PASS audit token USE_CUSTOM_DISPLAY_DRIVER      = 1
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-simplefb1
+RESULT FAIL checks=51 failed=1 ['audit token SIMPLEFB-BRANCH-NAMED']

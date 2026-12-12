@@ -1,0 +1,6 @@
+scratch existence after rm:
+ls: cannot access 'tmp/phase-timerassert1': No such file or directory
+ABSENT-VERIFIED
+after seed-postclean rerun, final rm:
+ls: cannot access 'tmp/phase-timerassert1': No such file or directory
+ABSENT-VERIFIED-FINAL

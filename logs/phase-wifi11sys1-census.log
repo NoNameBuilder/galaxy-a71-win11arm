@@ -1,0 +1,74 @@
+vendor/drivers/Drivers/SOC/HexagonLoader/qcpil7150.sys 180496 5d760a69765b459e544e9744bfc1fb173ba9a72e3eb147b543636a6408b50826
+MATCH WIFI7PIL1: 180496 5d760a69765b459e544e9744bfc1fb173ba9a72e3eb147b543636a6408b50826
+strings 1392 A 1325 U 67
+ASCII exact 'SHM' runs=0 []
+ASCII exact 'shm' runs=0 []
+ASCII exact 'shared' runs=0 []
+ASCII exact 'map' runs=1 ['0x2661c']
+ASCII exact 'Map' runs=2 ['0x26702', '0x268f2']
+ASCII exact 'pil_init' runs=0 []
+ASCII exact 'call_pil' runs=0 []
+ASCII exact 'image' runs=15 ['0x1a6f8', '0x1aa20', '0x1aad8', '0x1ab48', '0x1abb0', '0x1ac00', '0x1ac70', '0x1ace8', '0x1ad60', '0x1adc8', '0x1ae00', '0x1ae60', '0x1aea8', '0x1af00', '0x1af98']
+ASCII exact 'Image' runs=2 ['0x1a8a8', '0x1adc8']
+ASCII exact 'peripheral' runs=0 []
+ASCII exact 'wcnss' runs=0 []
+ASCII exact 'WCNSS' runs=1 ['0x1cfb8']
+ASCII exact 'mpss' runs=0 []
+ASCII exact 'MPSS' runs=0 []
+ASCII exact 'adsp' runs=0 []
+ASCII exact 'ADSP' runs=1 ['0x1cfa8']
+ASCII exact 'modem' runs=0 []
+ASCII exact 'MODEM' runs=1 ['0x1cf98']
+ASCII exact '.mbn' runs=0 []
+ASCII exact 'share' runs=1 ['0x1ace8']
+ASCII CI 'shm' runs=0 []  UTF16CI runs=0
+ASCII CI 'shared' runs=0 []  UTF16CI runs=0
+ASCII CI 'map' runs=3 ['0x2661c', '0x26702', '0x268f2']  UTF16CI runs=0
+ASCII CI 'pil_init' runs=0 []  UTF16CI runs=0
+ASCII CI 'call_pil' runs=0 []  UTF16CI runs=0
+ASCII CI 'image' runs=16 ['0x1a6f8', '0x1a8a8', '0x1aa20', '0x1aad8', '0x1ab48', '0x1abb0', '0x1ac00', '0x1ac70', '0x1ace8', '0x1ad60', '0x1adc8', '0x1ae00', '0x1ae60', '0x1aea8', '0x1af00', '0x1af98']  UTF16CI runs=0
+ASCII CI 'peripheral' runs=0 []  UTF16CI runs=0
+ASCII CI 'wcnss' runs=1 ['0x1cfb8']  UTF16CI runs=0
+ASCII CI 'mpss' runs=0 []  UTF16CI runs=0
+ASCII CI 'adsp' runs=1 ['0x1cfa8']  UTF16CI runs=0
+ASCII CI 'modem' runs=1 ['0x1cf98']  UTF16CI runs=0
+ASCII CI '.mbn' runs=0 []  UTF16CI runs=0
+PIL CI A+U 21 TZ CI 5
+for image %s ['0x1ab48', '0x1abb0', '0x1ac00', '0x1ac70', '0x1ace8']
+0x1ab48 A '%s: Error: Tree initialization for ELF file authentication failed with status 0x%X for image %s'
+0x1abb0 A '%s: Error: Tree ELF image authentication failed with status 0x%X for image %s'
+0x1ac00 A '%s: Error: Request to unlock subsystem memory, TZ processor ID: %d failed with status 0x%X for image %s'
+0x1ac70 A '%s: Error: Request to define relocatable subsystem memory, TZ processor ID: %d failed with status 0x%X for image %s'
+0x1ace8 A '%s: Error: Request to share subsystem memory failed with status 0x%X  for image %s'
+WINDOW A first-hit center=0x1ab48 [0x1aac8,0x1abc8]
+0x1aad8 A 'Successfully intiated call to unlock XPU protected memory for image with GUID (partial): %X failed' FMTS ['%X']
+0x1ab48 A '%s: Error: Tree initialization for ELF file authentication failed with status 0x%X for image %s' FMTS ['%s', '%X', '%s']
+0x1abb0 A '%s: Error: Tree ELF image authentication failed with status 0x%X for image %s' FMTS ['%s', '%X', '%s']
+WINDOW B headline center=0x1ac00 [0x1ab80,0x1ac80]
+0x1abb0 A '%s: Error: Tree ELF image authentication failed with status 0x%X for image %s' FMTS ['%s', '%X', '%s']
+0x1ac00 A '%s: Error: Request to unlock subsystem memory, TZ processor ID: %d failed with status 0x%X for image %s' FMTS ['%s', '%d', '%X', '%s']
+0x1ac70 A '%s: Error: Request to define relocatable subsystem memory, TZ processor ID: %d failed with status 0x%X for image %s' FMTS ['%s', '%d', '%X', '%s']
+bridge CI 'exists' runs=0 []
+bridge CI 'already' runs=0 []
+bridge CI 'create' runs=0 []
+bridge CI 'creating' runs=0 []
+bridge CI 'created' runs=0 []
+bridge CI 'adding' runs=0 []
+bridge CI 'added' runs=0 []
+bridge CI 'add' runs=3 ['0x26652', '0x266ba', '0x26762']
+bridge CI 'map' runs=3 ['0x2661c', '0x26702', '0x268f2']
+bridge CI 'node' runs=0 []
+bridge CI 'map node' runs=0 []
+bridge CI 'SHMBridge' runs=0 []
+bridge CI 'bridge' runs=0 []
+bridge CI 'finding' runs=0 []
+bridge CI 'faliure' runs=0 []
+bridge CI 'failure' runs=0 []
+bridge CI 'sucessfully' runs=0 []
+bridge CI 'successfully' runs=2 ['0x1aad8', '0x1ae60']
+bridge CI 'error' runs=9 ['0x1a850', '0x1a8a8', '0x1a8e8', '0x1a920', '0x1ab48', '0x1abb0', '0x1ac00', '0x1ac70', '0x1ace8']
+bridge CI 'Request to share subsystem memory' runs=1 ['0x1ace8']
+bridge CI 'share' runs=1 ['0x1ace8']
+bridge CI 'shared' runs=0 []
+bridge CI 'pil_init' runs=0 []
+bridge CI 'call_pil' runs=0 []

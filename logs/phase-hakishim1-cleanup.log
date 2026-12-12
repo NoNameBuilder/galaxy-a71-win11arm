@@ -1,0 +1,21 @@
+scratch_absent_check:
+ls: cannot access 'tmp/phase-hakishim1': No such file or directory
+out_hash_spot:
+82aad9fb61a666f9bed2690724eaacd032bdd5ae4c9c18706e9c2db8dfb07188  out/Mu-hakios-orig.img
+c4ff708b7f6a5de6fd764cf42b9462c72225ae7c489f314770ea9dc5fbcd5c82  out/Mu-a71-boot-bisect.img
+deliverables:
+-rw-r--r-- 1 signalss signalss 14782 Dec 12 18:13 HAKISHIM1-AUDIT.md
+-rw-r--r-- 1 signalss signalss   300 Dec 12 18:13 logs/phase-hakishim1-cleanup.log
+-rw-r--r-- 1 signalss signalss  2064 Dec 12 18:13 logs/phase-hakishim1-harness.log
+-rw-r--r-- 1 signalss signalss  2323 Dec 12 18:13 logs/phase-hakishim1-seed.log
+-rw-r--r-- 1 signalss signalss 14848 Dec 12 18:13 scripts/test-hakishim1.py
+final_scratch_absent_check:
+ls: cannot access 'tmp/phase-hakishim1': No such file or directory
+final_deliverables:
+-rw-r--r-- 1 signalss signalss 14782 Dec 12 18:13 HAKISHIM1-AUDIT.md
+-rw-r--r-- 1 signalss signalss   806 Dec 12 18:13 logs/phase-hakishim1-cleanup.log
+-rw-r--r-- 1 signalss signalss  2064 Dec 12 18:13 logs/phase-hakishim1-harness.log
+-rw-r--r-- 1 signalss signalss  2064 Dec 12 18:13 logs/phase-hakishim1-harness-postclean.log
+-rw-r--r-- 1 signalss signalss  2323 Dec 12 18:13 logs/phase-hakishim1-seed.log
+-rw-r--r-- 1 signalss signalss  2323 Dec 12 18:13 logs/phase-hakishim1-seed-postclean.log
+-rw-r--r-- 1 signalss signalss 14848 Dec 12 18:13 scripts/test-hakishim1.py

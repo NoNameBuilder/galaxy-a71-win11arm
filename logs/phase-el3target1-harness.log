@@ -1,0 +1,65 @@
+OK  patch sha: actual='408a7a2bb00c932bbe7d78d9b2b6eb863d6317cd1fe1836122dea804e07200a2' expected='408a7a2bb00c932bbe7d78d9b2b6eb863d6317cd1fe1836122dea804e07200a2'
+OK  patch hdr ---: actual=1 expected=1
+OK  patch hdr +++: actual=1 expected=1
+OK  patch PlatformAssemblyInitialize: actual=1 expected=1
+OK  patch cntfrq_el0: actual=2 expected=2
+OK  patch cnthctl_el2: actual=2 expected=2
+OK  patch 19200000: actual=1 expected=1
+OK  patch msr-cntfrq: actual=1 expected=1
+OK  patch msr-cnthctl: actual=1 expected=1
+OK  patch CurrentEL: actual=1 expected=1
+OK  patch cbnz: actual=1 expected=1
+OK  Moorea sha: actual='a550e2262b9426ae46e2e1da5225ec57d1a1740c0ed79845c06c5f4ed6137db8' expected='a550e2262b9426ae46e2e1da5225ec57d1a1740c0ed79845c06c5f4ed6137db8'
+OK  Moorea-live PlatformAssemblyInitialize: actual=1 expected=1
+OK  Moorea-live Nothing: actual=1 expected=1
+OK  Moorea-live cntfrq_el0: actual=0 expected=0
+OK  Moorea-live cnthctl_el2: actual=0 expected=0
+OK  Moorea-live 19200000: actual=0 expected=0
+OK  Moorea-live msr-cntfrq: actual=0 expected=0
+OK  Moorea-live msr-cnthctl: actual=0 expected=0
+OK  Moorea-live CurrentEL: actual=0 expected=0
+OK  Moorea-live cbnz: actual=0 expected=0
+OK  Moorea L8: actual=8 expected=8
+OK  FD17rev PlatformHelper blob: actual=True expected=True
+OK  FD17rev body == Moorea live: actual=['//', '// Copyright (c) 2012-2013, ARM Limited. All rights reserved.', '// SPDX-License-Identifier: BSD-2-Clause-Patent', '//', '', '#include <AsmMacroLib.h>', '', 'ASM_FUNC (PlatformAssemblyInitialize)', '  // Nothing to do Here.', '  ret'] expected=['//', '// Copyright (c) 2012-2013, ARM Limited. All rights reserved.', '// SPDX-License-Identifier: BSD-2-Clause-Patent', '//', '', '#include <AsmMacroLib.h>', '', 'ASM_FUNC (PlatformAssemblyInitialize)', '  // Nothing to do Here.', '  ret']
+OK  FD17rev PlatformAssemblyInitialize: actual=1 expected=1
+OK  FD17rev Nothing: actual=1 expected=1
+OK  FD17rev cntfrq_el0: actual=0 expected=0
+OK  FD17rev cnthctl_el2: actual=0 expected=0
+OK  FD17rev 19200000: actual=0 expected=0
+OK  FD17rev msr-cntfrq: actual=0 expected=0
+OK  FD17rev msr-cnthctl: actual=0 expected=0
+OK  FD17rev CurrentEL: actual=0 expected=0
+OK  FD17rev cbnz: actual=0 expected=0
+OK  hakios-devices files: actual=1676 expected=1676
+OK  hakios-devices PlatformHelper.S: actual=0 expected=0
+OK  hakios-devices ModuleEntryPoint.S: actual=0 expected=0
+OK  FD17rev MEP lines: actual=63 expected=63
+OK  FD17rev MEP bl PlatformAssemblyInitialize line: actual=17 expected=17
+OK  FD17rev MEP ldr x0 SecEntry line: actual=54 expected=54
+OK  FD17rev MEP blr x0 line: actual=60 expected=60
+OK  FD17rev MEP blr x1: actual=0 expected=0
+OK  FD17rev MEP blr x0 count: actual=1 expected=1
+OK  FD17rev order 17<54<60: actual=True expected=True
+OK  Moorea-live MEP sha: actual='1cb5a13059605947d4b8998279d054a68d788824407f2a19f6a8178509139e39' expected='1cb5a13059605947d4b8998279d054a68d788824407f2a19f6a8178509139e39'
+OK  Moorea-live MEP bl line: actual=23 expected=23
+OK  Moorea-live MEP ldr x1 SecEntry line: actual=63 expected=63
+OK  Moorea-live MEP blr x1 line: actual=70 expected=70
+OK  Moorea-live MEP PlatformAssemblyInitialize total: actual=2 expected=2
+OK  Moorea-live order 23<63<70: actual=True expected=True
+OK  SECPRINT1 bl token: actual=1 expected=1
+OK  SECPRINT1 PlatformAssemblyInitialize: actual=8 expected=8
+OK  CNTFRQ1 FD17 row: actual=1 expected=1
+OK  CNTFRQ1 applied sha: actual=1 expected=1
+OK  CNTFRQ1 0x73030: actual=2 expected=2
+OK  FD17HAKIOS1 mapping row: actual=1 expected=1
+OK  FD17HAKIOS1 pristine quote: actual=1 expected=1
+OK  FD17HAKIOS1 uefi rev: actual=1 expected=1
+OK  FD17HAKIOS1 el3 tokens line: actual=1 expected=1
+OK  maplog patching: actual=1 expected=1
+OK  maplog applies: actual=1 expected=1
+OK  map2 applied sha: actual=1 expected=1
+OK  map2 cntfrq token: actual=1 expected=1
+OK  FD17 build copy gone: actual=False expected=False
+OK  EL3TARGET1 verdict: actual=1 expected=1
+RESULT PASS failures=0

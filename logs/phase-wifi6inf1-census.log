@@ -1,0 +1,45 @@
+WIFI6INF1 census (pre-parse, read-only spot hashes)
+vendor/drivers/Drivers/WLAN/qcwlan7150.inf exists=True size=28484 sha256=2749edfca75f481fd2851aaf9249c0cf703fb02efe4d1fc2e16b0040fdc591fe
+vendor/drivers/Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.inf exists=True size=41340 sha256=e1f7c4035c8b4cf99abf53dee4f94765f2d99b93be6053b4ef232863827c26ab
+vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf exists=True size=4360 sha256=5d7ddf99c18c01806873065518505d0d9755cc9883379fbd5274e4c102c4915a
+vendor/drivers/Drivers/SOC/HexagonLoader/qcpil7150.inf exists=True size=12706 sha256=e4bcfe880e71adaf6d1b76f69cf2a8eb26ef035ffc9ea6ee684d9fd5615ea8bc
+vendor/drivers/Drivers/WLAN/qcwlan7150.sys exists=True size=2604808 sha256=d0633f09a647274126d325a5b3d71d1ec248baa9f20fcf23c78f248a43cc3c16
+vendor/drivers/Drivers/WLAN/WLANMDSP.MBN exists=True size=3983056 sha256=74a3040c1399b99abeed4b60e87af72682c3395f29fb1c2155e930d655bfcd8e
+vendor/drivers/Drivers/WLAN/bdwlan.bin exists=True size=26328 sha256=902d380c3a59f5af480d5e4f748a5b577dadcb99b602d27a54ddc88724fe8fd9
+vendor/drivers/Drivers/WLAN/Data.msc exists=True size=648168 sha256=cb869f99c7fac713d4b271c4ca656f32338347e18c2668714523bf8a97578e5b
+vendor/drivers/Drivers/WLAN/bdwlan30.bin exists=False
+vendor/drivers/Drivers/WLAN/regdb.bin exists=False
+vendor/drivers/Drivers/WLAN/data.msc exists=False
+
+== vendor/drivers/Drivers/WLAN/qcwlan7150.inf lines=344
+97 [QcWlan.addPath.AddReg] HKR,, Local,, %13%\WLANMDSP.MBN
+99 [QcWlan.addPath.AddReg] ;-----------------------------------------------------------------------------
+100 [QcWlan.addPath.AddReg] ; Wireless Local Area Network Adaptor Common
+101 [QcWlan.addPath.AddReg] ;-----------------------------------------------------------------------------
+136 [DestinationDirs] QcWlan.CopyFiles = 13
+137 [DestinationDirs] bdwlanFiles      = 13
+138 [DestinationDirs] WlanFWFiles      = 13
+141 [QcWlan.CopyFiles] qcwlan7150.sys,,, 2
+145 [WlanFWFiles] wlanmdsp.mbn
+150 [bdwlanFiles] data.msc
+151 [bdwlanFiles] bdwlan.bin
+156 [bdwlanFiles] ;-----------------------------------------------------------------------------
+157 [bdwlanFiles] ; Driver and Service Section
+158 [bdwlanFiles] ;-----------------------------------------------------------------------------
+
+== vendor/drivers/Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.inf lines=509
+23 [DestinationDirs] Drivers_Dir = 13
+184 [Drivers_Dir] qcsubsys7150.sys
+185 [Drivers_Dir] qcsubsysti7150.sys
+466 [WLAN_Hashmapping] HKR, WlanPathMapping, Remote, %REG_SZ%, \rfs\msm\mpss\readonly\firmware\image\wlanmdsp.mbn
+468 [WLAN_Hashmapping] ;***************************************************************************************************************************
+469 [WLAN_Hashmapping] ;    DONOT DELETE THE EMPTY PLACEHOLDERS BELOW. THEY WILL BE AUTOPOPULATED DURING BUILD TIME
+470 [WLAN_Hashmapping] ;***************************************************************************************************************************
+
+== vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf lines=69
+
+== vendor/drivers/Drivers/SOC/HexagonLoader/qcpil7150.inf lines=148
+23 [DestinationDirs] DefaultDestDir = 13
+57 [Drivers_Dir] qcpil7150.sys
+58 [Drivers_Dir] QcSkExt7150.exe
+60 [Drivers_Dir] ; guid, property-pid, type, [flags], value (value = 2 for a "Critical" driver, value = 1 for a "Core" driver)

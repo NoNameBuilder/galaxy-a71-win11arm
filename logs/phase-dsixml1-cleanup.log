@@ -1,0 +1,6 @@
+scratch tmp/phase-dsixml1 absent=yes
+-rw-r--r-- 1 signalss signalss 10771 Dec 12 18:16 DSIXML1-AUDIT.md
+-rw-r--r-- 1 signalss signalss  3329 Dec 12 18:17 logs/phase-dsixml1-harness.log
+-rw-r--r-- 1 signalss signalss  3329 Dec 12 18:17 logs/phase-dsixml1-harness-postclean.log
+-rw-r--r-- 1 signalss signalss  3473 Dec 12 18:17 logs/phase-dsixml1-seed.log
+-rw-r--r-- 1 signalss signalss  9241 Dec 12 18:16 scripts/test-dsixml1.py

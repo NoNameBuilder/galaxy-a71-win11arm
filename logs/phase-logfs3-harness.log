@@ -1,0 +1,59 @@
+PASS audit token 'VERDICT=LOGFS3-LUN-NAMED'
+PASS audit token 'LOGFS_DEVICE=/dev/block/sdd16 LOGFS_LUN=3 LOGFS_INDEX=16 LOGFS_SIZE=8388608'
+PASS audit token 'LOGFS_PIT_ENTRY=59 LOGFS_PIT_ID=52 LOGFS_PIT_OFFBLK=3817 LOGFS_PIT_CNTBLK=2048'
+PASS audit token 'PIT_SIZE=23324 PIT_SHA256=c6b94c4933ff8da78d04230f5f3bb0858aaf655eaac3c835d4d7ce770b1823c8'
+PASS audit token 'PIT_ENTRIES=74 PIT_LUN_GROUPS=0:36,1:4,2:4,3:30 PIT_CORE_COUNTS=32,2,2,28'
+PASS audit token 'GPT_SDA_ENTRIES=36 GPT_SDA_POPULATED=32 GPT_SDA_LOGFS=NOT-IN-TABLE'
+PASS audit token 'TABLES_SEARCHED=9 GPT_BIN_FILES=8 PIT_FILES=1'
+PASS audit token 'RECOVERY_PARTITION_SIZE=82726912 RECOVERY_GPT_IDX=22'
+PASS audit token 'HAKIOS files=1816 fstab_named=0 ueventd_named=0 rc_named=0 scope=171 logfs_lines=8 byname_logfs_lines=0'
+PASS audit token 'UNIXNU files=14187 fstab_named=0 ueventd_named=0 rc_named=0 scope=1980 logfs_lines=98 byname_logfs_lines=6'
+PASS audit token 'A71SUBTREE scope_files=54 logfs_lines=20'
+PASS audit token 'RECOVERY1_RAMDISK_DECOMPRESSED=35787264 RECOVERY1_CPIO_FILES=650'
+PASS audit token 'RECOVERY1_FSTAB_BYNAME_LINES=13 RECOVERY1_FSTAB_BOOTDEVICE_LINES=11 RECOVERY1_FSTAB_LOGFS_LINES=0'
+PASS audit token 'BOOTLOG_COUNTS=sda32,sdb2,sdc2,sdd28'
+PASS audit token 'LOGFS_PULL_BIN_SIZE=8388608 LOGFS_PULL_SHA256_16=7c2e20aa4de58837 LOGFS48_EQ_LOGFS50=YES'
+PASS PIT size=23324
+PASS PIT sha256
+PASS PIT entries=74 == 74
+PASS PIT header lines
+PASS PIT LOGFS rows=1
+PASS PIT LOGFS row {'entry': 59, 'line': 915, 'Identifier': '52', 'Partition Block Size/Offset': '3817', 'Partition Block Count': '2048', 'File Offset (Obsolete)': '3', 'Partition Name': 'LOGFS', 'Flash Filename': 'logfs_ufs_8mb.bin'}
+PASS LOGFS bytes=2048*4096=8388608
+PASS PIT groups {'0': 36, '1': 4, '2': 4, '3': 30}
+PASS LUN3 core=28 ABL ordinal5 LOGFS ordinal16
+PASS PIT RECOVERY bytes=82726912
+PASS GPT gpt-head.bin 36/32 idx22 recovery no-logfs idx32=userdata
+PASS GPT gpt-after-rename.bin 36/32 idx22 recovery no-logfs idx32=darwin
+PASS GPT backup gpt-sda-tail-before-rename.bin 32 rows no-logfs
+PASS GPT backup gpt-tail.bin 32 rows no-logfs
+PASS canonical gpt-tail header-only slice, entries absent
+PASS bootlog last_kmsg.txt:7599 sda count=32 == 32
+PASS bootlog last_kmsg.txt:7594 sdb count=2 == 2
+PASS bootlog last_kmsg.txt:7593 sdc count=2 == 2
+PASS bootlog last_kmsg.txt:7604 sdd count=28 == 28
+PASS slack51.txt:305 /dev/ufs_logfs
+PASS logfs48.bin size=8388608
+PASS logfs50.bin size=8388608
+PASS logfs48==logfs50 sha256 prefix 7c2e20aa
+hakios (1816, 0, 0, 0, 171, 8, 0)
+PASS hakios scope (1816, 0, 0, 0, 171, 8, 0)
+unixnu (14187, 0, 0, 0, 1980, 98, 6)
+PASS unixnu scope (14187, 0, 0, 0, 1980, 98, 6)
+a71subtree (215, 0, 0, 0, 54, 20, 0)
+PASS a71 subtree scope=54 logfs=20 == 54/20
+PASS recovery(1).img size+magic
+PASS recovery(1).img raw logfs=0 (compressed-payload limit)
+PASS ramdisk gzip@15192064 out=35787264 eof=True
+PASS cpio files=650 == 650
+PASS recovery.fstab byname=13 bootdevice=11 logfs=0
+PASS cpio all-files logfs files=0
+PASS ueventd.rc size=3557
+PASS hardware-baseline.md:116 contains 'SpecialLogPartition = "LOGFS:"'
+PASS hardware-baseline.md:266 contains 'Measured from the device GPT pull'
+PASS hardware-baseline.md:275 contains '82726912'
+PASS hardware-baseline.md:285 contains 'no physical'
+PASS hardware-baseline.md:285 contains 'logfs'
+PASS hardware-baseline.md:302 contains '/dev/block/sdd5'
+PASS no seed leftover
+RESULT PASS

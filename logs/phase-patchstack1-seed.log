@@ -1,0 +1,37 @@
+SOURCE-SHA-BEFORE /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Sec/Sec.c 9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+SOURCE-SHA-BEFORE /home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c 3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99
+SOURCE-SHA-BEFORE /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c dced274a5e31484b647e643fa255439a9a6f6eb5fc210671233614ed80ef2edb
+SEED mode: flipped D4 QTIMER patch copy at /home/signalss/galaxy-a71-win11arm/tmp/phase-patchstack1/seed/silicbug1-d4.seed.patch (must FAIL rc1)
+PRE PATCH a71pkg-memmap-reserved2.patch rc=0 clean
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+D1 PATCH sec-heap-lookup-fix.patch rc=0 clean
+  | patching file Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+D2 PATCH silicbug1-d2-framebuffer-zero.patch rc=0 clean
+  | patching file Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+D3 PATCH silicbug1-d3-dram-unique.patch rc=0 clean
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+D4 PATCH silicbug1-d4.seed.patch rc=0 OFFSET
+  | patching file Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c
+  | patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+  | Hunk #1 succeeded at 127 (offset 26 lines).
+D5 PATCH silicbug1-d5-sec-deadloop.patch rc=0 OFFSET
+  | patching file Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+  | Hunk #1 succeeded at 108 (offset 5 lines).
+  | Hunk #2 succeeded at 123 (offset 5 lines).
+  | Hunk #3 succeeded at 136 (offset 5 lines).
+  | Hunk #4 succeeded at 153 (offset 5 lines).
+  | Hunk #5 succeeded at 161 (offset 5 lines).
+FINAL Silicon/Silicium/SiliciumPkg/Sec/Sec.c braces 17/17 lines 194
+DIFF Silicon/Silicium/SiliciumPkg/Sec/Sec.c hunks=7 +18 -8
+FINAL Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c braces 84/84 lines 149
+DIFF Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c hunks=1 +28 -2
+FINAL Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c braces 18/18 lines 161
+DIFF Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c hunks=1 +3 -0
+SOURCE-SHA-AFTER /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Sec/Sec.c 9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+SOURCE-SHA-AFTER /home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c 3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99
+SOURCE-SHA-AFTER /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c dced274a5e31484b647e643fa255439a9a6f6eb5fc210671233614ed80ef2edb
+FAIL: D4 QTIMER shrunk line missing
+FAIL: D4 QTIMER old length still present
+FAIL: diff Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c: hunks/plus/minus (1, 28, 2) != (2, 29, 3)
+checks: source+patch sha pins before/after, per-patch file/hunk scope, named-order stack reserved2->D1->D5 all rc0 no .rej, per-patch final tokens, braces/lines 17/17/194 84/84/149 18/18/161, diff vs pristine 10 hunks +50/-11, audit tokens
+RESULT FAIL (3 failures)

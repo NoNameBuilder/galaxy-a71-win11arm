@@ -1,0 +1,11 @@
+scratch exists after delete: False
+daa822eb96f2035963734a04c401fb6e7537928941bbb0278b25f6ac79a574df /home/signalss/galaxy-a71-win11arm/patches/sec-heap-lookup-fix.patch
+bf5515f73a4c9b2e9d27ae4771ba370a3241f2cced340b3c8573052a5d639792 /home/signalss/galaxy-a71-win11arm/patches/silicbug1-d2-framebuffer-zero.patch
+8465883d5f22ca386bc55af40efa7d86428fe94241db3b5a264b9696f4c5131f /home/signalss/galaxy-a71-win11arm/patches/silicbug1-d3-dram-unique.patch
+1ee90d79a54f715a461bf2541083c572cfd75ab0c3ed50d23246e78d6a6d0828 /home/signalss/galaxy-a71-win11arm/patches/silicbug1-d4-qtimer-skipdebug.patch
+dc3bfb45656599deeda087529878609db252a92ed7baeca671770e0a7c24b055 /home/signalss/galaxy-a71-win11arm/patches/silicbug1-d5-sec-deadloop.patch
+9a560660440c4405f981ab30332422380862f248073d2899990722028f380b67 /home/signalss/galaxy-a71-win11arm/patches/a71pkg-memmap-reserved2.patch
+9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754 /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99 /home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+dced274a5e31484b647e643fa255439a9a6f6eb5fc210671233614ed80ef2edb /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c
+compare SOURCE-SHA-BEFORE in logs/phase-patchstack1-harness.log: identical pins asserted there (after==before in harness)

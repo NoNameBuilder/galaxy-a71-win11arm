@@ -1,0 +1,19 @@
+PASS qcdxkm7150.sys size=2875504 sha256=02b3e5ab121a
+PASS staged qcvss7150.mbn size=1159200 sha256=da69392bbbb1
+PASS pw window 0x2b5f90..0x2b6190 runs exact x10 (got 10: match)
+PASS cw window 0x2b5f90..0x2b6310 runs exact x15 (got 15: match)
+PASS tail window 0x2b6110..0x2b6310 runs exact x9 (got 9: match)
+PASS CW distinct runs 15 <=40 (got 15)
+PASS PW = first 10 CW runs; tail = last 9 CW runs (overlap consistent)
+PASS no header/label: pre-table runs only VIDEO_AXI_PORT_BW+VIDEO_LLC_AXI_PORT_BW, last run qcvss8280.mbn@0x2b6210 (no post-table run in CW/tail)
+PASS 7150/0x7150/SM7150 x0 PW/CW/tail raw+run; whole-file 7150 raw x0 both encodings
+PASS CW runs PIL/VedPil/Gmu/load/authenticate/secure (ci) x0 each; in-window loader function-name strings x0 <=15
+PASS whole-file VedPil ASCII x14, Gmu x20, PIL exact x9 (GPU2SYS1) — loader tokens live elsewhere, not in qcvss windows
+PASS SecureUcodeLoad/Authenticate whole-file ASCII x1 each (suc bracket, GPU4SUC1), x0 in CW
+PASS chipfamily/chipid/chip_id/platform/socid/SM7150 x0 in CW runs
+PASS %s/%d format tokens x0 in CW runs (no dynamic filename construction in window)
+PASS fallback sampleap/suc/SCM x0 in CW runs
+PASS CW suffixes present x13 ['8974', '8626', '8916', '8994', '8909', '8996', '8952', '8953', '8998', '850', '8180', '7180', '8280'] (7150 absent)
+PASS qcvss table stride 0x20 x12, span 0x2b6090-0x2b6210
+PASS GPU5QCVSS1-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

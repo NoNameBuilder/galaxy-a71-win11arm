@@ -1,0 +1,24 @@
+PASS  orig img sha pinned  82aad9fb61a6
+PASS  orig FD sha+size pinned
+PASS  orig inner len+sha pinned  665ba6c76afb
+PASS  orig inner count=92  92
+PASS  fd2 img sha pinned  c4ff708b7f6a
+PASS  fd2 FD sha+size pinned
+PASS  fd2 inner len+sha pinned  3e985b629a2a
+PASS  fd2 inner count=94  94
+PASS  only-FD2 GUID set = {AcpiTables,AcpiTableDxe,AcpiPlatform} (3)  ['7E374E25-8E01-4FEE-87F2-390C23C606CD', '9622E42C-8E38-4A08-9E8F-54F784652F6B', 'CB933912-DF8F-4305-B1F9-7B44FA11395C']
+PASS  only-orig GUID set = {HakiShim} (1)  ['64478724-56DA-44F8-A2D8-0ADCE48D4F4D']
+PASS  net +2 = gross +3/-1, common=91
+PASS  fd2-only AcpiTableDxe name/type/size/FFSsha/PE/DEPEX pinned  type=0x7 size=96338 ffs=28c5c04f4d5d pe=96256 dep=18 depGuids=['13A3F0F6-264A-3EF0-F2E0-DEC512342F34']
+PASS  fd2-only AcpiPlatform name/type/size/FFSsha/PE/DEPEX pinned  type=0x7 size=71778 ffs=44b04cb5e6b5 pe=71680 dep=36 depGuids=['FFE06BDD-6107-46A6-7BB2-5A9C7EC5275C', '13A3F0F6-264A-3EF0-F2E0-DEC512342F34']
+PASS  fd2-only AcpiTables name/type/size/FFSsha/PE/DEPEX pinned  type=0x2 size=15310 ffs=1e8067edecd4 pe=0 dep=0 depGuids=[]
+PASS  orig-only HakiShim name/type/size/FFSsha/PE/DEPEX pinned  type=0x9 size=55348 ffs=77b28ec8b9fc pe=55296 dep=0 depGuids=[]
+PASS  R01 signature DXE Heap count AcpiTableDxe/AcpiPlatform=1 AcpiTables=0  {'AcpiTableDxe': 1, 'AcpiPlatform': 1, 'AcpiTables': 0}
+PASS  HakiShim orig DXE Heap=0
+PASS  orig APRIORI 71 pinned, added/orig-only GUIDs absent (MODULE-ONLY/not-scheduled)
+PASS  fd2 APRIORI 71 pinned, added/orig-only GUIDs absent (MODULE-ONLY/not-scheduled)
+PASS  APRIORI orig==FD2 identical list
+PASS  orig XHCI pair absent (distinct from +2 net)  guids=[] names=[]
+PASS  fd2 XHCI pair absent (distinct from +2 net)  guids=[] names=[]
+PASS  audit tokens present
+RESULT PASS

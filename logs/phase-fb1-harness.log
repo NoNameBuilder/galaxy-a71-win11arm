@@ -1,0 +1,67 @@
+PASS  orig img sha+size pinned  82aad9fb61a6
+PASS  orig gzip EOF + unused DTB 388050  ks=1483259
+PASS  orig embedded FD sha pinned size 3145728  b908c6658121
+PASS  orig count 71 arr 0xb070  count=71 arr=0xb070
+PASS  orig table raw sha pinned
+PASS  orig pads zero
+PASS  orig Display Reserved x1 exact tuple idx12 off0xb3d0  idx=12 off=0xb3d0
+PASS  orig neighbours prev=Sched Heap next=FV Region exact  prev=('Sched Heap', 2613051392, 4194304) next=('FV Region', 2675965952, 2097152)
+PASS  orig img read-only hash stable
+INFO orig Display Reserved namebytes=b'Display Reserved\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00' raw_tail=0100000005000000073c7000000000000500000000000000
+PASS  fd2 img sha+size pinned  c4ff708b7f6a
+PASS  fd2 gzip EOF + unused DTB 388050  ks=1513087
+PASS  fd2 embedded FD sha pinned size 3145728  0c30ac8a31ef
+PASS  fd2 count 71 arr 0xc070  count=71 arr=0xc070
+PASS  fd2 table raw sha pinned
+PASS  fd2 pads zero
+PASS  fd2 Display Reserved x1 exact tuple idx12 off0xc3d0  idx=12 off=0xc3d0
+PASS  fd2 neighbours prev=Sched Heap next=FV Region exact  prev=('Sched Heap', 2613051392, 4194304) next=('FV Region', 2675965952, 2097152)
+PASS  fd2 img read-only hash stable
+INFO fd2 Display Reserved namebytes=b'Display Reserved\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00' raw_tail=0100000005000000073c7000000000000500000000000000
+PASS  fd16 img sha+size pinned  daf48e92b02f
+PASS  fd16 gzip EOF + unused DTB 388050  ks=1559078
+PASS  fd16 embedded FD sha pinned size 3145728  1b12a6d27987
+PASS  fd16 count 89 arr 0xc070  count=89 arr=0xc070
+PASS  fd16 table raw sha pinned
+PASS  fd16 pads zero
+PASS  fd16 Display Reserved x1 exact tuple idx30 off0xc8e0  idx=30 off=0xc8e0
+PASS  fd16 neighbours prev=Sched Heap next=FV Region exact  prev=('Sched Heap', 2613051392, 4194304) next=('FV Region', 2675965952, 2097152)
+PASS  fd16 img read-only hash stable
+INFO fd16 Display Reserved namebytes=b'Display Reserved\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00' raw_tail=0100000005000000073c7000000000000500000000000000
+PASS  fd17 img sha+size pinned  f155fde385ac
+PASS  fd17 gzip EOF + unused DTB 388050  ks=1559184
+PASS  fd17 embedded FD sha pinned size 3145728  1521ec9d51ec
+PASS  fd17 count 89 arr 0xc070  count=89 arr=0xc070
+PASS  fd17 table raw sha pinned
+PASS  fd17 pads zero
+PASS  fd17 Display Reserved x1 exact tuple idx30 off0xc8e0  idx=30 off=0xc8e0
+PASS  fd17 neighbours prev=Sched Heap next=FV Region exact  prev=('Sched Heap', 2613051392, 4194304) next=('FV Region', 2675965952, 2097152)
+PASS  fd17 img read-only hash stable
+INFO fd17 Display Reserved namebytes=b'Display Reserved\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00' raw_tail=0100000005000000073c7000000000000500000000000000
+PASS  cross-FD Display Reserved tuple identical all 4
+PASS  raw 72B Display Reserved record identical all 4
+PASS  Display Reserved NOT in FD16-only x21 (present orig+FD16 common)
+PASS  source MemoryMapLib.c:50 exact descriptor line  {"Display Reserved", 0x9C000000, 0x01800000, AddMem, MEM_RES, SYS_MEM_CAP, Reser
+PASS  source neighbours :49 Sched Heap :51 FV Region
+PASS  audit token FB-DESCRIPTOR-CONSISTENT
+PASS  audit token Display Reserved
+PASS  audit token 0x9C000000
+PASS  audit token 0x01800000
+PASS  audit token 0xB070
+PASS  audit token 0xB3D0
+PASS  audit token 0xC3D0
+PASS  audit token 0xC8E0
+PASS  audit token idx 12
+PASS  audit token idx 30
+PASS  audit token Sched Heap
+PASS  audit token FV Region
+PASS  audit token WRITE_THROUGH_XN
+PASS  audit token count 71
+PASS  audit token count 89
+PASS  audit token 82aad9fb61a666f9bed2690724eaacd032bdd5ae4c9c
+PASS  audit token c4ff708b7f6a5de6fd764cf42b9462c72225ae7c489f
+PASS  audit token daf48e92b02f971b05ef127f0d384d13c80e126b0bbb
+PASS  audit token f155fde385ac2758ebed2dca18b40861b4107ceaea8d
+PASS  audit token 7430425217f8eda604c704ff29e00adefea470ccc55f
+PASS  audit token 71271130f2f56ee962eda908b85a7e7ec4c9ffcf9ea7
+RESULT PASS

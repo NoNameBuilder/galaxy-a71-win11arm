@@ -1,0 +1,2 @@
+live OK: strings=1294 (1250A+44U); SHMBridge CI Ax43/Ux0 first3@0x11830/0x11958/0x11a88; shm/SHM CI Ax45; call_pilx5 pil_initx10 image_apix3 pil_imagex0 pil_init_imagex4@0x12540 peripheralx0 subsystemx7; windows 5+4+3+4=16; .mbn/.img/.elf x0; mpss/wcnss/adsp/modem x0
+PASS

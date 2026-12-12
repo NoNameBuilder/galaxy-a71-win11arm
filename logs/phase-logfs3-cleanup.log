@@ -1,0 +1,5 @@
+tmp/phase-logfs3 removed (rm -rf) after census logs copied to logs/phase-logfs3-census*.log
+verify: test ! -e tmp/phase-logfs3 -> absent (checked pre- and post-cleanup harness run)
+seed: scripts/test-logfs3.py --seed rc=1 (SEED-RESULT FAIL rc1 as required), seed copy self-removed
+post-cleanup harness: rc=0 RESULT PASS (logs/phase-logfs3-postclean.log), scratch still absent after run
+deliverables: LOGFS3-AUDIT.md, scripts/test-logfs3.py, logs/phase-logfs3-census.log, logs/phase-logfs3-census2.log, logs/phase-logfs3-census3.log, logs/phase-logfs3-harness.log, logs/phase-logfs3-seed.log, logs/phase-logfs3-postclean.log, logs/phase-logfs3-cleanup.log

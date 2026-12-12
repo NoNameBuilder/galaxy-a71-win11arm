@@ -1,0 +1,25 @@
+PASS  Sec.c #ifndef MDEPKG_NDEBUG x2 @21,102  [21, 102]
+PASS  Sec.c PrintFirmwareVersion (VOID) x1 @40 + call x1 @110
+PASS  Sec.c DEBUG ((EFI_D_WARN, "\n")); x2 @46,49
+PASS  Sec.c SecMain ( x2 @93,183 + PlatformInitialize x1 < PrintFw call
+PASS  DebugLib.h EFI_D_WARN x1 @68 + DEBUG(Expression) x2 @436,443
+PASS  FB MicroSecondDelay (FB_DELAY_US); x1 @108 + AdvanceNewLine def < call
+PASS  FB_H FB_DELAY_US define x1 @10
+PASS  ALT ASSERT TimerFreq x1 + GetPlatformTimerFreq x3
+PASS  patch cntfrq x2 cnthctl x2 19200000 x1 msrs x1
+PASS  patch set-if-zero cbnz + CurrentEL + PlatformAssemblyInitialize
+PASS  patch order cnthctl msr < cntfrq msr (EL2 enable before write)
+PASS  live Moorea PlatformHelper.S stub
+PASS  Sec.inf PlatformSecLib x1 + TimerLib x1 + SEC GUID x1
+PASS  PlatformSecLib.inf AArch64/PlatformHelper.S x1
+PASS  MEP _ModuleEntryPoint @15
+PASS  MEP bl PlatformAssemblyInitialize @23 < blr x1 @70 (SecEntry)
+PASS  MEP PlatformAssemblyInitialize bl < MainEntryPoint refs
+PASS  TIMERASSERT1-AUDIT.md tokens
+PASS  CNTFRQ1-AUDIT.md tokens
+PASS  SECTE1-AUDIT.md tokens
+PASS  SECPRINT1-AUDIT.md tokens
+SEED  flipped PrintFirmwareVersion token in /home/signalss/galaxy-a71-win11arm/tmp/phase-secprint1/seed-Sec.c
+FAIL  seed Sec.c PrintFirmwareVersion (VOID) x1 pinned (seed copy)  seed_count=0
+PASS  production Sec.c untouched by seed
+RESULT FAIL (1): ['seed Sec.c PrintFirmwareVersion (VOID) x1 pinned (seed copy)']

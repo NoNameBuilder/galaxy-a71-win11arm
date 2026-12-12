@@ -1,0 +1,5 @@
+scratch_before=False
+scratch_exists_after=False
+sha256 /home/signalss/galaxy-a71-win11arm/patches/el3-cnt-enable.patch 408a7a2bb00c932bbe7d78d9b2b6eb863d6317cd1fe1836122dea804e07200a2
+sha256 /home/signalss/a71/uefi/Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S a550e2262b9426ae46e2e1da5225ec57d1a1740c0ed79845c06c5f4ed6137db8
+sha256 /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Sec/AArch64/ModuleEntryPoint.S 1cb5a13059605947d4b8998279d054a68d788824407f2a19f6a8178509139e39

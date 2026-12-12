@@ -1,0 +1,2 @@
+live OK: sys MATCH 180496 5d760a69...; ASCII SHM0 shm0 shared0 pil_init0 call_pil0 peripheral0 mpss0 .mbn0; mapCI3(Mm) imageCI16 adsp1 modem1 wcnss1 upper-only; for-image x5 windows A/B 3+3 runs; bridge exists/create/adding/node ABSENT, add/map only Mm imports, share x1 non-SHM
+FAIL: audit token missing: 'for image %s'

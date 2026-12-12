@@ -1,0 +1,6 @@
+scratch_before True ['seed', 'seed/silicbug1-d3.seed.patch']
+scratch_after_exists False
+patches/a71pkg-memmap-reserved2.patch 9a560660440c4405f981ab30332422380862f248073d2899990722028f380b67
+patches/silicbug1-d3-dram-unique.patch 8465883d5f22ca386bc55af40efa7d86428fe94241db3b5a264b9696f4c5131f
+pristine_MM 3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99
+cleanup_done scratch_absent= True

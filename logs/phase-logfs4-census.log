@@ -1,0 +1,104 @@
+HAKIOS files=1816 scope=171 logfs_lines=8 sdd16_lines=0 logfs_fstype_lines=0 mkfs_logfs_lines=0 vfat_lines=0 fat12_lines=0 ext4_lines=1 ext2_lines=0 f2fs_lines=1 mkfs_lines=0
+UNIXNU files=14187 scope=1980 logfs_lines=98 sdd16_lines=0 logfs_fstype_lines=31 mkfs_logfs_lines=3 vfat_lines=17 fat12_lines=31 ext4_lines=127 ext2_lines=4 f2fs_lines=132 mkfs_lines=6
+HIT ('/home/signalss/a71/UniXNU/docs/devices/odin-3364789753.md', 211, '- `device`: [unit 11b5d7c3 keeps a host-readable firmware log: logfs \\(sda13\\) is a FAT volume with one 64 KiB vendor UEFI console file per boot \\(UefiLog0..4.txt, rotated\\), and it survives into what')
+HIT ('/home/signalss/a71/UniXNU/docs/devices/odin-3364789753.md', 212, "Command: <code>adb -s 11b5d7c3 shell 'mkdir -p /dev/logfs; mount -t vfat /dev/block/sda13 /dev/logfs'; adb -s 11b5d7c3 pull /dev/logfs/UefiLog1.txt; fastboot -s 11b5d7c3 boot /tmp/odin-fd-only.img; fa")
+HIT ('/home/signalss/a71/UniXNU/docs/devices/houji-hannana-26.md', 569, '- 2026-11-17 纲领四②补扫 lonzzi/hannana-houji\\(未动手机,仅评估\\):其 logfs 日志管线实机验证\\(r22/r26/r138,约 41 秒自动返回\\)。实现:内核侧 HoujiUfsRead.cpp 的 saveNativeLog/writeLogBlock\\(SCSI WRITE 10 写 16 个固定 LBA\\)/flushLog\\(SYNC CACH')
+HIT ('/home/signalss/a71/UniXNU/docs/devices/houji-hannana-26.md', 570, '- 2026-11-17 logfs 写侧落地\\(仅构建,未上机\\):package/HoujiLogFsCore.h 为内核与 host 共用的自包含核心\\(FAT12 校验/HJXNU001 记录头/header-last 提交事务/BCB 页,移植自 lonzzi BSD-2-Clause-Patent 头,块地址改为分区相对\\);BootLog.c houji\\_logfs 节按 houj')
+HIT ('/home/signalss/a71/UniXNU/docs/devices/houji-hannana-26.md', 571, '- 2026-11-18 纲领四四源扫描\\(logfs 一次性准备/读回子系统,4 子代理并行只读,33 仓\\):头条=logfs 出厂即 FAT12,lonlzi 从未重建——原厂 sda13/8MiB vfat\\(Android 挂载,六个 64KiB 原厂 UefiLog;lonzzi archive/docs/log-capture.md:72-118\\),几何 4096B 扇区/4KiB')
+HIT ('/home/signalss/a71/UniXNU/docs/devices/houji-hannana-26.md', 589, '- 2026-11-18 四源扫描修正路线语义:logfs 出厂即 FAT12→准备=既有 FAT 内预分配 XNULOG.BIN\\(非建卷;整卷重建仅在 r26 判 FAT12 无效时考虑\\);写入载体按机制成熟度 a\\)fastboot flash logfs\\(host logfs-fat.py 造镜像,lonlzi flash 成例,需红线批准+用户接受毁原厂文件\\) b\\)root ad')
+HIT ('/home/signalss/a71/UniXNU/docs/devices/houji-hannana-26.md', 590, '- 2026-11-18 r26 实机判读定案:出厂 FAT12 有效、11 个原厂文件占簇 2..178,预留窗 69..84 被 UefiLog4@66..81+UefiLo\\~3@82..97 占用→内核恒惰性。写入载体二选一交用户:W=整卷重建\\(fastboot flash logfs 合成镜像,需红线批准+用户接受原厂 11 文件丢失,零代码改动,当轮可完成\\)或 K=共存换链\\(常量')
+HIT ('/home/signalss/a71/UniXNU/docs/devices/houji-hannana-26.md', 591, '- 2026-11-18 10:14 用户选 W 并两次确认\\(载体+完整命令\\)后执行:scripts/logfs-synth.py 合成 8MiB 全分区镜像\\(sha256 aa029801e30ed2795b11b52420b85f6180b2476ded984e8b773824787168075f,自测链全绿:fat selftest PASS/scan=valid/decode=pri')
+HIT ('/home/signalss/a71/UniXNU/docs/devices/houji-hannana-26.md', 593, '- 2026-11-18 13:05 读回启动实机\\(12:05:06 r26 同镜像,60fps 密集差分带 OCR r29d1/r29d2\\)——\\*\\*日志通道端到端实证成立\\*\\*:①shlog-logfs: FAT12 allocation: valid\\(合成卷通过全部校验\\);②目录列表=OEM 栈已在簇 2..68 重建 UefiLog 系文件\\(start 2/18?/34/50')
+HIT ('/home/signalss/a71/UniXNU/docs/devices/houji-hannana-26.md', 611, '- `host`: [HoujiLogFsCore.h 自测全过\\(CRC32=zlib 校验值/FAT12 往返+篡改 5 例/记录头往返+篡改/提交事务含失败路径/BCB 字节\\);builder 自测 build→validate→模拟提交→decode 往返 PASS;capture 脚本 py\\_compile 过](https://github.com/hannana-26/UniXN')
+HIT ('/home/signalss/a71/UniXNU/docs/devices/houji-hannana-26.md', 612, 'Command: <code>gcc -Wall -O2 -o t scripts/check-logfs-core.c -I package &amp;&amp; ./t;python3 scripts/logfs-fat.py selftest</code>. Revision: `3e34f56cd4975353a58115c8a119962c5b7e706e`.')
+HIT ('/home/signalss/a71/UniXNU/docs/devices/houji-hannana-26.md', 615, '- `device`: [r26 实机\\(09:33:11,0.913s\\):读取器 v4.5 首份 logfs 几何证据——dev 0 GPT 正常\\(part 22..32: blackbox/oops/rawdump/opconfig/abuconfig/rescue/va-bootsys\\_a\\_b/va-persist/super/userdata 965361MiB\\),logfs 分')
+HIT ('/home/signalss/a71/UniXNU/docs/.vitepress/device-records/houji-hannana-26.toml', 205, 'paths = ["package/BootLog.c", "package/HoujiLogFsCore.h", "package/BootDiagExport.c", "package/BootProcessProbe.c", "package/BootProcessWorker.c", "package/BootReset.c", "drivers/ShengUfs/RootCommands')
+HIT ('/home/signalss/a71/UniXNU/docs/.vitepress/device-records/houji-hannana-26.toml', 209, 'findings = ["v3 读取器判据缺陷(可打印率采样 4096B 与整个 Run*85 比较,Run>4818B 必拒)导致零命中,离线复现于 work/test_shlog4.py;msg buffer 盘上线性(写入端 copy_msgbuf 旋转紧缩),\'环形尾部最新\'假设不成立", "四源扫描交叉验证:头有 148B(houji/shennong)/156B(fuxi crash_')
+HIT ('/home/signalss/a71/UniXNU/docs/.vitepress/device-records/houji-hannana-26.toml', 212, 'next_action = ["先申请只读红线放宽,用 fastboot reboot fastboot + fastboot fetch 读回 userdata 尾部日志窗��(取 r20 第2次卡死的日志);再批量试 r22a/b/c(对照、sheng 检查点补丁整包、去 UEFI 读取器),见 docs/handoff-2026-11-17.md §5", "UEFI 日志读取器线冻结(r1')
+HIT ('/home/signalss/a71/UniXNU/docs/.vitepress/device-records/houji-hannana-26.toml', 215, '{ kind = "host", reference = "scripts/check-logfs-core.c", result = "HoujiLogFsCore.h 自测全过(CRC32=zlib 校验值/FAT12 往返+篡改 5 例/记录头往返+篡改/提交事务含失败路径/BCB 字节);builder 自测 build→validate→模拟提交→decode 往返 PASS;captu')
+HIT ('/home/signalss/a71/UniXNU/docs/.vitepress/device-records/houji-hannana-26.toml', 217, '{ kind = "device", reference = "https://github.com/hannana-26/UniXNU-houji-ios27/blob/storage/docs/handoff-2026-11-19.md (r26 几何证据, 2026-11-18)", result = "r26 实机(09:33:11,0.913s):读取器 v4.5 首份 logfs 几何')
+HIT ('/home/signalss/a71/UniXNU/docs/.vitepress/device-records/enuma.toml', 31, 'findings = ["2026-11-09: board.toml [kernel] config_fragments/patch_series changed for the stage-4 kernel build (kernel layer only; no [firmware] key or firmware path changed, FD/DSC/preflight untouch')
+HIT ('/home/signalss/a71/UniXNU/docs/.vitepress/device-records/odin-3364789753.toml', 65, '{ kind = "device", reference = "FACTS.md", command = "adb -s 11b5d7c3 shell \'mkdir -p /dev/logfs; mount -t vfat /dev/block/sda13 /dev/logfs\'; adb -s 11b5d7c3 pull /dev/logfs/UefiLog1.txt; fastboot -s ')
+HIT ('/home/signalss/a71/UniXNU/docs/zh/devices/odin-3364789753.md', 211, '- `device`: [unit 11b5d7c3 keeps a host-readable firmware log: logfs \\(sda13\\) is a FAT volume with one 64 KiB vendor UEFI console file per boot \\(UefiLog0..4.txt, rotated\\), and it survives into what')
+HIT ('/home/signalss/a71/UniXNU/docs/zh/devices/odin-3364789753.md', 212, "Command: <code>adb -s 11b5d7c3 shell 'mkdir -p /dev/logfs; mount -t vfat /dev/block/sda13 /dev/logfs'; adb -s 11b5d7c3 pull /dev/logfs/UefiLog1.txt; fastboot -s 11b5d7c3 boot /tmp/odin-fd-only.img; fa")
+HIT ('/home/signalss/a71/UniXNU/docs/zh/devices/houji-hannana-26.md', 569, '- 2026-11-17 纲领四②补扫 lonzzi/hannana-houji\\(未动手机,仅评估\\):其 logfs 日志管线实机验证\\(r22/r26/r138,约 41 秒自动返回\\)。实现:内核侧 HoujiUfsRead.cpp 的 saveNativeLog/writeLogBlock\\(SCSI WRITE 10 写 16 个固定 LBA\\)/flushLog\\(SYNC CACH')
+HIT ('/home/signalss/a71/UniXNU/docs/zh/devices/houji-hannana-26.md', 570, '- 2026-11-17 logfs 写侧落地\\(仅构建,未上机\\):package/HoujiLogFsCore.h 为内核与 host 共用的自包含核心\\(FAT12 校验/HJXNU001 记录头/header-last 提交事务/BCB 页,移植自 lonzzi BSD-2-Clause-Patent 头,块地址改为分区相对\\);BootLog.c houji\\_logfs 节按 houj')
+HIT ('/home/signalss/a71/UniXNU/docs/zh/devices/houji-hannana-26.md', 571, '- 2026-11-18 纲领四四源扫描\\(logfs 一次性准备/读回子系统,4 子代理并行只读,33 仓\\):头条=logfs 出厂即 FAT12,lonlzi 从未重建——原厂 sda13/8MiB vfat\\(Android 挂载,六个 64KiB 原厂 UefiLog;lonzzi archive/docs/log-capture.md:72-118\\),几何 4096B 扇区/4KiB')
+HIT ('/home/signalss/a71/UniXNU/docs/zh/devices/houji-hannana-26.md', 589, '- 2026-11-18 四源扫描修正路线语义:logfs 出厂即 FAT12→准备=既有 FAT 内预分配 XNULOG.BIN\\(非建卷;整卷重建仅在 r26 判 FAT12 无效时考虑\\);写入载体按机制成熟度 a\\)fastboot flash logfs\\(host logfs-fat.py 造镜像,lonlzi flash 成例,需红线批准+用户接受毁原厂文件\\) b\\)root ad')
+HIT ('/home/signalss/a71/UniXNU/docs/zh/devices/houji-hannana-26.md', 590, '- 2026-11-18 r26 实机判读定案:出厂 FAT12 有效、11 个原厂文件占簇 2..178,预留窗 69..84 被 UefiLog4@66..81+UefiLo\\~3@82..97 占用→内核恒惰性。写入载体二选一交用户:W=整卷重建\\(fastboot flash logfs 合成镜像,需红线批准+用户接受原厂 11 文件丢失,零代码改动,当轮可完成\\)或 K=共存换链\\(常量')
+HIT ('/home/signalss/a71/UniXNU/docs/zh/devices/houji-hannana-26.md', 591, '- 2026-11-18 10:14 用户选 W 并两次确认\\(载体+完整命令\\)后执行:scripts/logfs-synth.py 合成 8MiB 全分区镜像\\(sha256 aa029801e30ed2795b11b52420b85f6180b2476ded984e8b773824787168075f,自测链全绿:fat selftest PASS/scan=valid/decode=pri')
+HIT ('/home/signalss/a71/UniXNU/docs/zh/devices/houji-hannana-26.md', 593, '- 2026-11-18 13:05 读回启动实机\\(12:05:06 r26 同镜像,60fps 密集差分带 OCR r29d1/r29d2\\)——\\*\\*日志通道端到端实证成立\\*\\*:①shlog-logfs: FAT12 allocation: valid\\(合成卷通过全部校验\\);②目录列表=OEM 栈已在簇 2..68 重建 UefiLog 系文件\\(start 2/18?/34/50')
+HIT ('/home/signalss/a71/UniXNU/docs/zh/devices/houji-hannana-26.md', 611, '- `host`: [HoujiLogFsCore.h 自测全过\\(CRC32=zlib 校验值/FAT12 往返+篡改 5 例/记录头往返+篡改/提交事务含失败路径/BCB 字节\\);builder 自测 build→validate→模拟提交→decode 往返 PASS;capture 脚本 py\\_compile 过](https://github.com/hannana-26/UniXN')
+HIT ('/home/signalss/a71/UniXNU/docs/zh/devices/houji-hannana-26.md', 612, 'Command: <code>gcc -Wall -O2 -o t scripts/check-logfs-core.c -I package &amp;&amp; ./t;python3 scripts/logfs-fat.py selftest</code>. Revision: `3e34f56cd4975353a58115c8a119962c5b7e706e`.')
+HIT ('/home/signalss/a71/UniXNU/docs/zh/devices/houji-hannana-26.md', 615, '- `device`: [r26 实机\\(09:33:11,0.913s\\):读取器 v4.5 首份 logfs 几何证据——dev 0 GPT 正常\\(part 22..32: blackbox/oops/rawdump/opconfig/abuconfig/rescue/va-bootsys\\_a\\_b/va-persist/super/userdata 965361MiB\\),logfs 分')
+A71SUB files=215 scope=54 logfs_lines=20 sdd16_lines=0 logfs_fstype_lines=0 mkfs_logfs_lines=0 vfat_lines=0 fat12_lines=0 ext4_lines=1 ext2_lines=0 f2fs_lines=1 mkfs_lines=0
+HOUJI file lines=622 fat12_lines=9 logfs_lines=22
+HOUJI:569 - 2026-11-17 纲领四②补扫 lonzzi/hannana-houji\(未动手机,仅评估\):其 logfs 日志管线实机验证\(r22/r26/r138,约 41 秒自动返回\)。实现:内核侧 HoujiUfsRead.cpp 的 saveNativeLog/writeLogBlock\(SCSI WRITE 10 写 16 个固定 LBA\)/flushLog\(SYNC CACHE\)/setRecoveryBoot\(misc LBA1024 BCB RM
+HOUJI:570 - 2026-11-17 logfs 写侧落地\(仅构建,未上机\):package/HoujiLogFsCore.h 为内核与 host 共用的自包含核心\(FAT12 校验/HJXNU001 记录头/header-last 提交事务/BCB 页,移植自 lonzzi BSD-2-Clause-Patent 头,块地址改为分区相对\);BootLog.c houji\_logfs 节按 houji-logfs 参数每 N 轮把 msgbuf 尾+横幅提交进 logfs 的 
+HOUJI:571 - 2026-11-18 纲领四四源扫描\(logfs 一次性准备/读回子系统,4 子代理并行只读,33 仓\):头条=logfs 出厂即 FAT12,lonlzi 从未重建——原厂 sda13/8MiB vfat\(Android 挂载,六个 64KiB 原厂 UefiLog;lonzzi archive/docs/log-capture.md:72-118\),几何 4096B 扇区/4KiB 簇/双 FAT/根目录 512 项/totsec 1280\(卷 5MiB\)
+HOUJI:589 - 2026-11-18 四源扫描修正路线语义:logfs 出厂即 FAT12→准备=既有 FAT 内预分配 XNULOG.BIN\(非建卷;整卷重建仅在 r26 判 FAT12 无效时考虑\);写入载体按机制成熟度 a\)fastboot flash logfs\(host logfs-fat.py 造镜像,lonlzi flash 成例,需红线批准+用户接受毁原厂文件\) b\)root adb recovery FAT 分配\(lonlzi 全套脚本,需先解决载体\) 
+HOUJI:590 - 2026-11-18 r26 实机判读定案:出厂 FAT12 有效、11 个原厂文件占簇 2..178,预留窗 69..84 被 UefiLog4@66..81+UefiLo\~3@82..97 占用→内核恒惰性。写入载体二选一交用户:W=整卷重建\(fastboot flash logfs 合成镜像,需红线批准+用户接受原厂 11 文件丢失,零代码改动,当轮可完成\)或 K=共存换链\(常量 69→首个空闲簇 \~179,借 lonlzi LogFsTest 式 UEF
+HOUJI:591 - 2026-11-18 10:14 用户选 W 并两次确认\(载体+完整命令\)后执行:scripts/logfs-synth.py 合成 8MiB 全分区镜像\(sha256 aa029801e30ed2795b11b52420b85f6180b2476ded984e8b773824787168075f,自测链全绿:fat selftest PASS/scan=valid/decode=pristine d7978eeb\);getvar partition-size:l
+HOUJI:593 - 2026-11-18 13:05 读回启动实机\(12:05:06 r26 同镜像,60fps 密集差分带 OCR r29d1/r29d2\)——\*\*日志通道端到端实证成立\*\*:①shlog-logfs: FAT12 allocation: valid\(合成卷通过全部校验\);②目录列表=OEM 栈已在簇 2..68 重建 UefiLog 系文件\(start 2/18?/34/50/66 各 65536B\)+XNULOG.BIN@start 69 size 
+HOUJI:595 - 2026-11-18 20:05 r51/r52 双轮实机完成\(用户各确认一次\):\*\*r51 采集轮\(18:40:51 boot\)内核跑了 \~60 秒后卡死\*\*——用户实观'绿蓝条一直不变'\(18:43 起卡 \~35 分钟\);\*\*r52 读回轮\(19:23:16 boot\)读取器实证:\`record OK: run 1eb85f0d5c00…\(32hex\), 47866 bytes, payload CRC 5FD424A6\`,FA
+HOUJI:611 - `host`: [HoujiLogFsCore.h 自测全过\(CRC32=zlib 校验值/FAT12 往返+篡改 5 例/记录头往返+篡改/提交事务含失败路径/BCB 字节\);builder 自测 build→validate→模拟提交→decode 往返 PASS;capture 脚本 py\_compile 过](https://github.com/hannana-26/UniXNU-houji-ios27/blob/58363cf3e04a8e25d21d0
+HOUJI:612 Command: <code>gcc -Wall -O2 -o t scripts/check-logfs-core.c -I package &amp;&amp; ./t;python3 scripts/logfs-fat.py selftest</code>. Revision: `3e34f56cd4975353a58115c8a119962c5b7e706e`.
+HOUJI:615 - `device`: [r26 实机\(09:33:11,0.913s\):读取器 v4.5 首份 logfs 几何证据——dev 0 GPT 正常\(part 22..32: blackbox/oops/rawdump/opconfig/abuconfig/rescue/va-bootsys\_a\_b/va-persist/super/userdata 965361MiB\),logfs 分区 first LBA 4096\(base 16777216=16MiB 偏移
+PIT lines=1142 logfs_lines=2 sdd16_lines=0 fstype_lines=1
+PIT:925 Partition Name: LOGFS
+PIT:926 Flash Filename: logfs_ufs_8mb.bin
+BASELINE:116 `SpecialLogPartition = "LOGFS:"`, is in the stock text but cannot be
+BASELINE:120 this phone, is unverified.
+BASELINE:122 Two entries deliberately differ from stock: `EnableLogFsSyncInRetail` is `1`
+BASELINE:123 (stock `0`), intended so the bootloader's log also lands on `logfs`; with
+BASELINE:124 no `logfs` in the `sda` GPT that destination is **pending** verification
+BASELINE:125 on another LUN; and `EnableUfsIOC`
+BASELINE:266 Measured from the device GPT pull (4096-byte LBAs). 36 entries, 32
+BASELINE:275 | 22 | `recovery` | 119819..140015 | 82726912 B |
+BASELINE:280 Partition 32 (`/dev/block/sda32`) type and unique GUID are both
+BASELINE:285 There is no physical `vendor`, `system`, `logfs`, `logdump`, or `abl`
+BASELINE:286 entry in this GPT: `vendor`/`system` are logical, inside `super`, and
+BASELINE:302 There is an `abl` partition (`/dev/block/sdd5`, GPT GUID
+BASELINE fat_lines=5 ext4_lines=0 mkfs_lines=0 sdd16_lines=0 vfat_lines=0
+RECOVERY1 cpio_files=650 fstab_lines=38 logfs_lines=0 sdd16_lines=0 vfat_lines=4 fat_lines=4 ext4_lines=11 f2fs_lines=2 mkfs_lines=0
+FSTAB:1 #
+FSTAB:2 # Copyright (C) 2024 The LineageOS Project
+FSTAB:3 #
+FSTAB:4 # SPDX-License-Identifier: Apache-2.0
+FSTAB:5 #
+FSTAB:6 
+FSTAB:7 # Android fstab file.
+FSTAB:8 # The filesystem that contains the filesystem checker binary (typically /system) cannot
+FSTAB:9 # specify MF_CHECK, and must come before any filesystems that do specify MF_CHECK
+FSTAB:10 
+FSTAB:11 #<src>                                                 <mnt_point>               <type>  <mnt_flags and options>                            <fs_mgr_flags>
+FSTAB:12 /dev/block/bootdevice/by-name/boot                      /boot                  emmc    defaults                                             recoveryonly
+FSTAB:13 /dev/block/bootdevice/by-name/recovery                  /recovery              emmc    defaults                                             recoveryonly
+FSTAB:14 system	/system	ext4	ro	wait,avb=vbmeta,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey,formattable
+FSTAB:15 system	/system	f2fs	ro	wait,avb=vbmeta,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey,formattable
+FSTAB:16 system_ext						/system_ext		ext4	ro,barrier=1		wait,logical,first_stage_mount
+FSTAB:17 product	/product	ext4	ro	wait,logical,first_stage_mount
+FSTAB:18 vendor	/vendor	ext4	ro	wait,logical,first_stage_mount
+FSTAB:19 odm	/odm	ext4	ro	wait,logical,first_stage_mount
+FSTAB:20 /dev/block/platform/soc/1d84000.ufshc/by-name/vbmeta    /vbmeta                emmc    defaults                                             first_stage_mount
+FSTAB:21 /dev/block/platform/soc/1d84000.ufshc/by-name/metadata	/metadata	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic,sync	wait,first_stage_mount,formattable,check
+FSTAB:22 /dev/block/bootdevice/by-name/userdata	/data	f2fs	noatime,nosuid,nodev,discard,usrquota,grpquota,fsync_mode=nobarrier,reserve_root=32768,resgid=5678,inlinecrypt	latemount,wait,check,formattable,fileencryption=aes-256-xts:aes-256-cts:v2+inli
+FSTAB:23 /dev/block/bootdevice/by-name/persist	/mnt/vendor/persist	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic	wait,check
+FSTAB:24 /dev/block/bootdevice/by-name/misc	/misc	emmc	defaults	defaults,first_stage_mount
+FSTAB:25 /dev/block/bootdevice/by-name/cache	/cache	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic	wait,check
+FSTAB:26 /dev/block/bootdevice/by-name/apnhlos                   /vendor/firmware_mnt   vfat    ro,context=u:object_r:firmware_file:s0,shortname=lower,uid=0,gid=1000,dmask=227,fmask=337 wait
+FSTAB:27 /dev/block/bootdevice/by-name/modem                     /vendor/firmware-modem vfat    ro,context=u:object_r:firmware_file:s0,shortname=lower,uid=0,gid=1000,dmask=227,fmask=337 wait
+FSTAB:28 /dev/block/bootdevice/by-name/efs	/mnt/vendor/efs	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic	wait,check
+FSTAB:29 /dev/block/bootdevice/by-name/sec_efs	/efs	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic	wait,check
+FSTAB:30 /dev/block/bootdevice/by-name/dsp                       /vendor/dsp            ext4    ro,nosuid,nodev,barrier=1                            wait
+FSTAB:31 
+FSTAB:32 #VOLD
+FSTAB:33 #/devices/platform/soc/1da4000.ufshc_card/host*                         /storage/sdcard1    vfat    nosuid,nodev    wait,voldmanaged=sdcard1:auto,encryptable=footer
+FSTAB:34 /devices/platform/soc/8804000.sdhci/mmc_host*                           auto                vfat    defaults        wait,voldmanaged=sdcard:auto,encryptable=userdata
+FSTAB:35 /devices/platform/soc/a600000.ssusb/a600000.dwc3/xhci-hcd.0.auto*       auto                auto    defaults        voldmanaged=usb:auto
+FSTAB:36 
+FSTAB:37 # ZRAM
+FSTAB:38 /dev/block/zram0                                        none                    swap    defaults        zramsize=50%
+RECOVERY1_ALL logfs_files=0 mkfs_files=8 sdd16_files=0
+BIN logfs48.bin size=8388608 sha256=7c2e20aa4de588376570e7edcffa5412aedd707f2d0460b0919bbd216749477b sig510=3136 fat12_str=0 fat16_str=0 fat32_str=0 ext_magic_ef53_count=0 f2fs_magic=6865636b first16=b'+---------------' nonzero4k=63
+BIN logfs50.bin size=8388608 sha256=7c2e20aa4de588376570e7edcffa5412aedd707f2d0460b0919bbd216749477b sig510=3136 fat12_str=0 fat16_str=0 fat32_str=0 ext_magic_ef53_count=0 f2fs_magic=6865636b first16=b'+---------------' nonzero4k=63

@@ -1,0 +1,6 @@
+SEED Kernel_count=4 expected=5 seeded_bad=True
+PASS  seeded copy: Kernel x5->x4 + fd/table sha differ
+PASS  seed production img untouched
+PASS  seed tmp copy removed
+seeded verify FAILed as required (rc1 by design)
+RESULT FAIL (seeded copy, rc=1 as required)

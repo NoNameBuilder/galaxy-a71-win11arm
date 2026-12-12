@@ -1,0 +1,15 @@
+MemoryMapLib.c sha256=3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99 crlf=0 lines=123
+MemoryInitPei.c sha256=dced274a5e31484b647e643fa255439a9a6f6eb5fc210671233614ed80ef2edb crlf=0 lines=158
+MemoryMapHelper.c sha256=ec9c5e0f7b9a23fabb8ad7316906742139e0c8f8e49fec74f91a7822b41d5c79 crlf=0 lines=67
+MemoryMapLib.h sha256=c60c4b80e81388d40148cc014a25f22a20a89a1722c6dd0f1e784efa3268816b crlf=0 lines=123
+pristine count 'DRAM Above Kernel' = 1
+pristine count 'DRAM Above Payload' = 1
+pristine count 'QTIMER' = 1
+pristine count 'APSS_WDT_TMR1' = 1
+MATCH {"QTIMER", 0x17C00000, 0x00110000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE}
+MATCH {"APSS_WDT_TMR1", 0x17C10000, 0x00001000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE}
+MemoryInitPei Overlap-DEBUG count = 1
+MemoryInitPei CpuDeadLoop count = 1
+reserved2 added DRAM Above Kernel lines = 5
+reserved2 added DRAM Above Payload lines = 2
+reserved2 added (name,addr) order = [('DRAM Above Kernel', '0xA2B00000'), ('DRAM Above Kernel', '0xA4C00000'), ('DRAM Above Kernel', '0xB0400000'), ('DRAM Above Kernel', '0xC0000000'), ('DRAM Above Kernel', '0xE7800000'), ('DRAM Above Payload', '0xF4000000'), ('DRAM Above Payload', '0x105900000')]

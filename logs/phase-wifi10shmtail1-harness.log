@@ -1,0 +1,2 @@
+live OK: anchors MATCH map-node@0x124d0 pil@0x12540; extended [0x123d0,0x12940]=23 runs; W4 4 runs inside, tail from 0x125c8; tail 15 runs exists/creating/adding/created/deleting x1/x1/x1/x1/x3 destroy/resume x0 ERRORx10; window SHMBridge13 map6 node3 registry0; fmt %s17 %llx11 %x8 %d0; proc/image-as-%s x0
+PASS
