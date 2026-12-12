@@ -1,0 +1,201 @@
+UTF16 + ASCII4 normalized diffs per changed PE:
+'BootManagerMenuApp' a4 norm-only17=[] norm-only16=['[6&7'] counts 451/452
+'ConSplitterDxe' a4 norm-only17=[] norm-only16=['/D[/'] counts 245/246
+'RamManagerDxe' a4 norm-only17=[] norm-only16=['\\Acz'] counts 242/243
+'ResetSystemRuntimeDxe' a4 norm-only17=['iiGP'] norm-only16=[] counts 223/222
+'RuntimeDxe' a4 norm-only17=[] norm-only16=['~O4zG'] counts 212/213
+'SmBiosTableDxe' u16 norm-only17=['12/10/2026'] norm-only16=['12/12/2026'] counts 2/2
+'UiApp' a4 norm-only17=['KxRv'] norm-only16=[] counts 414/413
+done u16/a4 (silence = equal)
+
+SetupBrowser peoff 0x78/0x78
+  sec ('.rdata', 94208, 13328, 88576, 13824) -> ('.rdata', 94208, 13280, 88576, 13312)
+  sec ('.data', 110592, 7584, 102400, 7168) -> ('.data', 110592, 7584, 101888, 7168)
+  sec ('.pdata', 118784, 1280, 109568, 1536) -> ('.pdata', 118784, 1280, 109056, 1536)
+  sec ('.text.Ar', 122880, 8, 111104, 512) -> ('.text.Ar', 122880, 8, 110592, 512)
+  sec ('.text.Ar', 126976, 8, 111616, 512) -> ('.text.Ar', 126976, 8, 111104, 512)
+  sec ('.text.Ar', 131072, 8, 112128, 512) -> ('.text.Ar', 131072, 8, 111616, 512)
+  sec ('.text.Ar', 135168, 8, 112640, 512) -> ('.text.Ar', 135168, 8, 112128, 512)
+  sec ('.text.Ar', 139264, 8, 113152, 512) -> ('.text.Ar', 139264, 8, 112640, 512)
+  sec ('.text.Ar', 143360, 8, 113664, 512) -> ('.text.Ar', 143360, 8, 113152, 512)
+  sec ('.text.Ar', 147456, 8, 114176, 512) -> ('.text.Ar', 147456, 8, 113664, 512)
+  sec ('.text.Ar', 151552, 8, 114688, 512) -> ('.text.Ar', 151552, 8, 114176, 512)
+  sec ('.text.Ar', 155648, 8, 115200, 512) -> ('.text.Ar', 155648, 8, 114688, 512)
+  sec ('.text.Ar', 159744, 88, 115712, 512) -> ('.text.Ar', 159744, 88, 115200, 512)
+  sec ('.text.Ar', 163840, 12, 116224, 512) -> ('.text.Ar', 163840, 12, 115712, 512)
+  sec ('.text.Ar', 167936, 12, 116736, 512) -> ('.text.Ar', 167936, 12, 116224, 512)
+  sec ('.text.Ar', 172032, 92, 117248, 512) -> ('.text.Ar', 172032, 92, 116736, 512)
+  sec ('.text.Ar', 176128, 88, 117760, 512) -> ('.text.Ar', 176128, 88, 117248, 512)
+  sec ('.text.Ar', 180224, 12, 118272, 512) -> ('.text.Ar', 180224, 12, 117760, 512)
+  sec ('.text.Ar', 184320, 88, 118784, 512) -> ('.text.Ar', 184320, 88, 118272, 512)
+  sec ('.text.Ar', 188416, 12, 119296, 512) -> ('.text.Ar', 188416, 12, 118784, 512)
+  sec ('.text.Ar', 192512, 12, 119808, 512) -> ('.text.Ar', 192512, 12, 119296, 512)
+  sec ('.text.Ar', 196608, 96, 120320, 512) -> ('.text.Ar', 196608, 96, 119808, 512)
+  sec ('.text.Ar', 200704, 88, 120832, 512) -> ('.text.Ar', 200704, 88, 120320, 512)
+  sec ('.text.Ar', 204800, 88, 121344, 512) -> ('.text.Ar', 204800, 88, 120832, 512)
+  sec ('.text.Ar', 208896, 12, 121856, 512) -> ('.text.Ar', 208896, 12, 121344, 512)
+  sec ('.text.Ar', 212992, 88, 122368, 512) -> ('.text.Ar', 212992, 88, 121856, 512)
+  sec ('.text.Ar', 217088, 12, 122880, 512) -> ('.text.Ar', 217088, 12, 122368, 512)
+  sec ('.text.Ar', 221184, 88, 123392, 512) -> ('.text.Ar', 221184, 88, 122880, 512)
+  sec ('.text.Ar', 225280, 12, 123904, 512) -> ('.text.Ar', 225280, 12, 123392, 512)
+  sec ('.text.Ar', 229376, 12, 124416, 512) -> ('.text.Ar', 229376, 12, 123904, 512)
+  sec ('.text.Ar', 233472, 108, 124928, 512) -> ('.text.Ar', 233472, 108, 124416, 512)
+  sec ('.text.Ar', 237568, 88, 125440, 512) -> ('.text.Ar', 237568, 88, 124928, 512)
+  sec ('.text.Ar', 241664, 60, 125952, 512) -> ('.text.Ar', 241664, 60, 125440, 512)
+  sec ('.text.Ar', 245760, 16, 126464, 512) -> ('.text.Ar', 245760, 16, 125952, 512)
+  sec ('.text.Ar', 249856, 16, 126976, 512) -> ('.text.Ar', 249856, 16, 126464, 512)
+  sec ('.text.Ar', 253952, 44, 127488, 512) -> ('.text.Ar', 253952, 44, 126976, 512)
+  sec ('.text.Ar', 258048, 36, 128000, 512) -> ('.text.Ar', 258048, 36, 127488, 512)
+  sec ('.text.Ar', 262144, 44, 128512, 512) -> ('.text.Ar', 262144, 44, 128000, 512)
+  sec ('.text.Ar', 266240, 48, 129024, 512) -> ('.text.Ar', 266240, 48, 128512, 512)
+  sec ('.text.Ar', 270336, 8, 129536, 512) -> ('.text.Ar', 270336, 8, 129024, 512)
+  sec ('.text.Ar', 274432, 8, 130048, 512) -> ('.text.Ar', 274432, 8, 129536, 512)
+  sec ('.text.Ar', 278528, 16, 130560, 512) -> ('.text.Ar', 278528, 16, 130048, 512)
+  sec ('.text.Ar', 282624, 8, 131072, 512) -> ('.text.Ar', 282624, 8, 130560, 512)
+  sec ('.text.Ar', 286720, 48, 131584, 512) -> ('.text.Ar', 286720, 48, 131072, 512)
+  sec ('.text.Ar', 290816, 8, 132096, 512) -> ('.text.Ar', 290816, 8, 131584, 512)
+  sec ('.text.Ar', 294912, 20, 132608, 512) -> ('.text.Ar', 294912, 20, 132096, 512)
+  sec ('.text.Ar', 299008, 44, 133120, 512) -> ('.text.Ar', 299008, 44, 132608, 512)
+  sec ('.text.Ar', 303104, 8, 133632, 512) -> ('.text.Ar', 303104, 8, 133120, 512)
+  sec ('.text.Ar', 307200, 40, 134144, 512) -> ('.text.Ar', 307200, 40, 133632, 512)
+  sec ('.text.Ar', 311296, 8, 134656, 512) -> ('.text.Ar', 311296, 8, 134144, 512)
+  sec ('.text.Ar', 315392, 8, 135168, 512) -> ('.text.Ar', 315392, 8, 134656, 512)
+  sec ('.text.Ar', 319488, 8, 135680, 512) -> ('.text.Ar', 319488, 8, 135168, 512)
+  sec ('.text.Ar', 323584, 8, 136192, 512) -> ('.text.Ar', 323584, 8, 135680, 512)
+  sec ('.text.Ar', 327680, 32, 136704, 512) -> ('.text.Ar', 327680, 32, 136192, 512)
+  sec ('.text.Ar', 331776, 32, 137216, 512) -> ('.text.Ar', 331776, 32, 136704, 512)
+  sec ('.text.Ar', 335872, 32, 137728, 512) -> ('.text.Ar', 335872, 32, 137216, 512)
+  sec ('.text.Ar', 339968, 8, 138240, 512) -> ('.text.Ar', 339968, 8, 137728, 512)
+  sec ('.text.Ar', 344064, 32, 138752, 512) -> ('.text.Ar', 344064, 32, 138240, 512)
+  sec ('.text.Ar', 348160, 32, 139264, 512) -> ('.text.Ar', 348160, 32, 138752, 512)
+  sec ('.text.Ar', 352256, 8, 139776, 512) -> ('.text.Ar', 352256, 8, 139264, 512)
+  sec ('.text.Ar', 356352, 32, 140288, 512) -> ('.text.Ar', 356352, 32, 139776, 512)
+  sec ('.text.Ar', 360448, 8, 140800, 512) -> ('.text.Ar', 360448, 8, 140288, 512)
+  sec ('.text.Ar', 364544, 8, 141312, 512) -> ('.text.Ar', 364544, 8, 140800, 512)
+  sec ('.text.Ar', 368640, 8, 141824, 512) -> ('.text.Ar', 368640, 8, 141312, 512)
+  sec ('.text.Ar', 372736, 8, 142336, 512) -> ('.text.Ar', 372736, 8, 141824, 512)
+  sec ('.text.Ar', 376832, 8, 142848, 512) -> ('.text.Ar', 376832, 8, 142336, 512)
+  sec ('.text.Ar', 380928, 8, 143360, 512) -> ('.text.Ar', 380928, 8, 142848, 512)
+  sec ('.text.Ar', 385024, 8, 143872, 512) -> ('.text.Ar', 385024, 8, 143360, 512)
+  sec ('.text.Ar', 389120, 8, 144384, 512) -> ('.text.Ar', 389120, 8, 143872, 512)
+  sec ('.text.Ar', 393216, 8, 144896, 512) -> ('.text.Ar', 393216, 8, 144384, 512)
+  sec ('.text.Ar', 397312, 8, 145408, 512) -> ('.text.Ar', 397312, 8, 144896, 512)
+  sec ('.text.Ar', 401408, 8, 145920, 512) -> ('.text.Ar', 401408, 8, 145408, 512)
+  sec ('.text.Ar', 405504, 8, 146432, 512) -> ('.text.Ar', 405504, 8, 145920, 512)
+  sec ('.text.Ar', 409600, 8, 146944, 512) -> ('.text.Ar', 409600, 8, 146432, 512)
+  sec ('.text.Ar', 413696, 8, 147456, 512) -> ('.text.Ar', 413696, 8, 146944, 512)
+  sec ('.text.Ar', 417792, 8, 147968, 512) -> ('.text.Ar', 417792, 8, 147456, 512)
+  sec ('.text.Ar', 421888, 8, 148480, 512) -> ('.text.Ar', 421888, 8, 147968, 512)
+  sec ('.text.Ar', 425984, 40, 148992, 512) -> ('.text.Ar', 425984, 40, 148480, 512)
+  sec ('.text.Ar', 430080, 8, 149504, 512) -> ('.text.Ar', 430080, 8, 148992, 512)
+  sec ('.text.Ar', 434176, 40, 150016, 512) -> ('.text.Ar', 434176, 40, 149504, 512)
+  sec ('.text.Ar', 438272, 44, 150528, 512) -> ('.text.Ar', 438272, 44, 150016, 512)
+  sec ('.text.Ar', 442368, 44, 151040, 512) -> ('.text.Ar', 442368, 44, 150528, 512)
+  sec ('.text.Ar', 446464, 44, 151552, 512) -> ('.text.Ar', 446464, 44, 151040, 512)
+  sec ('.text.Ar', 450560, 72, 152064, 512) -> ('.text.Ar', 450560, 72, 151552, 512)
+  sec ('.text.Ar', 454656, 40, 152576, 512) -> ('.text.Ar', 454656, 40, 152064, 512)
+  sec ('.text.Ar', 458752, 8, 153088, 512) -> ('.text.Ar', 458752, 8, 152576, 512)
+  sec ('.text.Ar', 462848, 8, 153600, 512) -> ('.text.Ar', 462848, 8, 153088, 512)
+  sec ('.text.Ar', 466944, 8, 154112, 512) -> ('.text.Ar', 466944, 8, 153600, 512)
+  sec ('.text.Ar', 471040, 32, 154624, 512) -> ('.text.Ar', 471040, 32, 154112, 512)
+  sec ('.text.Ar', 475136, 32, 155136, 512) -> ('.text.Ar', 475136, 32, 154624, 512)
+  sec ('.text.Ar', 479232, 32, 155648, 512) -> ('.text.Ar', 479232, 32, 155136, 512)
+  sec ('.text.Ar', 483328, 32, 156160, 512) -> ('.text.Ar', 483328, 32, 155648, 512)
+  sec ('.text.Ar', 487424, 32, 156672, 512) -> ('.text.Ar', 487424, 32, 156160, 512)
+  sec ('.text.Ar', 491520, 8, 157184, 512) -> ('.text.Ar', 491520, 8, 156672, 512)
+  sec ('.text.Ar', 495616, 32, 157696, 512) -> ('.text.Ar', 495616, 32, 157184, 512)
+  sec ('.text.Ar', 499712, 8, 158208, 512) -> ('.text.Ar', 499712, 8, 157696, 512)
+  sec ('.text.Ar', 503808, 16, 158720, 512) -> ('.text.Ar', 503808, 16, 158208, 512)
+  sec ('.text.Ar', 507904, 8, 159232, 512) -> ('.text.Ar', 507904, 8, 158720, 512)
+  sec ('.text.Ar', 512000, 40, 159744, 512) -> ('.text.Ar', 512000, 40, 159232, 512)
+  sec ('.text.Ar', 516096, 8, 160256, 512) -> ('.text.Ar', 516096, 8, 159744, 512)
+  sec ('.text.Ar', 520192, 44, 160768, 512) -> ('.text.Ar', 520192, 44, 160256, 512)
+  sec ('.text.Re', 524288, 16, 161280, 512) -> ('.text.Re', 524288, 16, 160768, 512)
+  sec ('.text.Re', 528384, 8, 161792, 512) -> ('.text.Re', 528384, 8, 161280, 512)
+  sec ('.reloc', 532480, 76, 162304, 512) -> ('.reloc', 532480, 76, 161792, 512)
+  .text FD17 vsize=83460 raw=83968 trailing_nonzero=83460 FD16 vsize=83460 raw=83968 trailing_nonzero=83460 tail_a=b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  .rdata FD17 vsize=13328 raw=13824 trailing_nonzero=13328 FD16 vsize=13280 raw=13312 trailing_nonzero=13280 tail_a=b'\xe4\xe3\xe3\xe3\x11\x00\xa0\x10\xe2\x02B$\xe4\xe3\xe3\xe3-\x00\xe0!\xe2\x03C\xd0\x82&\xe4\x01C\xd0\x82&\xe4\xe3\xe3\xe3\x16\x00\xa0\x10\xe2\x03C\xd0\x82&\xe4\xe3\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+   .rdata diff ranges n=199 first15=[(8815, 8835), (8837, 8855), (8857, 8862), (8864, 8899), (8901, 9125), (9127, 9172), (9174, 9220), (9222, 9269), (9271, 9309), (9311, 9333), (9335, 9346), (9348, 9348), (9366, 9441), (9443, 9700), (9702, 9748)] last5=[(13229, 13243), (13248, 13248), (13251, 13284), (13286, 13296), (13298, 13311)]
+   ctx FD17 @8815: b' Statement->StorageWidth\x00/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Library/BaseLib/SafeString.c\x00\x00\x00\x00\x00'
+   ctx FD16 @8815: b' Statement->StorageWidth\x00/home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Library/BaseLib/SafeString.c\x00\x00\x00\x00(Length - 1) <= (0xFFFFFFFFFFFFFFFFULL '
+
+DxeCore peoff 0x78/0x78
+  sec ('.rdata', 118784, 32432, 114688, 32768) -> ('.rdata', 118784, 32428, 114688, 32768)
+  .text FD17 vsize=109404 raw=109568 trailing_nonzero=109404 FD16 vsize=109404 raw=109568 trailing_nonzero=109404 tail_a=b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  .rdata FD17 vsize=32432 raw=32768 trailing_nonzero=32432 FD16 vsize=32428 raw=32768 trailing_nonzero=32428 tail_a=b'\xe4\xe3\xe3\xe3\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+   .rdata diff ranges n=103 first15=[(28232, 28232), (28248, 28255), (28316, 28412), (28415, 28504), (28506, 28528), (28530, 28544), (28546, 28548), (28552, 28636), (28638, 28640), (28644, 28673), (28677, 28708), (28710, 28800), (28803, 28804), (28808, 28856), (28858, 28860)] last5=[(32297, 32368), (32370, 32396), (32399, 32400), (32404, 32416), (32418, 32431)]
+   ctx FD17 @28232: b'==================\r\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\xaa\x00\x00\x00T>\x02\x00T.\x02\x00RSDS\x93\xabI\x1b]B\xb8MLLD PDB.\x01\x00\x00\x00/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLA'
+   ctx FD16 @28232: b'==================\r\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\xa8\x00\x00\x00T>\x02\x00T.\x02\x00RSDS;>\xce\xd6L\x1a\xad\xbaLLD PDB.\x01\x00\x00\x00/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANG'
+
+BdsDxe peoff 0x78/0x78
+  sec ('.rdata', 90112, 290568, 84480, 290816) -> ('.rdata', 90112, 290520, 84480, 290816)
+  .text FD17 vsize=79716 raw=79872 trailing_nonzero=79716 FD16 vsize=79716 raw=79872 trailing_nonzero=79716 tail_a=b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  .rdata FD17 vsize=290568 raw=290816 trailing_nonzero=290568 FD16 vsize=290520 raw=290816 trailing_nonzero=290520 tail_a=b'j\x02@(4\x02@\x02\xe2\nJ\xe6\xe6\xe6\xe6,\xe4\x05J\xe6\xe6\xe6\xe6,\xe4\xe3\xe3\xe3\x14\x02@\x18(\x00\x80\x00\xe2\x07G\xd1\x86\xe6\xe6*\xe4\xe3\xe3\xe3\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+   .rdata diff ranges n=1005 first15=[(281999, 282019), (282021, 282039), (282041, 282046), (282048, 282084), (282086, 282086), (282088, 282089), (282091, 282226), (282228, 282236), (282238, 282287), (282289, 282312), (282314, 282396), (282398, 282402), (282404, 282481), (282483, 282494), (282496, 282514)] last5=[(290475, 290512), (290515, 290515), (290520, 290552), (290554, 290554), (290556, 290567)]
+   ctx FD17 @281999: b'\x00d\x00/\x00%\x00d\x00\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Library/BaseLib/SafeString.c\x00\x00\x00\x00\x00'
+   ctx FD16 @281999: b'\x00d\x00/\x00%\x00d\x00\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00/home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Library/BaseLib/SafeString.c\x00\x00\x00\x00/home/signalss/galaxy-a71-win11arm/tmp/'
+
+SEC TE:
+ len 499368->499368 diffbytes=2105
+ hdr17 565a64aa6f0b800100900700002000000000c09f000000000000000000000000b8b800001c0000002e74657874000000
+ hdr16 565a64aa6f0b800100900700002000000000c09f00000000000000000000000088b800001c0000002e74657874000000
+  TE u32@32 0xb8b8 -> 0xb888
+ FD17 pat b'/home/signalss' @0xb388 ctx=b'/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Library/'
+ FD17 pat b'/home/signalss' @0xb794 ctx=b'/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/SiliciumPkg/'
+ FD17 pat b'Dec ' @0xa9e8 ctx=b'Dec 10 2026\x00\x00\x00\x00\x00Count < 64\x00\x00\x00\x00\x00\x00Level <= 3\x00\x00\x00\x00\x00\x00Level < 3\x00\x00\x00\x00\x00\x00\x00APSS_WDT_TMR1\x00\x00\x0021:24:31\x00\x00\x00\x00\x00\x00\x00\x00Section->Type '
+ FD17 pat b'2026' @0xa9ef ctx=b'2026\x00\x00\x00\x00\x00Count < 64\x00\x00\x00\x00\x00\x00Level <= 3\x00\x00\x00\x00\x00\x00Level < 3\x00\x00\x00\x00\x00\x00\x00APSS_WDT_TMR1\x00\x00\x0021:24:31\x00\x00\x00\x00\x00\x00\x00\x00Section->Type == 0x01'
+ FD17 /home offsets ['0xb388', '0xb794']
+ FD16 pat b'/home/signalss' @0xb388 ctx=b'/home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Library/BaseLib/SafeString.c\x00\x00\x00\x00(((EFI_COMMON_'
+ FD16 pat b'/home/signalss' @0xb764 ctx=b'/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/SiliciumPkg/Se'
+ FD16 pat b'Dec ' @0xa9e8 ctx=b'Dec 12 2026\x00\x00\x00\x00\x00Count < 64\x00\x00\x00\x00\x00\x00Level <= 3\x00\x00\x00\x00\x00\x00Level < 3\x00\x00\x00\x00\x00\x00\x00APSS_WDT_TMR1\x00\x00\x00Section->Type == 0x01\x00\x00\x0013:12:'
+ FD16 pat b'2026' @0xa9ef ctx=b'2026\x00\x00\x00\x00\x00Count < 64\x00\x00\x00\x00\x00\x00Level <= 3\x00\x00\x00\x00\x00\x00Level < 3\x00\x00\x00\x00\x00\x00\x00APSS_WDT_TMR1\x00\x00\x00Section->Type == 0x01\x00\x00\x0013:12:30\x00\x00\x00\x00\x00'
+ FD16 /home offsets ['0xb388', '0xb764']
+ TE diff ranges (gap<=4 merged) n=90
+  0x20-0x20 (1) 17=b'\xb8' 16=b'\x88'
+  0x58-0x59 (2) 17=b'(\x1d' 16=b'\xf8\x1c'
+  0x226d-0x226d (1) 17=b'@' 16=b'\xa0'
+  0x2815-0x2815 (1) 17=b'\xc0' 16=b'\x00'
+  0x317d-0x317e (2) 17=b'@ ' 16=b'\x80\x1f'
+  0x31c9-0x31ca (2) 17=b'@ ' 16=b'\x80\x1f'
+  0x37a5-0x37a6 (2) 17=b'@\x18' 16=b'\x80\x17'
+  0x43f5-0x43f6 (2) 17=b'\x00\x1a' 16=b'@\x19'
+  0x4ab9-0x4aba (2) 17=b'\x00\x17' 16=b'@\x16'
+  0x61b5-0x61b5 (1) 17=b'\x80' 16=b'@'
+  0x6915-0x6915 (1) 17=b'\xc0' 16=b'\x00'
+  0x6975-0x6975 (1) 17=b'\x80' 16=b'@'
+  0x6d29-0x6d2a (2) 17=b'\x00\x1d' 16=b'@\x1c'
+  0x7bd1-0x7bd2 (2) 17=b'@\x1f' 16=b'\x80\x1e'
+  0x7c41-0x7c42 (2) 17=b'@\x1f' 16=b'\x80\x1e'
+  0x7c59-0x7c5a (2) 17=b'\x80\x1b' 16=b'\xc0\x1a'
+  0x7c71-0x7c72 (2) 17=b'@\x1f' 16=b'\x80\x1e'
+  0x7cbd-0x7cbe (2) 17=b'@\x1f' 16=b'\x80\x1e'
+  0xa9ed-0xa9ed (1) 17=b'0' 16=b'2'
+  0xaa38-0xaa5c (37) 17=b'21:24:31\x00\x00\x00\x00\x00\x00\x00\x00Section->Type == 0x01' 16=b'Section->Type == 0x01\x00\x00\x0013:12:30\x00\x00\x00\x00\x00'
+  0xb397-0xb840 (1194) 17=b'galaxy-a71-win11arm/tmp/phase-fd17hakios1/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Library/BaseLib/SafeString.c\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00(((EFI_COMMON_SECTION_HEADER2 *) (UINTN) Section)->ExtendedSize) > 0x00FFFFFF\x00\x00\x00(Length - 1) <= (0xFFFFFFFFFFFFFFFFULL - (UINTN)DestinationBuffer)\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00(((MemoryAllocationModule) & ((0x00001000) - 1U)) == 0U) && (((ModuleLength) & ((0x00001000) - 1U)) == 0U)\x00\x00\x00\x00\x00\x00(((BaseAddress) & ((0x00001000) - 1U)) == 0U) && (((Length) & ((0x00001000) - 1U)) == 0U)\x00\x00\x00\x00\x00\x00\x00InternalSafeStringNoAsciiStrOverlap (Destination, DestMax, (CHAR8 *)Source, SourceLen + 1)\x00\x00\x00\x00\x00\x00(AsciiStrnLenS (Format, (_gPcd_FixedAtBuild_PcdMaximumAsciiStringLength) + 1) <= (_gPcd_FixedAtBuild_PcdMaximumAsciiStringLength))\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00%a(%d) %a: SAFE_STRING_CONSTRAINT_CHECK(%a) failed.  Return %r\n\x00ArmConfigureMmu: The MaxAddress 0x%lX is not supported by this MMU configuration.\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00%a RegionStart: 0x%llx or RegionLength: 0x%llx are not page aligned!\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x9c\x00\x00\x00\xd4\xb8\x00\x00\xd4\xb8\x00\x00RSDSK\xa2\x96x:+\xce\x11LLD PDB.\x01\x00\x00\x00/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/SiliciumPkg/Sec/Sec/DEBUG/Sec.pdb\x00\x9c\x07@(S\x02@\x02\xe2\nJ\xe6\xe6\xe6\xe6,\xe4\xc1\x00\x10J\xe6\xe6\xe6\xe6,\xe4\xe3\x13\x00\xa0\x10\xe2\x04D\xe6&\xe4\xe3\xe3\x10' 16=b'a71/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Library/BaseLib/SafeString.c\x00\x00\x00\x00(((EFI_COMMON_SECTION_HEADER2 *) (UINTN) Section)->ExtendedSize) > 0x00FFFFFF\x00\x00\x00(Length - 1) <= (0xFFFFFFFFFFFFFFFFULL - (UINTN)DestinationBuffer)\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00(((MemoryAllocationModule) & ((0x00001000) - 1U)) == 0U) && (((ModuleLength) & ((0x00001000) - 1U)) == 0U)\x00\x00\x00\x00\x00\x00(((BaseAddress) & ((0x00001000) - 1U)) == 0U) && (((Length) & ((0x00001000) - 1U)) == 0U)\x00\x00\x00\x00\x00\x00\x00InternalSafeStringNoAsciiStrOverlap (Destination, DestMax, (CHAR8 *)Source, SourceLen + 1)\x00\x00\x00\x00\x00\x00(AsciiStrnLenS (Format, (_gPcd_FixedAtBuild_PcdMaximumAsciiStringLength) + 1) <= (_gPcd_FixedAtBuild_PcdMaximumAsciiStringLength))\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00%a(%d) %a: SAFE_STRING_CONSTRAINT_CHECK(%a) failed.  Return %r\n\x00ArmConfigureMmu: The MaxAddress 0x%lX is not supported by this MMU configuration.\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00%a RegionStart: 0x%llx or RegionLength: 0x%llx are not page aligned!\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x9a\x00\x00\x00\xa4\xb8\x00\x00\xa4\xb8\x00\x00RSDS\xd6h\xaf\xca\xc0q\xe3\x81LLD PDB.\x01\x00\x00\x00/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/SiliciumPkg/Sec/Sec/DEBUG/Sec.pdb\x00\x00\x00\x9c\x07@(S\x02@\x02\xe2\nJ\xe6\xe6\xe6\xe6,\xe4\xc1\x00\x10J\xe6\xe6\xe6\xe6,\xe4\xe3\x13\x00\xa0\x10\xe2\x04D\xe6&\xe4\xe3\xe3\x10\x00\xa0\x10\xe2\x02B$\xe4\xe3\xe3\xe3(\x00\xe0!\xe2\x03C\xd2B,\xe4\x14C\xd2B,\xe4\xe3\xe3\xe3\x18\x00\xa0\x19\xe2\x01A\xd5#\xe4\x10A\xd5#\xe4\xe32'
+  0xb845-0xb957 (275) 17=b'\x02B$\xe4\xe3\xe3\xe3(\x00\xe0!\xe2\x03C\xd2B,\xe4\x14C\xd2B,\xe4\xe3\xe3\xe3\x18\x00\xa0\x19\xe2\x01A\xd5#\xe4\x10A\xd5#\xe4\xe32\x00\xa0\x10\xe2\x04D\xe6&\xe4\xe3\xe3|\x00`*\xe2\nJ\xe6\xe6\xe6\xe6,\xe4\x05J\xe6\xe6\xe6\xe6,\xe4\xe3\xe3\xe3\x1b\x00\xa0\x10\xe2\x02B$\xe4\xe3\xe3\xe3\x15\x00\x80\x10\n\x00\x80\x00\x12\x00\x80\x00\xe2\x02B$\xe4\xe3\xe3\xe3\x18\x00@\x08\x0f\x00@\x00\xe1\x81\xe4\xe3\x16\x00\xa0\x10\xe2\x02B$\xe4\xe3\xe3\xe3\x1f\x00\x80\x10\x12\x00\x80\x00\x1b\x00\x80\x00\xe2\x04D\xe6&\xe4\xe3\xe3)\x00\x80\x10\x1c\x00\x80\x00%\x00\x80\x00\xe2\x04D\xe6&\xe4\xe3\xe3"\x00\xa0\x10\xe2\x05E\xd1\x04\xe6(\xe4\x1c\x00\xa0\x10\xe2\x02B$\xe4\xe3\xe3\xe3\x0c\x00\xe0\x10\xe1\x81\xe4\x02\x81\xe4\xe3\xe3\x10\x00\xe0\x10\xe1\x87\xe4\x04\x87\xe4\xe3\xe3%\x00@\x10\x19\x00\x80\x00\xe2\x05E\xd1\x04\xe6(\xe4+\x00\xa0\x10\xe2\x02B$\xe4\xe3\xe3\xe3\x0f\x00\xa0\x10\xe2\x01A\xd4\x03\xe4\xe3\xe3\x17\x00\x80\x10\x11\x00\x80\x00\x14\x00\x80\x00' 16=b'\x04D\xe6&\xe4\xe3\xe3|\x00`*\xe2\nJ\xe6\xe6\xe6\xe6,\xe4\x05J\xe6\xe6\xe6\xe6,\xe4\xe3\xe3\xe3\x1b\x00\xa0\x10\xe2\x02B$\xe4\xe3\xe3\xe3\x15\x00\x80\x10\n\x00\x80\x00\x12\x00\x80\x00\xe2\x02B$\xe4\xe3\xe3\xe3\x18\x00@\x08\x0f\x00@\x00\xe1\x81\xe4\xe3\x16\x00\xa0\x10\xe2\x02B$\xe4\xe3\xe3\xe3\x1f\x00\x80\x10\x12\x00\x80\x00\x1b\x00\x80\x00\xe2\x04D\xe6&\xe4\xe3\xe3)\x00\x80\x10\x1c\x00\x80\x00%\x00\x80\x00\xe2\x04D\xe6&\xe4\xe3\xe3"\x00\xa0\x10\xe2\x05E\xd1\x04\xe6(\xe4\x1c\x00\xa0\x10\xe2\x02B$\xe4\xe3\xe3\xe3\x0c\x00\xe0\x10\xe1\x81\xe4\x02\x81\xe4\xe3\xe3\x10\x00\xe0\x10\xe1\x87\xe4\x04\x87\xe4\xe3\xe3%\x00@\x10\x19\x00\x80\x00\xe2\x05E\xd1\x04\xe6(\xe4+\x00\xa0\x10\xe2\x02B$\xe4\xe3\xe3\xe3\x0f\x00\xa0\x10\xe2\x01A\xd4\x03\xe4\xe3\xe3\x17\x00\x80\x10\x11\x00\x80\x00\x14\x00\x80\x00\xe2\x02B$\xe4\xe3\xe3\xe3\x17\x00\xe0\x10\xe1\x81\xe4\x07\x81\xe4\xe3\xe3\x10\x00\xa0\x10\xe2\x01A\xd4\x03\xe4\xe3\xe3\x11\x00\xa0\x10\xe2\x02B$\xe4\xe3\xe3\xe3$\x00\xa0\x10'
+  0xb960-0xb9e3 (132) 17=b'\x17\x00\xe0\x10\xe1\x81\xe4\x07\x81\xe4\xe3\xe3\x10\x00\xa0\x10\xe2\x01A\xd4\x03\xe4\xe3\xe3\x11\x00\xa0\x10\xe2\x02B$\xe4\xe3\xe3\xe3$\x00\xa0\x10\xe2\x02B$\xe4\xe3\xe3\xe33\x00\xa0\x10\xe2\x03C\xd0\x82&\xe4\xe3\x92\x00@\x10\x86\x00\x80\x00\xe2\x04D\xe6&\xe4\xe3\xe3\x10\x02@(\x90\x00\x80\x02\xe2\tI\xd2H\xe6\xe6\xe6,\xe4\x18I\xd2H\xe6\xe6\xe6,\xe4\xe3)\x00@\x10\x10\x00\x80\x00\xe2\x04D\xe6&\xe4\xe3\xe3\x1a\x00@\x10\x12\x00\x80\x00\xe2\x02B$' 16=b'3\x00\xa0\x10\xe2\x03C\xd0\x82&\xe4\xe3\x92\x00@\x10\x86\x00\x80\x00\xe2\x04D\xe6&\xe4\xe3\xe3\x10\x02@(\x90\x00\x80\x02\xe2\tI\xd2H\xe6\xe6\xe6,\xe4\x18I\xd2H\xe6\xe6\xe6,\xe4\xe3)\x00@\x10\x10\x00\x80\x00\xe2\x04D\xe6&\xe4\xe3\xe3\x1a\x00@\x10\x12\x00\x80\x00\xe2\x02B$\xe4\xe3\xe3\xe3\x0c\x00\xa0\x10\xe2\x01A\xd4\x03\xe4\xe3\xe3\x0c\x00\xa0\x10\xe2\x02B$\xe4\xe3\xe3\xe3B\x00`*\xe2\nJ\xe6\xe6\xe6\xe6,\xe4\x10J\xe6\xe6\xe6\xe6,'
+  0xb9e8-0xba05 (30) 17=b'\x0c\x00\xa0\x10\xe2\x01A\xd4\x03\xe4\xe3\xe3\x0c\x00\xa0\x10\xe2\x02B$\xe4\xe3\xe3\xe3B\x00`*\xe2\n' 16=b'\x13\x00\xe0\x10\xe1\x81\xe4\x01\x81\xe4\xe3\xe3\xd9\x00@(\xcf\x00@\x02\xe2\nJ\xe6\xe6\xe6\xe6,\xe4\x05'
+  0xba0d-0xbabb (175) 17=b'\x10J\xe6\xe6\xe6\xe6,\xe4\xe3\xe3\xe3\x13\x00\xe0\x10\xe1\x81\xe4\x01\x81\xe4\xe3\xe3\xd9\x00@(\xcf\x00@\x02\xe2\nJ\xe6\xe6\xe6\xe6,\xe4\x05J\xe6\xe6\xe6\xe6,\xe4\xe3\xe3\xe35\x00\x80\x18\x0b\x00\x80\x00\x16\x00\x80\x00\xe2\x07G\xd1\x86\xe6\xe6*\xe4\xe3\xe3\xe3s\x00\xa0\x10\xe2\x05E\xd1\x04\xe6(\xe4R\x00\x80\x10:\x00\x80\x00N\x00\x80\x00\xe2\x04D\xe6&\xe4\xe3\xe3\x0e\x02@(\x8f\x00@\x02\xe2\nJ\xe6\xe6\xe6\xe6,\xe4\x04J\xe6\xe6\xe6\xe6,\xe4\xe3\xe3\xe3(\x00\xa0\x10\xe2\x01A\xd4\x03\xe4\xe3\xe3\x1a\x00\xa0\x10\xe2\x01A\xd4\x03\xe4\xe3\xe3+\x00\xe0!\xe2\x03C\xd0\x82&\xe4\x04C\xd0\x82&' 16=b'\xe3\xe3\xe35\x00\x80\x18\x0b\x00\x80\x00\x16\x00\x80\x00\xe2\x07G\xd1\x86\xe6\xe6*\xe4\xe3\xe3\xe3s\x00\xa0\x10\xe2\x05E\xd1\x04\xe6(\xe4R\x00\x80\x10:\x00\x80\x00N\x00\x80\x00\xe2\x04D\xe6&\xe4\xe3\xe3\x0e\x02@(\x8f\x00@\x02\xe2\nJ\xe6\xe6\xe6\xe6,\xe4\x04J\xe6\xe6\xe6\xe6,\xe4\xe3\xe3\xe3(\x00\xa0\x10\xe2\x01A\xd4\x03\xe4\xe3\xe3\x1a\x00\xa0\x10\xe2\x01A\xd4\x03\xe4\xe3\xe3+\x00\xe0!\xe2\x03C\xd0\x82&\xe4\x04C\xd0\x82&\xe4\xe3\xe3\xe3\x89\x00@\x18\x7f\x00\x80\x00\xe2\nJ\xe6\xe6\xe6\xe6,\xe4\xe3\xe3\xe3\xfd\x02@(\xec\x02@\x02\xe2\nJ\xe6\xe6\xe6\xe6,\xe4\rJ\xe6\xe6\xe6\xe6,'
+  0xbac0-0xbaeb (44) 17=b'\x89\x00@\x18\x7f\x00\x80\x00\xe2\nJ\xe6\xe6\xe6\xe6,\xe4\xe3\xe3\xe3\xfd\x02@(\xec\x02@\x02\xe2\nJ\xe6\xe6\xe6\xe6,\xe4\rJ\xe6\xe6\xe6\xe6,' 16=b'\x11\x00\xe0\x10\xe1\x85\xe4\x04\x85\xe4\xe3\xe3\r\x00\xa0\x10\xe2\x02B$\xe4\xe3\xe3\xe3\x1f\x00\xa0\x10\xe2\x01A\xd4\x03\xe4\xe3\xe3\x1f\x00\xa0\x10\xe2\x02B$'
+  0xbaf0-0xbb45 (86) 17=b'\x11\x00\xe0\x10\xe1\x85\xe4\x04\x85\xe4\xe3\xe3\r\x00\xa0\x10\xe2\x02B$\xe4\xe3\xe3\xe3\x1f\x00\xa0\x10\xe2\x01A\xd4\x03\xe4\xe3\xe3\x1f\x00\xa0\x10\xe2\x02B$\xe4\xe3\xe3\xe3w\x00@\x10\\\x00\x80\x00\xe2\x04D\xe6&\xe4\xe3\xe3 \x00\xa0\x10\xe2\x05E\xd1\x04\xe6(\xe4\xe0\x00@(g\x00@\x02\xe2\n' 16=b'w\x00@\x10\\\x00\x80\x00\xe2\x04D\xe6&\xe4\xe3\xe3 \x00\xa0\x10\xe2\x05E\xd1\x04\xe6(\xe4\xe0\x00@(g\x00@\x02\xe2\nJ\xe6\xe6\xe6\xe6,\xe4\x0bJ\xe6\xe6\xe6\xe6,\xe4\xe3\xe3\xe3+\x00\xa0\x10\xe2\x03C\xd0\x82&\xe4\xe3\xa9\x00@(6\x00@\x02\xe2\nJ\xe6\xe6\xe6\xe6,\xe4\x07'
+  0xbb4d-0xbbcf (131) 17=b'\x0bJ\xe6\xe6\xe6\xe6,\xe4\xe3\xe3\xe3+\x00\xa0\x10\xe2\x03C\xd0\x82&\xe4\xe3\xa9\x00@(6\x00@\x02\xe2\nJ\xe6\xe6\xe6\xe6,\xe4\x07J\xe6\xe6\xe6\xe6,\xe4\xe3\xe3\xe3_\x00\x80\x10F\x00\x80\x00Y\x00\x80\x00\xe2\x08H\xe6\xe6\xe6*\xe4W\x00\xa0\x18\xe2\nJ\xe6\xe6\xe6\xe6,\xe4\xe3\xe3\xe3}\x02@(s\x02@\x02\xe2\nJ\xe6\xe6\xe6\xe6,\xe4\x03J\xe6\xe6\xe6\xe6,\xe4\xe3\xe3\xe3,\x00@\x10\x19\x00\x80\x00\xe2\x03C\xd0\x82&\xe4\xe3' 16=b'\xe3\xe3\xe3_\x00\x80\x10F\x00\x80\x00Y\x00\x80\x00\xe2\x08H\xe6\xe6\xe6*\xe4W\x00\xa0\x18\xe2\nJ\xe6\xe6\xe6\xe6,\xe4\xe3\xe3\xe3}\x02@(s\x02@\x02\xe2\nJ\xe6\xe6\xe6\xe6,\xe4\x03J\xe6\xe6\xe6\xe6,\xe4\xe3\xe3\xe3,\x00@\x10\x19\x00\x80\x00\xe2\x03C\xd0\x82&\xe4\xe3\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+  0xeeac-0xeeac (1) 17=b'p' 16=b'@'
+  0xeeb4-0xeeb4 (1) 17=b'\x8c' 16=b'\\'
+  0xeebc-0xeebc (1) 17=b'\x98' 16=b'h'
+  0xeec4-0xeec4 (1) 17=b'\xa4' 16=b't'
+  0xeecc-0xeecc (1) 17=b'\xb8' 16=b'\x88'
+  0xeed4-0xeed4 (1) 17=b'\xc8' 16=b'\x98'
+  0xeedc-0xeedc (1) 17=b'\xd4' 16=b'\xa4'
+  0xeee4-0xeee4 (1) 17=b'\xec' 16=b'\xbc'
+  0xeeec-0xeeec (1) 17=b'\xf8' 16=b'\xc8'
+  0xeef4-0xeef5 (2) 17=b'\x0c\xba' 16=b'\xdc\xb9'
+  0xeefc-0xeefd (2) 17=b'\x18\xba' 16=b'\xe8\xb9'
+  0xef04-0xef05 (2) 17=b'$\xba' 16=b'\xf4\xb9'
+ ... last ranges [(61620, 61620), (61628, 61628), (61636, 61636), (61644, 61644), (61652, 61653)]
+ TE s8 norm equal=True only17=[] only16=[]
+FD17 DisplayDxe DEPEX len 126 ['157A5C45-21B2-43C5-BA7C-822FEE5FE599', 'B0760469-970C-487A-A4B5-28DB7B45CEF1', '5BEF7C41-A560-435B-835B-3C3EBF2BD151', 'C1BFF82D-6C92-48FB-8355-C7FB4218A4EA', 'AD9AEC18-7BF0-4809-9E96-3012309F3DF7', 'B27AE8B1-3E10-4D07-AB5C-EB9A6DC6FA8F', '241AFAE6-885F-4F6C-A7EA-C28EAB79C3E5']
+FD16 DisplayDxe DEPEX len 162 ['157A5C45-21B2-43C5-BA7C-822FEE5FE599', 'B0760469-970C-487A-A4B5-28DB7B45CEF1', '5BEF7C41-A560-435B-835B-3C3EBF2BD151', 'C1BFF82D-6C92-48FB-8355-C7FB4218A4EA', 'A966CC4F-EE6C-424D-A762-8ED3B5A4A501', '47861DFF-556F-4269-9B28-062EC3ECB30D', 'AD9AEC18-7BF0-4809-9E96-3012309F3DF7', 'B27AE8B1-3E10-4D07-AB5C-EB9A6DC6FA8F', '241AFAE6-885F-4F6C-A7EA-C28EAB79C3E5']
+
+Descriptor table in SEC TE + DxeCore?
+FD17 49264 71271130f2f56ee962eda908b85a7e7ec4c9ffcf9ea7e44e0229181da945e7eb
+FD16 49264 71271130f2f56ee962eda908b85a7e7ec4c9ffcf9ea7e44e0229181da945e7eb

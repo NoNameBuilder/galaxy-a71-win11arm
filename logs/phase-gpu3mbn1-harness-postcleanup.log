@@ -1,0 +1,17 @@
+PASS qcdxkm7150.sys size=2875504 sha256=02b3e5ab121a
+PASS raw .mbn counts ASCII=1 UTF16LE=18
+PASS strings >=4 totals ASCII=9947 UTF16LE=298 (got 9947/298)
+PASS ASCII .mbn strings exact x1 (got [(2778800, 'sampleap.mbn')])
+PASS UTF16LE .mbn strings exact x18 (got 18)
+PASS 7150-FAMILY hits=0, OTHER-SOC/test hits=19 (family=[])
+PASS 7150 raw+string x0 both encodings
+PASS qcdxkmsuc ASCII=0 UTF16LE=4 (850/8180/7180/8280 table only)
+PASS GFXSUC raw+ci x0 both encodings
+PASS suc exact suc=1/4 SUC=3/0 ci=4/4
+PASS ASCII suc(ci) strings x4 SUCCESS words only (got 4)
+PASS UTF16LE suc(ci) strings = qcdxkmsuc table x4 only
+PASS qcdxkmsuc table cluster 0x2a3e28-0x2a3ea0 stride 0x28 x4
+PASS qcvss table cluster 0x2b6090-0x2b6210 stride 0x20 x13
+PASS sampleap pair isolated ASCII 0x2a66b0 / UTF16 0x2a66c0 delta 0x10
+PASS GPU3MBN1-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

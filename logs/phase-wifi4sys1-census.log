@@ -1,0 +1,110 @@
+BIN vendor/drivers/Drivers/WLAN/qcwlan7150.sys size=2604808 sha256=d0633f09a647274126d325a5b3d71d1ec248baa9f20fcf23c78f248a43cc3c16 strings=21059
+ TOK bdwlan count=3
+  HIT 0x1cdf18 U '%sbdwlanu.b%s'
+  HIT 0x1cdf38 U '%sbdwlan.b%s'
+  HIT 0x1f7908 A '\\SystemRoot\\System32\\DRIVERS\\bdwlan30.bin'
+ TOK bdwlan30 count=1
+  HIT 0x1f7908 A '\\SystemRoot\\System32\\DRIVERS\\bdwlan30.bin'
+ TOK regdb count=0
+ TOK wlanmdsp count=0
+ TOK .mbn count=0
+ TOK .bin count=13
+ TOK wlanpathmapping count=0
+ TOK wcnss count=1
+  HIT 0x189cf0 A '%s: wcnssWlanVersion = %x, wcnssCrmVersionString = %s, wcnssWlanVersionString = %s'
+ TOK fallback count=1
+  HIT 0x1be390 A 'total weight is greater than %d fallback to default values'
+ TOK default count=62
+ TOK generic count=1
+  HIT 0x200c70 A 'COEX_GENERIC_ERROR'
+ CTX40 0x1cdf18 U b'r\n\x00\x00\x00\x00\x00\x00%\x000\x002\x00X\x00\x00\x00\x00\x00\x00\x00\x00\x00i\x00n\x00\x00\x00\x00\x00%\x00s\x00\x00\x00\x00\x00%\x00s\x00b\x00d\x00w\x00l\x00a\x00n\x00u\x00.\x00b\x00%\x00s\x00\x00\x00\x00\x00\x00\x00%\x00s\x00b\x00d\x00w\x00l\x00a\x00n\x00.\x00b\x00%\x00s\x00\x00\x00\x00\x00\x00\x00\x00\x00%s'
+ CTX40 0x1cdf38 U b'%\x00s\x00\x00\x00\x00\x00%\x00s\x00b\x00d\x00w\x00l\x00a\x00n\x00u\x00.\x00b\x00%\x00s\x00\x00\x00\x00\x00\x00\x00%\x00s\x00b\x00d\x00w\x00l\x00a\x00n\x00.\x00b\x00%\x00s\x00\x00\x00\x00\x00\x00\x00\x00\x00%s: BDF file : %ls \n\x00\x00\x00\x00%s: Fail'
+ CTX40 0x1f7908 A b'oot\\System32\\DRIVERS\\qwlan30.bin\x00\x00\x00\x00\x00\x00\x00\x00\\SystemRoot\\System32\\DRIVERS\\bdwlan30.bin\x00\x00\x00\x00\x00\x00\x00%s: Eeprom memory allocation fail'
+BIN vendor/drivers/Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.sys size=784600 sha256=ec282849a4fced122f8ec006db1871e88d2ce9b9ac763602a65be2efcd358ceb strings=4518
+ TOK bdwlan count=0
+ TOK bdwlan30 count=0
+ TOK regdb count=0
+ TOK wlanmdsp count=0
+ TOK .mbn count=4
+ TOK .bin count=0
+ TOK wlanpathmapping count=1
+  HIT 0x36cd0 U 'WlanPathMapping'
+ TOK wcnss count=3
+  HIT 0x481d0 A 'DEVICE_STATE_WCNSS_VOTES'
+  HIT 0x481f0 A 'DEVICE_STATE_WCNSS_VOTES_P0'
+  HIT 0x49488 A 'DEVICE_EVENT_WCNSS_VOTING'
+ TOK fallback count=0
+ TOK default count=0
+ TOK generic count=0
+BIN vendor/drivers/Drivers/Subsystems/CombinedSubsystem/qcsubsysti7150.sys size=783752 sha256=6ba87dd59ee8dc8738870b150633c9dbb41b8822c055d944a463a6d14d302047 strings=4492
+ TOK bdwlan count=0
+ TOK bdwlan30 count=0
+ TOK regdb count=0
+ TOK wlanmdsp count=0
+ TOK .mbn count=4
+ TOK .bin count=0
+ TOK wlanpathmapping count=1
+  HIT 0x36b50 U 'WlanPathMapping'
+ TOK wcnss count=3
+  HIT 0x47f60 A 'DEVICE_STATE_WCNSS_VOTES'
+  HIT 0x47f80 A 'DEVICE_STATE_WCNSS_VOTES_P0'
+  HIT 0x49218 A 'DEVICE_EVENT_WCNSS_VOTING'
+ TOK fallback count=0
+ TOK default count=1
+ TOK generic count=0
+BIN vendor/drivers/Drivers/SOC/HexagonLoader/qcpil7150.sys size=180496 sha256=5d760a69765b459e544e9744bfc1fb173ba9a72e3eb147b543636a6408b50826 strings=1392
+ TOK bdwlan count=0
+ TOK bdwlan30 count=0
+ TOK regdb count=0
+ TOK wlanmdsp count=0
+ TOK .mbn count=0
+ TOK .bin count=0
+ TOK wlanpathmapping count=0
+ TOK wcnss count=1
+  HIT 0x1cfb8 A 'WCNSS'
+ TOK fallback count=0
+ TOK default count=0
+ TOK generic count=0
+BIN vendor/drivers/Drivers/SOC/HexagonLoader/QcSkExt7150.exe size=151800 sha256=6a0a2d71d19da0a5d9c8ce76b97ec792bc2980bc18ff5945e31b6a54a24d1b81 strings=1294
+ TOK bdwlan count=0
+ TOK bdwlan30 count=0
+ TOK regdb count=0
+ TOK wlanmdsp count=0
+ TOK .mbn count=0
+ TOK .bin count=0
+ TOK wlanpathmapping count=0
+ TOK wcnss count=0
+ TOK fallback count=0
+ TOK default count=0
+ TOK generic count=0
+BIN vendor/drivers/Drivers/SOC/Transports/QcTftpKmdf.sys size=251608 sha256=6f908cd04f7337ff7f869ab0a006214bbf21e82232ba55279e8572473dd6ad32 strings=1938
+ TOK bdwlan count=0
+ TOK bdwlan30 count=0
+ TOK regdb count=0
+ TOK wlanmdsp count=0
+ TOK .mbn count=0
+ TOK .bin count=0
+ TOK wlanpathmapping count=0
+ TOK wcnss count=0
+ TOK fallback count=0
+ TOK default count=2
+ TOK generic count=1
+  HIT 0x1f47f A 'CGeneric'
+INF-CHECKS
+INF vendor/drivers/Drivers/WLAN/qcwlan7150.inf bdwlan30=0 regdb=0 bdwlan.bin=2 wlanmdsp=3
+  L47: CopyFiles          = QcWlan.CopyFiles, bdwlanFiles,   WlanFWFiles
+  L72: CopyFiles          = QcWlan.CopyFiles, bdwlanFiles,   WlanFWFiles
+  L97: HKR,, Local,, %13%\WLANMDSP.MBN
+  L121: wlanmdsp.mbn = 1,
+  L125: bdwlan.bin = 1,
+  L137: bdwlanFiles      = 13
+  L145: wlanmdsp.mbn
+  L148: [bdwlanFiles]
+  L151: bdwlan.bin
+INF vendor/drivers/Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.inf bdwlan30=0 regdb=0 bdwlan.bin=0 wlanmdsp=1
+  L466: HKR, WlanPathMapping, Remote, %REG_SZ%, \rfs\msm\mpss\readonly\firmware\image\wlanmdsp.mbn
+INF vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf bdwlan30=0 regdb=0 bdwlan.bin=0 wlanmdsp=0
+  L44: HKR, SubsystemLoad\WCNSS,  MemoryAlignment, %REG_DWORD%, 0x00100000
+  L51: HKR, SubsystemLoad\WCNSS, MemoryReservation, %REG_DWORD%, 0x00180000
+INF vendor/drivers/Drivers/SOC/HexagonLoader/qcpil7150.inf bdwlan30=0 regdb=0 bdwlan.bin=0 wlanmdsp=0
+INF vendor/drivers/Drivers/SOC/Transports/QcTftpKmdf.inf bdwlan30=0 regdb=0 bdwlan.bin=0 wlanmdsp=0

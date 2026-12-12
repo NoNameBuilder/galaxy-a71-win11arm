@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/signalss/galaxy-a71-win11arm/scripts/test-wifi5ctx1.py", line 102, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/signalss/galaxy-a71-win11arm/scripts/test-wifi5ctx1.py", line 92, in main
+    check_audit(audit)
+    ~~~~~~~~~~~^^^^^^^
+  File "/home/signalss/galaxy-a71-win11arm/scripts/test-wifi5ctx1.py", line 52, in check_audit
+    assert tok in txt, f"audit token missing: {tok!r} in {path}"
+           ^^^^^^^^^^
+AssertionError: audit token missing: '0x1f7908' in /home/signalss/galaxy-a71-win11arm/tmp/phase-wifi5ctx1/WIFI5CTX1-AUDIT-seed.md

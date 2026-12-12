@@ -1,0 +1,785 @@
+FILE vendor/drivers/Drivers/Graphics/DXKM/qcdxkm7150.sys size=2875504 sha256=02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c exists=True
+FILE vendor/drivers/Drivers/Graphics/DXKM/qcvss7150.mbn size=1159200 sha256=da69392bbbb13acb6bb1cf339a449a04f23341cbdf841b3c681ee00adebcaf1d exists=True
+FILE vendor/drivers/Drivers/Graphics/DXKM/qcdxkmsuc7150.mbn size=14272 sha256=7f0744e28c89aaaa27d02c5314ceb7555d080cdc5a3a1e9183f62285a4734771 exists=True
+INF_EXISTS vendor/drivers/Drivers/Graphics/DXKM/qcdx7150.inf True size=77110
+INF_EXISTS vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf True size=4360
+
+==BINARY qcdxkm7150.sys ==
+TOKEN 'qcvss' ascii_exact=0 ascii_ci=0 utf16_exact=13 utf16_ci=13
+TOKEN '7150' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+TOKEN '.mbn' ascii_exact=1 ascii_ci=1 utf16_exact=18 utf16_ci=18
+TOKEN 'Gmu' ascii_exact=20 ascii_ci=20 utf16_exact=0 utf16_ci=0
+TOKEN 'VedPil' ascii_exact=14 ascii_ci=14 utf16_exact=0 utf16_ci=0
+TOKEN 'PIL' ascii_exact=9 ascii_ci=36 utf16_exact=0 utf16_ci=0
+TOKEN 'TZ' ascii_exact=38 ascii_ci=99 utf16_exact=0 utf16_ci=0
+TOKEN 'trustzone' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+TOKEN 'GFXSUC' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+TOKEN '.bin' ascii_exact=0 ascii_ci=0 utf16_exact=1 utf16_ci=1
+TOKEN '\\\\' ascii_exact=2 ascii_ci=2 utf16_exact=0 utf16_ci=0
+CTX qcdxkm7150.sys tok=qcvss enc=utf16 off=0x2b6090 ctx='........................................qcvss8974.mbn...qcvss8626.mbn...qcvss8916.mbn'
+CTX qcdxkm7150.sys tok=qcvss enc=utf16 off=0x2b60b0 ctx='........................qcvss8974.mbn...qcvss8626.mbn...qcvss8916.mbn...qcvss8994.mbn'
+CTX qcdxkm7150.sys tok=qcvss enc=utf16 off=0x2b60d0 ctx='........qcvss8974.mbn...qcvss8626.mbn...qcvss8916.mbn...qcvss8994.mbn...qcvss8909.mbn'
+CTX qcdxkm7150.sys tok=qcvss enc=utf16 off=0x2b60f0 ctx='4.mbn...qcvss8626.mbn...qcvss8916.mbn...qcvss8994.mbn...qcvss8909.mbn...qcvss8996.mbn'
+CTX qcdxkm7150.sys tok=qcvss enc=utf16 off=0x2b6110 ctx='6.mbn...qcvss8916.mbn...qcvss8994.mbn...qcvss8909.mbn...qcvss8996.mbn...qcvss8952.mbn'
+CTX qcdxkm7150.sys tok=qcvss enc=utf16 off=0x2b6130 ctx='6.mbn...qcvss8994.mbn...qcvss8909.mbn...qcvss8996.mbn...qcvss8952.mbn...qcvss8953.mbn'
+CTX qcdxkm7150.sys tok=qcvss enc=utf16 off=0x2b6150 ctx='4.mbn...qcvss8909.mbn...qcvss8996.mbn...qcvss8952.mbn...qcvss8953.mbn...qcvss8998.mbn'
+CTX qcdxkm7150.sys tok=qcvss enc=utf16 off=0x2b6170 ctx='9.mbn...qcvss8996.mbn...qcvss8952.mbn...qcvss8953.mbn...qcvss8998.mbn...qcvss850.mbn.'
+CTX qcdxkm7150.sys tok=qcvss enc=utf16 off=0x2b6190 ctx='6.mbn...qcvss8952.mbn...qcvss8953.mbn...qcvss8998.mbn...qcvss850.mbn....qcvss8180.mbn'
+CTX qcdxkm7150.sys tok=qcvss enc=utf16 off=0x2b61b0 ctx='2.mbn...qcvss8953.mbn...qcvss8998.mbn...qcvss850.mbn....qcvss8180.mbn...qcvss7180.mbn'
+CTX qcdxkm7150.sys tok=qcvss enc=utf16 off=0x2b61d0 ctx='3.mbn...qcvss8998.mbn...qcvss850.mbn....qcvss8180.mbn...qcvss7180.mbn...qcvss8280.mbn'
+CTX qcdxkm7150.sys tok=qcvss enc=utf16 off=0x2b61f0 ctx='8.mbn...qcvss850.mbn....qcvss8180.mbn...qcvss7180.mbn...qcvss8280.mbn................'
+CTX qcdxkm7150.sys tok=qcvss enc=utf16 off=0x2b6210 ctx='.mbn....qcvss8180.mbn...qcvss7180.mbn...qcvss8280.mbn................................'
+CTX qcdxkm7150.sys tok=.mbn enc=ascii off=0x2a66b8 ctx='itSCM Failed  0x%.8x 0x%.8x ....sampleap.mbn....C.:.\\.D.a.t.a.\\.T.e.s.t.\\.b.i.n.\\.s.'
+CTX qcdxkm7150.sys tok=.mbn enc=utf16 off=0x2a3e40 ctx='hicsClientRegisterConfig....qcdxkmsuc850.mbn....qcdxkmsuc8180.mbn...qcdxkmsuc7180.mb'
+CTX qcdxkm7150.sys tok=.mbn enc=utf16 off=0x2a3e6a ctx='fig....qcdxkmsuc850.mbn....qcdxkmsuc8180.mbn...qcdxkmsuc7180.mbn...qcdxkmsuc8280.mbn'
+CTX qcdxkm7150.sys tok=.mbn enc=utf16 off=0x2a3e92 ctx='mbn....qcdxkmsuc8180.mbn...qcdxkmsuc7180.mbn...qcdxkmsuc8280.mbn..........d.........'
+CTX qcdxkm7150.sys tok=.mbn enc=utf16 off=0x2a3eba ctx='.mbn...qcdxkmsuc7180.mbn...qcdxkmsuc8280.mbn..........d...........e\\Callback\\PEPLTVR'
+CTX qcdxkm7150.sys tok=.mbn enc=utf16 off=0x2a66f2 ctx='...............C:\\Data\\Test\\bin\\sampleap.mbn........................................'
+CTX qcdxkm7150.sys tok=.mbn enc=utf16 off=0x2b60a2 ctx='...............................qcvss8974.mbn...qcvss8626.mbn...qcvss8916.mbn...qcvss'
+CTX qcdxkm7150.sys tok=.mbn enc=utf16 off=0x2b60c2 ctx='...............qcvss8974.mbn...qcvss8626.mbn...qcvss8916.mbn...qcvss8994.mbn...qcvss'
+CTX qcdxkm7150.sys tok=.mbn enc=utf16 off=0x2b60e2 ctx='cvss8974.mbn...qcvss8626.mbn...qcvss8916.mbn...qcvss8994.mbn...qcvss8909.mbn...qcvss'
+CTX qcdxkm7150.sys tok=.mbn enc=utf16 off=0x2b6102 ctx='cvss8626.mbn...qcvss8916.mbn...qcvss8994.mbn...qcvss8909.mbn...qcvss8996.mbn...qcvss'
+CTX qcdxkm7150.sys tok=.mbn enc=utf16 off=0x2b6122 ctx='cvss8916.mbn...qcvss8994.mbn...qcvss8909.mbn...qcvss8996.mbn...qcvss8952.mbn...qcvss'
+CTX qcdxkm7150.sys tok=.mbn enc=utf16 off=0x2b6142 ctx='cvss8994.mbn...qcvss8909.mbn...qcvss8996.mbn...qcvss8952.mbn...qcvss8953.mbn...qcvss'
+CTX qcdxkm7150.sys tok=.mbn enc=utf16 off=0x2b6162 ctx='cvss8909.mbn...qcvss8996.mbn...qcvss8952.mbn...qcvss8953.mbn...qcvss8998.mbn...qcvss'
+CTX qcdxkm7150.sys tok=.mbn enc=utf16 off=0x2b6182 ctx='cvss8996.mbn...qcvss8952.mbn...qcvss8953.mbn...qcvss8998.mbn...qcvss850.mbn....qcvss'
+CTX qcdxkm7150.sys tok=.mbn enc=utf16 off=0x2b61a2 ctx='cvss8952.mbn...qcvss8953.mbn...qcvss8998.mbn...qcvss850.mbn....qcvss8180.mbn...qcvss'
+CTX qcdxkm7150.sys tok=.mbn enc=utf16 off=0x2b61c0 ctx='qcvss8953.mbn...qcvss8998.mbn...qcvss850.mbn....qcvss8180.mbn...qcvss7180.mbn...qcvs'
+CTX qcdxkm7150.sys tok=.mbn enc=utf16 off=0x2b61e2 ctx='cvss8998.mbn...qcvss850.mbn....qcvss8180.mbn...qcvss7180.mbn...qcvss8280.mbn........'
+CTX qcdxkm7150.sys tok=.mbn enc=utf16 off=0x2b6202 ctx='cvss850.mbn....qcvss8180.mbn...qcvss7180.mbn...qcvss8280.mbn........................'
+CTX qcdxkm7150.sys tok=.mbn enc=utf16 off=0x2b6222 ctx='cvss8180.mbn...qcvss7180.mbn...qcvss8280.mbn........................................'
+CTX qcdxkm7150.sys tok=Gmu enc=ascii off=0x1490ca ctx='cordEvent.PopTaskQueue.InvalidateDCache.GmuDCacheOp.FlushWriteBuffer.InvalidateRead'
+CTX qcdxkm7150.sys tok=Gmu enc=ascii off=0x149113 ctx='lidateReadBuffer.LogEventL.HfiMsgToHost.GmuPwrStart.GmuPwrRequestPowerOn.GmuPwrQuer'
+CTX qcdxkm7150.sys tok=Gmu enc=ascii off=0x14911f ctx='ffer.LogEventL.HfiMsgToHost.GmuPwrStart.GmuPwrRequestPowerOn.GmuPwrQueryGxPowerStat'
+CTX qcdxkm7150.sys tok=Gmu enc=ascii off=0x149134 ctx='ToHost.GmuPwrStart.GmuPwrRequestPowerOn.GmuPwrQueryGxPowerState.GmuPwrGxBwVote.GmuP'
+CTX qcdxkm7150.sys tok=Gmu enc=ascii off=0x14914c ctx='rRequestPowerOn.GmuPwrQueryGxPowerState.GmuPwrGxBwVote.GmuPwrGetCurVote....D.......'
+CTX qcdxkm7150.sys tok=Gmu enc=ascii off=0x14915b ctx='.GmuPwrQueryGxPowerState.GmuPwrGxBwVote.GmuPwrGetCurVote....D.......D._,.(..D....8.'
+CTX qcdxkm7150.sys tok=Gmu enc=ascii off=0x16a99a ctx='cordEvent.PopTaskQueue.InvalidateDCache.GmuDCacheOp.FlushWriteBuffer.InvalidateRead'
+CTX qcdxkm7150.sys tok=Gmu enc=ascii off=0x16a9cc ctx='p.FlushWriteBuffer.InvalidateReadBuffer.GmuGetMemInit.GmuGateLock.GmuGateUnlock.Log'
+CTX qcdxkm7150.sys tok=Gmu enc=ascii off=0x16a9da ctx='ffer.InvalidateReadBuffer.GmuGetMemInit.GmuGateLock.GmuGateUnlock.LogEventL.Generic'
+CTX qcdxkm7150.sys tok=Gmu enc=ascii off=0x16a9e6 ctx='ateReadBuffer.GmuGetMemInit.GmuGateLock.GmuGateUnlock.LogEventL.GenericTimerHandler'
+CTX qcdxkm7150.sys tok=Gmu enc=ascii off=0x16aab6 ctx='y.EcpSendContextBad.EcpRecoverFromFault.GmuPwrStart.GmuPwrRequestPowerOn.GmuPwrQuer'
+CTX qcdxkm7150.sys tok=Gmu enc=ascii off=0x16aac2 ctx='textBad.EcpRecoverFromFault.GmuPwrStart.GmuPwrRequestPowerOn.GmuPwrQueryGxPowerStat'
+CTX qcdxkm7150.sys tok=Gmu enc=ascii off=0x16aad7 ctx='mFault.GmuPwrStart.GmuPwrRequestPowerOn.GmuPwrQueryGxPowerState.GmuPwrGxBwVote.GmuP'
+CTX qcdxkm7150.sys tok=Gmu enc=ascii off=0x16aaef ctx='rRequestPowerOn.GmuPwrQueryGxPowerState.GmuPwrGxBwVote.GmuPwrGetCurVote.....D......'
+CTX qcdxkm7150.sys tok=Gmu enc=ascii off=0x16aafe ctx='.GmuPwrQueryGxPowerState.GmuPwrGxBwVote.GmuPwrGetCurVote.....D.......D._,.(..Dp...8'
+CTX qcdxkm7150.sys tok=Gmu enc=ascii off=0x2a3148 ctx='SecurePT........SecureGpu.......GraphicsGmuPT...GmuCached.......GmuInternal.....Mdp'
+CTX qcdxkm7150.sys tok=Gmu enc=ascii off=0x2a3150 ctx='........SecureGpu.......GraphicsGmuPT...GmuCached.......GmuInternal.....MdpNonSecur'
+CTX qcdxkm7150.sys tok=Gmu enc=ascii off=0x2a3160 ctx='u.......GraphicsGmuPT...GmuCached.......GmuInternal.....MdpNonSecurePT..MdpNonSecur'
+CTX qcdxkm7150.sys tok=Gmu enc=ascii off=0x2a3d0f ctx='de.......A6x.....DisableICG......DisableGmuCG....DisableGmuACD...EnableFallbackToDi'
+CTX qcdxkm7150.sys tok=Gmu enc=ascii off=0x2a3d1f ctx='.DisableICG......DisableGmuCG....DisableGmuACD...EnableFallbackToDisableSecureMode.'
+CTX qcdxkm7150.sys tok=VedPil enc=ascii off=0x2ad1ce ctx='seSysProperty type unknown........FATAL:VedPilLoad failed in VedPilLoadAndReset...FATA'
+CTX qcdxkm7150.sys tok=VedPil enc=ascii off=0x2ad1e3 ctx='known........FATAL:VedPilLoad failed in VedPilLoadAndReset...FATAL:VedPilLoad failed i'
+CTX qcdxkm7150.sys tok=VedPil enc=ascii off=0x2ad1fe ctx='ad failed in VedPilLoadAndReset...FATAL:VedPilLoad failed in VedPilLoadAndReset 0x%.8x'
+CTX qcdxkm7150.sys tok=VedPil enc=ascii off=0x2ad213 ctx='adAndReset...FATAL:VedPilLoad failed in VedPilLoadAndReset 0x%.8x 0x%.8x ....FATAL:IOC'
+CTX qcdxkm7150.sys tok=VedPil enc=ascii off=0x2ad26a ctx='L_PIL_TZ_AUTH_IMAGE_AND_RESET failed in VedPilLoadAndReset....FATAL:IOCTL_PIL_TZ_AUTH_'
+CTX qcdxkm7150.sys tok=VedPil enc=ascii off=0x2ad2b2 ctx='L_PIL_TZ_AUTH_IMAGE_AND_RESET failed in VedPilLoadAndReset 0x%.8x 0x%.8x .....FATAL:Ve'
+CTX qcdxkm7150.sys tok=VedPil enc=ascii off=0x2ad590 ctx='FATAL:IOCTL_PIL_TZ_LOAD_IMAGE failed in VedPilLoad......FATAL:IOCTL_PIL_TZ_LOAD_IMAGE '
+CTX qcdxkm7150.sys tok=VedPil enc=ascii off=0x2ad5c8 ctx='FATAL:IOCTL_PIL_TZ_LOAD_IMAGE failed in VedPilLoad 0x%.8x 0x%.8x .......FATAL:IOCTL_PI'
+CTX qcdxkm7150.sys tok=VedPil enc=ascii off=0x2ad60f ctx='.FATAL:IOCTL_PIL_UNLOAD_IMAGE failed in VedPilUnload.....FATAL:IOCTL_PIL_UNLOAD_IMAGE '
+CTX qcdxkm7150.sys tok=VedPil enc=ascii off=0x2ad647 ctx='.FATAL:IOCTL_PIL_UNLOAD_IMAGE failed in VedPilUnload 0x%.8x 0x%.8x ......VedInitVideoC'
+CTX qcdxkm7150.sys tok=VedPil enc=ascii off=0x2adeee ctx='uSetState NULL pVedTzWarmboot.....FATAL:VedPilLoadAndReset failed in VedInitVideoCore.'
+CTX qcdxkm7150.sys tok=VedPil enc=ascii off=0x2adf26 ctx='et failed in VedInitVideoCore.....FATAL:VedPilLoadAndReset failed in VedInitVideoCore '
+CTX qcdxkm7150.sys tok=VedPil enc=ascii off=0x2ae70e ctx='nitVideoCore 0x%.8x 0x%.8x .......FATAL:VedPilUnload failed in VedDeInitVideoCore.FATA'
+CTX qcdxkm7150.sys tok=VedPil enc=ascii off=0x2ae73e ctx='load failed in VedDeInitVideoCore.FATAL:VedPilUnload failed in VedDeInitVideoCore 0x%.'
+CTX qcdxkm7150.sys tok=PIL enc=ascii off=0x2a3cc0 ctx='een.....GpuResetValue...BusResetValue...PILRegistration.PILActivation...SleepMode..'
+CTX qcdxkm7150.sys tok=PIL enc=ascii off=0x2a3cd0 ctx='Value...BusResetValue...PILRegistration.PILActivation...SleepMode.......A6x.....Dis'
+CTX qcdxkm7150.sys tok=PIL enc=ascii off=0x2ad244 ctx='dAndReset 0x%.8x 0x%.8x ....FATAL:IOCTL_PIL_TZ_AUTH_IMAGE_AND_RESET failed in VedPi'
+CTX qcdxkm7150.sys tok=PIL enc=ascii off=0x2ad28c ctx='ed in VedPilLoadAndReset....FATAL:IOCTL_PIL_TZ_AUTH_IMAGE_AND_RESET failed in VedPi'
+CTX qcdxkm7150.sys tok=PIL enc=ascii off=0x2ad4a6 ctx='set 0x%.8x 0x%.8x ........Calling IOCTL_PIL_TZ_LOAD_IMAGE.FATAL:Chipfamily not supp'
+CTX qcdxkm7150.sys tok=PIL enc=ascii off=0x2ad574 ctx='mage file 0x%.8x 0x%.8x ....FATAL:IOCTL_PIL_TZ_LOAD_IMAGE failed in VedPilLoad.....'
+CTX qcdxkm7150.sys tok=PIL enc=ascii off=0x2ad5ac ctx='E failed in VedPilLoad......FATAL:IOCTL_PIL_TZ_LOAD_IMAGE failed in VedPilLoad 0x%.'
+CTX qcdxkm7150.sys tok=PIL enc=ascii off=0x2ad5f4 ctx='ilLoad 0x%.8x 0x%.8x .......FATAL:IOCTL_PIL_UNLOAD_IMAGE failed in VedPilUnload....'
+CTX qcdxkm7150.sys tok=PIL enc=ascii off=0x2ad62c ctx=' failed in VedPilUnload.....FATAL:IOCTL_PIL_UNLOAD_IMAGE failed in VedPilUnload 0x%'
+CTX qcdxkm7150.sys tok=.bin enc=utf16 off=0x2a36f8 ctx='C:\\data\\users\\public\\documents\\QdssTrace.bin....ETRFilePath.\\REGISTRY\\MACHINE\\SYSTEM'
+CICTX qcdxkm7150.sys tok=trustzone ascii_ci=0 utf16_ci=0
+CICTX qcdxkm7150.sys tok=TrustZone ascii_ci=0 utf16_ci=0
+CICTX qcdxkm7150.sys tok=TZ ascii_ci=99 utf16_ci=0
+CICTX qcdxkm7150.sys tok=tz_ ascii_ci=16 utf16_ci=0
+CICTX qcdxkm7150.sys tok=_TZ ascii_ci=5 utf16_ci=0
+CICTX qcdxkm7150.sys tok=IOCTL_PIL ascii_ci=7 utf16_ci=0
+
+==BINARY qcvss7150.mbn ==
+TOKEN 'qcvss' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+TOKEN '7150' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+TOKEN '.mbn' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+TOKEN 'Gmu' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+TOKEN 'VedPil' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+TOKEN 'PIL' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+TOKEN 'TZ' ascii_exact=8 ascii_ci=11 utf16_exact=0 utf16_ci=0
+TOKEN 'trustzone' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+TOKEN 'GFXSUC' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+TOKEN '.bin' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+TOKEN '\\\\' ascii_exact=20 ascii_ci=20 utf16_exact=1 utf16_ci=1
+CICTX qcvss7150.mbn tok=trustzone ascii_ci=0 utf16_ci=0
+CICTX qcvss7150.mbn tok=TrustZone ascii_ci=0 utf16_ci=0
+CICTX qcvss7150.mbn tok=TZ ascii_ci=11 utf16_ci=0
+CICTX qcvss7150.mbn tok=tz_ ascii_ci=0 utf16_ci=0
+CICTX qcvss7150.mbn tok=_TZ ascii_ci=0 utf16_ci=0
+CICTX qcvss7150.mbn tok=IOCTL_PIL ascii_ci=0 utf16_ci=0
+
+==BINARY qcdxkmsuc7150.mbn ==
+TOKEN 'qcvss' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+TOKEN '7150' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+TOKEN '.mbn' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+TOKEN 'Gmu' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+TOKEN 'VedPil' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+TOKEN 'PIL' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+TOKEN 'TZ' ascii_exact=3 ascii_ci=3 utf16_exact=0 utf16_ci=0
+TOKEN 'trustzone' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+TOKEN 'GFXSUC' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+TOKEN '.bin' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+TOKEN '\\\\' ascii_exact=0 ascii_ci=0 utf16_exact=0 utf16_ci=0
+CICTX qcdxkmsuc7150.mbn tok=trustzone ascii_ci=0 utf16_ci=0
+CICTX qcdxkmsuc7150.mbn tok=TrustZone ascii_ci=0 utf16_ci=0
+CICTX qcdxkmsuc7150.mbn tok=TZ ascii_ci=3 utf16_ci=0
+CICTX qcdxkmsuc7150.mbn tok=tz_ ascii_ci=0 utf16_ci=0
+CICTX qcdxkmsuc7150.mbn tok=_TZ ascii_ci=0 utf16_ci=0
+CICTX qcdxkmsuc7150.mbn tok=IOCTL_PIL ascii_ci=0 utf16_ci=0
+
+==STRINGS RELEVANT (>=4)==
+--ascii total_strings=9947
+STR ascii off=0x12c460 'FATAL:UnregisterInterfaceCb hPilInterface failed in VedStopEngine'
+STR ascii off=0x12c4a8 'FATAL:UnregisterInterfaceCb hPilInterface failed in VedStopEngine 0x%.8x 0x%.8x '
+STR ascii off=0x12e0a0 'NON_FATAL:Unknown interrupt intrStatus nFirmwareSyncId'
+STR ascii off=0x12e0d8 'NON_FATAL:Unknown interrupt intrStatus nFirmwareSyncId 0x%.8x 0x%.8x '
+STR ascii off=0x12e120 'Unknown/Ignore interrupt intrStatus nFirmwareSyncId'
+STR ascii off=0x12e158 'DecodeAndClear: nFirmwareSyncId bPreemptRequested '
+STR ascii off=0x130d98 'FATAL:RegisterInterfaceCb failed for hPilInterface in VedInitHibernation'
+STR ascii off=0x130de8 'FATAL:RegisterInterfaceCb failed for hPilInterface in VedInitHibernation 0x%.8x 0x%.8x '
+STR ascii off=0x130e48 'FATAL:ActivateInterfaceCb failed for hPilInterface in VedInitHibernation'
+STR ascii off=0x130e98 'FATAL:ActivateInterfaceCb failed for hPilInterface in VedInitHibernation 0x%.8x 0x%.8x '
+STR ascii off=0x13f060 'Sink Firmware version: %d.%d'
+STR ascii off=0x13f0f0 'Branch Firmware version: %d.%d'
+STR ascii off=0x1490ca 'GmuDCacheOp'
+STR ascii off=0x149113 'GmuPwrStart'
+STR ascii off=0x14911f 'GmuPwrRequestPowerOn'
+STR ascii off=0x149134 'GmuPwrQueryGxPowerState'
+STR ascii off=0x14914c 'GmuPwrGxBwVote'
+STR ascii off=0x14915b 'GmuPwrGetCurVote'
+STR ascii off=0x16a99a 'GmuDCacheOp'
+STR ascii off=0x16a9cc 'GmuGetMemInit'
+STR ascii off=0x16a9da 'GmuGateLock'
+STR ascii off=0x16a9e6 'GmuGateUnlock'
+STR ascii off=0x16aab6 'GmuPwrStart'
+STR ascii off=0x16aac2 'GmuPwrRequestPowerOn'
+STR ascii off=0x16aad7 'GmuPwrQueryGxPowerState'
+STR ascii off=0x16aaef 'GmuPwrGxBwVote'
+STR ascii off=0x16aafe 'GmuPwrGetCurVote'
+STR ascii off=0x2a3140 'GraphicsGmuPT'
+STR ascii off=0x2a3150 'GmuCached'
+STR ascii off=0x2a3160 'GmuInternal'
+STR ascii off=0x2a3cc0 'PILRegistration'
+STR ascii off=0x2a3cd0 'PILActivation'
+STR ascii off=0x2a3d08 'DisableGmuCG'
+STR ascii off=0x2a3d18 'DisableGmuACD'
+STR ascii off=0x2a66b0 'sampleap.mbn'
+STR ascii off=0x2a7028 'FATAL:RegisterInterfaceCb failed for hPilInterface in VedStartEngine'
+STR ascii off=0x2a7070 'FATAL:RegisterInterfaceCb failed for hPilInterface in VedStartEngine 0x%.8x 0x%.8x '
+STR ascii off=0x2a70c8 'FATAL:ActivateInterfaceCb failed for hPilInterface in VedStartEngine'
+STR ascii off=0x2a7110 'FATAL:ActivateInterfaceCb failed for hPilInterface in VedStartEngine 0x%.8x 0x%.8x '
+STR ascii off=0x2ac048 'FATAL:firmware cov dump failed in VedHandleHfiCoverage'
+STR ascii off=0x2ac080 'FATAL:firmware cov dump failed in VedHandleHfiCoverage 0x%.8x 0x%.8x '
+STR ascii off=0x2ad1c8 'FATAL:VedPilLoad failed in VedPilLoadAndReset'
+STR ascii off=0x2ad1f8 'FATAL:VedPilLoad failed in VedPilLoadAndReset 0x%.8x 0x%.8x '
+STR ascii off=0x2ad238 'FATAL:IOCTL_PIL_TZ_AUTH_IMAGE_AND_RESET failed in VedPilLoadAndReset'
+STR ascii off=0x2ad280 'FATAL:IOCTL_PIL_TZ_AUTH_IMAGE_AND_RESET failed in VedPilLoadAndReset 0x%.8x 0x%.8x '
+STR ascii off=0x2ad408 'FATAL:Firmware getting out of reset failed in VedHfiReset'
+STR ascii off=0x2ad448 'FATAL:Firmware getting out of reset failed in VedHfiReset 0x%.8x 0x%.8x '
+STR ascii off=0x2ad498 'Calling IOCTL_PIL_TZ_LOAD_IMAGE'
+STR ascii off=0x2ad568 'FATAL:IOCTL_PIL_TZ_LOAD_IMAGE failed in VedPilLoad'
+STR ascii off=0x2ad5a0 'FATAL:IOCTL_PIL_TZ_LOAD_IMAGE failed in VedPilLoad 0x%.8x 0x%.8x '
+STR ascii off=0x2ad5e8 'FATAL:IOCTL_PIL_UNLOAD_IMAGE failed in VedPilUnload'
+STR ascii off=0x2ad620 'FATAL:IOCTL_PIL_UNLOAD_IMAGE failed in VedPilUnload 0x%.8x 0x%.8x '
+STR ascii off=0x2adee8 'FATAL:VedPilLoadAndReset failed in VedInitVideoCore'
+STR ascii off=0x2adf20 'FATAL:VedPilLoadAndReset failed in VedInitVideoCore 0x%.8x 0x%.8x '
+STR ascii off=0x2ae5a8 'FATAL:firmware HFI_CMD_SYS_PC_PREP failed in VedDeInitVideoCore'
+STR ascii off=0x2ae5e8 'FATAL:firmware HFI_CMD_SYS_PC_PREP failed in VedDeInitVideoCore 0x%.8x 0x%.8x '
+STR ascii off=0x2ae708 'FATAL:VedPilUnload failed in VedDeInitVideoCore'
+STR ascii off=0x2ae738 'FATAL:VedPilUnload failed in VedDeInitVideoCore 0x%.8x 0x%.8x '
+STR ascii off=0x2aeda0 'FATAL:Unregister hPilInterface failed in VedDeInitHibernation'
+STR ascii off=0x2aede0 'FATAL:Unregister hPilInterface failed in VedDeInitHibernation 0x%.8x 0x%.8x '
+STR ascii off=0x2b7138 'ExGetFirmwareEnvironmentVariable'
+--ascii rel_count=61
+--utf16le total_strings=298
+STR utf16le off=0x2a3690 '\\DosDevices\\C:\\data\\users\\public\\documents\\QdssTrace.bin'
+STR utf16le off=0x2a3e28 'qcdxkmsuc850.mbn'
+STR utf16le off=0x2a3e50 'qcdxkmsuc8180.mbn'
+STR utf16le off=0x2a3e78 'qcdxkmsuc7180.mbn'
+STR utf16le off=0x2a3ea0 'qcdxkmsuc8280.mbn'
+STR utf16le off=0x2a66c0 'C:\\Data\\Test\\bin\\sampleap.mbn'
+STR utf16le off=0x2b6090 'qcvss8974.mbn'
+STR utf16le off=0x2b60b0 'qcvss8626.mbn'
+STR utf16le off=0x2b60d0 'qcvss8916.mbn'
+STR utf16le off=0x2b60f0 'qcvss8994.mbn'
+STR utf16le off=0x2b6110 'qcvss8909.mbn'
+STR utf16le off=0x2b6130 'qcvss8996.mbn'
+STR utf16le off=0x2b6150 'qcvss8952.mbn'
+STR utf16le off=0x2b6170 'qcvss8953.mbn'
+STR utf16le off=0x2b6190 'qcvss8998.mbn'
+STR utf16le off=0x2b61b0 'qcvss850.mbn'
+STR utf16le off=0x2b61d0 'qcvss8180.mbn'
+STR utf16le off=0x2b61f0 'qcvss7180.mbn'
+STR utf16le off=0x2b6210 'qcvss8280.mbn'
+--utf16le rel_count=19
+
+==FORMAT CHECK sys==
+FMT ascii off=0x12c1b8 '\\??\\C:\\Windows\\%s'
+FMT ascii off=0x12eb80 '~~QCKMD~~ ERROR:         SFR Data:%s 0x%.8x - %s, line %d'
+FMT ascii off=0x131f78 'HFI_MSG:<0x%x:0x%x:0x%x:0x%x>: %s '
+FMT ascii off=0x134b58 'VedHfiSessionInit FW Version:%s 0x%.8x'
+FMT ascii off=0x13d4e0 '%s%s%d%s'
+FMT ascii off=0x13d4f0 '%s%s'
+FMT ascii off=0x13d809 'Smooth Brightness: %s'
+FMT ascii off=0x13d851 'Content Adaptive Brightness (CABL): %s'
+FMT ascii off=0x13d8d8 'CABL Power Savings Mode: %s'
+FMT ascii off=0x13d9f0 '%s%s%s'
+FMT ascii off=0x13da30 '\\SystemRoot\\%s'
+FMT ascii off=0x13daa0 'Kernel Mode Driver Created On: %s %s'
+FMT ascii off=0x13dd28 'Display Type: %s'
+FMT ascii off=0x13dd59 'Mode Set: %s (Index:%i)'
+FMT ascii off=0x13ddb9 'Display State: %s'
+FMT ascii off=0x13ddd8 'VSync Interrupt: %s'
+FMT ascii off=0x13def9 'Destination scaler enabled: %s'
+FMT ascii off=0x13dfb0 'LayerID %s: - srcRec:%4lux%-4lu dstRec:%4lux%-4lu zOrder:%-2lu Fmt:%s%s%s'
+FMT ascii off=0x13e110 'Component State: %s'
+FMT ascii off=0x13e140 'Frame Rate (Estimated): %d'
+FMT ascii off=0x13ef11 '[Display #%i - DisplayPort Configuration, Interface %d]'
+FMT ascii off=0x13efd0 'Connection Status: %s'
+FMT ascii off=0x13efe8 'Failsafe Mode: %s'
+FMT ascii off=0x13f020 'Sink Identification String: %s'
+FMT ascii off=0x13f040 'Sink Hardware Version: %d'
+FMT ascii off=0x13f060 'Sink Firmware version: %d.%d'
+FMT ascii off=0x13f0a8 'Branch Identification String: %s'
+FMT ascii off=0x13f0d0 'Branch Hardware Version: %d'
+FMT ascii off=0x13f0f0 'Branch Firmware version: %d.%d'
+FMT ascii off=0x13f130 'Stream Virtual ID: %d'
+FMT ascii off=0x13f441 '  HDCP Support: HDCP 2.2/2.3 Stream Content type = %d & HDCP Content type = %d'
+FMT ascii off=0x13f598 'DSC Status: %s'
+FMT ascii off=0x13f610 'FEC Status: %s'
+FMT ascii off=0x13f8e8 '\\??\\C:\\Data\\test\\%s'
+FMT ascii off=0x149c7b 'c%ded'
+FMT ascii off=0x16c437 'c%ded'
+FMT ascii off=0x2a29a8 '%s\\%s'
+FMT ascii off=0x2a2a48 '\\\\REGR\\%s'
+FMT ascii off=0x2a3210 'CreatePageTableEngine%d'
+FMT ascii off=0x2a3228 'ActivatePageTableEngine%d'
+FMT ascii off=0x2a39d8 'InitSMMUEngine%d'
+FMT ascii off=0x2a3b98 'DCVS\\%s'
+FMT ascii off=0x2a5213 '%s 0x%.8x'
+FMT ascii off=0x2a66b0 'sampleap.mbn'
+FMT ascii off=0x2ad178 'VedHfiSessionInit FW Version:%s 0x%.8x'
+FMT ascii off=0x2b3b20 'FW Version:%s 0x%.8x'
+FMT ascii off=0x2b5300 'BLTLIB: Semaphore Timeout count %d'
+FMT ascii off=0x2b5328 'BLTLIB: Semaphore error count %d'
+FMT utf16le off=0x2a2b38 'Unable to parse parameter %d, aborting.'
+FMT utf16le off=0x2a3e28 'qcdxkmsuc850.mbn'
+FMT utf16le off=0x2a3e50 'qcdxkmsuc8180.mbn'
+FMT utf16le off=0x2a3e78 'qcdxkmsuc7180.mbn'
+FMT utf16le off=0x2a3ea0 'qcdxkmsuc8280.mbn'
+FMT utf16le off=0x2a66c0 'C:\\Data\\Test\\bin\\sampleap.mbn'
+FMT utf16le off=0x2b6090 'qcvss8974.mbn'
+FMT utf16le off=0x2b60b0 'qcvss8626.mbn'
+FMT utf16le off=0x2b60d0 'qcvss8916.mbn'
+FMT utf16le off=0x2b60f0 'qcvss8994.mbn'
+FMT utf16le off=0x2b6110 'qcvss8909.mbn'
+FMT utf16le off=0x2b6130 'qcvss8996.mbn'
+FMT utf16le off=0x2b6150 'qcvss8952.mbn'
+FMT utf16le off=0x2b6170 'qcvss8953.mbn'
+FMT utf16le off=0x2b6190 'qcvss8998.mbn'
+FMT utf16le off=0x2b61b0 'qcvss850.mbn'
+FMT utf16le off=0x2b61d0 'qcvss8180.mbn'
+FMT utf16le off=0x2b61f0 'qcvss7180.mbn'
+FMT utf16le off=0x2b6210 'qcvss8280.mbn'
+FRAG qcvss ascii string_hits=0
+FRAG qcvss utf16le string_hits=13
+  off=0x2b6090 'qcvss8974.mbn'
+  off=0x2b60b0 'qcvss8626.mbn'
+  off=0x2b60d0 'qcvss8916.mbn'
+  off=0x2b60f0 'qcvss8994.mbn'
+  off=0x2b6110 'qcvss8909.mbn'
+  off=0x2b6130 'qcvss8996.mbn'
+  off=0x2b6150 'qcvss8952.mbn'
+  off=0x2b6170 'qcvss8953.mbn'
+  off=0x2b6190 'qcvss8998.mbn'
+  off=0x2b61b0 'qcvss850.mbn'
+  off=0x2b61d0 'qcvss8180.mbn'
+  off=0x2b61f0 'qcvss7180.mbn'
+  off=0x2b6210 'qcvss8280.mbn'
+FRAG qcdxkmsuc ascii string_hits=0
+FRAG qcdxkmsuc utf16le string_hits=4
+  off=0x2a3e28 'qcdxkmsuc850.mbn'
+  off=0x2a3e50 'qcdxkmsuc8180.mbn'
+  off=0x2a3e78 'qcdxkmsuc7180.mbn'
+  off=0x2a3ea0 'qcdxkmsuc8280.mbn'
+FRAG suc ascii string_hits=4
+  off=0x12d9c8 'VedSubmitCommands overriding status with SUCCESS '
+  off=0x12dd28 'VedSubmitCommandsVirtual overriding status with SUCCESS '
+  off=0x130c70 'VedProcessCommands overriding status with STATUS_SUCCESS!! '
+  off=0x2b0ce8 'worker thread terminated successfully'
+FRAG suc utf16le string_hits=4
+  off=0x2a3e28 'qcdxkmsuc850.mbn'
+  off=0x2a3e50 'qcdxkmsuc8180.mbn'
+  off=0x2a3e78 'qcdxkmsuc7180.mbn'
+  off=0x2a3ea0 'qcdxkmsuc8280.mbn'
+FRAG qcdxkm ascii string_hits=1
+  off=0x18c370 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\miniport\\ARM64\\Release\\qcdxkm7180.pdb'
+FRAG qcdxkm utf16le string_hits=6
+  off=0x2a3e28 'qcdxkmsuc850.mbn'
+  off=0x2a3e50 'qcdxkmsuc8180.mbn'
+  off=0x2a3e78 'qcdxkmsuc7180.mbn'
+  off=0x2a3ea0 'qcdxkmsuc8280.mbn'
+  off=0x2b7cb8 'qcdxkm7180.sys'
+  off=0x2b7dd4 'qcdxkm7180.sys'
+FRAG 7150 ascii string_hits=0
+FRAG 7150 utf16le string_hits=0
+BACKSLASH_STRINGS ascii count=97
+  off=0xdee7 'yh\\@y'
+  off=0x483ab 'T(A\\'
+  off=0x8f05b '5(\\@'
+  off=0xb16ca '(6 \\@'
+  off=0xbf578 '(@\\8Ja'
+  off=0xc7832 '@y)\\@'
+  off=0xe99d7 '9*\\A'
+  off=0xf89e8 '(\\(6I'
+  off=0x11391b '\\h"`'
+  off=0x11505f '\\) @'
+  off=0x12a49f '\\(-L'
+  off=0x12a4eb '\\S:t'
+  off=0x12b007 '\\(-L'
+  off=0x12b087 '\\XG^'
+  off=0x12b24b '\\z+|'
+  off=0x12c1b8 '\\??\\C:\\Windows\\%s'
+  off=0x12c218 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\src\\vedEngineApi.c'
+  off=0x12f0c0 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\platform\\ved_v1\\platformV1.c'
+  off=0x12f238 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\src\\vedEscape.c'
+  off=0x1306a8 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\src\\vedEngineUtils.c'
+  off=0x131d08 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\src\\vedRPE.c'
+  off=0x131e38 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\src\\vedHfiSyncV2.c'
+  off=0x131fe8 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\src\\vedBDebug.c'
+  off=0x132218 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\src\\vedPower.c'
+  off=0x132660 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\src\\vedHfi.c'
+  off=0x1328b8 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\src\\vedPowerHonest.c'
+  off=0x132a60 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\platform\\HfiVenus5XHT\\vedHfi5XHT.c'
+  off=0x132b58 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\src\\vedSmmuV3.c'
+  off=0x1336d8 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\src\\vedPowerLegacy.c'
+  off=0x133848 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\platform\\HfiVenus3XHT\\vedHfi3XHT.c'
+  off=0x133950 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\platform\\HfiVenus6XHT\\vedHfi6XHT.c'
+  off=0x133a48 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\platform\\HfiVenus2X\\vedHfi2X.c'
+  off=0x133ac8 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\src\\vedSmmuV2.c'
+  off=0x134838 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\platform\\HfiVenus4XHT\\vedHfi4XHT.c'
+  off=0x134a70 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\src\\vedCommand.c'
+  off=0x13a478 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\src\\vedCommandUtils.c'
+  off=0x13c9f0 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\src\\vedHfiSyncV1.c'
+  off=0x13da30 '\\SystemRoot\\%s'
+  off=0x13f8e8 '\\??\\C:\\Data\\test\\%s'
+  off=0x1418d0 ' !"#$%&\'()*+,-./0123456789:;<=>?@abcdefghijklmnopqrstuvwxyz[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~'
+BACKSLASH_STRINGS utf16le count=44
+  off=0x12bd18 '\\Device\\DxgKrnl'
+  off=0x12bd38 '\\Registry\\Machine\\System\\CurrentControlSet\\Services\\DXGKrnl'
+  off=0x12c030 '\\BaseNamedObjects\\GraphicsImpulse'
+  off=0x12c0d8 '\\Registry\\Machine\\System\\CurrentControlSet\\Services\\qcdispproxy'
+  off=0x12c158 '\\Device\\qcdispproxy'
+  off=0x13d1b0 '\\Device\\RPEN'
+  off=0x13d450 '\\Callback\\QCDXDL_BACKLIGHT_CHANGE'
+  off=0x13d610 'Miniport\\BACKLIGHT'
+  off=0x13d670 'Miniport\\DISPLAY'
+  off=0x13e188 'Miniport\\ESD'
+  off=0x13e270 'Miniport\\LoadDriver'
+  off=0x13e2e0 '\\Registry\\Machine\\Software\\QCOM\\Drivers\\DxKMD\\Miniport\\Calibration\\Default'
+  off=0x13e9be 'l\\Registry\\Machine\\System\\CurrentControlSet\\Services'
+  off=0x13eb80 'Miniport\\DISPLAY\\Config'
+  off=0x13f880 'Miniport\\IRQPolling'
+  off=0x142c60 '\\Registry\\Machine\\System\\CurrentControlSet\\Control\\GraphicsDrivers\\MemoryManager'
+  off=0x142fd0 '\\SystemRoot\\system32\\qcdxsrmstore.dat'
+  off=0x143030 '\\SystemRoot\\system32\\qcdxsrmstore.dat'
+  off=0x18a480 '\\_SB.GPU_FrequencyKHz'
+  off=0x18a4b0 '\\_SB.GPU_BandwidthIB_KBps'
+  off=0x18a7c0 '\\SystemRoot\\System32\\drivers\\qcdispproxy.sys'
+  off=0x18aff0 '\\Callback\\QCDXDL_EVT_REGISTER'
+  off=0x18b030 '\\Callback\\QCDXDL_EVT_UNREGISTER'
+  off=0x18b070 '\\Callback\\QCDXDL_AW'
+  off=0x18b098 '\\Callback\\QCDXDL_AR'
+  off=0x18b270 '\\SystemRoot\\System32\\drivers\\paneldriver.sys'
+  off=0x18b330 '\\SystemRoot\\System32\\drivers\\bridgedriver.sys'
+  off=0x18b3c0 '\\Registry\\Machine\\System\\CurrentControlSet\\Services\\paneldriver'
+  off=0x18b480 '\\Registry\\Machine\\System\\CurrentControlSet\\Services\\bridgedriver'
+  off=0x18b538 '\\Device\\paneldriver'
+  off=0x18b580 '\\Device\\bridgedriver'
+  off=0x2a2ca0 '\\REGISTRY\\MACHINE\\Software\\QCOM\\Drivers\\DxKMD'
+  off=0x2a2d00 '\\REGISTRY\\MACHINE\\Software\\QCOM\\Drivers\\DxShared'
+  off=0x2a3098 '\\REGISTRY\\MACHINE\\'
+  off=0x2a3548 'QCOM\\OPM_PUB.PROVISION'
+  off=0x2a3578 'QCOM\\OPM_PRIV.PROVISION'
+  off=0x2a3690 '\\DosDevices\\C:\\data\\users\\public\\documents\\QdssTrace.bin'
+  off=0x2a3720 '\\REGISTRY\\MACHINE\\SYSTEM\\CurrentControlSet\\services\\qcqdss\\Parameters'
+  off=0x2a37b0 'Miniport\\QDSS'
+  off=0x2a3eee 'e\\Callback\\PEPLTVRGFXRestrictionCB'
+
+==NEAR PIL_LOAD ascii 0x2ad300-0x2ad700==
+off=0x2ad310 'FATAL:VedHfiInterfaceQueuesInit failed in VedHfiReset 0x%.8x 0x%.8x '
+off=0x2ad358 'FATAL:VedHfiMMApInit failed in VedHfiReset'
+off=0x2ad388 'FATAL:VedHfiMMApInit failed in VedHfiReset 0x%.8x 0x%.8x '
+off=0x2ad3c8 'Initialize Core'
+off=0x2ad3d8 'Setting HFI_CTRL_INIT'
+off=0x2ad3f0 'Waiting for ctrlStatus'
+off=0x2ad408 'FATAL:Firmware getting out of reset failed in VedHfiReset'
+off=0x2ad448 'FATAL:Firmware getting out of reset failed in VedHfiReset 0x%.8x 0x%.8x '
+off=0x2ad498 'Calling IOCTL_PIL_TZ_LOAD_IMAGE'
+off=0x2ad4b8 'FATAL:Chipfamily not supported'
+off=0x2ad4d8 'FATAL:Chipfamily not supported 0x%.8x 0x%.8x '
+off=0x2ad508 'FATAL:Failed to open Venus image file'
+off=0x2ad530 'FATAL:Failed to open Venus image file 0x%.8x 0x%.8x '
+off=0x2ad568 'FATAL:IOCTL_PIL_TZ_LOAD_IMAGE failed in VedPilLoad'
+off=0x2ad5a0 'FATAL:IOCTL_PIL_TZ_LOAD_IMAGE failed in VedPilLoad 0x%.8x 0x%.8x '
+off=0x2ad5e8 'FATAL:IOCTL_PIL_UNLOAD_IMAGE failed in VedPilUnload'
+off=0x2ad620 'FATAL:IOCTL_PIL_UNLOAD_IMAGE failed in VedPilUnload 0x%.8x 0x%.8x '
+off=0x2ad668 'VedInitVideoCore:ePowerTransType'
+off=0x2ad690 'FATAL:Failed to acquire mutex'
+off=0x2ad6b0 'FATAL:Failed to acquire mutex 0x%.8x 0x%.8x '
+off=0x2ad6e0 'FATAL:VedWrapperInit failed in VedInitVideoCore'
+
+==NEAR qcvss TABLE utf16 0x2b6000-0x2b6300==
+off=0x2b6090 'qcvss8974.mbn'
+off=0x2b60b0 'qcvss8626.mbn'
+off=0x2b60d0 'qcvss8916.mbn'
+off=0x2b60f0 'qcvss8994.mbn'
+off=0x2b6110 'qcvss8909.mbn'
+off=0x2b6130 'qcvss8996.mbn'
+off=0x2b6150 'qcvss8952.mbn'
+off=0x2b6170 'qcvss8953.mbn'
+off=0x2b6190 'qcvss8998.mbn'
+off=0x2b61b0 'qcvss850.mbn'
+off=0x2b61d0 'qcvss8180.mbn'
+off=0x2b61f0 'qcvss7180.mbn'
+off=0x2b6210 'qcvss8280.mbn'
+
+==NEAR suc TABLE utf16 0x2a3c00-0x2a4100==
+off=0x2a3de8 'GraphicsClientRegisterConfig'
+off=0x2a3e28 'qcdxkmsuc850.mbn'
+off=0x2a3e50 'qcdxkmsuc8180.mbn'
+off=0x2a3e78 'qcdxkmsuc7180.mbn'
+off=0x2a3ea0 'qcdxkmsuc8280.mbn'
+off=0x2a3eee 'e\\Callback\\PEPLTVRGFXRestrictionCB'
+off=0x2a3f38 '\\Device\\QCOM_PEPDriver'
+off=0x2a3f78 'Width'
+off=0x2a3f88 'Miniport\\PanelOverride'
+off=0x2a3fb8 'Height'
+off=0x2a4040 'PanelEdid'
+off=0x2a4058 'Display'
+
+==NEAR sampleap ascii/utf16==
+A off=0x2a6620 'ActivateInterfaceCb failed for hSCMInterface in CryptoInitSCM 0x%.8x 0x%.8x '
+A off=0x2a6670 'CryptoInitSCM Failed '
+A off=0x2a6688 'CryptoInitSCM Failed  0x%.8x 0x%.8x '
+A off=0x2a66b0 'sampleap.mbn'
+A off=0x2a6700 'Sending IOCTL_SCM_SECURE_APP_START_COMMAND'
+A off=0x2a6730 'IOCTL_SCM_SECURE_APP_START_COMMAND failed secLoadRes.status ntStatus '
+A off=0x2a6778 'IOCTL_SCM_SECURE_APP_START_COMMAND failed secLoadRes.status ntStatus '
+A off=0x2a67be ' 0x%.8x 0x%.8x '
+A off=0x2a67d0 'CryptoPreparePayloadSecureApp: Invalid pSecSendCmdReq Or pSecSendCmdRsp'
+U off=0x2a66c0 'C:\\Data\\Test\\bin\\sampleap.mbn'
+
+==%s format strings all encodings detailed==
+ascii off=0x12c1b8 '\\??\\C:\\Windows\\%s'
+ascii off=0x12eb80 '~~QCKMD~~ ERROR:         SFR Data:%s 0x%.8x - %s, line %d'
+ascii off=0x131f78 'HFI_MSG:<0x%x:0x%x:0x%x:0x%x>: %s '
+ascii off=0x134b58 'VedHfiSessionInit FW Version:%s 0x%.8x'
+ascii off=0x13d4e0 '%s%s%d%s'
+ascii off=0x13d4f0 '%s%s'
+ascii off=0x13d809 'Smooth Brightness: %s'
+ascii off=0x13d851 'Content Adaptive Brightness (CABL): %s'
+ascii off=0x13d8d8 'CABL Power Savings Mode: %s'
+ascii off=0x13d9f0 '%s%s%s'
+ascii off=0x13da30 '\\SystemRoot\\%s'
+ascii off=0x13daa0 'Kernel Mode Driver Created On: %s %s'
+ascii off=0x13dd28 'Display Type: %s'
+ascii off=0x13dd59 'Mode Set: %s (Index:%i)'
+ascii off=0x13ddb9 'Display State: %s'
+ascii off=0x13ddd8 'VSync Interrupt: %s'
+ascii off=0x13def9 'Destination scaler enabled: %s'
+ascii off=0x13dfb0 'LayerID %s: - srcRec:%4lux%-4lu dstRec:%4lux%-4lu zOrder:%-2lu Fmt:%s%s%s'
+ascii off=0x13e110 'Component State: %s'
+ascii off=0x13efd0 'Connection Status: %s'
+ascii off=0x13efe8 'Failsafe Mode: %s'
+ascii off=0x13f020 'Sink Identification String: %s'
+ascii off=0x13f0a8 'Branch Identification String: %s'
+ascii off=0x13f598 'DSC Status: %s'
+ascii off=0x13f610 'FEC Status: %s'
+ascii off=0x13f8e8 '\\??\\C:\\Data\\test\\%s'
+ascii off=0x2a29a8 '%s\\%s'
+ascii off=0x2a2a48 '\\\\REGR\\%s'
+ascii off=0x2a3b98 'DCVS\\%s'
+ascii off=0x2a5213 '%s 0x%.8x'
+ascii off=0x2ad178 'VedHfiSessionInit FW Version:%s 0x%.8x'
+ascii off=0x2b3b20 'FW Version:%s 0x%.8x'
+
+==CHIPFAMILY / SoC strings==
+ascii off=0x12c360 'FATAL:vedDeInitPlatformConfigs failed in VedStopEngine'
+ascii off=0x12c398 'FATAL:vedDeInitPlatformConfigs failed in VedStopEngine 0x%.8x 0x%.8x '
+ascii off=0x12f0c0 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\platform\\ved_v1\\platformV1.c'
+ascii off=0x132a60 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\platform\\HfiVenus5XHT\\vedHfi5XHT.c'
+ascii off=0x1335e8 'NOCErrInfo: No info present for this SOC!!! '
+ascii off=0x133618 'NOCErrInfo: No info present for this SOC!!!  0x%.8x 0x%.8x '
+ascii off=0x133848 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\platform\\HfiVenus3XHT\\vedHfi3XHT.c'
+ascii off=0x133950 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\platform\\HfiVenus6XHT\\vedHfi6XHT.c'
+ascii off=0x133a48 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\platform\\HfiVenus2X\\vedHfi2X.c'
+ascii off=0x133d98 'FATAL:MultiHitFault,FaultAssocWSL'
+ascii off=0x133dc0 'FATAL:MultiHitFault,FaultAssocWSL 0x%.8x 0x%.8x '
+ascii off=0x134838 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\platform\\HfiVenus4XHT\\vedHfi4XHT.c'
+ascii off=0x18c370 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\miniport\\ARM64\\Release\\qcdxkm7180.pdb'
+ascii off=0x2a6e98 'FATAL:vedInitPlatformConfigs failed'
+ascii off=0x2a6ec0 'FATAL:vedInitPlatformConfigs failed 0x%.8x 0x%.8x '
+ascii off=0x2a9088 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\platform\\ved_v1\\platformV1.c'
+ascii off=0x2a9510 'NON_FATAL:MmMapIoSpace for QTimer 845/7180 fail'
+ascii off=0x2a9540 'NON_FATAL:MmMapIoSpace for QTimer 845/7180 fail 0x%.8x 0x%.8x '
+ascii off=0x2a9580 'QTimer freq 845/7180'
+ascii off=0x2a9598 'vedInitPlatformConfigs Venus444 HT/LT'
+ascii off=0x2a9648 'vedInitPlatformConfigs Venus510'
+ascii off=0x2a96f0 'vedInitPlatformConfigs Venus610'
+ascii off=0x2a9710 'FATAL:Unknown nHWVersion in vedInitPlatformConfigs V1'
+ascii off=0x2a9748 'FATAL:Unknown nHWVersion in vedInitPlatformConfigs V1 0x%.8x 0x%.8x '
+ascii off=0x2a9790 'vedInitPlatformConfigs: bEncInitResourceSupport ='
+ascii off=0x2a97c8 'vedDeInitPlatformConfigs: 343 MmUnmapIoSpace'
+ascii off=0x2a97f8 'vedDeInitPlatformConfigs: 444 HT/LT MmUnmapIoSpace'
+ascii off=0x2a9830 'vedDeInitPlatformConfigs: 510 MmUnmapIoSpace'
+ascii off=0x2a9860 'vedDeInitPlatformConfigs: 610 MmUnmapIoSpace'
+ascii off=0x2a9890 'FATAL:Unknown HW Version in vedDeInitPlatformConfigs V1'
+ascii off=0x2a98c8 'FATAL:Unknown HW Version in vedDeInitPlatformConfigs V1 0x%.8x 0x%.8x '
+ascii off=0x2ad4b8 'FATAL:Chipfamily not supported'
+ascii off=0x2ad4d8 'FATAL:Chipfamily not supported 0x%.8x 0x%.8x '
+ascii off=0x2b0da0 ' VedPerfCtrlInitPlatformCommon: Not all ACPI resources used'
+ascii off=0x2b12a8 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\platform\\HfiVenus5XHT\\vedHfi5XHT.c'
+ascii off=0x2b1e38 'FATAL:VcmAssoc failed in VedVcmCreate'
+ascii off=0x2b1e60 'FATAL:VcmAssoc failed in VedVcmCreate 0x%.8x 0x%.8x '
+ascii off=0x2b1f70 'FATAL:VcmDeassoc failed in VedStopEngine'
+ascii off=0x2b1fa0 'FATAL:VcmDeassoc failed in VedStopEngine 0x%.8x 0x%.8x '
+ascii off=0x2b32f0 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\platform\\HfiVenus3XHT\\vedHfi3XHT.c'
+ascii off=0x2b3478 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\platform\\HfiVenus6XHT\\vedHfi6XHT.c'
+ascii off=0x2b38f0 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\platform\\HfiVenus2X\\vedHfi2X.c'
+ascii off=0x2b4360 'Z:\\b\\WP\\direct3d_kmd\\rel\\10.7\\kmd\\driver\\vidLib\\platform\\HfiVenus4XHT\\vedHfi4XHT.c'
+utf16 off=0x13e940 'PlatformInternal#FlagVal'
+utf16 off=0x13e978 'PlatformInternal#FlagMask'
+utf16 off=0x2a3e78 'qcdxkmsuc7180.mbn'
+utf16 off=0x2b61f0 'qcvss7180.mbn'
+utf16 off=0x2b7cb8 'qcdxkm7180.sys'
+utf16 off=0x2b7dd4 'qcdxkm7180.sys'
+
+==715 fragment/raw==
+715 ascii 0 utf16 0 ci_ascii 0
+7180 ascii 4 utf16 4 ci_ascii 4
+qcvss7150 ascii 0 utf16 0 ci_ascii 0
+qcdxkmsuc7150 ascii 0 utf16 0 ci_ascii 0
+GFXSUC ascii 0 utf16 0 ci_ascii 0
+gfxsuc ascii 0 utf16 0 ci_ascii 0
+GraphicsGmu ascii 1 utf16 0 ci_ascii 1
+suc7150 ascii 0 utf16 0 ci_ascii 0
+
+==INF qcdx7150.inf live lines==
+INF vendor/drivers/Drivers/Graphics/DXKM/qcdx7150.inf enc=utf-16 size=77110
+23: [DestinationDirs]
+29: QCDX.Files.NTarm_13   = 13
+30: QCDX.Files.NTarm_11   = 11
+31: QCDX.Files.NTarm_10   = 10, SysWow64
+32: QCDX.Files.NTarm_10_2 = 10, SysArm32
+33: QCDX.Files.NTarm_10_3 = 10, SyChpe32
+39: qcdxkm7150.sys         = 0,,
+60: qcvss7150.mbn              = 0,,
+61: qcdxkmsuc7150.mbn          = 0,,
+112: CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10, QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3
+118: CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10,    QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3
+124: CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10,    QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3
+130: CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10,    QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3
+136: CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10,    QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3
+262: ServiceBinary = %13%\qcdxkm7150.sys
+292: [QCDX.Files.NTarm_13]
+293: qcdxkm7150.sys
+307: [QCDX.Files.NTarm_11]
+310: qcvss7150.mbn,,,            0x00004000
+311: qcdxkmsuc7150.mbn,,,        0x00004000
+313: [QCDX.Files.NTarm_10]
+323: [QCDX.Files.NTarm_10_2]
+326: [QCDX.Files.NTarm_10_3]
+INF vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf enc=?? size=4360
+
+==INF sections around CopyFiles dest==
+55: qcdxarm64xcompiler7150.DLL = 0,,
+56: qcdx12x86um7150.dll        = 0,,
+57: qcdxx86compiler7150.DLL    = 0,,
+58: qchdcpumd7150.dll          = 0,,
+59: qcdx11x86um7150.dll        = 0,,
+60: qcvss7150.mbn              = 0,,
+61: qcdxkmsuc7150.mbn          = 0,,
+62: qcdx11arm32um7150.dll      = 0,,
+63: qcdxarm32compiler7150.DLL  = 0,,
+64: qcdx12arm32um7150.dll      = 0,,
+65: qcdx11chpeum7150.dll       = 0,,
+66: qcdx12chpeum7150.dll       = 0,,
+67: qcdxchpecompiler7150.dll   = 0,,
+68: 
+69: qcdxsdarm64x.dll = 0,,
+255: AddService = QCDX, 0x00000002, QCDX_Service,
+256: 
+257: [QCDX_Service]
+258: DisplayName   = %ServiceName%
+259: ServiceType   = %SERVICE_KERNEL_DRIVER%
+260: StartType     = %SERVICE_DEMAND_START%
+261: ErrorControl  = %SERVICE_ERROR_IGNORE%
+262: ServiceBinary = %13%\qcdxkm7150.sys
+263: 
+264: ;
+265: ; Component Installation
+266: ;
+267: [QCDX_Inst.NT.Components]
+268: AddComponent = QDCMLibrary,, QDCMlib_Inst
+269: 
+270: [QDCMlib_Inst]
+271: ComponentIDs = VEN_QCOM&DEV_143A&SWC_QDCM7150
+272: 
+273: ;
+274: ; Display Adapter Specific Settings
+275: ;
+276: [QCDX_SoftwareDeviceSettings]
+277: HKR,, InstalledDisplayDrivers,     %REG_MULTI_SZ%, qcdx11arm64xum7150,    qcdx11arm64xum7150,          qcdx11arm64xum7150,          qcdx12arm64xum7150
+278: HKR,, VgaCompatible,               %REG_DWORD%,    0
+279: HKR,, UserModeDriverName,          %REG_MULTI_SZ%, <>,                    %13%\qcdx11arm64xum7150.dll, %13%\qcdx11arm64xum7150.dll, %13%\qcdx12arm64xum7150.dll
+280: HKR,, UserModeDriverNameWow,       %REG_MULTI_SZ%, <>,                    qcdx11x86um7150.dll,         qcdx11x86um7150.dll,         qcdx12x86um7150.dll
+281: HKR,, UserModeDriverNameWow2,      %REG_MULTI_SZ%, <>,                    %13%\qcdx11arm32um7150.dll,  %13%\qcdx11arm32um7150.dll,  %13%\qcdx12arm32um7150.dll
+282: HKR,, UserModeDriverNameX64,       %REG_MULTI_SZ%, ""
+283: HKR,, ContentProtectionDriverName, %REG_SZ%,       qchdcpumd7150.dll
+284: HKR,, GpuStatisticsDriverName,     %REG_SZ%,       %13%\qcdxsdarm64x.dll
+285: HKR,, GpuStatisticsDriverNameWow,  %REG_SZ%,       qcdxsdx86.dll
+286: HKR,, GpuStatisticsDriverNameWow2, %REG_SZ%,       %13%\qcdxsdarm32.dll
+287: 
+288: [QCDX_PanelcfgOverrides]
+289: HKR, Miniport\DISPLAY\Config, PanelCfg1BrightnessMinLuminance, %REG_DWORD%, 200
+290: HKR, Miniport\DISPLAY\Config, PanelCfg1BrightnessMaxLuminance, %REG_DWORD%, 319970
+291: 
+292: [QCDX.Files.NTarm_13]
+293: qcdxkm7150.sys
+294: qcdx11arm32um7150.dll
+295: qcdxarm32compiler7150.DLL
+296: qcdx12arm32um7150.dll
+297: qcdx11arm64xum7150.dll
+298: qcdx12arm64xum7150.dll
+299: qcdxarm64xcompiler7150.DLL
+300: qcvidencarm64xmfth2647150.DLL
+301: qcvidencarm64xmfthevc7150.DLL
+302: qcvidencmfth2647150.DLL
+303: qcvidencmfthevc7150.DLL
+304: qcdxsdarm32.dll
+305: qcdxsdarm64x.dll
+306: 
+307: [QCDX.Files.NTarm_11]
+308: qcvidencarm64xum7150.DLL,,, 0x00004000
+309: qchdcpumd7150.dll,,,        0x00004000
+310: qcvss7150.mbn,,,            0x00004000
+311: qcdxkmsuc7150.mbn,,,        0x00004000
+312: 
+313: [QCDX.Files.NTarm_10]
+314: qcdx11x86um7150.dll,,,                                0x00004000
+315: qcdxx86compiler7150.DLL,,,                            0x00004000
+316: qcdx12x86um7150.dll,,,                                0x00004000
+317: qcvidencum7150.DLL,      qcvidencx86um7150.DLL,,      0x00004000
+318: qcvidencmfth2647150.DLL, qcvidencx86mfth2647150.DLL,, 0x00004000
+319: qcvidencmfthevc7150.DLL, qcvidencx86mfthevc7150.DLL,, 0x00004000
+
+INF_LIVE vendor/drivers/Drivers/Graphics/DXKM/qcdx7150.inf lines=369 size=77110
+1: ;
+2: ; Copyright (c) 2017-2021 Qualcomm Technologies, Inc.
+3: ; All Rights Reserved.
+4: ; Confidential and Proprietary - Qualcomm Technologies, Inc.
+5: ;
+6: ; Module Name:
+7: ;
+8: ;    qcdx7150.inf
+9: ;
+10: ; Abstract:
+11: ;
+12: ;    Inf file for Qualcomm WDDM DirectX drivers for Windows
+13: ;
+14: [Version]
+15: Signature   = "$Windows NT$"
+16: Class       = Display
+17: ClassGUID   = {4d36e968-e325-11ce-bfc1-08002be10318}
+18: Provider    = %QC%
+19: DriverVer   = 11/17/2023, 27.20.1000.0000
+20: CatalogFile = qcdx7150.cat
+21: PnpLockDown = 1
+22: 
+23: [DestinationDirs]
+24: ; 12 = drivers
+25: ; 11 = system32
+26: ; 10 = SysWow64
+27: ; 13 = system32\FileRepository\DriverStore
+28: 
+29: QCDX.Files.NTarm_13   = 13
+30: QCDX.Files.NTarm_11   = 11
+31: QCDX.Files.NTarm_10   = 10, SysWow64
+32: QCDX.Files.NTarm_10_2 = 10, SysArm32
+33: QCDX.Files.NTarm_10_3 = 10, SyChpe32
+34: 
+35: [SourceDisksNames]
+243: AddService = QCDX, 0x00000002, QCDX_Service,
+246: AddService = QCDX, 0x00000002, QCDX_Service,
+249: AddService = QCDX, 0x00000002, QCDX_Service,
+252: AddService = QCDX, 0x00000002, QCDX_Service,
+255: AddService = QCDX, 0x00000002, QCDX_Service,
+262: ServiceBinary = %13%\qcdxkm7150.sys
+
+INF_LIVE vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf lines=69 size=4360
+1: ;/*++
+2: ;
+3: ;Copyright (c) 2013-2015,2020 by Qualcomm Technologies, Incorporated.  All Rights Reserved.
+4: ;
+5: ;Module Name:
+6: ;    qcpilext.INX
+7: ;
+8: ;Abstract:
+9: ;    Installs the extension registry items for Peripheral Image Loader (PIL) driver.
+10: ;
+11: ;--*/
+12: 
+13: [Version]
+14: Signature   = "$WINDOWS NT$"
+15: Class       = Extension
+16: ClassGuid   = {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+17: ExtensionId = {8AB9D1D1-199E-482C-A2C9-C11F660260E6}
+18: Provider    = %QUALCOMM%
+19: DriverVer   = 06/22/2025, 1.0.2160.0000
+20: CatalogFile = qcpilext7150.cat
+21: PnpLockdown = 1
+22: 
+23: ;*****************************************
+24: ; PIL  Install Section
+25: ;*****************************************
+26: 
+27: [Manufacturer]
+28: %QUALCOMM% = QC, NTARM64.10.0...16299
+29: 
+30: [QC.NTARM64.10.0...16299]
+31: %PIL.DeviceDesc% = PIL_Device_Ext, ACPI\VEN_QCOM&DEV_14DF&SUBSYS_IDP07150
+32: %PIL.DeviceDesc% = PIL_Device_Ext, ACPI\VEN_QCOM&DEV_14DF&SUBSYS_SEC07150
+33: %PIL.DeviceDesc% = PIL_Device_Ext, ACPI\VEN_QCOM&DEV_14DF&SUBSYS_IDPA7150
+34: %PIL.DeviceDesc% = PIL_Device_Ext, ACPI\VEN_QCOM&DEV_14DF&SUBSYS_QRD07150
+35: %PIL.DeviceDesc% = PIL_Device_Ext, ACPI\VEN_QCOM&DEV_14DF&SUBSYS_QRDA7150
+43: HKR, SubsystemLoad\MBA,    MemoryAlignment, %REG_DWORD%, 0x00100000
+44: HKR, SubsystemLoad\WCNSS,  MemoryAlignment, %REG_DWORD%, 0x00100000
+45: HKR, SubsystemLoad\VENUS,  MemoryAlignment, %REG_DWORD%, 0
+46: HKR, SubsystemLoad\IPA,    MemoryAlignment, %REG_DWORD%, 0x00100000
+47: HKR, SubsystemLoad\GFXSUC, MemoryAlignment, %REG_DWORD%, 0x00001000
+51: HKR, SubsystemLoad\WCNSS, MemoryReservation, %REG_DWORD%, 0x00180000
+53: HKR, SubsystemLoad\VENUS, MemoryReservation, %REG_DWORD%, 0x00500000
+55: HKR, SubsystemLoad\IPA, MemoryReservation, %REG_DWORD%, 0x00100000
+57: HKR, SubsystemLoad\GFXSUC, MemoryReservation, %REG_DWORD%, 0x00005000
+
+FILENAME_WALK vendor/drivers:
+*qcvss* ['vendor/drivers/Drivers/Graphics/DXKM/qcvss7150.mbn size=1159200']
+*gmu* []
+*GMU* []
+*dxkm* ['vendor/drivers/Drivers/Graphics/DXKM/qcdxkmsuc7150.mbn size=14272', 'vendor/drivers/Drivers/Graphics/DXKM/qcdxkm7150.sys size=2875504']
+
+Single-backslash raw counts:
+qcdxkm7150.sys bs_ascii 1750 bs_utf16 337 dbl_ascii 2
+qcvss7150.mbn bs_ascii 1970 bs_utf16 216 dbl_ascii 20
+qcdxkmsuc7150.mbn bs_ascii 9 bs_utf16 0 dbl_ascii 0

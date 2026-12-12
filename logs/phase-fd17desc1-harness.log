@@ -1,0 +1,61 @@
+PASS  fd17 img sha pinned  f155fde385ac
+PASS  fd17 img size 1564672  1564672
+PASS  fd17 gzip EOF + unused DTB 388050  ks=1559184
+PASS  fd17 embedded FD sha pinned size 3145728  1521ec9d51ec
+PASS  fd17 descriptor count 89 arr 0xc070  count=89 arr=0xc070
+PASS  fd17 table raw sha pinned  71271130f2f5
+PASS  fd17 pads zero
+PASS  fd17 tokens DXE Heap=3 Heap0=2 Upper=0  all=3 heap0=2
+PASS  fd17 img read-only hash stable
+PASS  fd16 img sha pinned  daf48e92b02f
+PASS  fd16 gzip EOF + unused DTB 388050  ks=1559078
+PASS  fd16 embedded FD sha pinned size 3145728  1b12a6d27987
+PASS  fd16 descriptor count 89 arr 0xc070  count=89 arr=0xc070
+PASS  fd16 table raw sha pinned  71271130f2f5
+PASS  fd16 pads zero
+PASS  fd16 tokens DXE Heap=3 Heap0=2 Upper=0  all=3 heap0=2
+PASS  fd16 img read-only hash stable
+PASS  orig img sha pinned  82aad9fb61a6
+PASS  orig gzip EOF + unused DTB 388050  ks=1483259
+PASS  orig embedded FD sha pinned size 3145728  b908c6658121
+PASS  orig descriptor count 71 arr 0xb070  count=71 arr=0xb070
+PASS  orig table raw sha pinned  7430425217f8
+PASS  orig pads zero
+PASS  orig tokens DXE Heap=3 Heap0=2 Upper=0  all=3 heap0=2
+PASS  orig img read-only hash stable
+PASS  fd17 DXE Heap 0x9A917000+0x012E9000 x1 idx28 off0xC850 fields
+PASS  fd16 DXE Heap 0x9A917000+0x012E9000 x1 idx28 off0xC850 fields
+PASS  no DXE Heap Upper parsed fd17/fd16
+PASS  fd17 WLAN MSA parsed x1
+PASS  diff fd17-vs-fd16 common=89 only_fd17=0 only_fd16=0 changed=0 UNKNOWN=0  common=89 only_fd17=0 only_fd16=0
+PASS  fd17-vs-fd16 order+raw bytes identical
+PASS  fd17-vs-fd16 table sha identical pinned
+PASS  diff fd17-vs-orig common=68 only_fd17=21 only_orig=3 (MEMMAP1 R-rows)  common=68 only_fd17=21 only_orig=3
+PASS  cap128 margin 39 both fd17/fd16
+PASS  Conv totals fd17/fd16 0x125415000
+PASS  OVERLAPS-4-PRISTINE-UNCHANGED exact set+sizes both sides  fd17=[(('APSS_WDT_TMR1', 'QTIMER'), '0x100000'), (('DISP_CC', 'MDSS'), '0x34000'), (('GPU_CC', 'GPU_CPR'), '0x6000'), (('IMEM Base', 'IMEM Cookie Base'), '0x1000')]
+PASS  audit token FD17DESC-IDENTICAL-FD16
+PASS  audit token f155fde385ac2758ebed2dca18b40861b4107ceaea8d
+PASS  audit token 1521ec9d51ec47df04c37faa09582e7478dbd7f1dd2d
+PASS  audit token 1b12a6d27987ad483dff83df5a90605fbdcc35f3ae3d
+PASS  audit token daf48e92b02f971b05ef127f0d384d13c80e126b0bbb
+PASS  audit token 71271130f2f56ee962eda908b85a7e7ec4c9ffcf9ea7
+PASS  audit token 7430425217f8eda604c704ff29e00adefea470ccc55f
+PASS  audit token 0x9A917000
+PASS  audit token 0x012E9000
+PASS  audit token 0xC070
+PASS  audit token 0xC850
+PASS  audit token OVERLAPS-4-PRISTINE-UNCHANGED
+PASS  audit token UNKNOWN=0
+PASS  audit token common=89
+PASS  audit token only_fd17=0
+PASS  audit token only_fd16=0
+PASS  audit token R08=1
+PASS  audit token R09=3
+PASS  audit token R11=3
+PASS  audit token R12=13
+PASS  audit token R18=1
+PASS  audit token count 89
+PASS  audit token 1564672
+PASS  audit token 3145728
+RESULT PASS

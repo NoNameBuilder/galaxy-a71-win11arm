@@ -1,0 +1,94 @@
+== all a71/a715/gta4l strings per DL file ==
+FILE recovery.img hits=1
+  HIT '=a714u<Jj'
+FILE recovery(1).img hits=41
+  HIT 'Samsung A71 PROJECT Rev0.0 (board-id,00)'
+  HIT 'tsp_sec/y771_a71_1l.bin'
+  HIT 'tsp_sec/y771_a71.bin'
+  HIT 'abov/a96t356_a71.bin'
+  HIT 'abov/a96t356_a71_sub.bin'
+  HIT 'Samsung A71 PROJECT Rev0.1 (board-id,01)'
+  HIT 'tsp_sec/y771_a71_1l.bin'
+  HIT 'tsp_sec/y771_a71.bin'
+  HIT 'abov/a96t356_a71.bin'
+  HIT 'abov/a96t356_a71_sub.bin'
+  HIT 'Samsung A71 PROJECT Rev0.2 (board-id,02)'
+  HIT 'tsp_sec/y771_a71_1l.bin'
+  HIT 'tsp_sec/y771_a71.bin'
+  HIT 'abov/a96t356_a71.bin'
+  HIT 'abov/a96t356_a71_sub.bin'
+  HIT 'Samsung A71 PROJECT Rev0.3 (board-id,03)'
+  HIT 'tsp_sec/y771_a71_1l.bin'
+  HIT 'tsp_sec/y771_a71.bin'
+  HIT 'abov/a96t356_a71.bin'
+  HIT 'abov/a96t356_a71_sub.bin'
+  HIT 'Samsung A71 PROJECT Rev0.4 (board-id,04)'
+  HIT 'tsp_sec/y771_a71_1l.bin'
+  HIT 'tsp_sec/y771_a71.bin'
+  HIT 'abov/a96t356_a71.bin'
+  HIT 'abov/a96t356_a71_sub.bin'
+  HIT 'Samsung A71 PROJECT Rev0.5 (board-id,05)'
+  HIT 'tsp_sec/y771_a71_1l.bin'
+  HIT 'tsp_sec/y771_a71.bin'
+  HIT 'abov/a96t356_a71.bin'
+  HIT 'abov/a96t356_a71_sub.bin'
+  HIT 'Samsung A71 PROJECT Rev0.6 (board-id,06)'
+  HIT 'tsp_sec/y771_a71_1l.bin'
+  HIT 'tsp_sec/y771_a71.bin'
+  HIT 'abov/a96t356_a71.bin'
+  HIT 'abov/a96t356_a71_sub.bin'
+  HIT 'Samsung A71 PROJECT Rev0.7 (board-id,07)'
+  HIT 'tsp_sec/y771_a71_1l.bin'
+  HIT 'tsp_sec/y771_a71.bin'
+  HIT 'abov/a96t356_a71.bin'
+  HIT 'abov/a96t356_a71_sub.bin'
+  HIT 'samsung/lineage_a71/a71:16/BP4A.251205.006/eng.androi:eng/release-keys'
+FILE twrp-3.7.1_12-0-gta4l.img.tar hits=1
+  HIT '=a714u<Jj'
+== twrp tar members ==
+TAR member name=recovery.img size=100663296
+== hakios a71 subtree logfs ==
+LOGFS /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:116:`SpecialLogPartition = "LOGFS:"`, is in the stock text but cannot be
+LOGFS /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:117:represented in the numeric descriptor. **Pending:** no `logfs` entry
+LOGFS /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:122:Two entries deliberately differ from stock: `EnableLogFsSyncInRetail` is `1`
+LOGFS /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:123:(stock `0`), intended so the bootloader's log also lands on `logfs`; with
+LOGFS /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:124:no `logfs` in the `sda` GPT that destination is **pending** verification
+LOGFS /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:285:There is no physical `vendor`, `system`, `logfs`, `logdump`, or `abl`
+LOGFS /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:185:stock value. Two keys are allowed to differ: EnableLogFsSyncInRetail
+LOGFS /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:186:was 1 where stock says 0 (firmware writing the logfs partition, which
+LOGFS /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:221:check(table.get("EnableLogFsSyncInRetail") == stock.get("EnableLogFsSyncInRetail") == 0,
+LOGFS /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:222:"EnableLogFsSyncInRetail is stock 0", f"table {table.get('EnableLogFsSyncInRetail')}")
+LOGFS /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:1191:"""The loader must never write Samsung's logfs partition on the A71.
+LOGFS /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:1194:A hardcoded u"logfs" entry there made the loader write its staged log
+LOGFS /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:1195:over logfs block 0 on every kernel return, whatever LOG_PARTITION the
+LOGFS /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:1196:board was built with (the A71 rule is logfs read-only, pulls via dd).
+LOGFS /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:1198:wants logfs writes passes -DLOG_PARTITION='u"logfs"' explicitly.
+LOGFS /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:1222:check('u"logfs"' not in code and '"logfs"' not in code.replace('u"logfs"', ""),
+LOGFS /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:1223:"no logfs literal in loader code")
+LOGFS /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/scripts/verify.py:2535:p = sub.add_parser("logstore", help="check the loader never writes the logfs partition")
+LOGFS /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/uefi/Platforms/Samsung/a71Pkg/Library/ConfigurationMapLib/ConfigurationMapLib.c:39:// the logfs partition in retail. Keep stock: this port never writes logfs;
+LOGFS /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/uefi/Platforms/Samsung/a71Pkg/Library/ConfigurationMapLib/ConfigurationMapLib.c:41:{"EnableLogFsSyncInRetail", 0x0},
+A71SUBTREE scope_files=54 logfs_lines=20
+== UniXNU scoped by-name logfs lines ==
+BYNAME /home/signalss/a71/UniXNU/docs/.vitepress/device-records/odin-3364789753.toml:44:next_action = ["First action on the next sighting of unit 11b5d7c3: scripts/read-boot-trace.py pull - stock recovery is rooted and mounts logfs read-only, so th
+BYNAME /home/signalss/a71/UniXNU/docs/.vitepress/device-records/odin-3364789753.toml:81:{ kind = "device", reference = "FACTS.md", command = "adb shell id; adb shell 'mount -o ro /dev/block/by-name/logfs /dev/logfs_ro; ls -l /dev/logfs_ro'; adb pul
+BYNAME /home/signalss/a71/UniXNU/docs/devices/odin-3364789753.md:148:- First action on the next sighting of unit 11b5d7c3: scripts/read-boot-trace.py pull - stock recovery is rooted and mounts logfs read-only, so this reads the v
+BYNAME /home/signalss/a71/UniXNU/docs/devices/odin-3364789753.md:270:Command: <code>adb shell id; adb shell 'mount -o ro /dev/block/by-name/logfs /dev/logfs_ro; ls -l /dev/logfs_ro'; adb pull each UefiLog*.txt; python3.13 scripts
+BYNAME /home/signalss/a71/UniXNU/docs/zh/devices/odin-3364789753.md:148:- First action on the next sighting of unit 11b5d7c3: scripts/read-boot-trace.py pull - stock recovery is rooted and mounts logfs read-only, so this reads the v
+BYNAME /home/signalss/a71/UniXNU/docs/zh/devices/odin-3364789753.md:270:Command: <code>adb shell id; adb shell 'mount -o ro /dev/block/by-name/logfs /dev/logfs_ro; ls -l /dev/logfs_ro'; adb pull each UefiLog*.txt; python3.13 scripts
+== project root md checks ==
+NEEDLE 82726912 hits=0
+NEEDLE gpt-head hits=2
+  STOCKAP-AUDIT.md:131:`gpt-header-sig`, `gpt-header-crc`, `gpt-entries-crc`, `gpt-entries`,
+  WINPEBUILD-AUDIT.md:85:copy with flipped GPT-header byte must FAIL (`SEED-DETECTED`,
+DONE2B
+recovery.img twrp 0 []
+recovery.img lineage 0 []
+recovery.img orangefox 0 []
+recovery(1).img twrp 0 []
+recovery(1).img lineage 1 ['samsung/lineage_a71/a71:16/BP4A.251205.006/eng.androi:eng/release-keys']
+recovery(1).img orangefox 0 []
+twrp-3.7.1_12-0-gta4l.img.tar twrp 0 []
+twrp-3.7.1_12-0-gta4l.img.tar lineage 0 []
+twrp-3.7.1_12-0-gta4l.img.tar orangefox 0 []
+TAR_INNER recovery.img 100663296 f380c3f3e884403c6ec475274a149c9b885a01d8eb4e261ed818c1333c7ace6f

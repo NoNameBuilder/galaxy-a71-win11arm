@@ -1,0 +1,368 @@
+== STAGED /home/signalss/galaxy-a71-win11arm/vendor/drivers/Drivers/Graphics/DXKM exists=True
+STAGED qcdx11arm32um7150.dll size=2003280 sha256=-
+STAGED qcdx11arm64xum7150.dll size=6601256 sha256=-
+STAGED qcdx11chpeum7150.dll size=3649088 sha256=-
+STAGED qcdx11x86um7150.dll size=2759432 sha256=-
+STAGED qcdx12arm32um7185.dll size=2811032 sha256=-
+STAGED qcdx12arm64xum7150.dll size=8472512 sha256=-
+STAGED qcdx12chpeum7150.dll size=4532280 sha256=-
+STAGED qcdx12x86um7150.dll size=3703544 sha256=-
+STAGED qcdx7150.cat size=893233 sha256=049e703b7251c7501b15f4cf7570a434f3c27cc2e8c449d0a15c158b507f3970
+STAGED qcdx7150.inf size=77110 sha256=f8c319e4dead69aa015257cf3c17576ddb7834c0c2eb630de45730c241b3e15b
+STAGED qcdxarm32compiler7150.dll size=8122248 sha256=-
+STAGED qcdxarm64xcompiler7150.dll size=23046080 sha256=-
+STAGED qcdxchpecompiler7150.dll size=13517904 sha256=-
+STAGED qcdxkm7150.sys size=2875504 sha256=02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c
+STAGED qcdxkmsuc7150.mbn size=14272 sha256=7f0744e28c89aaaa27d02c5314ceb7555d080cdc5a3a1e9183f62285a4734771
+STAGED qcdxsdarm32.dll size=912432 sha256=-
+STAGED qcdxsdarm64x.dll size=5016600 sha256=-
+STAGED qcdxsdchpe.dll size=2920216 sha256=-
+STAGED qcdxsdx86.dll size=1278608 sha256=-
+STAGED qcdxx86compiler7150.dll size=10083888 sha256=-
+STAGED qchdcpumd7150.dll size=72920 sha256=-
+STAGED qcvidencarm64xmfth2647150.dll size=1018584 sha256=-
+STAGED qcvidencarm64xmfthevc7150.dll size=1018584 sha256=-
+STAGED qcvidencarm64xum7150.dll size=202352 sha256=-
+STAGED qcvidencmfth2647150.dll size=404696 sha256=-
+STAGED qcvidencmfthevc7150.dll size=404696 sha256=-
+STAGED qcvidencum7150.dll size=89816 sha256=-
+STAGED qcvidencx86mfth2647150.dll size=449752 sha256=-
+STAGED qcvidencx86mfthevc7150.dll size=449752 sha256=-
+STAGED qcvidencx86um7150.dll size=98008 sha256=-
+STAGED qcvss7150.mbn size=1159200 sha256=da69392bbbb13acb6bb1cf339a449a04f23341cbdf841b3c681ee00adebcaf1d
+
+== PRISTINE /home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Drivers/Graphics/DXKM exists=True
+PRISTINE qcdx11arm32um7150.dll size=2003280 sha256=-
+PRISTINE qcdx11arm64xum7150.dll size=6601256 sha256=-
+PRISTINE qcdx11chpeum7150.dll size=3649088 sha256=-
+PRISTINE qcdx11x86um7150.dll size=2759432 sha256=-
+PRISTINE qcdx12arm32um7185.dll size=2811032 sha256=-
+PRISTINE qcdx12arm64xum7150.dll size=8472512 sha256=-
+PRISTINE qcdx12chpeum7150.dll size=4532280 sha256=-
+PRISTINE qcdx12x86um7150.dll size=3703544 sha256=-
+PRISTINE qcdx7150.cat size=893233 sha256=049e703b7251c7501b15f4cf7570a434f3c27cc2e8c449d0a15c158b507f3970
+PRISTINE qcdx7150.inf size=77692 sha256=94734ad4cef055d9e2445eca0509a102611821dea78d6437609b9cfac560e3c1
+PRISTINE qcdxarm32compiler7150.dll size=8122248 sha256=-
+PRISTINE qcdxarm64xcompiler7150.dll size=23046080 sha256=-
+PRISTINE qcdxchpecompiler7150.dll size=13517904 sha256=-
+PRISTINE qcdxkm7150.sys size=2875504 sha256=02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c
+PRISTINE qcdxkmsuc7150.mbn size=14272 sha256=7f0744e28c89aaaa27d02c5314ceb7555d080cdc5a3a1e9183f62285a4734771
+PRISTINE qcdxsdarm32.dll size=912432 sha256=-
+PRISTINE qcdxsdarm64x.dll size=5016600 sha256=-
+PRISTINE qcdxsdchpe.dll size=2920216 sha256=-
+PRISTINE qcdxsdx86.dll size=1278608 sha256=-
+PRISTINE qcdxx86compiler7150.dll size=10083888 sha256=-
+PRISTINE qchdcpumd7150.dll size=72920 sha256=-
+PRISTINE qcvidencarm64xmfth2647150.dll size=1018584 sha256=-
+PRISTINE qcvidencarm64xmfthevc7150.dll size=1018584 sha256=-
+PRISTINE qcvidencarm64xum7150.dll size=202352 sha256=-
+PRISTINE qcvidencmfth2647150.dll size=404696 sha256=-
+PRISTINE qcvidencmfthevc7150.dll size=404696 sha256=-
+PRISTINE qcvidencum7150.dll size=89816 sha256=-
+PRISTINE qcvidencx86mfth2647150.dll size=449752 sha256=-
+PRISTINE qcvidencx86mfthevc7150.dll size=449752 sha256=-
+PRISTINE qcvidencx86um7150.dll size=98008 sha256=-
+PRISTINE qcvss7150.mbn size=1159200 sha256=da69392bbbb13acb6bb1cf339a449a04f23341cbdf841b3c681ee00adebcaf1d
+
+== ALL MBN vendor/drivers
+vendor/drivers/Drivers/Graphics/DXKM/qcdxkmsuc7150.mbn size=14272 sha256=7f0744e28c89aaaa27d02c5314ceb7555d080cdc5a3a1e9183f62285a4734771
+vendor/drivers/Drivers/Graphics/DXKM/qcvss7150.mbn size=1159200 sha256=da69392bbbb13acb6bb1cf339a449a04f23341cbdf841b3c681ee00adebcaf1d
+vendor/drivers/Drivers/SOC/TrEE/fingerpr.mbn size=5364384 sha256=56ad3ed47e687f728e218f0595fe0768961cc48502ef6927c17961948b2680ea
+vendor/drivers/Drivers/SOC/TrEE/hdcp1.mbn size=45124 sha256=2b7c6e200878871d4a4a20971cabfbcf11c1dd531a9437fe3867644bdca64065
+vendor/drivers/Drivers/SOC/TrEE/hdcp2p2.mbn size=115462 sha256=4a9d964b6a271d012de0b8c383b8c29cfc607d3eb8c7b6c5c80db4ee9c3f6023
+vendor/drivers/Drivers/SOC/TrEE/hdcpsrm.mbn size=36610 sha256=b97b3d04b60b88b8043a909a6e64a378263faf822cde0282edbc64e3ce716ab4
+vendor/drivers/Drivers/SOC/TrEE/rtic.mbn size=304543 sha256=0f1e7d1bd986067ecc289c11e881cc33a3352a4bf0fb99bac9611b087b210e48
+vendor/drivers/Extensions/Subsystems/Audio/qcadsp7150.mbn size=14934572 sha256=f80f33852d7d6df9af419b27fe7b83eefcda1713eb8ad78b80692c8f27f5852b
+vendor/drivers/Extensions/Subsystems/Compute/qccdsp7150.mbn size=2922004 sha256=fad57be6adc65453fb24ff33ae8158b35bff3adcf97c79192d7d413b3d2ec911
+vendor/drivers/Extensions/Subsystems/Modem/qcmpss7150.mbn size=60827184 sha256=591e44b0793bcc6c06d92dd65e464f50dd25c7a9791c90af6cb52444da9aa1c5
+
+== ALL MBN pristine (if exists)
+/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Drivers/Graphics/DXKM/qcdxkmsuc7150.mbn size=14272 sha256=7f0744e28c89aaaa27d02c5314ceb7555d080cdc5a3a1e9183f62285a4734771
+/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Drivers/Graphics/DXKM/qcvss7150.mbn size=1159200 sha256=da69392bbbb13acb6bb1cf339a449a04f23341cbdf841b3c681ee00adebcaf1d
+/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Drivers/SOC/TrEE/fingerpr.mbn size=5364384 sha256=56ad3ed47e687f728e218f0595fe0768961cc48502ef6927c17961948b2680ea
+/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Drivers/SOC/TrEE/hdcp1.mbn size=45124 sha256=2b7c6e200878871d4a4a20971cabfbcf11c1dd531a9437fe3867644bdca64065
+/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Drivers/SOC/TrEE/hdcp2p2.mbn size=115462 sha256=4a9d964b6a271d012de0b8c383b8c29cfc607d3eb8c7b6c5c80db4ee9c3f6023
+/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Drivers/SOC/TrEE/hdcpsrm.mbn size=36610 sha256=b97b3d04b60b88b8043a909a6e64a378263faf822cde0282edbc64e3ce716ab4
+/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Drivers/SOC/TrEE/rtic.mbn size=304543 sha256=0f1e7d1bd986067ecc289c11e881cc33a3352a4bf0fb99bac9611b087b210e48
+/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Extensions/Subsystems/Audio/qcadsp7150.mbn size=14934572 sha256=f80f33852d7d6df9af419b27fe7b83eefcda1713eb8ad78b80692c8f27f5852b
+/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Extensions/Subsystems/Compute/qccdsp7150.mbn size=2922004 sha256=fad57be6adc65453fb24ff33ae8158b35bff3adcf97c79192d7d413b3d2ec911
+/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Extensions/Subsystems/Modem/qcmpss7150.mbn size=60827184 sha256=591e44b0793bcc6c06d92dd65e464f50dd25c7a9791c90af6cb52444da9aa1c5
+
+== INF /home/signalss/galaxy-a71-win11arm/vendor/drivers/Drivers/Graphics/DXKM/qcdx7150.inf size=77110
+qcdx7150.inf:16: Class       = Display
+qcdx7150.inf:17: ClassGUID   = {4d36e968-e325-11ce-bfc1-08002be10318}
+qcdx7150.inf:60: qcvss7150.mbn              = 0,,
+qcdx7150.inf:61: qcdxkmsuc7150.mbn          = 0,,
+qcdx7150.inf:102: %QC_Device%     = QCDX_Inst,          ACPI\QCOM143A
+qcdx7150.inf:112: CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10, QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3
+qcdx7150.inf:118: CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10,    QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3
+qcdx7150.inf:124: CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10,    QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3
+qcdx7150.inf:130: CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10,    QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3
+qcdx7150.inf:136: CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10,    QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3
+qcdx7150.inf:143: HKLM, SOFTWARE\Classes\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1},,,                                                                                                   %QC_ENCODE_H264%
+qcdx7150.inf:144: HKLM, SOFTWARE\Classes\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,,                                                                    %REG_EXPAND_SZ%, "%13%\qcvidencarm64xmfth2647150.dll"
+qcdx7150.inf:145: HKLM, SOFTWARE\Classes\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     ThreadingModel,,                 "Both"
+qcdx7150.inf:146: HKLM, SOFTWARE\Classes\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     Error,,                          "1"
+qcdx7150.inf:147: HKLM, SOFTWARE\Classes\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     HIGH,,                           "0"
+qcdx7150.inf:148: HKLM, SOFTWARE\Classes\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     MED,,                            "0"
+qcdx7150.inf:149: HKLM, SOFTWARE\Classes\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     LOW,,                            "0"
+qcdx7150.inf:150: HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,,,                                                                                %QC_ENCODE_H264%
+qcdx7150.inf:151: HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 InputTypes,     %REG_BINARY%,    76,                                   69, 64, 73, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, 4e, 56, 31, 32, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71
+qcdx7150.inf:152: HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 OutputTypes,    %REG_BINARY%,    76,                                   69, 64, 73, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, 48, 32, 36, 34, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, 76, 69, 64, 73, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, dd, e9, 0c, 5d, 17, 98, da, 49, bd, fd, f5, f5, b9, 8f, 18, a6
+qcdx7150.inf:153: HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 Attributes,     %REG_BINARY%,    41,                                   46, 4d, 49, 0c, 00, 00, 00, c8, 4f, 6b, 20, f9, fc, 51, 4c, af, e3, 97, 64, 36, 9e, 33, a0, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, ac, 66, b8, 2f, 78, b0, 42, 49, ab, 6c, 00, 3d, 05, cd, a6, 74, 1f, 00, 00, 00, 00, 00, 00, 00, 2c, 00, 00, 00, 88, 01, 00, 00, cc, b0, ec, 3a, 5b, 03, cc, 4b, 81, 85, 2b, 8d, 55, 1e, f3, af, 1f, 00, 00, 00, 00, 00, 00, 00, 12, 00, 00, 00, b4, 01, 00, 00, b1, c9, 76, 42, 9d, 75, f3, 4b, 9c, d0, 0d, 72, 3d, 13, 8f, 96, 11, 10, 00, 00, 00, 00, 00, 00, 02, 00, 00, 00, c6, 01, 00, 00, 11, 6a, 47, 53, 13, 3f, fb, 49, ac, 42, ee, 27, 33, c9, 67, 41, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, 2b, c4, 21, 68, a4, 65, 82, 4e, 99, bc, 9a, 88, 20, 5e, cd, 0c, 48, 00, 00, 00, 00, 00, 00, 00, 10, 00, 00, 00, c8, 01, 00, 00, 15, cb, a7, 88, 07, 7b, 34, 4a, 91, 28, e6, 4c, 67, 03, c4, d3, 13, 00, 00, 00, 00, 00, 00, 00, 07, 00, 00, 00, 00, 00, 00, 00, f3, 8c, ae, 8e, 4f, a4, 06, 43, ba, 5c, bf, 5d, da, 24, 28, 18, 11, 10, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, d8, 01, 00, 00, 49, ba, ab, ce, 6d, 50, 57, 47, a6, ff, 66, c1, 84, 98, 7e, 4e, 48, 00, 00, 00, 00, 00, 00, 00, 10, 00, 00, 00, d9, 01, 00, 00, 6b, 6d, 66, e5, 22, 34, b6, 4e, a4, 21, da, 7d, b1, f8, e2, 07, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, 93, 90, 4b, f3, e0, 05, 16, 4b, 99, 3d, 3e, 2a, 2c, de, 6a, d3, 15, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 8f, 03, 5d, 07, 9a, 69, 1a, f8, 9a, 64, 7d, 49, 8c, 73, 29, f8, fe, d6, ad, 7a, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, 51, 00, 43, 00, 20, 00, 48, 00, 32, 00, 36, 00, 34, 00, 20, 00, 45, 00, 6e, 00, 63, 00, 6f, 00, 64, 00, 65, 00, 20, 00, 48, 00, 57, 00, 2d, 00, 4d, 00, 46, 00, 54, 00, 00, 00, 56, 00, 45, 00, 4e, 00, 5f, 00, 51, 00, 43, 00, 4f, 00, 4d, 00, 00, 00, 76, 69, 16, ee, 90, 77, e3, 08, 6d, 42, aa, da, f9, 67, 74, 30, 8e, a1, 76, 7d, ac, 9e, f7, 45, e5, 87, 43, bd, ee, d6, 47, d7, bd, e4, 2a
+qcdx7150.inf:154: HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 MFTFlags,       %REG_DWORD%,     00000004
+qcdx7150.inf:155: HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\Categories\f79eac7d-e545-4387-bdee-d647d7bde42a\7790ee16-08e3-426d-aada-f96774308ea1,,,
+qcdx7150.inf:158: HKLM, SOFTWARE\Classes\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D},,,                                                                                                   %QC_ENCODE_HEVC%
+qcdx7150.inf:159: HKLM, SOFTWARE\Classes\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,,                                                                    %REG_EXPAND_SZ%, "%13%\qcvidencarm64xmfthevc7150.dll"
+qcdx7150.inf:160: HKLM, SOFTWARE\Classes\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     ThreadingModel,,                 "Both"
+qcdx7150.inf:161: HKLM, SOFTWARE\Classes\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     Error,,                          "1"
+qcdx7150.inf:162: HKLM, SOFTWARE\Classes\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     HIGH,,                           "0"
+qcdx7150.inf:163: HKLM, SOFTWARE\Classes\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     MED,,                            "0"
+qcdx7150.inf:164: HKLM, SOFTWARE\Classes\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     LOW,,                            "0"
+qcdx7150.inf:165: HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,,,                                                                                %QC_ENCODE_HEVC%
+qcdx7150.inf:166: HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 InputTypes,     %REG_BINARY%,    76,                                   69, 64, 73, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, 4e, 56, 31, 32, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71
+qcdx7150.inf:167: HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 OutputTypes,    %REG_BINARY%,    76,                                   69, 64, 73, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, 48, 45, 56, 43, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, 76, 69, 64, 73, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, e6, 0f, fe, 3c, c4, 05, dc, 47, 9d, 70, 4b, db, 29, 59, 72, 0f
+qcdx7150.inf:168: HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 Attributes,     %REG_BINARY%,    41,                                   46, 4d, 49, 0c, 00, 00, 00, c8, 4f, 6b, 20, f9, fc, 51, 4c, af, e3, 97, 64, 36, 9e, 33, a0, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, ac, 66, b8, 2f, 78, b0, 42, 49, ab, 6c, 00, 3d, 05, cd, a6, 74, 1f, 00, 00, 00, 00, 00, 00, 00, 2c, 00, 00, 00, 88, 01, 00, 00, cc, b0, ec, 3a, 5b, 03, cc, 4b, 81, 85, 2b, 8d, 55, 1e, f3, af, 1f, 00, 00, 00, 00, 00, 00, 00, 12, 00, 00, 00, b4, 01, 00, 00, b1, c9, 76, 42, 9d, 75, f3, 4b, 9c, d0, 0d, 72, 3d, 13, 8f, 96, 11, 10, 00, 00, 00, 00, 00, 00, 02, 00, 00, 00, c6, 01, 00, 00, 11, 6a, 47, 53, 13, 3f, fb, 49, ac, 42, ee, 27, 33, c9, 67, 41, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, 2b, c4, 21, 68, a4, 65, 82, 4e, 99, bc, 9a, 88, 20, 5e, cd, 0c, 48, 00, 00, 00, 00, 00, 00, 00, 10, 00, 00, 00, c8, 01, 00, 00, 15, cb, a7, 88, 07, 7b, 34, 4a, 91, 28, e6, 4c, 67, 03, c4, d3, 13, 00, 00, 00, 00, 00, 00, 00, 07, 00, 00, 00, 00, 00, 00, 00, f3, 8c, ae, 8e, 4f, a4, 06, 43, ba, 5c, bf, 5d, da, 24, 28, 18, 11, 10, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, d8, 01, 00, 00, 49, ba, ab, ce, 6d, 50, 57, 47, a6, ff, 66, c1, 84, 98, 7e, 4e, 48, 00, 00, 00, 00, 00, 00, 00, 10, 00, 00, 00, d9, 01, 00, 00, 6b, 6d, 66, e5, 22, 34, b6, 4e, a4, 21, da, 7d, b1, f8, e2, 07, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, 93, 90, 4b, f3, e0, 05, 16, 4b, 99, 3d, 3e, 2a, 2c, de, 6a, d3, 15, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 8f, 03, 5d, 07, 9a, 69, 1a, f8, 9a, 64, 7d, 49, 8c, 73, 29, f8, fe, d6, ad, 7a, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, 51, 00, 43, 00, 20, 00, 48, 00, 45, 00, 56, 00, 43, 00, 20, 00, 45, 00, 6e, 00, 63, 00, 6f, 00, 64, 00, 65, 00, 20, 00, 48, 00, 57, 00, 2d, 00, 4d, 00, 46, 00, 54, 00, 00, 00, 56, 00, 45, 00, 4e, 00, 5f, 00, 51, 00, 43, 00, 4f, 00, 4d, 00, 00, 00, 76, 69, 75, fe, af, 5a, a4, 4e, 4c, 42, 89, e3, 4a, 1e, 3f, 9a, 57, 0d, 76, 7d, ac, 9e, f7, 45, e5, 87, 43, bd, ee, d6, 47, d7, bd, e4, 2a
+qcdx7150.inf:169: HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 MFTFlags,       %REG_DWORD%,     00000004
+qcdx7150.inf:170: HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\Categories\f79eac7d-e545-4387-bdee-d647d7bde42a\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,,,
+qcdx7150.inf:174: HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1},,,                                                                                                   %QC_ENCODE_H264%
+qcdx7150.inf:175: HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,,                                                                    %REG_EXPAND_SZ%, "%13%\qcvidencmfth2647150.dll"
+qcdx7150.inf:176: HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     ThreadingModel,,                 "Both"
+qcdx7150.inf:177: HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     Error,,                          "1"
+qcdx7150.inf:178: HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     HIGH,,                           "0"
+qcdx7150.inf:179: HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     MED,,                            "0"
+qcdx7150.inf:180: HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     LOW,,                            "0"
+qcdx7150.inf:181: HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,,,                                                                                %QC_ENCODE_H264%
+qcdx7150.inf:182: HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 InputTypes,     %REG_BINARY%,    76,                             69, 64, 73, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, 4e, 56, 31, 32, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71
+qcdx7150.inf:183: HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 OutputTypes,    %REG_BINARY%,    76,                             69, 64, 73, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, 48, 32, 36, 34, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, 76, 69, 64, 73, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, dd, e9, 0c, 5d, 17, 98, da, 49, bd, fd, f5, f5, b9, 8f, 18, a6
+qcdx7150.inf:184: HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 Attributes,     %REG_BINARY%,    41,                             46, 4d, 49, 0c, 00, 00, 00, c8, 4f, 6b, 20, f9, fc, 51, 4c, af, e3, 97, 64, 36, 9e, 33, a0, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, ac, 66, b8, 2f, 78, b0, 42, 49, ab, 6c, 00, 3d, 05, cd, a6, 74, 1f, 00, 00, 00, 00, 00, 00, 00, 2c, 00, 00, 00, 88, 01, 00, 00, cc, b0, ec, 3a, 5b, 03, cc, 4b, 81, 85, 2b, 8d, 55, 1e, f3, af, 1f, 00, 00, 00, 00, 00, 00, 00, 12, 00, 00, 00, b4, 01, 00, 00, b1, c9, 76, 42, 9d, 75, f3, 4b, 9c, d0, 0d, 72, 3d, 13, 8f, 96, 11, 10, 00, 00, 00, 00, 00, 00, 02, 00, 00, 00, c6, 01, 00, 00, 11, 6a, 47, 53, 13, 3f, fb, 49, ac, 42, ee, 27, 33, c9, 67, 41, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, 2b, c4, 21, 68, a4, 65, 82, 4e, 99, bc, 9a, 88, 20, 5e, cd, 0c, 48, 00, 00, 00, 00, 00, 00, 00, 10, 00, 00, 00, c8, 01, 00, 00, 15, cb, a7, 88, 07, 7b, 34, 4a, 91, 28, e6, 4c, 67, 03, c4, d3, 13, 00, 00, 00, 00, 00, 00, 00, 07, 00, 00, 00, 00, 00, 00, 00, f3, 8c, ae, 8e, 4f, a4, 06, 43, ba, 5c, bf, 5d, da, 24, 28, 18, 11, 10, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, d8, 01, 00, 00, 49, ba, ab, ce, 6d, 50, 57, 47, a6, ff, 66, c1, 84, 98, 7e, 4e, 48, 00, 00, 00, 00, 00, 00, 00, 10, 00, 00, 00, d9, 01, 00, 00, 6b, 6d, 66, e5, 22, 34, b6, 4e, a4, 21, da, 7d, b1, f8, e2, 07, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, 93, 90, 4b, f3, e0, 05, 16, 4b, 99, 3d, 3e, 2a, 2c, de, 6a, d3, 15, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 8f, 03, 5d, 07, 9a, 69, 1a, f8, 9a, 64, 7d, 49, 8c, 73, 29, f8, fe, d6, ad, 7a, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, 51, 00, 43, 00, 20, 00, 48, 00, 32, 00, 36, 00, 34, 00, 20, 00, 45, 00, 6e, 00, 63, 00, 6f, 00, 64, 00, 65, 00, 20, 00, 48, 00, 57, 00, 2d, 00, 4d, 00, 46, 00, 54, 00, 00, 00, 56, 00, 45, 00, 4e, 00, 5f, 00, 51, 00, 43, 00, 4f, 00, 4d, 00, 00, 00, 76, 69, 16, ee, 90, 77, e3, 08, 6d, 42, aa, da, f9, 67, 74, 30, 8e, a1, 76, 7d, ac, 9e, f7, 45, e5, 87, 43, bd, ee, d6, 47, d7, bd, e4, 2a
+qcdx7150.inf:185: HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 MFTFlags,       %REG_DWORD%,     00000004
+qcdx7150.inf:186: HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\Categories\f79eac7d-e545-4387-bdee-d647d7bde42a\7790ee16-08e3-426d-aada-f96774308ea1,,,
+qcdx7150.inf:189: HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D},,,                                                                                                   %QC_ENCODE_HEVC%
+qcdx7150.inf:190: HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,,                                                                    %REG_EXPAND_SZ%, "%13%\qcvidencmfthevc7150.dll"
+qcdx7150.inf:191: HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     ThreadingModel,,                 "Both"
+qcdx7150.inf:192: HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     Error,,                          "1"
+qcdx7150.inf:193: HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     HIGH,,                           "0"
+qcdx7150.inf:194: HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     MED,,                            "0"
+qcdx7150.inf:195: HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     LOW,,                            "0"
+qcdx7150.inf:196: HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,,,                                                                                %QC_ENCODE_HEVC%
+qcdx7150.inf:197: HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 InputTypes,     %REG_BINARY%,    76,                             69, 64, 73, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, 4e, 56, 31, 32, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71
+qcdx7150.inf:198: HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 OutputTypes,    %REG_BINARY%,    76,                             69, 64, 73, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, 48, 45, 56, 43, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, 76, 69, 64, 73, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, e6, 0f, fe, 3c, c4, 05, dc, 47, 9d, 70, 4b, db, 29, 59, 72, 0f
+qcdx7150.inf:199: HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 Attributes,     %REG_BINARY%,    41,                             46, 4d, 49, 0c, 00, 00, 00, c8, 4f, 6b, 20, f9, fc, 51, 4c, af, e3, 97, 64, 36, 9e, 33, a0, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, ac, 66, b8, 2f, 78, b0, 42, 49, ab, 6c, 00, 3d, 05, cd, a6, 74, 1f, 00, 00, 00, 00, 00, 00, 00, 2c, 00, 00, 00, 88, 01, 00, 00, cc, b0, ec, 3a, 5b, 03, cc, 4b, 81, 85, 2b, 8d, 55, 1e, f3, af, 1f, 00, 00, 00, 00, 00, 00, 00, 12, 00, 00, 00, b4, 01, 00, 00, b1, c9, 76, 42, 9d, 75, f3, 4b, 9c, d0, 0d, 72, 3d, 13, 8f, 96, 11, 10, 00, 00, 00, 00, 00, 00, 02, 00, 00, 00, c6, 01, 00, 00, 11, 6a, 47, 53, 13, 3f, fb, 49, ac, 42, ee, 27, 33, c9, 67, 41, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, 2b, c4, 21, 68, a4, 65, 82, 4e, 99, bc, 9a, 88, 20, 5e, cd, 0c, 48, 00, 00, 00, 00, 00, 00, 00, 10, 00, 00, 00, c8, 01, 00, 00, 15, cb, a7, 88, 07, 7b, 34, 4a, 91, 28, e6, 4c, 67, 03, c4, d3, 13, 00, 00, 00, 00, 00, 00, 00, 07, 00, 00, 00, 00, 00, 00, 00, f3, 8c, ae, 8e, 4f, a4, 06, 43, ba, 5c, bf, 5d, da, 24, 28, 18, 11, 10, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, d8, 01, 00, 00, 49, ba, ab, ce, 6d, 50, 57, 47, a6, ff, 66, c1, 84, 98, 7e, 4e, 48, 00, 00, 00, 00, 00, 00, 00, 10, 00, 00, 00, d9, 01, 00, 00, 6b, 6d, 66, e5, 22, 34, b6, 4e, a4, 21, da, 7d, b1, f8, e2, 07, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, 93, 90, 4b, f3, e0, 05, 16, 4b, 99, 3d, 3e, 2a, 2c, de, 6a, d3, 15, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 8f, 03, 5d, 07, 9a, 69, 1a, f8, 9a, 64, 7d, 49, 8c, 73, 29, f8, fe, d6, ad, 7a, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, 51, 00, 43, 00, 20, 00, 48, 00, 45, 00, 56, 00, 43, 00, 20, 00, 45, 00, 6e, 00, 63, 00, 6f, 00, 64, 00, 65, 00, 20, 00, 48, 00, 57, 00, 2d, 00, 4d, 00, 46, 00, 54, 00, 00, 00, 56, 00, 45, 00, 4e, 00, 5f, 00, 51, 00, 43, 00, 4f, 00, 4d, 00, 00, 00, 76, 69, 75, fe, af, 5a, a4, 4e, 4c, 42, 89, e3, 4a, 1e, 3f, 9a, 57, 0d, 76, 7d, ac, 9e, f7, 45, e5, 87, 43, bd, ee, d6, 47, d7, bd, e4, 2a
+qcdx7150.inf:200: HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 MFTFlags,       %REG_DWORD%,     00000004
+qcdx7150.inf:201: HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\Categories\f79eac7d-e545-4387-bdee-d647d7bde42a\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,,,
+qcdx7150.inf:205: HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1},,,                                                                                                   %QC_ENCODE_H264%
+qcdx7150.inf:206: HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,,                                                                    %REG_EXPAND_SZ%, "%%SystemRoot%%\Syswow64\qcvidencmfth2647150.dll"
+qcdx7150.inf:207: HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     ThreadingModel,,                 "Both"
+qcdx7150.inf:208: HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     Error,,                          "1"
+qcdx7150.inf:209: HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     HIGH,,                           "0"
+qcdx7150.inf:210: HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     MED,,                            "0"
+qcdx7150.inf:211: HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     LOW,,                            "0"
+qcdx7150.inf:212: HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,,,                                                                                %QC_ENCODE_H264%
+qcdx7150.inf:213: HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 InputTypes,     %REG_BINARY%,    76,                                                69, 64, 73, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, 4e, 56, 31, 32, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71
+qcdx7150.inf:214: HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 OutputTypes,    %REG_BINARY%,    76,                                                69, 64, 73, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, 48, 32, 36, 34, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, 76, 69, 64, 73, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, dd, e9, 0c, 5d, 17, 98, da, 49, bd, fd, f5, f5, b9, 8f, 18, a6
+qcdx7150.inf:215: HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 Attributes,     %REG_BINARY%,    41,                                                46, 4d, 49, 0c, 00, 00, 00, c8, 4f, 6b, 20, f9, fc, 51, 4c, af, e3, 97, 64, 36, 9e, 33, a0, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, ac, 66, b8, 2f, 78, b0, 42, 49, ab, 6c, 00, 3d, 05, cd, a6, 74, 1f, 00, 00, 00, 00, 00, 00, 00, 2c, 00, 00, 00, 88, 01, 00, 00, cc, b0, ec, 3a, 5b, 03, cc, 4b, 81, 85, 2b, 8d, 55, 1e, f3, af, 1f, 00, 00, 00, 00, 00, 00, 00, 12, 00, 00, 00, b4, 01, 00, 00, b1, c9, 76, 42, 9d, 75, f3, 4b, 9c, d0, 0d, 72, 3d, 13, 8f, 96, 11, 10, 00, 00, 00, 00, 00, 00, 02, 00, 00, 00, c6, 01, 00, 00, 11, 6a, 47, 53, 13, 3f, fb, 49, ac, 42, ee, 27, 33, c9, 67, 41, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, 2b, c4, 21, 68, a4, 65, 82, 4e, 99, bc, 9a, 88, 20, 5e, cd, 0c, 48, 00, 00, 00, 00, 00, 00, 00, 10, 00, 00, 00, c8, 01, 00, 00, 15, cb, a7, 88, 07, 7b, 34, 4a, 91, 28, e6, 4c, 67, 03, c4, d3, 13, 00, 00, 00, 00, 00, 00, 00, 07, 00, 00, 00, 00, 00, 00, 00, f3, 8c, ae, 8e, 4f, a4, 06, 43, ba, 5c, bf, 5d, da, 24, 28, 18, 11, 10, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, d8, 01, 00, 00, 49, ba, ab, ce, 6d, 50, 57, 47, a6, ff, 66, c1, 84, 98, 7e, 4e, 48, 00, 00, 00, 00, 00, 00, 00, 10, 00, 00, 00, d9, 01, 00, 00, 6b, 6d, 66, e5, 22, 34, b6, 4e, a4, 21, da, 7d, b1, f8, e2, 07, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, 93, 90, 4b, f3, e0, 05, 16, 4b, 99, 3d, 3e, 2a, 2c, de, 6a, d3, 15, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 8f, 03, 5d, 07, 9a, 69, 1a, f8, 9a, 64, 7d, 49, 8c, 73, 29, f8, fe, d6, ad, 7a, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, 51, 00, 43, 00, 20, 00, 48, 00, 32, 00, 36, 00, 34, 00, 20, 00, 45, 00, 6e, 00, 63, 00, 6f, 00, 64, 00, 65, 00, 20, 00, 48, 00, 57, 00, 2d, 00, 4d, 00, 46, 00, 54, 00, 00, 00, 56, 00, 45, 00, 4e, 00, 5f, 00, 51, 00, 43, 00, 4f, 00, 4d, 00, 00, 00, 76, 69, 16, ee, 90, 77, e3, 08, 6d, 42, aa, da, f9, 67, 74, 30, 8e, a1, 76, 7d, ac, 9e, f7, 45, e5, 87, 43, bd, ee, d6, 47, d7, bd, e4, 2a
+qcdx7150.inf:216: HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 MFTFlags,       %REG_DWORD%,     00000004
+qcdx7150.inf:217: HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\Categories\f79eac7d-e545-4387-bdee-d647d7bde42a\7790ee16-08e3-426d-aada-f96774308ea1,,,
+qcdx7150.inf:220: HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D},,,                                                                                                   %QC_ENCODE_HEVC%
+qcdx7150.inf:221: HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,,                                                                    %REG_EXPAND_SZ%, "%%SystemRoot%%\Syswow64\qcvidencmfthevc7150.dll"
+qcdx7150.inf:222: HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     ThreadingModel,,                 "Both"
+qcdx7150.inf:223: HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     Error,,                          "1"
+qcdx7150.inf:224: HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     HIGH,,                           "0"
+qcdx7150.inf:225: HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     MED,,                            "0"
+qcdx7150.inf:226: HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     LOW,,                            "0"
+qcdx7150.inf:227: HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,,,                                                                                %QC_ENCODE_HEVC%
+qcdx7150.inf:228: HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 InputTypes,     %REG_BINARY%,    76,                                                69, 64, 73, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, 4e, 56, 31, 32, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71
+qcdx7150.inf:229: HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 OutputTypes,    %REG_BINARY%,    76,                                                69, 64, 73, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, 48, 45, 56, 43, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, 76, 69, 64, 73, 00, 00, 10, 00, 80, 00, 00, aa, 00, 38, 9b, 71, e6, 0f, fe, 3c, c4, 05, dc, 47, 9d, 70, 4b, db, 29, 59, 72, 0f
+qcdx7150.inf:230: HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 Attributes,     %REG_BINARY%,    41,                                                46, 4d, 49, 0c, 00, 00, 00, c8, 4f, 6b, 20, f9, fc, 51, 4c, af, e3, 97, 64, 36, 9e, 33, a0, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, ac, 66, b8, 2f, 78, b0, 42, 49, ab, 6c, 00, 3d, 05, cd, a6, 74, 1f, 00, 00, 00, 00, 00, 00, 00, 2c, 00, 00, 00, 88, 01, 00, 00, cc, b0, ec, 3a, 5b, 03, cc, 4b, 81, 85, 2b, 8d, 55, 1e, f3, af, 1f, 00, 00, 00, 00, 00, 00, 00, 12, 00, 00, 00, b4, 01, 00, 00, b1, c9, 76, 42, 9d, 75, f3, 4b, 9c, d0, 0d, 72, 3d, 13, 8f, 96, 11, 10, 00, 00, 00, 00, 00, 00, 02, 00, 00, 00, c6, 01, 00, 00, 11, 6a, 47, 53, 13, 3f, fb, 49, ac, 42, ee, 27, 33, c9, 67, 41, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, 2b, c4, 21, 68, a4, 65, 82, 4e, 99, bc, 9a, 88, 20, 5e, cd, 0c, 48, 00, 00, 00, 00, 00, 00, 00, 10, 00, 00, 00, c8, 01, 00, 00, 15, cb, a7, 88, 07, 7b, 34, 4a, 91, 28, e6, 4c, 67, 03, c4, d3, 13, 00, 00, 00, 00, 00, 00, 00, 07, 00, 00, 00, 00, 00, 00, 00, f3, 8c, ae, 8e, 4f, a4, 06, 43, ba, 5c, bf, 5d, da, 24, 28, 18, 11, 10, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, d8, 01, 00, 00, 49, ba, ab, ce, 6d, 50, 57, 47, a6, ff, 66, c1, 84, 98, 7e, 4e, 48, 00, 00, 00, 00, 00, 00, 00, 10, 00, 00, 00, d9, 01, 00, 00, 6b, 6d, 66, e5, 22, 34, b6, 4e, a4, 21, da, 7d, b1, f8, e2, 07, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, 93, 90, 4b, f3, e0, 05, 16, 4b, 99, 3d, 3e, 2a, 2c, de, 6a, d3, 15, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 8f, 03, 5d, 07, 9a, 69, 1a, f8, 9a, 64, 7d, 49, 8c, 73, 29, f8, fe, d6, ad, 7a, 13, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00, 00, 00, 00, 51, 00, 43, 00, 20, 00, 48, 00, 45, 00, 56, 00, 43, 00, 20, 00, 45, 00, 6e, 00, 63, 00, 6f, 00, 64, 00, 65, 00, 20, 00, 48, 00, 57, 00, 2d, 00, 4d, 00, 46, 00, 54, 00, 00, 00, 56, 00, 45, 00, 4e, 00, 5f, 00, 51, 00, 43, 00, 4f, 00, 4d, 00, 00, 00, 76, 69, 75, fe, af, 5a, a4, 4e, 4c, 42, 89, e3, 4a, 1e, 3f, 9a, 57, 0d, 76, 7d, ac, 9e, f7, 45, e5, 87, 43, bd, ee, d6, 47, d7, bd, e4, 2a
+qcdx7150.inf:231: HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 MFTFlags,       %REG_DWORD%,     00000004
+qcdx7150.inf:232: HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\Categories\f79eac7d-e545-4387-bdee-d647d7bde42a\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,,,
+qcdx7150.inf:262: ServiceBinary = %13%\qcdxkm7150.sys
+qcdx7150.inf:310: qcvss7150.mbn,,,            0x00004000
+qcdx7150.inf:311: qcdxkmsuc7150.mbn,,,        0x00004000
+INF counts GMU=0 gmu=0 Gmu=0 qcvss7150.mbn=2 qcdxkmsuc7150.mbn=2
+
+== ALL INF scan vendor/drivers (110 expected)
+inf_total=110
+vendor/drivers/Drivers/Graphics/DXKM/qcdx7150.inf:60: qcvss7150.mbn              = 0,,
+vendor/drivers/Drivers/Graphics/DXKM/qcdx7150.inf:61: qcdxkmsuc7150.mbn          = 0,,
+vendor/drivers/Drivers/Graphics/DXKM/qcdx7150.inf:310: qcvss7150.mbn,,,            0x00004000
+vendor/drivers/Drivers/Graphics/DXKM/qcdx7150.inf:311: qcdxkmsuc7150.mbn,,,        0x00004000
+vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf:47: HKR, SubsystemLoad\GFXSUC, MemoryAlignment, %REG_DWORD%, 0x00001000
+vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf:57: HKR, SubsystemLoad\GFXSUC, MemoryReservation, %REG_DWORD%, 0x00005000
+gmu_token_hits_all_infs=0
+
+== vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf exists=True
+vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf:43: HKR, SubsystemLoad\MBA,    MemoryAlignment, %REG_DWORD%, 0x00100000
+vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf:44: HKR, SubsystemLoad\WCNSS,  MemoryAlignment, %REG_DWORD%, 0x00100000
+vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf:45: HKR, SubsystemLoad\VENUS,  MemoryAlignment, %REG_DWORD%, 0
+vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf:46: HKR, SubsystemLoad\IPA,    MemoryAlignment, %REG_DWORD%, 0x00100000
+vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf:47: HKR, SubsystemLoad\GFXSUC, MemoryAlignment, %REG_DWORD%, 0x00001000
+vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf:51: HKR, SubsystemLoad\WCNSS, MemoryReservation, %REG_DWORD%, 0x00180000
+vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf:53: HKR, SubsystemLoad\VENUS, MemoryReservation, %REG_DWORD%, 0x00500000
+vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf:55: HKR, SubsystemLoad\IPA, MemoryReservation, %REG_DWORD%, 0x00100000
+vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf:57: HKR, SubsystemLoad\GFXSUC, MemoryReservation, %REG_DWORD%, 0x00005000
+== vendor/drivers/Drivers/SOC/HexagonLoader/qcpilEXT7150.inf exists=False
+
+== SYS /home/signalss/galaxy-a71-win11arm/vendor/drivers/Drivers/Graphics/DXKM/qcdxkm7150.sys size=2875504 sha256=02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c
+ascii count b'qcvss7150.mbn' = 0
+ascii count b'qcdxkmsuc7150.mbn' = 0
+ascii count b'qcvss' = 0
+ascii count b'qcdxkmsuc' = 0
+ascii count b'.mbn' = 1
+ascii count b'GFXSUC' = 0
+ascii count b'Gmu' = 20
+utf16 count 'qcvss7150.mbn' = 0
+utf16 count 'qcdxkmsuc7150.mbn' = 0
+utf16 count '.mbn' = 18
+utf16 count 'GFXSUC' = 0
+utf16 count 'gmu' = 0
+utf16 count 'GMU' = 0
+ascii-strings Gmu count=20
+GMUSTR GmuDCacheOp
+GMUSTR GmuPwrStart
+GMUSTR GmuPwrRequestPowerOn
+GMUSTR GmuPwrQueryGxPowerState
+GMUSTR GmuPwrGxBwVote
+GMUSTR GmuPwrGetCurVote
+GMUSTR GmuDCacheOp
+GMUSTR GmuGetMemInit
+GMUSTR GmuGateLock
+GMUSTR GmuGateUnlock
+GMUSTR GmuPwrStart
+GMUSTR GmuPwrRequestPowerOn
+GMUSTR GmuPwrQueryGxPowerState
+GMUSTR GmuPwrGxBwVote
+GMUSTR GmuPwrGetCurVote
+GMUSTR GraphicsGmuPT
+GMUSTR GmuCached
+GMUSTR GmuInternal
+GMUSTR DisableGmuCG
+GMUSTR DisableGmuACD
+ascii-strings mbn/qc count=1
+MBNSTR sampleap.mbn
+utf16-strings Gmu/mbn count=18
+USTR qcdxkmsuc850.mbn
+USTR qcdxkmsuc8180.mbn
+USTR qcdxkmsuc7180.mbn
+USTR qcdxkmsuc8280.mbn
+USTR C:\Data\Test\bin\sampleap.mbn
+USTR qcvss8974.mbn
+USTR qcvss8626.mbn
+USTR qcvss8916.mbn
+USTR qcvss8994.mbn
+USTR qcvss8909.mbn
+USTR qcvss8996.mbn
+USTR qcvss8952.mbn
+USTR qcvss8953.mbn
+USTR qcvss8998.mbn
+USTR qcvss850.mbn
+USTR qcvss8180.mbn
+USTR qcvss7180.mbn
+USTR qcvss8280.mbn
+
+== STOCKSCAN /home/signalss/a71/hakios exists=True
+files_seen=1781 hits=[]
+== STOCKSCAN /home/signalss/a71/hakios-devices exists=True
+files_seen=1728 hits=[]
+== STOCKSCAN /home/signalss/a71-mainline exists=True
+files_seen=183294 hits=[]
+== STOCKSCAN /home/signalss/a71/uefi exists=True
+files_seen=18946 hits=[]
+== STOCKSCAN /home/signalss/a71/artifacts exists=True
+files_seen=5 hits=[]
+
+== LIST /home/signalss/a71/hakios/userland exists=True
+ LICENSE dir=False
+ README.md dir=False
+ fw-wifi dir=True
+ tools dir=True
+ userland dir=True
+== LIST /home/signalss/a71/hakios exists=True
+ .clang-format dir=False
+ .editorconfig dir=False
+ .git dir=True
+ .gitattributes dir=False
+ .github dir=True
+ .gitignore dir=False
+ CHANGELOG.md dir=False
+ CONTRIBUTING.md dir=False
+ Documentation dir=True
+ Kconfig dir=False
+ LICENSES dir=True
+ MAINTAINERS dir=False
+ Makefile dir=False
+ NOTICE.md dir=False
+ README.md dir=False
+ SECURITY.md dir=False
+ arch dir=True
+ bench dir=False
+ build dir=True
+ build.config.arm64 dir=False
+ build.config.arm64.llvm dir=False
+ build.config.bench dir=False
+ build.config.common dir=False
+ build.config.darwin27 dir=False
+ build.config.loader dir=False
+ build.config.qemu dir=False
+ build.config.release dir=False
+ components dir=True
+ crypto dir=True
+ darwin dir=True
+ drivers dir=True
+ firmware dir=True
+ fs dir=True
+ include dir=True
+ init dir=True
+ kernel dir=True
+ lib dir=True
+ logs dir=True
+ samples dir=True
+ scripts dir=True
+ security dir=True
+ tools dir=True
+ userland dir=True
+ workbench dir=True
+
+== /home/signalss/a71/hakios-devices/a71/board.dts exists=True
+/home/signalss/a71/hakios-devices/a71/board.dts:188: model = "Adreno 618";             // BoardConfigCommon.mk qcom-adreno618 (docs/hardware-baseline.md:170)
+/home/signalss/a71/hakios-devices/a71/board.dts:197: zap-header-name = "a615_zap.mdt";   // ELF header, 3 segs, 6860 B (fwpull; driver zap_header gates)
+/home/signalss/a71/hakios-devices/a71/board.dts:198: zap-segment-name = "a615_zap.b02";  // the LOAD segment, 1968 B (fwpull; <= 0x1000 gate)
+/home/signalss/a71/hakios-devices/a71/board.dts:199: zap-memory = <0x97715000>;        // gpu_region@97715000 (live.dts:17832-17835)
+/home/signalss/a71/hakios-devices/a71/board.dts:200: zap-memory-size = <0x2000>;       // that region's size
+/home/signalss/a71/hakios-devices/a71/board.dts:201: gmu-legacy;                       // GEN1: flat <=0x8000 GMU fw to ITCM; a618_gmu.bin tried, then a630_gmu.bin
+/home/signalss/a71/hakios-devices/a71/board.dts:203: zap-must-authenticate;            // bring-up choice: fail-stop if TrustZone confirms no zap shader of ours
+== /home/signalss/a71/hakios-devices/a71/soc.dtsi exists=True
+/home/signalss/a71/hakios-devices/a71/soc.dtsi:199: gmu = <0x0506a000>;             // qcom,gmu reg "kgsl_gmu_reg" (live.dts:17545-17549)
+/home/signalss/a71/hakios-devices/a71/soc.dtsi:202: rscc = <0x0508d000>;            // legacy GMU: gmu + 0x23000 (Linux a6xx_gmu.c:1799, the non-a650/a7xx branch)
+/home/signalss/a71/hakios-devices/a71/soc.dtsi:204: pdc = <0x0b290000>;             // qcom,gmu reg "kgsl_gmu_pdc_cfg" (live.dts:17548)
+
+PATH tmp/phase-drivers2/staging exists=False size=- sha256=-
+PATH vendor/firmware exists=False size=- sha256=-
+PATH patches/merged10-gpu0-crs-v2.patch exists=True size=1732 sha256=44f75e77dc742a21
+PATH patches/merged10-gpu0-crs.patch exists=True size=1494 sha256=655bc02addda2fc9
+# MERGED10GPU1 rejected v1 (patches/merged10-gpu0-crs.patch, checker 76/2/40 FAIL overlap GMU>GPUCC/RSCC).
+# GMUOVERLAP1 v2: supersedes v1. GPU0 _CRS per GPU1-AUDIT.md section 5 / sister surya surya:30050-30094 (flat GPU0 _CRS, no child nodes).
+# Only change vs v1: sister GMU window 0x05060000+0x3F000 split into 3 non-overlapping fragments excluding GPUCC/RSCC sub-windows
+# (0x05060000+0x2D000, 0x0508EC00+0x1200, 0x05099000+0x6000; fragment ends = RSCC/GPUCC verbatim ends, GMU end 0x0509F000).
+# Union of fragments+GPUCC+RSCC == sister GMU window exactly; no address outside sister windows.
+# Scratch validation (GMUOVERLAP1-AUDIT.md): pass=77 fail=0 warn=42 RESULT PASS; KGSL/GPUCC/PDC exact-base PASS, IRQ 0x14C complete.
+# NOT-APPLIED: exportable patch only; repo ACPI DSL untouched.
+--- a/acpi/merged9/a71-merged9.dsl
++++ b/acpi/merged9/a71-merged9.dsl
+@@ -1036,6 +1036,14 @@
+                 {
+                     Memory32Fixed (ReadWrite, 0x0AE00000, 0x00151000)
+                     Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, ) { 0x73 }
++                    Memory32Fixed (ReadWrite, 0x05000000, 0x0003F010)
++                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, ) { 0x0000014C }
++                    Memory32Fixed (ReadWrite, 0x05060000, 0x0002D000)
++                    Memory32Fixed (ReadWrite, 0x0508EC00, 0x00001200)
++                    Memory32Fixed (ReadWrite, 0x05099000, 0x00006000)
++                    Memory32Fixed (ReadWrite, 0x0B290000, 0x0000FFFF)
++                    Memory32Fixed (ReadWrite, 0x05090000, 0x00009000)
++                    Memory32Fixed (ReadWrite, 0x0508D000, 0x00001C00)
+                 })
+                 Return (ABUF)
+             }
+

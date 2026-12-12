@@ -1,0 +1,21 @@
+SCOPE /home/signalss/galaxy-a71-win11arm excl=- files=31335
+SCOPE /home/signalss/a71-mainline excl=- files=176666
+SCOPE /home/signalss/a71/uefi excl=['-E', 'Build', '-E', '.git'] files=18800
+SCOPE /home/signalss/a71/hakios excl=- files=1799
+SCOPE /home/signalss/a71/hakios-devices excl=- files=1723
+SCOPE /home/signalss/a71/artifacts excl=- files=5
+SCOPE /home/signalss/a71/UniXNU excl=- files=13835
+SCOPE /home/signalss/a71/UniXNU-sweet excl=- files=59
+SCOPE /home/signalss/a71/xnu-12377-hakios excl=- files=11455
+SCOPE /home/signalss/a71/xnu-12377-hakios-deps excl=- files=8716
+TOTAL_HITS_UNIQUE_PATHS 6
+HIT labels=bdwlan*.bin path=/home/signalss/a71/hakios/userland/fw-wifi/bdwlan.bin size=26328 sha256=a82ac8190f8e7f7ca814b50a900005546a602d36978ec3bc1b4e2e1dc8d079ca
+HIT labels=WLANMDSP.MBN/wlanmdsp.mbn path=/home/signalss/a71/hakios/userland/fw-wifi/wlanmdsp.mbn size=3813376 sha256=b31f58cadb9eed493a5f5450c5d7b0969656e8f7375d019ffe3a79b8ed41fdb2
+HIT labels=WLANMDSP.MBN/wlanmdsp.mbn path=/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Drivers/WLAN/WLANMDSP.MBN size=3983056 sha256=74a3040c1399b99abeed4b60e87af72682c3395f29fb1c2155e930d655bfcd8e
+HIT labels=bdwlan*.bin path=/home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Drivers/WLAN/bdwlan.bin size=26328 sha256=902d380c3a59f5af480d5e4f748a5b577dadcb99b602d27a54ddc88724fe8fd9
+HIT labels=WLANMDSP.MBN/wlanmdsp.mbn path=/home/signalss/galaxy-a71-win11arm/vendor/drivers/Drivers/WLAN/WLANMDSP.MBN size=3983056 sha256=74a3040c1399b99abeed4b60e87af72682c3395f29fb1c2155e930d655bfcd8e
+HIT labels=bdwlan*.bin path=/home/signalss/galaxy-a71-win11arm/vendor/drivers/Drivers/WLAN/bdwlan.bin size=26328 sha256=902d380c3a59f5af480d5e4f748a5b577dadcb99b602d27a54ddc88724fe8fd9
+PATTERN bdwlan30.bin unique_hits=0 NOT-ON-DISK
+PATTERN regdb.bin unique_hits=0 NOT-ON-DISK
+PATTERN WLANMDSP.MBN/wlanmdsp.mbn unique_hits=3 FOUND
+PATTERN bdwlan*.bin unique_hits=3 FOUND

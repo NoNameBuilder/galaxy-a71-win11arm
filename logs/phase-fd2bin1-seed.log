@@ -1,0 +1,39 @@
+PASS  orig img size+sha pinned  1488896 82aad9fb61a6
+PASS  orig BootShim sha pinned
+PASS  orig gzip EOF + unused 388050
+PASS  orig FD sha+size pinned  b908c6658121
+PASS  orig inner FV len+sha pinned  6664200 665ba6c76afb
+PASS  orig outer FFS count=2 SEC+FV_IMAGE  [('9AFFB503', '0x3', 360376), ('9E21FD93', '0xb', 1064438)]
+PASS  orig SEC TE sha pinned  len=360104
+PASS  orig inner FFS count=92  92
+PASS  orig inner types no PEI/PEIM  {'0x2': 7, '0x5': 1, '0x7': 78, '0x9': 6}
+PASS  orig desc table 71 rec sha pinned  off=0xb070
+PASS  fd2 img size+sha pinned  1517568 c4ff708b7f6a
+PASS  fd2 BootShim sha pinned
+PASS  fd2 gzip EOF + unused 388050
+PASS  fd2 FD sha+size pinned  0c30ac8a31ef
+PASS  fd2 inner FV len+sha pinned  8896520 3e985b629a2a
+PASS  fd2 outer FFS count=2 SEC+FV_IMAGE  [('9AFFB503', '0x3', 495544), ('9E21FD93', '0xb', 1091471)]
+PASS  fd2 SEC TE sha pinned  len=495272
+PASS  fd2 inner FFS count=94  94
+PASS  fd2 inner types no PEI/PEIM  {'0x2': 8, '0x5': 1, '0x7': 80, '0x9': 5}
+PASS  fd2 desc table 71 rec sha pinned  off=0xc070
+PASS  orig-only GUIDs = {HakiShim}  ['64478724-56DA-44F8-A2D8-0ADCE48D4F4D']
+PASS  fd2-only GUIDs = {AcpiTables,AcpiTableDxe,AcpiPlatform}  ['7E374E25-8E01-4FEE-87F2-390C23C606CD', '9622E42C-8E38-4A08-9E8F-54F784652F6B', 'CB933912-DF8F-4305-B1F9-7B44FA11395C']
+PASS  common=91 changed=42 unchanged=49  common=91 changed=42
+PASS  HakiShim orig-only type 0x09 size 55348
+PASS  DxeCore type 0x05 sizes 189488->214576 changed
+PASS  DisplayDxe PE identical, DEPEX 126->162 (+2 GUIDs)  pe_same=True dep 126->162
+PASS  DXE Heap record count inner orig=1 fd2=42  1/42
+PASS  ArmArchTimerLib.c in SEC TE orig=0 fd2>=1
+PASS  SEC TE desc table byte-identical
+PASS  inner strings census 10370/10586 only102/318 common10268  10370/10586 only 102/318 common 10268
+PASS  raw FD 4KiB census 768 blocks 388 diff 1269813 bytes  diffblocks=388 diffbytes=1269813
+PASS  AcpiTables 9 RAW payloads sig/size/sha pinned (no CSRT/MCFG)  [('SSDT', 61), ('DSDT', 11250), ('APIC', 724), ('DBG2', 348), ('FACP', 276), ('FACS', 64), ('GTDT', 156), ('IORT', 1921), ('PPTT', 414)]
+PASS  orig has no AcpiTables module
+PASS  audit tokens present
+SEED  flipped byte at inner off 0x679c68 in /home/signalss/galaxy-a71-win11arm/tmp/phase-fd2bin1/seed-inner.bin
+FAIL  DSDT payload sha pinned (seed copy)  06f78e3eaf6b
+PASS  production fd2 img untouched by seed
+RESULT FAIL (1): ['DSDT payload sha pinned (seed copy)']
+rc=1

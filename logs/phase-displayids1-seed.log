@@ -1,0 +1,4 @@
+SEED-ONLY token DISPLAYIDS-PARTIAL present in flipped copy: False
+SEED RESULT: FAIL (expected: flipped verdict token)
+SCRATCH removed+absent /home/signalss/galaxy-a71-win11arm/tmp/phase-displayids1
+rc=1

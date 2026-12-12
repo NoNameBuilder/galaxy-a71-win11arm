@@ -1,0 +1,24 @@
+SEED flipped GUID token in /home/signalss/galaxy-a71-win11arm/tmp/phase-depex1/seed-AUDIT.md
+PASS producer grep /home/signalss/a71/hakios-devices/a71/uefi: files=102, 0 hits/GUID | actual files=102 hits={'A966CC4F-EE6C-424D-A762-8ED3B5A4A501': 0, '47861DFF-556F-4269-9B28-062EC3ECB30D': 0}
+PASS producer grep /home/signalss/a71/uefi: files=11282, 0 hits/GUID | actual files=11282 hits={'A966CC4F-EE6C-424D-A762-8ED3B5A4A501': 0, '47861DFF-556F-4269-9B28-062EC3ECB30D': 0}
+PASS live depex 126B fixed QcomPkg: /home/signalss/a71/hakios-devices/a71/uefi/Binaries/a71/QcomPkg/Drivers/DisplayDxe/DisplayDxe.depex | c0ddd232d91c
+PASS live depex 126B fixed QcomPkg: /home/signalss/a71/uefi/Binaries/a71/QcomPkg/Drivers/DisplayDxe/DisplayDxe.depex | c0ddd232d91c
+PASS stock depex 162B contains both GUIDs | 1160a8a2f29f
+PASS fixed depex 126B contains neither GUID | c0ddd232d91c
+PASS PUSH->CoreLocateProtocol FALSE semantics
+PASS APRIORI schedules regardless of dependency grammar
+PASS orig: APRIORI 1164B present, DisplayDxe listed, DEPEX GUIDs lacks both | apriori=1 dd_in=True depex_n=7
+PASS fd2: APRIORI 1164B present, DisplayDxe listed, DEPEX GUIDs has both | apriori=1 dd_in=True depex_n=9
+PASS FD2BIN1 baseline tokens
+FAIL audit token 'A966CC4F-EE6C-424D-A762-8ED3B5A4A501'
+PASS audit token '47861DFF-556F-4269-9B28-062EC3ECB30D'
+PASS audit token 'DEPEX-ATTRIBUTED'
+PASS audit token 'NO-PRODUCER-IN-SCOPE'
+PASS audit token 'NO-DISPATCH-EFFECT-APRIORI-BYPASS'
+PASS audit token 'PREEXISTING-UNPUBLISHED'
+PASS audit token '102'
+PASS audit token '11282'
+PASS audit token 'regardless of the dependency grammar'
+PASS audit token 'e35986c8'
+PASS production audit untouched by seed
+RESULT FAIL (1): ["audit token 'A966CC4F-EE6C-424D-A762-8ED3B5A4A501'"]

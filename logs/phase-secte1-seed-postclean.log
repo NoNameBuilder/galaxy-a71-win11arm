@@ -1,0 +1,53 @@
+PASS  orig img size+sha pinned  1488896 82aad9fb61a6
+PASS  orig BootShim sha pinned
+PASS  orig gzip EOF + unused 388050
+PASS  orig FD sha+size pinned  b908c6658121
+PASS  orig outer FFS=2 SEC type0x03 first
+PASS  orig SEC FFS size+sha pinned  off=0x48 size=360376
+PASS  orig SEC FFS sections 0x18 240B payload + 0x12 TE
+PASS  orig SEC 0x18 payload 240B sha pinned
+PASS  orig SEC TE size+sha pinned (FD2BIN1)  len=360104
+PASS  orig TE header VZ/AA64/sub11/stripped384/imgbase/entry/basecode  nsec=79 entry=0x57000 basecode=0x1000 dd1=(42392, 28)
+PASS  orig TE section count
+PASS  orig TE (name,virt,raw) table <= first4+tail pinned  first4=[('.text', 31084, 32768), ('.rdata', 6628, 8192), ('.data', 7792, 8192), ('.pdata', 544, 4096)] last=('.reloc', 0, 0)
+PASS  fd2 img size+sha pinned  1517568 c4ff708b7f6a
+PASS  fd2 BootShim sha pinned
+PASS  fd2 gzip EOF + unused 388050
+PASS  fd2 FD sha+size pinned  0c30ac8a31ef
+PASS  fd2 outer FFS=2 SEC type0x03 first
+PASS  fd2 SEC FFS size+sha pinned  off=0x48 size=495544
+PASS  fd2 SEC FFS sections 0x18 240B payload + 0x12 TE
+PASS  fd2 SEC 0x18 payload 240B sha pinned
+PASS  fd2 SEC TE size+sha pinned (FD2BIN1)  len=495272
+PASS  fd2 TE header VZ/AA64/sub11/stripped384/imgbase/entry/basecode  nsec=111 entry=0x78000 basecode=0x2000 dd1=(47240, 28)
+PASS  fd2 TE section count
+PASS  fd2 TE (name,virt,raw) table <= first4+tail pinned  first4=[('.text', 31656, 32768), ('.rdata', 7408, 8192), ('.data', 7792, 8192), ('.pdata', 560, 4096)] last=('.reloc', 0, 0)
+PASS  SEC TE section counts 79->111 (+32)
+PASS  SEC TE name counts Ar69->99 Re0->2 others same  {'.text': 1, '.rdata': 1, '.data': 1, '.pdata': 1, '.text.Ar': 99, '.text.Pl': 1, '.text.Re': 2, '.text.Se': 3, '.text._M': 1, '.reloc': 1}
+PASS  .text virt 31084->31656 (+572) raw same 32768
+PASS  .rdata virt 6628->7408 (+780) raw same 8192
+PASS  .data virt/raw identical 7792/8192
+PASS  .pdata virt 544->560 (+16) raw same 4096
+PASS  .text.Ar virt 2636->3212 (+576) raw 282624->405504 (+122880)
+PASS  .text.Re virt 0->24 raw 0->8192
+PASS  TE virt sums 50956->52924 (+1968) raw sums 356352->487424 (+131072)  virt 50956->52924 raw 356352->487424
+PASS  virt delta decomposition 572+780+16+576+24==1968
+PASS  SEC new-section (name,virt) multiset == Ar 8x8,12x9,20,32x12 + Re 16,8 (32)  fd2only={('.text.Ar', 8): 8, ('.text.Ar', 12): 9, ('.text.Ar', 20): 1, ('.text.Ar', 32): 12, ('.text.Re', 16): 1, ('.text.Re', 8): 1}
+PASS  SEC new-section orig-only multiset == main-text/rdata/pdata size changes only
+PASS  TE hdr+tbl 3200->4480 crosses 4096 page, firstPtr 0x1000->0x2000
+PASS  TE file delta +135168 == rawSumDelta131072 + firstPtr4096; lastEnd 0x58000->0x79000  len 360104->495272
+PASS  SEC TE ASCII>=8 census orig272 fd2 276 common267 onlyOrig5 onlyFd2 9  272/276 only 5/9
+PASS  SEC TE only-FD2 ASCII set exact (9 pinned)  ['/home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Library/BaseLib/SafeString.c', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd2/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/SiliciumPkg/Sec/Sec/DEBUG/Sec.pdb', '00:00:00', 'ArmArchTimerLib.c', 'Jan  1 1970', 'TimerFreq != 0', '`.text.Ar ', '`.text.Re', 'uHLLD PDB.']
+PASS  SEC TE only-orig ASCII set exact (5 pinned)  ['/home/signalss/galaxy-a71-win11arm/tmp/phase-hakiosorig1/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Library/BaseLib/SafeString.c', '/home/signalss/galaxy-a71-win11arm/tmp/phase-hakiosorig1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/SiliciumPkg/Sec/Sec/DEBUG/Sec.pdb', '21:24:31', 'Dec 10 2026', 'tLLD PDB.']
+PASS  SEC TE UTF16>=8 census 0/0
+PASS  TimerLib assert tokens FD2-only (ArmArchTimerLib.c, TimerFreq != 0)
+PASS  DxeCore FFS type0x05 189488->214576 (+25088)  189488->214576
+PASS  DxeCore PE sections 75->107 (+32)  75->107
+PASS  DxeCore .data virt 18480->23600 (+5120) raw 5120->10240
+PASS  DxeCore new-section (name,virt) multiset == SEC new sections (same +32)  dc={('.text.Ar', 8): 8, ('.text.Ar', 12): 9, ('.text.Ar', 20): 1, ('.text.Ar', 32): 12, ('.text.Re', 16): 1, ('.text.Re', 8): 1}
+PASS  DxeCore ArmArchTimerLib.c 0->1, DXE Heap\0 record 0->1 (PE)
+PASS  audit tokens present
+SEED  flipped byte at TE off 0xa920 in /home/signalss/galaxy-a71-win11arm/tmp/phase-secte1/seed-sec-te.bin
+FAIL  FD2 SEC TE sha pinned (seed copy)  bc7770c49ce8
+PASS  production fd2 img untouched by seed
+RESULT FAIL (1): ['FD2 SEC TE sha pinned (seed copy)']

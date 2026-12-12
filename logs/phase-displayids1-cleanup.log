@@ -1,0 +1,8 @@
+scratch tmp/phase-displayids1 exists: False
+DISPLAYIDS1-AUDIT.md True 11804
+scripts/test-displayids1.py True 6328
+logs/phase-displayids1-cleanup.log 0
+logs/phase-displayids1-harness-postclean.log 1626
+logs/phase-displayids1-harness.log 1668
+logs/phase-displayids1-seed.log 203
+RESULT cleanup PASS

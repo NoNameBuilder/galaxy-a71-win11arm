@@ -1,0 +1,148 @@
+== INF lines 50-65
+50: 
+51: qcvidencmfthevc7150.DLL       = 0,,
+52: qcvidencarm64xmfthevc7150.DLL = 0,,
+53: qcvidencx86mfthevc7150.DLL    = 0,,
+54: 
+55: qcdxarm64xcompiler7150.DLL = 0,,
+56: qcdx12x86um7150.dll        = 0,,
+57: qcdxx86compiler7150.DLL    = 0,,
+58: qchdcpumd7150.dll          = 0,,
+59: qcdx11x86um7150.dll        = 0,,
+60: qcvss7150.mbn              = 0,,
+61: qcdxkmsuc7150.mbn          = 0,,
+62: qcdx11arm32um7150.dll      = 0,,
+63: qcdxarm32compiler7150.DLL  = 0,,
+64: qcdx12arm32um7150.dll      = 0,,
+65: qcdx11chpeum7150.dll       = 0,,
+== INF lines 255-320
+255: AddService = QCDX, 0x00000002, QCDX_Service,
+256: 
+257: [QCDX_Service]
+258: DisplayName   = %ServiceName%
+259: ServiceType   = %SERVICE_KERNEL_DRIVER%
+260: StartType     = %SERVICE_DEMAND_START%
+261: ErrorControl  = %SERVICE_ERROR_IGNORE%
+262: ServiceBinary = %13%\qcdxkm7150.sys
+263: 
+264: ;
+265: ; Component Installation
+266: ;
+267: [QCDX_Inst.NT.Components]
+268: AddComponent = QDCMLibrary,, QDCMlib_Inst
+269: 
+270: [QDCMlib_Inst]
+271: ComponentIDs = VEN_QCOM&DEV_143A&SWC_QDCM7150
+272: 
+273: ;
+274: ; Display Adapter Specific Settings
+275: ;
+276: [QCDX_SoftwareDeviceSettings]
+277: HKR,, InstalledDisplayDrivers,     %REG_MULTI_SZ%, qcdx11arm64xum7150,    qcdx11arm64xum7150,          qcdx11arm64xum7150,          qcdx12arm64xum7150
+278: HKR,, VgaCompatible,               %REG_DWORD%,    0
+279: HKR,, UserModeDriverName,          %REG_MULTI_SZ%, <>,                    %13%\qcdx11arm64xum7150.dll, %13%\qcdx11arm64xum7150.dll, %13%\qcdx12arm64xum7150.dll
+280: HKR,, UserModeDriverNameWow,       %REG_MULTI_SZ%, <>,                    qcdx11x86um7150.dll,         qcdx11x86um7150.dll,         qcdx12x86um7150.dll
+281: HKR,, UserModeDriverNameWow2,      %REG_MULTI_SZ%, <>,                    %13%\qcdx11arm32um7150.dll,  %13%\qcdx11arm32um7150.dll,  %13%\qcdx12arm32um7150.dll
+282: HKR,, UserModeDriverNameX64,       %REG_MULTI_SZ%, ""
+283: HKR,, ContentProtectionDriverName, %REG_SZ%,       qchdcpumd7150.dll
+284: HKR,, GpuStatisticsDriverName,     %REG_SZ%,       %13%\qcdxsdarm64x.dll
+285: HKR,, GpuStatisticsDriverNameWow,  %REG_SZ%,       qcdxsdx86.dll
+286: HKR,, GpuStatisticsDriverNameWow2, %REG_SZ%,       %13%\qcdxsdarm32.dll
+287: 
+288: [QCDX_PanelcfgOverrides]
+289: HKR, Miniport\DISPLAY\Config, PanelCfg1BrightnessMinLuminance, %REG_DWORD%, 200
+290: HKR, Miniport\DISPLAY\Config, PanelCfg1BrightnessMaxLuminance, %REG_DWORD%, 319970
+291: 
+292: [QCDX.Files.NTarm_13]
+293: qcdxkm7150.sys
+294: qcdx11arm32um7150.dll
+295: qcdxarm32compiler7150.DLL
+296: qcdx12arm32um7150.dll
+297: qcdx11arm64xum7150.dll
+298: qcdx12arm64xum7150.dll
+299: qcdxarm64xcompiler7150.DLL
+300: qcvidencarm64xmfth2647150.DLL
+301: qcvidencarm64xmfthevc7150.DLL
+302: qcvidencmfth2647150.DLL
+303: qcvidencmfthevc7150.DLL
+304: qcdxsdarm32.dll
+305: qcdxsdarm64x.dll
+306: 
+307: [QCDX.Files.NTarm_11]
+308: qcvidencarm64xum7150.DLL,,, 0x00004000
+309: qchdcpumd7150.dll,,,        0x00004000
+310: qcvss7150.mbn,,,            0x00004000
+311: qcdxkmsuc7150.mbn,,,        0x00004000
+312: 
+313: [QCDX.Files.NTarm_10]
+314: qcdx11x86um7150.dll,,,                                0x00004000
+315: qcdxx86compiler7150.DLL,,,                            0x00004000
+316: qcdx12x86um7150.dll,,,                                0x00004000
+317: qcvidencum7150.DLL,      qcvidencx86um7150.DLL,,      0x00004000
+318: qcvidencmfth2647150.DLL, qcvidencx86mfth2647150.DLL,, 0x00004000
+319: qcvidencmfthevc7150.DLL, qcvidencx86mfthevc7150.DLL,, 0x00004000
+320: qcdxsdx86.dll,,,                                      0x00004000
+== UTF16 strings containing 7150 (first 40)
+count7150= 0
+== UTF16 strings containing qcvss/qcdx/%s*mbn/fw (first 60)
+count= 20
+'qcdxkmsuc850.mbn'
+'qcdxkmsuc8180.mbn'
+'qcdxkmsuc7180.mbn'
+'qcdxkmsuc8280.mbn'
+'C:\\Data\\Test\\bin\\sampleap.mbn'
+'qcvss8974.mbn'
+'qcvss8626.mbn'
+'qcvss8916.mbn'
+'qcvss8994.mbn'
+'qcvss8909.mbn'
+'qcvss8996.mbn'
+'qcvss8952.mbn'
+'qcvss8953.mbn'
+'qcvss8998.mbn'
+'qcvss850.mbn'
+'qcvss8180.mbn'
+'qcvss7180.mbn'
+'qcvss8280.mbn'
+'qcdxkm7180.sys'
+'qcdxkm7180.sys'
+== ASCII strings containing 7150/PIL/GFX/firmwareLoad/Subsystem (max60)
+7150 count=0
+PIL count=9
+  PILRegistration
+  PILActivation
+  FATAL:IOCTL_PIL_TZ_AUTH_IMAGE_AND_RESET failed in VedPilLoadAndReset
+  FATAL:IOCTL_PIL_TZ_AUTH_IMAGE_AND_RESET failed in VedPilLoadAndReset 0x%.8x 0x%.8x 
+  Calling IOCTL_PIL_TZ_LOAD_IMAGE
+  FATAL:IOCTL_PIL_TZ_LOAD_IMAGE failed in VedPilLoad
+  FATAL:IOCTL_PIL_TZ_LOAD_IMAGE failed in VedPilLoad 0x%.8x 0x%.8x 
+  FATAL:IOCTL_PIL_UNLOAD_IMAGE failed in VedPilUnload
+  FATAL:IOCTL_PIL_UNLOAD_IMAGE failed in VedPilUnload 0x%.8x 0x%.8x 
+GFX count=3
+  GFX_REGS
+  GFX_REG_CONT
+  ICBID_MASTER_GFX3D
+Subsystem count=1
+  _RpeClientInitInternal, Client provided NULL for SubsystemCheckStateCallback!
+firmware count=4
+  FATAL:firmware cov dump failed in VedHandleHfiCoverage
+  FATAL:firmware cov dump failed in VedHandleHfiCoverage 0x%.8x 0x%.8x 
+  FATAL:firmware HFI_CMD_SYS_PC_PREP failed in VedDeInitVideoCore
+  FATAL:firmware HFI_CMD_SYS_PC_PREP failed in VedDeInitVideoCore 0x%.8x 0x%.8x 
+== all INF SubsystemLoad lines
+vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf:43: HKR, SubsystemLoad\MBA,    MemoryAlignment, %REG_DWORD%, 0x00100000
+vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf:44: HKR, SubsystemLoad\WCNSS,  MemoryAlignment, %REG_DWORD%, 0x00100000
+vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf:45: HKR, SubsystemLoad\VENUS,  MemoryAlignment, %REG_DWORD%, 0
+vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf:46: HKR, SubsystemLoad\IPA,    MemoryAlignment, %REG_DWORD%, 0x00100000
+vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf:47: HKR, SubsystemLoad\GFXSUC, MemoryAlignment, %REG_DWORD%, 0x00001000
+vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf:51: HKR, SubsystemLoad\WCNSS, MemoryReservation, %REG_DWORD%, 0x00180000
+vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf:53: HKR, SubsystemLoad\VENUS, MemoryReservation, %REG_DWORD%, 0x00500000
+vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf:55: HKR, SubsystemLoad\IPA, MemoryReservation, %REG_DWORD%, 0x00100000
+vendor/drivers/Extensions/HexagonLoader/qcpilEXT7150.inf:57: HKR, SubsystemLoad\GFXSUC, MemoryReservation, %REG_DWORD%, 0x00005000
+vendor/drivers/Extensions/Subsystems/Audio/qcsubsys_ext_adsp7150.inf:176: HKR, SubsystemLoad\ADSP, MemoryAlignment, %REG_DWORD%, 0x00100000
+vendor/drivers/Extensions/Subsystems/Audio/qcsubsys_ext_adsp7150.inf:180: HKR, SubsystemLoad\ADSP, MemoryReservation, %REG_DWORD%, 0x2800000
+vendor/drivers/Extensions/Subsystems/Compute/qcsubsys_ext_cdsp7150.inf:152: HKR, SubsystemLoad\CDSP, MemoryAlignment, %REG_DWORD%, 0x00100000
+vendor/drivers/Extensions/Subsystems/Compute/qcsubsys_ext_cdsp7150.inf:156: HKR, SubsystemLoad\CDSP, MemoryReservation, %REG_DWORD%, 0x1E00000
+vendor/drivers/Extensions/Subsystems/Modem/qcsubsys_ext_mpss7150.inf:80: HKR, SubsystemLoad\MODEM, MemoryAlignment, %REG_DWORD%, 0x00400000
+vendor/drivers/Extensions/Subsystems/Modem/qcsubsys_ext_mpss7150.inf:84: HKR, SubsystemLoad\MODEM, MemoryAddress, %REG_DWORD%, 0x8D000000
+vendor/drivers/Extensions/Subsystems/Modem/qcsubsys_ext_mpss7150.inf:88: HKR, SubsystemLoad\MODEM, MemoryReservation, %REG_DWORD%, 0x8C00000

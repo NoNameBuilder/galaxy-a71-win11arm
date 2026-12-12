@@ -1,0 +1,50 @@
+FILE vendor/drivers/Drivers/Graphics/DXKM/qcdxkm7150.sys size=2875504 sha256=02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c exists=True
+EXPECTED size=2875504 sha256=02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c
+STRINGS totals ascii_ge4=9947 utf16le_ge4_aligned=298
+RAW .mbn ascii=1 utf16le=18
+MBN hits total=19 ascii=1 utf16=18
+==MBN LIST offset enc class string ctx40==
+0x2a3e28 U OTHER-SOC 'qcdxkmsuc850.mbn' ctx=........GraphicsClientRegisterConfig....qcdxkmsuc850.mbn....qcdxkmsuc8180.mbn...qcdxkmsuc7180.mb
+0x2a3e50 U OTHER-SOC 'qcdxkmsuc8180.mbn' ctx=ntRegisterConfig....qcdxkmsuc850.mbn....qcdxkmsuc8180.mbn...qcdxkmsuc7180.mbn...qcdxkmsuc8280.mbn
+0x2a3e78 U OTHER-SOC 'qcdxkmsuc7180.mbn' ctx=qcdxkmsuc850.mbn....qcdxkmsuc8180.mbn...qcdxkmsuc7180.mbn...qcdxkmsuc8280.mbn..........d.........
+0x2a3ea0 U OTHER-SOC 'qcdxkmsuc8280.mbn' ctx=qcdxkmsuc8180.mbn...qcdxkmsuc7180.mbn...qcdxkmsuc8280.mbn..........d...........e\Callback\PEPLTVR
+0x2a66b0 A OTHER-SOC 'sampleap.mbn' ctx=CryptoInitSCM Failed  0x%.8x 0x%.8x ....sampleap.mbn....C.:.\.D.a.t.a.\.T.e.s.t.\.b.i.n.\.s.
+0x2a66c0 U OTHER-SOC 'C:\\Data\\Test\\bin\\sampleap.mbn' ctx=.......... .............................C:\Data\Test\bin\sampleap.mbn........................................
+0x2b6090 U OTHER-SOC 'qcvss8974.mbn' ctx=........................................qcvss8974.mbn...qcvss8626.mbn...qcvss8916.mbn...qcvss
+0x2b60b0 U OTHER-SOC 'qcvss8626.mbn' ctx=........................qcvss8974.mbn...qcvss8626.mbn...qcvss8916.mbn...qcvss8994.mbn...qcvss
+0x2b60d0 U OTHER-SOC 'qcvss8916.mbn' ctx=........qcvss8974.mbn...qcvss8626.mbn...qcvss8916.mbn...qcvss8994.mbn...qcvss8909.mbn...qcvss
+0x2b60f0 U OTHER-SOC 'qcvss8994.mbn' ctx=4.mbn...qcvss8626.mbn...qcvss8916.mbn...qcvss8994.mbn...qcvss8909.mbn...qcvss8996.mbn...qcvss
+0x2b6110 U OTHER-SOC 'qcvss8909.mbn' ctx=6.mbn...qcvss8916.mbn...qcvss8994.mbn...qcvss8909.mbn...qcvss8996.mbn...qcvss8952.mbn...qcvss
+0x2b6130 U OTHER-SOC 'qcvss8996.mbn' ctx=6.mbn...qcvss8994.mbn...qcvss8909.mbn...qcvss8996.mbn...qcvss8952.mbn...qcvss8953.mbn...qcvss
+0x2b6150 U OTHER-SOC 'qcvss8952.mbn' ctx=4.mbn...qcvss8909.mbn...qcvss8996.mbn...qcvss8952.mbn...qcvss8953.mbn...qcvss8998.mbn...qcvss
+0x2b6170 U OTHER-SOC 'qcvss8953.mbn' ctx=9.mbn...qcvss8996.mbn...qcvss8952.mbn...qcvss8953.mbn...qcvss8998.mbn...qcvss850.mbn....qcvss
+0x2b6190 U OTHER-SOC 'qcvss8998.mbn' ctx=6.mbn...qcvss8952.mbn...qcvss8953.mbn...qcvss8998.mbn...qcvss850.mbn....qcvss8180.mbn...qcvss
+0x2b61b0 U OTHER-SOC 'qcvss850.mbn' ctx=2.mbn...qcvss8953.mbn...qcvss8998.mbn...qcvss850.mbn....qcvss8180.mbn...qcvss7180.mbn...qcvs
+0x2b61d0 U OTHER-SOC 'qcvss8180.mbn' ctx=3.mbn...qcvss8998.mbn...qcvss850.mbn....qcvss8180.mbn...qcvss7180.mbn...qcvss8280.mbn........
+0x2b61f0 U OTHER-SOC 'qcvss7180.mbn' ctx=8.mbn...qcvss850.mbn....qcvss8180.mbn...qcvss7180.mbn...qcvss8280.mbn........................
+0x2b6210 U OTHER-SOC 'qcvss8280.mbn' ctx=.mbn....qcvss8180.mbn...qcvss7180.mbn...qcvss8280.mbn........................................
+CLASSIFY family=0 other=19
+==SIBLING raw==
+'qcdxkmsuc' ascii_exact=0 utf16_exact=4 ascii_ci=0 utf16_ci=4
+'GFXSUC' ascii_exact=0 utf16_exact=0 ascii_ci=0 utf16_ci=0
+'suc' ascii_exact=1 utf16_exact=4 ascii_ci=4 utf16_ci=4
+'SUC' ascii_exact=3 utf16_exact=0 ascii_ci=4 utf16_ci=4
+'7150' ascii_exact=0 utf16_exact=0 ascii_ci=0 utf16_ci=0
+'qcvss7150' ascii_exact=0 utf16_exact=0 ascii_ci=0 utf16_ci=0
+'qcdxkmsuc7150' ascii_exact=0 utf16_exact=0 ascii_ci=0 utf16_ci=0
+'suc7150' ascii_exact=0 utf16_exact=0 ascii_ci=0 utf16_ci=0
+'qcvss' ascii_exact=0 utf16_exact=13 ascii_ci=0 utf16_ci=13
+==SUC ci strings==
+A 0x12d9c8 'VedSubmitCommands overriding status with SUCCESS '
+A 0x12dd28 'VedSubmitCommandsVirtual overriding status with SUCCESS '
+A 0x130c70 'VedProcessCommands overriding status with STATUS_SUCCESS!! '
+A 0x2b0ce8 'worker thread terminated successfully'
+U 0x2a3e28 'qcdxkmsuc850.mbn'
+U 0x2a3e50 'qcdxkmsuc8180.mbn'
+U 0x2a3e78 'qcdxkmsuc7180.mbn'
+U 0x2a3ea0 'qcdxkmsuc8280.mbn'
+==CLUSTERS==
+qcdxkmsuc offsets=['0x2a3e28', '0x2a3e50', '0x2a3e78', '0x2a3ea0'] diffs=['0x28', '0x28', '0x28']
+qcvss offsets=['0x2b6090', '0x2b60b0', '0x2b60d0', '0x2b60f0', '0x2b6110', '0x2b6130', '0x2b6150', '0x2b6170', '0x2b6190', '0x2b61b0', '0x2b61d0', '0x2b61f0', '0x2b6210'] diffs_set={32} span=0x180
+sampleap A 0x2a66b0 U 0x2a66c0 delta=0x10
+utf16 overall min=0x2a3e28 max=0x2b6210

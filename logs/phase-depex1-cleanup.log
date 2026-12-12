@@ -1,0 +1,11 @@
+cleanup: rm -rf tmp/phase-depex1
+verified absent: tmp/phase-depex1
+DEPEX1-AUDIT.md
+logs/phase-depex1-apriori.log
+logs/phase-depex1-cleanup.log
+logs/phase-depex1-harness.log
+logs/phase-depex1-probe.log
+logs/phase-depex1-seed.log
+scripts/test-depex1.py
+harness_postclean_rc=0
+seed_postclean_rc=1

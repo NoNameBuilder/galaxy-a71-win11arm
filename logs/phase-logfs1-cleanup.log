@@ -1,0 +1,8 @@
+CLEANUP PASS tmp/phase-logfs1 absent
+LOGFS1-AUDIT.md
+logs/phase-logfs1-apscan.log
+logs/phase-logfs1-census.log
+logs/phase-logfs1-cleanup.log
+logs/phase-logfs1-harness.log
+logs/phase-logfs1-seed.log
+scripts/test-logfs1.py

@@ -1,0 +1,51 @@
+PASS audit token DISPLAYIDS-PARTIAL
+PASS audit token NO-ID-EVIDENCE
+PASS audit token GAP-DOD-ID
+PASS audit token GAP-CHILD-HID
+PASS audit token GAP-DXKM-ONDEVICE
+PASS audit token 0x00024321
+PASS audit token EVIDENCED-IN-STOCK-INF
+PASS audit token EVIDENCED-DTSI-ONLY
+PASS audit token INVENTED
+PASS audit token S6E3FA9 ascii=0 utf16le=0
+PASS audit token 110 INFs
+PASS INF count 110
+PASS qcdx 7 model HWIDs
+PASS qcdx ACPI model lines ==7
+PASS only Display INF is qcdx
+PASS INF ACPI model lines tok MDP ==0
+PASS INF ACPI model lines tok DSI ==0
+PASS INF ACPI model lines tok PANEL ==0
+PASS INF ACPI model lines tok DISP ==0
+PASS INF ACPI model lines tok MDSS ==0
+PASS INF ACPI model lines tok DPU ==0
+PASS no INF S6E3FA9/AMB667
+PASS merged9 _DOD Zero stub
+PASS _DOD uefi dsl/asl hits ==18
+PASS _DOD all values 0x00024321
+PASS _DOD uefi C/H files ==0
+PASS _DOD hakios C/H files ==0
+PASS dtsi mdss :1993
+PASS dtsi dpu :2016
+PASS dtsi dsi-ctrl :2178-79
+PASS dtsi phy :2243
+PASS a71 panel :2206
+PASS DXKM PNP ascii=0 utf16le=0
+PASS DXKM QCOM ascii=2 utf16le=9
+PASS DXKM S6E3FA9 ascii=0 utf16le=0
+PASS DXKM AMB667 ascii=0 utf16le=0
+PASS DXKM AMB667UM06 ascii=0 utf16le=0
+PASS DXKM NT36672 ascii=0 utf16le=0
+PASS DXKM ANA6705 ascii=0 utf16le=0
+PASS DXKM DSI ascii=105 utf16le=3
+PASS DXKM mdss ascii=65 utf16le=0
+PASS DXKM MDP ascii=5 utf16le=0
+PASS DXKM VEN_QCOM ascii=0 utf16le=1
+PASS DXKM DEV_143A ascii=0 utf16le=0
+PASS DXKM SEC07150 ascii=0 utf16le=0
+PASS DXKM .sys size 2875504
+PASS qcdx7150.cat present
+SCRATCH removed+absent /home/signalss/galaxy-a71-win11arm/tmp/phase-displayids1
+PASS scratch absent post-run
+RESULT PASS
+rc=0

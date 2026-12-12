@@ -1,0 +1,8 @@
+D2 SOURCE-SHA-BEFORE 9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+D2 PATCH: patching file Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+D2 SOURCE-SHA-AFTER 9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+D5 SOURCE-SHA-BEFORE 9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+D5 PATCH: patching file Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+D5 SOURCE-SHA-AFTER 9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+checks: pin+before/after sha x2 patches, exact hunk/removed/added scope, header tokens, present/absent tokens, braces/lines, audit tokens, no d3/d4 patch
+RESULT PASS

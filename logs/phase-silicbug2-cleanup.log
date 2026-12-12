@@ -1,0 +1,7 @@
+scratch tmp/phase-silicbug2 deleted
+VERIFY ABSENT: PASS tmp/phase-silicbug2 absent
+== source hashes after (spot) ==
+9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754  /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+dced274a5e31484b647e643fa255439a9a6f6eb5fc210671233614ed80ef2edb  /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c
+3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99  /home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+ec9c5e0f7b9a23fabb8ad7316906742139e0c8f8e49fec74f91a7822b41d5c79  /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryMapHelperLib/MemoryMapHelper.c

@@ -1,0 +1,28 @@
+inner order guid_seq_equal= True
+inner order name_seq_equal= True
+identical types Counter({7: 43, 2: 8, 9: 1})
+identical PE peoff prebuilt?
+Counter({3672: 43, 'noPE': 8, 216: 1})
+changed peoff Counter({120: 44, 3672: 1})
+PE .text identical (34): ['DxeCore', 'ArmCpuDxe', 'RuntimeDxe', 'SecurityStubDxe', 'WatchdogTimer', 'CapsuleRuntimeDxe', 'ReportStatusCodeRouterRuntimeDxe', 'StatusCodeHandlerRuntimeDxe', 'EmbeddedMonotonicCounter', 'SimpleTextInOutSerial', 'ResetSystemRuntimeDxe', 'RealTimeClock', 'MetronomeDxe', 'PrintDxe', 'ConPlatformDxe', 'ConSplitterDxe', 'GraphicsConsoleDxe', 'ArmGicDxe', 'ArmTimerDxe', 'DiskIoDxe', 'PartitionDxe', 'EnglishDxe', 'DisplayDxe(PE-identical)', 'A71KeysDxe', 'UsbBusDxe', 'UsbKbDxe', 'UsbMassStorageDxe', 'RamManagerDxe', 'SmBiosTableDxe', 'AcpiTableDxe', 'AcpiPlatform', 'BootGraphicsResourceTableDxe', 'UFPLoader', 'MassStorage']
+PE .text differs (11): [('PcdDxe', 26, 19456), ('VariableRuntimeDxe', 77, 39424), ('DevicePathDxe', 66, 35328), ('HiiDatabase', 180, 96256), ('Fat', 31, 33792), ('BdsDxe', 138, 79872), ('UiApp', 85, 47616), ('SmbiosDxe', 33, 14336), ('SetupBrowser', 62, 83968), ('BootManagerMenuApp', 86, 60928), ('MsBootPolicy', 89, 59904)]
+b'T01 SEC heap-found' 0 0 0 0
+b'T02 SEC DxeCore-load start' 0 0 0 0
+b'T03 SEC DxeCore-load end' 0 0 0 0
+b'T04 DxeCore entry' 0 0 0 0
+b'T05 GCD init start' 0 0 0 0
+b'T06 GCD add-loop end' 0 0 0 0
+b'T07 pre-MemoryBaseAddress' 0 0 0 0
+DXE Heap\x00 inner 43 43
+DXE Heap\x00 FD 2 2
+ArmArchTimerLib.c SEC TE [1] [1]
+inner offsets first diff:
+ first offset diff PlatformInfoDxe 4538808 4538840
+size-differ modules: [('DisplayDxe', 323770, 323806), ('SetupBrowser', 162950, 162438)]
+FD17 outer [('9AFFB503', '0x3', 499640, 72), ('9E21FD93', '0xb', 1137460, 499712)]
+FD17 TE sha bf6aa25d11d7b3d4d1d7eccd71335492db31719ec1d153339c728ae8ec6bc33c len 499368
+FD16 outer [('9AFFB503', '0x3', 499640, 72), ('9E21FD93', '0xb', 1137365, 499712)]
+FD16 TE sha c0dc86a06c7a1f7ef214c9a4c3371c3e378832a56c079fc74a59b80d8e4535e5 len 499368
+inner sha 060d51b06c20b12bed205ba3976d169ab075401fdbfc6031da4d8016b21bcfbc a6a29c24b164fa028cc16e9bc598d7b296e624acda6e93ffc7ac6842f12bc270
+SetupBrowser 17 SizeOfImage 536576
+SetupBrowser 16 SizeOfImage 536576

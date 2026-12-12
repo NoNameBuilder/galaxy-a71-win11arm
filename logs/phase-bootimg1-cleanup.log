@@ -1,0 +1,7 @@
+scratch=tmp/phase-bootimg1/ removed (rm -rf probe.py)
+scratch_absent=True (verified before and after postclean harness run)
+postclean: RESULT PASS fails=0 candidates=8 (logs/phase-bootimg1-harness-postclean.log)
+seed (pre-cleanup): SEED_EXPECTED_FAIL rc1 (logs/phase-bootimg1-seed.log)
+out_before_count=32 out_after_count=33 changed_or_removed=[] added=[Mu-hakios-fd17.img] (logs/phase-bootimg1-out-compare.log; FD17 img landed mid-lane by FD17 lane, not this lane)
+flash_script_final_sha256=f94d20ee2c32472d3728c81a8bff916562c42c96bf29914bf8eecb3166ef4b3d size=5936
+verdict=BOOTIMG-READY

@@ -1,0 +1,2 @@
+FAIL seed
+ - AUDIT-TOKEN missing 'bdwlan count=3' in WIFI4SYS1-AUDIT-seed.md

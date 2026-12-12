@@ -1,0 +1,44 @@
+PASS feed walk/scanned 25/24 25/24
+PASS feed tokens {'GraphicsOutput': 0, 'gEfiGraphicsOutputProtocolGuid': 0, 'EFI_GRAPHICS_OUTPUT_PROTOCOL': 0, 'S6E3FA9': 2, 's6e3fa9': 0, 'InstallMultipleProtocolInterfaces': 2, '9C000000': 1, 'Display Reserved': 1, 'DSIInitSequence': 2, 'samsung_panel': 0, 'write_cmd': 0, 'panel_init': 0, 'PanelInit': 0, 'dcs': 0, 'DCS': 0, '1080': 9, '2400': 9}
+PASS hakios nested walk/scanned 24/23 S6E=2 GOP=0 24/23 S6E=2
+PASS qcom drivers 4/4 all zero 4/4
+PASS simplefb 2/2 GOP=2 guid=2 install=1 S6E=0 {'GraphicsOutput': 2, 'gEfiGraphicsOutputProtocolGuid': 2, 'EFI_GRAPHICS_OUTPUT_PROTOCOL': 6, 'S6E3FA9': 0, 's6e3fa9': 0, 'InstallMultipleProtocolInterfaces': 1, '9C000000': 0, 'Display Reserved': 3, 'DSIInitSequence': 0, 'samsung_panel': 0, 'write_cmd': 0, 'panel_init': 0, 'PanelInit': 0, 'dcs': 0, 'DCS': 0, '1080': 0, '2400': 0}
+PASS displaydxe bin 3/2 3/2
+PASS displaydxe bin tokens {'GraphicsOutput': 1, 'gEfiGraphicsOutputProtocolGuid': 0, 'EFI_GRAPHICS_OUTPUT_PROTOCOL': 0, 'S6E3FA9': 14, 's6e3fa9': 0, 'InstallMultipleProtocolInterfaces': 0, '9C000000': 0, 'Display Reserved': 1, 'DSIInitSequence': 14, 'samsung_panel': 3, 'write_cmd': 0, 'panel_init': 0, 'PanelInit': 1, 'dcs': 1, 'DCS': 1, '1080': 12, '2400': 16}
+PASS displaydxe source .c/.h = 0 (NO SOURCE) []
+PASS graphicsconsole 7/5 GOP=71 S6E=0 consumer TO_START {'GraphicsOutput': 71, 'gEfiGraphicsOutputProtocolGuid': 6, 'EFI_GRAPHICS_OUTPUT_PROTOCOL': 10, 'S6E3FA9': 0, 's6e3fa9': 0, 'InstallMultipleProtocolInterfaces': 1, '9C000000': 0, 'Display Reserved': 0, 'DSIInitSequence': 0, 'samsung_panel': 0, 'write_cmd': 0, 'panel_init': 0, 'PanelInit': 0, 'dcs': 0, 'DCS': 0, '1080': 1, '2400': 0}
+PASS graphicsconsole inf TO_START
+PASS hakios board 120/119 S6E=19 dcs=43 GOP=0 120/119 S6E=19 dcs=43
+PASS DXE.inc taken branch
+PASS APRIORI.inc taken branch
+PASS a71.dsc USE_CUSTOM=1 + PcdFrameBuffer 1080x2400/32
+PASS a71.dsc QueryMode quirk pin 4096x1080
+PASS MemoryMapLib Display Reserved 0x9C000000
+PASS Panel XML cmd 1080x2400 4lanes DSIInitSequence
+PASS SimpleFb install + Display Reserved locate
+PASS DisplayDxe.inf GUID/PE32/Depex TRUE no Protocols
+PASS SimpleFb.inf Protocols GOP
+PASS RAW.inc no Panel FREEFORM
+PASS DisplayDxe.efi size+sha d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6
+PASS DisplayDxe.efi strings panel-init class
+PASS FD_ORIG img size+sha 82aad9fb61a6
+PASS FD_ORIG FD sha + raw S6E=0
+PASS FD_ORIG inner len+sha S6E=14 len=6664200 S6E=14
+PASS FD_ORIG DisplayDxe FFS DEPEX126 PEsha S6E14 rows=1 depex=126
+PASS FD17 img size+sha f155fde385ac
+PASS FD17 FD sha + raw S6E=0
+PASS FD17 inner len+sha S6E=14 len=9232392 S6E=14
+PASS FD17 DisplayDxe FFS DEPEX126 PEsha S6E14 rows=1 depex=126
+PASS audit token GOP-PATH-NAMED
+PASS audit token FEED_A71PKG_SCANNED=24
+PASS audit token FEED_S6E3FA9=2
+PASS audit token SIMPLEFB_GRAPHICSOUTPUT=2
+PASS audit token DISPLAYDXE_S6E3FA9=14
+PASS audit token DISPLAYDXE_SOURCE_C_H=0
+PASS audit token FD_ORIG_S6E3FA9_INNER=14
+PASS audit token FD17_S6E3FA9_INNER=14
+PASS audit token NO-MODE-TOKEN
+PASS audit token 0x9C000000
+PASS audit token QueryMode(0) = {4096,1080}
+PASS scratch absent after run /home/signalss/galaxy-a71-win11arm/tmp/phase-gop1
+RESULT PASS checks=43 failed=0 []

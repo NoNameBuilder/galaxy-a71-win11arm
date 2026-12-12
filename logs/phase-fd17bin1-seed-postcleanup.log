@@ -1,0 +1,47 @@
+PASS  fd17 img size+sha pinned  1564672 f155fde385ac
+PASS  fd17 BootShim sha pinned
+PASS  fd17 gzip EOF + unused 388050
+PASS  fd17 FD sha+size pinned  1521ec9d51ec
+PASS  fd17 inner FV len+sha pinned  9232392 060d51b06c20
+PASS  fd17 outer FFS count=2 SEC+FV_IMAGE sizes 499640/1137460  [('9AFFB503', '0x3', 499640), ('9E21FD93', '0xb', 1137460)]
+PASS  fd17 SEC TE sha+len 499368 pinned  len=499368
+PASS  fd17 SEC VERSION_INFO sec len 240
+PASS  fd17 inner FFS count=97  97
+PASS  fd17 inner types {2:8,5:1,7:82,9:6} no PEI/PEIM  {'0x2': 8, '0x5': 1, '0x7': 82, '0x9': 6}
+PASS  fd17 desc table 89 rec sha pinned off 0xC070  off=0xc070
+PASS  fd16 img size+sha pinned  1564672 daf48e92b02f
+PASS  fd16 BootShim sha pinned
+PASS  fd16 gzip EOF + unused 388050
+PASS  fd16 FD sha+size pinned  1b12a6d27987
+PASS  fd16 inner FV len+sha pinned  9232392 a6a29c24b164
+PASS  fd16 outer FFS count=2 SEC+FV_IMAGE sizes 499640/1137365  [('9AFFB503', '0x3', 499640), ('9E21FD93', '0xb', 1137365)]
+PASS  fd16 SEC TE sha+len 499368 pinned  len=499368
+PASS  fd16 SEC VERSION_INFO sec len 240
+PASS  fd16 inner FFS count=97  97
+PASS  fd16 inner types {2:8,5:1,7:82,9:6} no PEI/PEIM  {'0x2': 8, '0x5': 1, '0x7': 82, '0x9': 6}
+PASS  fd16 desc table 89 rec sha pinned off 0xC070  off=0xc070
+PASS  SEC VERSION_INFO sec identical both
+PASS  SEC TE normalized strings equal (path/date/time only)
+PASS  SEC desc tables identical
+PASS  GUID sets identical 97/97, no only-in either side
+PASS  inner GUID+name order identical
+PASS  common=97 changed=45 identical=52  common=97 changed=45 identical=52
+PASS  size-differ modules exactly DisplayDxe+SetupBrowser  {'DisplayDxe': (323770, 323806), 'SetupBrowser': (162950, 162438)}
+PASS  DxeCore type 0x05 sizes 216112->216112 PE 216064 both
+PASS  DxeCore .text identical, PE len 216064 both
+PASS  DisplayDxe PE identical 323584B, DEPEX 126->162 (+2 GUIDs)  pe_same=True dep 126->162
+PASS  PE-changed excl DisplayDxe =44
+PASS  44 PE modules normalized ascii8+utf16 strings equal (build-path only)  []
+PASS  .text differs exactly 11 SafeString-shift modules, 33 identical  text_diff=['BdsDxe', 'BootManagerMenuApp', 'DevicePathDxe', 'Fat', 'HiiDatabase', 'MsBootPolicy', 'PcdDxe', 'SetupBrowser', 'SmbiosDxe', 'UiApp', 'VariableRuntimeDxe']
+PASS  AcpiTables+XhciDxe+XhciPciEmulation byte-identical
+PASS  fd17 AcpiTables 9 RAW payloads sig/size/sha pinned  [('SSDT', 61), ('DSDT', 16327), ('APIC', 724), ('DBG2', 348), ('FACP', 276), ('FACS', 64), ('GTDT', 156), ('IORT', 1921), ('PPTT', 414)]
+PASS  fd16 AcpiTables 9 RAW payloads sig/size/sha pinned  [('SSDT', 61), ('DSDT', 16327), ('APIC', 724), ('DBG2', 348), ('FACP', 276), ('FACS', 64), ('GTDT', 156), ('IORT', 1921), ('PPTT', 414)]
+PASS  T01-T07 absent raw+inner both FDs
+PASS  DXE Heap\x00 inner count 43/43
+PASS  inner strings census 10896/10903 only57/64 common10839  10896/10903 only 57/64 common 10839
+PASS  raw FD 4KiB census 768 blocks 287 diff 481 same 1133716 bytes  diffblocks=287 diffbytes=1133716
+PASS  audit tokens present
+SEED  flipped byte at inner off 0x6c8830 in /home/signalss/galaxy-a71-win11arm/tmp/phase-fd17bin1/seed-inner.bin
+FAIL  DSDT payload sha pinned (seed copy)  355339c288a1
+PASS  production fd17 img untouched by seed
+RESULT FAIL (1): ['DSDT payload sha pinned (seed copy)']

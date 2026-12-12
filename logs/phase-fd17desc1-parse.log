@@ -1,0 +1,161 @@
+FD17 img=out/Mu-hakios-fd17.img size=1564672 sha=f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56 kernel_size=1559184 gzip_eof=True unused_dt=388050 shim_len=464 shim_sha=3346506092b16984854fcb17d74b91ce76384a5507597e07ae0cef2803ce4bfd
+FD17 fd_size=3145728 fd_sha=1521ec9d51ec47df04c37faa09582e7478dbd7f1dd2d5f07ce5b8699a040775c arr=0xc070 count=89 tbl_sha=71271130f2f56ee962eda908b85a7e7ec4c9ffcf9ea7e44e0229181da945e7eb pads_zero=True
+FD17 heap_idx_off=[(28, '0xc850')] heap=[('0x9a917000', '0x12e9000', 1, 0, '0x703c07', 7, 1)]
+FD17 tokens DXEHeap=3 Heap0=2 Upper=0 WLAN=1 DXE_Heap=1
+extracted_fd17_to=tmp/phase-fd17desc1/fd17-embedded.fd size=3145728 sha=1521ec9d51ec47df04c37faa09582e7478dbd7f1dd2d5f07ce5b8699a040775c
+-- FD17 descriptors (idx off name addr len hob res attr mem arm) --
+0 0xc070 SEC DEBUG/LOG 0xa1400000 0x800000 1 5 0x400 0 0
+1 0xc0b8 Kernel High 0xa0000000 0x1400000 1 5 0x703c07 0 1
+2 0xc100 Kernel Top 0xa1c01000 0xeff000 1 5 0x703c07 0 1
+3 0xc148 DRAM Above Kernel 0xa2b00000 0x1500000 1 0 0x703c07 7 1
+4 0xc190 CDSP SEC 0xa4000000 0xc00000 1 5 0x703c07 0 1
+5 0xc1d8 DRAM Above Kernel 0xa4c00000 0xb500000 1 0 0x703c07 7 1
+6 0xc220 TIMA Region 0xb0100000 0x100000 1 5 0x703c07 0 1
+7 0xc268 RKP Region 0xb0200000 0x200000 1 5 0x703c07 0 1
+8 0xc2b0 DRAM Above Kernel 0xb0400000 0x9c00000 1 0 0x703c07 7 1
+9 0xc2f8 Modem Shared 0xba000000 0x6000000 1 5 0x703c07 0 1
+10 0xc340 DRAM Above Kernel 0xc0000000 0x2000000 1 0 0x703c07 7 1
+11 0xc388 Camera Mem 0xc2000000 0x25800000 1 5 0x703c07 0 1
+12 0xc3d0 DRAM Above Kernel 0xe7800000 0x8800000 1 0 0x703c07 7 1
+13 0xc418 Payload 0xf0000000 0x4000000 1 5 0x703c07 0 1
+14 0xc460 DRAM Above Payload 0xf4000000 0xc000000 1 0 0x703c07 7 1
+15 0xc4a8 SEC DEBUG RDX 0x100000000 0x5900000 1 5 0x703c07 0 1
+16 0xc4f0 DRAM Above Payload 0x105900000 0xf7200000 1 0 0x703c07 7 1
+17 0xc538 AOP CMD DB 0x85f20000 0x20000 1 5 0x400 0 0
+18 0xc580 SMEM 0x86000000 0x200000 1 5 0x400 0 0
+19 0xc5c8 Removed Region (QTEE/TZApps) 0x86200000 0x2d00000 1 5 0x400 0 0
+20 0xc610 PIL Reserved 0x8ab00000 0xcb00000 1 5 0x400 0 0
+21 0xc658 PIL CDSP Heap Tail 0x97700000 0x800000 1 5 0x703c07 0 1
+22 0xc6a0 PIL ADSP 0x97f00000 0x2800000 1 5 0x703c07 0 1
+23 0xc6e8 WLAN MSA 0x9a700000 0x180000 1 5 0x703c07 0 1
+24 0xc730 PIL NPU 0x9a880000 0x80000 1 5 0x703c07 0 1
+25 0xc778 PIL IPA FW 0x9a900000 0x10000 1 5 0x703c07 0 1
+26 0xc7c0 PIL IPA GSI 0x9a910000 0x5000 1 5 0x703c07 0 1
+27 0xc808 PIL GPU 0x9a915000 0x2000 1 5 0x703c07 0 1
+28 0xc850 DXE Heap 0x9a917000 0x12e9000 1 0 0x703c07 7 1
+29 0xc898 Sched Heap 0x9bc00000 0x400000 1 0 0x703c07 4 1
+30 0xc8e0 Display Reserved 0x9c000000 0x1800000 1 5 0x703c07 0 5
+31 0xc928 FV Region 0x9f800000 0x200000 1 0 0x703c07 4 1
+32 0xc970 ABOOT FV 0x9fa00000 0x200000 1 0 0x703c07 0 1
+33 0xc9b8 UEFI FD 0x9fc00000 0x300000 1 0 0x703c07 4 1
+34 0xca00 SEC Heap 0x9ff00000 0x8c000 1 0 0x703c07 4 1
+35 0xca48 CPU Vectors 0x9ff8c000 0x1000 1 0 0x703c07 4 1
+36 0xca90 MMU PageTables 0x9ff8d000 0x3000 1 0 0x703c07 4 1
+37 0xcad8 UEFI Stack 0x9ff90000 0x40000 1 0 0x703c07 4 1
+38 0xcb20 DBI Dump 0x9ffd0000 0x27000 1 0 0x703c07 6 1
+39 0xcb68 Log Buffer 0x9fff7000 0x8000 1 0 0x703c07 6 1
+40 0xcbb0 Info Blk 0x9ffff000 0x1000 1 0 0x703c07 6 1
+41 0xcbf8 AOP_SS_MSG_RAM 0xc300000 0x100000 0 1 0x2 7 6
+42 0xcc40 IMEM Base 0x14680000 0x2b000 0 1 0x2 7 6
+43 0xcc88 IMEM Cookie Base 0x146aa000 0x1000 2 1 0x2 7 6
+44 0xccd0 GCC CLK CTL 0x100000 0xb0000 2 1 0x400 11 6
+45 0xcd18 SECURITY CONTROL 0x780000 0x7000 2 1 0x400 11 6
+46 0xcd60 PRNG_CFG_PRNG 0x790000 0x10000 2 1 0x400 11 6
+47 0xcda8 SDC1_REG 0x7c0000 0x5000 2 1 0x400 11 6
+48 0xcdf0 QUPV3_0_GSI 0x800000 0xd0000 2 1 0x400 11 6
+49 0xce38 QUPV3_1_GSI 0xa00000 0xd0000 2 1 0x400 11 6
+50 0xce80 UFS UFS REGS 0x1d80000 0x20000 2 1 0x400 11 6
+51 0xcec8 CRYPTO0 CRYPTO 0x1dc0000 0x40000 2 1 0x400 11 6
+52 0xcf10 TCSR_TCSR_REGS 0x1fc0000 0x30000 2 1 0x400 11 6
+53 0xcf58 TLMM_WEST 0x3500000 0x300000 2 1 0x400 11 6
+54 0xcfa0 TLMM_NORTH 0x3900000 0x300000 2 1 0x400 11 6
+55 0xcfe8 TLMM_SOUTH 0x3d00000 0x300000 2 1 0x400 11 6
+56 0xd030 GPU_CC 0x5090000 0x10000 2 1 0x400 11 6
+57 0xd078 GPU_CPR 0x509a000 0x4000 2 1 0x400 11 6
+58 0xd0c0 RPMH_CPRF 0xc200000 0xf000 2 1 0x400 11 6
+59 0xd108 QUPV3_SSC_GSI 0x62600000 0xd0000 2 1 0x400 11 6
+60 0xd150 PERIPH_SS 0x8800000 0x200000 2 1 0x400 11 6
+61 0xd198 MCCC_MCCC_MSTR 0x90b0000 0x1000 2 1 0x400 11 6
+62 0xd1e0 USB30_PRIM 0xa600000 0x11b000 2 1 0x400 11 6
+63 0xd228 USB_RUMI 0xa720000 0x10000 2 1 0x400 11 6
+64 0xd270 PDC_DISPLAY 0xb2a0000 0x10000 2 1 0x400 11 6
+65 0xd2b8 PDC_DISP_SEQ 0xb4a0000 0x10000 2 1 0x400 11 6
+66 0xd300 RPMH_BCM_BCM_TOP 0xba00000 0x200000 2 1 0x400 11 6
+67 0xd348 SLP_CNTR 0xc221000 0x1000 2 1 0x400 11 6
+68 0xd390 TSENS0 0xc222000 0x1000 2 1 0x400 11 6
+69 0xd3d8 TSENS1 0xc223000 0x1000 2 1 0x400 11 6
+70 0xd420 TSENS0_TM 0xc263000 0x1000 2 1 0x400 11 6
+71 0xd468 PSHOLD 0xc264000 0x1000 2 1 0x400 11 6
+72 0xd4b0 TSENS1_TM 0xc265000 0x1000 2 1 0x400 11 6
+73 0xd4f8 PMIC ARB SPMI 0xc400000 0x2800000 2 1 0x400 11 6
+74 0xd540 VIDEO_CC 0xab00000 0x10000 2 1 0x400 11 6
+75 0xd588 NPU_CC 0x9910000 0x10000 2 1 0x400 11 6
+76 0xd5d0 TITAN_CAM_CC 0xad00000 0x10000 2 1 0x400 11 6
+77 0xd618 DISP_CC 0xaf00000 0x20000 2 1 0x400 11 6
+78 0xd660 SILVER_CLK_CTL 0x18280000 0x1000 2 1 0x400 11 6
+79 0xd6a8 GOLD_CLK_CTL 0x18282000 0x1000 2 1 0x400 11 6
+80 0xd6f0 L3_CLK_CTL 0x18284000 0x1000 2 1 0x400 11 6
+81 0xd738 APSS_RSC_RSCCR 0x18200000 0x30000 2 1 0x400 11 6
+82 0xd780 APSS_GIC500_GICD 0x17a00000 0x10000 2 1 0x400 11 6
+83 0xd7c8 APSS_GIC500_GICR 0x17a60000 0x100000 2 1 0x400 11 6
+84 0xd810 QTIMER 0x17c00000 0x110000 2 1 0x400 11 6
+85 0xd858 APSS_WDT_TMR1 0x17c10000 0x1000 2 1 0x400 11 6
+86 0xd8a0 APSS_ACTPM_WRAP 0x18300000 0xb0000 2 1 0x400 11 6
+87 0xd8e8 MDSS 0xae00000 0x134000 2 1 0x400 11 6
+88 0xd930 SMMU 0x15000000 0xd0000 2 1 0x400 11 6
+FD17 overlaps=[('GPU_CC', 'GPU_CPR', '0x6000'), ('MDSS', 'DISP_CC', '0x34000'), ('IMEM Base', 'IMEM Cookie Base', '0x1000'), ('QTIMER', 'APSS_WDT_TMR1', '0x100000')]
+
+FD16 img=out/Mu-a71-boot16-fd16.img size=1564672 sha=daf48e92b02f971b05ef127f0d384d13c80e126b0bbb2a70f33b186bc7dc398a kernel_size=1559078 gzip_eof=True unused_dt=388050 shim_len=464 shim_sha=3346506092b16984854fcb17d74b91ce76384a5507597e07ae0cef2803ce4bfd
+FD16 fd_size=3145728 fd_sha=1b12a6d27987ad483dff83df5a90605fbdcc35f3ae3d22e5251b506e6e6fe36d arr=0xc070 count=89 tbl_sha=71271130f2f56ee962eda908b85a7e7ec4c9ffcf9ea7e44e0229181da945e7eb pads_zero=True
+FD16 heap_idx_off=[(28, '0xc850')] heap=[('0x9a917000', '0x12e9000', 1, 0, '0x703c07', 7, 1)]
+FD16 tokens DXEHeap=3 Heap0=2 Upper=0 WLAN=1 DXE_Heap=1
+FD16 overlaps=[('GPU_CC', 'GPU_CPR', '0x6000'), ('MDSS', 'DISP_CC', '0x34000'), ('IMEM Base', 'IMEM Cookie Base', '0x1000'), ('QTIMER', 'APSS_WDT_TMR1', '0x100000')]
+
+ORIG img=out/Mu-hakios-orig.img size=1488896 sha=82aad9fb61a666f9bed2690724eaacd032bdd5ae4c9c18706e9c2db8dfb07188 kernel_size=1483259 gzip_eof=True unused_dt=388050 shim_len=464 shim_sha=3346506092b16984854fcb17d74b91ce76384a5507597e07ae0cef2803ce4bfd
+ORIG fd_size=3145728 fd_sha=b908c66581218b2f500acc383b9b5a4d24cb557e60a9db745a8bd97f1ceec721 arr=0xb070 count=71 tbl_sha=7430425217f8eda604c704ff29e00adefea470ccc55f75e5cb61b0d2dafb9c1e pads_zero=True
+ORIG heap_idx_off=[(10, '0xb340')] heap=[('0x97700000', '0x4500000', 1, 0, '0x703c07', 7, 1)]
+ORIG tokens DXEHeap=3 Heap0=2 Upper=0 WLAN=0 DXE_Heap=1
+ORIG overlaps=[('GPU_CC', 'GPU_CPR', '0x6000'), ('MDSS', 'DISP_CC', '0x34000'), ('IMEM Base', 'IMEM Cookie Base', '0x1000'), ('QTIMER', 'APSS_WDT_TMR1', '0x100000')]
+
+DIFF FD17 vs FD16: common=89 only_FD17=0 only_FD16=0 order_same=True raw_order_same=True
+DIFF FD17 vs ORIG: common=68 only_FD17=21 only_ORIG=3 order_same=False raw_order_same=False
+ only_FD17 x1 DRAM Above Kernel 0xa2b00000+0x1500000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ only_FD17 x1 CDSP SEC 0xa4000000+0xc00000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD17 x1 DRAM Above Kernel 0xa4c00000+0xb500000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ only_FD17 x1 TIMA Region 0xb0100000+0x100000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD17 x1 RKP Region 0xb0200000+0x200000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD17 x1 DRAM Above Kernel 0xb0400000+0x9c00000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ only_FD17 x1 Modem Shared 0xba000000+0x6000000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD17 x1 DRAM Above Kernel 0xc0000000+0x2000000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ only_FD17 x1 Camera Mem 0xc2000000+0x25800000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD17 x1 DRAM Above Kernel 0xe7800000+0x8800000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ only_FD17 x1 DRAM Above Payload 0xf4000000+0xc000000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ only_FD17 x1 SEC DEBUG RDX 0x100000000+0x5900000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD17 x1 DRAM Above Payload 0x105900000+0xf7200000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ only_FD17 x1 PIL CDSP Heap Tail 0x97700000+0x800000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD17 x1 PIL ADSP 0x97f00000+0x2800000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD17 x1 WLAN MSA 0x9a700000+0x180000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD17 x1 PIL NPU 0x9a880000+0x80000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD17 x1 PIL IPA FW 0x9a900000+0x10000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD17 x1 PIL IPA GSI 0x9a910000+0x5000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD17 x1 PIL GPU 0x9a915000+0x2000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD17 x1 DXE Heap 0x9a917000+0x12e9000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ only_ORIG x1 DRAM Above Kernel 0xa2b00000+0x4d500000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ only_ORIG x1 DRAM Above Payload 0xf4000000+0x108b00000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ only_ORIG x1 DXE Heap 0x97700000+0x4500000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+DIFF FD16 vs ORIG: common=68 only_FD16=21 only_ORIG=3 order_same=False raw_order_same=False
+ only_FD16 x1 DRAM Above Kernel 0xa2b00000+0x1500000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ only_FD16 x1 CDSP SEC 0xa4000000+0xc00000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD16 x1 DRAM Above Kernel 0xa4c00000+0xb500000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ only_FD16 x1 TIMA Region 0xb0100000+0x100000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD16 x1 RKP Region 0xb0200000+0x200000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD16 x1 DRAM Above Kernel 0xb0400000+0x9c00000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ only_FD16 x1 Modem Shared 0xba000000+0x6000000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD16 x1 DRAM Above Kernel 0xc0000000+0x2000000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ only_FD16 x1 Camera Mem 0xc2000000+0x25800000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD16 x1 DRAM Above Kernel 0xe7800000+0x8800000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ only_FD16 x1 DRAM Above Payload 0xf4000000+0xc000000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ only_FD16 x1 SEC DEBUG RDX 0x100000000+0x5900000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD16 x1 DRAM Above Payload 0x105900000+0xf7200000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ only_FD16 x1 PIL CDSP Heap Tail 0x97700000+0x800000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD16 x1 PIL ADSP 0x97f00000+0x2800000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD16 x1 WLAN MSA 0x9a700000+0x180000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD16 x1 PIL NPU 0x9a880000+0x80000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD16 x1 PIL IPA FW 0x9a900000+0x10000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD16 x1 PIL IPA GSI 0x9a910000+0x5000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD16 x1 PIL GPU 0x9a915000+0x2000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only_FD16 x1 DXE Heap 0x9a917000+0x12e9000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ only_ORIG x1 DRAM Above Kernel 0xa2b00000+0x4d500000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ only_ORIG x1 DRAM Above Payload 0xf4000000+0x108b00000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ only_ORIG x1 DXE Heap 0x97700000+0x4500000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+PARSE_DONE

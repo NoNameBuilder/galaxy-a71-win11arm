@@ -1,0 +1,12 @@
+PASS hit /home/signalss/galaxy-a71-win11arm/vendor/drivers/Drivers/WLAN/WLANMDSP.MBN size=3983056 sha256=74a3040c1399
+PASS hit /home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Drivers/WLAN/WLANMDSP.MBN size=3983056 sha256=74a3040c1399
+PASS hit /home/signalss/a71/hakios/userland/fw-wifi/wlanmdsp.mbn size=3813376 sha256=b31f58cadb9e
+PASS hit /home/signalss/galaxy-a71-win11arm/vendor/drivers/Drivers/WLAN/bdwlan.bin size=26328 sha256=902d380c3a59
+PASS hit /home/signalss/galaxy-a71-win11arm/tmp/phase-drivers2/moorea-pristine/Drivers/WLAN/bdwlan.bin size=26328 sha256=902d380c3a59
+PASS hit /home/signalss/a71/hakios/userland/fw-wifi/bdwlan.bin size=26328 sha256=a82ac8190f8e
+PASS staged == moorea-pristine (both files)
+PASS staged != hakios stock (both files)
+PASS bdwlan30.bin absent staged+pristine+stock-fw-wifi (spot; full scope in census log)
+PASS regdb.bin absent staged+pristine+stock-fw-wifi (spot; full scope in census log)
+PASS WIFI3-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

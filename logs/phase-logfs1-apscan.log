@@ -1,0 +1,15 @@
+zip /home/signalss/Downloads/AP_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT_meta_OS13.tar.md5.zip 5853721210
+ZIPMEMBER AP_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT_meta_OS13.tar.md5 7367731322 5853720324
+ZIPMEMBER _FirmwareInfo_Samfw.com.txt 719 276
+1 boot.img.lz4 17972985
+2 recovery.img.lz4 31707720
+3 dtbo.img.lz4 870998
+4 userdata.img.lz4 1568179110
+5 persist.img.lz4 1651
+6 misc.bin.lz4 2530
+7 vbmeta.img.lz4 3339
+8 vbmeta_samsung.img.lz4 2588
+9 metadata.img.lz4 1287
+10 super.img.lz4 4963065115
+STOP_AFTER_SUPER_HEADER elapsed=8.2s (entries11-12 per APENTRIES-AUDIT.md: meta-data, meta-data/fota.zip; no twrp/recovery there)
+seen ['boot.img.lz4', 'recovery.img.lz4', 'dtbo.img.lz4', 'userdata.img.lz4', 'persist.img.lz4', 'misc.bin.lz4', 'vbmeta.img.lz4', 'vbmeta_samsung.img.lz4', 'metadata.img.lz4', 'super.img.lz4']

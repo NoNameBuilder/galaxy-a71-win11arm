@@ -1,0 +1,11 @@
+SECTE1 extract (scratch tmp/phase-secte1/, FD2BIN1 embedded/FV/FFS walk)
+orig img out/Mu-hakios-orig.img size=1488896 sha256=82aad9fb61a666f9bed2690724eaacd032bdd5ae4c9c18706e9c2db8dfb07188
+orig FD size=3145728 sha256=b908c66581218b2f500acc383b9b5a4d24cb557e60a9db745a8bd97f1ceec721 shim464 sha256=3346506092b16984854fcb17d74b91ce76384a5507597e07ae0cef2803ce4bfd
+orig SEC FFS off=0x48 guid=9AFFB503-E643-4141-8B90-17E8588B1D35 type=0x3 size=360376 sha256=dabeb0ef1e09482cc06460ca2db4e451a59783de0805c0d004cc85c697d5e710 secs=[('0x18', 244), ('0x12', 360108)]
+orig TE-section payload len=360104 sha256=1338b760ce238630626eeec5a069950c8a3d776842cdf18ceb3d648425124b42 0x18-payload len=240 sha256=7e9cd99f327c35acc2622af533b8e15fc0f99005e16fd3f2486983c9c73a71da
+orig wrote tmp/phase-secte1/sec-te-orig.bin + sec-ffs-orig.bin
+fd2 img out/Mu-a71-boot-bisect.img size=1517568 sha256=c4ff708b7f6a5de6fd764cf42b9462c72225ae7c489f314770ea9dc5fbcd5c82
+fd2 FD size=3145728 sha256=0c30ac8a31ef3a4b5460fd7c67fec76bea1ac57c1745c0d3abbe377d40a0c82f shim464 sha256=3346506092b16984854fcb17d74b91ce76384a5507597e07ae0cef2803ce4bfd
+fd2 SEC FFS off=0x48 guid=9AFFB503-E643-4141-8B90-17E8588B1D35 type=0x3 size=495544 sha256=eeea3a8d9c28bc1e1091e8218d3708857aa13ee6e33a3cc5dd9a5d67c7d38be1 secs=[('0x18', 244), ('0x12', 495276)]
+fd2 TE-section payload len=495272 sha256=451d762c609ccec8b4b2564012723c7025723c7ce4d047331d349f5853eea5f7 0x18-payload len=240 sha256=7e9cd99f327c35acc2622af533b8e15fc0f99005e16fd3f2486983c9c73a71da
+fd2 wrote tmp/phase-secte1/sec-te-fd2.bin + sec-ffs-fd2.bin

@@ -1,0 +1,30 @@
+SOURCE /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+SOURCE-SHA (before) 9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+source CRLF lines 184, lines 184
+source braces open=13 close=13
+D2 patched: CRLF 187, lines 187, braces open=15 close=15
+D5 patched: CRLF 189, lines 189, braces open=13 close=13 (CpuDeadLoop x5, no brace change)
+D2 hunks (1): ['@@ -23,14 +23,17 @@']
+D2 removed 4 added 7
+  '-  EFI_MEMORY_REGION_DESCRIPTOR FrameBufferRegion;'
+  '-  LocateMemoryRegionByName ("Display Reserved", &FrameBufferRegion);'
+  '-  LocateMemoryRegionByName ("Display_Reserved", &FrameBufferRegion);'
+  '-  if (FrameBufferRegion.Address != 0 && FrameBufferRegion.Length != 0) {'
+  '+  EFI_MEMORY_REGION_DESCRIPTOR FrameBufferRegion = {0};'
+  '+  EFI_STATUS                   Status;'
+  '+  Status = LocateMemoryRegionByName ("Display Reserved", &FrameBufferRegion);'
+  '+  if (EFI_ERROR (Status)) {'
+  '+    Status = LocateMemoryRegionByName ("Display_Reserved", &FrameBufferRegion);'
+  '+  }'
+  '+  if (EFI_SUCCESS (Status) && FrameBufferRegion.Address != 0 && FrameBufferRegion.Length != 0) {'
+EXPORTED /home/signalss/galaxy-a71-win11arm/patches/silicbug1-d2-framebuffer-zero.patch (29 LF lines, 21 CRLF lines)
+D5 hunks (5): ['@@ -103,6 +103,7 @@', '@@ -117,6 +118,7 @@', '@@ -129,6 +131,7 @@', '@@ -145,6 +148,7 @@', '@@ -152,6 +156,7 @@']
+D5 removed 0 added 5
+  '+    CpuDeadLoop ();'
+  '+    CpuDeadLoop ();'
+  '+    CpuDeadLoop ();'
+  '+    CpuDeadLoop ();'
+  '+    CpuDeadLoop ();'
+EXPORTED /home/signalss/galaxy-a71-win11arm/patches/silicbug1-d5-sec-deadloop.patch (47 LF lines, 35 CRLF lines)
+SOURCE-SHA (after) 9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+MAKE-PATCHES OK

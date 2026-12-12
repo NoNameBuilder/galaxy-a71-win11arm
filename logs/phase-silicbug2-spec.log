@@ -1,0 +1,85 @@
+== source hashes before (spot) ==
+9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754 /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+dced274a5e31484b647e643fa255439a9a6f6eb5fc210671233614ed80ef2edb /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c
+3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99 /home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+ec9c5e0f7b9a23fabb8ad7316906742139e0c8f8e49fec74f91a7822b41d5c79 /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryMapHelperLib/MemoryMapHelper.c
+
+== D3: pristine duplicate-name counts ==
+$ grep -c DRAM Above Kernel /home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+1
+[rc=0]
+$ grep -c DRAM Above Payload /home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+1
+[rc=0]
+$ grep -n DRAM Above /home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+36:  {"DRAM Above Kernel", 0xA2B00000, 0x04D500000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+43:  {"DRAM Above Payload", 0xF4000000, 0x0108B00000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+[rc=0]
+== D3: duplicates created only by reserved2 standing patch ==
+$ grep -n DRAM Above Kernel /home/signalss/galaxy-a71-win11arm/patches/a71pkg-memmap-reserved2.patch
+7:-  {"DRAM Above Kernel", 0xA2B00000, 0x04D500000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+8:+  // Runtime DT reserved regions inside the DRAM Above Kernel Conv
+18:+  {"DRAM Above Kernel", 0xA2B00000, 0x01500000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+20:+  {"DRAM Above Kernel", 0xA4C00000, 0x0B500000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+23:+  {"DRAM Above Kernel", 0xB0400000, 0x09C00000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+25:+  {"DRAM Above Kernel", 0xC0000000, 0x02000000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+27:+  {"DRAM Above Kernel", 0xE7800000, 0x08800000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+[rc=0]
+$ grep -n DRAM Above Payload /home/signalss/galaxy-a71-win11arm/patches/a71pkg-memmap-reserved2.patch
+34:-  {"DRAM Above Payload", 0xF4000000, 0x0108B00000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+36:+  // inside the DRAM Above Payload Conv range. Split it out Reserved
+40:+  {"DRAM Above Payload", 0xF4000000, 0x0C000000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+42:+  {"DRAM Above Payload", 0x105900000, 0xF7200000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+[rc=0]
+D3 spec (SILICIUMBUG1-AUDIT.md:87): Unique names (DRAM Above Kernel 2/3...) OR assert-uniqueness in ValidateMemoryMap
+-> two disjoint fixes / two files; rename targets exist only in built89 composite (not pristine: 1x each); numbering/order unspecified; assert branch would CpuDeadLoop on current built89 (duplicates present) = behavior change. STOP-SPEC-AMBIGUOUS
+
+== D4: site ==
+$ sed -n 56,82p /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c
+  for (UINT8 i = 0; i < MemoryDescriptorCount - 1; i++) {
+    // Get Current & Next Memory Region
+    EFI_MEMORY_REGION_DESCRIPTOR *CurrentRegion = &MemoryDescriptor[i];
+    EFI_MEMORY_REGION_DESCRIPTOR *NextRegion    = &MemoryDescriptor[i + 1];
+
+    // Calculate Current End Address
+    EFI_PHYSICAL_ADDRESS EndAddress = CurrentRegion->Address + CurrentRegion->Length;
+
+    // Skip Register Regions
+    if (CurrentRegion->Address < FixedPcdGet64 (PcdSystemMemoryBase)) {
+      continue;
+    }
+
+    // Check for Overlap
+    if (EndAddress > NextRegion->Address) {
+      DEBUG ((EFI_D_ERROR, "\"%a\" (0x%llx) and \"%a\" (0x%llx) Overlap!\n", CurrentRegion->Name, CurrentRegion->Address, NextRegion->Name, NextRegion->Address));
+
+      // Set Memory Map State
+      IsInvalid = TRUE;
+    }
+  }
+
+  // Check Memory Map State
+  if (IsInvalid) {
+    CpuDeadLoop ();
+  }
+}
+[rc=0]
+$ grep -n QTIMER\|APSS_WDT_TMR1 /home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+104:  {"QTIMER", 0x17C00000, 0x00110000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE},
+105:  {"APSS_WDT_TMR1", 0x17C10000, 0x00001000, AddDev, MMAP_IO, UNCACHEABLE, MmIO, NS_DEVICE},
+[rc=0]
+D4 spec (SILICIUMBUG1-AUDIT.md:88): DEBUG-count/print skipped overlaps; split QTIMER coarse entry
+-> two sub-fixes in two files (MemoryInitPei.c DEBUG + MemoryMapLib.c QTIMER entry 0x17C00000+0x110000 overlapping APSS_WDT_TMR1 0x17C10000+0x1000); DEBUG format/count-vs-print unspecified; QTIMER split form (shrink vs two entries + name) unspecified. STOP-SPEC-AMBIGUOUS
+
+== D5 CpuDeadLoop precedent ==
+$ grep -n CpuDeadLoop /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Sec/AArch64/ArchSec.c /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c
+/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Sec/AArch64/ArchSec.c:46:  CpuDeadLoop ();
+/home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c:80:    CpuDeadLoop ();
+[rc=0]
+$ grep -n CpuDeadLoop ( /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdePkg/Include/Library/BaseLib.h
+5319:CpuDeadLoop (
+[rc=0]
+== D2 EFI_SUCCESS macro ==
+$ grep -n define EFI_SUCCESS /home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdePkg/Include/Uefi/UefiBaseType.h
+114:#define EFI_SUCCESS               RETURN_SUCCESS
+[rc=0]

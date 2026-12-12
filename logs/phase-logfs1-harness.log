@@ -1,0 +1,35 @@
+PASS audit token 'VERDICT=LOGFS-EVIDENCE-GAP'
+PASS audit token 'LOGFS_A71_LOCATION=UNKNOWN'
+PASS audit token 'RECOVERY_PARTITION_SIZE=UNKNOWN'
+PASS audit token 'RECOVERY_KEYS=UNKNOWN-KEYS'
+PASS audit token 'FBE_EVIDENCE=ABSENT'
+PASS audit token 'AP_TAR_RECOVERY_ENTRY=recovery.img.lz4:31707720'
+PASS audit token 'AP_ZIP_SIZE=5853721210'
+PASS audit token 'OUT_TWRP_RECOVERY_COUNT=0'
+PASS audit token 'DL_TWRP_GTA4L_SIZE=100669440'
+PASS audit token 'PROJ_MD_TOKEN_LINES logfs=1 twrp=2 recovery=573 userdata=211'
+proj_md_excl=2720 lines={'logfs': 1, 'twrp': 2, 'recovery': 573, 'userdata': 211} files_with={'logfs': 1, 'twrp': 2, 'recovery': 223, 'userdata': 51}
+PASS proj token lines {'logfs': 1, 'twrp': 2, 'recovery': 573, 'userdata': 211} == {'logfs': 1, 'twrp': 2, 'recovery': 573, 'userdata': 211}
+PASS proj files_with {'logfs': 1, 'twrp': 2, 'recovery': 223, 'userdata': 51} == {'logfs': 1, 'twrp': 2, 'recovery': 223, 'userdata': 51}
+unixnu_scoped=1386 lines={'logfs': 76, 'twrp': 364, 'recovery': 3255, 'userdata': 2527}
+PASS unixnu 1386 {'logfs': 76, 'twrp': 364, 'recovery': 3255, 'userdata': 2527}
+hakios_scoped=33 lines={'logfs': 0, 'twrp': 0, 'recovery': 5, 'userdata': 2}
+PASS hakios 33 {'logfs': 0, 'twrp': 0, 'recovery': 5, 'userdata': 2}
+PASS WINPE-AUDIT.md:58 contains 'logfs partition'
+PASS WINPE-AUDIT.md:58 contains 'simpleinit.static.uefi.cfg'
+PASS WEBHAKIOS-AUDIT.md:110 contains 'For building TWRP for Samsung Galaxy A71'
+PASS PIT-AUDIT.md:53 contains 'RECOVERY'
+PASS PIT-AUDIT.md:53 contains 'UNKNOWN'
+PASS APENTRIES-AUDIT.md:28 contains 'recovery.img.lz4'
+PASS APENTRIES-AUDIT.md:28 contains '31707720'
+PASS TEST-GUIDE.md:190 contains 'custom recovery with `adb`'
+PASS PHONE-READY.md:20 contains 'Volume Down + Power'
+PASS STOCKBOOT-AUDIT.md:64 contains 'nothing ties them'
+PASS out twrp/recovery count=0 got []
+PASS Downloads recovery.img size=100663296
+PASS Downloads recovery(1).img size=67108864
+PASS Downloads twrp-3.7.1_12-0-gta4l.img.tar size=100669440
+PASS AP zip present size=5853721210
+PASS AP zip members=[('AP_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT_meta_OS13.tar.md5', 7367731322), ('_FirmwareInfo_Samfw.com.txt', 719)]
+PASS no seed leftover
+RESULT PASS

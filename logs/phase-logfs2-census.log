@@ -1,0 +1,73 @@
+== DL candidates ==
+FILE name=recovery.img path=/home/signalss/Downloads/recovery.img size=100663296
+  sha256_first1MiB=1838ec4f779a5b43ec3bb5aef0420b70959cd158f0411086d177a1c1dc71205c
+  sha256_full=f380c3f3e884403c6ec475274a149c9b885a01d8eb4e261ed818c1333c7ace6f
+  magic16=b'ANDROID!\xb2\xdc\xeb\x00\x00\x80\x00\x00'
+  strings_ge8=92175 token_string_counts={'a71': 1, 'a715': 0, 'gta4l': 0, 'qssi': 0, 'board': 72}
+  SAMPLE token=a71 '=a714u<Jj'
+  SAMPLE token=board 'qcom,board-id'
+  SAMPLE token=board 'qcom,board-id'
+  SAMPLE token=board 'qcom,board-id'
+FILE name=recovery(1).img path=/home/signalss/Downloads/recovery(1).img size=67108864
+  sha256_first1MiB=4f4927d12d04c32aeedd571beaf939faa147df08cfe812accb5e3e4a146c7bac
+  sha256_full=7aa499d0e54c297f4c1ac1db91a0c86cadc428f2b6c8722ed55d15cb01c468a9
+  magic16=b'ANDROID!\x94\xbf\xe7\x00\x00\x80\x00\x00'
+  strings_ge8=48941 token_string_counts={'a71': 41, 'a715': 0, 'gta4l': 0, 'qssi': 0, 'board': 26}
+  SAMPLE token=a71 'Samsung A71 PROJECT Rev0.0 (board-id,00)'
+  SAMPLE token=a71 'tsp_sec/y771_a71_1l.bin'
+  SAMPLE token=a71 'tsp_sec/y771_a71.bin'
+  SAMPLE token=board 'qcom,board-id'
+  SAMPLE token=board 'Samsung A71 PROJECT Rev0.0 (board-id,00)'
+  SAMPLE token=board 'KEYBOARD'
+FILE name=twrp-3.7.1_12-0-gta4l.img.tar path=/home/signalss/Downloads/twrp-3.7.1_12-0-gta4l.img.tar size=100669440
+  sha256_first1MiB=28f049b4480fe110baef25200ff67b59531b0e9ca62121016855778018703659
+  sha256_full=32c464ad9ca3a7955591195eb2a25cbcede2adf10d26289adbc3f22e33dedb91
+  magic16=b'recovery.img\x00\x00\x00\x00'
+  strings_ge8=92178 token_string_counts={'a71': 1, 'a715': 0, 'gta4l': 0, 'qssi': 0, 'board': 72}
+  SAMPLE token=a71 '=a714u<Jj'
+  SAMPLE token=board 'qcom,board-id'
+  SAMPLE token=board 'qcom,board-id'
+  SAMPLE token=board 'qcom,board-id'
+== AP recovery.img.lz4 ==
+AP_ZIP path=/home/signalss/Downloads/AP_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT_meta_OS13.tar.md5.zip size=5853721210
+ZIP member filename=AP_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT_meta_OS13.tar.md5 file_size=7367731322 compress_size=5853720324
+ZIP member filename=_FirmwareInfo_Samfw.com.txt file_size=719 compress_size=276
+TAR member name=boot.img.lz4 size=17972985 isfile=True
+TAR member name=recovery.img.lz4 size=31707720 isfile=True
+EXTRACTED /home/signalss/galaxy-a71-win11arm/tmp/phase-logfs2/recovery.img.lz4 size=31707720
+EXTRACTED_SHA256_full=05b47e39ce4cb30fe8dda81e72a28870623f9af881abe05e00e2871976e7bae5
+EXTRACTED_SHA256_first1MiB=31af1ee3edc43b50d6738815c98987a9291a7b692cc2922392daf8423daf9cda
+CMD lz4 -l /home/signalss/galaxy-a71-win11arm/tmp/phase-logfs2/recovery.img.lz4 rc=0
+
+Decoding file /home/signalss/galaxy-a71-win11arm/tmp/phase-logfs2/recovery.img 
+
+Decompressed : 3 MiB  
+                                                                               
+/home/signalss/galaxy-a71-win1 : decoded 82726912 bytes
+CMD lz4 -t /home/signalss/galaxy-a71-win11arm/tmp/phase-logfs2/recovery.img.lz4 rc=0
+
+Decompressed : 3 MiB  
+                                                                               
+/home/signalss/galaxy-a71-win1 : decoded 82726912 bytes
+== Task3 logfs grep scoped trees ==
+TREE hakios base=/home/signalss/a71/hakios all_files=1816 fstab_named=0 logfs_named=0
+  SCOPE ext_files_le2MiB=171 scope_bytes=2016916 logfs_lines=8 logfs_byname_lines=0 logfs_plus_a71lines=1
+  EXAMPLE /home/signalss/a71/hakios/workbench/README.md:25:| `loader_log_partition_test.c` | The loader's log written into the phone's log partition (`arch/arm64/boot/src/logstore.c`), as it is, with a made-up firmware of three partitions (`logdump_b`, `logdu
+  EXAMPLE /home/signalss/a71/hakios/arch/arm64/boot/README.md:118:| A partition named `logdump`, or `logfs` on the boards that name it that | After a run, its log and the kernel's, so that a run that ends in a reset leaves something: the kernel log first at a fixed 
+  EXAMPLE /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:116:`SpecialLogPartition = "LOGFS:"`, is in the stock text but cannot be
+  EXAMPLE /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:117:represented in the numeric descriptor. **Pending:** no `logfs` entry
+  EXAMPLE /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:122:Two entries deliberately differ from stock: `EnableLogFsSyncInRetail` is `1`
+  EXAMPLE /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:123:(stock `0`), intended so the bootloader's log also lands on `logfs`; with
+  EXAMPLE /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:124:no `logfs` in the `sda` GPT that destination is **pending** verification
+  EXAMPLE /home/signalss/a71/hakios/arch/arm64/boot/dts/a71/docs/hardware-baseline.md:285:There is no physical `vendor`, `system`, `logfs`, `logdump`, or `abl`
+TREE UniXNU base=/home/signalss/a71/UniXNU all_files=14187 fstab_named=0 logfs_named=0
+  SCOPE ext_files_le2MiB=1980 scope_bytes=51943722 logfs_lines=98 logfs_byname_lines=6 logfs_plus_a71lines=1
+  EXAMPLE /home/signalss/a71/UniXNU/docs/devices/zizhan.md:116:- On refusal, DarwinBoot24 appends the reason to logfs:\\BOOTFAIL.TXT, retries, then returns to fastboot.
+  EXAMPLE /home/signalss/a71/UniXNU/docs/devices/zizhan.md:842:- ramoops at 0x85200000, logfs and USB adb/fastboot.
+  EXAMPLE /home/signalss/a71/UniXNU/docs/devices/zizhan.md:852:- cycle.sh temporarily boots, waits for watchdog fastboot return, uses RamoopsDump to write logfs, returns to Android and pulls logs.
+  EXAMPLE /home/signalss/a71/UniXNU/docs/devices/zizhan.md:864:- Failed logfs export/pull removes stale and partial local copies. Screenshot decode removes old PNGs when the new trial has none.
+  EXAMPLE /home/signalss/a71/UniXNU/docs/devices/zizhan.md:867:- logfs export/pull are limited to 60/120 seconds and remove stale/partial outputs on failure.
+  EXAMPLE /home/signalss/a71/UniXNU/docs/devices/zizhan.md:934:Command: <code>pull-logfs.sh four failure fixtures; ci_kernel.sh CI/GPU/Wi-Fi</code>. Revision: `0a03bab9a4876f1490e453559a24244ffca76958`.
+  EXAMPLE /home/signalss/a71/UniXNU/docs/devices/zizhan.md:942:Command: <code>pull-logfs.sh six failure fixtures; ci_kernel.sh CI/GPU</code>. Revision: `ee84c10b22da2f6bbf1382de3bac1874c15a2b52`.
+  EXAMPLE /home/signalss/a71/UniXNU/docs/devices/odin-3364789753.md:148:- First action on the next sighting of unit 11b5d7c3: scripts/read-boot-trace.py pull - stock recovery is rooted and mounts logfs read-only, so this reads the v10 run that already happened at 08:25 wi
+DONE

@@ -1,0 +1,49 @@
+binary /home/signalss/galaxy-a71-win11arm/vendor/drivers/Drivers/WLAN/qcwlan7150.sys
+size 2604808
+sha256 d0633f09a647274126d325a5b3d71d1ec248baa9f20fcf23c78f248a43cc3c16
+bdwlan30 ascii-ci substr offsets ['0x1f7925']
+bdwlan30 utf16le count 0
+wlanmdsp ascii-ci count 0
+wlanmdsp utf16le count 0
+contiguous string start=0x1f7908 end=0x1f7931 len=41 byte_before=0x0 byte_after=0x0
+bytes_hex 5c53797374656d526f6f745c53797374656d33325c445249564552535c6264776c616e33302e62696e
+text \SystemRoot\System32\DRIVERS\bdwlan30.bin
+target merged idx [16085]
+PRECEDING10
+0x1f7758 '%s: no firmware file defined'
+0x1f7778 '%s: Firmware file %wZ'
+0x1f7790 '%s: no Patch file defined'
+0x1f77b0 '%s: Configured board data file %s'
+0x1f77d8 '%s: Cached board data file found! Buffer = %p, Len = %d'
+0x1f7818 '%s: no Board data file defined'
+0x1f7838 'BoarddataFileName registry exist failed,  get from DPP'
+0x1f7870 '\\SystemRoot\\System32\\drivers\\qca61x4.bin'
+0x1f78a0 '\\SystemRoot\\System32\\drivers\\fakeBoardData_AR6320.bin'
+0x1f78d8 '\\SystemRoot\\System32\\DRIVERS\\qwlan30.bin'
+FOLLOWING10
+0x1f7938 '%s: Eeprom memory allocation failed'
+0x1f7960 '%s: BMI operation failed: %d'
+0x1f7980 'Board extended Data download address: 0x%x'
+0x1f79b0 '%s: file size error!'
+0x1f79c8 '%s: one binary magic num is error: %d'
+0x1f79f0 '%s: one binary first tag offset is error: %d'
+0x1f7a20 '%s: bin id: %X, bin len: %X, next tag offset: %X'
+0x1f7a60 '%s: tag offset is error: bin id: %d, bin len: %d, tag offset: %d '
+0x1f7aa8 'fw sign is true.'
+0x1f7ac0 'fw sign is false.'
+WINDOW centre=0x1f7908 range=[0x1f7808,0x1f7a08) overlapping merged runs:
+0x1f77d8 '%s: Cached board data file found! Buffer = %p, Len = %d'
+0x1f7818 '%s: no Board data file defined'
+0x1f7838 'BoarddataFileName registry exist failed,  get from DPP'
+0x1f7870 '\\SystemRoot\\System32\\drivers\\qca61x4.bin'
+0x1f78a0 '\\SystemRoot\\System32\\drivers\\fakeBoardData_AR6320.bin'
+0x1f78d8 '\\SystemRoot\\System32\\DRIVERS\\qwlan30.bin'
+0x1f7908 '\\SystemRoot\\System32\\DRIVERS\\bdwlan30.bin'
+0x1f7938 '%s: Eeprom memory allocation failed'
+0x1f7960 '%s: BMI operation failed: %d'
+0x1f7980 'Board extended Data download address: 0x%x'
+0x1f79b0 '%s: file size error!'
+0x1f79c8 '%s: one binary magic num is error: %d'
+0x1f79f0 '%s: one binary first tag offset is error: %d'
+window run count 13
+utf16 runs in window []

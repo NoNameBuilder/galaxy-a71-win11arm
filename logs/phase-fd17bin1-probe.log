@@ -1,0 +1,201 @@
+
+== FD17 img=1564672 sha=f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56 ks=1559184 shim=3346506092b16984854fcb17d74b91ce76384a5507597e07ae0cef2803ce4bfd gzip_eof=True unused=388050 FD=3145728 fdsha=1521ec9d51ec47df04c37faa09582e7478dbd7f1dd2d5f07ce5b8699a040775c
+inner FV_IMAGE off=0x7a000 ffs_size=1137436 dataoff=24 sec_off=0x7a018
+ inner len=9232392 sha=060d51b06c20b12bed205ba3976d169ab075401fdbfc6031da4d8016b21bcfbc
+ outer n=2
+  OUTER off=0x48 guid=9AFFB503-E643-4141-8B90-17E8588B1D35 type=0x3 size=499640 name='' secs=[('0x18', 240, '7e9cd99f327c'), ('0x12', 499368, 'bf6aa25d11d7')]
+    TE len=499368 sha=bf6aa25d11d7b3d4d1d7eccd71335492db31719ec1d153339c728ae8ec6bc33c hdr=565a64aa6f0b800100900700002000000000c09f000000000000000000000000b8b800001c0000002e74657874000000a87b0000002000000080000000200000
+  OUTER off=0x7a000 guid=9E21FD93-9C72-4C15-8C4B-E77F1DB2D792 type=0xb size=1137460 name='' secs=[('0x2', 1137432, 'ac90cdf9fc6b')]
+ inner n=97 types={'0x2': 8, '0x5': 1, '0x7': 82, '0x9': 6}
+
+== FD16 img=1564672 sha=daf48e92b02f971b05ef127f0d384d13c80e126b0bbb2a70f33b186bc7dc398a ks=1559078 shim=3346506092b16984854fcb17d74b91ce76384a5507597e07ae0cef2803ce4bfd gzip_eof=True unused=388050 FD=3145728 fdsha=1b12a6d27987ad483dff83df5a90605fbdcc35f3ae3d22e5251b506e6e6fe36d
+inner FV_IMAGE off=0x7a000 ffs_size=1137341 dataoff=24 sec_off=0x7a018
+ inner len=9232392 sha=a6a29c24b164fa028cc16e9bc598d7b296e624acda6e93ffc7ac6842f12bc270
+ outer n=2
+  OUTER off=0x48 guid=9AFFB503-E643-4141-8B90-17E8588B1D35 type=0x3 size=499640 name='' secs=[('0x18', 240, '7e9cd99f327c'), ('0x12', 499368, 'c0dc86a06c7a')]
+    TE len=499368 sha=c0dc86a06c7a1f7ef214c9a4c3371c3e378832a56c079fc74a59b80d8e4535e5 hdr=565a64aa6f0b800100900700002000000000c09f00000000000000000000000088b800001c0000002e74657874000000a87b0000002000000080000000200000
+  OUTER off=0x7a000 guid=9E21FD93-9C72-4C15-8C4B-E77F1DB2D792 type=0xb size=1137365 name='' secs=[('0x2', 1137337, '524705720308')]
+ inner n=97 types={'0x2': 8, '0x5': 1, '0x7': 82, '0x9': 6}
+
+== OUTER SEC compare
+9AFFB503-E643-4141-8B90-17E8588B1D35 499640 499640 raw_same False diffbytes 2105
+  sec 0x18 len 240->240 same=True diffbytes=0 sha 7e9cd99f327c35ac->7e9cd99f327c35ac
+  sec 0x12 len 499368->499368 same=False diffbytes=2105 sha bf6aa25d11d7b3d4->c0dc86a06c7a1f7e
+   TE diff ranges n=174 first20=[[32, 32], [88, 89], [8813, 8813], [10261, 10261], [12669, 12670], [12745, 12746], [14245, 14246], [17397, 17398], [19129, 19130], [25013, 25013], [26901, 26901], [26997, 26997], [27945, 27946], [31697, 31698], [31809, 31810], [31833, 31834], [31857, 31858], [31933, 31934], [43501, 43501], [43576, 43612]]
+   TE strs onlyFD17=['/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Library/BaseLib/SafeString.c', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/SiliciumPkg/Sec/Sec/DEBUG/Sec.pdb', '21:24:31', 'Dec 10 2026']
+   TE strs onlyFD16=['/home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Library/BaseLib/SafeString.c', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/SiliciumPkg/Sec/Sec/DEBUG/Sec.pdb', '13:12:30', 'Dec 12 2026']
+   TE strs counts 287/287
+9E21FD93-9C72-4C15-8C4B-E77F1DB2D792 1137460 1137365 raw_same False diffbytes len-diff
+  sec 0x2 len 1137432->1137337 same=False diffbytes=len sha ac90cdf9fc6b1967->524705720308d0b4
+
+== INNER GUID sets FD17=97 FD16=97 dup17=0 dup16=0
+ onlyFD17 []
+ onlyFD16 []
+ common=97 changed=45 identical=52
+
+-- IDENTICAL list (name guid type size)
+  '' FC510EE7-FFDC-11D4-BD41-0080C73C8881 type=0x2 size=1196
+  'AcpiTables' 7E374E25-8E01-4FEE-87F2-390C23C606CD type=0x2 size=20386
+  'AdcDxe' 5A5CB8CA-9382-4E0C-B383-77FB517CD9EB type=0x7 size=41046
+  'BootLogo.bmp' 7BB28B99-61BB-11D5-9A5D-0090273FC14D type=0x2 size=91138
+  'ButtonsDxe' 5BD181DB-0487-4F1A-AE73-820E165611B3 type=0x7 size=41090
+  'CPRDxe' 1B52138D-3FA3-4E50-B958-20887353F809 type=0x7 size=61510
+  'ChargerExDxe' 2E3042F3-2BB9-463F-8866-56D75B7C4AB0 type=0x7 size=36930
+  'ChipInfoDxe' 10E193DF-9966-44E7-B17C-59DD831E20FC type=0x7 size=45152
+  'CipherDxe' 5F0937CD-73F9-445E-B320-BB6FD5D3CBDE type=0x7 size=53300
+  'ClockDxe' 4DB5DEA6-5302-4D1A-8A82-677A683B0D29 type=0x7 size=278618
+  'CmdDbDxe' ABA01FF8-2CCB-4E12-8B2E-CD3F4A742993 type=0x7 size=32826
+  'DALSYSDxe' 8E9BD160-B184-11DF-94E2-0800200C9A66 type=0x7 size=270412
+  'DDRInfoDxe' 7DB0793A-4402-4BE1-906E-D0FABAD2707E type=0x7 size=41022
+  'EnvDxe' 90A49AFD-422F-08AE-9611-E788D3804845 type=0x7 size=65590
+  'GpiDxe' 569EA0DE-B557-4043-84CF-01103FE516E5 type=0x7 size=86282
+  'HALIOMMUDxe' 9A00771F-36D4-4DD5-8916-C48ED9B16B86 type=0x7 size=45332
+  'HWIODxe' AF9763A2-033B-4109-8E17-56A98D380C92 type=0x7 size=32840
+  'HashDxe' 3ADF8DDA-1850-44C5-8C63-BB991849BC6F type=0x7 size=57392
+  'I2CDxe' 04DE8591-D2B3-4077-BBBE-B12070094EB6 type=0x7 size=36986
+  'LimitsDxe' F09AD92E-4E91-490F-AB99-E69939B840B2 type=0x7 size=49204
+  'MassStorage.bmp' 1201F964-E3D0-C840-AED1-C46C3391DC43 type=0x2 size=251144
+  'NoBootOS.bmp' 1554FBBE-A3E6-7C40-97B3-9DAF603A0250 type=0x2 size=91138
+  'NpaDxe' CB29F4D1-7F37-4692-A416-93E82E219711 type=0x7 size=77878
+  'PILDxe' 1D317734-4083-47C6-83EA-E3A42F2A6BFF type=0x7 size=106566
+  'PdcDxe' B43C22DB-6333-490C-872D-0A73439059FD type=0x7 size=36918
+  'PlatformInfoDxe' B105211B-BBBD-4ADD-A3B0-D1CF4A52154C type=0x7 size=32856
+  'PmicDxe' 5776232E-082D-4B75-9A0E-FE1D13F7A5D9 type=0x7 size=143448
+  'QcomChargerCfg.cfg' 45FE4B7C-150C-45DA-A021-4BEB2048EC6F type=0x2 size=12664
+  'QcomChargerDxeLA' 4BCE7F36-428E-4393-99E3-7E0844404DBA type=0x7 size=32842
+  'RngDxe' B0D3689E-11F8-43C6-8ECE-023A29CEC35B type=0x7 size=32814
+  'RpmhDxe' CB29F4D1-7F37-4692-A416-93E82E219766 type=0x7 size=65608
+  'SPMIDxe' 2A7B4BEF-80CD-49E1-B473-374BA4D673FC type=0x7 size=45112
+  'ScmDxe' 2D7A83E3-E343-4FFB-9109-631F2EE11694 type=0x7 size=49222
+  'SdccDxe' F10F76DB-42C1-533F-34A8-69BE24653110 type=0x7 size=110680
+  'SecParti.cfg' A1E235DE-E825-4591-9623-C43175811826 type=0x2 size=4728
+  'ShmBridgeDxe' 9C1EB71F-DD6C-4ED5-9F6A-5CC0CA789F16 type=0x7 size=41026
+  'SmemDxe' F541D663-4A48-40AA-AABF-FF158CCAE34C type=0x7 size=36920
+  'TLMMDxe' 8681CC5A-0DF6-441E-B4B8-E915C538F067 type=0x7 size=36936
+  'TsensDxe' F09AD92E-485C-9CDB-3E05-3385C38F94CC type=0x7 size=32842
+  'TzDxe' 6925FAD3-E243-4B69-AD61-3F978C8ABC60 type=0x7 size=61508
+  'UFSDxe' 0D35CD8E-97EA-4F9A-96AF-0F0D89F76567 type=0x7 size=114758
+  'ULogDxe' E43128A8-8692-42B6-8AFA-676158578D18 type=0x7 size=77880
+  'UsbConfigDxe' CD823A4D-7DEC-4531-AE5D-4134FA4127B8 type=0x7 size=65654
+  'UsbDeviceDxe' 3299A266-15F0-4346-8318-716336736D3E type=0x7 size=53314
+  'UsbMsdDxe' 5AF77F10-90DF-4E7E-8325-A17EC09D5443 type=0x7 size=53308
+  'UsbPwrCtrlDxe' 11FAED4C-B21F-4D88-8E48-C4C28A1E50DF type=0x7 size=36932
+  'UsbfnDwc3Dxe' 94F8A6A7-DC34-4101-88C1-99179CCEAE83 type=0x7 size=110942
+  'Vib' AA2E776D-8C9C-4268-998A-8B0A13BF0501 type=0x7 size=32848
+  'XhciDxe' B7F50E91-A759-412C-ADE4-DCD03E7F7C28 type=0x7 size=98352
+  'XhciPciEmulation' BEB12BEE-F6E1-11E1-9FB8-6C626DE4AEB1 type=0x7 size=41266
+  'uefipil.cfg' 21E9BDD9-6C3F-4F10-84A5-BBEC322741F1 type=0x2 size=2627
+  'ufpdevicefw' 643D4788-63C8-40D2-BD7A-6842E66850D1 type=0x9 size=443974
+
+-- CHANGED list (name guid type size17->16 ffsdiffbytes sec-summary)
+  'A71KeysDxe' 6F2A4C11-9D3B-4E77-B0A5-2D6E8C41F3B7 type=0x7 size 76366->76366 diff=116 0x13:18->18:=,0x10:76288->76288:X,0x15:22->22:=
+  'AcpiPlatform' CB933912-DF8F-4305-B1F9-7B44FA11395C type=0x7 size 72802->72802 diff=367 0x13:36->36:=,0x10:72704->72704:X,0x15:26->26:=
+  'AcpiTableDxe' 9622E42C-8E38-4A08-9E8F-54F784652F6B type=0x7 size 97362->97362 diff=135 0x13:18->18:=,0x10:97280->97280:X,0x15:26->26:=
+  'ArmCpuDxe' B8D9777E-D72A-451F-9BDB-BAFB52A68415 type=0x7 size 97356->97356 diff=107 0x13:18->18:=,0x10:97280->97280:X,0x15:20->20:=
+  'ArmGicDxe' DE371F7C-DEC4-4D21-ADF1-593ABCC15882 type=0x7 size 96860->96860 diff=831 0x13:36->36:=,0x10:96768->96768:X,0x15:20->20:=
+  'ArmTimerDxe' 49EA041E-6752-42CA-B0B1-7344FE2546B7 type=0x7 size 73824->73824 diff=344 0x13:36->36:=,0x10:73728->73728:X,0x15:24->24:=
+  'BdsDxe' 6D33944A-EC75-4855-A54D-809C75241F6C type=0x7 size 437902->437902 diff=7754 0x13:90->90:=,0x10:437760->437760:X,0x15:14->14:=
+  'BootGraphicsResourceTableDxe' B8E62775-BB0A-43F0-A843-5BE8B14F8CCD type=0x7 size 75866->75866 diff=183 0x10:75776->75776:X,0x15:58->58:=
+  'BootManagerMenuApp' EEC25BDC-67F2-4D95-B1D5-F81B2039D11D type=0x9 size 148580->148580 diff=5416 0x15:38->38:=,0x19:24->24:=,0x10:148480->148480:X
+  'CapsuleRuntimeDxe' 42857F0A-13F2-4B21-8A23-53D3F714B840 type=0x7 size 75372->75372 diff=413 0x13:36->36:=,0x10:75264->75264:X,0x15:36->36:=
+  'ConPlatformDxe' 51CCF399-4FDF-4E55-A45B-E123F84D456A type=0x7 size 84030->84030 diff=144 0x10:83968->83968:X,0x15:30->30:=
+  'ConSplitterDxe' 408EDCEC-CF6D-477C-A5A8-B4844E3DE281 type=0x7 size 93758->93758 diff=144 0x10:93696->93696:X,0x15:30->30:=
+  'DevicePathDxe' 9B680FCE-AD6B-4F3A-B60B-F59899003443 type=0x7 size 116308->116308 diff=3965 0x13:18->18:=,0x10:116224->116224:X,0x15:28->28:=
+  'DiskIoDxe' 6B38F7B4-AD98-40E9-9093-ACA2B5A253C4 type=0x7 size 83508->83508 diff=763 0x10:83456->83456:X,0x15:20->20:=
+  'DisplayDxe' 4138022F-06C7-4F79-9C94-7E33B511A4E7 type=0x7 size 323770->323806 diff=len-diff 0x13:126->162:X,0x10:323584->323584:=,0x15:22->22:=
+  'DxeCore' D6A2CB7F-6A18-4E2F-B43B-9920A733700A type=0x5 size 216112->216112 diff=4201 0x10:216064->216064:X,0x15:16->16:=
+  'EmbeddedMonotonicCounter' FCABE6A7-7953-4A84-B7EC-D29E89B62E87 type=0x7 size 72298->72298 diff=145 0x13:18->18:=,0x10:72192->72192:X,0x15:50->50:=
+  'EnglishDxe' CD3BAFB6-50FB-4FE8-8E4E-AB74D2C1A600 type=0x7 size 73782->73782 diff=362 0x10:73728->73728:X,0x15:22->22:=
+  'Fat' 961578FE-B6B7-44C3-AF35-6BC705CD2B1F type=0x7 size 107048->107048 diff=2707 0x10:107008->107008:X,0x15:8->8:=
+  'GraphicsConsoleDxe' CCCB0C28-4B24-11D5-9A5A-0090273FC14D type=0x7 size 88134->88134 diff=155 0x10:88064->88064:X,0x15:38->38:=
+  'HiiDatabase' 348C4D62-BFBD-4882-9ECE-C80BB1C4783B type=0x7 size 178256->178256 diff=6660 0x13:18->18:=,0x10:178176->178176:X,0x15:24->24:=
+  'MassStorage' FB14ECD8-9432-48B8-A692-AE4BC19D568B type=0x9 size 349752->349752 diff=747 0x15:24->24:=,0x10:349696->349696:X
+  'MetronomeDxe' 4C6E0267-C77D-410D-8100-1495911A989D type=0x7 size 72786->72786 diff=115 0x13:18->18:=,0x10:72704->72704:X,0x15:26->26:=
+  'MsBootPolicy' 50670071-478F-4BE7-AD13-8754F379C62F type=0x9 size 408124->408124 diff=5651 0x15:26->26:=,0x10:408064->408064:X
+  'PartitionDxe' 1FA1F39E-FEFF-4AAE-BD7B-38A070A3B609 type=0x7 size 90170->90170 diff=129 0x10:90112->90112:X,0x15:26->26:=
+  'PcdDxe' 80CF7257-87AB-47F9-A3FE-D50B76D89541 type=0x7 size 91426->91426 diff=1975 0x19:216->216:=,0x13:18->18:=,0x10:91136->91136:X,0x15:14->14:=
+  'PrintDxe' 79E4A61C-ED73-4312-94FE-E3E7563362A9 type=0x7 size 77386->77386 diff=465 0x13:18->18:=,0x10:77312->77312:X,0x15:18->18:=
+  'RamManagerDxe' F4C010C0-96F1-4B49-BFDA-E982B807F44E type=0x7 size 80468->80468 diff=606 0x13:18->18:=,0x10:80384->80384:X,0x15:28->28:=
+  'RealTimeClock' B336F62D-4135-4A55-AE4E-4971BBF0885D type=0x7 size 73828->73828 diff=380 0x13:36->36:=,0x10:73728->73728:X,0x15:28->28:=
+  'ReportStatusCodeRouterRuntimeDxe' D93CE3D8-A7EB-4730-8C8E-CC466A9ECC3C type=0x7 size 61562->61562 diff=185 0x13:18->18:=,0x10:61440->61440:X,0x15:66->66:=
+  'ResetSystemRuntimeDxe' 4B28E4C7-FF36-4E10-93CF-A82159E777C5 type=0x7 size 77924->77924 diff=547 0x13:18->18:=,0x10:77824->77824:X,0x15:44->44:=
+  'RuntimeDxe' B601F8C4-43B7-4784-95B1-F4226CB40CEE type=0x7 size 75854->75854 diff=119 0x13:18->18:=,0x10:75776->75776:X,0x15:22->22:=
+  'SecurityStubDxe' F80697E9-7FD6-4665-8646-88E33EF71DFC type=0x7 size 93272->93272 diff=139 0x13:18->18:=,0x10:93184->93184:X,0x15:32->32:=
+  'SetupBrowser' EBF342FE-B1D3-4EF8-957C-8048606FF671 type=0x7 size 162950->162438 diff=len-diff 0x13:72->72:=,0x10:162816->162304:X,0x15:26->26:=
+  'SimpleTextInOutSerial' 6696936D-3637-467C-87CB-14EA8248948C type=0x7 size 75364->75364 diff=443 0x13:18->18:=,0x10:75264->75264:X,0x15:44->44:=
+  'SmBiosTableDxe' 50A15B6F-E3A9-4192-9640-369CB367C4DE type=0x7 size 80982->80982 diff=525 0x13:18->18:=,0x10:80896->80896:X,0x15:30->30:=
+  'SmbiosDxe' F9D88642-0737-49BC-81B5-6889CD57D9EA type=0x7 size 84556->84556 diff=2108 0x13:18->18:=,0x10:84480->84480:X,0x15:20->20:=
+  'StatusCodeHandlerRuntimeDxe' 6C2004EF-4E0E-4BE4-B14C-340EB4AA5891 type=0x7 size 74880->74880 diff=173 0x13:36->36:=,0x10:74752->74752:X,0x15:56->56:=
+  'UFPLoader' CC680C97-94CE-4C09-A377-4BED5E6E9CB9 type=0x9 size 75316->75316 diff=121 0x15:20->20:=,0x10:75264->75264:X
+  'UiApp' 462CAA21-7614-4503-836E-8AB6F4662331 type=0x9 size 136288->136288 diff=4148 0x15:12->12:=,0x19:48->48:=,0x10:136192->136192:X
+  'UsbBusDxe' 240612B7-A063-11D4-9A3A-0090273FC14D type=0x7 size 106036->106036 diff=119 0x10:105984->105984:X,0x15:20->20:=
+  'UsbKbDxe' 2D2E62CF-9ECF-43B7-8219-94E7FC713DFE type=0x7 size 89650->89650 diff=113 0x10:89600->89600:X,0x15:18->18:=
+  'UsbMassStorageDxe' 9FB4B4A7-42C0-4BCD-8540-9BCC6711F83E type=0x7 size 89156->89156 diff=143 0x10:89088->89088:X,0x15:36->36:=
+  'VariableRuntimeDxe' CBD2E4D5-7068-4FF5-B462-9822B4AD8D60 type=0x7 size 117342->117342 diff=4370 0x13:18->18:=,0x10:117248->117248:X,0x15:38->38:=
+  'WatchdogTimer' F099D67F-71AE-4C36-B2A3-DCEB0EB2B7D8 type=0x7 size 73316->73316 diff=136 0x13:36->36:=,0x10:73216->73216:X,0x15:28->28:=
+
+-- CHANGED per-section detailed for boot-relevant / all small
+  'SmBiosTableDxe' cats=['0x10-diff']
+  'EnglishDxe' cats=['0x10-diff']
+  'Fat' cats=['0x10-diff']
+  'DisplayDxe' cats=['0x13-diff']
+  'SimpleTextInOutSerial' cats=['0x10-diff']
+  'BdsDxe' cats=['0x10-diff']
+  'MassStorage' cats=['0x10-diff']
+  'ReportStatusCodeRouterRuntimeDxe' cats=['0x10-diff']
+  'ConPlatformDxe' cats=['0x10-diff']
+  'AcpiPlatform' cats=['0x10-diff']
+  'RuntimeDxe' cats=['0x10-diff']
+  'DxeCore' cats=['0x10-diff']
+  'ArmGicDxe' cats=['0x10-diff']
+  'MetronomeDxe' cats=['0x10-diff']
+  'SecurityStubDxe' cats=['0x10-diff']
+  'PartitionDxe' cats=['0x10-diff']
+  'CapsuleRuntimeDxe' cats=['0x10-diff']
+  'DiskIoDxe' cats=['0x10-diff']
+  'RamManagerDxe' cats=['0x10-diff']
+  'UsbKbDxe' cats=['0x10-diff']
+  'ConSplitterDxe' cats=['0x10-diff']
+  'EmbeddedMonotonicCounter' cats=['0x10-diff']
+  'SetupBrowser' cats=['0x10-diff']
+  'MsBootPolicy' cats=['0x10-diff']
+  'ArmCpuDxe' cats=['0x10-diff']
+  'ResetSystemRuntimeDxe' cats=['0x10-diff']
+  'PcdDxe' cats=['0x10-diff']
+  'BootManagerMenuApp' cats=['0x10-diff']
+  'PrintDxe' cats=['0x10-diff']
+  'UiApp' cats=['0x10-diff']
+  'A71KeysDxe' cats=['0x10-diff']
+  'DevicePathDxe' cats=['0x10-diff']
+  'UsbMassStorageDxe' cats=['0x10-diff']
+  'ArmTimerDxe' cats=['0x10-diff']
+  'StatusCodeHandlerRuntimeDxe' cats=['0x10-diff']
+  'HiiDatabase' cats=['0x10-diff']
+  'GraphicsConsoleDxe' cats=['0x10-diff']
+  'UsbBusDxe' cats=['0x10-diff']
+  'RealTimeClock' cats=['0x10-diff']
+  'VariableRuntimeDxe' cats=['0x10-diff']
+  'BootGraphicsResourceTableDxe' cats=['0x10-diff']
+  'AcpiTableDxe' cats=['0x10-diff']
+  'WatchdogTimer' cats=['0x10-diff']
+  'UFPLoader' cats=['0x10-diff']
+  'SmbiosDxe' cats=['0x10-diff']
+class counts Counter({('0x10-diff',): 44, ('0x13-diff',): 1})
+
+inner strings FD17=10896 FD16=10903 common=10839 only17=57 only16=64
+ only17 sample ['*LLD PDB.', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Library/BaseLib/SafeString.c', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/ArmPkg/Drivers/ArmGicDxe/ArmGicDxe/DEBUG/ArmGicDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/ArmPkg/Drivers/CpuDxe/CpuDxe/DEBUG/ArmCpuDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/ArmPkg/Drivers/TimerDxe/TimerDxe/DEBUG/ArmTimerDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/EmbeddedPkg/EmbeddedMonotonicCounter/EmbeddedMonotonicCounter/DEBUG/EmbeddedMonotonicCounter.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/EmbeddedPkg/MetronomeDxe/MetronomeDxe/DEBUG/MetronomeDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/EmbeddedPkg/RealTimeClockRuntimeDxe/RealTimeClockRuntimeDxe/DEBUG/RealTimeClock.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/EmbeddedPkg/SimpleTextInOutSerial/SimpleTextInOutSerial/DEBUG/SimpleTextInOutSerial.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/FatPkg/EnhancedFatDxe/Fat/DEBUG/Fat.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Application/BootManagerMenuApp/BootManagerMenuApp/DEBUG/BootManagerMenuApp.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Application/UiApp/UiApp/DEBUG/UiApp.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe/DEBUG/UsbBusDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Bus/Usb/UsbKbDxe/UsbKbDxe/DEBUG/UsbKbDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Bus/Usb/UsbMassStorageDxe/UsbMassStorageDxe/DEBUG/UsbMassStorageDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Core/Dxe/DxeMain/DEBUG/DxeCore.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Core/RuntimeDxe/RuntimeDxe/DEBUG/RuntimeDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Acpi/AcpiPlatformDxe/AcpiPlatformDxe/DEBUG/AcpiPlatform.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Acpi/AcpiTableDxe/AcpiTableDxe/DEBUG/AcpiTableDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Acpi/BootGraphicsResourceTableDxe/BootGraphicsResourceTableDxe/DEBUG/BootGraphicsResourceTableDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/BdsDxe/BdsDxe/DEBUG/BdsDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/CapsuleRuntimeDxe/CapsuleRuntimeDxe/DEBUG/CapsuleRuntimeDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Console/ConPlatformDxe/ConPlatformDxe/DEBUG/ConPlatformDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Console/ConSplitterDxe/ConSplitterDxe/DEBUG/ConSplitterDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Console/GraphicsConsoleDxe/GraphicsConsoleDxe/DEBUG/GraphicsConsoleDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/DevicePathDxe/DevicePathDxe/DEBUG/DevicePathDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Disk/DiskIoDxe/DiskIoDxe/DEBUG/DiskIoDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe/DEBUG/PartitionDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Disk/UnicodeCollation/EnglishDxe/EnglishDxe/DEBUG/EnglishDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/HiiDatabaseDxe/HiiDatabaseDxe/DEBUG/HiiDatabase.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/PCD/Dxe/Pcd/DEBUG/PcdDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/PrintDxe/PrintDxe/DEBUG/PrintDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/ReportStatusCodeRouter/RuntimeDxe/ReportStatusCodeRouterRuntimeDxe/DEBUG/ReportStatusCodeRouterRuntimeDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/ResetSystemRuntimeDxe/ResetSystemRuntimeDxe/DEBUG/ResetSystemRuntimeDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/SecurityStubDxe/SecurityStubDxe/DEBUG/SecurityStubDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/SetupBrowserDxe/SetupBrowserDxe/DEBUG/SetupBrowser.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/SmbiosDxe/SmbiosDxe/DEBUG/SmbiosDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/StatusCodeHandler/RuntimeDxe/StatusCodeHandlerRuntimeDxe/DEBUG/StatusCodeHandlerRuntimeDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Variable/RuntimeDxe/VariableRuntimeDxe/DEBUG/VariableRuntimeDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/WatchdogTimerDxe/WatchdogTimer/DEBUG/WatchdogTimer.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/PcBdsPkg/MsBootPolicy/MsBootPolicy/DEBUG/MsBootPolicy.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/SiliciumPkg/Applications/MassStorage/MassStorage/DEBUG/MassStorage.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/SiliciumPkg/Applications/UFPLoader/UFPLoader/DEBUG/UFPLoader.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/SiliciumPkg/Drivers/RamManagerDxe/RamManagerDxe/DEBUG/RamManagerDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/SiliciumPkg/Drivers/SmBiosTableDxe/SmBiosTableDxe/DEBUG/SmBiosTableDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/a71Pkg/Drivers/A71KeysDxe/A71KeysDxe/DEBUG/A71KeysDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Common/Mu/MsGraphicsPkg/Library/FrameBufferMemDrawLib/FrameBufferMemDrawLib.c', '>b/LLD PDB.', '?LLD PDB.', 'ELLD PDB.', 'RSDSR}X)}$', 'SLLD PDB.', 'gaLLD PDB.', 'iLLD PDB.', 'kLLD PDB.', 'nLLD PDB.', 't5LLD PDB.']
+ only16 sample ['#LLD PDB.', '%=LLD PDB.', ',LLD PDB.', '/home/signalss/a71/UniXNU/out/feeds/mu_basecore-8f10084c/MdePkg/Library/BaseLib/SafeString.c', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/ArmPkg/Drivers/ArmGicDxe/ArmGicDxe/DEBUG/ArmGicDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/ArmPkg/Drivers/CpuDxe/CpuDxe/DEBUG/ArmCpuDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/ArmPkg/Drivers/TimerDxe/TimerDxe/DEBUG/ArmTimerDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/EmbeddedPkg/EmbeddedMonotonicCounter/EmbeddedMonotonicCounter/DEBUG/EmbeddedMonotonicCounter.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/EmbeddedPkg/MetronomeDxe/MetronomeDxe/DEBUG/MetronomeDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/EmbeddedPkg/RealTimeClockRuntimeDxe/RealTimeClockRuntimeDxe/DEBUG/RealTimeClock.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/EmbeddedPkg/SimpleTextInOutSerial/SimpleTextInOutSerial/DEBUG/SimpleTextInOutSerial.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/FatPkg/EnhancedFatDxe/Fat/DEBUG/Fat.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Application/BootManagerMenuApp/BootManagerMenuApp/DEBUG/BootManagerMenuApp.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Application/UiApp/UiApp/DEBUG/UiApp.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe/DEBUG/UsbBusDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Bus/Usb/UsbKbDxe/UsbKbDxe/DEBUG/UsbKbDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Bus/Usb/UsbMassStorageDxe/UsbMassStorageDxe/DEBUG/UsbMassStorageDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Core/Dxe/DxeMain/DEBUG/DxeCore.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Core/RuntimeDxe/RuntimeDxe/DEBUG/RuntimeDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Acpi/AcpiPlatformDxe/AcpiPlatformDxe/DEBUG/AcpiPlatform.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Acpi/AcpiTableDxe/AcpiTableDxe/DEBUG/AcpiTableDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Acpi/BootGraphicsResourceTableDxe/BootGraphicsResourceTableDxe/DEBUG/BootGraphicsResourceTableDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/BdsDxe/BdsDxe/DEBUG/BdsDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/CapsuleRuntimeDxe/CapsuleRuntimeDxe/DEBUG/CapsuleRuntimeDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Console/ConPlatformDxe/ConPlatformDxe/DEBUG/ConPlatformDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Console/ConSplitterDxe/ConSplitterDxe/DEBUG/ConSplitterDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Console/GraphicsConsoleDxe/GraphicsConsoleDxe/DEBUG/GraphicsConsoleDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/DevicePathDxe/DevicePathDxe/DEBUG/DevicePathDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Disk/DiskIoDxe/DiskIoDxe/DEBUG/DiskIoDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe/DEBUG/PartitionDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Disk/UnicodeCollation/EnglishDxe/EnglishDxe/DEBUG/EnglishDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/HiiDatabaseDxe/HiiDatabaseDxe/DEBUG/HiiDatabase.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/PCD/Dxe/Pcd/DEBUG/PcdDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/PrintDxe/PrintDxe/DEBUG/PrintDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/ReportStatusCodeRouter/RuntimeDxe/ReportStatusCodeRouterRuntimeDxe/DEBUG/ReportStatusCodeRouterRuntimeDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/ResetSystemRuntimeDxe/ResetSystemRuntimeDxe/DEBUG/ResetSystemRuntimeDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/SecurityStubDxe/SecurityStubDxe/DEBUG/SecurityStubDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/SetupBrowserDxe/SetupBrowserDxe/DEBUG/SetupBrowser.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/SmbiosDxe/SmbiosDxe/DEBUG/SmbiosDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/StatusCodeHandler/RuntimeDxe/StatusCodeHandlerRuntimeDxe/DEBUG/StatusCodeHandlerRuntimeDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/Variable/RuntimeDxe/VariableRuntimeDxe/DEBUG/VariableRuntimeDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/MdeModulePkg/Universal/WatchdogTimerDxe/WatchdogTimer/DEBUG/WatchdogTimer.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/PcBdsPkg/MsBootPolicy/MsBootPolicy/DEBUG/MsBootPolicy.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/SiliciumPkg/Applications/MassStorage/MassStorage/DEBUG/MassStorage.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/SiliciumPkg/Applications/UFPLoader/UFPLoader/DEBUG/UFPLoader.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/SiliciumPkg/Drivers/RamManagerDxe/RamManagerDxe/DEBUG/RamManagerDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/SiliciumPkg/Drivers/SmBiosTableDxe/SmBiosTableDxe/DEBUG/SmBiosTableDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Build/a71Pkg/DEBUG_CLANGPDB/AARCH64/a71Pkg/Drivers/A71KeysDxe/A71KeysDxe/DEBUG/A71KeysDxe.pdb', '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd16build/uefi/Common/Mu/MsGraphicsPkg/Library/FrameBufferMemDrawLib/FrameBufferMemDrawLib.c', '5b:(LLD PDB.', '6|LLD PDB.', '8LLD PDB.', ':LLD PDB.', ';LLD PDB.', '>vLLD PDB.', 'AxLLD PDB.', 'C/LLD PDB.', 'G>LLD PDB.', 'KLLD PDB.', 'RSDS"OBB', 'dYbDLLD PDB.', 'hLLD PDB.', 'q.LLD PDB.', 'xLLD PDB.']
+
+raw 4K blocks 768 diff=287 same=481 diffbytes=1133716
+inner diffbytes=2505952 len 9232392
+
+-- SPECIFIC by name
+FD17 DxeCore D6A2CB7F-6A18-4E2F-B43B-9920A733700A 0x5 216112 [('0x10', 216064), ('0x15', 16)]
+FD16 DxeCore D6A2CB7F-6A18-4E2F-B43B-9920A733700A 0x5 216112 [('0x10', 216064), ('0x15', 16)]
+FD17 DisplayDxe 4138022F-06C7-4F79-9C94-7E33B511A4E7 0x7 323770 [('0x13', 126), ('0x10', 323584), ('0x15', 22)]
+FD16 DisplayDxe 4138022F-06C7-4F79-9C94-7E33B511A4E7 0x7 323806 [('0x13', 162), ('0x10', 323584), ('0x15', 22)]
+DxeCore sec 0x10 len 216064->216064 same=False diff=4201
+DisplayDxe sec 0x10 len 323584->323584 same=True diff=0
+DisplayDxe sec 0x13 len 126->162 same=False diff=len
+FD17 AcpiTables? AcpiTables 7E374E25-8E01-4FEE-87F2-390C23C606CD 20386 [(b'SSDT', 61, 'b388c764d05d'), (b'DSDT', 16327, '801873cae236'), (b'APIC', 724, '93bafa3b9318'), (b'DBG2', 348, '91ec94723660'), (b'FACP', 276, 'e5e1cad2b6b3'), (b'FACS', 64, '8a2f3c6d08a6'), (b'GTDT', 156, '723f7568abd1'), (b'IORT', 1921, '23de5c3c4bc1'), (b'PPTT', 414, 'b95192141c85')]
+FD16 AcpiTables? AcpiTables 7E374E25-8E01-4FEE-87F2-390C23C606CD 20386 [(b'SSDT', 61, 'b388c764d05d'), (b'DSDT', 16327, '801873cae236'), (b'APIC', 724, '93bafa3b9318'), (b'DBG2', 348, '91ec94723660'), (b'FACP', 276, 'e5e1cad2b6b3'), (b'FACS', 64, '8a2f3c6d08a6'), (b'GTDT', 156, '723f7568abd1'), (b'IORT', 1921, '23de5c3c4bc1'), (b'PPTT', 414, 'b95192141c85')]

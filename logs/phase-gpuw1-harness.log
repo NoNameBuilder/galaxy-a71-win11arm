@@ -1,0 +1,18 @@
+PASS staged qcdxkmsuc7150.mbn size=14272 sha256=7f0744e28c89
+PASS pristine qcdxkmsuc7150.mbn size=14272 sha256=7f0744e28c89
+PASS staged qcvss7150.mbn size=1159200 sha256=da69392bbbb1
+PASS pristine qcvss7150.mbn size=1159200 sha256=da69392bbbb1
+PASS staged qcdxkm7150.sys size+sha
+PASS qcdx7150.cat staged==pristine sha
+PASS stage-drivers output staging absent live
+PASS vendor/firmware/ absent live
+PASS inf_total=110 gmu_token_hits_all_infs=0 (got 110/0)
+PASS qcdx7150.inf CopyFiles x2 each + ServiceBinary + QCOM143A
+PASS qcpilEXT7150.inf GFXSUC alignment 0x1000 / reservation 0x5000
+PASS sys tokens: Gmu x20, GmuPwrStart, VedPilLoadAndReset, IOCTL_PIL_TZ_LOAD_IMAGE
+PASS sys named gaps: 7150 .mbn x0 ascii+utf16, GFXSUC x0, other-SoC qcvss850.mbn x1 utf16
+PASS stock /home/signalss/a71/hakios same-named .mbn NOT-LOCATED (hits=[])
+PASS stock /home/signalss/a71/hakios-devices same-named .mbn NOT-LOCATED (hits=[])
+PASS census log: a71-mainline 183294 / uefi 18946 files_seen, 0 hits
+PASS GPUFW1-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

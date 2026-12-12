@@ -1,0 +1,50 @@
+PASS audit token 'VERDICT=LOGFS2-GAPS-NAMED'
+PASS audit token 'DL_RECOVERY_IMG_VERDICT=NO-TOKENS'
+PASS audit token 'DL_RECOVERY1_IMG_VERDICT=EVIDENCED-A71'
+PASS audit token 'DL_TWRP_GTA4L_VERDICT=OTHER-DEVICE'
+PASS audit token 'DL_STRINGS recovery.img total=92175 a71=1 a715=0 gta4l=0 qssi=0 board=72'
+PASS audit token 'DL_STRINGS recovery(1).img total=48941 a71=41 a715=0 gta4l=0 qssi=0 board=26'
+PASS audit token 'TWRP_TAR_INNER=recovery.img:100663296'
+PASS audit token 'AP_TAR_RECOVERY_ENTRY=recovery.img.lz4:31707720'
+PASS audit token 'AP_RECOVERY_DECOMPRESSED_LZ4T=82726912'
+PASS audit token 'RECOVERY_PARTITION_SIZE=82726912 RECOVERY_VS_AP_DECOMPRESSED=EQUAL'
+PASS audit token 'LOGFS_A71_HIT=A71-SPECIFIC LOGFS_A71_LOCATION=UNKNOWN-OTHER-LUN'
+PASS audit token 'M_CLOSED=1 M_OPEN=5'
+PASS DL recovery.img size=100663296
+PASS DL recovery.img sha256_1mib+full match
+PASS DL recovery.img strings total=92175 tokens={'a71': 1, 'a715': 0, 'gta4l': 0, 'qssi': 0, 'board': 72} == exp 92175 {'a71': 1, 'a715': 0, 'gta4l': 0, 'qssi': 0, 'board': 72}
+PASS DL recovery(1).img size=67108864
+PASS DL recovery(1).img sha256_1mib+full match
+PASS DL recovery(1).img strings total=48941 tokens={'a71': 41, 'a715': 0, 'gta4l': 0, 'qssi': 0, 'board': 26} == exp 48941 {'a71': 41, 'a715': 0, 'gta4l': 0, 'qssi': 0, 'board': 26}
+PASS DL twrp-3.7.1_12-0-gta4l.img.tar size=100669440
+PASS DL twrp-3.7.1_12-0-gta4l.img.tar sha256_1mib+full match
+PASS DL twrp-3.7.1_12-0-gta4l.img.tar strings total=92178 tokens={'a71': 1, 'a715': 0, 'gta4l': 0, 'qssi': 0, 'board': 72} == exp 92178 {'a71': 1, 'a715': 0, 'gta4l': 0, 'qssi': 0, 'board': 72}
+PASS twrp tar inner == loose recovery.img hash
+PASS AP zip size=5853721210
+PASS AP zip central dir
+PASS AP tar recovery.img.lz4 size=31707720
+PASS AP recovery member sha256_1mib+full match
+hakios (1816, 0, 171, 8, 0)
+PASS hakios scope (1816, 0, 171, 8, 0) == (1816,0,171,8,0)
+unixnu (14187, 0, 1980, 98, 6)
+PASS unixnu scope (14187, 0, 1980, 98, 6) == (14187,0,1980,98,6)
+a71subtree (215, 0, 54, 20, 0)
+PASS a71 subtree scope_files=54 logfs=20 == 54/20
+PASS hardware-baseline.md:266 contains 'Measured from the device GPT pull'
+PASS hardware-baseline.md:275 contains '82726912'
+PASS hardware-baseline.md:275 contains 'recovery'
+PASS hardware-baseline.md:116 contains 'SpecialLogPartition = "LOGFS:"'
+PASS hardware-baseline.md:285 contains 'no physical'
+PASS hardware-baseline.md:285 contains 'logfs'
+PASS verify.py:1191 contains 'logfs partition on the A71'
+PASS verify.py:1196 contains 'logfs read-only, pulls via dd'
+PASS odin-3364789753.md:1 contains 'Xiaomi Mi MIX 4'
+PASS odin-3364789753.md:270 contains '/dev/block/by-name/logfs'
+PASS PIT-AUDIT.md:53 contains 'RECOVERY'
+PASS PIT-AUDIT.md:53 contains 'UNKNOWN'
+PASS STOCKBOOT-AUDIT.md:64 contains 'nothing ties them'
+PASS LOGFS1-AUDIT.md:152 contains 'M1'
+PASS LOGFS1-AUDIT.md:157 contains 'M6'
+PASS no seed leftover
+RESULT PASS
+postclean_rc=0

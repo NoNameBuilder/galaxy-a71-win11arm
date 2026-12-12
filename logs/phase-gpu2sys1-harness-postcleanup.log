@@ -1,0 +1,21 @@
+PASS staged qcdxkm7150.sys size=2875504 sha256=02b3e5ab121a
+PASS staged qcvss7150.mbn size=1159200 sha256=da69392bbbb1
+PASS staged qcdxkmsuc7150.mbn size=14272 sha256=7f0744e28c89
+PASS filename walk qcvss=['qcvss7150.mbn'] gmu=[]
+PASS qcdxkm7150.sys token counts exact (bad=[])
+PASS qcvss7150.mbn token counts exact (bad=[])
+PASS qcdxkmsuc7150.mbn token counts exact (bad=[])
+PASS sys ci: trustzone=0 GFXSUC=0 IOCTL_PIL=7
+PASS utf16 .mbn strings=18 qcvss-table x13 (got 18)
+PASS utf16 qcdxkmsuc-table x4, no 7150
+PASS sampleap.mbn ascii @0x2a66b0 + utf16 path
+PASS no %s+.mbn / construction format string
+PASS generic %s path formats present x32 ascii, 0 utf16 %s
+PASS 0 utf16le %s strings
+PASS PIL-TZ load + Chipfamily + GmuPwrStart strings present
+PASS no 7150 string, no bare qcvss/qcdxkmsuc fragment string
+PASS qcdx7150.inf :60/:61 :262 :29 :310/:311 CopyFiles+ServiceBinary
+PASS qcdx7150.inf AddService x5 (CopyFiles lines 5)
+PASS qcpilEXT7150.inf GFXSUC :47/:57
+PASS GPU2SYS1-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

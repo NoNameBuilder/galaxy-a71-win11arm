@@ -1,0 +1,29 @@
+# SILICBUG2 / SILICIUMBUG1 D2 -- Sec.c ClearFrameBuffer uninitialised-descriptor fix (exportable patch, NOT-APPLIED)
+# Defect: FrameBufferRegion uninitialised; if both "Display Reserved"/"Display_Reserved" lookups fail, garbage Address/Length reach ZeroMem (debug builds only, #ifndef MDEPKG_NDEBUG, Sec.c:26-35).
+# Severity/reachability per SILICIUMBUG1-AUDIT.md D2: LOW latent. Unreachable today: "Display Reserved" present in pristine and built89 tables (0x9C000000+0x01800000).
+# Fix per SILICIUMBUG1-AUDIT.md D2 sketch: zero-init {0}, Status-checked lookups (fallback only on EFI_ERROR, mirroring validated D1 patch), EFI_SUCCESS guard before ZeroMem.
+# NOT-APPLIED by SILICBUG2 (scratch copy only). FD17 owns applying. Source: /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Sec/Sec.c sha256 9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+--- a/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
++++ b/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+@@ -23,14 +23,17 @@
+ VOID
+ ClearFrameBuffer (VOID)
+ {
+-  EFI_MEMORY_REGION_DESCRIPTOR FrameBufferRegion;
++  EFI_MEMORY_REGION_DESCRIPTOR FrameBufferRegion = {0};
++  EFI_STATUS                   Status;
+ 
+   // Locate "Display Reserved" Memory Region
+-  LocateMemoryRegionByName ("Display Reserved", &FrameBufferRegion);
+-  LocateMemoryRegionByName ("Display_Reserved", &FrameBufferRegion);
++  Status = LocateMemoryRegionByName ("Display Reserved", &FrameBufferRegion);
++  if (EFI_ERROR (Status)) {
++    Status = LocateMemoryRegionByName ("Display_Reserved", &FrameBufferRegion);
++  }
+ 
+   // Clear Memory Region
+-  if (FrameBufferRegion.Address != 0 && FrameBufferRegion.Length != 0) {
++  if (EFI_SUCCESS (Status) && FrameBufferRegion.Address != 0 && FrameBufferRegion.Length != 0) {
+     ZeroMem ((VOID *)FrameBufferRegion.Address, FrameBufferRegion.Length);
+   }
+ }

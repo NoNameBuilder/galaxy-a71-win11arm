@@ -1,0 +1,47 @@
+# SILICBUG2 / SILICIUMBUG1 D5 -- Sec.c SecMain fatal-return deadloop fix (exportable patch, NOT-APPLIED)
+# Defect: SecMain silent `return;` on SerialPortInitialize/InitializeMemory/PlatformPeim/DecompressFirstFv failure (Sec.c:106/120/132/148) and DEBUG-only fall-through on LoadDxeCoreFromFv failure (153-155): hang indistinguishable from later-stage hang in release builds.
+# Severity/reachability per SILICIUMBUG1-AUDIT.md D5: LOW diagnosability. On any of those fatal failures the CPU returns to the asm caller with no release-visible marker (OUTCOME R11 pattern).
+# Fix per SILICIUMBUG1-AUDIT.md D5 spec: CpuDeadLoop() on each fatal path (after the DEBUG line where present, before return; LoadDxeCore: after DEBUG, replacing fall-through). Release-visible (not inside DEBUG macro).
+# NOT-APPLIED by SILICBUG2 (scratch copy only). FD17 owns applying. Source: /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Sec/Sec.c sha256 9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+--- a/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
++++ b/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+@@ -103,6 +103,7 @@
+   // Initialize Serial Port
+   Status = SerialPortInitialize ();
+   if (EFI_ERROR (Status)) {
++    CpuDeadLoop ();
+     return;
+   }
+ 
+@@ -117,6 +118,7 @@
+   // Initialize Memory
+   Status = InitializeMemory ();
+   if (EFI_ERROR (Status)) {
++    CpuDeadLoop ();
+     return;
+   }
+ 
+@@ -129,6 +131,7 @@
+   // Initialize Platform HOBs
+   Status = PlatformPeim ();
+   if (EFI_ERROR (Status)) {
++    CpuDeadLoop ();
+     return;
+   }
+ 
+@@ -145,6 +148,7 @@
+   Status = DecompressFirstFv ();
+   if (EFI_ERROR (Status)) {
+     DEBUG ((EFI_D_ERROR, "Failed to Decompress FV! Status = %r\n", Status));
++    CpuDeadLoop ();
+     return;
+   }
+ 
+@@ -152,6 +156,7 @@
+   Status = LoadDxeCoreFromFv (NULL, 0);
+   if (EFI_ERROR (Status)) {
+     DEBUG ((EFI_D_ERROR, "Failed to Load DXE Core! Status = %r\n", Status));
++    CpuDeadLoop ();
+   }
+ }
+ 

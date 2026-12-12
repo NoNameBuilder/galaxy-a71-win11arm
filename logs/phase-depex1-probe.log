@@ -1,0 +1,7 @@
+ROOT hakios /home/signalss/a71/hakios-devices/a71/uefi files_scanned=102
+ GUID A966CC4F-EE6C-424D-A762-8ED3B5A4A501 text_hits=0 depex_binary_hits=0 []
+ GUID 47861DFF-556F-4269-9B28-062EC3ECB30D text_hits=0 depex_binary_hits=0 []
+ROOT mu-feed /home/signalss/a71/uefi files_scanned=11282
+ GUID A966CC4F-EE6C-424D-A762-8ED3B5A4A501 text_hits=0 depex_binary_hits=0 []
+ GUID 47861DFF-556F-4269-9B28-062EC3ECB30D text_hits=0 depex_binary_hits=0 []
+TOTAL files 11384 wall 0.89
