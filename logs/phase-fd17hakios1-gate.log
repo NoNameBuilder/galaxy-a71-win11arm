@@ -1,0 +1,6 @@
+<stdin>:3: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+2026-12-12T15:29:44.635395Z
+disk_free=37402484736 gate=7441920000 PASS=True
+avail_df_check:
+Filesystem        1B-blocks         Used   Available Use% Mounted on
+/dev/nvme0n1p2 502393774080 439399989248 37398474752  93% /

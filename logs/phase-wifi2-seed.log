@@ -1,0 +1,2 @@
+SEED FLIP 74a3040c->00000000 in tmp copy: missing=['74a3040c1399b99abeed4b60e87af72682c3395f29fb1c2155e930d655bfcd8e']
+SEED-ONLY RESULT: FAIL (expected, flip detected)

@@ -1,0 +1,21 @@
+inner_size 9232392
+merged9_DSDT_in_inner True sha 801873cae236f0475ebfafe332b08dfb33829aab3751806ee5c92b81cdaa23dc
+b'DSDT' 7
+b'APIC' 1
+b'DBG2' 1
+b'FACP' 1
+b'FACS' 6
+b'GTDT' 1
+b'IORT' 11
+b'PPTT' 1
+b'SSDT' 1
+APIC in_inner True len 724
+DBG2 in_inner True len 348
+FACP in_inner True len 276
+FACS in_inner True len 64
+GTDT in_inner True len 156
+IORT in_inner True len 1921
+PPTT in_inner True len 414
+CommonSSDT_in_inner True 61
+CSRT fixed_exists False
+MCFG fixed_exists False

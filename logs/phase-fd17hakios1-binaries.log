@@ -1,0 +1,13 @@
+== Binaries order fix: move hakios Binaries/a71 aside, clone submodule, restore ==
+mv_rc=0
+rmdir_rc=0
+Submodule 'Binaries' (https://github.com/Project-Silicium/Device-Binaries.git) registered for path 'Binaries'
+Cloning into '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Binaries'...
+From https://github.com/Project-Silicium/Device-Binaries
+ * branch            f878f9911485d606060a08c098f25e8dd0de1324 -> FETCH_HEAD
+Submodule path 'Binaries': checked out 'f878f9911485d606060a08c098f25e8dd0de1324'
+bin_sub_rc=0
+restore_rc=0
+ f878f9911485d606060a08c098f25e8dd0de1324 Binaries (f878f99)
+622M	tmp/phase-fd17hakios1/uefi/Binaries
+0

@@ -1,0 +1,158 @@
+=== Platforms/Samsung/a71Pkg/a71.dsc
+26 USE_CUSTOM_DISPLAY_DRIVER      = 1
+100 # are 0 (SiliciumPkg.dsc.inc default) and loops ModeIndex < GOP MaxMode.
+101 # Stock DisplayDxe leaves MaxMode == 0xFFFFFFFF (its only MaxMode store,
+105 # MaxMode). The values must equal what DisplayDxe QueryMode(0) reports,
+107 # {+0x58: 4096 stride field, +0x5c: width, +0x60: height, +0x64: PF=1,
+111 # see HRes=4096, VRes=width(1080), PixelFormat=height(2400). For this
+113 # rotation: 1080*2400 < table[0] 4096*2160) QueryMode(0) = {4096,1080}.
+116 gEfiMdeModulePkgTokenSpaceGuid.PcdVideoHorizontalResolution|4096
+=== Platforms/Samsung/a71Pkg/Include/DXE.inc
+51 # tested only with the broken DisplayDxe DEPEX, never with the fix.
+67 INF Binaries/a71/QcomPkg/Drivers/DisplayDxe/DisplayDxe.inf
+69 INF SiliciumPkg/Drivers/SimpleFbDxe/SimpleFbDxe.inf
+=== Platforms/Samsung/a71Pkg/Include/APRIORI.inc
+82 INF Binaries/a71/QcomPkg/Drivers/DisplayDxe/DisplayDxe.inf
+84 INF SiliciumPkg/Drivers/SimpleFbDxe/SimpleFbDxe.inf
+=== Platforms/Samsung/a71Pkg/Include/RAW.inc
+3 SECTION RAW = Binaries/a71/QcomPkg/RawFiles/SecParti.cfg
+10 SECTION RAW = a71Pkg/RawFiles/uefipil.cfg
+15 SECTION RAW = Binaries/a71/QcomPkg/RawFiles/QcomChargerCfg.cfg
+=== Platforms/Samsung/a71Pkg/a71.fdf
+84 !include Include/RAW.inc
+104 #  SECTION RAW = a71Pkg/FdtBlob/sm7150-xiaomi-phoenix.dtb
+=== driver dirs QcomPkg/Drivers matching display/dsi/mdp/gop/fb ===
+/home/signalss/a71/uefi/Silicon/Qualcomm/QcomPkg/Drivers/DisplayReEnablerDxe
+=== a71 Binaries DisplayDxe strings panel ===
+b'samsung_panel_power_up' 1
+b'samsung_panel_reset' 1
+b'samsung_check_support_panel' 1
+b'S6E3FA9' 14
+b'ANA6705' 14
+b'NT36672' 6
+b'Panel_boe_amoled_fhd_plus_dsc_cmd.xml' 1
+b'F352021D' 0
+--- (449, 475)
+449 		 * never mux) and briefly sets cd-gpios to tlmm69 (panel
+450 		 * vddi pin) before @104 restores tlmm88. Our board node
+451 		 * already carries the correct props. */
+452 		sdhc_2: sdhc-2-stub {
+453 			status = "disabled";
+454 		};
+455 		mdss_dsi1: dsi@ae96000 {
+456 			reg = <0 0xae96000 0 0x400>;
+457 			status = "disabled";
+458 		};
+459 
+460 		mdss_dsi0_pll: dsi-pll@ae94a00 {
+461 			reg = <0 0xae94a00 0 0x200>;
+462 			status = "disabled";
+463 		};
+464 
+465 		mdss_dsi1_pll: dsi-pll@ae96a00 {
+466 			reg = <0 0xae96a00 0 0x200>;
+467 			status = "disabled";
+468 		};
+469 
+470 		/* @22 creates qcom,dsi-display{,-secondary} with no status:
+471 		 * devices instantiate, no driver matches, strict
+472 		 * sync_state never fires for rpmhpd/qnoc (build102
+473 		 * pstore). Disabled stubs keep status through merge. */
+474 		qcom,dsi-display {
+475 			status = "disabled";
+--- (1798, 1820)
+1798 				reg = <0x200 0x4>;
+1799 				bits = <25 3>;
+1800 			};
+1801 		};
+1802 
+1803 		gpu: gpu@5000000 {
+1804 			compatible = "qcom,adreno-618.0", "qcom,adreno";
+1805 			reg = <0 0x05000000 0 0x40000>,
+1806 			      <0 0x0509e000 0 0x1000>,
+1807 			      <0 0x05061000 0 0x800>;
+1808 			reg-names = "kgsl_3d0_reg_memory", "cx_mem", "cx_dbgc";
+1809 
+1810 			interrupts = <GIC_SPI 300 IRQ_TYPE_LEVEL_HIGH>;
+1811 
+1812 			iommus = <&adreno_smmu 0>;
+1813 
+1814 			operating-points-v2 = <&gpu_opp_table>;
+1815 
+1816 			nvmem-cells = <&gpu_speed_bin>;
+1817 			nvmem-cell-names = "speed_bin";
+1818 
+1819 			qcom,gmu = <&gmu>;
+1820 
+--- (1990, 2060)
+1990 		};
+1991 
+1992 		mdss_mdp: mdss: display-subsystem@ae00000 {
+1993 			compatible = "qcom,sm7150-mdss";
+1994 			reg = <0 0x0ae00000 0 0x1000>;
+1995 			reg-names = "mdss";
+1996 			power-domains = <&dispcc MDSS_GDSC>;
+1997 			clocks = <&dispcc DISPCC_MDSS_AHB_CLK>,
+1998 				 <&gcc GCC_DISP_HF_AXI_CLK>,
+1999 				 <&gcc GCC_DISP_SF_AXI_CLK>,
+2000 				 <&dispcc DISPCC_MDSS_MDP_CLK>;
+2001 			clock-names = "iface", "bus", "nrt_bus", "core";
+2002 			iommus = <&apps_smmu 0x800 0x440>;
+2003 			interconnects = <&mmss_noc MASTER_MDP_PORT0 0 &mc_virt SLAVE_EBI_CH0 0>,
+2004 					<&mmss_noc MASTER_MDP_PORT1 0 &mc_virt SLAVE_EBI_CH0 0>,
+2005 					<&gem_noc MASTER_AMPSS_M0 0 &config_noc SLAVE_DISPLAY_CFG 0>;
+2006 			interconnect-names = "mdp0-mem", "mdp1-mem", "cpu-cfg";
+2007 			interrupts = <GIC_SPI 83 IRQ_TYPE_LEVEL_HIGH>;
+2008 			interrupt-controller;
+2009 			#interrupt-cells = <1>;
+2010 			#address-cells = <2>;
+2011 			#size-cells = <2>;
+2012 			ranges;
+2013 			status = "disabled";
+2014 
+2015 			mdp: display-controller@ae01000 {
+2016 				compatible = "qcom,sm7150-dpu";
+2017 				reg = <0 0x0ae01000 0 0x8f000>,
+2018 				      <0 0x0aeb0000 0 0x2008>;
+2019 				reg-names = "mdp", "vbif";
+2020 				clocks = <&gcc GCC_DISP_HF_AXI_CLK>,
+2021 					 <&dispcc DISPCC_MDSS_AHB_CLK>,
+2022 					 <&dispcc DISPCC_MDSS_ROT_CLK>,
+2023 					 <&dispcc DISPCC_MDSS_MDP_LUT_CLK>,
+2024 					 <&dispcc DISPCC_MDSS_MDP_CLK>,
+2025 					 <&dispcc DISPCC_MDSS_VSYNC_CLK>;
+2026 				clock-names = "bus", "iface", "rot", "lut",
+2027 					      "core", "vsync";
+2028 				assigned-clocks = <&dispcc DISPCC_MDSS_VSYNC_CLK>,
+2029 						  <&dispcc DISPCC_MDSS_ROT_CLK>,
+2030 						  <&dispcc DISPCC_MDSS_MDP_CLK>;
+2031 				assigned-clock-rates = <19200000>, <200000000>,
+2032 						       <300000000>;
+2033 				operating-points-v2 = <&mdp_opp_table>;
+2034 				power-domains = <&rpmhpd RPMHPD_CX>;
+2035 				interrupt-parent = <&mdss>;
+2036 				interrupts = <0>;
+2037 
+2038 				ports {
+2039 					#address-cells = <1>;
+2040 					#size-cells = <0>;
+2041 
+2042 					port@0 {
+2043 						reg = <0>;
+2044 						dpu_intf0_out: endpoint {
+2045 							remote-endpoint = <&mdss_dp_in>;
+2046 						};
+2047 					};
+2048 
+2049 					port@1 {
+2050 						reg = <1>;
+2051 						mdp_intf1_out: endpoint {
+2052 							remote-endpoint = <&dsi0_in>;
+2053 						};
+2054 					};
+2055 				};
+2056 
+2057 				mdp_opp_table: opp-table {
+2058 					compatible = "operating-points-v2";
+2059 
+2060 					opp-19200000 {

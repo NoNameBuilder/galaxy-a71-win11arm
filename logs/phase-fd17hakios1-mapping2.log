@@ -1,0 +1,102 @@
+== Moorea-fixed AML copy/delete (canonical script step) ==
+moorea_dir_exists True ['APIC.aml', 'CSRT.aml', 'DBG2.aml', 'DSDT_Minimal.aml', 'FACP.aml', 'FACS.aml', 'GTDT.aml', 'IORT.aml', 'MCFG.aml', 'PPTT.aml']
+APIC 724 93bafa3b9318910ee53f4435bf9b01923cfb447484536a57b9bb8577ed774036 src_match True
+DBG2 348 91ec9472366047a6489a6209218826b5fe29e20e7284d37010cc817590bcee1b src_match True
+FACP 276 e5e1cad2b6b350074ed9228e1ae0c7fdbd99fd27dc2f5fffb74e75740acec062 src_match True
+FACS 64 8a2f3c6d08a637005f7be37885075749128a34fb49e941a47c82848fcd15fdda src_match True
+GTDT 156 723f7568abd1aa7e5e6e0f944210a3a65eb3c64a96c012f490ebff5a1def1b7a src_match True
+IORT 1921 23de5c3c4bc10441e246313397348754b0e8bcd01e5876d7a42dac739c8f1ecc src_match True
+PPTT 414 b95192141c85a8502f4ccfe1664fbef778ab9911e883a2a4e07bb66910269eba src_match True
+CSRT after_delete_exists False
+MCFG after_delete_exists False
+
+== Merged9 AML iasl (canonical: iasl -vw 6035) ==
+dsl 161533 c7941fae9d382711816e70bd0b2888daca10750466f052c438eee56c7bfe435b
+aml_provided 16327 801873cae236f0475ebfafe332b08dfb33829aab3751806ee5c92b81cdaa23dc
+iasl_rc 0
+
+Intel ACPI Component Architecture
+ASL+ Optimizing Compiler/Disassembler version 20251212
+Copyright (c) 2000 - 2025 Intel Corporation
+
+ASL Input:     /home/signalss/galaxy-a71-win11arm/acpi/merged9/a71-merged9.dsl -  161533 bytes    996 keywords      0 source lines
+AML Output:    /home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/DSDT.aml -   16327 bytes    301 opcodes     695 named objects
+
+Compilation successful. 0 Errors, 0 Warnings, 99 Remarks, 369 Optimizations
+
+y inefficient, use globals or method local variables instead (\_SB.CAMP.PERF)
+
+/home/signalss/galaxy-a71-win11arm/acpi/merged9/a71-merged9.dsl   3406:         Method (_CRS, 0, NotSerialized)
+Remark   2120 -                                                                           ^ Control Method should be made Serialized due to creation of named objects within (\_SB.JPGE._CRS)
+
+/home/signalss/galaxy-a71-win11arm/acpi/merged9/a71-merged9.dsl   3408:             Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                             ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.JPGE._CRS)
+
+/home/signalss/galaxy-a71-win11arm/acpi/merged9/a71-merged9.dsl   3430:         Method (PERF, 0, NotSerialized)
+Remark   2120 -                                                                           ^ Control Method should be made Serialized due to creation of named objects within (\_SB.JPGE.PERF)
+
+/home/signalss/galaxy-a71-win11arm/acpi/merged9/a71-merged9.dsl   3432:             Name (EBUF, Package (0x02)
+Remark   2173 -                                                                             ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.JPGE.PERF)
+
+/home/signalss/galaxy-a71-win11arm/acpi/merged9/a71-merged9.dsl   3589:         Method (_CRS, 0, NotSerialized)
+Remark   2120 -                                                                           ^ Control Method should be made Serialized due to creation of named objects within (\_SB.MPCS._CRS)
+
+/home/signalss/galaxy-a71-win11arm/acpi/merged9/a71-merged9.dsl   3591:             Name (RBUF, ResourceTemplate ()
+Remark   2173 -                                                                             ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.MPCS._CRS)
+
+
+compiled 16327 801873cae236f0475ebfafe332b08dfb33829aab3751806ee5c92b81cdaa23dc byte_equal_provided True
+copied_to /home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Silicium-ACPI/Platforms/Samsung/a71/DSDT.aml 16327 801873cae236f0475ebfafe332b08dfb33829aab3751806ee5c92b81cdaa23dc
+
+== DWC3 vendor copy (canonical: cp -a vendor/dwc3-host/Binaries/. $UEFI/Binaries/) ==
+vendor a71/QcomPkg/Drivers/XhciDxe/XhciDxe.inf 503 bc720084a34742bb500f800a4ce2e1adeadaad8e73fdddcca0729062e75f5a81
+vendor a71/QcomPkg/Drivers/XhciDxe/XhciDxe.efi 98304 63cc92a03b6274ea7f0afa21b5eb7c16d7d252fa4cf15fff8c59b613c95b2b95
+vendor a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.inf 620 5e3adf2c31ebb45cce696eaa3cc53e73d778b17ce6a8ff8173e5c51fc271593a
+vendor a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.efi 40960 2b6b7290b9ddadd6c8c7e62a4e238ec445e37d992d31ca3a6f8743aaf8918ba6
+vendor a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.depex 234 6e3f02198c4fa8c831cff254f5913e1cb682ffa122066be8813f9937cd9b64d2
+uefi a71/QcomPkg/Drivers/XhciDxe/XhciDxe.inf 503 bc720084a34742bb500f800a4ce2e1adeadaad8e73fdddcca0729062e75f5a81 match True
+uefi a71/QcomPkg/Drivers/XhciDxe/XhciDxe.efi 98304 63cc92a03b6274ea7f0afa21b5eb7c16d7d252fa4cf15fff8c59b613c95b2b95 match True
+uefi a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.inf 620 5e3adf2c31ebb45cce696eaa3cc53e73d778b17ce6a8ff8173e5c51fc271593a match True
+uefi a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.efi 40960 2b6b7290b9ddadd6c8c7e62a4e238ec445e37d992d31ca3a6f8743aaf8918ba6 match True
+uefi a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.depex 234 6e3f02198c4fa8c831cff254f5913e1cb682ffa122066be8813f9937cd9b64d2 match True
+
+== canonical script grep asserts on patched uefi tree ==
+OK 'PcdPlatformBootTimeOut|3' in Platforms/Samsung/a71Pkg/a71.dsc
+OK 'PcdImageLargeAddressLoad|TRUE' in Platforms/Samsung/a71Pkg/a71.dsc
+active bad overrides BootTimeOut|0 present? False
+OK 'DisplayReEnablerDxe intentionally not packaged' in Platforms/Samsung/a71Pkg/Include/DXE.inc
+OK 'DisplayReEnablerDxe intentionally not packaged' in Platforms/Samsung/a71Pkg/Include/APRIORI.inc
+OK 'gArmTokenSpaceGuid.PcdArmArchTimerVirtIntrNum|19' in Platforms/Samsung/a71Pkg/a71.dsc
+OK 'gArmTokenSpaceGuid.PcdArmArchTimerHypIntrNum|16' in Platforms/Samsung/a71Pkg/a71.dsc
+OK '{"DXE Heap", 0x9A917000' in Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+OK 'UiApp/UiApp.inf' in Platforms/Samsung/a71Pkg/Include/DXE.inc
+OK 'UiApp/UiApp.inf' in Silicon/Silicium/SiliciumPkg/SiliciumPkg.dsc.inc
+OK 'XhciPciEmulationDxe/XhciPciEmulationDxe.inf' in Platforms/Samsung/a71Pkg/Include/DXE.inc
+OK 'XhciDxe/XhciDxe.inf' in Platforms/Samsung/a71Pkg/Include/DXE.inc
+OK 'XhciPciEmulationDxe/XhciPciEmulationDxe.inf' in Platforms/Samsung/a71Pkg/Include/APRIORI.inc
+OK 'XhciDxe/XhciDxe.inf' in Platforms/Samsung/a71Pkg/Include/APRIORI.inc
+el3 tokens cnthctl_el2 True cntfrq_el0 True 19200000 True sha 2caf2056c6df35389b9c36490ed05b64c61224cae23d37e63d5ce0aec4dbb441
+AcpiTables.inf after moorea-fix:
+ [Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AcpiTables
+  FILE_GUID                      = 7E374E25-8E01-4FEE-87F2-390C23C606CD
+  MODULE_TYPE                    = USER_DEFINED
+  VERSION_STRING                 = 1.0
+
+[Binaries]
+  ASL|DSDT.aml
+  ASL|Common/SSDT.aml
+  ASL|Moorea/APIC.aml
+  ASL|Moorea/DBG2.aml
+  ASL|Moorea/FACP.aml
+  ASL|Moorea/FACS.aml
+  ASL|Moorea/GTDT.aml
+  ASL|Moorea/IORT.aml
+  ASL|Moorea/PPTT.aml
+
+CSRT in inf False MCFG in inf False
+a71.dsc AcpiTables enabled True
+HakiShim in dsc/fdf False False
+MemoryMapLib.c after sha 8e35e293d3a50e4746f997a801fe40dfc182a407b9c83714081d65d84ef68121 desc 89
+FD16 built MemoryMapLib sha expected 8e35e293d3a50e4746f997a801fe40dfc182a407b9c83714081d65d84ef68121 match= True

@@ -1,0 +1,21 @@
+c6b94c4933ff8da78d04230f5f3bb0858aaf655eaac3c835d4d7ce770b1823c8  tmp/phase-flash-pit.txt
+51c38c40f1e14975dfb9a32edf28d6ae9301260afbedbd81ab0236315d8a0270  scripts/capture-pit.sh
+b09d0adbac8338c331a41252283bfa41dc00b10e8fb355cbe99ba7489183a930  scripts/pit-parse.py
+bbe231ae20bae3d592ef619dd46d707cb6ba97e12b570c921f7acf7c889d53d3  scripts/flash-a71-boot.sh
+5ed9f29eb5c14461825aceb9b23ef876bd80cbfa8bf95ecdf3b3398f4d9305bb  scripts/validate-photo-intake.py
+23324 tmp/phase-flash-pit.txt
+1488896 out/Mu-hakios-orig.img
+1517568 out/Mu-a71-boot-bisect.img
+BOOT raw_token=16384 parsed_int=16384
+BOOT line: Partition Name: BOOT
+BOOT size_line: Partition Block Count: 16384
+pitparse_rc=0
+INTAKE-INCOMPLETE
+MISSING: Date/time
+MISSING: Img flashed (name)
+validator_done
+ls: cannot access 'FD17HAKIOS1-AUDIT.md': No such file or directory
+ls: cannot access 'out/*boot17*': No such file or directory
+out/Mu-hakios-fd17.img
+/usr/bin/adb
+/usr/bin/heimdall

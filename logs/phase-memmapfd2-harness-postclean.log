@@ -1,0 +1,55 @@
+PASS  bisect img size 1517568 (BOOTSEQ1 token)  1517568
+PASS  orig img sha pinned  82aad9fb61a6
+PASS  orig gzip EOF + unused DTB 388050
+PASS  orig embedded FD sha pinned  b908c6658121
+PASS  orig descriptor count 71  count=71 arr=0xb070
+PASS  orig table raw sha pinned
+PASS  orig pads zero
+PASS  orig tokens DXE Heap=3 Heap0=2 Upper=0 DXE_Heap=1  all=3
+PASS  bisect img sha pinned  c4ff708b7f6a
+PASS  bisect gzip EOF + unused DTB 388050
+PASS  bisect embedded FD sha pinned  0c30ac8a31ef
+PASS  bisect descriptor count 71  count=71 arr=0xc070
+PASS  bisect table raw sha pinned
+PASS  bisect pads zero
+PASS  bisect tokens DXE Heap=3 Heap0=2 Upper=0 DXE_Heap=1  all=3
+PASS  fd16 img sha pinned  daf48e92b02f
+PASS  fd16 gzip EOF + unused DTB 388050
+PASS  fd16 embedded FD sha pinned  1b12a6d27987
+PASS  fd16 descriptor count 89  count=89 arr=0xc070
+PASS  fd16 table raw sha pinned
+PASS  fd16 pads zero
+PASS  fd16 tokens DXE Heap=3 Heap0=2 Upper=0 DXE_Heap=1  all=3
+PASS  bisect DXE Heap 0x97700000+0x04500000 x1 fields idx10 off 0xC340  [('0x97700000', '0x4500000', '0xc340')]
+PASS  bisect heap tuple identical to orig heap tuple
+PASS  fd16 DXE Heap 0x9A917000+0x012E9000 absent in bisect (R18 later-era)
+PASS  no DXE Heap Upper parsed any side
+PASS  diff counts common=71 orig-only=0 bisect-only=0 changed=0 UNKNOWN=0  common=71 only_orig=0 only_bisect=0
+PASS  table raw bytes identical orig==bisect
+PASS  cap128 margin bisect 57
+PASS  Conv total bisect 0x15A62C000 SYS+Conv 0x15A500000
+PASS  largest hole bisect 0x4A250000 @0x183B0000  (1243938816, 406519808, 1650458624)
+PASS  OVERLAPS-4-PRISTINE-UNCHANGED exact set orig+bisect+fd16  orig={frozenset({'DISP_CC', 'MDSS'}), frozenset({'GPU_CPR', 'GPU_CC'}), frozenset({'APSS_WDT_TMR1', 'QTIMER'}), frozenset({'IMEM Cookie Base', 'IMEM Base'})} bisect={frozenset({'DISP_CC', 'MDSS'}), frozenset({'GPU_CPR', 'GPU_CC'}), frozenset({'APSS_WDT_TMR1', 'QTIMER'}), frozenset({'IMEM Cookie Base', 'IMEM Base'})}
+PASS  fd16-only 21 all absent in bisect (later-era)  fd16only=21 fd16only_vs_bisect=21
+PASS  R08/R09/R11/R12 carve names absent in bisect  present=[]
+PASS  bisect names == orig names sequence
+PASS  audit token MEMMAPFD2-DELTA-NAMED
+PASS  audit token FD2ERA-PRESENT-IN-BISECT
+PASS  audit token c4ff708b7f6a5de6fd764cf42b9462c72225ae7c
+PASS  audit token 0c30ac8a31ef3a4b5460fd7c67fec76bea1ac57c
+PASS  audit token b908c66581218b2f500acc383b9b5a4d24cb557e
+PASS  audit token 7430425217f8eda604c704ff29e00adefea470cc
+PASS  audit token 7430425217f8eda604c704ff29e00adefea470cc
+PASS  audit token 0x97700000
+PASS  audit token 0x04500000
+PASS  audit token 0x9A917000
+PASS  audit token 0x012E9000
+PASS  audit token OVERLAPS-4-PRISTINE-UNCHANGED
+PASS  audit token UNKNOWN=0
+PASS  audit token 1517568
+PASS  audit token 0xC070
+PASS  audit token 0xC340
+PASS  audit token 0x15A62C000
+PASS  audit token 0x4A250000
+RESULT PASS
+rc=0

@@ -1,0 +1,6 @@
+CLEANUP rm -rf tmp/phase-secfix1 executed
+scratch exists after rm: False
+SOURCE-SHA-AFTER-CLEANUP 9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+patch exists: True
+FINAL scratch exists after postcleanup harness: False
+FINAL SOURCE-SHA 9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754

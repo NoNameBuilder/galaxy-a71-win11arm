@@ -1,0 +1,220 @@
+/home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/RawFiles/Panel_ss_a71_S6E3FA9_fhd_cmd.xml 86
+1 <?xml version="1.0" encoding="utf-8"?>
+2 <PanelDescription>ss a71 S6E3FA9 AMB667UM06 Command Mode Panel (1080x2400 24bpp)</PanelDescription>
+3 <!-- Source: the ss_dsi_panel_S6E3FA9_AMB667UM06_FHD node of the live bootloader
+4      device tree (/home/signalss/a71/artifacts/android/hw/live.dts). Timings,
+5      clock, TE positions and both command sequences are the node's values.
+6      The node's on sequence does not end with the 0x29 display-on (Linux
+7      sends that separately from samsung,display_on_tx_cmds_revA:
+8      [05 01 00 00 00 00 02 29 00]), so this XML ends with the same
+9      "FF 78 / 05 29" that the phoenix cmd-mode panel XML uses. -->
+10 <Group id="Active Timing">
+11  <HorizontalActive>1080</HorizontalActive>
+12  <HorizontalFrontPorch>120</HorizontalFrontPorch>
+13  <HorizontalBackPorch>122</HorizontalBackPorch>
+14  <HorizontalSyncPulse>121</HorizontalSyncPulse>
+15  <HorizontalSyncSkew>0</HorizontalSyncSkew>
+16  <HorizontalLeftBorder>0</HorizontalLeftBorder>
+17  <HorizontalRightBorder>0</HorizontalRightBorder>
+18  <VerticalActive>2400</VerticalActive>
+19  <VerticalFrontPorch>248</VerticalFrontPorch>
+20  <VerticalBackPorch>16</VerticalBackPorch>
+21  <VerticalSyncPulse>2</VerticalSyncPulse>
+22  <VerticalSyncSkew>0</VerticalSyncSkew>
+23  <VerticalTopBorder>0</VerticalTopBorder>
+24  <VerticalBottomBorder>0</VerticalBottomBorder>
+25  <InvertDataPolarity>False</InvertDataPolarity>
+26  <InvertVsyncPolairty>False</InvertVsyncPolairty>
+27  <InvertHsyncPolarity>False</InvertHsyncPolarity>
+28  <BorderColor>0x0</BorderColor>
+29 </Group>
+30 <Group id="Display Interface">
+31  <InterfaceType>9</InterfaceType>
+32  <InterfaceColorFormat>3</InterfaceColorFormat>
+33 </Group>
+34 <Group id="DSI Interface">
+35  <DSIBitClockFrequency>1176500000</DSIBitClockFrequency>
+36  <DSIChannelId>2</DSIChannelId>
+37  <DSIVirtualId>0</DSIVirtualId>
+38  <DSIColorFormat>36</DSIColorFormat>
+39  <DSITrafficMode>1</DSITrafficMode>
+40  <DSIForceCmdInVideoHS>1</DSIForceCmdInVideoHS>
+41  <DSILanes>4</DSILanes>
+42  <DSIRefreshRate>0x3C0000</DSIRefreshRate>
+43  <DSICmdSwapInterface>False</DSICmdSwapInterface>
+44  <DSICmdUsingTrigger>False</DSICmdUsingTrigger>
+45  <DSIEnableAutoRefresh>True</DSIEnableAutoRefresh>
+46  <DSIAutoRefreshFrameNumDiv>1</DSIAutoRefreshFrameNumDiv>
+47  <DSIClockHSForceRequest>1</DSIClockHSForceRequest>
+48  <DSITECheckEnable>True</DSITECheckEnable>
+49  <DSITEUsingDedicatedTEPin>True</DSITEUsingDedicatedTEPin>
+50  <DSITEvSyncStartPos>2400</DSITEvSyncStartPos>
+51  <DSITEvSyncInitVal>2400</DSITEvSyncInitVal>
+52  <DSIControllerMapping>
+53   00
+54  </DSIControllerMapping>
+55 </Group>
+56 <DSIInitSequence>
+57  05 11
+58  FF 0A
+59  39 F0 5A 5A
+60  39 35 00
+61  39 F0 A5 A5
+62  39 2A 00 00 04 37
+63  39 2B 00 00 09 5F
+64  39 F0 5A 5A
+65  39 FC 5A 5A
+66  39 E5 13
+67  39 ED 00 4C
+68  39 F0 A5 A5
+69  39 FC A5 A5
+70  39 F0 5A 5A
+71  39 B9 00 80 E8 09 00 00 00 11 03
+72  39 F0 A5 A5
+73  FF 78
+74  05 29
+75 </DSIInitSequence>
+76 <DSITermSequence>
+77  05 28
+78  FF 14
+79  05 10
+80  FF 78
+81 </DSITermSequence>
+82 <Group id="Backlight Configuration">
+83  <BacklightType>3</BacklightType>
+84  <BacklightPmicControlType>2</BacklightPmicControlType>
+85  <DisplayResetInfo>0 1000 1000 10000 0</DisplayResetInfo>
+86 </Group>
+---TIMING/DIM HITS---
+2 <PanelDescription>ss a71 S6E3FA9 AMB667UM06 Command Mode Panel (1080x2400 24bpp)</PanelDescription>
+3 <!-- Source: the ss_dsi_panel_S6E3FA9_AMB667UM06_FHD node of the live bootloader
+9 "FF 78 / 05 29" that the phoenix cmd-mode panel XML uses. -->
+11 <HorizontalActive>1080</HorizontalActive>
+18 <VerticalActive>2400</VerticalActive>
+34 <Group id="DSI Interface">
+35 <DSIBitClockFrequency>1176500000</DSIBitClockFrequency>
+36 <DSIChannelId>2</DSIChannelId>
+37 <DSIVirtualId>0</DSIVirtualId>
+38 <DSIColorFormat>36</DSIColorFormat>
+39 <DSITrafficMode>1</DSITrafficMode>
+40 <DSIForceCmdInVideoHS>1</DSIForceCmdInVideoHS>
+41 <DSILanes>4</DSILanes>
+42 <DSIRefreshRate>0x3C0000</DSIRefreshRate>
+43 <DSICmdSwapInterface>False</DSICmdSwapInterface>
+44 <DSICmdUsingTrigger>False</DSICmdUsingTrigger>
+45 <DSIEnableAutoRefresh>True</DSIEnableAutoRefresh>
+46 <DSIAutoRefreshFrameNumDiv>1</DSIAutoRefreshFrameNumDiv>
+47 <DSIClockHSForceRequest>1</DSIClockHSForceRequest>
+48 <DSITECheckEnable>True</DSITECheckEnable>
+49 <DSITEUsingDedicatedTEPin>True</DSITEUsingDedicatedTEPin>
+50 <DSITEvSyncStartPos>2400</DSITEvSyncStartPos>
+51 <DSITEvSyncInitVal>2400</DSITEvSyncInitVal>
+52 <DSIControllerMapping>
+54 </DSIControllerMapping>
+56 <DSIInitSequence>
+75 </DSIInitSequence>
+76 <DSITermSequence>
+81 </DSITermSequence>
+=== /home/signalss/a71/hakios/drivers/board/panel_s6e3fa9.h
+4 * supplies vddi and vddr behind their pins, and the reset and TE pins.
+6 * NOT RUN ON A PHONE. Called once from drivers/board/drivers.c (hakios_drivers_init, after
+7 * the backlight's start) on a board with the feature; a failure is said there and the boot
+10 * Thread context only, like everything they call: hakios_dsi_send() polls with delays and
+11 * takes a lock, and sleep_ms() sleeps; never from an interrupt, never at the run's end
+24 * (hakios_panel_tx_on_cmds, hakios_panel_tx_off_cmds) are defined in board/panel_s6e3fa9_dcs.c
+26 * 2 only; see that file's head). Each row's payload is at bytes[7..], its length is
+27 * (bytes[5] << 8) | bytes[6] and its delay is byte 4, sent high-speed for on and low-power for
+28 * off (hakios_dsi_send() takes neither a payload under 2 bytes nor one of 13 or more, and its
+38 extern const struct hakios_panel_tx hakios_panel_tx_on_cmds[];
+39 extern const unsigned hakios_panel_tx_on_count;
+40 extern const struct hakios_panel_tx hakios_panel_tx_off_cmds[];
+41 extern const unsigned hakios_panel_tx_off_count;
+46 * A board that does not describe this panel (model, a supply or its millivolts, a pin) is
+47 * refused before any write: 0 millivolts is "not said" (board/board.h), and a
+49 * what the firmware left the LCDB at is read back and adopted for this on (board/lcdb.h);
+50 * the readback writes nothing. Assumes the DSI clocks are already on (the
+52 * backlight.c's, board/backlight_core.h). Already on: said, and nothing touched.
+59 * Idempotent: off when already off touches nothing.
+64 * At the run's end, with no on or off in flight: the reset low and the supplies withdrawn
+=== /home/signalss/a71/hakios/drivers/board/panel_s6e3fa9_init.inc
+4 * TX ON:  dsi_panel_S6E3FA9_AMB667UM06_fhd_octa_cmd.dtsi:1225-1264,
+5 *         state :1271 qcom,mdss-dsi-on-command-state = "dsi_hs_mode";
+6 * TX OFF: dsi_panel_S6E3FA9_AMB667UM06_fhd_octa_cmd.dtsi:1266-1269,
+7 *         state :1272 qcom,mdss-dsi-off-command-state = "dsi_lp_mode";
+8 * Reset (not a DCS table entry): dtsi:77
+9 *         qcom,mdss-dsi-reset-sequence = <0 10>, <1 10>;
+11 * Bytes are the full source token row per line, in source order, including
+12 * the 7-byte header parsed at dsi_panel.c:2594-2618 (type,last,channel,
+13 * flags,wait,data[5..6]=tx_len,payload). delay_ms = token byte 4
+14 * (post_wait_ms = data[4], dsi_panel.c:2599). Mode is the block state
+15 * string above; source has no per-row mode.
+16 * Commented-out source rows dtsi:1239-1241,1244-1248 are omitted (no
+17 * bytes for them in source blob or overlay).
+18 * NOTE source inconsistency, preserved not resolved: dtsi:1226 comment
+19 * "Sleep out, wait 120ms(0x78)" but encoded byte4 at :1227 is 0x0A,
+23 *  * This program is free software; you can redistribute it and/or modify
+24 *  * it under the terms of the GNU General Public License version 2 and
+30 struct s6e3fa9_dcs_cmd {
+31 unsigned char bytes[32];
+34 const char *mode;
+37 /* TX ON: dsi_panel_S6E3FA9_AMB667UM06_fhd_octa_cmd.dtsi:1225-1264,1271 */
+38 static const struct s6e3fa9_dcs_cmd s6e3fa9_tx_on[] = {
+39 { {0x05,0x01,0x00,0x00,0x0A,0x00,0x02,0x11,0x00}, 9, 10, "dsi_hs_mode" }, /* :1227 Sleep out */
+40 { {0x29,0x00,0x00,0x00,0x00,0x00,0x03,0xF0,0x5A,0x5A}, 10, 0, "dsi_hs_mode" }, /* :1230 TE Vsync On */
+41 { {0x29,0x00,0x00,0x00,0x00,0x00,0x02,0x35,0x00}, 9, 0, "dsi_hs_mode" }, /* :1231 */
+42 { {0x29,0x00,0x00,0x00,0x00,0x00,0x03,0xF0,0xA5,0xA5}, 10, 0, "dsi_hs_mode" }, /* :1232 */
+43 { {0x29,0x00,0x00,0x00,0x00,0x00,0x05,0x2A,0x00,0x00,0x04,0x37}, 12, 0, "dsi_hs_mode" }, /* :1235 PAGE Address Setting */
+44 { {0x29,0x00,0x00,0x00,0x00,0x00,0x05,0x2B,0x00,0x00,0x09,0x5F}, 12, 0, "dsi_hs_mode" }, /* :1236 */
+45 { {0x29,0x00,0x00,0x00,0x00,0x00,0x03,0xF0,0x5A,0x5A}, 10, 0, "dsi_hs_mode" }, /* :1251 ERR_FG Setting */
+46 { {0x29,0x00,0x00,0x00,0x00,0x00,0x03,0xFC,0x5A,0x5A}, 10, 0, "dsi_hs_mode" }, /* :1252 */
+47 { {0x29,0x00,0x00,0x00,0x00,0x00,0x02,0xE5,0x13}, 9, 0, "dsi_hs_mode" }, /* :1253 */
+48 { {0x29,0x00,0x00,0x00,0x00,0x00,0x03,0xED,0x00,0x4C}, 10, 0, "dsi_hs_mode" }, /* :1254 */
+49 { {0x29,0x00,0x00,0x00,0x00,0x00,0x03,0xF0,0xA5,0xA5}, 10, 0, "dsi_hs_mode" }, /* :1255 */
+50 { {0x29,0x00,0x00,0x00,0x00,0x00,0x03,0xFC,0xA5,0xA5}, 10, 0, "dsi_hs_mode" }, /* :1256 */
+51 { {0x29,0x00,0x00,0x00,0x00,0x00,0x03,0xF0,0x5A,0x5A}, 10, 0, "dsi_hs_mode" }, /* :1259 TSP HSYNC Setting */
+52 { {0x29,0x00,0x00,0x00,0x00,0x00,0x0A,0xB9,0x00,0x80,0xE8,0x09,0x00,0x00,0x00,0x11,0x03}, 17, 0, "dsi_hs_mode" }, /* :1260 */
+53 { {0x29,0x00,0x00,0x00,0x00,0x00,0x03,0xF0,0xA5,0xA5}, 10, 0, "dsi_hs_mode" }, /* :1261 */
+56 /* TX OFF: dsi_panel_S6E3FA9_AMB667UM06_fhd_octa_cmd.dtsi:1266-1269,1272 */
+57 static const struct s6e3fa9_dcs_cmd s6e3fa9_tx_off[] = {
+58 { {0x05,0x01,0x00,0x00,0x14,0x00,0x02,0x28,0x00}, 9, 20, "dsi_lp_mode" }, /* :1267 */
+59 { {0x05,0x01,0x00,0x00,0x78,0x00,0x02,0x10,0x00}, 9, 120, "dsi_lp_mode" }, /* :1268 wait 120ms(0x78) */
+BOARDHIT /home/signalss/a71/hakios/build/boards/board_table.h
+  16 .features = HAKIOS_HAS_TOUCH_SEC_TS | HAKIOS_HAS_DISPLAY_SCAN | HAKIOS_HAS_WIFI_WCN3990 | HAKIOS_HAS_PANEL_S6E3FA9,
+  24 .type = HAKIOS_BACKLIGHT_DCS, .video_mode = 0, .bytes = 2,
+  41 .panel = { .model = "S6E3FA9_AMB667UM06", .supply = { "ldoa13", "", "", "ldoa18" }, .supply_mv = { 0, 0, 0, 0 },
+BOARDHIT /home/signalss/a71/hakios/drivers/board/panel_s6e3fa9.c
+  2 * The Samsung S6E3FA9 panel (board/panel_s6e3fa9.h): its supplies switched on in order --
+  90 if (PANEL->model == NULL || strcmp(PANEL->model, "S6E3FA9_AMB667UM06") != 0) {
+BOARDHIT /home/signalss/a71/hakios/drivers/board/board.h
+  62 HAKIOS_HAS_PANEL_S6E3FA9   = 1u << 25,  /* a Samsung S6E3FA9 AMOLED panel, wired and powered as panel { } says
+  137 uint8_t video_mode;             /* a video-mode panel: commands go between frames */
+  434 const char *model;              /* "S6E3FA9_AMB667UM06" */
+BOARDHIT /home/signalss/a71/hakios/drivers/board/adreno.c
+  1510 * to start that way (dt: qcom,pas-id of the audio, modem and video firmware): no GPU driver asks
+  1542 } images[] = { { "audio", 1 }, { "modem", 4 }, { "video", 9 }, { "GPU zap shader", PAS_GPU } };
+  1572 printf("adreno: %u: \"supported\", asked at once / as Linux asks: audio %u/%u, modem %u/%u, video %u/%u, GPU %u/%u\n",
+  2965 #define TARGET_WIDTH            1080
+  2966 #define TARGET_HEIGHT           2400
+  4151 * The panel is a DSI video panel (dt: qcom,mdss_dsi_m20_36_02_0a_dsc_vid: 1080 x 2400 at 120
+  4165 * 2432 lines a frame of which 2400 are shown, and 119.93 frames a second: the panel runs in
+  4382 * boot-arg fb_scan). Renoir's panel is a command-mode one (redwood's a video one: hakios_display_scan_video() below) (display_probe() there, 30 October: intf1's
+  4385 * 1 to 2400, and stands still at line 1 in between. The same chain of checks as display_probe() comes
+  4390 static bool scan_ready, scan_video;
+  4393 * A video panel (redwood's, display_probe() there: intf1's timing engine on, 476 clocks a line, 2432 lines a refresh at
+  4399 hakios_display_scan_video(void)
+  4401 return scan_ready && scan_video;
+  4446 scan_video = scan_ready && rd(disp_intf.base + INTF_TIMING_ENGINE_EN) != 0;   /* (its own timing: a video panel) */
+BOARDHIT /home/signalss/a71/hakios/drivers/board/fts_protocol.h
+  13 #define FTS_MAX_X 1080               /* the first phone's panel: a board's touch { } coordinates say another's */
+  14 #define FTS_MAX_Y 2400
+BOARDHIT /home/signalss/a71/hakios/drivers/board/fts.c
+  14 * The panel's size is the board's touch { } coordinates, 1080 x 2400 (the first phone's) where it says none.
+BOARDHIT /home/signalss/a71/hakios/drivers/board/panel_s6e3fa9_init.inc
+  2 * S6E3FA9 AMB667UM06 init/off DCS command transcription (host-only extraction).
+  4 * TX ON:  dsi_panel_S6E3FA9_AMB667UM06_fhd_octa_cmd.dtsi:1225-1264,
+  6 * TX OFF: dsi_panel_S6E3FA9_AMB667UM06_fhd_octa_cmd.dtsi:1266-1269,
+  22 * Licensing, ss_dsi_panel_S6E3FA9_AMB667UM06.c:17-19 verbatim:
+  27 #ifndef S6E3FA9_INIT_INC
+  28 #define S6E3FA9_INIT_INC
+  37 /* TX ON: dsi_panel_S6E3FA9_AMB667UM06_fhd_octa_cmd.dtsi:1225-1264,1271 */
+  56 /* TX OFF: dsi_panel_S6E3FA9_AMB667UM06_fhd_octa_cmd.dtsi:1266-1269,1272 */

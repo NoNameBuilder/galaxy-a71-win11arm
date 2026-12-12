@@ -1,0 +1,157 @@
+merged9_before 161533 c7941fae9d382711816e70bd0b2888daca10750466f052c438eee56c7bfe435b
+PASS merged9 hash == MERGED9-AUDIT recorded
+PASS DISPLAY1 spec token: do **not** invent
+PASS DISPLAY1 spec token: USER-HARDWARE-INFO-NEEDED
+PASS DISPLAY1 spec token: 0x24321
+PASS DISPLAY1 spec token: valid A71 `_DOD` id
+PASS DISPLAY1 spec token: Panel timings themselves are NOT missing
+PASS GPU0 _HID QCOM143A
+PASS _DOD {Zero} stub present
+PASS GPU0 _CRS base+len
+PASS GPU0 IRQ 0x73
+PASS MON0 child present
+PASS no invented child Device (MDP0)
+PASS no invented child Device (DSI0)
+PASS no invented child Device (PANEL)
+PASS no invented child Device (MDP)
+PASS no invented child Device (DSI)
+PASS no _BCL in merged9 (G4, out of G1 scope)
+PASS scratch copy hash == repo merged9
+INFO input dsl=/home/signalss/galaxy-a71-win11arm/tmp/phase-displayspec1/a71-merged9.dsl
+INFO input dts=/home/signalss/a71-mainline/linux-mainline/arch/arm64/boot/dts/qcom/sm7150.dtsi
+INFO input dts=/home/signalss/a71-mainline/linux-mainline/arch/arm64/boot/dts/qcom/sm7150-samsung-a71.dts
+INFO input dts=/home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-a71-eur-overlay-r07.dts
+INFO dts reg_bases=245 spi=193 ppi=[0, 1, 2, 3, 7, 9]
+INFO dts pdc_ranges=[(0, 480, 94), (94, 609, 31), (125, 63, 1)] pdc_refs=[6, 8, 9] pdc_acpi=[518, 520, 521]
+INFO dts nodes=2092 with_irqs=89
+INFO dts reserved_nodes=30 hard_reserved=[('FD', '0x9fc00000', '0x300000'), ('DISPLAY_RESERVE', '0x9c000000', '0x1800000')] dt_reserved=[('cmd-db', '0xc3f000c', '0x8'), ('kaslr_region', '0x80001000', '0x1000'), ('hyp', '0x85700000', '0x600000'), ('xbl-aop', '0x85d00000', '0x2ff000'), ('sec-apps', '0x85fff000', '0x1000'), ('smem', '0x86000000', '0x200000'), ('removed', '0x86200000', '0x5600000'), ('camera', '0x8cb00000', '0x500000'), ('modem', '0x8d000000', '0x8c00000'), ('video', '0x95c00000', '0x500000'), ('cdsp', '0x96100000', '0x1e00000'), ('adsp', '0x97f00000', '0x2800000'), ('wlan-msa', '0x9a700000', '0x180000'), ('npu', '0x9a880000', '0x80000'), ('ipa-fw', '0x9a900000', '0x10000'), ('ipa-gsi', '0x9a910000', '0x5000'), ('gpu', '0x9a915000', '0x2000'), ('splash', '0x9c000000', '0x1700000'), ('dfps-data', '0x9e300000', '0x100000'), ('qseecom', '0x9e400000', '0x2400000'), ('ss_plog', '0xa1100000', '0x200000'), ('ramoops', '0xa1300000', '0x100000'), ('sec_debug_region', '0xa1400000', '0x800000'), ('sec_debug_autocomment', '0xa1c00000', '0x1000'), ('cdsp-sec', '0xa4000000', '0xc00000'), ('tima_region', '0xb0100000', '0x100000'), ('rkp_region', '0xb0200000', '0x200000'), ('modem_shared_mem_region', '0xba000000', '0x6000000'), ('camera_mem_region', '0xc2000000', '0x25800000'), ('sec_debug_rdx_bootdev', '0x100000000', '0x5900000')]
+INFO input stock-dts=/home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/qcom/sdmmagpie.dtsi
+INFO input stock-dts=/home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/qcom/sdmmagpie-usb.dtsi
+INFO input stock-dts=/home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/qcom/sdmmagpie-camera.dtsi
+INFO stock-dts nodes=502 with_irqs=70
+WARN iasl 99 remarks (gate is 0 for 'perfect'); codes ['2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2089', '2089', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2173', '2173', '2173', '2120', '2173', '2173', '2173', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2173', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173', '2120', '2173']
+PASS iasl 0 errors 0 warnings (Remark   2173 -                                                                                       ^ Creation of named objects within a method is highly inefficient, use globals or method local variables instead (\_SB.MPCS._CRS))
+PASS duplicate 0 duplicate paths among 655 objects
+INFO dsl devices_top=['ABD', 'ADC1', 'ADC2', 'ADSP', 'AGR0', 'AMSS', 'ARPC', 'ARPD', 'AUDS', 'BAM1', 'BAME', 'BTH0', 'BTNS', 'CAMP', 'CCID', 'CDSP', 'COEX', 'CPU0', 'CPU1', 'CPU2', 'CPU3', 'CPU4', 'CPU5', 'CPU6', 'CPU7', 'DBUS', 'DPLB', 'GIO0', 'GLNK', 'GPS', 'GPU0', 'GSI', 'I2C1', 'I2C3', 'I2C8', 'IC10', 'IMM0', 'IMM1', 'IPA', 'IPC0', 'JPGE', 'LLC', 'MBRG', 'MMU0', 'MMU1', 'MPCS', 'MPTM', 'PDSR', 'PEP0', 'PILC', 'PM01', 'PMAP', 'PMIC', 'PRTC', 'QCDB', 'QDCI', 'QDIG', 'QGP0', 'QGP1', 'QSM', 'RFS0', 'RMAT', 'RMNT', 'RPEN', 'RVRM', 'SCM0', 'SDC2', 'SEN2', 'SP07', 'SPI2', 'SPK1', 'SPMI', 'SSDD', 'SSVC', 'TFTP', 'TREE', 'TSC1', 'UAR4', 'UARD', 'UCS0', 'UFS0', 'URS0'] mem32=37 irqs=157
+PASS reserved-ok QWLN line1498 [0x9a700000+0x180000) exact DT reserved node wlan-msa [0x9a700000+0x180000) (wlan_msa_mem: wlan-msa@9a700000 (sm7150.dtsi:311))
+PASS reserved-ok QSM line2723 [0x97f00000+0x600000) inside DT reserved node adsp [0x97f00000+0x2800000) (pil_adsp_mem: adsp@97f00000 (sm7150.dtsi:306))
+PASS overlap 0 overlaps among 37 Memory32Fixed (incl. reserved map; hard=FD/DISPLAY, DT-reserved exact/contained=PASS)
+WARN addr-unmatched SPMI line104 0x0c400000+0x2800000 NOT found in any DTS reg base
+WARN addr-unmatched GIO0 line285 0x03400000+0xdc2000 NOT found in any DTS reg base
+PASS addr-dts MMU0 line312 0x15000000 in DTS reg (exact base)
+PASS addr-dts MMU1 line411 0x05040000 in DTS reg (exact base)
+PASS addr-dts UFS0 line440 0x01d84000 in DTS reg (exact base)
+PASS addr-dts SDC2 line471 0x08804000 in DTS reg (exact base)
+PASS addr-dts URS0 line560 0x0a600000 in DTS reg (exact base)
+PASS addr-dts UARD line650 0x00a88000 in DTS reg (exact base)
+PASS addr-dts SPI2 line672 0x00884000 in DTS reg (exact base)
+PASS addr-dts I2C3 line693 0x00888000 in DTS reg (exact base)
+PASS addr-dts SP07 line714 0x00a80000 in DTS reg (exact base)
+PASS addr-dts I2C1 line750 0x00880000 in DTS reg (exact base)
+PASS addr-dts I2C8 line771 0x00a84000 in DTS reg (exact base)
+PASS addr-dts IC10 line958 0x00a8c000 in DTS reg (exact base)
+PASS addr-dts MON0 line1037 0x0ae00000 in DTS reg (exact base)
+PASS addr-dts UAR4 line1424 0x0088c000 in DTS reg (exact base)
+PASS addr-dts QWLN line1497 0x18800000 in DTS reg (exact base)
+PASS addr-dts QWLN line1498 0x9a700000 in DTS reg (exact base)
+PASS addr-dts QSM line2723 0x97f00000 in DTS reg (exact base)
+PASS addr-dts GSI line2824 0x01e04000 in DTS reg (exact base)
+PASS addr-dts IPA line2857 0x01e40000 in DTS reg (exact base)
+PASS addr-dts IPA line2858 0x01e47000 in DTS reg (exact base)
+PASS addr-dts BAM1 line2935 0x01dc4000 in DTS reg (exact base)
+WARN addr-unmatched BAME line2954 0x06064000+0x15000 NOT found in any DTS reg base
+WARN addr-dts QGP0 line2971 0x00804000 inside a DTS reg range but not a reg base
+WARN addr-dts QGP1 line2991 0x00a04000 inside a DTS reg range but not a reg base
+PASS addr-dts LLC line3013 0x09600000 in DTS reg (exact base)
+WARN addr-unmatched CAMP line3209 0x0ac40000+0x1000 NOT found in any DTS reg base
+WARN addr-unmatched CAMP line3213 0x0ac42000+0x5000 NOT found in any DTS reg base
+PASS addr-dts CAMP line3217 0x0ac4a000 in DTS reg (exact base)
+PASS addr-dts CAMP line3221 0x0ac4b000 in DTS reg (exact base)
+WARN addr-unmatched JPGE line3410 0x0ac4e000+0x4000 NOT found in any DTS reg base
+WARN addr-unmatched JPGE line3414 0x0ac52000+0x4000 NOT found in any DTS reg base
+PASS addr-dts MPCS line3593 0x0ace0000 in DTS reg (exact base)
+PASS addr-dts MPCS line3597 0x0ace2000 in DTS reg (exact base)
+PASS addr-dts MPCS line3601 0x0ace4000 in DTS reg (exact base)
+PASS addr-dts MPCS line3605 0x0ace6000 in DTS reg (exact base)
+WARN irq-unmatched SPI2 line673 ACPI-634 (SPI 602) not in any DTS interrupts/interrupts-extended
+WARN irq-unmatched CAMP line3233 ACPI-491 (SPI 459) not in any DTS interrupts/interrupts-extended
+WARN irq-dts 155/157 DSL Interrupt() numbers matched in DTS (ACPI=SPI+32)
+PASS pdc-irq USB0 line572 ACPI-518 (0x206): PDC hw6 <&sm7150.dtsi:1694> via qcom,pdc-ranges <0 480 94> (sm7150.dtsi:2692) = SPI486, ACPI=SPI+32
+PASS pdc-irq USB0 line574 ACPI-520 (0x208): PDC hw8 <&sm7150.dtsi:1693> via qcom,pdc-ranges <0 480 94> (sm7150.dtsi:2692) = SPI488, ACPI=SPI+32
+PASS pdc-irq USB0 line576 ACPI-521 (0x209): PDC hw9 <&sm7150.dtsi:1692> via qcom,pdc-ranges <0 480 94> (sm7150.dtsi:2692) = SPI489, ACPI=SPI+32
+WARN irq-trigger SKIP _SB.PEP0 ACPI=[538, 540, 539, 541, 37, 421, 64, 65] (8 IRQs): no MMIO base on device or ancestors; per-device trigger unverified
+WARN irq-trigger SKIP _SB.PM01 ACPI=[513] (1 IRQs): no MMIO base on device or ancestors; per-device trigger unverified
+WARN irq-trigger SKIP _SB.GIO0 ACPI=[240]: MMIO ['0x3400000'] matches no DT node base; per-device trigger unverified
+PASS irq-trigger _SB.MMU0 matched=81/81 trigger+polarity ok nodes=[apps_smmu: iommu@15000000 (sm7150.dtsi:2506)]
+PASS irq-trigger _SB.MMU1 matched=10/10 trigger+polarity ok nodes=[adreno_smmu: iommu@5040000 (sm7150.dtsi:1968)]
+PASS irq-trigger _SB.UFS0 matched=1/1 trigger+polarity ok nodes=[ufs_mem_hc: ufshc@1d84000 (sm7150.dtsi:1547)]
+PASS irq-trigger _SB.SDC2 matched=2/2 trigger+polarity ok nodes=[sdhc2: mmc@8804000 (sm7150.dtsi:2423)]
+PASS irq-trigger _SB.URS0.USB0 matched=5/5 trigger+polarity ok nodes=[usb0: usb@a600000 (sm7150.dtsi:1665)] dt-not-in-dsl=1 first=[131]
+PASS irq-trigger _SB.UARD matched=1/1 trigger+polarity ok nodes=[qupv3_se8_2uart: serial@a88000 (sm7150.dtsi:2399); qcom,qup_hsuart@0xa88000 (sm7150-sec-a71-eur-overlay-r07.dts:5747); qcom,qup_hsuart@0xa88000 (sm7150-sec-a71-eur-overlay-r07.dts:8951)]
+WARN irq-trigger SKIP _SB.SPI2 matched=0/1; DT node(s) [qupv3_se1_spi: spi@884000 (sm7150.dtsi:2340)] carry no comparable entry for ACPI=[634] (node interrupts absent/other-controller)
+WARN irq-trigger SKIP _SB.I2C3 matched=0/1; DT node(s) [qupv3_se2_i2c: i2c@888000 (sm7150.dtsi:2344)] carry no comparable entry for ACPI=[635] (node interrupts absent/other-controller)
+PASS irq-trigger _SB.SP07 matched=1/1 trigger+polarity ok nodes=[qupv3_se6_spi: spi@a80000 (sm7150.dtsi:2370); spi@0xa80000 (sm7150-sec-a71-eur-overlay-r07.dts:6558); spi@0xa80000 (sm7150-sec-a71-eur-overlay-r07.dts:9015)]
+PASS irq-trigger _SB.I2C1 matched=1/1 trigger+polarity ok nodes=[qupv3_se0_i2c: i2c@880000 (sm7150.dtsi:2326)]
+PASS irq-trigger _SB.I2C8 matched=1/1 trigger+polarity ok nodes=[qupv3_se7_i2c: i2c@a84000 (sm7150.dtsi:2385)]
+PASS irq-trigger _SB.IC10 matched=1/1 trigger+polarity ok nodes=[i2c9: i2c@a8c000 (sm7150.dtsi:2408)]
+PASS irq-trigger _SB.GPU0 matched=1/1 trigger+polarity ok nodes=[mdss_mdp: display-subsystem@ae00000 (sm7150.dtsi:1992)]
+PASS irq-trigger _SB.UAR4 matched=1/1 trigger+polarity ok nodes=[qupv3_se3_4uart: serial@88c000 (sm7150.dtsi:2348)]
+WARN irq-trigger SKIP _SB.AMSS ACPI=[298] (1 IRQs): no MMIO base on device or ancestors; per-device trigger unverified
+PASS irq-trigger _SB.AMSS.QWLN matched=12/12 trigger+polarity ok nodes=[wifi: wifi@18800000 (sm7150.dtsi:2750); wlan_msa_mem: wlan-msa@9a700000 (sm7150.dtsi:311); __overlay__ (sm7150-sec-a71-eur-overlay-r07.dts:4170)]
+WARN irq-trigger SKIP _SB.GLNK ACPI=[483, 204, 608, 481, 202, 606] (6 IRQs): no MMIO base on device or ancestors; per-device trigger unverified
+WARN irq-trigger SKIP _SB.ADSP ACPI=[194] (1 IRQs): no MMIO base on device or ancestors; per-device trigger unverified
+WARN irq-trigger SKIP _SB.CDSP ACPI=[610] (1 IRQs): no MMIO base on device or ancestors; per-device trigger unverified
+PASS irq-trigger _SB.GSI matched=1/1 trigger+polarity ok nodes=[ipa: ipa@1e40000 (sm7150-samsung-a71.dts:1012)] dt-not-in-dsl=1 first=[311]
+PASS irq-trigger _SB.IPA matched=1/1 trigger+polarity ok nodes=[ipa: ipa@1e40000 (sm7150-samsung-a71.dts:1012)] dt-not-in-dsl=1 first=[432]
+PASS irq-trigger _SB.BAM1 matched=1/1 trigger+polarity ok nodes=[cryptobam: dma-controller@1dc4000 (sm7150.dtsi:1629)]
+WARN irq-trigger SKIP _SB.QGP0 ACPI=[276, 278, 280]: MMIO ['0x804000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.QGP1 ACPI=[312, 314, 316]: MMIO ['0xa04000'] matches no DT node base; per-device trigger unverified
+WARN irq-trigger SKIP _SB.CAMP matched=2/3 ok; unverified=1 ACPI=[491] not comparable in DT node(s) [cam_cci0: cci@ac4a000 (sm7150.dtsi:602); cam_cci1: cci@ac4b000 (sm7150.dtsi:639)]
+WARN irq-trigger SKIP _SB.JPGE ACPI=[506, 507]: MMIO ['0xac4e000', '0xac52000'] matches no DT node base; per-device trigger unverified
+PASS irq-trigger _SB.MPCS matched=4/4 trigger+polarity ok nodes=[camss: camss@acb3000 (sm7150.dtsi:691)] dt-not-in-dsl=6 first=[434, 438, 464, 465, 466, 467]
+PASS cls-format _SB.GPU0 line999 _CLS Package declared=0x03 elements=3 ints=True {0x01, 0x03, 0x00}
+WARN irq-complete SKIP _SB.PEP0 ACPI=[37, 64, 65, 421, 538, 539, 540, 541]: no MMIO base on device or ancestors; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.PM01 ACPI=[513]: no MMIO base on device or ancestors; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.GIO0 ACPI=[240]: MMIO ['0x3400000'] matches no DT node base; completeness unverified source-set=none
+PASS irq-complete _SB.MMU0 exact gic-n=81 expected=actual source-set=mainline:sm7150.dtsi nodes=[apps_smmu: iommu@15000000 (sm7150.dtsi:2506)]
+PASS irq-complete _SB.MMU1 exact gic-n=10 expected=actual source-set=mainline:sm7150.dtsi nodes=[adreno_smmu: iommu@5040000 (sm7150.dtsi:1968)]
+PASS irq-complete _SB.UFS0 exact gic-n=1 expected=actual source-set=stock:sdmmagpie.dtsi nodes=[ufshc_mem: ufshc@1d84000 (sdmmagpie.dtsi:2349)]
+PASS irq-complete _SB.SDC2 exact gic-n=2 expected=actual source-set=mainline:sm7150.dtsi nodes=[sdhc2: mmc@8804000 (sm7150.dtsi:2423)]
+PASS irq-complete _SB.URS0.USB0 exact gic-n=2 expected=actual source-set=stock:sdmmagpie-usb.dtsi nodes=[dwc3@a600000 (sdmmagpie-usb.dtsi:87); usb0: ssusb@a600000 (sdmmagpie-usb.dtsi:17)]
+PASS irq-complete _SB.UARD exact gic-n=1 expected=actual source-set=mainline:sm7150.dtsi nodes=[qupv3_se8_2uart: serial@a88000 (sm7150.dtsi:2399)]
+WARN irq-complete SKIP _SB.SPI2 ACPI-gic=[634]: DT node(s) [qupv3_se1_spi: spi@884000 (sm7150.dtsi:2340)] carry no GIC_SPI expected set; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.I2C3 ACPI-gic=[635]: DT node(s) [qupv3_se2_i2c: i2c@888000 (sm7150.dtsi:2344)] carry no GIC_SPI expected set; completeness unverified source-set=none
+PASS irq-complete _SB.SP07 exact gic-n=1 expected=actual source-set=mainline:sm7150.dtsi nodes=[qupv3_se6_spi: spi@a80000 (sm7150.dtsi:2370)]
+PASS irq-complete _SB.I2C1 exact gic-n=1 expected=actual source-set=mainline:sm7150.dtsi nodes=[qupv3_se0_i2c: i2c@880000 (sm7150.dtsi:2326)]
+PASS irq-complete _SB.I2C8 exact gic-n=1 expected=actual source-set=mainline:sm7150.dtsi nodes=[qupv3_se7_i2c: i2c@a84000 (sm7150.dtsi:2385)]
+PASS irq-complete _SB.IC10 exact gic-n=1 expected=actual source-set=mainline:sm7150.dtsi nodes=[i2c9: i2c@a8c000 (sm7150.dtsi:2408)]
+PASS irq-complete _SB.GPU0 exact gic-n=1 expected=actual source-set=mainline:sm7150.dtsi nodes=[mdss_mdp: display-subsystem@ae00000 (sm7150.dtsi:1992)]
+PASS irq-complete _SB.UAR4 exact gic-n=1 expected=actual source-set=mainline:sm7150.dtsi nodes=[qupv3_se3_4uart: serial@88c000 (sm7150.dtsi:2348)]
+WARN irq-complete SKIP _SB.AMSS ACPI=[298]: no MMIO base on device or ancestors; completeness unverified source-set=none
+PASS irq-complete _SB.AMSS.QWLN exact gic-n=12 expected=actual source-set=stock:sdmmagpie.dtsi nodes=[icnss: qcom,icnss@18800000 (sdmmagpie.dtsi:2712)]
+WARN irq-complete SKIP _SB.GLNK ACPI=[202, 204, 481, 483, 606, 608]: no MMIO base on device or ancestors; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.ADSP ACPI=[194]: no MMIO base on device or ancestors; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.CDSP ACPI=[610]: no MMIO base on device or ancestors; completeness unverified source-set=none
+PASS irq-complete _SB.GSI exact gic-n=1 expected=actual source-set=stock:sdmmagpie.dtsi v8-split=gsi nodes=[ipa_hw: qcom,ipa@1e00000 (sdmmagpie.dtsi:2760)]
+PASS irq-complete _SB.IPA exact gic-n=1 expected=actual source-set=mainline:sm7150-samsung-a71.dts v8-split=ipa nodes=[ipa: ipa@1e40000 (sm7150-samsung-a71.dts:1012)]
+PASS irq-complete _SB.BAM1 exact gic-n=1 expected=actual source-set=stock:sdmmagpie.dtsi nodes=[qcom_cedev: qcedev@1de0000 (sdmmagpie.dtsi:2490)]
+WARN irq-complete SKIP _SB.QGP0 ACPI=[276, 278, 280]: MMIO ['0x804000'] matches no DT node base; completeness unverified source-set=none
+WARN irq-complete SKIP _SB.QGP1 ACPI=[312, 314, 316]: MMIO ['0xa04000'] matches no DT node base; completeness unverified source-set=none
+PASS irq-complete _SB.CAMP exact gic-n=3 expected=actual source-set=stock:sdmmagpie-camera.dtsi nodes=[cam_cci0: qcom,cci@ac4a000 (sdmmagpie-camera.dtsi:146); cam_cci1: qcom,cci@ac4b000 (sdmmagpie-camera.dtsi:241); qcom,cam-cpas@ac40000 (sdmmagpie-camera.dtsi:1036)]
+PASS irq-complete _SB.JPGE exact gic-n=2 expected=actual source-set=stock:sdmmagpie-camera.dtsi nodes=[cam_jpeg_dma: qcom,jpegdma@ac52000 (sdmmagpie-camera.dtsi:944); cam_jpeg_enc: qcom,jpegenc@ac4e000 (sdmmagpie-camera.dtsi:921)]
+PASS irq-complete _SB.MPCS exact gic-n=4 expected=actual source-set=stock:sdmmagpie-camera.dtsi nodes=[cam_csiphy0: qcom,csiphy@ace0000 (sdmmagpie-camera.dtsi:19); cam_csiphy1: qcom,csiphy@ace2000 (sdmmagpie-camera.dtsi:49); cam_csiphy2: qcom,csiphy@ace4000 (sdmmagpie-camera.dtsi:82); cam_csiphy3: qcom,csiphy@ace6000 (sdmmagpie-camera.dtsi:114)]
+PASS psub PSUB=SEC07150; SUBSYS_SEC07150 appears 5x in moorea-a71-subsys.patch
+WARN moorea Moorea dir absent (/home/signalss/galaxy-a71-win11arm/tmp/phase-acpi-check/Silicium-ACPI/Silicon/Qualcomm/Moorea); clone Silicium-ACPI@d95abf4 there or pass --moorea
+SUMMARY pass=74 fail=0 warn=38
+RESULT PASS
+
+PASS checker baseline 74/0/38 on scratch copy
+PASS checker RESULT PASS
+PASS display-scope checker lines present (GPU0)
+PASS no patch file (STOP-SPEC-GAP: patches/merged10-display-child.patch absent)
+audit missing_tokens=[]
+PASS audit gap tokens present
+PASS scratch absent after cleanup SCRATCH_ABSENT_OK
+merged9_after 161533 c7941fae9d382711816e70bd0b2888daca10750466f052c438eee56c7bfe435b
+PASS repo merged9 hash unchanged before/after
+HARNESS PASS

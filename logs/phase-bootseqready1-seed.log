@@ -1,0 +1,2 @@
+SEED_EXPECTED_FAIL rc=1 fails=['CAPTURE-PIT-SHA != live scripts/capture-pit.sh sha'] scratch_absent=True
+seed_rc=1 elapsed=0s

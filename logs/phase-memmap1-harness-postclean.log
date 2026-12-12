@@ -1,0 +1,42 @@
+PASS  orig img sha pinned  82aad9fb61a6
+PASS  orig gzip EOF + unused DTB 388050
+PASS  orig embedded FD sha pinned  b908c6658121
+PASS  orig descriptor count 71  count=71 arr=0xb070
+PASS  orig table raw sha pinned
+PASS  orig pads zero
+PASS  orig tokens DXE Heap=3 Heap0=2 Upper=0 DXE_Heap=1  all=3 heap0=2
+PASS  fd16 img sha pinned  daf48e92b02f
+PASS  fd16 gzip EOF + unused DTB 388050
+PASS  fd16 embedded FD sha pinned  1b12a6d27987
+PASS  fd16 descriptor count 89  count=89 arr=0xc070
+PASS  fd16 table raw sha pinned
+PASS  fd16 pads zero
+PASS  fd16 tokens DXE Heap=3 Heap0=2 Upper=0 DXE_Heap=1  all=3 heap0=2
+PASS  orig DXE Heap 0x97700000+0x04500000 x1 fields  [('0x97700000', '0x4500000')]
+PASS  fd16 DXE Heap 0x9A917000+0x012E9000 x1 fields  [('0x9a917000', '0x12e9000')]
+PASS  no DXE Heap Upper parsed either side
+PASS  diff counts common=68 orig-only=3 fd16-only=21 UNKNOWN=0  common=68 only_orig=3 only_fd16=21
+PASS  cap128 margins 57/39
+PASS  Conv totals orig 0x15A62C000 fd16 0x125415000
+PASS  SYS+Conv orig 0x15A500000 fd16 0x1252E9000
+PASS  largest hole 0x4A250000 @0x183B0000 both sides  (1243938816, 406519808, 1650458624)
+PASS  OVERLAPS-4-PRISTINE-UNCHANGED exact set both sides  orig={frozenset({'QTIMER', 'APSS_WDT_TMR1'}), frozenset({'GPU_CPR', 'GPU_CC'}), frozenset({'IMEM Base', 'IMEM Cookie Base'}), frozenset({'MDSS', 'DISP_CC'})} fd16={frozenset({'QTIMER', 'APSS_WDT_TMR1'}), frozenset({'GPU_CPR', 'GPU_CC'}), frozenset({'IMEM Base', 'IMEM Cookie Base'}), frozenset({'MDSS', 'DISP_CC'})}
+PASS  no standalone windows16.fd in out (FD16 embedded only)
+PASS  audit token MEMMAP-DELTA-NAMED
+PASS  audit token b908c66581218b2f500acc383b9b5a4d24cb557e
+PASS  audit token 1b12a6d27987ad483dff83df5a90605fbdcc35f3
+PASS  audit token 7430425217f8eda604c704ff29e00adefea470cc
+PASS  audit token 71271130f2f56ee962eda908b85a7e7ec4c9ffcf
+PASS  audit token 0x97700000
+PASS  audit token 0x04500000
+PASS  audit token 0x9A917000
+PASS  audit token 0x012E9000
+PASS  audit token OVERLAPS-4-PRISTINE-UNCHANGED
+PASS  audit token UNKNOWN=0
+PASS  audit token MAX_ARM_MEMORY_REGION_DESCRIPTOR_COUNT
+PASS  audit token 71
+PASS  audit token 89
+PASS  audit token 0x15A62C000
+PASS  audit token 0x125415000
+PASS  audit token 0x4A250000
+RESULT PASS

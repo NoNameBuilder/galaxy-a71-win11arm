@@ -1,0 +1,5 @@
+scratch tmp/phase-silicbug1 cleanup:
+ls: cannot access 'tmp/phase-silicbug1': No such file or directory
+ls_rc=2 (2=absent OK)
+checks: 11 sha pins, 11 live tokens, audit tokens 6
+RESULT PASS

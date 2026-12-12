@@ -1,0 +1,122 @@
+ROOT /home/signalss/a71/uefi True
+/home/signalss/a71/uefi/Binaries/a71/QcomPkg/RawFiles/Panel_boe_amoled_fhd_plus_dsc_cmd.xml:2:<PanelName>BOE AMOLED</PanelName>
+/home/signalss/a71/uefi/Binaries/a71/QcomPkg/RawFiles/Panel_boe_amoled_fhd_plus_dsc_cmd.xml:3:<PanelDescription>BOE Single DSI FHD Plus Cmd Mode AMOLED Panel with DSC (1080X2160 24bpp)</PanelDescription>
+/home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Library/VariablePolicyLib/ReadMe.md:359:Example: "DisplayPanelCalibration" variable...
+/home/signalss/a71/uefi/Mu_Basecore/MdeModulePkg/Library/VariablePolicyLib/ReadMe.md:370:| // Name            | "DisplayPanelCalibration"       |
+/home/signalss/a71/uefi/Resources/DTBs/venus.dts:16:bootargs = "log_buf_len=256K rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disable
+/home/signalss/a71/uefi/Resources/DTBs/q2q.dts:61:panel_zf01_ubcon_active {
+/home/signalss/a71/uefi/Resources/DTBs/q2q.dts:70:panel_xa2_ze01_ubcon_active {
+/home/signalss/a71/uefi/Resources/DTBs/q2q.dts:79:panel_zf01_ubcon_suspend {
+/home/signalss/a71/uefi/Resources/DTBs/q2q.dts:88:panel_ze01_ubcon_suspend {
+/home/signalss/a71/uefi/Resources/DTBs/q2q.dts:97:panel_ze01_ubcon_active {
+/home/signalss/a71/uefi/Resources/DTBs/q2q.dts:106:panel_xa2_ze01_ubcon_suspend {
+/home/signalss/a71/uefi/Resources/DTBs/spes.dts:510:bootargs = "rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0x4a90000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_le
+/home/signalss/a71/uefi/Resources/DTBs/renoir.dts:3761:display-panels = <0x59e 0x59f 0x5a0 0x5a1 0x5a2>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:984:qcom,sde-smart-panel-align-mode = <0x0c>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1087:qcom,mdss-dsi-panel-name = "Simulator video mode dsi panel";
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1088:qcom,mdss-dsi-panel-type = "dsi_video_mode";
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1094:qcom,mdss-dsi-panel-hdr-enabled;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1095:qcom,mdss-dsi-panel-hdr-color-primaries = <0x38a4 0x3c8c 0x7d00 0x4268 0x3c8c 0x7530 0x1f40 0xbb8>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1096:qcom,mdss-dsi-panel-peak-brightness = <0x401640>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1097:qcom,mdss-dsi-panel-blackness-level = <0xc9e>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1110:qcom,panel-ack-disabled;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1117:qcom,mdss-dsi-panel-width = <0x438>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1118:qcom,mdss-dsi-panel-height = <0x870>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1130:qcom,mdss-dsi-panel-framerate = <0x3c>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1131:qcom,mdss-dsi-panel-timings = <0x00 0x00 0x00>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1137:qcom,mdss-dsi-panel-phy-timings = <0x220808 0x24240808 0x5030400>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1145:qcom,mdss-dsi-panel-name = "Simulator cmd mode dsi panel";
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1146:qcom,mdss-dsi-panel-type = "dsi_cmd_mode";
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1173:qcom,mdss-dsi-panel-hdr-enabled;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1175:qcom,mdss-dsi-panel-hdr-color-primaries = <0x38a4 0x3c8c 0x7d00 0x4268 0x3c8c 0x7530 0x1f40 0xbb8>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1176:qcom,mdss-dsi-panel-peak-brightness = <0x401640>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1177:qcom,mdss-dsi-panel-blackness-level = <0xc9e>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1178:qcom,panel-ack-disabled;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1185:qcom,mdss-dsi-panel-width = <0x5a0>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1186:qcom,mdss-dsi-panel-height = <0xa00>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1198:qcom,mdss-dsi-panel-framerate = <0x3c>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1199:qcom,mdss-dsi-panel-timings = <0x210909 0x24230808 0x8030400>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1213:qcom,panel-roi-alignment = <0x2d0 0x28 0x2d0 0x28 0x2d0 0x28>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1215:qcom,mdss-dsi-panel-phy-timings = <0x1a0606 0x22200707 0x4030400>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1219:qcom,mdss-dsi-panel-width = <0x438>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1220:qcom,mdss-dsi-panel-height = <0x780>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1232:qcom,mdss-dsi-panel-framerate = <0x3c>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1233:qcom,mdss-dsi-panel-timings = <0x210909 0x24230808 0x8030400>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1247:qcom,panel-roi-alignment = <0x21c 0x28 0x21c 0x28 0x21c 0x28>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1249:qcom,mdss-dsi-panel-phy-timings = <0x1a0606 0x22200707 0x4030400>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1253:qcom,mdss-dsi-panel-width = <0x2d0>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1254:qcom,mdss-dsi-panel-height = <0x500>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1266:qcom,mdss-dsi-panel-framerate = <0x3c>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1267:qcom,mdss-dsi-panel-timings = <0x210909 0x24230808 0x8030400>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1281:qcom,panel-roi-alignment = <0x168 0x28 0x168 0x28 0x168 0x28>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1283:qcom,mdss-dsi-panel-phy-timings = <0x1a0606 0x22200707 0x4030400>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1289:qcom,mdss-dsi-panel-name = "Simulator cmd mode DSC 3.75:1 dsi panel";
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1290:qcom,mdss-dsi-panel-type = "dsi_cmd_mode";
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1316:qcom,panel-ack-disabled;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1325:qcom,mdss-dsi-panel-framerate = <0x3c>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1326:qcom,mdss-dsi-panel-width = <0x5a0>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1327:qcom,mdss-dsi-panel-height = <0xa00>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1351:qcom,mdss-dsi-panel-phy-timings = <0x1a0606 0x22200707 0x4030400>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1357:qcom,mdss-dsi-panel-width = <0x438>;
+/home/signalss/a71/uefi/Resources/DTBs/polaris.dts:1358:qcom,mdss-dsi-panel-height = <0x780>;
+ROOT /home/signalss/a71/hakios True
+/home/signalss/a71/hakios/CHANGELOG.md:279:- The framebuffer (`MiniIOMobileFramebuffer.cpp`): a layer placed wholly off the panel -- by any program that can swap,
+/home/signalss/a71/hakios/CHANGELOG.md:281:blend past the surface's rows into the kernel's heap; a layer wholly left of the panel was smeared over all of it.
+/home/signalss/a71/hakios/CHANGELOG.md:282:Columns and rows are now clipped to the panel and a layer with none on it is not drawn; a very tall layer is no longer
+/home/signalss/a71/hakios/CHANGELOG.md:283:walked row by row a billion times with the lock held; and the panel rectangle is worked out in 64 bits (with
+/home/signalss/a71/hakios/CHANGELOG.md:302:was clamped, and NaN and infinity made the panel its dimmest; NaN is now ignored and the rest clamped first.
+/home/signalss/a71/hakios/CHANGELOG.md:440:read past by the framebuffer (a panic, or kernel memory on the panel); a GPU buffer closed while the GPU still used
+/home/signalss/a71/hakios/CHANGELOG.md:469:and could mirror a FocalTech position past the panel's edge to the opposite one.
+/home/signalss/a71/hakios/CHANGELOG.md:525:vote, the GPU, the panel...) were never run; it goes to the loader's log. After a panic the IPA's SMMU streams are put
+/home/signalss/a71/hakios/CHANGELOG.md:543:brightness hook's "off" at the end of a ramp darkened the panel after it had been turned on again, and the tweak
+/home/signalss/a71/hakios/CHANGELOG.md:577:process show a surface past the panel. PosterBoard's timeouts stretched under the emulator could call themselves
+/home/signalss/a71/hakios/CHANGELOG.md:579:- More reviews, more fixes, each with a scenario that failed before it: the panel's light stayed black after a
+/home/signalss/a71/hakios/CHANGELOG.md:658:panel's brightness range and mode, the PMIC arbiter with the keys and the flashlight, the SoC's own
+/home/signalss/a71/hakios/CHANGELOG.md:684:`display { }` (DSI controller, the panel's interface), `spmi { }` (PMIC arbiter), `rpmh { }`, `thermal { }`
+/home/signalss/a71/hakios/CHANGELOG.md:831:nobody, and the thread slept until something else poked it: the panel stayed at the old level, or
+/home/signalss/a71/hakios/CHANGELOG.md:918:description. The side button and the idle timer make the panel dark or dimmed. Tested on the host and
+/home/signalss/a71/hakios/CHANGELOG.md:922:temperature sensors and, when hot, lowers the CPU groups' frequency and caps the panel's brightness.
+/home/signalss/a71/hakios/darwin/README.md:29:| `inject_backlight.c` | `libhakios-backlight.dylib`: tells SpringBoard that a display-mode change is complete (no display driver does), makes the idle timer's timeouts a day longer, and has the panel
+/home/signalss/a71/hakios/workbench/README.md:33:| `touch_reports_test.c` | The Goodix and FocalTech driver, compiled as it is, given the reports a controller sends | A report's fingers become touch-downs, moves (either way) and lifts, each finger b
+/home/signalss/a71/hakios/workbench/README.md:35:| `touch_fts_reports_test.c` | The FT3658U driver and its protocol (`board/fts_protocol.h`), compiled as they are, given the reports the controller sends | A report decoded whole before any finger mov
+/home/signalss/a71/hakios/workbench/README.md:36:| `touch_fts_thread_test.c` | The FT3658U driver's thread, compiled as it is, against a model of the controller behind its SPI transfer, of the pins' and the clock controller's registers, and of RPMh 
+/home/signalss/a71/hakios/workbench/README.md:40:| `backlight_driver_test.c` | The backlight driver, unchanged, against a model of a DSI controller and a panel | What is written to the registers and when: both panel modes, the read-only level, Auto-
+/home/signalss/a71/hakios/workbench/README.md:42:| `panel_s6e3fa9_test.c` | The S6E3FA9 panel driver (`board/panel_s6e3fa9.c`), compiled as it is, against recording fakes for its externs (the RPMh regulators, the LCDB, the DSI send and clocks-off, t
+/home/signalss/a71/hakios/workbench/README.md:85:| `input_queue_test.c` | The queue between the touch and key drivers and Darwin (`board/input.c`, `/dev/hakios-touch`), unchanged | What a driver posts reaches a reader whole, in order and with its ti
+/home/signalss/a71/hakios/workbench/README.md:99:| `brightness_slider_test.c` | The brightness slider's library (`components/brightness/inject_brightness.c`), unchanged, included with just enough of CoreFoundation, the Objective-C runtime and `sysct
+/home/signalss/a71/hakios/workbench/README.md:171:| `phone-cmd` | A phone with a command-mode panel on an SM7350, with the keys, the audio DSP, a GPU profile and boot defaults. |
+/home/signalss/a71/hakios/workbench/README.md:172:| `phone-video` | A phone with a video-mode panel on an SM7325, every part driver listed, known to the loader by its framebuffer. |
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:2:* The S6E3FA9 panel driver (drivers/board/panel_s6e3fa9.c), run as it is against recording
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:7:* panel DCS bytes: the real tables live outside the tree pending the license decision.
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:16:*   panel_s6e3fa9_test SCENARIO      one scenario a process: the driver keeps its state in statics
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:25:#include "board/panel_s6e3fa9.h"
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:227:/* synthetic packets only: no panel DCS bytes (this file's head) */
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:232:const struct hakios_panel_tx hakios_panel_tx_on_cmds[] = {
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:236:const struct hakios_panel_tx hakios_panel_tx_off_cmds[] = {
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:240:const unsigned hakios_panel_tx_on_count = 2;
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:241:const unsigned hakios_panel_tx_off_count = 2;
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:248:#include "board/panel_s6e3fa9.c"
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:272:test_board.panel.model = "S6E3FA9_AMB667UM06";
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:273:strcpy(test_board.panel.supply[0], "ldoa13");
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:274:strcpy(test_board.panel.supply[1], "");
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:275:strcpy(test_board.panel.supply[2], "");
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:276:strcpy(test_board.panel.supply[3], "ldoa18");
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:277:test_board.panel.supply_mv[0] = 1800;
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:278:test_board.panel.supply_mv[1] = 5000;
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:279:test_board.panel.supply_mv[2] = 5000;
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:280:test_board.panel.supply_mv[3] = 3300;
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:281:test_board.panel.vddi_gpio = 69;
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:282:test_board.panel.vddr_gpio = 64;
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:283:test_board.panel.reset = 11;
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:284:test_board.panel.te = 10;
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:306:CHECK(hakios_panel_s6e3fa9_off(&test_board) == NULL, "off is idempotent");
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:322:err = hakios_panel_s6e3fa9_on(&test_board);
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:328:CHECK(hakios_panel_s6e3fa9_on(&test_board) != NULL, "a second on is refused");
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:332:err = hakios_panel_s6e3fa9_off(&test_board);
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:346:test_board.panel.supply_mv[i] = 0;
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:348:CHECK(hakios_panel_s6e3fa9_on(&test_board) != NULL, "mv 0 on supply %u refused", i);
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:352:test_board.panel.model = "OTHER";
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:354:CHECK(hakios_panel_s6e3fa9_on(&test_board) != NULL, "another model refused");
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:358:test_board.panel.supply_mv[1] = 3900;	/* too low for the LCDB */
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:360:CHECK(hakios_panel_s6e3fa9_on(&test_board) != NULL, "lab below 4000 refused");
+/home/signalss/a71/hakios/workbench/panel_s6e3fa9_test.c:364:test_board.panel.supply_mv[2] = 6100;	/* too high for the LCDB */

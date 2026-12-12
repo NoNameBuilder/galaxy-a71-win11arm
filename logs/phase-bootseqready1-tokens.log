@@ -1,0 +1,55 @@
+adb_path=/usr/bin/adb
+heimdall_path=/usr/bin/heimdall
+Android Debug Bridge version 1.0.41
+adb_version_pipe_rc=0
+v2.2.2
+heimdall_version_pipe_rc=0
+51c38c40f1e14975dfb9a32edf28d6ae9301260afbedbd81ab0236315d8a0270  scripts/capture-pit.sh
+8997 scripts/capture-pit.sh
+b09d0adbac8338c331a41252283bfa41dc00b10e8fb355cbe99ba7489183a930  scripts/pit-parse.py
+8038 scripts/pit-parse.py
+bbe231ae20bae3d592ef619dd46d707cb6ba97e12b570c921f7acf7c889d53d3  scripts/flash-a71-boot.sh
+5828 scripts/flash-a71-boot.sh
+5ed9f29eb5c14461825aceb9b23ef876bd80cbfa8bf95ecdf3b3398f4d9305bb  scripts/validate-photo-intake.py
+9650 scripts/validate-photo-intake.py
+389 tmp/phase-flash-pit.txt
+1488896 out/Mu-hakios-orig.img
+5288ab756353bcacc01b8d3742390ae637891cf1d8bca3cc30c094cf6784b45b  tmp/phase-flash-pit.txt
+BOOT-SIZE-NOT-FOUND
+BOOT-SIZE-NOT-FOUND
+pitparse_rc=2
+INTAKE-INCOMPLETE
+MISSING: Date/time
+MISSING: Img flashed (name)
+MISSING: sha256 prefix
+MISSING: BOOT size from pit-parse
+MISSING: heimdall rc
+MISSING: BOOT upload successful
+MISSING: img size ≤ BOOT size checked
+MISSING: Exact first line
+MISSING: Exact last line
+MISSING: Any line with ASSERT
+MISSING: MemoryBaseAddress= line
+MISSING: Exception at line
+MISSING: Screen blank or frozen
+MISSING: blank lines before last line
+MISSING: Outcome class ticked (§3 A/B/C/D)
+MISSING: Photo taken whole top to bottom
+MISSING: bottom line cut off
+MISSING: Transcribed all visible lines
+MISSING: A2 pristine same-hang
+MISSING: A1a seclog pass
+MISSING: A1b seclog same-hang
+MISSING: B1 memmaprev pass
+MISSING: B2 memmaprev same-hang
+MISSING: R08-split next-step record
+MISSING: R11-split next-step record
+MISSING: R09-split next-step record
+MISSING: DXE Heap line seen? [critical (c), no file label]
+MISSING: Photo file ref [critical (e), no file label]
+COVERAGE: (a) image flashed=label-present; (b) exact screen/assert text=label-present; (c) DXE Heap line seen?=label-absent; (d) MemoryBaseAddress= line=label-present; (e) photo taken Y/N + file ref=label-present
+validator_rc=1
+ls: cannot access 'FD17HAKIOS1-AUDIT.md': No such file or directory
+ls: cannot access 'out/*fd17*': No such file or directory
+ls: cannot access 'out/*boot17*': No such file or directory
+fd17_ls_rc=2

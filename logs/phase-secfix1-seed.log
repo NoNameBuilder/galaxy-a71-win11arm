@@ -1,0 +1,9 @@
+SEED mode: flipped patch copy at /home/signalss/galaxy-a71-win11arm/tmp/phase-secfix1/seed/sec-heap-lookup-fix.seed.patch (must FAIL rc1)
+SOURCE-SHA-BEFORE 9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+PATCH: patching file Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+SOURCE-SHA-AFTER 9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+FAIL: diff scope: added mismatch ['+  EFI_MEMORY_REGION_DESCRIPTOR  UefiMemoryRegion = {0};', '+  Status = LocateMemoryRegionByName ("DXE Heap", &UefiMemoryRegion);', '+  if (EFI_ERROR (Status)) {', '+    Status = LocateMemoryRegionByName ("DXE_Heap", &UefiMemoryRegion);', '+  }', '+  if (EFI_ERROR (Status) && UefiMemoryBase == 0 || UefiMemorySize == 0) {']
+FAIL: patched token missing: 'if (EFI_ERROR (Status) || UefiMemoryBase == 0 || UefiMemorySize == 0) {'
+checks: pin+before/after sha, 5 present, 4 absent, 1 hunk scope, 5 header, 10 audit tokens
+RESULT FAIL (2 failures)
+rc=1

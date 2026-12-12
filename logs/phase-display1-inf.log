@@ -1,0 +1,12 @@
+INF_COUNT 110
+QCOM143A []
+QCOM1409 []
+QCOM149B []
+SEC07150 []
+=== Drivers/Graphics/DXKM/qcdx7150.inf True
+=== Drivers/SOC/IOMMU/qciommu7150.inf True
+=== Drivers/SOC/SMMU/qcsmmu7150.inf True
+TOKENFILE kgsl fulltext 0
+TOKENFILE dsi fulltext 0
+TOKENFILE mdp fulltext 0
+TOKENFILE panel fulltext 0

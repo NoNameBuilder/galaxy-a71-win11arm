@@ -1,0 +1,80 @@
+PASS  fd16 img sha+size 1564672 MATCH pinned  daf48e92b02f
+PASS  fd16 gzip EOF + unused DTB 388050
+PASS  fd16 embedded FD sha pinned len 3145728  1b12a6d27987
+PASS  fd16 descriptor count 89  count=89 arr=0xc070
+PASS  fd16 table raw sha pinned
+PASS  fd16 pads zero
+PASS  fd16 tokens Heap=3 Heap0=2 Upper=0 DXE_Heap=1  (3, 2, 0, 1)
+PASS  fd16 OVERLAPS-4-PRISTINE exact set  {frozenset({'GPU_CPR', 'GPU_CC'}), frozenset({'QTIMER', 'APSS_WDT_TMR1'}), frozenset({'DISP_CC', 'MDSS'}), frozenset({'IMEM Base', 'IMEM Cookie Base'})}
+PASS  r08rev img sha+size 1564672 MATCH pinned  7518706f2aa0
+PASS  r08rev gzip EOF + unused DTB 388050
+PASS  r08rev embedded FD sha pinned len 3145728  676167cc503a
+PASS  r08rev descriptor count 88  count=88 arr=0xc070
+PASS  r08rev table raw sha pinned
+PASS  r08rev pads zero
+PASS  r08rev tokens Heap=3 Heap0=2 Upper=0 DXE_Heap=1  (3, 2, 0, 1)
+PASS  r08rev OVERLAPS-4-PRISTINE exact set  {frozenset({'GPU_CPR', 'GPU_CC'}), frozenset({'QTIMER', 'APSS_WDT_TMR1'}), frozenset({'DISP_CC', 'MDSS'}), frozenset({'IMEM Base', 'IMEM Cookie Base'})}
+PASS  r11rev img sha+size 1564672 MATCH pinned  cacbb7ada8c5
+PASS  r11rev gzip EOF + unused DTB 388050
+PASS  r11rev embedded FD sha pinned len 3145728  001cf95bd2ed
+PASS  r11rev descriptor count 86  count=86 arr=0xc070
+PASS  r11rev table raw sha pinned
+PASS  r11rev pads zero
+PASS  r11rev tokens Heap=3 Heap0=2 Upper=0 DXE_Heap=1  (3, 2, 0, 1)
+PASS  r11rev OVERLAPS-4-PRISTINE exact set  {frozenset({'GPU_CPR', 'GPU_CC'}), frozenset({'QTIMER', 'APSS_WDT_TMR1'}), frozenset({'DISP_CC', 'MDSS'}), frozenset({'IMEM Base', 'IMEM Cookie Base'})}
+PASS  r09rev img sha+size 1564672 MATCH pinned  10cd638f06e7
+PASS  r09rev gzip EOF + unused DTB 388050
+PASS  r09rev embedded FD sha pinned len 3145728  36a8fc077209
+PASS  r09rev descriptor count 87  count=87 arr=0xc070
+PASS  r09rev table raw sha pinned
+PASS  r09rev pads zero
+PASS  r09rev tokens Heap=4 Heap0=2 Upper=1 DXE_Heap=1  (4, 2, 1, 1)
+PASS  r09rev OVERLAPS-4-PRISTINE exact set  {frozenset({'GPU_CPR', 'GPU_CC'}), frozenset({'QTIMER', 'APSS_WDT_TMR1'}), frozenset({'DISP_CC', 'MDSS'}), frozenset({'IMEM Base', 'IMEM Cookie Base'})}
+PASS  r08rev DXE Heap 0x9a917000+0x12e9000 x1 fields idx27  [('0x9a917000', '0x12e9000', '0xc808')]
+PASS  r08rev no DXE Heap Upper parsed
+PASS  r08rev diff common=87 fd-only=2 split-only=1  only16=[('PIL ADSP', 2549088256, 41943040, 1, 5, 7355399, 0, 1), ('WLAN MSA', 2591031296, 1572864, 1, 5, 7355399, 0, 1)] onlysplit=[('PIL ADSP', 2549088256, 43515904, 1, 5, 7355399, 0, 1)]
+PASS  r08rev removed-outright names R08=1 attribution  removed=['WLAN MSA']
+PASS  r11rev DXE Heap 0x9a900000+0x1300000 x1 fields idx25  [('0x9a900000', '0x1300000', '0xc778')]
+PASS  r11rev no DXE Heap Upper parsed
+PASS  r11rev diff common=85 fd-only=4 split-only=1  only16=[('DXE Heap', 2593222656, 19828736, 1, 0, 7355399, 7, 1), ('PIL GPU', 2593214464, 8192, 1, 5, 7355399, 0, 1), ('PIL IPA FW', 2593128448, 65536, 1, 5, 7355399, 0, 1), ('PIL IPA GSI', 2593193984, 20480, 1, 5, 7355399, 0, 1)] onlysplit=[('DXE Heap', 2593128448, 19922944, 1, 0, 7355399, 7, 1)]
+PASS  r11rev removed-outright names R11=3 attribution  removed=['PIL GPU', 'PIL IPA FW', 'PIL IPA GSI']
+PASS  r09rev DXE Heap 0x97700000+0x3000000 x1 fields idx21  [('0x97700000', '0x3000000', '0xc658')]
+PASS  r09rev DXE Heap Upper 0x9a897000+0x12f9000 x1 fields idx26  [('0x9a897000', '0x12f9000', '0xc7c0')]
+PASS  r09rev diff common=82 fd-only=7 split-only=5  only16=[('DXE Heap', 2593222656, 19828736, 1, 0, 7355399, 7, 1), ('PIL ADSP', 2549088256, 41943040, 1, 5, 7355399, 0, 1), ('PIL CDSP Heap Tail', 2540699648, 8388608, 1, 5, 7355399, 0, 1), ('PIL GPU', 2593214464, 8192, 1, 5, 7355399, 0, 1), ('PIL IPA FW', 2593128448, 65536, 1, 5, 7355399, 0, 1), ('PIL IPA GSI', 2593193984, 20480, 1, 5, 7355399, 0, 1), ('PIL NPU', 2592604160, 524288, 1, 5, 7355399, 0, 1)] onlysplit=[('DXE Heap', 2540699648, 50331648, 1, 0, 7355399, 7, 1), ('DXE Heap Upper', 2592698368, 19894272, 1, 0, 7355399, 7, 1), ('PIL GPU', 2592690176, 8192, 1, 5, 7355399, 0, 1), ('PIL IPA FW', 2592604160, 65536, 1, 5, 7355399, 0, 1), ('PIL IPA GSI', 2592669696, 20480, 1, 5, 7355399, 0, 1)]
+PASS  r09rev removed-outright names R09=3 attribution  removed=['PIL ADSP', 'PIL CDSP Heap Tail', 'PIL NPU']
+PASS  cap128 margins fd16=39 r08=40 r11=42 r09=41
+PASS  audit token MEMMAPSPLIT-NAMED
+PASS  audit token OVERLAPS-4-PRISTINE-UNCHANGED
+PASS  audit token daf48e92b02f971b05ef127f0d384d13c80e126b
+PASS  audit token 1b12a6d27987ad483dff83df5a90605fbdcc35f3
+PASS  audit token 71271130f2f56ee962eda908b85a7e7ec4c9ffcf
+PASS  audit token 7518706f2aa0f37b9c621c200c73b690012f67a6
+PASS  audit token 676167cc503ae2de423cfbf50302fa9979af5c93
+PASS  audit token e8f64df9ff0c284a45a21db46cad601f71d2c5fd
+PASS  audit token cacbb7ada8c5fc520590552e9ce1ca9a6bf5fc97
+PASS  audit token 001cf95bd2ed1cbc4c4d69ad8ae94a3b0e1aa736
+PASS  audit token 958ccc58f5f1e3deed4adb161071b244e76e7996
+PASS  audit token 10cd638f06e752286a80b03b6876df42b1b00ee2
+PASS  audit token 36a8fc07720956b809b2832f6426d87af631755b
+PASS  audit token 4d29ea46bf0941b4782baa29e1ff29429316b6d9
+PASS  audit token 0x9A917000
+PASS  audit token 0x012E9000
+PASS  audit token 0x9A900000
+PASS  audit token 0x01300000
+PASS  audit token 0x97700000
+PASS  audit token 0x03000000
+PASS  audit token 0x9A897000
+PASS  audit token 0x012F9000
+PASS  audit token WLAN MSA
+PASS  audit token PIL ADSP
+PASS  audit token PIL IPA FW
+PASS  audit token PIL IPA GSI
+PASS  audit token PIL GPU
+PASS  audit token PIL CDSP Heap Tail
+PASS  audit token PIL NPU
+PASS  audit token DXE Heap Upper
+PASS  audit token R08=1
+PASS  audit token R11=3
+PASS  audit token R09=3
+PASS  audit token MATCH
+RESULT PASS

@@ -1,0 +1,11 @@
+DSL hits []
+=== merged9 _DOD count 5
+INVENTORY.md 20 | DRAM map | `0x80000000`; FD at `0x9FC00000` + `0x300000`; display reserve `0x9C000000` + `0x1800000`; kernel reserve `0x80000000` + `0x22B00000` | enumerated (stock XBL) |
+INVENTORY.md 22 ## Display
+INVENTORY.md 24 - Panel `S6E3FA9_AMB667UM06_FHD`, 1080×2400 AMOLED, cmd-mode, 4 DSI
+INVENTORY.md 26 hakios DisplayDxe GOP exercised (with pinned `{4096,1080}` QueryMode
+INVENTORY.md 28 - Overlay also lists many alternate panel nodes (sw43404, sharp, truly,
+INVENTORY.md 31 - GPU Adreno 618: firmware `a618_gmu.bin`/`a630_gmu.bin` in proprietary
+INVENTORY.md 32 list; Windows GPU driver in Moorea BSP targets `ACPI\QCOM143A` but
+INVENTORY.md 33 sister Mu-Silicium status marks GPU ❌ in Windows. **driver-bound on
+INVENTORY.md 99 - Fingerprint: optical in-display (`samsung,support-optical-fingerprint`);

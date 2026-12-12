@@ -1,0 +1,24 @@
+# MERGED10GPU1 rejected v1 (patches/merged10-gpu0-crs.patch, checker 76/2/40 FAIL overlap GMU>GPUCC/RSCC).
+# GMUOVERLAP1 v2: supersedes v1. GPU0 _CRS per GPU1-AUDIT.md section 5 / sister surya surya:30050-30094 (flat GPU0 _CRS, no child nodes).
+# Only change vs v1: sister GMU window 0x05060000+0x3F000 split into 3 non-overlapping fragments excluding GPUCC/RSCC sub-windows
+# (0x05060000+0x2D000, 0x0508EC00+0x1200, 0x05099000+0x6000; fragment ends = RSCC/GPUCC verbatim ends, GMU end 0x0509F000).
+# Union of fragments+GPUCC+RSCC == sister GMU window exactly; no address outside sister windows.
+# Scratch validation (GMUOVERLAP1-AUDIT.md): pass=77 fail=0 warn=42 RESULT PASS; KGSL/GPUCC/PDC exact-base PASS, IRQ 0x14C complete.
+# NOT-APPLIED: exportable patch only; repo ACPI DSL untouched.
+--- a/acpi/merged9/a71-merged9.dsl
++++ b/acpi/merged9/a71-merged9.dsl
+@@ -1036,6 +1036,14 @@
+                 {
+                     Memory32Fixed (ReadWrite, 0x0AE00000, 0x00151000)
+                     Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, ) { 0x73 }
++                    Memory32Fixed (ReadWrite, 0x05000000, 0x0003F010)
++                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, ) { 0x0000014C }
++                    Memory32Fixed (ReadWrite, 0x05060000, 0x0002D000)
++                    Memory32Fixed (ReadWrite, 0x0508EC00, 0x00001200)
++                    Memory32Fixed (ReadWrite, 0x05099000, 0x00006000)
++                    Memory32Fixed (ReadWrite, 0x0B290000, 0x0000FFFF)
++                    Memory32Fixed (ReadWrite, 0x05090000, 0x00009000)
++                    Memory32Fixed (ReadWrite, 0x0508D000, 0x00001C00)
+                 })
+                 Return (ABUF)
+             }

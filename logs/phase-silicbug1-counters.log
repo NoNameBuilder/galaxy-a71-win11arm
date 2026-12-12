@@ -1,0 +1,10 @@
+raw counter grep in scope files:
+grep_rc=1 (1=no raw hits)
+--- TimerLib indirect path:
+15:  USE_PHYSICAL_TIMER                         = 1
+/home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/ArmPkg/Library/ArmGenericTimerPhyCounterLib/ArmGenericTimerPhyCounterLib.c:85:ArmGenericTimerGetSystemCount (
+/home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/ArmPkg/Library/ArmGenericTimerPhyCounterLib/ArmGenericTimerPhyCounterLib.c:89:  return ArmReadCntPct ();
+/home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/ArmPkg/Library/ArmArchTimerLib/ArmArchTimerLib.c:114:  PreviousSystemCounterVal = ArmGenericTimerGetSystemCount ();
+/home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/ArmPkg/Library/ArmArchTimerLib/ArmArchTimerLib.c:118:    SystemCounterVal = ArmGenericTimerGetSystemCount ();
+/home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/ArmPkg/Library/ArmArchTimerLib/ArmArchTimerLib.c:179:  return ArmGenericTimerGetSystemCount ();
+/home/signalss/a71/UniXNU/out/feeds/mu_basecore-89034cbb/MdePkg/Library/ArmLib/AArch64/AArch64ArchTimerSupport.S:58:ASM_FUNC(ArmReadCntPct)

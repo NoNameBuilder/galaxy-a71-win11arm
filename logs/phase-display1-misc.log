@@ -1,0 +1,121 @@
+QCDX MODELS
+95 [SignatureAttributes.PETrust]
+96 PETrust = true
+97 
+98 [Manufacturer]
+99 %QC% = QC, NTARM64
+100 
+101 [QC.NTARM64]
+102 %QC_Device%     = QCDX_Inst,          ACPI\QCOM143A
+103 %QC_Device%     = QCDX_Inst,          ACPI\VEN_QCOM&DEV_143A
+104 %QC_Device_PAD% = QCDX_Inst,          ACPI\VEN_QCOM&DEV_143A&REV_0D13
+105 %QC_Device_PAD% = QCDX_Inst,          ACPI\VEN_QCOM&DEV_143A&REV_0912
+106 %QC_Device%     = QCDX_Inst_IDP_7150, ACPI\VEN_QCOM&DEV_143A&SUBSYS_IDP07150
+107 %QC_Device%     = QCDX_Inst_IDP_7150, ACPI\VEN_QCOM&DEV_143A&SUBSYS_SEC07150
+108 %QC_Device%     = QCDX_Inst_IDP_7150, ACPI\VEN_QCOM&DEV_143A&SUBSYS_IDPA7150
+109 
+110 [QCDX_Inst.NT]
+111 FeatureScore = D1
+112 CopyFiles    = QCDX.Files.NTarm_13,         QCDX.Files.NTarm_11,  QCDX.Files.NTarm_10, QCDX.Files.NTarm_10_2, QCDX.Files.NTarm_10_3
+113 AddReg       = QCDX_SoftwareDeviceSettings, QCDX_MftRegistration
+114 AddProperty  = WDTFSOCDeviceCategory
+115 
+SMMU MODELS
+44 %SMMU.DeviceDesc% = SMMU_Device_7150_TI, ACPI\VEN_QCOM&DEV_1409&REV_0001
+47 %SMMU.DeviceDesc% = SMMU_Device_7150, ACPI\VEN_QCOM&DEV_1409&REV_0001
+=== merged9 display-adjacent ==
+3 // Order: merged6 -> gpu-imm transplant -> extra-audio verbatim -> extra-sensors NEGATIVE skip -> extra-touchwin TSC1 transplant.
+7 // Touchwin (CY lane, acpi/extra-touchwin.dsl): TSC1 STFT556A transplant before IC10 in this copy (ST @0x49 population only).
+586 Name (_PLD, Package (0x01)
+588 ToPLD (
+589 PLD_Revision     = 0x2,
+590 PLD_IgnoreColor  = 0x1,
+591 PLD_Red          = 0x0,
+592 PLD_Green        = 0x0,
+593 PLD_Blue         = 0x0,
+594 PLD_Width        = 0x0,
+595 PLD_Height       = 0x0,
+596 PLD_UserVisible  = 0x1,
+597 PLD_Dock         = 0x0,
+598 PLD_Lid          = 0x0,
+599 PLD_Panel              = "BACK",
+600 PLD_VerticalPosition   = "CENTER",
+601 PLD_HorizontalPosition = "LEFT",
+602 PLD_Shape              = "VERTICALRECTANGLE",
+603 PLD_GroupOrientation   = 0x0,
+604 PLD_GroupToken         = 0x0,
+605 PLD_GroupPosition      = 0x0,
+606 PLD_Bay                = 0x0,
+607 PLD_Ejectable          = 0x0,
+608 PLD_EjectRequired      = 0x0,
+609 PLD_CardCageNumber     = 0x0,
+610 PLD_Reference          = 0x0,
+611 PLD_Rotation           = 0x0,
+612 PLD_Order              = 0x0,
+613 PLD_VerticalOffset     = 0xFFFF,
+614 PLD_HorizontalOffset   = 0xFFFF)
+731 // Per-unit IC unknowable host-side. Sisters emit one TSC1, single
+780 // MERGED7: acpi/extra-touchwin.dsl Device(TSC1) transplant (CY lane, STFT556A @0x49; recipe: before IC10)
+781 Device (TSC1)
+807 // traced in LG mh2 TSC1 GpioIo. PullDown = idle-low
+816 Return (RBUF) /* \_SB_.TSC1._CRS.RBUF */
+868 //     not Exclusive — merged7 TSC1 already holds the sole
+890 // RIGHT), IV slot/width (DT imon0/vmon2, iv-width 12 vs driver
+931 // TSC1 holds sole Exclusive claim). TAS driver
+1001 Device (MON0)
+1022 // GPU0 MDSS window + _DOD stub (proposed, GPU0CRS lane;
+1042 // TODO _DOD stub: sister _DOD Package {0x24321} is the
+1046 Name (_DOD, Package (0x01) { Zero })
+1752 //      and TSC1, and the only PowerResource is the empty reset
+2399 //     CAMS, CAMF, TSC1 have no device in a71-perfect.dsl. The episode
+2439 // and the display-output list (_DOD) all live inside GPU0
+=== a71.dsc GOP pin ===
+96 
+97 [PcdsDynamicDefault]
+98   #
+99   # GraphicsConsole Start takes its "highest resolution" branch when these
+100   # are 0 (SiliciumPkg.dsc.inc default) and loops ModeIndex < GOP MaxMode.
+101   # Stock DisplayDxe leaves MaxMode == 0xFFFFFFFF (its only MaxMode store,
+102   # entry stur -1 @0x18e4), so that branch spins ~4B QueryMode calls and
+103   # hangs DXE before BDS. Pinning takes the CheckModeSupported branch,
+104   # which breaks only on an exact QueryMode match (else it also loops to
+105   # MaxMode). The values must equal what DisplayDxe QueryMode(0) reports,
+106   # NOT the panel's native 1080x2400: the driver's internal mode entry is
+107   # {+0x58: 4096 stride field, +0x5c: width, +0x60: height, +0x64: PF=1,
+108   # +0x68: masks, +0x78: PPL} (populate FUN_1ad4; SetMode FB size and Blt
+109   # bounds/PPL read the +0x5c/+0x60/+0x78 slots), but QueryMode and the
+110   # SetMode Info copy both memcpy from entry+0x58, so external consumers
+111   # see HRes=4096, VRes=width(1080), PixelFormat=height(2400). For this
+112   # panel (embedded XML HorizontalActive 1080 / VerticalActive 2400, no
+113   # rotation: 1080*2400 < table[0] 4096*2160) QueryMode(0) = {4096,1080}.
+114   # Pin exactly that: match at mode 0 -> SetMode(0) -> break iteration 0.
+115   #
+116   gEfiMdeModulePkgTokenSpaceGuid.PcdVideoHorizontalResolution|4096
+117   gEfiMdeModulePkgTokenSpaceGuid.PcdVideoVerticalResolution|1080
+118 
+119 [LibraryClasses]
+120   #
+121   # Memory Libraries
+122   #
+123   MemoryMapLib|a71Pkg/Library/MemoryMapLib/MemoryMapLib.inf
+124 
+125   #
+=== DXE.inc ctx ===
+59   INF Binaries/a71/QcomPkg/Drivers/SdccDxe/SdccDxe.inf
+60   # The A71's own UFSDxe (stock XBL DXE volume). The phoenix binary in this tree
+61   # resets the phone with TZBSP_ERR_FATAL_SMMU_FAULT as its entry point runs.
+62   INF Binaries/a71/QcomPkg/Drivers/UFSDxe/UFSDxe.inf
+63   INF Binaries/a71/QcomPkg/Drivers/TLMMDxe/TLMMDxe.inf
+64   INF Binaries/a71/QcomPkg/Drivers/Vib/Vib.inf
+65 
+66 !if $(USE_CUSTOM_DISPLAY_DRIVER) == 1
+67   INF Binaries/a71/QcomPkg/Drivers/DisplayDxe/DisplayDxe.inf
+68 !else
+69   INF SiliciumPkg/Drivers/SimpleFbDxe/SimpleFbDxe.inf
+70 !endif
+71 
+72   INF Binaries/a71/QcomPkg/Drivers/PlatformInfoDxe/PlatformInfoDxe.inf
+73   INF Binaries/a71/QcomPkg/Drivers/ButtonsDxe/ButtonsDxe.inf
+74   INF Binaries/a71/QcomPkg/Drivers/PmicDxe/PmicDxeLa.inf
+75   # Phone keys as text input: stock ButtonsDxe polls them but publishes none.
+76   INF a71Pkg/Drivers/A71KeysDxe/A71KeysDxe.inf

@@ -1,0 +1,17 @@
+PASS staged WLANMDSP.MBN size=3983056 sha256=74a3040c1399
+PASS pristine WLANMDSP.MBN size=3983056 sha256=74a3040c1399
+PASS staged bdwlan.bin size=26328 sha256=902d380c3a59
+PASS pristine bdwlan.bin size=26328 sha256=902d380c3a59
+PASS stock-hakios wlanmdsp.mbn size=3813376 sha256=b31f58cadb9e (mismatch vs staged expected)
+PASS stock-hakios bdwlan.bin size=26328 sha256=a82ac8190f8e (mismatch vs staged expected)
+PASS staged vs stock sha mismatch (both files)
+PASS bdwlan30.bin absent staged+pristine+stock-fw-wifi
+PASS regdb.bin absent staged+pristine+stock-fw-wifi
+PASS vendor/firmware/ absent live
+PASS stage-drivers output tmp/phase-drivers2/staging absent live
+PASS qcwlan7150.inf Local WLANMDSP + bdwlanFiles, no bdwlan30/regdb
+PASS qcsubsys7150.inf WlanPathMapping remote wlanmdsp.mbn
+PASS qcwlan7150.sys size+sha
+PASS sys tokens: bdwlan30.bin x1, %sbdwlan.b%s x1, %sbdwlanu.b%s x1, regdb x0
+PASS WIFI2-AUDIT.md tokens present (missing=[])
+HARNESS_PASS

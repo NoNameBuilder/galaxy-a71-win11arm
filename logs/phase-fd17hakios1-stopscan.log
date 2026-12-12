@@ -1,0 +1,29 @@
+STOP_TOKEN_IN_FD False IN_IMG_RAW False File Type 'PE32' of File ScmDxe.efi in Binaries/a71/QcomPkg/
+STOP_TOKEN_IN_FD False IN_IMG_RAW False Trying to apply common rule RULE.COMMON.DXE_DRIVER.BINARY fo
+STOP_TOKEN_IN_FD False IN_IMG_RAW False Packing binaries from inf file : Binaries/a71/QcomPkg/Driver
+DSDT_aml_in_FD_bytes False len 16327 sha 801873cae236f0475ebfafe332b08dfb33829aab3751806ee5c92b81cdaa23dc
+b'DSDT' FD_count 0
+b'APIC' FD_count 0
+b'DBG2' FD_count 0
+b'FACP' FD_count 0
+b'IORT' FD_count 0
+b'PPTT' FD_count 0
+b'GTDT' FD_count 0
+phase-fd17hakios1-binaries.log stop_hits 0
+phase-fd17hakios1-clone.log stop_hits 0
+phase-fd17hakios1-copyback.log stop_hits 0
+phase-fd17hakios1-extract-copy.log stop_hits 0
+phase-fd17hakios1-extract.log stop_hits 0
+phase-fd17hakios1-gate.log stop_hits 0
+phase-fd17hakios1-inspect.log stop_hits 0
+phase-fd17hakios1-inspect2.log stop_hits 0
+phase-fd17hakios1-mapping.log stop_hits 0
+phase-fd17hakios1-mapping2.log stop_hits 0
+phase-fd17hakios1-pack.log stop_hits 0
+phase-fd17hakios1-preflight.log stop_hits 0
+phase-fd17hakios1-stock.log stop_hits 0
+phase-fd17hakios1-stopscan.log stop_hits 0
+phase-fd17hakios1-verify.log stop_hits 0
+STOP_SCAN_CLEAN= True
+canonFD_size 3145728 sha b6444567515dec196b9ff4b470385e938053e1e95f454dacd1640df720132a82 diff_bytes_vs_FD17 1133752
+FD17_FD_sha 1521ec9d51ec47df04c37faa09582e7478dbd7f1dd2d5f07ce5b8699a040775c vs_FD16_FD_sha 1b12a6d27987ad483dff83df5a90605fbdcc35f3ae3d22e5251b506e6e6fe36d equal False

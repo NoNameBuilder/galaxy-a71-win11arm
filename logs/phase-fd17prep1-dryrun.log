@@ -1,0 +1,28 @@
+== fd17_dry img=out/Mu-hakios-fd17.img rc=0 stub_flash=0
+img=out/Mu-hakios-fd17.img
+img_size=1564672
+img_sha256=f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56
+sha_gate=KNOWN MATCH expected=f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56
+pit_file=/home/signalss/galaxy-a71-win11arm/tmp/phase-flash-pit.txt
+parsed_int=16384
+BOOT_bytes=parsed_int*4096=67108864
+size_gate=PASS (1564672 <= 67108864)
+heimdall flash --BOOT out/Mu-hakios-fd17.img
+dry-run: nothing executed (pass --execute with PITGO=1 to flash).
+== flipped_same_basename img=/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17prep1/Mu-hakios-fd17.img rc=1 stub_flash=0
+REFUSE rc1: sha mismatch Mu-hakios-fd17.img live=3fd17a65f2163149c689f65cf97976a3a584bb528ed1c53a2ca75406e1f4b185 expected=f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56
+== oversize_sparse_100MiB img=/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17prep1/oversize/Mu-hakios-fd17.img rc=1 stub_flash=0
+REFUSE rc1: oversize img_size=104857600 > BOOT_bytes=67108864 (parsed_int=16384 x4096)
+STOP — do not flash.
+== orig_regression_dry img=out/Mu-hakios-orig.img rc=0 stub_flash=0
+img=out/Mu-hakios-orig.img
+img_size=1488896
+img_sha256=82aad9fb61a666f9bed2690724eaacd032bdd5ae4c9c18706e9c2db8dfb07188
+sha_gate=KNOWN MATCH expected=82aad9fb61a666f9bed2690724eaacd032bdd5ae4c9c18706e9c2db8dfb07188
+pit_file=/home/signalss/galaxy-a71-win11arm/tmp/phase-flash-pit.txt
+parsed_int=16384
+BOOT_bytes=parsed_int*4096=67108864
+size_gate=PASS (1488896 <= 67108864)
+heimdall flash --BOOT out/Mu-hakios-orig.img
+dry-run: nothing executed (pass --execute with PITGO=1 to flash).
+SUMMARY fd17_rc=0 flipped_rc=1 oversize_rc=1 orig_rc=0 stub_flash_total=0 execute_arg_used=no

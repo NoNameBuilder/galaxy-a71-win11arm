@@ -1,0 +1,62 @@
+
+=== DEV hakios a71/uefi tmp/phase-fd17hakios1/hakios-devices/a71/uefi ===
+MemoryMapLib.c: exists=True size=9123 sha=3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99
+  40: // HakiShim claims it by reading it. Split out of the range above, whose
+  48: {"DXE Heap", 0x97700000, 0x04500000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+a71.dsc: exists=True size=5712 sha=ed82f9d778b5f1686f38a1ba926e68d7c3c4a7bc169d48863dc750f11f58cc53
+  26: USE_CUSTOM_DISPLAY_DRIVER      = 1
+  49: # guards the completion callback on nonzero), so HakiShim boots at once.
+  52: gEfiMdePkgTokenSpaceGuid.PcdPlatformBootTimeOut|0
+  63: gEfiMdeModulePkgTokenSpaceGuid.PcdImageLargeAddressLoad|FALSE
+  133: SerialPortLib|a71Pkg/Library/SecLogSerialPortLib/SecLogSerialPortLib.inf
+  139: # Boot order: register HakiShim (the HakiOS loader start) as the first
+  143: DeviceBootManagerLib|a71Pkg/Library/DeviceBootManagerLib/DeviceBootManagerLib.inf
+  150: #a71/AcpiTables.inf
+  153: a71Pkg/Application/HakiShim/HakiShim.inf
+a71.fdf: exists=True size=4596 sha=1d943f434b078f9ef73dc78ab02ba135d7cba278f75472c126061879d096687f
+  87: INF a71Pkg/Application/HakiShim/HakiShim.inf
+  99: #INF RuleOverride = ACPITABLE a71/AcpiTables.inf
+DXE.inc: exists=True size=5078 sha=80118fd8ebe510beb1e9b1685477fc74c4fc850d7062f240c56bbab2cb94dac3
+  47: !if $(USE_CUSTOM_DISPLAY_DRIVER) == 1
+  66: !if $(USE_CUSTOM_DISPLAY_DRIVER) == 1
+  67: INF Binaries/a71/QcomPkg/Drivers/DisplayDxe/DisplayDxe.inf
+  84: INF Binaries/a71/QcomPkg/Drivers/UsbfnDwc3Dxe/UsbfnDwc3Dxe.inf
+  97: INF MdeModulePkg/Universal/BdsDxe/BdsDxe.inf
+APRIORI.inc: exists=True size=4526 sha=44be34747174be651f55b379a536f8af00121af72571d88e2417ed2fd56ba55a
+  60: INF MdeModulePkg/Universal/BdsDxe/BdsDxe.inf
+  69: INF Binaries/a71/QcomPkg/Drivers/UsbfnDwc3Dxe/UsbfnDwc3Dxe.inf
+  81: !if $(USE_CUSTOM_DISPLAY_DRIVER) == 1
+  82: INF Binaries/a71/QcomPkg/Drivers/DisplayDxe/DisplayDxe.inf
+AcpiTables.inf Silicium-ACPI a71: exists=False size=- sha=-
+PlatformHelper.S: exists=False size=- sha=-
+SiliciumPkg.dsc.inc: exists=False size=- sha=-
+
+=== UEFI Mu clone pristine (pre-preflight) tmp/phase-fd17hakios1/uefi ===
+MemoryMapLib.c: exists=False size=- sha=-
+a71.dsc: exists=False size=- sha=-
+a71.fdf: exists=False size=- sha=-
+DXE.inc: exists=False size=- sha=-
+APRIORI.inc: exists=False size=- sha=-
+AcpiTables.inf Silicium-ACPI a71: exists=False size=- sha=-
+PlatformHelper.S: exists=True size=212 sha=a550e2262b9426ae46e2e1da5225ec57d1a1740c0ed79845c06c5f4ed6137db8
+SiliciumPkg.dsc.inc: exists=True size=20259 sha=8938eec290b9e4c9e478c75f9ca948156b067a5e11e3b5bfb6dfeb2f2ee48132
+
+=== Silicium-ACPI tree in Mu clone ===
+
+=== DEV uefi tree top ===
+Platforms/Samsung/a71Pkg/a71.dec 0
+Platforms/Samsung/a71Pkg/a71.dsc 5712
+Platforms/Samsung/a71Pkg/a71.fdf 4596
+Resources/Configs/a71.toml 360
+patches/handoff-and-seclog.patch 7992
+
+=== Moorea dir in Mu clone ===
+tmp/phase-fd17hakios1/uefi/Silicium-ACPI/Silicon/Qualcomm/Moorea False
+tmp/phase-fd17hakios1/uefi/Silicon/Qualcomm/MooreaPkg True
+  Silicon/Qualcomm/MooreaPkg/Library/AcpiTableUpdateLib/AcpiTableUpdate.c
+  Silicon/Qualcomm/MooreaPkg/Library/AcpiTableUpdateLib/AcpiTableUpdateLib.inf
+  Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S
+  Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/PlatformRegisters.h
+  Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/PlatformSec.c
+  Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/PlatformSecLib.inf
+  Silicon/Qualcomm/MooreaPkg/MooreaPkg.dsc.inc

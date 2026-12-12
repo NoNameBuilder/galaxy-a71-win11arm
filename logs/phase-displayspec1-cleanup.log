@@ -1,0 +1,5 @@
+scratch_exists=False
+SCRATCH_ABSENT_OK=True
+patch_exists=False
+gpu0_patch_untouched_exists=True
+merged9_after c7941fae9d382711816e70bd0b2888daca10750466f052c438eee56c7bfe435b

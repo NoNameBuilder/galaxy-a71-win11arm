@@ -1,0 +1,11 @@
+zip /home/signalss/Downloads/BL_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5.zip True
+BL_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5
+_FirmwareInfo_Samfw.com.txt
+inner tar.md5 size 64655472
+tar members ['abl.elf.lz4', 'xbl.elf.lz4', 'xbl_config.elf.lz4', 'tz.mbn.lz4', 'hyp.mbn.lz4', 'devcfg.mbn.lz4', 'aop.mbn.lz4', 'bksecapp.mbn.lz4', 'cmnlib.mbn.lz4', 'cmnlib64.mbn.lz4', 'keymaster64.mbn.lz4', 'qupv3fw.elf.lz4', 'sec.elf.lz4', 'apdp.mbn.lz4', 'msadp.mbn.lz4', 'storsec.mbn.lz4', 'vaultkeeper.mbn.lz4', 'NON-HLOS.bin.lz4', 'dspso.bin.lz4', 'uefi_sec.mbn.lz4', 'vbmeta.img.lz4']
+extracted xbl.elf.lz4 2752506
+extracted abl.elf.lz4 1194380
+extracted xbl_config.elf.lz4 23169
+Decompressed : 4 MiB                                                                                 tmp/phase-fd17hakios1/stockbl/ : decoded 4194304 bytes 
+Decompressed : 0 MiB                                                                                 tmp/phase-fd17hakios1/stockbl/ : decoded 89356 bytes 
+Decompressed : 4 MiB                                                                                 tmp/phase-fd17hakios1/stockbl/ : decoded 4194304 bytes 

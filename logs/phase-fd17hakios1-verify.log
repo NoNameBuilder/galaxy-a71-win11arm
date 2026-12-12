@@ -1,0 +1,21 @@
+img_size 1564672 img_sha f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56
+header_magic b'ANDROID!' header_version 1 kernel_size 1559184
+gzip_eof True gzip_mtime_zero True plain_size 3146192 dtb_tail_len 388050
+shim_sha 3346506092b16984854fcb17d74b91ce76384a5507597e07ae0cef2803ce4bfd emb_size 3145728 emb_sha 1521ec9d51ec47df04c37faa09582e7478dbd7f1dd2d5f07ce5b8699a040775c
+embedded_byte_equal_fd= True
+raw_counts Heap0 2 HeapUpper 0 WLAN_MSA 1
+descriptor_count 89 arr_off_hex 0xc070
+heap_parsed [('0x9a917000', '0x12e9000')] count 1
+first3 [('SEC DEBUG/LOG', 2705326080, 8388608, 49264), ('Kernel High', 2684354560, 20971520, 49336), ('Kernel Top', 2713718784, 15724544, 49408)]
+last3 [('APSS_ACTPM_WRAP', 405798912, 720896, 55456), ('MDSS', 182452224, 1261568, 55528), ('SMMU', 352321536, 851968, 55600)]
+source_count 89
+inner_off 0x7a030 inner_size 9232392
+trace T01 SEC heap-found raw 0 inner 0
+trace T02 SEC DxeCore-load start raw 0 inner 0
+trace T03 SEC DxeCore-load end raw 0 inner 0
+trace T04 DxeCore entry raw 0 inner 0
+trace T05 GCD init start raw 0 inner 0
+trace T06 GCD add-loop end raw 0 inner 0
+trace T07 pre-MemoryBaseAddress raw 0 inner 0
+T01-T07 ALL ABSENT (raw or inner)= True
+VERIFY17_PASS= True

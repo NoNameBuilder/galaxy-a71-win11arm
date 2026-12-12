@@ -1,0 +1,4 @@
+SEED mode: checking flipped audit copy (must FAIL rc1)
+FAIL: seed: audit token missing: 'DEFECTS-NAMED'
+checks: 11 sha pins, 11 live tokens, audit tokens 6
+RESULT FAIL (1 failures)

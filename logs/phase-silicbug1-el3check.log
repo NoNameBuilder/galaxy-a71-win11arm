@@ -1,0 +1,5 @@
+el3-cnt-enable patch --check on SCRATCH COPY (feed/uefi never edited)
+checking file Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S
+rc=0
+--- scratch PlatformHelper.S sha (must equal pristine a550e226...)
+a550e2262b9426ae46e2e1da5225ec57d1a1740c0ed79845c06c5f4ed6137db8  tmp/phase-silicbug1/model/Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S

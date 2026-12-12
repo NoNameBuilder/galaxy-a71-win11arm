@@ -1,0 +1,4 @@
+du_before=1924598027	tmp/phase-fd17hakios1
+deleted=tmp/phase-fd17hakios1 exists_after=False
+df_after=/dev/nvme0n1p2 502393774080 439549652992 37248811008  93% /
+authored_patch_exported_before_delete=patches/fd17-board-acpi-packages.patch

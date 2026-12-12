@@ -1,0 +1,76 @@
+== fd16 img_sha=daf48e92b02f971b05ef127f0d384d13c80e126b0bbb2a70f33b186bc7dc398a size=1564672 ks=1559078 plain=3146192 fd_len=3145728 fd_sha=1b12a6d27987ad483dff83df5a90605fbdcc35f3ae3d22e5251b506e6e6fe36d gzip_eof=True unused=388050 arr=0xc070 count=89 tbl_sha=71271130f2f56ee962eda908b85a7e7ec4c9ffcf9ea7e44e0229181da945e7eb
+   tokens DXEHeap=3 Heap0=2 Upper=0 DXE_Heap=1
+   KEY 'PIL CDSP Heap Tail' 0x97700000+0x800000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 off=0xc658 pad0=True
+   KEY 'PIL ADSP' 0x97f00000+0x2800000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 off=0xc6a0 pad0=True
+   KEY 'WLAN MSA' 0x9a700000+0x180000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 off=0xc6e8 pad0=True
+   KEY 'PIL NPU' 0x9a880000+0x80000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 off=0xc730 pad0=True
+   KEY 'PIL IPA FW' 0x9a900000+0x10000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 off=0xc778 pad0=True
+   KEY 'PIL IPA GSI' 0x9a910000+0x5000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 off=0xc7c0 pad0=True
+   KEY 'PIL GPU' 0x9a915000+0x2000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 off=0xc808 pad0=True
+   KEY 'DXE Heap' 0x9a917000+0x12e9000 hob=1 res=0 attr=0x703c07 mem=7 arm=1 off=0xc850 pad0=True
+   overlaps=[('GPU_CC', 'GPU_CPR', 24576), ('MDSS', 'DISP_CC', 212992), ('IMEM Base', 'IMEM Cookie Base', 4096), ('QTIMER', 'APSS_WDT_TMR1', 1048576)] count_pairs=4 pads_all0=True
+== r08rev img_sha=7518706f2aa0f37b9c621c200c73b690012f67a622a68dd500bfb5793f1868bb size=1564672 ks=1559085 plain=3146192 fd_len=3145728 fd_sha=676167cc503ae2de423cfbf50302fa9979af5c93dbee4821c0c2d0b3e680a1a3 gzip_eof=True unused=388050 arr=0xc070 count=88 tbl_sha=e8f64df9ff0c284a45a21db46cad601f71d2c5fdc09b45d3d1ec7bdd581796cf
+   tokens DXEHeap=3 Heap0=2 Upper=0 DXE_Heap=1
+   KEY 'PIL CDSP Heap Tail' 0x97700000+0x800000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 off=0xc658 pad0=True
+   KEY 'PIL ADSP' 0x97f00000+0x2980000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 off=0xc6a0 pad0=True
+   KEY 'PIL NPU' 0x9a880000+0x80000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 off=0xc6e8 pad0=True
+   KEY 'PIL IPA FW' 0x9a900000+0x10000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 off=0xc730 pad0=True
+   KEY 'PIL IPA GSI' 0x9a910000+0x5000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 off=0xc778 pad0=True
+   KEY 'PIL GPU' 0x9a915000+0x2000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 off=0xc7c0 pad0=True
+   KEY 'DXE Heap' 0x9a917000+0x12e9000 hob=1 res=0 attr=0x703c07 mem=7 arm=1 off=0xc808 pad0=True
+   overlaps=[('GPU_CC', 'GPU_CPR', 24576), ('MDSS', 'DISP_CC', 212992), ('IMEM Base', 'IMEM Cookie Base', 4096), ('QTIMER', 'APSS_WDT_TMR1', 1048576)] count_pairs=4 pads_all0=True
+== r11rev img_sha=cacbb7ada8c5fc520590552e9ce1ca9a6bf5fc97223b200af189038e110aab4b size=1564672 ks=1559099 plain=3146192 fd_len=3145728 fd_sha=001cf95bd2ed1cbc4c4d69ad8ae94a3b0e1aa736720daad37a90a4346d25753e gzip_eof=True unused=388050 arr=0xc070 count=86 tbl_sha=958ccc58f5f1e3deed4adb161071b244e76e799652f5d4cd3bbd8072f1b35636
+   tokens DXEHeap=3 Heap0=2 Upper=0 DXE_Heap=1
+   KEY 'PIL CDSP Heap Tail' 0x97700000+0x800000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 off=0xc658 pad0=True
+   KEY 'PIL ADSP' 0x97f00000+0x2800000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 off=0xc6a0 pad0=True
+   KEY 'WLAN MSA' 0x9a700000+0x180000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 off=0xc6e8 pad0=True
+   KEY 'PIL NPU' 0x9a880000+0x80000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 off=0xc730 pad0=True
+   KEY 'DXE Heap' 0x9a900000+0x1300000 hob=1 res=0 attr=0x703c07 mem=7 arm=1 off=0xc778 pad0=True
+   overlaps=[('GPU_CC', 'GPU_CPR', 24576), ('MDSS', 'DISP_CC', 212992), ('IMEM Base', 'IMEM Cookie Base', 4096), ('QTIMER', 'APSS_WDT_TMR1', 1048576)] count_pairs=4 pads_all0=True
+== r09rev img_sha=10cd638f06e752286a80b03b6876df42b1b00ee26a00d0da84fec43b7699dd0d size=1564672 ks=1559206 plain=3146192 fd_len=3145728 fd_sha=36a8fc07720956b809b2832f6426d87af631755b707ea7a6ce421eef04f333fa gzip_eof=True unused=388050 arr=0xc070 count=87 tbl_sha=4d29ea46bf0941b4782baa29e1ff29429316b6d974b02735cf726d791d22497a
+   tokens DXEHeap=4 Heap0=2 Upper=1 DXE_Heap=1
+   KEY 'DXE Heap' 0x97700000+0x3000000 hob=1 res=0 attr=0x703c07 mem=7 arm=1 off=0xc658 pad0=True
+   KEY 'WLAN MSA' 0x9a700000+0x180000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 off=0xc6a0 pad0=True
+   KEY 'PIL IPA FW' 0x9a880000+0x10000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 off=0xc6e8 pad0=True
+   KEY 'PIL IPA GSI' 0x9a890000+0x5000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 off=0xc730 pad0=True
+   KEY 'PIL GPU' 0x9a895000+0x2000 hob=1 res=5 attr=0x703c07 mem=0 arm=1 off=0xc778 pad0=True
+   KEY 'DXE Heap Upper' 0x9a897000+0x12f9000 hob=1 res=0 attr=0x703c07 mem=7 arm=1 off=0xc7c0 pad0=True
+   overlaps=[('GPU_CC', 'GPU_CPR', 24576), ('MDSS', 'DISP_CC', 212992), ('IMEM Base', 'IMEM Cookie Base', 4096), ('QTIMER', 'APSS_WDT_TMR1', 1048576)] count_pairs=4 pads_all0=True
+
+-- DIFF r08rev vs FD16 --
+ common=87 only_split=1 only_fd16(removed_by_revert)=2
+ only in split (added/changed-in-split):
+   x1 'PIL ADSP' 0x97f00000+0x2980000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only in FD16 (removed by revert):
+   x1 'PIL ADSP' 0x97f00000+0x2800000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+   x1 'WLAN MSA' 0x9a700000+0x180000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ order same prefix? False
+
+-- DIFF r11rev vs FD16 --
+ common=85 only_split=1 only_fd16(removed_by_revert)=4
+ only in split (added/changed-in-split):
+   x1 'DXE Heap' 0x9a900000+0x1300000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+ only in FD16 (removed by revert):
+   x1 'DXE Heap' 0x9a917000+0x12e9000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+   x1 'PIL GPU' 0x9a915000+0x2000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+   x1 'PIL IPA FW' 0x9a900000+0x10000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+   x1 'PIL IPA GSI' 0x9a910000+0x5000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ order same prefix? False
+
+-- DIFF r09rev vs FD16 --
+ common=82 only_split=5 only_fd16(removed_by_revert)=7
+ only in split (added/changed-in-split):
+   x1 'DXE Heap' 0x97700000+0x3000000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+   x1 'DXE Heap Upper' 0x9a897000+0x12f9000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+   x1 'PIL GPU' 0x9a895000+0x2000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+   x1 'PIL IPA FW' 0x9a880000+0x10000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+   x1 'PIL IPA GSI' 0x9a890000+0x5000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ only in FD16 (removed by revert):
+   x1 'DXE Heap' 0x9a917000+0x12e9000 hob=1 res=0 attr=0x703c07 mem=7 arm=1
+   x1 'PIL ADSP' 0x97f00000+0x2800000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+   x1 'PIL CDSP Heap Tail' 0x97700000+0x800000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+   x1 'PIL GPU' 0x9a915000+0x2000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+   x1 'PIL IPA FW' 0x9a900000+0x10000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+   x1 'PIL IPA GSI' 0x9a910000+0x5000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+   x1 'PIL NPU' 0x9a880000+0x80000 hob=1 res=5 attr=0x703c07 mem=0 arm=1
+ order same prefix? False

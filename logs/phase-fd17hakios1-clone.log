@@ -1,0 +1,37 @@
+85f10e23b8185adf854df78f63a721a0012b6240	HEAD
+85f10e23b8185adf854df78f63a721a0012b6240	refs/heads/devices
+Cloning into 'tmp/phase-fd17hakios1/hakios-devices'...
+done.
+clone_rc=0
+checkout_rc=0
+85f10e23b8185adf854df78f63a721a0012b6240
+0
+173M	tmp/phase-fd17hakios1/hakios-devices
+Cloning into 'tmp/phase-fd17hakios1/UniXNU'...
+unixnu_clone_rc=0
+46e733132a52b16fb92f12802cfbe244814e6f2b
+68M	tmp/phase-fd17hakios1/UniXNU
+Cloning into 'tmp/phase-fd17hakios1/uefi'...
+Updating files:  86% (2037/2362)Updating files:  87% (2055/2362)Updating files:  88% (2079/2362)Updating files:  89% (2103/2362)Updating files:  90% (2126/2362)Updating files:  91% (2150/2362)Updating files:  92% (2174/2362)Updating files:  93% (2197/2362)Updating files:  94% (2221/2362)Updating files:  95% (2244/2362)Updating files:  96% (2268/2362)Updating files:  97% (2292/2362)Updating files:  98% (2315/2362)Updating files:  99% (2339/2362)Updating files: 100% (2362/2362)Updating files: 100% (2362/2362), done.
+uefi_clone_rc=0
+uefi_checkout_rc=0
+0ae47b9ee63aacc8bca7122e3572eecc284e92d6
+Submodule 'Common/Mu' (https://github.com/microsoft/mu_plus.git) registered for path 'Common/Mu'
+Submodule 'Common/Mu_OEM_Sample' (https://github.com/microsoft/mu_oem_sample.git) registered for path 'Common/Mu_OEM_Sample'
+Cloning into '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Common/Mu'...
+Cloning into '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Common/Mu_OEM_Sample'...
+From https://github.com/microsoft/mu_plus
+ * branch            1dc35b3f9076e37e16a7838fc3da3daa3a7b9ad8 -> FETCH_HEAD
+Submodule path 'Common/Mu': checked out '1dc35b3f9076e37e16a7838fc3da3daa3a7b9ad8'
+From https://github.com/microsoft/mu_oem_sample
+ * branch            6d85c36cc7f45c69a2d8d9ff625d8062c1b124e0 -> FETCH_HEAD
+Submodule path 'Common/Mu_OEM_Sample': checked out '6d85c36cc7f45c69a2d8d9ff625d8062c1b124e0'
+sub_rc=0
+396M	tmp/phase-fd17hakios1/uefi
+Submodule 'Silicium-ACPI' (https://github.com/Project-Silicium/Silicium-ACPI.git) registered for path 'Silicium-ACPI'
+Cloning into '/home/signalss/galaxy-a71-win11arm/tmp/phase-fd17hakios1/uefi/Silicium-ACPI'...
+From https://github.com/Project-Silicium/Silicium-ACPI
+ * branch            84da366b2d797b4605c19d61ebd469309c0dec89 -> FETCH_HEAD
+Submodule path 'Silicium-ACPI': checked out '84da366b2d797b4605c19d61ebd469309c0dec89'
+silicium_acpi_rc=0
+ 84da366b2d797b4605c19d61ebd469309c0dec89 Silicium-ACPI (84da366)

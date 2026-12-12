@@ -1,0 +1,9 @@
+BEFORE (pre-parse)
+82aad9fb61a666f9bed2690724eaacd032bdd5ae4c9c18706e9c2db8dfb07188  out/Mu-hakios-orig.img
+c4ff708b7f6a5de6fd764cf42b9462c72225ae7c489f314770ea9dc5fbcd5c82  out/Mu-a71-boot-bisect.img
+daf48e92b02f971b05ef127f0d384d13c80e126b0bbb2a70f33b186bc7dc398a  out/Mu-a71-boot16-fd16.img
+
+AFTER (post harness/seed/cleanup)
+82aad9fb61a666f9bed2690724eaacd032bdd5ae4c9c18706e9c2db8dfb07188  out/Mu-hakios-orig.img  size=1488896
+c4ff708b7f6a5de6fd764cf42b9462c72225ae7c489f314770ea9dc5fbcd5c82  out/Mu-a71-boot-bisect.img  size=1517568
+daf48e92b02f971b05ef127f0d384d13c80e126b0bbb2a70f33b186bc7dc398a  out/Mu-a71-boot16-fd16.img  size=1564672

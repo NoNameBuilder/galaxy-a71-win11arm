@@ -1,0 +1,105 @@
+INF_COUNT 110
+QCOM143A ['Drivers/Graphics/DXKM/qcdx7150.inf']
+QCOM1409 []
+QCOM149B ['Drivers/SOC/IOMMU/qciommu7150.inf']
+SEC07150 ['Drivers/Bluetooth/BTFMUART/qcbtfmuart7150.inf', 'Drivers/Graphics/DXKM/qcdx7150.inf', 'Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.inf', 'Drivers/WLAN/qcwlan7150.inf', 'Extensions/Audio/ACDB/qcacsp7150.inf', 'Extensions/Audio/AudMiniport/qcaudminiport_Extension7150.inf', 'Extensions/Bluetooth/qcbtfmuart_ext7150.inf', 'Extensions/HexagonLoader/qcpilEXT7150.inf', 'Extensions/Subsystems/Audio/qcsubsys_ext_adsp7150.inf', 'Extensions/Subsystems/Compute/qcsubsys_ext_cdsp7150.inf', 'Extensions/Subsystems/Modem/qcsubsys_ext_mpss7150.inf', 'Extensions/Subsystems/ModemConfig/mcfg_subsys_ext7150.inf']
+DISPLAYCLASS Drivers/Graphics/DXKM/qcdx7150.inf Class       = Display
+=== Drivers/Graphics/DXKM/qcdx7150.inf
+16 Class       = Display
+17 ClassGUID   = {4d36e968-e325-11ce-bfc1-08002be10318}
+102 %QC_Device%     = QCDX_Inst,          ACPI\QCOM143A
+107 %QC_Device%     = QCDX_Inst_IDP_7150, ACPI\VEN_QCOM&DEV_143A&SUBSYS_SEC07150
+143 HKLM, SOFTWARE\Classes\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1},,,                                                                                                   %QC_ENCODE_H264%
+144 HKLM, SOFTWARE\Classes\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,,                                                                    %REG_EXPAND_SZ%, "%13%\qcvidencarm64xmfth2647150.dll"
+145 HKLM, SOFTWARE\Classes\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     ThreadingModel,,                 "Both"
+146 HKLM, SOFTWARE\Classes\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     Error,,                          "1"
+147 HKLM, SOFTWARE\Classes\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     HIGH,,                           "0"
+148 HKLM, SOFTWARE\Classes\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     MED,,                            "0"
+149 HKLM, SOFTWARE\Classes\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     LOW,,                            "0"
+150 HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,,,                                                                                %QC_ENCODE_H264%
+151 HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 InputTypes,     %REG_BINARY%,    76,                                   69,
+152 HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 OutputTypes,    %REG_BINARY%,    76,                                   69,
+153 HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 Attributes,     %REG_BINARY%,    41,                                   46,
+154 HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 MFTFlags,       %REG_DWORD%,     00000004
+155 HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\Categories\f79eac7d-e545-4387-bdee-d647d7bde42a\7790ee16-08e3-426d-aada-f96774308ea1,,,
+158 HKLM, SOFTWARE\Classes\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D},,,                                                                                                   %QC_ENCODE_HEVC%
+159 HKLM, SOFTWARE\Classes\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,,                                                                    %REG_EXPAND_SZ%, "%13%\qcvidencarm64xmfthevc7150.dll"
+160 HKLM, SOFTWARE\Classes\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     ThreadingModel,,                 "Both"
+161 HKLM, SOFTWARE\Classes\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     Error,,                          "1"
+162 HKLM, SOFTWARE\Classes\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     HIGH,,                           "0"
+163 HKLM, SOFTWARE\Classes\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     MED,,                            "0"
+164 HKLM, SOFTWARE\Classes\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     LOW,,                            "0"
+165 HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,,,                                                                                %QC_ENCODE_HEVC%
+166 HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 InputTypes,     %REG_BINARY%,    76,                                   69,
+167 HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 OutputTypes,    %REG_BINARY%,    76,                                   69,
+168 HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 Attributes,     %REG_BINARY%,    41,                                   46,
+169 HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 MFTFlags,       %REG_DWORD%,     00000004
+170 HKLM, SOFTWARE\Classes\MediaFoundation\Transforms\Categories\f79eac7d-e545-4387-bdee-d647d7bde42a\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,,,
+174 HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1},,,                                                                                                   %QC_ENCODE_H264%
+175 HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,,                                                                    %REG_EXPAND_SZ%, "%13%\qcvidencmfth2647150.dll
+176 HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     ThreadingModel,,                 "Both"
+177 HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     Error,,                          "1"
+178 HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     HIGH,,                           "0"
+179 HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     MED,,                            "0"
+180 HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     LOW,,                            "0"
+181 HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,,,                                                                                %QC_ENCODE_H264%
+182 HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 InputTypes,     %REG_BINARY%,    76,                          
+183 HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 OutputTypes,    %REG_BINARY%,    76,                          
+184 HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 Attributes,     %REG_BINARY%,    41,                          
+185 HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 MFTFlags,       %REG_DWORD%,     00000004
+186 HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\Categories\f79eac7d-e545-4387-bdee-d647d7bde42a\7790ee16-08e3-426d-aada-f96774308ea1,,,
+189 HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D},,,                                                                                                   %QC_ENCODE_HEVC%
+190 HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,,                                                                    %REG_EXPAND_SZ%, "%13%\qcvidencmfthevc7150.dll
+191 HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     ThreadingModel,,                 "Both"
+192 HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     Error,,                          "1"
+193 HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     HIGH,,                           "0"
+194 HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     MED,,                            "0"
+195 HKLM, SOFTWARE\Classes\WowAA32Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     LOW,,                            "0"
+196 HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,,,                                                                                %QC_ENCODE_HEVC%
+197 HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 InputTypes,     %REG_BINARY%,    76,                          
+198 HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 OutputTypes,    %REG_BINARY%,    76,                          
+199 HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 Attributes,     %REG_BINARY%,    41,                          
+200 HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 MFTFlags,       %REG_DWORD%,     00000004
+201 HKLM, SOFTWARE\Classes\WowAA32Node\MediaFoundation\Transforms\Categories\f79eac7d-e545-4387-bdee-d647d7bde42a\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,,,
+205 HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1},,,                                                                                                   %QC_ENCODE_H264%
+206 HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,,                                                                    %REG_EXPAND_SZ%, "%%SystemRoot%%\Syswow64\qcvi
+207 HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     ThreadingModel,,                 "Both"
+208 HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     Error,,                          "1"
+209 HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     HIGH,,                           "0"
+210 HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     MED,,                            "0"
+211 HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{7790EE16-08E3-426d-AADA-F96774308EA1}\InprocServer32,                                                     LOW,,                            "0"
+212 HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,,,                                                                                %QC_ENCODE_H264%
+213 HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 InputTypes,     %REG_BINARY%,    76,                          
+214 HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 OutputTypes,    %REG_BINARY%,    76,                          
+215 HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 Attributes,     %REG_BINARY%,    41,                          
+216 HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\7790ee16-08e3-426d-aada-f96774308ea1,                                                 MFTFlags,       %REG_DWORD%,     00000004
+217 HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\Categories\f79eac7d-e545-4387-bdee-d647d7bde42a\7790ee16-08e3-426d-aada-f96774308ea1,,,
+220 HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D},,,                                                                                                   %QC_ENCODE_HEVC%
+221 HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,,                                                                    %REG_EXPAND_SZ%, "%%SystemRoot%%\Syswow64\qcvi
+222 HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     ThreadingModel,,                 "Both"
+223 HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     Error,,                          "1"
+224 HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     HIGH,,                           "0"
+225 HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     MED,,                            "0"
+226 HKLM, SOFTWARE\Classes\Wow6432Node\CLSID\{5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D}\InprocServer32,                                                     LOW,,                            "0"
+227 HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,,,                                                                                %QC_ENCODE_HEVC%
+228 HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 InputTypes,     %REG_BINARY%,    76,                          
+229 HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 OutputTypes,    %REG_BINARY%,    76,                          
+230 HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 Attributes,     %REG_BINARY%,    41,                          
+231 HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,                                                 MFTFlags,       %REG_DWORD%,     00000004
+232 HKLM, SOFTWARE\Classes\Wow6432Node\MediaFoundation\Transforms\Categories\f79eac7d-e545-4387-bdee-d647d7bde42a\5AAFFE75-4EA4-424C-89E3-4A1E3F9A570D,,,
+336 DiskDesc      = "Qualcomm Adreno Graphics"
+337 QC_Device     = "Qualcomm(R) Adreno(TM) 618 GPU"
+338 QC_Device_PAD = "Qualcomm(R) Adreno(TM) 675 GPU"
+339 ServiceName   = "Qualcomm(R) Adreno(TM) 618 GPU"
+=== Drivers/SOC/IOMMU/qciommu7150.inf
+18 Class       = System
+19 ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+40 %IOMMU.DeviceDesc% = IOMMU_Device, ACPI\QCOM149B
+=== Drivers/SOC/SMMU/qcsmmu7150.inf
+18 Class       = System
+19 ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+TOKEN kgsl 0 []
+TOKEN dsi 0 []
+TOKEN mdp 2 ['Drivers/SOC/IOMMU/qciommu7150.inf', 'Drivers/SOC/SMMU/qcsmmu7150.inf']
+TOKEN panel 2 ['Drivers/Audio/AudMiniport/qcaudminiport_Base7150.inf', 'Drivers/Graphics/DXKM/qcdx7150.inf']
+TOKEN adreno 1 ['Drivers/Graphics/DXKM/qcdx7150.inf']

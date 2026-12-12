@@ -1,0 +1,21 @@
+# MERGED10GPU1: GPU0 _CRS additions per GPU1-AUDIT.md section 5 Patch SPEC (lines 187-194)
+# Source: GPU1-AUDIT.md section 5; sister surya SM7150-AC GPU0 _CRS (surya:30050-30094),
+# DT-traced subsets only (KGSL/GMU/GPUCC/RSCC/PDC + IRQ 0x14C); omitted per SPEC: 0x088E0000/0x0B490000/0x0C200000/0x0AA00000/IRQ 0xCE/GpioIo 0x21.
+# Baseline checker (scripts/check-acpi.py on acpi/merged9/a71-merged9.dsl): pass=74 fail=0 warn=38 RESULT PASS.
+# Scratch validation (MERGED10GPU1-AUDIT.md): pass=76 fail=2 warn=40 RESULT FAIL (GMU window overlaps GPUCC/RSCC) -> MERGED10GPU-REJECTED.
+# NOT-APPLIED: exportable patch only; repo ACPI DSL untouched. Do not apply without resolving checker overlap FAILs.
+--- a/acpi/merged9/a71-merged9.dsl
++++ b/acpi/merged9/a71-merged9.dsl
+@@ -1036,6 +1036,12 @@
+                 {
+                     Memory32Fixed (ReadWrite, 0x0AE00000, 0x00151000)
+                     Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, ) { 0x73 }
++                    Memory32Fixed (ReadWrite, 0x05000000, 0x0003F010)
++                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, ) { 0x0000014C }
++                    Memory32Fixed (ReadWrite, 0x05060000, 0x0003F000)
++                    Memory32Fixed (ReadWrite, 0x0B290000, 0x0000FFFF)
++                    Memory32Fixed (ReadWrite, 0x05090000, 0x00009000)
++                    Memory32Fixed (ReadWrite, 0x0508D000, 0x00001C00)
+                 })
+                 Return (ABUF)
+             }

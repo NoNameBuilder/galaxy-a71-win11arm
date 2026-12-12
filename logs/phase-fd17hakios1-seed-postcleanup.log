@@ -1,0 +1,3 @@
+PASS  seed flipped FD sha audit must FAIL  audit_ok=False expected
+seed scratch removed: True
+SEED_RESULT=FAIL_EXPECTED rc1

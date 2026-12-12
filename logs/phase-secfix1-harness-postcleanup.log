@@ -1,0 +1,6 @@
+SOURCE-SHA-BEFORE 9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+PATCH: patching file Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+SOURCE-SHA-AFTER 9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+checks: pin+before/after sha, 5 present, 4 absent, 1 hunk scope, 5 header, 10 audit tokens
+RESULT PASS
+rc=0

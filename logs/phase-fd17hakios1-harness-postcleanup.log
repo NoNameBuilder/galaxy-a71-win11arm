@@ -1,0 +1,47 @@
+PASS  img sha256 pinned  f155fde385ac
+PASS  img size pinned 1564672  1564672
+PASS  header magic/version
+PASS  kernel_size pinned 1559184  1559184
+PASS  gzip EOF + mtime 0 + DTB tail 388050
+PASS  BootShim sha pinned
+PASS  embedded FD byte-equal pinned sha
+PASS  raw Heap0=2 Upper=0 WLAN=1
+PASS  descriptor count 89  count=89 arr=0xc070
+PASS  parsed DXE Heap 0x9A917000+0x012E9000 x1  [('0x9a917000', '0x12e9000')]
+PASS  parsed Upper absent
+PASS  inner FVMAIN LZMA decompress  off=0x7a030
+PASS  merged9 DSDT in inner FV  byte proof in acpi log
+PASS  trace T01 SEC heap-found ABSENT raw=0 inner=0  raw=0 inner=0
+PASS  trace T02 SEC DxeCore-load start ABSENT raw=0 inner=0  raw=0 inner=0
+PASS  trace T03 SEC DxeCore-load end ABSENT raw=0 inner=0  raw=0 inner=0
+PASS  trace T04 DxeCore entry ABSENT raw=0 inner=0  raw=0 inner=0
+PASS  trace T05 GCD init start ABSENT raw=0 inner=0  raw=0 inner=0
+PASS  trace T06 GCD add-loop end ABSENT raw=0 inner=0  raw=0 inner=0
+PASS  trace T07 pre-MemoryBaseAddress ABSENT raw=0 inner=0  raw=0 inner=0
+PASS  gate disk
+PASS  clone proof commit+clean
+PASS  mapping 15 APPLIES + el3 git-check
+PASS  mapping windows-acpi APPLIES
+PASS  mapping mu-sister-sync APPLIES
+PASS  mapping fv-trim-fix APPLIES
+PASS  mapping moorea-fixed-acpi APPLIES
+PASS  mapping memmap-msa APPLIES
+PASS  mapping memmap-fwregions APPLIES
+PASS  mapping memmap-reserved APPLIES
+PASS  mapping memmap-reserved2 APPLIES
+PASS  mapping gic-timer-fix APPLIES
+PASS  mapping memmap-modem APPLIES
+PASS  mapping memmap-heap-fix APPLIES
+PASS  mapping memmap-heap2-fix APPLIES
+PASS  mapping el3-cnt-enable APPLIES
+PASS  mapping xhci-input APPLIES
+PASS  mapping dwc3-host APPLIES
+PASS  mapping2 moorea/merged9/dwc3/el3
+PASS  build rc0 wall FD sha
+PASS  pack rc0 shas
+PASS  verify log
+PASS  stopscan clean
+PASS  acpi in inner
+PASS  authored board patch exported
+PASS  audit tokens
+RESULT PASS

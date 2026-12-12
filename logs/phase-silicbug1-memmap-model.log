@@ -1,0 +1,30 @@
+== pristine71 count=71 sha256_check_names_maxlen=28
+ names_len>=30: []
+ longest3: [(28, 'Removed Region (QTEE/TZApps)'), (18, 'DRAM Above Payload'), (17, 'DRAM Above Kernel')]
+ sorted_adjacent_overlaps_all=4 [('GPU_CC', '0x5090000', 'GPU_CPR', '0x509a000', '0x6000'), ('MDSS', '0xae00000', 'DISP_CC', '0xaf00000', '0x34000'), ('IMEM Base', '0x14680000', 'IMEM Cookie Base', '0x146aa000', '0x1000'), ('QTIMER', '0x17c00000', 'APSS_WDT_TMR1', '0x17c10000', '0x100000')]
+ overlaps_current>=0x80000000(ValidateMemoryMap-checked)=0 []
+ zero_len: []
+ unaligned_addr_or_len(0x1000): [] count= 0
+ addr+len_overflow64: []
+ heap_like: [('DXE Heap', '0x97700000', '0x4500000', 'AddMem', 'SYS_MEM', 'Conv'), ('Sched Heap', '0x9bc00000', '0x400000', 'AddMem', 'SYS_MEM', 'BsData'), ('SEC Heap', '0x9ff00000', '0x8c000', 'AddMem', 'SYS_MEM', 'BsData')]
+ exact DXE Heap count: 1  DXE_Heap: 0  DXE Heap Upper: 0
+ HobOnlyNoCacheSetting count: 0  MMU_Index(non-HobOnly)= 71
+ NoHob+SYS_MEM or RtData: []
+ duplicate_names: []
+ count_minus1_lt128: True  count_uint8_ok: True
+ heap_conv_region base=0x97700000 len=0x4500000 end=0x9bc00000 dec_len=72351744
+== built89 count=89 sha256_check_names_maxlen=28
+ names_len>=30: []
+ longest3: [(28, 'Removed Region (QTEE/TZApps)'), (18, 'PIL CDSP Heap Tail'), (18, 'DRAM Above Payload')]
+ sorted_adjacent_overlaps_all=4 [('GPU_CC', '0x5090000', 'GPU_CPR', '0x509a000', '0x6000'), ('MDSS', '0xae00000', 'DISP_CC', '0xaf00000', '0x34000'), ('IMEM Base', '0x14680000', 'IMEM Cookie Base', '0x146aa000', '0x1000'), ('QTIMER', '0x17c00000', 'APSS_WDT_TMR1', '0x17c10000', '0x100000')]
+ overlaps_current>=0x80000000(ValidateMemoryMap-checked)=0 []
+ zero_len: []
+ unaligned_addr_or_len(0x1000): [] count= 0
+ addr+len_overflow64: []
+ heap_like: [('PIL CDSP Heap Tail', '0x97700000', '0x800000', 'AddMem', 'MEM_RES', 'Reserv'), ('DXE Heap', '0x9a917000', '0x12e9000', 'AddMem', 'SYS_MEM', 'Conv'), ('Sched Heap', '0x9bc00000', '0x400000', 'AddMem', 'SYS_MEM', 'BsData'), ('SEC Heap', '0x9ff00000', '0x8c000', 'AddMem', 'SYS_MEM', 'BsData')]
+ exact DXE Heap count: 1  DXE_Heap: 0  DXE Heap Upper: 0
+ HobOnlyNoCacheSetting count: 0  MMU_Index(non-HobOnly)= 89
+ NoHob+SYS_MEM or RtData: []
+ duplicate_names: ['DRAM Above Kernel', 'DRAM Above Payload']
+ count_minus1_lt128: True  count_uint8_ok: True
+ heap_conv_region base=0x9a917000 len=0x12e9000 end=0x9bc00000 dec_len=19828736

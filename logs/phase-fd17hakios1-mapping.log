@@ -1,0 +1,136 @@
+== pristine quotes (pre-patch, uefi installed tree) ==
+desc_count_pristine= 71
+MemoryMapLib.c: {"DXE Heap", 0x97700000, 0x04500000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+a71.dsc:52: gEfiMdePkgTokenSpaceGuid.PcdPlatformBootTimeOut|0
+a71.dsc:63: gEfiMdeModulePkgTokenSpaceGuid.PcdImageLargeAddressLoad|FALSE
+a71.dsc:133: SerialPortLib|a71Pkg/Library/SecLogSerialPortLib/SecLogSerialPortLib.inf
+a71.dsc:143: DeviceBootManagerLib|a71Pkg/Library/DeviceBootManagerLib/DeviceBootManagerLib.inf
+a71.dsc:150: #a71/AcpiTables.inf
+a71.dsc:153: a71Pkg/Application/HakiShim/HakiShim.inf
+PlatformHelper.S content: '//\n// Copyright (c) 2012-2013, ARM Limited. All rights reserved.\n// SPDX-License-Identifier: BSD-2-Clause-Patent\n//\n\n#include <AsmMacroLib.h>\n\nASM_FUNC (PlatformAssemblyInitialize)\n  // Nothing to do Here.\n  ret\n'
+Silicium-ACPI a71 dir exists pre-windows-patch: False
+fd11-defaults/fd14-stack targets in hakios tree:
+  fd-build-windows11.sh hits=[]
+  fd-build-windows10.sh hits=[]
+  patches/fd11-defaults.patch targets scripts/fd-build-windows11.sh (repo script, not hakios tree) -> NOT-APPLICABLE as file patch
+  patches/fd14-stack.patch targets scripts/fd-build-windows11.sh -> NOT-APPLICABLE as file patch; uefi deltas itemized separately (el3 maps, sec-dxe-trace EXCLUDED, merged9 step below)
+
+== git apply --check el3 (prompt) ==
+el3 git_apply_check_rc=0 stdout='' stderr=''
+
+== sequential canonical-order patch dry-run+apply in uefi tmp copy ==
+
+-- windows-acpi patch=patches/a71pkg-windows-acpi.patch size=3205 sha=ce60346abdc8709cf97e85901acb4e33d088b0cea3d5a58f5da63100e79949e2 target_exists=True
+   dry_rc=0
+   dry_stdout: checking file Platforms/Samsung/a71Pkg/a71.dsc | checking file Platforms/Samsung/a71Pkg/a71.fdf | checking file Silicium-ACPI/Platforms/Samsung/a71/AcpiTables.inf
+   apply_rc=0
+   apply_stdout: patching file Platforms/Samsung/a71Pkg/a71.dsc | patching file Platforms/Samsung/a71Pkg/a71.fdf | patching file Silicium-ACPI/Platforms/Samsung/a71/AcpiTables.inf
+
+-- mu-sister-sync patch=patches/a71pkg-mu-sister-sync.patch size=2070 sha=c128c0c7cbf8b3bc166d27769d16072257f52c65d46c95a944e718b1e4719088 target_exists=True
+   dry_rc=0
+   dry_stdout: checking file Platforms/Samsung/a71Pkg/a71.dsc
+   apply_rc=0
+   apply_stdout: patching file Platforms/Samsung/a71Pkg/a71.dsc
+
+-- fv-trim-fix patch=patches/a71pkg-fv-trim-fix.patch size=1879 sha=700a42e7a4687d3f9927d5ab56055f4055562c46ea5a437799514a67e2466655 target_exists=True
+   dry_rc=0
+   dry_stdout: checking file Platforms/Samsung/a71Pkg/Include/DXE.inc | checking file Platforms/Samsung/a71Pkg/Include/APRIORI.inc
+   apply_rc=0
+   apply_stdout: patching file Platforms/Samsung/a71Pkg/Include/DXE.inc | patching file Platforms/Samsung/a71Pkg/Include/APRIORI.inc
+
+-- moorea-fixed-acpi patch=patches/a71pkg-moorea-fixed-acpi.patch size=377 sha=25ba56211301223f7bff7a4057539c6db62152d6660b9925c2ca9505678432b9 target_exists=True
+   dry_rc=0
+   dry_stdout: checking file Silicium-ACPI/Platforms/Samsung/a71/AcpiTables.inf
+   apply_rc=0
+   apply_stdout: patching file Silicium-ACPI/Platforms/Samsung/a71/AcpiTables.inf
+
+-- memmap-msa patch=patches/a71pkg-memmap-msa.patch size=1523 sha=2e08f24a0113d4b3f183e98ace2e413960dcd1137bde4e82b3f0432e1e9016ef target_exists=True
+   dry_rc=0
+   dry_stdout: checking file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+   apply_rc=0
+   apply_stdout: patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+
+-- memmap-fwregions patch=patches/a71pkg-memmap-fwregions.patch size=2363 sha=f288505573cb79b05a948d78c46617f43ca21d975e408e97eff9a006e35bb16a target_exists=True
+   dry_rc=0
+   dry_stdout: checking file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+   apply_rc=0
+   apply_stdout: patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+
+-- memmap-reserved patch=patches/a71pkg-memmap-reserved.patch size=1715 sha=8c76122e3894f82930642e41c1e4389038ede05fef61deac47ef8c1381308dfd target_exists=True
+   dry_rc=0
+   dry_stdout: checking file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c | Hunk #1 succeeded at 57 (offset -6 lines).
+   apply_rc=0
+   apply_stdout: patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c | Hunk #1 succeeded at 57 (offset -6 lines).
+
+-- memmap-reserved2 patch=patches/a71pkg-memmap-reserved2.patch size=3579 sha=9a560660440c4405f981ab30332422380862f248073d2899990722028f380b67 target_exists=True
+   dry_rc=0
+   dry_stdout: checking file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+   apply_rc=0
+   apply_stdout: patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+
+-- gic-timer-fix patch=patches/a71pkg-gic-timer-fix.patch size=846 sha=e5638f51de18beb7ea3bb36db429c92a1910018b75d7126ef3013b710ffbcf63 target_exists=True
+   dry_rc=0
+   dry_stdout: checking file Platforms/Samsung/a71Pkg/a71.dsc | Hunk #1 succeeded at 62 with fuzz 1 (offset -1 lines).
+   apply_rc=0
+   apply_stdout: patching file Platforms/Samsung/a71Pkg/a71.dsc | Hunk #1 succeeded at 62 with fuzz 1 (offset -1 lines).
+
+-- memmap-modem patch=patches/a71pkg-memmap-modem.patch size=1108 sha=b4226ed27318134ddcd1d597660526bcf5c6d68efb505b1baa902c1b44f34fcd target_exists=True
+   dry_rc=0
+   dry_stdout: checking file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c | Hunk #1 succeeded at 70 (offset 26 lines).
+   apply_rc=0
+   apply_stdout: patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c | Hunk #1 succeeded at 70 (offset 26 lines).
+
+-- memmap-heap-fix patch=patches/memmap-heap-fix.patch size=1282 sha=aefa63a1627be680f698fa01b7ec878b886b55d5fa3b4535e153b56a7d187975 target_exists=True
+   dry_rc=0
+   dry_stdout: checking file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c | Hunk #1 succeeded at 100 (offset 6 lines).
+   apply_rc=0
+   apply_stdout: patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c | Hunk #1 succeeded at 100 (offset 6 lines).
+
+-- memmap-heap2-fix patch=patches/memmap-heap2-fix.patch size=1445 sha=490c5228162deac24f9289ba11ea617d21ef2dba57f5c84418aa42480510777f target_exists=True
+   dry_rc=0
+   dry_stdout: checking file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c | Hunk #1 succeeded at 107 with fuzz 1 (offset 1 line).
+   apply_rc=0
+   apply_stdout: patching file Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c | Hunk #1 succeeded at 107 with fuzz 1 (offset 1 line).
+
+-- el3-cnt-enable patch=patches/el3-cnt-enable.patch size=809 sha=408a7a2bb00c932bbe7d78d9b2b6eb863d6317cd1fe1836122dea804e07200a2 target_exists=True
+   dry_rc=0
+   dry_stdout: checking file Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S
+   apply_rc=0
+   apply_stdout: patching file Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S
+
+-- xhci-input patch=patches/a71pkg-xhci-input.patch size=5581 sha=4e8377851fad15b5beb689997bf2507141dfff8de13bbcf2a4513b91bb1acbdb target_exists=True
+   dry_rc=0
+   dry_stdout: checking file Platforms/Samsung/a71Pkg/Include/DXE.inc | Hunk #1 succeeded at 98 (offset 2 lines). | checking file Silicon/Silicium/SiliciumPkg/SiliciumPkg.dsc.inc
+   apply_rc=0
+   apply_stdout: patching file Platforms/Samsung/a71Pkg/Include/DXE.inc | Hunk #1 succeeded at 98 (offset 2 lines). | patching file Silicon/Silicium/SiliciumPkg/SiliciumPkg.dsc.inc
+
+-- dwc3-host patch=patches/a71pkg-dwc3-host.patch size=4448 sha=aeda9ee006456ee875fbc4f9579525a5384d14af2b78c119def3bb8514dfb6fb target_exists=True
+   dry_rc=0
+   dry_stdout: checking file Platforms/Samsung/a71Pkg/Include/DXE.inc | Hunk #1 succeeded at 84 (offset 2 lines). | checking file Platforms/Samsung/a71Pkg/Include/APRIORI.inc
+   apply_rc=0
+   apply_stdout: patching file Platforms/Samsung/a71Pkg/Include/DXE.inc | Hunk #1 succeeded at 84 (offset 2 lines). | patching file Platforms/Samsung/a71Pkg/Include/APRIORI.inc
+
+== results ==
+windows-acpi APPLIES
+mu-sister-sync APPLIES
+fv-trim-fix APPLIES
+moorea-fixed-acpi APPLIES
+memmap-msa APPLIES
+memmap-fwregions APPLIES
+memmap-reserved APPLIES
+memmap-reserved2 APPLIES
+gic-timer-fix APPLIES
+memmap-modem APPLIES
+memmap-heap-fix APPLIES
+memmap-heap2-fix APPLIES
+el3-cnt-enable APPLIES
+xhci-input APPLIES
+dwc3-host APPLIES
+desc_count_after= 89
+after MemoryMapLib.c: // Firmware regions inside the stock DXE Heap range (runtime DT:
+after MemoryMapLib.c: // IPA/GPU firmware regions inside the DXE Heap Upper Conv tail
+after MemoryMapLib.c: // name ("DXE Heap"/"DXE_Heap"); the fwregions split renamed
+after MemoryMapLib.c: // the only remaining Conv heap segment "DXE Heap Upper",
+after MemoryMapLib.c: // Name this Conv segment "DXE Heap" (no code looks up
+after MemoryMapLib.c: // "DXE Heap Upper"). Reserv carves above unchanged.
+after MemoryMapLib.c: {"DXE Heap", 0x9A917000, 0x012E9000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},

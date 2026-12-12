@@ -1,0 +1,16 @@
+repo-dsl-sha256-before=c7941fae9d382711816e70bd0b2888daca10750466f052c438eee56c7bfe435b
+checker-sha256=0212bd017288f29bfb947fe08f47247b1e9f41cb57bbf655d0668dbc05060000
+patch-bin=/usr/bin/patch
+SEED tampered patch copy: 0x05000000 -> 0x05000001 (one hex digit)
+patch rc=0 out=patching file acpi/merged9/a71-merged9.dsl err=
+gpu0-tokens missing=['0x05000000, 0x0003F010']
+diff hunks=1 header=@@ -1036,6 +1036,14 @@ added=8 removed=0 gpu0-only=False
+checker rc=1 summary=SUMMARY pass=74 fail=1 warn=44
+WARN irq-trigger SKIP _SB.GPU0 matched=1/2 ok; unverified=1 ACPI=[332] not comparable in DT node(s) [mdss_mdp: display-subsystem@ae00000 (sm7150.dtsi:1992); gmu: gmu@506a000 (sm7150.dtsi:1916); gpucc: clock-controller@5090000 (sm7150.dtsi:1954)] dt-not-in-dsl=2 first=[304, 305]
+PASS cls-format _SB.GPU0 line999 _CLS Package declared=0x03 elements=3 ints=True {0x01, 0x03, 0x00}
+FAIL irq-complete extra-_SB.GPU0 ACPI=[332] SPI=[300] expected-n=1 actual-gic-n=2 source-set=mainline:sm7150.dtsi nodes=[mdss_mdp: display-subsystem@ae00000 (sm7150.dtsi:1992)]
+checker-tokens missing=['0x05000000 in DTS reg (exact base)', 'irq-trigger _SB.GPU0 matched=2/2', 'irq-complete _SB.GPU0 exact gic-n=2']
+checker-fail=1 fail0=False
+FAIL
+repo-dsl-sha256-after=c7941fae9d382711816e70bd0b2888daca10750466f052c438eee56c7bfe435b unchanged=True
+harness-scratch-absent=True

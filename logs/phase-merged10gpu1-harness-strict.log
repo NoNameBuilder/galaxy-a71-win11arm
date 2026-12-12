@@ -1,0 +1,15 @@
+repo-dsl-sha256-before=c7941fae9d382711816e70bd0b2888daca10750466f052c438eee56c7bfe435b
+patch-bin=/usr/bin/patch
+patch rc=0 out=patching file acpi/merged9/a71-merged9.dsl err=
+gpu0-tokens missing=[]
+diff hunks=1 header=@@ -1036,6 +1036,12 @@ added=6 removed=0 gpu0-only=True
+checker rc=1 summary=SUMMARY pass=76 fail=2 warn=40
+FAIL overlap MON0 line1041 [0x5060000+0x3f000) overlaps MON0 line1043 [0x5090000+0x9000)
+FAIL overlap MON0 line1041 [0x5060000+0x3f000) overlaps MON0 line1044 [0x508d000+0x1c00)
+PASS irq-trigger _SB.GPU0 matched=2/2 trigger+polarity ok nodes=[mdss_mdp: display-subsystem@ae00000 (sm7150.dtsi:1992); gpu: gpu@5000000 (sm7150.dtsi:1803); gmu: gmu@506a000 (sm7150.dtsi:1916); gpucc: clock-controller@5090000 (sm7150.dtsi:1954)] dt-not-in-dsl=2 first=[304, 305]
+PASS cls-format _SB.GPU0 line999 _CLS Package declared=0x03 elements=3 ints=True {0x01, 0x03, 0x00}
+PASS irq-complete _SB.GPU0 exact gic-n=2 expected=actual source-set=mainline:sm7150.dtsi nodes=[gpu: gpu@5000000 (sm7150.dtsi:1803); mdss_mdp: display-subsystem@ae00000 (sm7150.dtsi:1992)]
+checker-fail=2 fail0=False rejected-reproduced=True
+FAIL
+repo-dsl-sha256-after=c7941fae9d382711816e70bd0b2888daca10750466f052c438eee56c7bfe435b unchanged=True
+harness-scratch-absent=True

@@ -1,0 +1,10 @@
+scratch_exists_after=False scratch_absent=True
+logs/phase-fd17prep1-dryrun.log filtered_bad_lines=0 bytes=1737
+logs/phase-fd17prep1-harness-postcleanup.log filtered_bad_lines=0 bytes=1544
+logs/phase-fd17prep1-harness.log filtered_bad_lines=0 bytes=1544
+logs/phase-fd17prep1-seed.log filtered_bad_lines=0 bytes=328
+logs/phase-fd17prep1-verify.log filtered_bad_lines=0 bytes=1053
+script_sha256=f94d20ee2c32472d3728c81a8bff916562c42c96bf29914bf8eecb3166ef4b3d
+entries=17
+pit_file_preserved=True
+logs/phase-fd17prep1-cleanup.log filtered_bad_lines=0

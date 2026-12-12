@@ -1,0 +1,33 @@
+PASS checker rc0
+PASS checker summary 74/0/38
+PASS checker RESULT PASS
+PASS GPU0 QCOM143A
+PASS GPU0 _DOD stub Zero
+PASS MON0 _ADR only
+PASS IMM0/IMM1 QCOM149B x2
+PASS MMU0/MMU1 QCOM1409 x2
+PASS merged9 negative Device (MDP
+PASS merged9 negative Device (DSI
+PASS merged9 negative Device (PANEL
+PASS merged9 negative Device (DISP
+PASS merged9 no _BCL
+PASS INF count 110
+PASS qcdx plain QCOM143A
+PASS qcdx SEC07150 line
+PASS qcdx Class Display
+PASS only Display-class INF is qcdx
+PASS qciommu plain QCOM149B
+PASS qcsmmu DEV_1409 REV_0001
+PASS no INF binds panel/S6E3FA9
+PASS qcdxkm.sys DSI strings
+PASS qcdxkm.sys no S6E3FA9
+PASS panel XML cmd 1080x2400
+PASS panel XML 4 lanes + init seq
+PASS DXE.inc packages DisplayDxe
+PASS DisplayDxe.efi present
+PASS audit token DISPLAY-GAP-NAMED
+PASS audit token QCOM143A
+PASS audit token BIND-YES
+PASS audit token S6E3FA9
+PASS audit token USER-HARDWARE-INFO-NEEDED
+RESULT PASS

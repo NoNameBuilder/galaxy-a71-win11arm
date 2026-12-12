@@ -1,0 +1,5 @@
+PASS  seeded copy: DXE Heap parsed absent + sha differs
+PASS  seed production img untouched
+PASS  seed tmp copy removed
+seeded verify FAILed as required (rc1 by design)
+RESULT FAIL (seeded copy, rc=1 as required)

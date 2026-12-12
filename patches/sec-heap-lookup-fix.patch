@@ -1,0 +1,33 @@
+# SECFIX1 / SILICIUMBUG1 D1 -- Sec.c heap-lookup fix (exportable patch, NOT-APPLIED)
+# Defect: UefiMemoryRegion uninitialised, lookup status unchecked, && guard lets garbage reach HobConstructor when both "DXE Heap"/"DXE_Heap" lookups fail.
+# Latent/unreachable with FD16 89-descriptor table: exact "DXE Heap" x1 (0x9A917000+0x012E9000), "DXE_Heap" x0.
+# Fix per SILICIUMBUG1-AUDIT.md D1 sketch: zero-init {0}, Status=first lookup, fallback only on EFI_ERROR, || guard.
+# NOT-APPLIED by SECFIX1 (scratch copy only). FD17 owns applying. Source: /home/signalss/a71/uefi/Silicon/Silicium/SiliciumPkg/Sec/Sec.c sha256 9977edb13aeb147e6215ddf335709c1313e26767cceed895b95aad87252d8754
+--- a/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
++++ b/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+@@ -55,19 +55,21 @@
+ InitializeMemory (VOID)
+ {
+   EFI_STATUS                    Status;
+-  EFI_MEMORY_REGION_DESCRIPTOR  UefiMemoryRegion;
++  EFI_MEMORY_REGION_DESCRIPTOR  UefiMemoryRegion = {0};
+   EFI_HOB_HANDOFF_INFO_TABLE   *HobList;
+ 
+   // Locate "DXE Heap" Memory Region
+-  LocateMemoryRegionByName ("DXE Heap", &UefiMemoryRegion);
+-  LocateMemoryRegionByName ("DXE_Heap", &UefiMemoryRegion);
++  Status = LocateMemoryRegionByName ("DXE Heap", &UefiMemoryRegion);
++  if (EFI_ERROR (Status)) {
++    Status = LocateMemoryRegionByName ("DXE_Heap", &UefiMemoryRegion);
++  }
+ 
+   // Save UEFI Memory Details
+   UINTN UefiMemoryBase = UefiMemoryRegion.Address;
+   UINTN UefiMemorySize = UefiMemoryRegion.Length;
+ 
+   // Verify UEFI Memory Base
+-  if (UefiMemoryBase == 0 && UefiMemorySize == 0) {
++  if (EFI_ERROR (Status) || UefiMemoryBase == 0 || UefiMemorySize == 0) {
+     DEBUG ((EFI_D_ERROR, "Failed to Locate \"DXE Heap\" Memory Region!\n"));
+     return EFI_NOT_FOUND;
+   }

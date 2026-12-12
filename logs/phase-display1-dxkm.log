@@ -1,0 +1,9 @@
+qcdx12arm64xum7150.dll 8472512 {'MDP': 6}
+qcdx12chpeum7150.dll 4532280 {'MDP': 3}
+qcdx12x86um7150.dll 3703544 {'MDP': 3}
+qcdxarm32compiler7150.dll 8122248 {'DSI': 1, 'MDP': 1}
+qcdxarm64xcompiler7150.dll 23046080 {'DSI': 1, 'MDP': 2}
+qcdxchpecompiler7150.dll 13517904 {'MDP': 1}
+qcdxkm7150.sys 2875504 {'Panel': 5, 'DSI': 105, 'MDP': 5, 'mdss': 65, 'Panel(u16)': 7, 'panel(u16)': 4, 'DSI(u16)': 3}
+qcdxx86compiler7150.dll 10083888 {'DSI': 1, 'MDP': 2}
+qcvss7150.mbn 1159200 {'DSI': 1}

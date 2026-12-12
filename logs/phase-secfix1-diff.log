@@ -1,0 +1,36 @@
+--- a/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
++++ b/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+@@ -55,19 +55,21 @@
+ InitializeMemory (VOID)
+ {
+   EFI_STATUS                    Status;
+-  EFI_MEMORY_REGION_DESCRIPTOR  UefiMemoryRegion;
++  EFI_MEMORY_REGION_DESCRIPTOR  UefiMemoryRegion = {0};
+   EFI_HOB_HANDOFF_INFO_TABLE   *HobList;
+ 
+   // Locate "DXE Heap" Memory Region
+-  LocateMemoryRegionByName ("DXE Heap", &UefiMemoryRegion);
+-  LocateMemoryRegionByName ("DXE_Heap", &UefiMemoryRegion);
++  Status = LocateMemoryRegionByName ("DXE Heap", &UefiMemoryRegion);
++  if (EFI_ERROR (Status)) {
++    Status = LocateMemoryRegionByName ("DXE_Heap", &UefiMemoryRegion);
++  }
+ 
+   // Save UEFI Memory Details
+   UINTN UefiMemoryBase = UefiMemoryRegion.Address;
+   UINTN UefiMemorySize = UefiMemoryRegion.Length;
+ 
+   // Verify UEFI Memory Base
+-  if (UefiMemoryBase == 0 && UefiMemorySize == 0) {
++  if (EFI_ERROR (Status) || UefiMemoryBase == 0 || UefiMemorySize == 0) {
+     DEBUG ((EFI_D_ERROR, "Failed to Locate \"DXE Heap\" Memory Region!\n"));
+     return EFI_NOT_FOUND;
+   }
+
+hunks 1
+HDR --- a/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+HDR +++ b/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+HDR @@ -55,19 +55,21 @@
+removed ['-  EFI_MEMORY_REGION_DESCRIPTOR  UefiMemoryRegion;', '-  LocateMemoryRegionByName ("DXE Heap", &UefiMemoryRegion);', '-  LocateMemoryRegionByName ("DXE_Heap", &UefiMemoryRegion);', '-  if (UefiMemoryBase == 0 && UefiMemorySize == 0) {']
+added ['+  EFI_MEMORY_REGION_DESCRIPTOR  UefiMemoryRegion = {0};', '+  Status = LocateMemoryRegionByName ("DXE Heap", &UefiMemoryRegion);', '+  if (EFI_ERROR (Status)) {', '+    Status = LocateMemoryRegionByName ("DXE_Heap", &UefiMemoryRegion);', '+  }', '+  if (EFI_ERROR (Status) || UefiMemoryBase == 0 || UefiMemorySize == 0) {']
+src braces 13 13 patched braces 15 15

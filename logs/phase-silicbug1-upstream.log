@@ -1,0 +1,8 @@
+call1 HEAD Mu-Silicium:
+08427148f2f344615b0106922aefdfaea6f1269c 2026-12-11T17:50:08Z nabu: Increase Initial Memory Size
+call2 compare 08427148...HEAD:
+{"ahead_by":0,"files":[],"status":"identical","total_commits":0}
+call3 HEAD hakios:
+85f10e23b8185adf854df78f63a721a0012b6240 2026-12-12T08:40:51Z [DOC] bringup queue-closed cand89 gates-ready update
+call4 compare 85f10e23...HEAD:
+{"ahead_by":0,"files":[],"status":"identical","total_commits":0}

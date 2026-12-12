@@ -1,0 +1,2 @@
+PASS bootseqready1 script_shas=4 pit_sha_size_match=1 validator_rc1=1 orig_size_only=1 gate_order_ok=1 no_device_exec=1
+harness_rc=0 elapsed=0s
