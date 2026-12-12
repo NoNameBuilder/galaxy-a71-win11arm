@@ -58,9 +58,21 @@
 # Fresh copy in tmp/phase-fd11/ every run.
 # Output: out/SILICIUM_UEFI-windows11.fd. Sources config/a71.env if present
 # (already-exported vars win). Fails cleanly naming the missing input.
+# FD14/15/16 deltas (fd14-stack, el3-cnt-enable, merged9 default) live in
+# scripts/build-fd14.sh / tmp-copies, NOT here; this script is the FD11/FD12 base.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT=$PWD
+# FDSCRIPT1 DEFECT-1 disk gate (mirror build-fd14.sh FUZZFIX6 idiom): fail
+# closed before any copy/build/destructive step (only dirname/cd above).
+DISK_MIN=7441920000
+disk_avail() { df -B1 "$ROOT" 2>/dev/null | awk 'NR==2 {print $4}'; }
+is_uint() { [[ "$1" =~ ^[0-9]+$ ]]; }
+_avail="$(disk_avail || true)"
+is_uint "$_avail" || { echo "DISK-GATE-STOP: avail not numeric: '$_avail' (gate_B=$DISK_MIN)" >&2; exit 3; }
+[ "$_avail" -ge "$DISK_MIN" ] || { echo "DISK-GATE-STOP: avail_B=$_avail < gate_B=$DISK_MIN" >&2; exit 3; }
+echo "DISK-GATE-PASS avail_B=$_avail gate_B=$DISK_MIN"
+unset _avail
 SCRATCH="${FD11_SCRATCH:-$ROOT/tmp/phase-fd11}"
 UEFI="$SCRATCH/uefi"
 WORK="$SCRATCH/work"
@@ -133,6 +145,11 @@ command -v iasl >/dev/null || fail "iasl not found (needed to compile $MERGED6_D
 [ -f "$A71_STOCK_XBL" ] || fail "A71_STOCK_XBL not found: $A71_STOCK_XBL"
 [ -n "${MU_EDK2_DIR:-}" ] || fail "MU_EDK2_DIR unset (Mu_Basecore feed with BaseTools/Source/C/bin/GenFw)"
 [ -f "$MU_EDK2_DIR/BaseTools/Source/C/bin/GenFw" ] || fail "GenFw missing under $MU_EDK2_DIR (build BaseTools first)"
+[ -x "$MU_EDK2_DIR/BaseTools/Source/C/bin/GenFw" ] || fail "GenFw not executable under $MU_EDK2_DIR (build BaseTools first)"
+if [ "${FD11_ALLOW_ANY_MU_EDK2_DIR:-}" != "1" ]; then
+  _mu_name="${MU_EDK2_DIR%/}"
+  [ "${_mu_name##*/}" = "mu_basecore-8f10084c" ] || fail "MU_EDK2_DIR basename mismatch: ${_mu_name##*/} != mu_basecore-8f10084c (expected-name feed; set FD11_ALLOW_ANY_MU_EDK2_DIR=1 to bypass; name != commit provenance)"
+fi
 [ -n "${A71_CLANG_BIN:-}" ] || fail "A71_CLANG_BIN unset (clang/lld-link dir)"
 [ -x "$A71_CLANG_BIN/clang" ] || fail "clang missing under $A71_CLANG_BIN"
 SRC="${MU_SILICIUM_SRC:-$ROOT/tmp/reference/mu-silicium}"
@@ -149,6 +166,16 @@ for v in \
   "a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.depex"; do
   [ -f "$FD11_VENDOR_DWC3/$v" ] || fail "dwc3-host vendor file missing in staging: $FD11_VENDOR_DWC3/$v ($DWC3_VENDOR_REFILL)"
 done
+
+# FDSCRIPT1 DEFECT-4: --check static validation only (after all preflight
+# above incl. disk gate; before SCRATCH guard/rm/copy/build).
+case "${1:-}" in
+  --check)
+    echo "CHECK PASS: disk gate + patches + inputs + DWC3 staging preflight ok"
+    echo "CHECK planned stack: windows-acpi -> mu-sister-sync -> fv-trim-fix -> moorea-fixed-acpi -> memmap-msa -> memmap-fwregions -> memmap-reserved -> memmap-reserved2 -> gic-timer-fix -> memmap-modem(nonfatal) -> memmap-heap-fix -> memmap-heap2-fix -> xhci-input -> dwc3-host -> BootShim make -> EDK2 build -n ${FD_JOBS:-2} -> out/SILICIUM_UEFI-windows11.fd (atomic tmp+mv)"
+    echo "CHECK ONLY: no rm/cp/build performed"
+    exit 0;;
+esac
 
 # Fresh copy (scratch only; guard the rm -rf target before deleting).
 case "$SCRATCH" in "$ROOT"/tmp/phase-fd11|"$ROOT"/tmp/phase-fd11/*|"$ROOT"/tmp/phase-fd11prep|"$ROOT"/tmp/phase-fd11prep/*) ;; *) fail "unsafe SCRATCH path: $SCRATCH";; esac
@@ -301,14 +328,15 @@ export PATH="$MU_EDK2_DIR/BaseTools/BinWrappers/PosixLike:$MU_EDK2_DIR/BaseTools
 export CLANG_BIN="${A71_CLANG_BIN%/}/"
 export SOURCE_DATE_EPOCH=$(git -C "$UEFI" log -1 --format=%ct 2>/dev/null || echo 0)
 cd "$UEFI"
-build -p Platforms/Samsung/a71Pkg/a71.dsc -a AARCH64 -b "${FD_BUILD_TYPE:-DEBUG}" -t CLANGPDB -n 4 \
+build -p Platforms/Samsung/a71Pkg/a71.dsc -a AARCH64 -b "${FD_BUILD_TYPE:-DEBUG}" -t CLANGPDB -n "${FD_JOBS:-2}" \
   -D FD_BASE=0x9fc00000 -D FD_SIZE=0x300000 -D FD_BLOCKS=768 \
   -D DEVICE_MODEL=0 -D ENABLE_SECUREBOOT=0 || fail "EDK2 build failed (see log above)"
 
 FD="$UEFI/Build/a71Pkg/${FD_BUILD_TYPE:-DEBUG}_CLANGPDB/FV/SILICIUM_UEFI.fd"
 [ -f "$FD" ] || fail "FD not produced at $FD"
 mkdir -p "$ROOT/out"
-cp "$FD" "$ROOT/out/SILICIUM_UEFI-windows11.fd"
+cp "$FD" "$ROOT/out/.SILICIUM_UEFI-windows11.fd.tmp.$$"
+mv "$ROOT/out/.SILICIUM_UEFI-windows11.fd.tmp.$$" "$ROOT/out/SILICIUM_UEFI-windows11.fd"
 sha256sum "$ROOT/out/SILICIUM_UEFI-windows11.fd"
 stat -c 'size %s' "$ROOT/out/SILICIUM_UEFI-windows11.fd"
 echo "Windows FD v11: out/SILICIUM_UEFI-windows11.fd"

@@ -65,9 +65,16 @@ def parse_int(tok):
     tok = tok.strip()
     try:
         if re.fullmatch(r"0[xX][0-9a-fA-F]+", tok):
-            return int(tok, 16)
+            digits = tok[2:].lstrip("0") or "0"
+            if len(digits) > 16:  # >64-bit: invalid; never materialize (hex skips int limit)
+                return None
+            return int(digits, 16)
         if re.fullmatch(r"\d+", tok):
-            return int(tok, 10)
+            digits = tok.lstrip("0") or "0"
+            if len(digits) > 20:
+                return None
+            v = int(digits, 10)
+            return v if v <= 0xFFFFFFFFFFFFFFFF else None
     except ValueError:  # >4300-digit decimal (CPython int limit): invalid, not a crash
         return None
     return None
@@ -75,20 +82,41 @@ def parse_int(tok):
 
 def blank_comments(text):
     """Blank /* */ and // comments, preserving newlines (line numbers stay true)."""
-    text = re.sub(r"/\*.*?\*/", lambda m: "\n" * m.group(0).count("\n"), text, flags=re.S)
+    # ponytail: str.find scan, linear even on unterminated /* runs (regex was quadratic)
+    parts = []
+    i = 0
+    while True:
+        j = text.find("/*", i)
+        if j < 0:
+            parts.append(text[i:])
+            break
+        k = text.find("*/", j + 2)
+        parts.append(text[i:j])
+        if k < 0:  # unterminated: blank to EOF
+            parts.append("\n" * text.count("\n", j))
+            break
+        parts.append("\n" * text.count("\n", j, k + 2))
+        i = k + 2
+    text = "".join(parts)
     out = []
     for line in text.splitlines():
-        # cut // outside of a quoted string
+        # cut // outside of a quoted string (find-scan, not per-char)
         in_str = False
         cut = len(line)
         i = 0
-        while i < len(line) - 1:
-            if line[i] == '"':
-                in_str = not in_str
-            elif not in_str and line[i:i + 2] == "//":
-                cut = i
+        while i < len(line):
+            q = line.find('"', i)
+            s = line.find("//", i)
+            if s >= 0 and (q < 0 or s < q):
+                if not in_str:
+                    cut = s
+                    break
+                i = s + 2
+                continue
+            if q < 0:
                 break
-            i += 1
+            in_str = not in_str
+            i = q + 1
         out.append(line[:cut])
     return "\n".join(out)
 
@@ -493,15 +521,18 @@ def _split_top(s):
     return parts
 
 
+_BRACE_RE = re.compile(r"[{}]")
+
+
 def _match_brace(text, op):
     depth = 0
-    for j in range(op, len(text)):
-        if text[j] == "{":
+    for m in _BRACE_RE.finditer(text, op):
+        if m.group() == "{":
             depth += 1
-        elif text[j] == "}":
+        else:
             depth -= 1
             if depth == 0:
-                return j
+                return m.start()
     return None
 
 
@@ -825,10 +856,10 @@ def main(argv=None):
         try:
             with tempfile.TemporaryDirectory() as td:
                 r = subprocess.run([iasl, "-vw", "6035", "-p", td + "/DSDT", str(compile_path)],
-                                   capture_output=True, text=True, errors="replace", timeout=4)
+                                   capture_output=True, text=True, errors="replace", timeout=2)
                 out = r.stdout + r.stderr
         except (OSError, subprocess.TimeoutExpired) as e:
-            emit("FAIL", "iasl", f"iasl compile failed to run within 4s on {compile_path}: {e}")
+            emit("FAIL", "iasl", f"iasl compile failed to run within 2s on {compile_path}: {e}")
         else:
             m = re.search(r"Compilation successful\.?\s*(\d+) Errors?, (\d+) Warnings?, (\d+) Remarks?", out)
             if m:
@@ -1312,4 +1343,10 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except RecursionError as e:  # defense-in-depth: deep nesting must FAIL clean, never traceback
+        print(f"FAIL recursion unhandled RecursionError: {e}")
+        print("SUMMARY pass=0 fail=1 warn=0")
+        print("RESULT FAIL")
+        sys.exit(1)

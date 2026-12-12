@@ -93,8 +93,9 @@ def main(argv):
         SCRATCH.mkdir(parents=True, exist_ok=True)
         flipped = SCRATCH / "audit-seed-flip.md"
         try:
-            flipped.write_text(audit.replace(token, token + "FLIPPED"),
-                               encoding="utf-8")
+            flipped.write_text(
+                audit.replace(token, "SUITERUN2-FAIL-REAL=0:NONE"),
+                encoding="utf-8")
             fails = validate(data, flipped.read_text(encoding="utf-8"))
             if fails:
                 print(f"SEED_EXPECTED_FAIL fails={fails}")

@@ -13,11 +13,15 @@ build uses the A71's driver instead of a driver from another board.
 Read only: the input image is never modified.
 """
 import hashlib
+import os
 import struct
 import sys
 import uuid
 import zlib
 from pathlib import Path
+
+# Cap on total decompressed bytes across all gzip candidates in one image.
+MAX_DECOMPRESSED = 64 * 1024 * 1024
 
 PE32, DEPEX, UI = 0x10, 0x13, 0x15
 
@@ -109,19 +113,56 @@ def inner_fv(image):
     """The decompressed DXE firmware volume inside xbl.img."""
     magic = b'\x1f\x8b\x08'
     i = image.find(magic)
+    total = 0
     while i >= 0:
+        budget = MAX_DECOMPRESSED - total
+        if budget <= 0:
+            sys.exit(f'FAIL: decompressed firmware exceeds {MAX_DECOMPRESSED}-byte cap')
         try:
-            out = zlib.decompressobj(31).decompress(image[i:])
+            out = zlib.decompressobj(31).decompress(image[i:], budget + 1)
         except Exception:
             out = b''
-        if out.find(b'_FVH') >= 0:
-            base = out.find(b'_FVH') - 0x28
-            if base >= 0 and base + 0x28 <= len(out):
-                length = struct.unpack_from('<Q', out, base + 0x20)[0]
-                if length > 0x10000 and base + length <= len(out):
-                    return out[base:base + length]
+        if out:
+            at = out.find(b'_FVH')
+            if at >= 0:
+                base = at - 0x28
+                if base >= 0 and base + 0x28 <= len(out):
+                    length = struct.unpack_from('<Q', out, base + 0x20)[0]
+                    if length > 0x10000 and base + length <= len(out):
+                        return out[base:base + length]
+            if len(out) > budget:
+                sys.exit(f'FAIL: decompressed firmware exceeds {MAX_DECOMPRESSED}-byte cap')
+            total += len(out)
         i = image.find(magic, i + 1)
     sys.exit('no DXE firmware volume found in this image')
+
+
+def _contained(base, target):
+    try:
+        target.resolve().relative_to(base.resolve())
+    except ValueError:
+        return False
+    return True
+
+
+def _check_target(base_res, base, target):
+    if not _contained(base_res, target):
+        sys.exit(f'FAIL: unsafe output path {target}')
+    try:
+        parts = target.relative_to(base).parts
+    except ValueError:
+        sys.exit(f'FAIL: unsafe output path {target}')
+    cur = base
+    for idx, part in enumerate(parts):
+        cur = cur / part
+        if cur.is_symlink() or cur.exists():
+            if idx < len(parts) - 1:
+                if not cur.is_dir():
+                    sys.exit(f'FAIL: unsafe output path {target}')
+                if not os.access(cur, os.W_OK):
+                    sys.exit(f'FAIL: output dir not writable {cur}')
+            elif cur.is_dir():
+                sys.exit(f'FAIL: unsafe output path {target}')
 
 
 def files(fv):
@@ -167,49 +208,72 @@ def main():
     except OSError as e:
         sys.exit(f'FAIL: cannot read image {image_path}: {e}')
     out = out_path
-    try:
-        out.mkdir(parents=True, exist_ok=True)
-    except OSError as e:
-        sys.exit(f'FAIL: cannot create out dir {out}: {e}')
+    out_res = out.resolve()
+    if _contained(out_res, image_path) or _contained(out_res.parent / 'RawFiles', image_path):
+        sys.exit(f'FAIL: image inside output dir {image_path}')
 
     fv = inner_fv(image)
+    entries = list(files(fv))
     found, missing = {}, []
-    for name, g, kind, pe, dep, raw in files(fv):
+    for name, g, kind, pe, dep, raw in entries:
         if name in DRIVERS and kind == 0x07 and pe:
             found[name] = (g, pe, dep)
     for name in DRIVERS:
         if name not in found:
             missing.append(name)
 
-    rows = []
+    plan, rows = [], []
     for name, (directory, base, inf_name) in sorted(DRIVERS.items()):
         if name not in found:
             continue
         g, pe, dep = found[name]
         d = out / directory
-        d.mkdir(parents=True, exist_ok=True)
-        (d / f'{base}.efi').write_bytes(pe)
-        if dep:
-            (d / f'{base}.depex').write_bytes(dep)
         deps = f'  DXE_DEPEX|{base}.depex|*\n' if dep else ''
-        (d / inf_name).write_text(INF.format(
-            base=base, guid=str(uuid.UUID(bytes_le=g)).upper(), deps=deps))
+        writes = [(d / f'{base}.efi', pe),
+                  (d / inf_name, INF.format(
+                      base=base, guid=str(uuid.UUID(bytes_le=g)).upper(), deps=deps))]
+        if dep:
+            writes.append((d / f'{base}.depex', dep))
+        plan.append((d, writes))
         rows.append((name, directory, base, inf_name, len(pe), len(dep or b''),
                      hashlib.sha256(pe).hexdigest()[:16]))
+
+    raw_plan, raws = [], []
+    for name, rel in RAWFILES.items():
+        for fname, g, kind, pe, dep, raw in entries:
+            if fname == name and raw is not None:
+                raw_plan.append((out.parent / rel, raw))
+                raws.append((name, rel, len(raw), hashlib.sha256(raw).hexdigest()[:16]))
+                break
+
+    for _d, writes in plan:
+        for target, _data in writes:
+            _check_target(out_res, out, target)
+    for target, _raw in raw_plan:
+        _check_target(out_res.parent, out.parent, target)
+
+    if plan or raw_plan:
+        try:
+            out.mkdir(parents=True, exist_ok=True)
+        except OSError as e:
+            sys.exit(f'FAIL: cannot create out dir {out}: {e}')
+        try:
+            for d, writes in plan:
+                d.mkdir(parents=True, exist_ok=True)
+                for target, data in writes:
+                    if isinstance(data, str):
+                        target.write_text(data)
+                    else:
+                        target.write_bytes(data)
+            for target, raw in raw_plan:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(raw)
+        except OSError as e:
+            sys.exit(f'FAIL: cannot write output under {out}: {e}')
 
     print(f'source {image_path} sha256 {hashlib.sha256(image).hexdigest()}')
     for name, directory, base, inf_name, pe, dep, sha in rows:
         print(f'{name:22s} {directory}/{inf_name:22s} PE {pe:6d} depex {dep:3d} {sha}')
-
-    raws = []
-    for name, rel in RAWFILES.items():
-        for fname, g, kind, pe, dep, raw in files(fv):
-            if fname == name and raw is not None:
-                target = out.parent / rel
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(raw)
-                raws.append((name, rel, len(raw), hashlib.sha256(raw).hexdigest()[:16]))
-                break
     for name, rel, size, sha in raws:
         print(f'raw {name:40s} {rel:38s} {size:6d} {sha}')
 
