@@ -1,0 +1,50 @@
+# PUSH254 — commit+push since PUSH253
+
+## STEP0
+- HEAD (expected, actual): `8c4651fc5e7d3dca37d0f4d139cf042f42ae9ea4` — match.
+- Derived whitelist (present on disk AND absent-or-modified vs HEAD): 12 files (12 absent vs HEAD, 0 modified tracked at freeze):
+  - `PUSH253-AUDIT.md` (3822 B, absent vs HEAD)
+  - `scripts/test-push253.py` (10119 B, absent vs HEAD)
+  - `STATUS160-AUDIT.md` (51728 B, absent vs HEAD)
+  - `scripts/test-status160.py` (15652 B, absent vs HEAD)
+  - `RELEASE154-AUDIT.md` (29583 B, absent vs HEAD)
+  - `scripts/test-release154.py` (15394 B, absent vs HEAD)
+  - `HEALTH180-AUDIT.md` (20388 B, absent vs HEAD)
+  - `scripts/test-health180.py` (4225 B, absent vs HEAD)
+  - `ASSETS167-AUDIT.md` (19734 B, absent vs HEAD)
+  - `scripts/test-assets167.py` (6578 B, absent vs HEAD)
+  - `TMPIMAGE155-AUDIT.md` (22286 B, absent vs HEAD)
+  - `scripts/test-tmpimage155.py` (5885 B, absent vs HEAD)
+- Candidates checked: 12 expected. Transient probe seen: none, no polls needed. Actual list governs. No ambiguity.
+- Total committed blobs 205394 B < 1 MiB.
+
+## Exclusions (STEP0 actual)
+- Present on disk at STEP0, not staged: `RELEASE177-AUDIT.md`, `scripts/test-release177.py`, `scripts/test-hangsynth146.py` (3 lane files). Present lane tokens tree-scoped (`RELEASE177`, `HANGSYNTH146`). `STATUS161` audit+script and `HANGSYNTH146` audit absent at STEP0 (only script present). Actual list governs.
+- ASSERTSCAN + HOLDs, excluded from commit: `acpi/ASSERTSCAN-AUDIT.md`, `scripts/test-assertscan.py`, `ASSERTSCANFIX-AUDIT.md`, HOLDs `scripts/fd-build-windows9.sh`, `scripts/test-winpe-image.py`.
+- Also excluded: `config/a71.env`, `vendor/**`, `out/**`, `tmp/**`, `logs/**` (logs diff only).
+
+## Commit + push
+- Staged: `git add --sparse -- <12 derived whitelist>` only. Staged set == STEP0 whitelist (verified before commit; staged blob sizes == freeze; no excluded, <1 MiB, 205394 B).
+- Commit: `f5e76ef2ff62d4b93269f930b0fccdd2c9c91ba2`
+  - Subject: `work: push253 record, status160, release154, health180, assets167, tmpimage155`
+  - Parent: `8c4651fc5e7d3dca37d0f4d139cf042f42ae9ea4`
+  - Diff: exactly 12 files, 205394 B, 2380 insertions, 0 deletions.
+- Push: no-force, `8c4651f..f5e76ef main -> main`. `git ls-remote origin HEAD` == `f5e76ef2ff62d4b93269f930b0fccdd2c9c91ba2` == HEAD.
+
+## Pinned blobs (git show)
+- `scripts/check-acpi.py`: `1a70f677055dacdbd99a2a160966a5c7ab62dd6a5bdefa2aa6061e728579ad48`
+- `scripts/stage-drivers.py` (HEAD): `7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39`
+- `scripts/fd-build-windows11.sh`: `f047066be7d8113c25c04798a2629fb6702e2bdf7ddd30a460d81b17cbc5695e`
+
+## Harness
+- `scripts/test-push254.py` (stdlib only): whitelist in commit/HEAD tree 12/12, show/diff == whitelist, pinned sha256 (HEAD+commit), exclusions absent (present-lane tokens in COMMIT tree, all excluded lanes + ASSERTSCAN/HOLDs in diff), blobs ≤1 MiB total 205394 B, remote==HEAD, commit parent/subject/ancestor.
+- Seed: `python3 scripts/test-push254.py --seed config` → rc1, `FAIL excluded-absent-tree bad=['config/a71.env']`, OVERALL FAIL (1 fail) — `logs/phase-push254-seed.log`.
+- Pass: rc0 OVERALL PASS — `logs/phase-push254-run1.log`.
+- Scratch `tmp/phase-push254/` removed, verified absent; post-cleanup rerun rc0 OVERALL PASS — `logs/phase-push254-rerun.log`.
+
+## Deliverables (this lane, uncommitted)
+- `PUSH254-AUDIT.md` (this file)
+- `scripts/test-push254.py`
+- `logs/phase-push254-probe.log`, `logs/phase-push254-stagecheck.log`, `logs/phase-push254-seed.log`, `logs/phase-push254-run1.log`, `logs/phase-push254-rerun.log`
+
+Caps: LIGHT only, no emulation/QEMU, no builds/compiles; harness `nice -n 10`, ≤60 s.
