@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+"""Print REAL signal from a run-host-tests.py report JSON.
+
+Excludes snapshot-scoped-by-design FAILs (SUITETRIAGE1 taxonomy) so a
+full-suite report is usable. Stdlib only. Input report is read-only.
+
+Usage: suite-report.py REPORT.json [--json] [--include-snapshot]
+Exit: 0 = report classified (even if fail_real non-empty; this is a
+reporter, not a gate), 2 = missing/malformed/mismatched input (clean
+ERROR line on stderr, no traceback).
+
+--include-snapshot: grouped snapshot subcluster counts only (no member
+names/lines). --json: machine output, clusters are grouped counts.
+"""
+import argparse
+import json
+import math
+import sys
+from collections import Counter
+from pathlib import Path
+
+# ponytail: size cap 16MiB (~100x the 454KB RUNNER1 report); raise with
+# evidence if a legitimate runner report ever exceeds it.
+MAX_REPORT_BYTES = 16 * 1024 * 1024
+
+# Name-family prefixes -> granular snapshot cluster (SUITETRIAGE1 table:
+# push 325, assets 316, release 289, status 14, shafix 12, hangsynth 11,
+# feed 6; sum = 973 snapshot-scoped-by-design). Prefixes alone reproduce
+# those counts exactly on tmp/phase-runner1/full-report.json.
+SNAPSHOT_PREFIXES = (
+    ("test-push", "snapshot-push"),
+    ("test-assets", "snapshot-assets"),
+    ("test-release", "snapshot-release"),
+    ("test-status", "snapshot-status"),
+    ("test-shafix", "snapshot-shafix"),
+    ("test-hangsynth", "snapshot-hangsynth"),
+    ("test-feed", "snapshot-feed"),
+)
+SNAPSHOT_CLUSTERS = tuple(name for _, name in SNAPSHOT_PREFIXES)
+
+# Exact-name clusters from SUITETRIAGE1 table (small clusters, no family).
+LIVE_TMP_PREFIXES = ("test-tmpimage", "test-tmprm")  # 31 FAILs
+RACE_GUIDE = frozenset((
+    "test-guide7.py", "test-guide8.py", "test-safety1.py",
+    "test-runner1.py", "test-runbook.py"))  # 5
+SNAPSHOT_SHA = frozenset((
+    "test-audint.py", "test-mcfgint.py", "test-manifest.py",
+    "test-verify4.py", "test-fuzzfix1.py", "test-fdmemmap.py"))  # 6
+# Triage MISSING-ARTIFACT = 9 incl. test-muperfect.py; muperfect is
+# deliberately NOT here: SUITETRIAGE1 sec.4 / SUITEFIX1 target it as a
+# real harness bug (unhandled FileNotFoundError, no missing-input
+# guard), so it surfaces in fail_real. Excluded count is therefore 8.
+MISSING_ARTIFACT = frozenset((
+    "test-gpu-imm.py", "test-audio-acpi.py", "test-sdslot-acpi.py",
+    "test-touchwin.py", "test-merged6.py", "test-sensors-acpi.py",
+    "test-r09fd2.py", "test-r09fd3.py"))  # 8 of triage's 9
+OTHER_SINGLETONS = frozenset((
+    "test-audstack.py", "test-audwin.py", "test-cleanup.py",
+    "test-diskguard.py", "test-docpush.py", "test-dxepost.py",
+    "test-efirt.py", "test-fd11prep.py", "test-flashcmd.py",
+    "test-flashdry.py", "test-fuzz8.py", "test-genfwdiag.py",
+    "test-heap2int.py", "test-mcfg.py", "test-mcfgstack.py",
+    "test-merge8.py", "test-pilwin.py", "test-pit.py",
+    "test-prodimg.py", "test-prodimg2.py", "test-production-image.py",
+    "test-relrc1.py", "test-rtcsurya.py", "test-scmdiag.py",
+    "test-specx.py", "test-taswimint.py", "test-testguide.py",
+    "test-touchint.py", "test-ukeint.py", "test-verify2.py",
+    "test-verify3.py", "test-wim-stage.py", "test-winimg.py",
+    "test-winpeint.py", "test-winpesynth.py"))  # 35, triage sec.2 list
+
+# TIMEOUT named lists (SUITETRIAGE1 sec.3): 11 legit-heavy + 5 ls-remote
+# git-stalls excluded; any other TIMEOUT (guide12 on the real report)
+# is real.
+KNOWN_SLOW = frozenset((
+    "test-bootmgr.py", "test-dsdtfix.py", "test-espdest.py",
+    "test-fuzzfix4.py", "test-image-rehearsal.py",
+    "test-preinjected-wim.py", "test-prodimg1.py", "test-prodreh.py",
+    "test-production-e2e.py", "test-winpe-real1.py",
+    "test-winpebuild.py"))  # 11
+GIT_STALL = frozenset((
+    "test-push328.py", "test-push329.py", "test-push44.py",
+    "test-push45.py", "test-testguide-push.py"))  # 5
+
+
+class InputError(ValueError):
+    pass
+
+
+def fail_cluster(name):
+    """Granular excluded-cluster name for a FAIL, or None if real."""
+    for prefix, cluster in SNAPSHOT_PREFIXES:
+        if name.startswith(prefix):
+            return cluster
+    if name.startswith(LIVE_TMP_PREFIXES):
+        return "live-tmp-state"
+    if name in RACE_GUIDE:
+        return "race-concurrent-edit"
+    if name in SNAPSHOT_SHA:
+        return "snapshot-sha"
+    if name in MISSING_ARTIFACT:
+        return "missing-artifact"
+    if name in OTHER_SINGLETONS:
+        return "other-singletons"
+    return None
+
+
+def classify(results):
+    counts = Counter(r["status"] for r in results)
+    fail_real, timeout_real = [], []
+    clusters = Counter()
+    for r in results:
+        name, status = r["name"], r["status"]
+        if status == "PASS":
+            continue
+        if status == "FAIL":
+            cluster = fail_cluster(name)
+            if cluster is None:
+                fail_real.append(r)
+            else:
+                clusters[cluster] += 1
+        else:  # TIMEOUT
+            if name in KNOWN_SLOW:
+                clusters["timeout-known-slow"] += 1
+            elif name in GIT_STALL:
+                clusters["timeout-infra-git-stall"] += 1
+            else:
+                timeout_real.append(r)
+    # Internal reconciliation: every result accounted for exactly once.
+    fail_total = counts["FAIL"]
+    fail_excluded = sum(v for k, v in clusters.items()
+                         if not k.startswith("timeout-"))
+    timeout_total = counts["TIMEOUT"]
+    timeout_excluded = sum(v for k, v in clusters.items()
+                            if k.startswith("timeout-"))
+    if (len(fail_real) + fail_excluded != fail_total
+            or len(timeout_real) + timeout_excluded != timeout_total
+            or counts["PASS"] + fail_total + timeout_total != len(results)):
+        raise InputError("totals mismatch: classification does not "
+                         "reconcile with report counts")
+    return counts, fail_real, timeout_real, clusters
+
+
+def _has_lone_surrogate(s):
+    try:
+        s.encode("utf-8")
+        return False
+    except UnicodeEncodeError:
+        return True
+
+
+def load_report(path):
+    p = Path(path)
+    try:
+        size = p.stat().st_size
+    except OSError as exc:
+        raise InputError(f"cannot read report {path}: {exc}") from None
+    if size > MAX_REPORT_BYTES:
+        raise InputError(f"report too large: {size} bytes > cap "
+                         f"{MAX_REPORT_BYTES} bytes")
+    try:
+        text = p.read_text(encoding="utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise InputError(f"report is not valid UTF-8: {exc}") from None
+    except OSError as exc:
+        raise InputError(f"cannot read report {path}: {exc}") from None
+    try:
+        data = json.loads(text)
+    except ValueError as exc:
+        raise InputError(f"malformed JSON in {path}: {exc}") from None
+    if not isinstance(data, dict):
+        raise InputError("report is not a JSON object")
+    if "complete" not in data:
+        raise InputError("report missing complete flag")
+    if data["complete"] is not True:
+        raise InputError("report incomplete (complete != true)")
+    results = data.get("results")
+    if not isinstance(results, list):
+        raise InputError("report missing results list")
+    seen = set()
+    for i, r in enumerate(results):
+        if not isinstance(r, dict):
+            raise InputError(f"results[{i}] is not an object")
+        for key in ("name", "rc", "status", "duration_s", "fail_head_line"):
+            if key not in r:
+                raise InputError(f"results[{i}] missing {key}")
+        name, status = r["name"], r["status"]
+        if not isinstance(name, str) or not name:
+            raise InputError(f"results[{i}] missing name")
+        if _has_lone_surrogate(name):
+            raise InputError(f"results[{i}] name contains lone surrogate")
+        if status not in ("PASS", "FAIL", "TIMEOUT"):
+            raise InputError(f"results[{i}] {name}: bad status {status!r}")
+        rc = r["rc"]
+        if rc is not None and type(rc) is not int:
+            raise InputError(f"results[{i}] {name}: rc must be int "
+                             f"or null, got {rc!r}")
+        # Runner semantics (run-host-tests.py): PASS rc=0, TIMEOUT rc=null,
+        # FAIL rc!=0 (null only on the OSError path).
+        if ((status == "PASS" and rc != 0)
+                or (status == "TIMEOUT" and rc is not None)
+                or (status == "FAIL" and rc == 0)):
+            raise InputError(f"results[{i}] {name}: rc={rc!r} inconsistent "
+                             f"with status {status}")
+        dur = r["duration_s"]
+        if isinstance(dur, bool) or not isinstance(dur, (int, float)):
+            raise InputError(f"results[{i}] {name}: duration_s must be "
+                             f"a number, got {dur!r}")
+        if isinstance(dur, float) and not math.isfinite(dur):
+            raise InputError(f"results[{i}] {name}: duration_s not "
+                             f"finite: {dur!r}")
+        if dur < 0:
+            raise InputError(f"results[{i}] {name}: duration_s negative: "
+                             f"{dur!r}")
+        head = r["fail_head_line"]
+        if not isinstance(head, str):
+            raise InputError(f"results[{i}] {name}: fail_head_line "
+                             "is not a string")
+        if _has_lone_surrogate(head):
+            raise InputError(f"results[{i}] {name}: fail_head_line "
+                             "contains lone surrogate")
+        if name in seen:
+            raise InputError(f"duplicate result name: {name}")
+        seen.add(name)
+    if "summary" not in data:
+        raise InputError("report missing summary")
+    summary = data["summary"]
+    if not isinstance(summary, dict):
+        raise InputError("summary is not an object")
+    for key in ("PASS", "FAIL", "TIMEOUT", "RUN",
+                "SKIP-EXCLUDED", "DISCOVERED"):
+        if key not in summary:
+            raise InputError(f"summary missing {key}")
+        if type(summary[key]) is not int or summary[key] < 0:
+            raise InputError(f"summary {key} must be a non-negative int, "
+                             f"got {summary[key]!r}")
+    counts = Counter(r["status"] for r in results)
+    for key in ("PASS", "FAIL", "TIMEOUT"):
+        if summary[key] != counts[key]:
+            raise InputError(
+                f"summary mismatch {key}: report summary="
+                f"{summary[key]!r} computed={counts[key]}")
+    if summary["RUN"] != len(results):
+        raise InputError(
+            f"summary mismatch RUN: report summary="
+            f"{summary['RUN']!r} computed={len(results)}")
+    return results
+
+
+def _one_line(s):
+    # Text mode only: collapse CR/LF and C0 controls (tab kept) so a
+    # crafted name/head cannot forge extra output lines. --json unchanged.
+    return "".join(" " if (c in "\r\n" or (ord(c) < 32 and c != "\t")
+                        or ord(c) == 127) else c for c in s)
+
+
+def head_of(r):
+    head = _one_line(r.get("fail_head_line", ""))
+    return f" : {head}" if head else ""
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        prog="suite-report.py",
+        description="REAL-signal summary of a run-host-tests.py report.")
+    parser.add_argument("report", metavar="REPORT.json")
+    parser.add_argument("--json", action="store_true", dest="json_out",
+                        help="machine-readable JSON output")
+    parser.add_argument("--include-snapshot", action="store_true",
+                        help="also print grouped snapshot subcluster "
+                             "counts (never member names)")
+    args = parser.parse_args(argv)
+    try:
+        results = load_report(args.report)
+        counts, fail_real, timeout_real, clusters = classify(results)
+    except InputError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+
+    snapshot_total = sum(clusters.get(c, 0) for c in SNAPSHOT_CLUSTERS)
+    totals = {"PASS": counts["PASS"], "FAIL": counts["FAIL"],
+              "TIMEOUT": counts["TIMEOUT"], "RUN": len(results),
+              "snapshot_scoped_by_design": snapshot_total,
+              "fail_real": len(fail_real),
+              "timeout_real": len(timeout_real)}
+    if args.json_out:
+        payload = {
+            "pass": counts["PASS"],
+            "fail_real": [r["name"] for r in fail_real],
+            "timeout_real": [r["name"] for r in timeout_real],
+            "clusters": {k: clusters[k] for k in sorted(clusters)},
+            "totals": totals,
+        }
+        print(json.dumps(payload, indent=2))
+        return 0
+
+    print(f"PASS {counts['PASS']}")
+    print(f"FAIL-REAL {len(fail_real)}")
+    for r in fail_real:
+        print(f"- {r['name']}{head_of(r)}")
+    print(f"TIMEOUT-REAL {len(timeout_real)}")
+    for r in timeout_real:
+        print(f"- {r['name']}{head_of(r)}")
+    print(f"EXCLUDED snapshot-scoped-by-design {snapshot_total}")
+    print(f"EXCLUDED live-tmp-state {clusters.get('live-tmp-state', 0)}")
+    print(f"EXCLUDED race-concurrent-edit "
+          f"{clusters.get('race-concurrent-edit', 0)}")
+    print(f"EXCLUDED snapshot-sha {clusters.get('snapshot-sha', 0)}")
+    print(f"EXCLUDED missing-artifact "
+          f"{clusters.get('missing-artifact', 0)}")
+    print(f"EXCLUDED other-singletons "
+          f"{clusters.get('other-singletons', 0)}")
+    print(f"EXCLUDED-TIMEOUT timeout-known-slow "
+          f"{clusters.get('timeout-known-slow', 0)}")
+    print(f"EXCLUDED-TIMEOUT timeout-infra-git-stall "
+          f"{clusters.get('timeout-infra-git-stall', 0)}")
+    if args.include_snapshot:
+        print("SNAPSHOT-INCLUDED grouped-counts-only")
+        for c in SNAPSHOT_CLUSTERS:
+            print(f"{c} {clusters.get(c, 0)}")
+    print("TOTALS PASS={PASS} FAIL={FAIL} TIMEOUT={TIMEOUT} "
+          "RUN={RUN} RECONCILED".format(**totals))
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except BrokenPipeError:
+        sys.exit(2)
+    except Exception as exc:  # own error: clean rc2, no traceback
+        print(f"ERROR: {exc}", file=sys.stderr)
+        sys.exit(2)

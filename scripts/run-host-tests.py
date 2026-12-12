@@ -17,6 +17,10 @@ Harness reports go in tmp/phase-runner1/.
 
 Exit: 0 iff FAIL+TIMEOUT==0 else 1. Runner-own errors: clean rc2,
 no traceback.
+
+--skip-snapshot excludes snapshot-scoped-by-design harnesses
+(SNAPSHOT_PREFIXES below) from the runnable pool: fast signal runs.
+Default unchanged: plain run = all non-EXCLUDED tests.
 """
 import argparse
 import json
@@ -30,6 +34,16 @@ SCRIPTS = ROOT / "scripts"
 EXCLUDED = ("test-guide35.py", "test-outcome4.py",
             "test-specx2.py", "test-guide33.py")
 EXCLUDED_SET = frozenset(EXCLUDED)
+# sync: suite-report.py SNAPSHOT_PREFIXES (prefixes only; live-tmp / race /
+# snapshot-sha / other clusters deliberately NOT skipped = signal).
+# Copied, not imported: module name has a hyphen (needs importlib loader).
+SNAPSHOT_PREFIXES = ("test-push", "test-assets", "test-release",
+                     "test-status", "test-shafix", "test-hangsynth",
+                     "test-feed")
+
+
+def _is_snapshot(name):
+    return name.startswith(SNAPSHOT_PREFIXES)
 
 
 def _pos_int(text):
@@ -104,6 +118,9 @@ def main(argv=None):
     parser.add_argument("--timeout", type=_pos_int, default=60,
                         metavar="N", help="per-test timeout seconds "
                                           "(default 60)")
+    parser.add_argument("--skip-snapshot", action="store_true",
+                        help="exclude snapshot-scoped-by-design "
+                             "harnesses (SNAPSHOT_PREFIXES) from runnable pool")
     parser.add_argument("--report", default=None, metavar="PATH",
                         help="write JSON report (explicit only; "
                              "must be under repo root)")
@@ -130,16 +147,20 @@ def main(argv=None):
     discovered = sorted(p.name for p in SCRIPTS.glob("test-*.py"))
     excluded_present = [n for n in discovered if n in EXCLUDED_SET]
     runnable_all = [n for n in discovered if n not in EXCLUDED_SET]
+    skipped_snapshot = ([n for n in runnable_all if _is_snapshot(n)]
+                        if args.skip_snapshot else [])
+    pool = ([n for n in runnable_all if not _is_snapshot(n)]
+            if args.skip_snapshot else runnable_all)
 
     if args.only:
-        runnable = [n for n in runnable_all
+        runnable = [n for n in pool
                     if any(p in n for p in args.only)]
         if not runnable:
             parser.error("--only matched no runnable tests: "
                          + ", ".join(args.only)
                          + " (excluded tests are never run)")
     else:
-        runnable = runnable_all
+        runnable = pool
 
     print(f"DISCOVERED {len(discovered)}")
     print("EXCLUDED-HARDCODED " + ",".join(EXCLUDED))
@@ -150,6 +171,10 @@ def main(argv=None):
         print(f"SKIP-EXCLUDED {len(excluded_present)}")
         for name in excluded_present:
             print(f"SKIP-EXCLUDED {name}")
+        if args.skip_snapshot:
+            print(f"SKIP-SNAPSHOT {len(skipped_snapshot)}")
+            for name in skipped_snapshot:
+                print(f"SKIP-SNAPSHOT {name}")
         return 0
 
     wall_start = time.monotonic()
@@ -191,14 +216,20 @@ def main(argv=None):
                "TIMEOUT": counts["TIMEOUT"],
                "SKIP-EXCLUDED": len(excluded_present),
                "RUN": len(results), "DISCOVERED": len(discovered)}
+    if args.skip_snapshot:
+        summary["SKIPPED-SNAPSHOT"] = len(skipped_snapshot)
     print("SUMMARY PASS={PASS} FAIL={FAIL} TIMEOUT={TIMEOUT} "
           "SKIP-EXCLUDED={SKIP-EXCLUDED} RUN={RUN} "
-          "DISCOVERED={DISCOVERED}".format(**summary))
+          "DISCOVERED={DISCOVERED}".format(**summary)
+          + (f" SKIPPED-SNAPSHOT={len(skipped_snapshot)}"
+             if args.skip_snapshot else ""))
     print(f"WALL_S {wall_s}")
 
     if report_path is not None:
         data = {"complete": True, "timeout_s": args.timeout,
                 "only": list(args.only), "wall_s": wall_s,
+                "skip_snapshot": bool(args.skip_snapshot),
+                "skipped_snapshot": skipped_snapshot,
                 "discovered": len(discovered),
                 "excluded_hardcoded": list(EXCLUDED),
                 "skip_excluded": excluded_present,
