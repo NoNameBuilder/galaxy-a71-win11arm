@@ -1,0 +1,39 @@
+# PUSH354 — commit+push since PUSH353
+
+## STEP0
+- HEAD (expected, actual): `b1e9d955ff2956c4f9467a63e151beedf2a2a577` — match.
+- Candidate universe: 29 lane-expected paths (PUSH353 pair; FUZZ27 trio + check-acpi; FUZZ28 trio + make-production-image; FUZZ29 trio; FUZZ30 trio; FUZZ31 trio; FUZZ32 trio; FUZZ33 trio; SUITEFIX2 pair; HAKIOSORIG1 pair). Derived whitelist = present-on-disk AND untracked-or-modified vs HEAD, minus HARD EXCLUDE, polls 0–4 (12 s): every poll identical 15 files / 120023 B, HEAD unchanged throughout (`logs/phase-push354-step0.log`). No transient, no unstable/inflight file at STEP0; FUZZ28 trio (unstable poll4 PUSH353, excluded then) now stable — `FUZZ28-AUDIT.md` sha unchanged since PUSH353 poll4. Final whitelist: 15 files, 120023 B (<1 MiB), all untracked at STEP0.
+  - Included stable (15): `PUSH353-AUDIT.md` (8479 B, `3192bff3a594b3c426b38b3f731d4d3a6547a8b1c9e30519bf42873935135843`, ??), `scripts/test-push353.py` (9676 B, `e757863ac835e1d8c7622123ec614e629e26a65355e798abf53fb042b2a154c1`, ??), `FUZZ27-AUDIT.md` (6856 B, `9e7fc6ac22acd7547995522e70f0c76e9aff02af3d803ec35833787faddce27f`, ??), `FUZZFIX27-AUDIT.md` (4140 B, `b30555e75b0f6bc60ec735118b18022d7607b339f0a835567500e8596144d111`, ??), `scripts/test-fuzzfix27.py` (8400 B, `d95e60c4947fe8f5bd287081d118afbce8b91e543c0e700c9ba5f845140804b8`, ??), `FUZZ28-AUDIT.md` (12594 B, `e818ceedb312343a32f542d58e569f0e4cd219c30add1ddc2aaff7138eb8f412`, ??), `FUZZFIX28-AUDIT.md` (5329 B, `c44f6408ea5394c81b80baf9f77129916a53c89ac7788b00ec13bd8affd70861`, ??), `scripts/test-fuzzfix28.py` (6949 B, `f79491ba7b3f9b6e20b6f366cabbbcaacfe48292726da62731e5038316c9cb8a`, ??), `FUZZ29-AUDIT.md` (8789 B, `55c0b9941d6fc2663eef9e77afdc6c5dde5757608d7c490da3f39727fe5c1713`, ??), `FUZZFIX29-AUDIT.md` (5731 B, `4005850a666f4a4144572fe1e885e45f93eb95b2b5f515e565213de93e891008`, ??), `scripts/test-fuzzfix29.py` (12798 B, `fb1829f157334955e02347c754fc9a4a843c371635f463d5fa0a51006397948f`, ??), `FUZZ30-AUDIT.md` (6485 B, `268434c10d70eb221c70b914df3063e4ffc4c68f726fb9561b0c3584d7723b96`, ??), `FUZZFIX30-AUDIT.md` (4642 B, `90907c4e2340a2330b2baad3c2f8c9c22788df7358e2384a375fd237aef71145`, ??), `scripts/test-fuzzfix30.py` (8622 B, `41e2177ff3e506cf4a8d94bf631466bd5a3e7eb8d57b83a9221d39b436528593`, ??), `SUITEFIX2-AUDIT.md` (10533 B, `b7dcb6b346d48fb3a8d4a39d9120e99e2244da8876ddd16f5daeff8b34e30f57`, ??).
+- Per-file excluded at STEP0-final:
+  - Clean-tracked vs HEAD (already committed by PUSH353, not staged, 3): `scripts/check-acpi.py` (63925 B, LIVE `0212bd017288f29bfb947fe08f47247b1e9f41cb57bbf655d0668dbc05060000`), `scripts/make-production-image.py` (16183 B, LIVE `24ad2d4334c9c62850addd8477e066d7db62b2aa0c3c913211a6b1219690abb7`), `scripts/test-suitefix2.py` (3907 B, LIVE `56608672920e061cf3af527c7246701f58d1c62c468c264337dae95efc50bd1e`). NOTE prompt expected check-acpi/make-production-image "modified"; actual = clean (both committed in PUSH353 at exactly the expected shas) — actual governs.
+  - Absent/not-on-disk at STEP0-final (11): `FUZZ31-AUDIT.md`, `FUZZFIX31-AUDIT.md`, `scripts/test-fuzzfix31.py`, `FUZZ32-AUDIT.md`, `FUZZFIX32-AUDIT.md`, `scripts/test-fuzzfix32.py`, `FUZZ33-AUDIT.md`, `FUZZFIX33-AUDIT.md`, `scripts/test-fuzzfix33.py`, `HAKIOSORIG1-AUDIT.md`, `scripts/test-hakiosorig1.py` (HAKIOSORIG1 build lane still running concurrently — not disturbed; its clone scratch `tmp/phase-hakiosorig1/` state-excluded, no git ops on it).
+  - In-flight/unstable at STEP0-final: none in universe (0). All 15 present files identical (size+sha256) across polls 0–4.
+  - Modified-not-staged outside universe (2, pin files only): `scripts/suite-report.py`, `scripts/run-host-tests.py` (SUITEFIX2 pattern-fix edits, pending their own push; see Pinned blobs).
+  - HARD EXCLUDE, present/modified, not staged: `config/a71.env` (present, not tracked, 202 B), `acpi/ASSERTSCAN-AUDIT.md` (M), `scripts/test-winpe-image.py` (M), `scripts/fd-build-windows9.sh` (clean at STEP0, actual); always excluded: `out/**`, `tmp/**` (incl runner reports + `tmp/phase-hakiosorig1/` clone scratch), `logs/**`, `vendor/**`, Downloads, gitignored `acpi/*.aml` (0 present).
+- Stability: polls 0–4 (12 s) all identical 15 files/120023 B, HEAD unchanged; pre-commit staged-blob recheck == LIVE freeze bytes for all 15 (`logs/phase-push354-staged.log`). `logs/phase-push354-step0.log`. Actual list governs over expected 29.
+
+## Commit + push
+- Staged: `git add --sparse -- <whitelist>` only (never `-A`, never force); final staged set == 15-file STEP0 whitelist, staged blobs == LIVE freeze bytes (`logs/phase-push354-staged.log`).
+- Commit: `700baa6722586e3374a7fa8e36e44802c37a5183`
+  - Subject: `work: push353, fuzz27, fuzz28, fuzz29, fuzz30, suitefix2-audit` (from actual list)
+  - Parent: `b1e9d955ff2956c4f9467a63e151beedf2a2a577`
+  - Diff: exactly 15 files, 120023 B blobs, 2168 insertions, 0 deletions (`logs/phase-push354-commit.log`).
+- Push: no-force, `b1e9d95..700baa6 main -> main`; final `git ls-remote origin HEAD` == `700baa6722586e3374a7fa8e36e44802c37a5183` == HEAD (`logs/phase-push354-push.log`).
+
+## Pinned blobs (git show HEAD/COMMIT; LIVE at STEP0 quoted all actual)
+- `scripts/check-acpi.py`: `0212bd017288f29bfb947fe08f47247b1e9f41cb57bbf655d0668dbc05060000` (== LIVE STEP0 == committed, clean-tracked unchanged; expected pin match)
+- `scripts/make-production-image.py`: `24ad2d4334c9c62850addd8477e066d7db62b2aa0c3c913211a6b1219690abb7` (== LIVE STEP0 == committed, clean-tracked unchanged; expected pin match)
+- `scripts/suite-report.py`: pin/committed `81ce0b56f7a5e208cb8ab44902b9c2f820d0c25a2d0bd140a678cef40a79b24f`; LIVE STEP0 `aef92f901e38aa5fbe0eae3055f82b88ce87921de2a1ea42e7446b6a346a70c9` (15959 B, polls 0–4 stable) — pre-existing modified vs HEAD at STEP0, outside universe, not staged. Post-STEP0/concurrent-lane drift observed at harness time: LIVE `1d287e8f424d104c52f4c328996a9ab7edebea7f1f82bd73e9ddccb42cf3a05c` (18068 B) — NOTE only, not this lane's edit, not committed.
+- `scripts/run-host-tests.py`: pin/committed `e40540853c0f08c428ae4c98618516b04281d79417373f0df68dd6710757a538`; LIVE STEP0 `728632f5f595130f0f744645d5c2c383e8cc1e9161e5e2ba655bbbd09b31809e` — pre-existing modified vs HEAD at STEP0, outside universe, not staged; NOTE only.
+- `scripts/stage-drivers.py`: `55643c6c55976decba919ed98839d9c5b076dfc19dbade7d339d89f59cefa7cd` (== LIVE STEP0 == committed, clean-tracked unchanged)
+- `scripts/pack-bootimg.py`: `a024c9fa1476e9c0047d72d6c3f6793104a37944252caa460a0733c5cdbabe91` (== LIVE STEP0 == committed, clean-tracked unchanged)
+- LIVE rule in harness: committed pins verified on HEAD+COMMIT blobs for all 6; LIVE quoted at STEP0 (polls 0–4 identical for all 6); LIVE mismatch (pre-existing STEP0 modification for suite-report/run-host-tests; later concurrent-lane drift of suite-report) is NOTE only.
+
+## Harness
+- `scripts/test-push354.py` (stdlib only): whitelist in commit/HEAD tree 15/15, show/diff == whitelist, 6 pinned sha256 (HEAD+COMMIT plus LIVE/LIVE_STEP0 NOTE), exclusions absent (tree + diff; logs diff only), clean/absent/modified-not-staged step0 paths not in diff, blobs ≤1 MiB total 120023 B, remote==HEAD (ls-remote retried ≤3), commit parent/subject/ancestor.
+- Seed: `python3 scripts/test-push354.py --seed config` → rc1, `FAIL excluded-absent-tree bad=['config/a71.env']`, OVERALL FAIL (1 fail) — `logs/phase-push354-seed.log`.
+- Pass: rc0 OVERALL PASS — `logs/phase-push354-pass.log`.
+- Scratch `tmp/phase-push354/` removed, verified absent; post-cleanup rerun rc0 OVERALL PASS — `logs/phase-push354-cleanup.log`.
+
+## Deliverables (this lane, not in the PUSH354 commit)
+- `PUSH354-AUDIT.md` (this file) and `scripts/test-push354.py` — untracked, for PUSH355; `logs/phase-push354-*.log` (step0, staged, commit, push, seed, pass, cleanup).

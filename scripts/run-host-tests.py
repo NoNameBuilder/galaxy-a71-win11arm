@@ -39,7 +39,7 @@ EXCLUDED_SET = frozenset(EXCLUDED)
 # Copied, not imported: module name has a hyphen (needs importlib loader).
 SNAPSHOT_PREFIXES = ("test-push", "test-assets", "test-release",
                      "test-status", "test-shafix", "test-hangsynth",
-                     "test-feed")
+                     "test-feed", "test-testguide-push")
 
 
 def _is_snapshot(name):
