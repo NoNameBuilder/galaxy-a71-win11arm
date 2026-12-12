@@ -184,7 +184,7 @@ def load_report(path):
             if key not in r:
                 raise InputError(f"results[{i}] missing {key}")
         name, status = r["name"], r["status"]
-        if not isinstance(name, str) or not name:
+        if not isinstance(name, str) or not name.strip():
             raise InputError(f"results[{i}] missing name")
         if _has_lone_surrogate(name):
             raise InputError(f"results[{i}] name contains lone surrogate")
@@ -243,14 +243,25 @@ def load_report(path):
         raise InputError(
             f"summary mismatch RUN: report summary="
             f"{summary['RUN']!r} computed={len(results)}")
+    # Runner semantics (run-host-tests.py): DISCOVERED = all globbed,
+    # RUN = runnable subset, SKIP-EXCLUDED = excluded present, so
+    # DISCOVERED >= RUN + SKIP-EXCLUDED always.
+    if summary["DISCOVERED"] < summary["RUN"] + summary["SKIP-EXCLUDED"]:
+        raise InputError(
+            f"summary mismatch DISCOVERED: report summary="
+            f"{summary['DISCOVERED']!r} < RUN+SKIP-EXCLUDED="
+            f"{summary['RUN'] + summary['SKIP-EXCLUDED']!r}")
     return results
+
+
+_ONE_LINE_TABLE = {i: 32 for i in range(32) if i != 9}
+_ONE_LINE_TABLE[127] = 32
 
 
 def _one_line(s):
     # Text mode only: collapse CR/LF and C0 controls (tab kept) so a
     # crafted name/head cannot forge extra output lines. --json unchanged.
-    return "".join(" " if (c in "\r\n" or (ord(c) < 32 and c != "\t")
-                        or ord(c) == 127) else c for c in s)
+    return s.translate(_ONE_LINE_TABLE)
 
 
 def head_of(r):
@@ -269,6 +280,10 @@ def main(argv=None):
                         help="also print grouped snapshot subcluster "
                              "counts (never member names)")
     args = parser.parse_args(argv)
+    try:  # keep rc0 complete under non-UTF-8 stdout encodings
+        sys.stdout.reconfigure(errors="backslashreplace")
+    except (AttributeError, OSError, ValueError):
+        pass
     try:
         results = load_report(args.report)
         counts, fail_real, timeout_real, clusters = classify(results)
@@ -296,10 +311,10 @@ def main(argv=None):
     print(f"PASS {counts['PASS']}")
     print(f"FAIL-REAL {len(fail_real)}")
     for r in fail_real:
-        print(f"- {r['name']}{head_of(r)}")
+        print(f"- {_one_line(r['name'])}{head_of(r)}")
     print(f"TIMEOUT-REAL {len(timeout_real)}")
     for r in timeout_real:
-        print(f"- {r['name']}{head_of(r)}")
+        print(f"- {_one_line(r['name'])}{head_of(r)}")
     print(f"EXCLUDED snapshot-scoped-by-design {snapshot_total}")
     print(f"EXCLUDED live-tmp-state {clusters.get('live-tmp-state', 0)}")
     print(f"EXCLUDED race-concurrent-edit "

@@ -5,7 +5,10 @@ Stdlib only. Parse guide rows (name, size, sha256, oversize flag), assert
 live sha256+size match, oversize == size>1533952 for boot imgs (winpe
 carrier exempt per ASSETS-AUDIT §4), footnote verbatim tokens, and no
 unlisted live img (a71-esp-rehearsal.img allowlisted: ASSETS §1 live
-table, excluded from §4 paste block / guide rows by design).
+table, excluded from §4 paste block / guide rows by design). GUIDECUR1
+candidate-table rows (boot13-16, different column order, no oversize
+column) are parsed too: sha/size/live asserts run, flag assert skipped
+for candidate-only rows.
 --seed: tmp guide copy with first row sha first char flipped -> FAIL rc1.
 Scratch only tmp/phase-guide12/ (self-cleaned).
 """
@@ -37,11 +40,19 @@ def sha256_file(p):
     return h.hexdigest()
 
 ROW = re.compile(r"\| `out/([^`]+)` \| (\d+) B( ⚠ oversize)? \| `([0-9a-f]{64})`")
+# GUIDECUR1 candidate table (after the assets table): name | FD | sha | size.
+CAND_ROW = re.compile(r"\| `out/([^`]+)` \| [^|]* \| `([0-9a-f]{64})` \| (\d+) B")
 
 def parse_rows(text):
     sec = text.split("## Boot image assets", 1)[-1] if "## Boot image assets" in text else ""
-    return {m.group(1): (int(m.group(2)), m.group(3) is not None, m.group(4))
+    rows = {m.group(1): (int(m.group(2)), m.group(3) is not None, m.group(4))
             for m in ROW.finditer(sec)}
+    for m in CAND_ROW.finditer(sec):
+        # Assets-table entry wins on duplicates (it carries the oversize
+        # flag); candidate-only rows get oversize=None (flag check skipped,
+        # sha/size/live checks still run).
+        rows.setdefault(m.group(1), (int(m.group(3)), None, m.group(2)))
+    return rows
 
 def verify(guide_path):
     text = guide_path.read_text(errors="replace") if guide_path.is_file() else ""
@@ -56,7 +67,7 @@ def verify(guide_path):
         check(f"{name} sha256-prefix8", live_sha[:8] == sha[:8], f"live={live_sha[:8]} guide={sha[:8]}")
         check(f"{name} sha256-full", live_sha == sha, f"live={live_sha} guide={sha}")
         check(f"{name} size", live_size == size, f"live={live_size} guide={size}")
-        if name not in CARRIER:
+        if name not in CARRIER and oversize is not None:
             check(f"{name} oversize-flag", oversize == (size > PROVEN_FIT),
                   f"flag={oversize} size={size} proven_fit={PROVEN_FIT}")
     if guide_path == GUIDE:

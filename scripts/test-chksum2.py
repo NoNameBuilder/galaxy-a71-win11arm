@@ -21,7 +21,7 @@ FDS = {  # name: (path, sha256, inner FvLength, inner FFS count)
     "windows10": ("out/SILICIUM_UEFI-windows10.fd",
                   "11e997300a25db0125d674b1c28aaaa0837b322ad62689d631f56730d73ed1dd", 0x8AC000, 95),
     "windows11": ("out/SILICIUM_UEFI-windows11.fd",
-                  "5989059b2c50f770c6deff5f02b091fe588cfa177bc0598f67d9c99425250da1", 0x8CE000, 97),
+                  "b6444567515dec196b9ff4b470385e938053e1e95f454dacd1640df720132a82", 0x8CE000, 97),
 }
 FV_IMAGE_GUID = uuid.UUID("9E21FD93-9C72-4C15-8C4B-E77F1DB2D792")
 LZMA_GUID = uuid.UUID("EE4E5898-3914-4259-9D6E-DC7BD79403CF")

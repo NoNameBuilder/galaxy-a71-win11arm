@@ -143,7 +143,8 @@ def make_resolver(root):
 
 def parse_chain(root, plat_dsc, target="DEBUG", secureboot="0"):
     """Effective PCDs for a plat DSC under root (tmp copies). TARGET=DEBUG is
-    the project fd-build default (fd-build-windows8.sh FD_BUILD_TYPE:-DEBUG);
+    the project canonical fd-build default (fd-build-windows11.sh
+    FD_BUILD_TYPE:-DEBUG, sha256 f047066b… per FD11BUILD2-AUDIT.md);
     ENABLE_SECUREBOOT=0 matches project build and sister default."""
     resolve = make_resolver(root)
     defines = {"TARGET": target, "ENABLE_SECUREBOOT": secureboot}
@@ -475,9 +476,9 @@ def main():
     shim_src = txt("BootShim/BootShim.S")
     shim_check(".quad FD_BASE" in shim_src and ".quad FD_SIZE" in shim_src,
                "BootShim.S kernel-header quads FD_BASE/FD_SIZE")
-    fdbuild = (PROJ / "scripts" / "fd-build-windows8.sh").read_text(errors="ignore")
+    fdbuild = (PROJ / "scripts" / "fd-build-windows11.sh").read_text(errors="ignore")
     shim_check("FD_BASE=0x9FC00000" in fdbuild and "FD_SIZE=0x300000" in fdbuild
-               and "FD_BLOCKS=768" in fdbuild, "fd-build-windows8 hardcoded FD geometry == toml")
+               and "FD_BLOCKS=768" in fdbuild, "fd-build-windows11 hardcoded FD geometry == toml")
     print(f"BOOTSHIM_MISMATCHES={mismatches}")
     check(mismatches == EXPECTED_BOOTSHIM_MISMATCHES,
           f"BootShim mismatches == {EXPECTED_BOOTSHIM_MISMATCHES} (got {mismatches})")

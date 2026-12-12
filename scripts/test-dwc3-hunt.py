@@ -15,9 +15,11 @@ Asserts:
   - depex GUID overlap >= 12/13 vs a71 stock UsbfnDwc3Dxe.depex (Mu tree)
   - pair size <= FD9 FVMAIN_COMPACT compressed headroom (DE/FVSIZE lane)
   - patches/a71pkg-dwc3-host.patch applies rc0 on pristine tmp copies of
-    a71Pkg DXE.inc/APRIORI.inc (stacked after fv-trim/xhci-input when
-    those patch files are present in patches/), pair ordered before
-    UsbBusDxe, UsbfnDwc3Dxe still present.
+    a71Pkg DXE.inc/APRIORI.inc + SiliciumPkg.dsc.inc (xhci-input's second
+    target; stacked after fv-trim-fix/xhci-input per the FD11 canonical
+    order in scripts/fd-build-windows11.sh, when those patch files are
+    present in patches/), pair ordered before UsbBusDxe, UsbfnDwc3Dxe
+    still present.
 --seed flips one byte of the expected emulation GUID constant; the GUID
 assert must then FAIL. Exit: 0 PASS, 1 FAIL, 2 BLOCKED.
 """
@@ -36,6 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCRATCH = ROOT / "tmp/phase-dwc3"
 DXE_REL = "Platforms/Samsung/a71Pkg/Include/DXE.inc"
 APRIORI_REL = "Platforms/Samsung/a71Pkg/Include/APRIORI.inc"
+DSC_INC_REL = "Silicon/Silicium/SiliciumPkg/SiliciumPkg.dsc.inc"
 EMU_INF = "Binaries/a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.inf"
 XHCI_INF = "Binaries/a71/QcomPkg/Drivers/XhciDxe/XhciDxe.inf"
 USBBUS_INF = "MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe.inf"
@@ -273,12 +276,12 @@ def main():
         work = SCRATCH / "harness-patchtest"
         if work.exists():
             shutil.rmtree(work)
-        for rel in (DXE_REL, APRIORI_REL):
+        for rel in (DXE_REL, APRIORI_REL, DSC_INC_REL):
             dst = work / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(mu_src / rel, dst)
         stack = []
-        for cand in ("a71pkg-fv-trim.patch", "a71pkg-xhci-input.patch"):
+        for cand in ("a71pkg-fv-trim-fix.patch", "a71pkg-xhci-input.patch"):
             p = ROOT / "patches" / cand
             if p.is_file():
                 stack.append(p)

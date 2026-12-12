@@ -284,7 +284,10 @@ def main(argv=None):
     try:
         r = run(["git", "clone", "--depth", "1", UKE_URL, str(CLONE)])
         if r.returncode == 0:
-            run(["git", "-C", str(CLONE), "checkout", "-q", UKE_COMMIT])
+            # Depth-1 clone holds only the branch tip: checkout of the pinned
+            # commit fails silently ("reference not found") until fetched.
+            run(["git", "-C", str(CLONE), "fetch", "--depth", "1", "origin", UKE_COMMIT])
+            run(["git", "-C", str(CLONE), "checkout", "-q", "FETCH_HEAD"])
             head = run(["git", "-C", str(CLONE), "rev-parse", "HEAD"]).stdout.strip()
             emit("PASS" if head == UKE_COMMIT else "FAIL", "clone-pin", f"HEAD={head}")
             r1 = run(["git", "-C", str(CLONE), "apply", "--check", str(PATCH1)])

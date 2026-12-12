@@ -22,7 +22,7 @@ AUDIT = ROOT / "HOSTGUIDE-AUDIT.md"
 GUIDE = ROOT / "WINDOWS-HOST-GUIDE.md"
 STAGE = ROOT / "scripts" / "stage-drivers.py"
 SCRATCH = ROOT / "tmp" / "phase-hostguide"
-STAGE_SHA = "7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39"
+STAGE_SHA = "9d873d38645b322852cace8ef5da89005771c56230ccffe4cb45bbe6493e7bc5"
 SEVERITIES = ("blocks-user", "stale-harmless", "ok")
 
 failures = []

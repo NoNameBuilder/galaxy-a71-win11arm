@@ -657,7 +657,7 @@ def moorea_tables(mdir, iasl):
     with tempfile.TemporaryDirectory() as td:
         for aml in amls:
             try:
-                r = subprocess.run([iasl, "-d", "-p", td + "/", str(aml)],
+                r = subprocess.run([iasl, "-d", "-p", td + "/" + aml.stem, str(aml)],
                                    capture_output=True, text=True, errors="replace", timeout=10)
             except (OSError, subprocess.TimeoutExpired):
                 continue
@@ -1263,7 +1263,9 @@ def main(argv=None):
         emit("FAIL", "moorea", f"--moorea dir not found: {moorea_dir}")
     elif moorea_dir.exists():
         tables = moorea_tables(moorea_dir, iasl)
-        if not tables:
+        if not tables and moorea_explicit:
+            emit("FAIL", "moorea-parsed-0", f"no .dsl/.aml tables parsed in {moorea_dir} (--moorea explicit)")
+        elif not tables:
             emit("WARN", "moorea", f"no .dsl/.aml tables parsed in {moorea_dir}")
         dsl_paths = set(registry)
         for sig in EXPECTED_MOOREA_TABLES:

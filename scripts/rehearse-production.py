@@ -44,6 +44,12 @@ EXPECTED_FINAL = [("ESP", 0, 34, 1048609), ("Windows", 1, 1048610, 1058849),
 STEP = 0
 
 
+class _Parser(argparse.ArgumentParser):
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        self.exit(1, f"{self.prog}: error: {message}\n")
+
+
 class Fail(Exception):
     def __init__(self, step, rc, msg):
         super().__init__(msg); self.step, self.rc, self.msg = step, rc, msg
@@ -70,7 +76,7 @@ def fail(msg, rc=1):
 def run_raw(cmd):
     print(f"STEP{STEP} RUN " + " ".join(str(c) for c in cmd), flush=True)
     try:
-        r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, timeout=55)
+        r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, errors="replace", timeout=55)
     except (OSError, subprocess.TimeoutExpired) as e:
         fail(f"cannot run {cmd}: {e}")
     for ln in (r.stdout + r.stderr).splitlines():
@@ -121,7 +127,7 @@ def load_deploy():
         spec = importlib.util.spec_from_file_location("a71_deploy_winpe_pe", SCRIPTS / "deploy-winpe-pe.py")
         mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
         return mod
-    except Exception as e:
+    except (Exception, SystemExit) as e:
         fail(f"cannot import GPT parser scripts/deploy-winpe-pe.py: {e}")
 
 
@@ -142,7 +148,9 @@ def print_entries(entries):
 
 def main(argv=None):
     global STEP
-    ap = argparse.ArgumentParser(description=__doc__)
+    try: sys.stdout.reconfigure(errors="backslashreplace")
+    except Exception: pass
+    ap = _Parser(description=__doc__)
     ap.add_argument("--workdir", default=str(SCRATCH / "run1"),
                     help="scratch workdir (default tmp/phase-prod-rehearse2/run1)")
     a = ap.parse_args(argv)
@@ -152,10 +160,10 @@ def main(argv=None):
     if workdir == Path("/") or not inside:
         print(f"REHEARSAL-FAIL step0 rc=1 workdir refused: {workdir} (rule: must be under {SCRATCH} or {SCRATCH2})")
         return 1
-    workdir.mkdir(parents=True, exist_ok=True)
     iso, img, pe_image = workdir / "synth.iso", workdir / "prod.img", workdir / "pe-synth.bin"
-    dep = load_deploy()
     try:
+        workdir.mkdir(parents=True, exist_ok=True)
+        dep = load_deploy()
         # STEP1: synthetic ISO (real deterministic bytes, streamed) + layout math.
         STEP = 1
         assert TOTAL_SECTORS * SECTOR == 1382023168
