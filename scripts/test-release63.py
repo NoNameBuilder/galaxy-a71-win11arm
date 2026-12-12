@@ -13,7 +13,7 @@ TOKENS = [
  'GATE-CRITERIA: 7','HOST-GATES-CHECKED: 5','CLOSED-EVIDENCE-PRESENT: 0','STILL-BLOCKED: 4',
  'EVIDENCE-FORM-UNPRODUCIBLE-HERE: 1','DEVICE-SNAPSHOT-BLOCKED: 2','PASS: 0 BLOCKED: 7',
  'CHANGED: 0','UNCHANGED: 7','BLOCKER-REFINED: 0','READINESS-CHAIN: PRESENT-L1-L5','CHAIN-STATE-CHANGED: 0',
- 'PRESENT-L1-L5','OUTCOME-CURRENT','PHOTO-CURRENT','SPEC-CURRENT','BOOT-SIZE-NOT-FOUND',
+ 'PRESENT-L1-L5','OUTCOME-CURRENT','PHOTO-CURRENT','RUNBOOK-CURRENT','SPEC-CURRENT','BOOT-SIZE-NOT-FOUND','gaps-not-stale','GAPS-NOT-STALE',
  'v0.1.0-alpha','v0.2.0-alpha ABSENT','v0.2.0-alpha-absent',
  'readlink=mu_basecore-89034cbb',"['mu_basecore-89034cbb', 'mu_basecore-8f10084c']",
  'cfb93724a06ff86ff5ba971413368a7809ee42a5','lexists=True',
@@ -24,13 +24,13 @@ TOKENS = [
  '36a8fc07720956b809b2832f6426d87af631755b707ea7a6ce421eef04f333fa','descriptor count 87 both methods',
  '1564672 r09rev token','3145728 B','BOOT_bytes = parsed_int × F','`APPLICABLE-4096` line 528',
  'BOOT_bytes=67108864','rejected 512B candidate 8388608','67108864','8388608','16384','size-GO ≠','spec ≠ dump','spec ≠ evidence',
- '`RELEASE61-AUDIT.md`','28887 B 272 lines','evidence words only','measured-dump-governs',
- 'snapshot-or-absent','6205 B 89 lines','11659 B 120 lines','cfdbd53255a7923924e467483b7e52ccb9d1950f','cfdbd53','d8f87e528cec20dd158bd5cbac672e2c0bd57567','d8f87e5','cc38b5bb577b829aeac3ee33512d49beff0aa393','cc38b5b','51107 B 616 lines',
- '`OUTCOMERC5-AUDIT.md` source | PRESENT at snapshot','`OUTCOME-CURRENT` there',
- '`PHOTOREC8-AUDIT.md` sibling | PRESENT at snapshot','`PHOTO-CURRENT` there',
- '`STATUS70-AUDIT.md` sibling | PRESENT at snapshot','STATUS70 PRESENT at snapshot',
- 'OUTCOMERC5','PHOTOREC8','STATUS70','RELEASE61','RELEASE62','PITGATE7','STOP all',
- 'tmp/phase-release62/','test-release62','389 B junk','0 BOOT entries','mtime_ns=1797012606081462440',
+ '`RELEASE62-AUDIT.md`','29037 B 272 lines','evidence words only','measured-dump-governs',
+ 'snapshot-or-absent','11659 B 120 lines','8292 B 103 lines','cfdbd53255a7923924e467483b7e52ccb9d1950f','cfdbd53','d8f87e528cec20dd158bd5cbac672e2c0bd57567','d8f87e5','9c3d5ffa410b84f2a90885fe2502bff4c666758b','9c3d5ff',
+ '`PHOTOREC8-AUDIT.md` sibling | PRESENT at snapshot','PHOTOREC8 `PHOTO-CURRENT` (`PHOTO-CURRENT` no dump',
+ '`PHONEREADY10-AUDIT.md` sibling | PRESENT at snapshot','PHONEREADY10 `RUNBOOK-CURRENT`',
+ '`STATUS71-AUDIT.md` sibling | ABSENT at snapshot','STATUS71 ABSENT at snapshot','STATUS71-AUDIT.md',
+ 'OUTCOMERC5','PHOTOREC8','PHONEREADY10','STATUS71','RELEASE62','RELEASE63','PITGATE7','STOP all','651c755cec6e71caea4188c460d966e09af1c0d259d7e6a577defbe66fa90ebe','651c755c',
+ 'tmp/phase-release63/','test-release63','389 B junk','0 BOOT entries','mtime_ns=1797012606081462440','no fd12','no standalone `(A1)`',
  'G2-NOT-LANDED','PIT-BOOT-OVERSIZE','with G2 landed','335784',
  'CHAIN-L1-FEED-NAME=PRESENT-SYMLINK','CHAIN-L2-GENFW-BINARY=PRESENT','CHAIN-L3-GENFDS-AT-EXPECTED=PRESENT-VIA-SYMLINK',
  'CHAIN-L4-R09-RETRY=PRESENT-BUILD','CHAIN-L5-FD12=PRESENT-PASS','PRESENT-SYMLINK','PRESENT-VIA-SYMLINK','PRESENT-BUILD','PRESENT-PASS',
@@ -71,7 +71,7 @@ def live_checks(chk):
     r09=ROOT/"out"/"Mu-a71-boot-r09rev.img"; chk(os.path.lexists(r09) and "Mu-a71-boot-r09rev.img" in out_names,"live L4 r09rev PRESENT-BUILD in out/ listdir")
     if r09.exists(): chk(r09.stat().st_size==1564672,f"live L4 r09rev stat size 1564672 ({r09.stat().st_size})")
     fd12=ROOT/"out"/"Mu-a71-boot12-fd12.img"; chk(fd12.exists() and fd12.stat().st_size==1564672,f"live L5 boot12-fd12 PRESENT-PASS stat 1564672 no hash ({fd12.stat().st_size if fd12.exists() else 'ABSENT'})")
-    for nm in ("RELEASE61-AUDIT.md","OUTCOMERC5-AUDIT.md","PHOTOREC8-AUDIT.md","STATUS70-AUDIT.md"):
+    for nm in ("RELEASE62-AUDIT.md","PHOTOREC8-AUDIT.md","PHONEREADY10-AUDIT.md","STATUS71-AUDIT.md"):
         p=ROOT/nm; print(f"info live {nm} present={p.exists()} size={p.stat().st_size if p.exists() else 'ABSENT'} (snapshot-or-absent, printed only)")
     tg=ROOT/"TEST-GUIDE.md"
     if tg.exists():
@@ -85,7 +85,7 @@ def live_checks(chk):
         gp=ROOT/gn
         if gp.exists():
             gt=gp.read_text(errors="replace")
-            chk(all(gt.count(t)==0 for t in ("WEBSTOCK1","SLOT-ORDER-PROVEN","STOCKAP-AUDIT.md","e965bdc6","DEVSESS7","DEVSESS8","DEVSESS9","DEVSESS10","OUTCOMERC2","OUTCOMERC3","OUTCOMERC4","OUTCOMERC5","PHOTOREC5","PHOTOREC7","PHOTOREC8","PHOTO-CURRENT","OUTCOME-CURRENT","STATUS58","STATUS61","RELEASE49","STATUS56","RELEASE51","RELEASE53","RELEASE54","RELEASE55","RELEASE56","RELEASE57","RELEASE58","RELEASE59","RELEASE60","RELEASE61","RELEASE62","STOCKREADY7","STOCKREADY8","PHONEREADY6","PHONEREADY7","PHONEREADY8","PHONEREADY9","STATUS63","STATUS66","STATUS67","STATUS69","STATUS70","STOCKSESS8","STOCKSESS9","SPEC-CURRENT","STATUS64","STATUS65","RUNBOOK-CURRENT","PITGATE5","PITGATE6","PITGATE7","RELRC1","STATUS60","RELEASE52","STOCKSESS6","STOCKZIP1","CP-PRESENT: NO","slot readiness 2/4","SUPPLY-SOURCE-FOUND","WEBSTOCK2","CP_A715FXXSBDXB1_CP26043001")),f"live guide {gn} stable-zero counts 0")
+            chk(all(gt.count(t)==0 for t in ("WEBSTOCK1","SLOT-ORDER-PROVEN","STOCKAP-AUDIT.md","e965bdc6","DEVSESS7","DEVSESS8","DEVSESS9","DEVSESS10","OUTCOMERC2","OUTCOMERC3","OUTCOMERC4","OUTCOMERC5","PHOTOREC5","PHOTOREC7","PHOTOREC8","PHOTO-CURRENT","OUTCOME-CURRENT","STATUS58","STATUS61","RELEASE49","STATUS56","RELEASE51","RELEASE53","RELEASE54","RELEASE55","RELEASE56","RELEASE57","RELEASE58","RELEASE59","RELEASE60","RELEASE61","RELEASE62","RELEASE63","STOCKREADY7","STOCKREADY8","PHONEREADY6","PHONEREADY7","PHONEREADY8","PHONEREADY9","PHONEREADY10","STATUS63","STATUS66","STATUS67","STATUS69","STATUS70","STATUS71","STOCKSESS8","STOCKSESS9","SPEC-CURRENT","STATUS64","STATUS65","RUNBOOK-CURRENT","PITGATE5","PITGATE6","PITGATE7","RELRC1","STATUS60","RELEASE52","STOCKSESS6","STOCKZIP1","CP-PRESENT: NO","slot readiness 2/4","SUPPLY-SOURCE-FOUND","WEBSTOCK2","CP_A715FXXSBDXB1_CP26043001")),f"live guide {gn} stable-zero counts 0")
             print(f"info live guide {gn} lines={len(gt.splitlines())} size585={gt.count('5853721210')} meta={gt.count('_meta_OS13')} APYES={gt.count('AP-PRESENT: YES')} stale={gt.count('stock AP is absent')}")
     tg_txt=(ROOT/"TEST-GUIDE.md").read_text(errors="replace") if (ROOT/"TEST-GUIDE.md").exists() else ""
     chk(len(tg_txt.splitlines())==661 and tg_txt.count("stock AP is absent")==1 and tg_txt.count("AP-PRESENT: YES")==0 and tg_txt.count("5853721210")==0 and tg_txt.count("_meta_OS13")==0,"live TEST-GUIDE 661 stale 1 APYES/size/meta 0")
@@ -93,18 +93,18 @@ def live_checks(chk):
     if bp.exists():
         bt=bp.read_text(errors="replace"); bl=bt.splitlines()
         chk(len(bl)==543 and bt.count("stock AP is absent")==0 and bt.count("AP-PRESENT: YES")==1 and bt.count("5853721210")==1 and bt.count("_meta_OS13")==1,"live BISECT 543 GUIDE45 AP fold")
-    r61=ROOT/"RELEASE61-AUDIT.md"
-    if r61.exists():
-        t=r61.read_text(errors="replace"); chk("PASS: 0 BLOCKED: 7" in t and "READINESS-CHAIN: PRESENT-L1-L5" in t and "CHANGED: 0" in t and "UNCHANGED: 7" in t,"live RELEASE61 PASS0 BLOCKED7 PRESENT-L1-L5 tokens")
-        chk("BOOT-SIZE-NOT-FOUND" in t and "389 B" in t,"live RELEASE61 PIT 389B rc2 token")
-    else: chk(False,"live RELEASE61 exists")
-    oc5=ROOT/"OUTCOMERC5-AUDIT.md"
-    if oc5.exists(): chk("OUTCOME-CURRENT" in oc5.read_text(errors="replace"),"live OUTCOMERC5 OUTCOME-CURRENT token")
-    else: chk(False,"live OUTCOMERC5 exists")
+    r62=ROOT/"RELEASE62-AUDIT.md"
+    if r62.exists():
+        t=r62.read_text(errors="replace"); chk("PASS: 0 BLOCKED: 7" in t and "READINESS-CHAIN: PRESENT-L1-L5" in t and "CHANGED: 0" in t and "UNCHANGED: 7" in t,"live RELEASE62 PASS0 BLOCKED7 PRESENT-L1-L5 tokens")
+        chk("BOOT-SIZE-NOT-FOUND" in t and "389 B" in t,"live RELEASE62 PIT 389B rc2 token")
+    else: chk(False,"live RELEASE62 exists")
     pr8=ROOT/"PHOTOREC8-AUDIT.md"
     if pr8.exists(): chk("PHOTO-CURRENT" in pr8.read_text(errors="replace"),"live PHOTOREC8 PHOTO-CURRENT token")
-    else: print("info live PHOTOREC8-AUDIT.md ABSENT (snapshot-or-absent, printed only)")
-    p70=ROOT/"STATUS70-AUDIT.md"; print(f"info live STATUS70-AUDIT.md present={p70.exists()} size={p70.stat().st_size if p70.exists() else 'ABSENT'} (snapshot-or-absent, printed only, never asserted live)")
+    else: chk(False,"live PHOTOREC8 exists")
+    ph10=ROOT/"PHONEREADY10-AUDIT.md"
+    if ph10.exists(): chk("RUNBOOK-CURRENT" in ph10.read_text(errors="replace"),"live PHONEREADY10 RUNBOOK-CURRENT token")
+    else: chk(False,"live PHONEREADY10 exists")
+    p71=ROOT/"STATUS71-AUDIT.md"; print(f"info live STATUS71-AUDIT.md present={p71.exists()} size={p71.stat().st_size if p71.exists() else 'ABSENT'} (snapshot-or-absent, printed only, never asserted live)")
     print(f"info live HEAD {(subprocess.run(['git','-C',str(ROOT),'rev-parse','HEAD'],capture_output=True,text=True).stdout.strip())} (volatile, printed not asserted)")
     pit=ROOT/"tmp"/"phase-flash-pit.txt"; chk(pit.exists() and pit.stat().st_size==389,f"live PIT dump stat 389B junk ({pit.stat().st_size if pit.exists() else 'ABSENT'})")
     if pit.exists():
@@ -159,7 +159,7 @@ def main():
     text=AUDIT.read_text()
     if "--seed" in sys.argv:
         before=AUDIT.read_bytes(); seeded=text.replace("PRESENT-L1-L5","PRESENT-L1-L4"); flipped=seeded!=text
-        TMP.mkdir(parents=True,exist_ok=True); seed=TMP/"seed-RELEASE62-AUDIT.md"; seed.write_text(seeded)
+        TMP.mkdir(parents=True,exist_ok=True); seed=TMP/"seed-RELEASE63-AUDIT.md"; seed.write_text(seeded)
         print(f"seed: flipped PRESENT-L1-L5 token in {seed}")
         try:
             fails=verify(seed.read_text()) if flipped else ["seed flip PRESENT-L1-L5 -> PRESENT-L1-L4 did not apply"]

@@ -44,7 +44,8 @@ prerun) and run at their turns PASS. No landing between prerun and a turn.
 - HEAD end: `9c3d5ffa410b84f2a90885fe2502bff4c666758b`
   (`logs/phase-health90-end.log`; runner HEAD-at-turn captures
   `9c3d5ffa410b84f2a90885fe2502bff4c666758b` at every turn, unchanged
-  to HEAD-end capture; final cleanup capture same SHA).
+  to HEAD-end capture; cleanup capture later `36cbb9636f2256aaafe85f37249f2a323549e95e`
+  (`logs/phase-health90-cleanup.log`, HEAD moved after runner end, before cleanup).
 - ABSENT-SKIP: 2 at run turn — `scripts/test-shafix58.py`,
   `scripts/test-status71.py` ABSENT at turn (not run);
   substitute `scripts/test-stockready2.py` PRESENT 8236 B at
