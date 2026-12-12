@@ -1,0 +1,31 @@
+--- a/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
++++ b/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+@@ -72,10 +72,6 @@
+   // (0x96100000+0x1600000 below the heap) stays as-is. Heap ends
+   // unchanged (0x97700000+0x4500000), partitioned exactly:
+   // 0x800000 + 0x2800000 + 0x180000 + 0x80000 + 0x1300000.
+-  {"PIL CDSP Heap Tail", 0x97700000, 0x00800000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
+-  {"PIL ADSP", 0x97F00000, 0x02800000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
+-  {"WLAN MSA", 0x9A700000, 0x00180000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
+-  {"PIL NPU", 0x9A880000, 0x00080000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
+   // IPA/GPU firmware regions inside the DXE Heap Upper Conv tail
+   // (runtime DT: pil_ipa_fw_mem 0x9A900000+0x10000, pil_ipa_gsi_mem
+   // 0x9A910000+0x5000, pil_gpu_mem 0x9A915000+0x2000; traced in
+@@ -84,16 +80,13 @@
+   // to Windows before PIL/Zap loads them. Heap ends unchanged
+   // (0x9A900000+0x1300000), partitioned exactly:
+   // 0x10000 + 0x5000 + 0x2000 + 0x12E9000.
+-  {"PIL IPA FW", 0x9A900000, 0x00010000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
+-  {"PIL IPA GSI", 0x9A910000, 0x00005000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
+-  {"PIL GPU", 0x9A915000, 0x00002000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
+   // Sec.c InitializeMemory locates the UEFI heap by exact
+   // name ("DXE Heap"/"DXE_Heap"); the fwregions split renamed
+   // the only remaining Conv heap segment "DXE Heap Upper",
+   // so that lookup failed and SEC returned before HOBs.
+   // Name this Conv segment "DXE Heap" (no code looks up
+   // "DXE Heap Upper"). Reserv carves above unchanged.
+-  {"DXE Heap", 0x9A917000, 0x012E9000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
++  {"DXE Heap", 0x97700000, 0x04500000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+   {"Sched Heap", 0x9BC00000, 0x00400000, AddMem, SYS_MEM, SYS_MEM_CAP, BsData, WRITE_BACK_XN},
+   {"Display Reserved", 0x9C000000, 0x01800000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_THROUGH_XN},
+   {"FV Region", 0x9F800000, 0x00200000, AddMem, SYS_MEM, SYS_MEM_CAP, BsData, WRITE_BACK_XN},
