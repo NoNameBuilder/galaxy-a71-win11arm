@@ -1,0 +1,64 @@
+--- a/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
++++ b/Silicon/Silicium/SiliciumPkg/Sec/Sec.c
+@@ -73,6 +73,7 @@
+   }
+ 
+   // Initialize HOB List
++  DEBUG ((EFI_D_WARN, "T01 SEC heap-found\n"));
+   HobList = HobConstructor ((VOID *)UefiMemoryBase, UefiMemorySize, (VOID *)UefiMemoryBase, (VOID *)(UefiMemoryBase + UefiMemorySize));
+   PrePeiSetHobList (HobList);
+ 
+@@ -149,6 +150,7 @@
+   }
+ 
+   // Load DXE Core
++  DEBUG ((EFI_D_WARN, "T02 SEC DxeCore-load start\n"));
+   Status = LoadDxeCoreFromFv (NULL, 0);
+   if (EFI_ERROR (Status)) {
+     DEBUG ((EFI_D_ERROR, "Failed to Load DXE Core! Status = %r\n", Status));
+--- a/Mu_Basecore/EmbeddedPkg/Library/PrePiLib/PrePiLib.c
++++ b/Mu_Basecore/EmbeddedPkg/Library/PrePiLib/PrePiLib.c
+@@ -150,6 +150,7 @@
+ 
+   DEBUG ((DEBUG_INFO | DEBUG_LOAD, "Loading DxeCore at 0x%10p EntryPoint=0x%10p\n", (VOID *)(UINTN)ImageAddress, (VOID *)(UINTN)EntryPoint));
+ 
++  DEBUG ((DEBUG_INFO | DEBUG_LOAD, "T03 SEC DxeCore-load end\n"));
+   Hob = GetHobList ();
+   if (StackSize == 0) {
+     // User the current stack
+--- a/Mu_Basecore/MdeModulePkg/Core/Dxe/Gcd/Gcd.c
++++ b/Mu_Basecore/MdeModulePkg/Core/Dxe/Gcd/Gcd.c
+@@ -2877,6 +2877,7 @@
+   //
+   // Cache the PHIT HOB for later use
+   //
++  DEBUG ((DEBUG_INFO, "T05 GCD init start\n"));
+   PhitHob = (EFI_HOB_HANDOFF_INFO_TABLE *)(*HobStart);
+ 
+   //
+@@ -3016,6 +3017,7 @@
+     }
+   }
+ 
++  DEBUG ((DEBUG_INFO, "T06 GCD add-loop end MemoryLength=0x%lx\n", MemoryLength));
+   //
+   // Allocate first memory region from the GCD by the DXE core
+   //
+--- a/Mu_Basecore/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c
++++ b/Mu_Basecore/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c
+@@ -249,6 +249,7 @@
+   //
+   // Setup the default exception handlers
+   //
++  DEBUG ((DEBUG_INFO, "T04 DxeCore entry\n"));
+   VectorInfoList = NULL;
+   GuidHob        = GetNextGuidHob (&gEfiVectorHandoffInfoPpiGuid, HobStart);
+   if (GuidHob != NULL) {
+@@ -321,6 +322,7 @@
+   PERF_CROSSMODULE_END ("PEI");
+   PERF_CROSSMODULE_BEGIN ("DXE");
+ 
++  DEBUG ((DEBUG_INFO, "T07 pre-MemoryBaseAddress\n"));
+   //
+   // Log MemoryBaseAddress and MemoryLength again (from
+   // CoreInitializeMemoryServices()), now that library constructors have

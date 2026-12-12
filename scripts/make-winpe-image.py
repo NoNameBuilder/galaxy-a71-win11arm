@@ -190,45 +190,53 @@ def main():
     print(f"INFO  pe-dir file count: {n_pe_files}")
 
     screen = work / "pe-tree"
-    work.mkdir(parents=True, exist_ok=True)
+    # ponytail: --work-dir inside --pe-dir makes copytree recurse into its own output; fail fast instead of RecursionError (upgrade: copytree ignore callback if nested work ever legitimate)
+    if screen.resolve().is_relative_to(pe_dir.resolve()) or pe_dir.resolve().is_relative_to(screen.resolve()):
+        print(f"FAIL  --work-dir overlaps --pe-dir: work={work} pe-dir={pe_dir} -- no output written")
+        return 1
     env = dict(os.environ, MTOOLS_SKIP_CHECK="1")
     # Staged copy: verbatim tree + synthesized bootmgfw.efi/BOOTAA64.EFI
     # fallbacks when absent (same binary; input tree untouched).
-    if screen.exists():
-        shutil.rmtree(screen)
-    shutil.copytree(pe_dir, screen)
-    boot_aa64 = find_rel(screen, "EFI/BOOT/BOOTAA64.EFI")
-    bootmgfw = find_rel(screen, "EFI/Microsoft/Boot/bootmgfw.efi")
-    if bootmgfw is None and boot_aa64 is not None:
-        bcd = find_rel(screen, "EFI/Microsoft/Boot/BCD")
-        dest_dir = bcd.parent if bcd else screen / "EFI" / "Microsoft" / "Boot"
-        dest_dir.mkdir(parents=True, exist_ok=True)
-        dest = dest_dir / "bootmgfw.efi"
-        shutil.copy2(boot_aa64, dest)
-        print(f"SYNTH EFI/Microsoft/Boot/bootmgfw.efi copied from {boot_aa64.relative_to(screen)} sha256={sha256(dest)} "
-              f"(Driverless zip carries bootmgfw binary as EFI/BOOT/BOOTAA64.EFI; Mu EDK2 default path)")
-        bootmgfw = dest
+    try:
+        work.mkdir(parents=True, exist_ok=True)
+        if screen.exists():
+            shutil.rmtree(screen)
+        shutil.copytree(pe_dir, screen)
+        boot_aa64 = find_rel(screen, "EFI/BOOT/BOOTAA64.EFI")
+        bootmgfw = find_rel(screen, "EFI/Microsoft/Boot/bootmgfw.efi")
+        if bootmgfw is None and boot_aa64 is not None:
+            bcd = find_rel(screen, "EFI/Microsoft/Boot/BCD")
+            dest_dir = bcd.parent if bcd else screen / "EFI" / "Microsoft" / "Boot"
+            dest_dir.mkdir(parents=True, exist_ok=True)
+            dest = dest_dir / "bootmgfw.efi"
+            shutil.copy2(boot_aa64, dest)
+            print(f"SYNTH EFI/Microsoft/Boot/bootmgfw.efi copied from {boot_aa64.relative_to(screen)} sha256={sha256(dest)} "
+                  f"(Driverless zip carries bootmgfw binary as EFI/BOOT/BOOTAA64.EFI; Mu EDK2 default path)")
+            bootmgfw = dest
 
-    # --- required PE files on staged tree (fail clean, naming each missing file) ---
-    missing = [rel for rel in REQUIRED if find_rel(screen, rel) is None]
-    for rel in REQUIRED:
-        got = find_rel(screen, rel)
-        print(f"PE-FILE {rel} {'present' if got else 'MISSING'}"
-              + (f" size={got.stat().st_size} sha256={sha256(got)} path={got.relative_to(screen)}" if got else ""))
-    if missing:
-        for rel in missing:
-            print(f"FAIL  missing required PE file: {rel} under --pe-dir {pe_dir} -- no output written")
-        if "EFI/Microsoft/Boot/bootmgfw.efi" in missing:
-            print(f"FAIL  no synthesis source for bootmgfw.efi: EFI/BOOT/BOOTAA64.EFI also absent under --pe-dir {pe_dir} -- no output written")
+        # --- required PE files on staged tree (fail clean, naming each missing file) ---
+        missing = [rel for rel in REQUIRED if find_rel(screen, rel) is None]
+        for rel in REQUIRED:
+            got = find_rel(screen, rel)
+            print(f"PE-FILE {rel} {'present' if got else 'MISSING'}"
+                  + (f" size={got.stat().st_size} sha256={sha256(got)} path={got.relative_to(screen)}" if got else ""))
+        if missing:
+            for rel in missing:
+                print(f"FAIL  missing required PE file: {rel} under --pe-dir {pe_dir} -- no output written")
+            if "EFI/Microsoft/Boot/bootmgfw.efi" in missing:
+                print(f"FAIL  no synthesis source for bootmgfw.efi: EFI/BOOT/BOOTAA64.EFI also absent under --pe-dir {pe_dir} -- no output written")
+            return 1
+        if boot_aa64 is None:
+            dest = screen / "EFI" / "BOOT" / "BOOTAA64.EFI"
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(bootmgfw, dest)
+            print(f"SYNTH EFI/BOOT/BOOTAA64.EFI copied from {bootmgfw.relative_to(screen)} sha256={sha256(dest)} "
+                  f"(Renegade @part_pe:\\efi\\boot\\bootaa64.efi entry point / UEFI fallback)")
+        else:
+            print(f"PE-FILE EFI/BOOT/BOOTAA64.EFI present sha256={sha256(boot_aa64)} (no synthesis)")
+    except (OSError, shutil.Error, RecursionError) as e:
+        print(f"FAIL  cannot stage --pe-dir {pe_dir}: {e} -- no output written")
         return 1
-    if boot_aa64 is None:
-        dest = screen / "EFI" / "BOOT" / "BOOTAA64.EFI"
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(bootmgfw, dest)
-        print(f"SYNTH EFI/BOOT/BOOTAA64.EFI copied from {bootmgfw.relative_to(screen)} sha256={sha256(dest)} "
-              f"(Renegade @part_pe:\\efi\\boot\\bootaa64.efi entry point / UEFI fallback)")
-    else:
-        print(f"PE-FILE EFI/BOOT/BOOTAA64.EFI present sha256={sha256(boot_aa64)} (no synthesis)")
 
     esp, pe_img = work / "esp.fat", work / "pe.fat"
     out_started = False

@@ -171,19 +171,27 @@ def main():
             return 1
 
     # Snapshot inputs at start (AR lane may regenerate manifest concurrently).
-    fd_sha, man_sha = sha256(fd), sha256(manifest)
-    print(f"SNAP  FD sha256       = {fd_sha}  ({fd} {fd.stat().st_size} B)")
-    print(f"SNAP  manifest sha256 = {man_sha}  ({manifest} {manifest.stat().st_size} B)")
+    try:
+        fd_sha, man_sha = sha256(fd), sha256(manifest)
+        print(f"SNAP  FD sha256       = {fd_sha}  ({fd} {fd.stat().st_size} B)")
+        print(f"SNAP  manifest sha256 = {man_sha}  ({manifest} {manifest.stat().st_size} B)")
+    except OSError as e:
+        print(f"FAIL  cannot read input (FD/driver-manifest): {e}")
+        return 1
 
     work = work.resolve()
-    (work / "input").mkdir(parents=True, exist_ok=True)
-    staged_fd = work / "input" / fd.name
-    staged_man = work / "input" / manifest.name
-    shutil.copy2(fd, staged_fd)
-    shutil.copy2(manifest, staged_man)
-    readme = work / "input" / "README.txt"
-    readme.write_text(README_TEMPLATE.format(fd_sha=fd_sha, manifest_sha=man_sha))
-    os.utime(readme, (1704067200, 1704067200))  # fixed mtime: deterministic-ish ESP
+    try:
+        (work / "input").mkdir(parents=True, exist_ok=True)
+        staged_fd = work / "input" / fd.name
+        staged_man = work / "input" / manifest.name
+        shutil.copy2(fd, staged_fd)
+        shutil.copy2(manifest, staged_man)
+        readme = work / "input" / "README.txt"
+        readme.write_text(README_TEMPLATE.format(fd_sha=fd_sha, manifest_sha=man_sha))
+        os.utime(readme, (1704067200, 1704067200))  # fixed mtime: deterministic-ish ESP
+    except (OSError, shutil.Error) as e:
+        print(f"FAIL  cannot stage inputs in work dir {work}: {e}")
+        return 1
 
     crc, entry, header, gpt_src = load_make_gpt()
     print(f"INFO  GPT writer: {gpt_src}")
@@ -195,7 +203,11 @@ def main():
     print(f"INFO  total={total} sectors ({total * SECTOR} B) ESP=[{esp_first},{esp_last}] "
           f"Windows(placeholder)=[{win_first},{win_last}]")
 
-    out.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        out.parent.mkdir(parents=True, exist_ok=True)
+    except OSError as e:
+        print(f"FAIL  cannot create output dir {out.parent}: {e}")
+        return 1
     env = dict(os.environ, MTOOLS_SKIP_CHECK="1")
     try:
         entries = entry(ESP_TYPE, ESP_GUID, esp_first, esp_last, "ESP")

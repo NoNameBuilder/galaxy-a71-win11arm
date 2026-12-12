@@ -1,0 +1,24 @@
+--- a/Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S
++++ b/Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S
+@@ -6,5 +6,20 @@
+ #include <AsmMacroLib.h>
+ 
+ ASM_FUNC (PlatformAssemblyInitialize)
+-  // Nothing to do Here.
++  // Enable EL1 physical-counter access at EL2 (CNTHCTL_EL2 EL1PCTEN|EL1PCEN,
++  // MdePkg/Include/AArch64/AArch64.h:107-108) and program CNTFRQ_EL0 when the
++  // previous stage left it zero, before any TimerLib code polls CNTPCT_EL0.
++  // CNTCR.EN is EL3-owned (XBL) and cannot be set from here.
++  mrs   x0, CurrentEL
++  cmp   x0, #0x8
++  b.ne  1f
++  mrs   x1, cnthctl_el2
++  orr   x1, x1, #(BIT0 | BIT1)
++  msr   cnthctl_el2, x1
++1:
++  mrs   x0, cntfrq_el0
++  cbnz  x0, 2f
++  ldr   x0, =19200000
++  msr   cntfrq_el0, x0
++2:
+   ret

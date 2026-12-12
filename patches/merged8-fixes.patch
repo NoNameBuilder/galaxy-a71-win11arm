@@ -1,0 +1,26 @@
+--- a/acpi/merged8/a71-merged8.dsl
++++ b/acpi/merged8/a71-merged8.dsl
+@@ -1495,7 +1495,6 @@
+                 Name (RBUF, ResourceTemplate ()
+                 {
+                     Memory32Fixed (ReadWrite, 0x18800000, 0x00800000)
+-                    Memory32Fixed (ReadWrite, 0x0C250000, 0x00000010)
+                     Memory32Fixed (ReadWrite, 0x9A700000, 0x00180000)
+                     Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, )
+                     { 0x01BE }
+@@ -2953,7 +2952,6 @@
+             Name (RBUF, ResourceTemplate ()
+             {
+                 Memory32Fixed (ReadWrite, 0x06064000, 0x00015000)
+-                Interrupt (ResourceConsumer, Edge, ActiveHigh, Exclusive, ,, ) { 0x000000C7 }
+             })
+             Return (RBUF)
+         }
+@@ -3013,7 +3011,6 @@
+             Return (ResourceTemplate ()
+             {
+                 Memory32Fixed (ReadWrite, 0x09600000, 0x00050000)
+-                Interrupt (ResourceConsumer, Edge, ActiveHigh, Exclusive, ,, ) { 0x00000266 }
+             })
+         }
+     }
