@@ -116,17 +116,22 @@ def inner_fv(image):
             out = b''
         if out.find(b'_FVH') >= 0:
             base = out.find(b'_FVH') - 0x28
-            length = struct.unpack_from('<Q', out, base + 0x20)[0]
-            if base >= 0 and length > 0x10000 and base + length <= len(out):
-                return out[base:base + length]
+            if base >= 0 and base + 0x28 <= len(out):
+                length = struct.unpack_from('<Q', out, base + 0x20)[0]
+                if length > 0x10000 and base + length <= len(out):
+                    return out[base:base + length]
         i = image.find(magic, i + 1)
     sys.exit('no DXE firmware volume found in this image')
 
 
 def files(fv):
     """Every FFS file: (name, guid, type, PE32 bytes, DEPEX bytes)."""
+    if len(fv) < 0x36:
+        return
     header_len = struct.unpack_from('<H', fv, 0x30)[0]
     ext = struct.unpack_from('<H', fv, 0x34)[0]
+    if ext and ext + 20 > len(fv):
+        return
     p = ext + struct.unpack_from('<I', fv, ext + 16)[0] if ext else header_len
     p = (p + 7) & ~7
     end = len(fv)
@@ -157,9 +162,15 @@ def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__.splitlines()[0])
     image_path, out_path = Path(sys.argv[1]), Path(sys.argv[2])
-    image = image_path.read_bytes()
+    try:
+        image = image_path.read_bytes()
+    except OSError as e:
+        sys.exit(f'FAIL: cannot read image {image_path}: {e}')
     out = out_path
-    out.mkdir(parents=True, exist_ok=True)
+    try:
+        out.mkdir(parents=True, exist_ok=True)
+    except OSError as e:
+        sys.exit(f'FAIL: cannot create out dir {out}: {e}')
 
     fv = inner_fv(image)
     found, missing = {}, []

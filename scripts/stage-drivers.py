@@ -116,10 +116,18 @@ def sha256_file(p):
 def decode_inf(raw):
     """(text, encoding-label, re-encode-fn) -- BOM-aware, CRLF preserved."""
     if raw[:2] == b"\xff\xfe":
-        return (raw.decode("utf-16"),
+        try:
+            text = raw.decode("utf-16")
+        except UnicodeDecodeError as e:
+            raise SystemExit(f"FAIL: INF utf-16 decode failed: {e}")
+        return (text,
                 lambda t: b"\xff\xfe" + t.encode("utf-16-le"))
     if raw[:2] == b"\xfe\xff":
-        return (raw.decode("utf-16"),
+        try:
+            text = raw.decode("utf-16")
+        except UnicodeDecodeError as e:
+            raise SystemExit(f"FAIL: INF utf-16 decode failed: {e}")
+        return (text,
                 lambda t: b"\xfe\xff" + t.encode("utf-16-be"))
     return (raw.decode("utf-8", "surrogateescape"),
             lambda t: t.encode("utf-8", "surrogateescape"))
@@ -173,7 +181,10 @@ def apply_patch(staging, patch_path):
         raise SystemExit(f"FAIL: no targets parsed from {patch_path}")
     work = staging.parent / f".decoded-{patch_path.stem}"
     if work.exists():
-        shutil.rmtree(work)
+        if work.is_dir() and not work.is_symlink():
+            shutil.rmtree(work)
+        else:
+            work.unlink()
     encoders = {}
     for rel in targets:
         src = staging / rel
@@ -269,21 +280,32 @@ def resolve_sub(segment, psub, clean):
     return None
 
 
+def _hrv_int(s):
+    try:
+        return int(s, 0)
+    except ValueError:  # >4300-digit runs hit the int conversion digit limit
+        return None
+
+
 def resolve_hrv(segment, clean):
     m = re.search(r"\bName\s*\(\s*_HRV\s*,\s*(0x[0-9A-Fa-f]+|\d+)\s*\)", segment)
     if m:
-        return int(m.group(1), 0)
+        return _hrv_int(m.group(1))
     m = re.search(r"Alias\s*\(\s*\\_SB\.([A-Za-z0-9_]+)\s*,\s*_HRV\s*\)", segment)
     if m:
         g = re.search(rf"\bName\s*\(\s*{m.group(1)}\s*,\s*(0x[0-9A-Fa-f]+|\d+)\s*\)",
                       clean)
         if g:
-            return int(g.group(1), 0)
+            return _hrv_int(g.group(1))
     return None
 
 
 def parse_dsdt(path):
-    clean = strip_comments(path.read_text(encoding="utf-8", errors="replace"))
+    try:
+        raw = path.read_text(encoding="utf-8", errors="replace")
+    except OSError as e:
+        raise SystemExit(f"FAIL: cannot read DSDT {path}: {e}")
+    clean = strip_comments(raw)
     m = re.search(r'Name\s*\(\s*PSUB\s*,\s*"([^"]+)"\s*\)', clean)
     psub = m.group(1) if m else None
     # Scope(\_SB.<DEV>) _SUB overrides/additions (sister PILC pattern).
@@ -429,7 +451,10 @@ def ensure_pristine(src):
         return None  # plain tree copy, no .git to verify against
     if src.exists():
         raise SystemExit(f"FAIL: src {src} exists but holds no .inf files")
-    src.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        src.parent.mkdir(parents=True, exist_ok=True)
+    except OSError as e:
+        raise SystemExit(f"FAIL: cannot create src parent {src.parent}: {e}")
     print(f"cloning {REPO_URL} -> {src} @{EXPECTED_COMMIT[:7]} (shallow)")
     for cmd in (["git", "clone", "--depth", "1", "--no-checkout", REPO_URL, str(src)],
                 ["git", "-C", str(src), "fetch", "--depth", "1", "origin",
@@ -454,8 +479,19 @@ def fresh_tree(out):
             raise SystemExit(f"FAIL: out {out} exists outside tmp/ and is not "
                              "scratch -- remove it manually, then re-run")
     elif out.exists():
-        shutil.rmtree(out)
-    out.mkdir(parents=True, exist_ok=True)
+        # File/symlink in scratch: unlink it (rmtree would NotADirectoryError);
+        # only reached inside tmp/, the guard above covers outside paths.
+        try:
+            if out.is_dir() and not out.is_symlink():
+                shutil.rmtree(out)
+            else:
+                out.unlink()
+        except OSError as e:
+            raise SystemExit(f"FAIL: cannot clear out {out}: {e}")
+    try:
+        out.mkdir(parents=True, exist_ok=True)
+    except OSError as e:
+        raise SystemExit(f"FAIL: cannot create out {out}: {e}")
 
 
 def cmd_stage(src, out, manifest_path, dsdt_path, extra_patches=None):
@@ -588,8 +624,11 @@ def cmd_stage(src, out, manifest_path, dsdt_path, extra_patches=None):
                 sorted(inf_codes - dsdt_codes - dsdt_cids),
         },
     }
-    manifest_path.parent.mkdir(parents=True, exist_ok=True)
-    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    try:
+        manifest_path.parent.mkdir(parents=True, exist_ok=True)
+        manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    except OSError as e:
+        raise SystemExit(f"FAIL: cannot write manifest {manifest_path}: {e}")
     print(f"staged {summary['inf_total']} INFs ({summary['patched_inf_count']} patched) "
           f"-> {out} (pil_ext_patch: {pil_ext_patch})")
     print(f"checklist: {summary['checklist_total']} HIDs "
@@ -611,8 +650,17 @@ def cmd_verify(out, manifest_path):
     if not manifest_path.is_file():
         print(f"FAIL: manifest missing: {manifest_path}")
         return 1
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    entries = {e["path"]: e for e in manifest.get("infs", [])}
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, ValueError) as e:
+        print(f"VERIFY FAIL: manifest unparseable {manifest_path}: {e}")
+        return 1
+    infs = manifest.get("infs", []) if isinstance(manifest, dict) else None
+    if not isinstance(infs, list) or not all(
+            isinstance(e, dict) and isinstance(e.get("path"), str) for e in infs):
+        print(f"VERIFY FAIL: manifest bad shape {manifest_path}")
+        return 1
+    entries = {e["path"]: e for e in infs}
     scanned = {p.relative_to(out).as_posix(): p for p in scan_infs(out)} \
         if out.is_dir() else {}
     bad, ignored = [], []
@@ -633,8 +681,8 @@ def cmd_verify(out, manifest_path):
                 bad.append(f"EXTRA {rel}")
         else:
             p = scanned[rel]
-            if sha256_file(p) != entries[rel]["sha256_after"] \
-                    or p.stat().st_size != entries[rel]["size"]:
+            if sha256_file(p) != entries[rel].get("sha256_after") \
+                    or p.stat().st_size != entries[rel].get("size"):
                 bad.append(f"HASH-MISMATCH {rel}")
     for rel in ignored:
         print(f"  EXTRA-IGNORED {rel} (allowlisted tas256X_win/fingertips556a/uke_ufs)")
