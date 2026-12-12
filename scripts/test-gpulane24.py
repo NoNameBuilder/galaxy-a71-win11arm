@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""GPULANE24 harness (permanent GPU lane): DXKM sha MATCH; re-walk #59-1333;
+GPU10-23 partition; raw-byte spelling settlement at #1024 (16B) + #1029 (24B);
+spelling counts three ways (whole-file bytes / walked strings / colon forms);
+deterministic fuzz (Random(0x24), walk+spelling smoke).
+QUOTED PRIOR CLAIMS (contradicting): GPU22 claimed source strings spelled with
+  the ORDER variant (codes after 'VED_': 79,82,68,69,82), heads at #1024/#1029.
+  GPU23 (chr-code needles) claimed POWER variant (80,79,87,69,82) real, ORDER 0.
+  This round settles by raw bytes printed from file offsets (below).
+Partition priority (GPU23 basis, first match wins): 1 'PIL' substring ->
+  2 startswith 'FATAL' -> 3 startswith 'NON_FATAL:' -> 4 remainder.
+Walk basis (quoted): scripts/test-gpulane23.py:51-66 stride_beyond (slot-start
+  stride from 0x2a3ed8 #59, U if printable+next byte 0 else A to NUL;
+  slot=align8(textlen+1) A / align8(2*len+2) U); classify ibid:68-73.
+Spelling needles (chr-code built, GPU23 basis lines 33-34):
+  ORDER = [86,69,68,95,79,82,68,69,82]; POWER = [86,69,68,95,80,79,87,69,82].
+  Counts methods: (a) whole-file data.count(needle.encode()); (b) walked-1275
+  strings containing needle (+occ); (c) whole-file colon forms needle+':'.
+Fuzz basis (quoted): test-gpulane23.py:74-120 walk_region/run_case +
+  ibid:207-238 generator shape, adapted: Random(0x24), 12 mutated cases
+  (flip6 + len-targeted6; no truncations) + baseline = 13 executions (<=16).
+  Smoke adds POWER-variant count <= rows. Region [0x2a39c8,0x2b5400).
+Stdlib only, nice -n 10. Scratch tmp/phase-gpulane24/ self-cleaned all modes.
+NO audit doc for this lane.
+Seed: --seed flips sha prefix in a tmp copy of this script -> FAIL rc1 (expected)."""
+import hashlib, pathlib, random, re, shutil, sys, time
+from collections import Counter, defaultdict
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SCRATCH = ROOT / "tmp/phase-gpulane24"
+SYS = ROOT / "vendor/drivers/Drivers/Graphics/DXKM/qcdxkm7150.sys"
+SYS_SHA = "02b3e5ab121adadcbb94fc384e858642a77018f524bafc8fb714370f2a1c4a4c"
+SPELL_ORDER = ''.join(chr(c) for c in [86,69,68,95,79,82,68,69,82])
+SPELL_POWER = ''.join(chr(c) for c in [86,69,68,95,80,79,87,69,82])
+ORDER_CODES = [86,69,68,95,79,82,68,69,82]
+POWER_CODES = [86,69,68,95,80,79,87,69,82]
+REGION_BASE, REGION_END = 0x2a39c8, 0x2b5400
+REL_START = 0x2a3ed8 - REGION_BASE
+FUZZ_SEED = 0x24
+MAX_ENTRIES = 2000
+EXPECTED_PARTITION = [('PIL', 7), ('FATAL', 585), ('NON_FATAL', 102), ('REMAINDER', 581)]
+EXPECTED_VP_ENTRIES = [1024,1025,1026,1027,1028,1029,1030,1033,1034,1192,1193,1194,1195,1196]
+FAILURES = []
+def check(cond, label):
+    print(("PASS " if cond else "FAIL ") + label)
+    if not cond: FAILURES.append(label)
+    return cond
+def align8(n): return (n + 7) & ~7
+def stride_beyond(data):
+    # Basis quoted: scripts/test-gpulane23.py:51-66 (slot-start stride from 0x2a3ed8 #59)
+    rows, off, num = [], 0x2a3ed8, 59
+    while True:
+        if off >= len(data) or data[off] == 0 or not (32 <= data[off] < 127): break
+        if off+1 < len(data) and data[off+1] == 0 and 32 <= data[off] < 127:
+            ch, i = [], off
+            while i+1 < len(data) and data[i+1] == 0 and 32 <= data[i] < 127:
+                ch.append(chr(data[i])); i += 2
+            txt, enc, slot = ''.join(ch), 'U', align8(2*len(ch)+2)
+        else:
+            i = data.find(bytes([0]), off)
+            if i < 0: break
+            txt, enc, slot = data[off:i].decode('latin1'), 'A', align8(i-off+1)
+        rows.append((num, off, enc, len(txt), txt))
+        off += slot; num += 1
+    return rows, (num, off)
+def classify(s):
+    # Basis quoted: scripts/test-gpulane23.py:68-73 (GPU10-23 priority, first match wins)
+    if 'PIL' in s: return 'PIL'
+    if s.startswith('FATAL'): return 'FATAL'
+    if s.startswith('NON_FATAL:'): return 'NON_FATAL'
+    return 'REMAINDER'
+def walk_region(buf):
+    # Basis quoted: scripts/test-gpulane23.py:74-98 (region-buffer adaptation)
+    rows, off, num, iters = [], REL_START, 59, 0
+    reason = 'eof-bound'
+    while True:
+        iters += 1
+        if iters > MAX_ENTRIES:
+            reason = 'guard2000'; break
+        if off >= len(buf):
+            reason = 'eof-bound'; break
+        if buf[off] == 0 or not (32 <= buf[off] < 127):
+            reason = 'zero/nonprintable@start'; break
+        if off+1 < len(buf) and buf[off+1] == 0 and 32 <= buf[off] < 127:
+            ch, i = [], off
+            while i+1 < len(buf) and buf[i+1] == 0 and 32 <= buf[i] < 127:
+                ch.append(chr(buf[i])); i += 2
+            txt, enc, slot = ''.join(ch), 'U', align8(2*len(ch)+2)
+        else:
+            i = buf.find(bytes([0]), off)
+            if i < 0:
+                reason = 'no-nul-eof'; break
+            txt, enc, slot = buf[off:i].decode('latin1'), 'A', align8(i-off+1)
+        rows.append((num, REGION_BASE+off, enc, len(txt), txt))
+        off += slot; num += 1
+    return rows, (num, REGION_BASE+off, reason), iters
+def run_case(idx, kind, detail, buf):
+    # Invariants basis quoted: scripts/test-gpulane23.py:99-120 + spelling smoke
+    t0 = time.monotonic(); viol = []
+    try:
+        rows, brk, iters = walk_region(buf)
+    except Exception as e:
+        dt = time.monotonic() - t0
+        print(f"FUZZCASE {idx:02d} {kind} {detail} EXCEPTION {type(e).__name__}: {e} dt={dt:.3f}s VIOLATION")
+        return {'kind': kind, 'entries': -1, 'viol': 1, 'exc': 1, 'dt': dt}
+    dt = time.monotonic() - t0
+    if len(rows) > MAX_ENTRIES: viol.append(f"entries{len(rows)}>2000")
+    if dt > 2.0: viol.append(f"dt{dt:.3f}>2s")
+    seq_ok = all(rows[i][0] + 1 == rows[i+1][0] and rows[i][1] < rows[i+1][1] for i in range(len(rows)-1))
+    if not seq_ok: viol.append("entry/offset-not-strictly-monotonic")
+    if rows and rows[0][0] != 59: viol.append(f"first-entry#{rows[0][0]}!=59")
+    counts = Counter(classify(r[4]) for r in rows)
+    examined = len(rows) + 1
+    if sum(counts.values()) != len(rows) or sum(counts.values()) > examined: viol.append(f"count-sum{sum(counts.values())} entries{len(rows)} examined{examined}")
+    if brk[2] not in ('eof-bound','zero/nonprintable@start','no-nul-eof','guard2000'): viol.append(f"break-reason{brk[2]!r}")
+    vp_n = sum(1 for r in rows if SPELL_POWER in r[4])
+    if vp_n > len(rows): viol.append(f"vpCount{vp_n}>rows{len(rows)}")
+    print(f"FUZZCASE {idx:02d} {kind} {detail} entries={len(rows)} break#{brk[0]}@{brk[1]:#x}({brk[2]}) examined={examined} iters={iters} dt={dt:.3f}s vpPowerEntries={vp_n} {'OK' if not viol else 'VIOLATION '+';'.join(viol)}")
+    return {'kind': kind, 'entries': len(rows), 'viol': 1 if viol else 0, 'exc': 0, 'dt': dt}
+def main():
+    seed = "--seed" in sys.argv
+    SCRATCH.mkdir(parents=True, exist_ok=True)
+    try:
+        if seed:
+            flipped = SCRATCH / "test-gpulane24-seedbad.py"
+            flipped.write_text(pathlib.Path(__file__).read_text(errors="ignore").replace(SYS_SHA[:8], "00000000"))
+            miss = [t for t in (SYS_SHA, "SPELL_ORDER", "SPELL_POWER", "EXPECTED_VP_ENTRIES") if t not in flipped.read_text(errors="ignore")]
+            print(f"SEED FLIP {SYS_SHA[:8]}->00000000 in tmp copy of harness: missing={miss}")
+            print("SEED-ONLY RESULT: " + ("FAIL (expected, flip detected)" if SYS_SHA in miss else "PASS (UNEXPECTED, flip missed)"))
+            return 1 if SYS_SHA in miss else 0
+        data = SYS.read_bytes() if SYS.is_file() else b""
+        sha = hashlib.sha256(data).hexdigest() if data else ""
+        # Task1: sha + re-walk + partition + set14
+        check(len(data) == 2875504 and sha == SYS_SHA, f"DXKM sys 2875504 sha={sha} MATCH {'YES' if sha==SYS_SHA else 'NO'}")
+        print(f"sha256={sha} size={len(data)}")
+        rows, brk = stride_beyond(data)
+        check(len(rows) == 1275 and rows[0][:5] == (59,0x2a3ed8,'A',23,'SecureUcodeAuthenticate') and rows[-1][0] == 1333 and brk == (1334, 0x2b5350),
+              f"#59-1333 total1275 first#59 last#1333 break#1334@0x2b5350 (got len={len(rows)} first={rows[0][:5]} last#{rows[-1][0]} brk={brk})")
+        check(Counter(r[2] for r in rows) == Counter({'A':1266,'U':9}), "enc overall A1266 U9")
+        classes = {n: [r for r in rows if classify(r[4]) == n] for n, _ in EXPECTED_PARTITION}
+        got_part = [(n, len(classes[n])) for n, _ in EXPECTED_PARTITION]
+        print("PARTITION priority (GPU10-23, first match wins): PIL-substring -> FATAL-startswith -> NON_FATAL:-startswith -> remainder")
+        print(f"PARTITION " + ", ".join(f"{n}x{len(classes[n])}" for n, _ in EXPECTED_PARTITION) + f" sum={sum(len(v) for v in classes.values())} drift={'NONE' if got_part == EXPECTED_PARTITION else 'HEADLINE-MISMATCH'}")
+        vp_entries = [r[0] for r in rows if SPELL_POWER in r[4]]
+        print(f"VPSET(POWER-variant) n={len(vp_entries)} entries={vp_entries} drift={'NONE' if vp_entries==EXPECTED_VP_ENTRIES else 'HEADLINE-MISMATCH'}")
+        check(got_part == EXPECTED_PARTITION and sum(n for _, n in got_part) == 1275 and vp_entries == EXPECTED_VP_ENTRIES,
+              f"PARTITION PIL7 F585 NF102 R581 + set14 exact (got part={got_part} vp={vp_entries})")
+        by_num = {r[0]: r for r in rows}
+        # Task2: raw bytes at #1024 (16) + per-position match statement
+        r1024 = by_num[1024]
+        raw16 = data[r1024[1]:r1024[1]+16]
+        pos09 = list(raw16[:9])
+        diff_positions = [i for i in range(9) if pos09[i] != POWER_CODES[i]]
+        diff_vs_order = [i for i in range(9) if pos09[i] != ORDER_CODES[i]]
+        print(f"RAW1024 entry#1024 walk-offset={r1024[1]:#x} dec16={list(raw16)} hex16={[hex(b) for b in raw16]} ascii16={raw16.decode('latin1')!r}")
+        print(f"RAW1024 pos0-8={pos09} POWER-codes={POWER_CODES} matchPOWER={pos09==POWER_CODES} ORDER-codes={ORDER_CODES} matchORDER={pos09==ORDER_CODES} differing-vs-POWER={diff_positions} differing-vs-ORDER={diff_vs_order}")
+        check(pos09 == POWER_CODES and pos09 != ORDER_CODES and len(raw16) == 16,
+              f"RAW1024 bytes0-8==POWER-codes differ-vs-ORDER positions4-8 (got pos09={pos09})")
+        # Task3: counts three ways
+        a_power = data.count(SPELL_POWER.encode()); a_order = data.count(SPELL_ORDER.encode())
+        b_power = sum(1 for r in rows if SPELL_POWER in r[4]); b_order = sum(1 for r in rows if SPELL_ORDER in r[4])
+        b_power_occ = sum(r[4].count(SPELL_POWER) for r in rows); b_order_occ = sum(r[4].count(SPELL_ORDER) for r in rows)
+        c_power = data.count((SPELL_POWER + ':').encode()); c_order = data.count((SPELL_ORDER + ':').encode())
+        print(f"COUNTS(a) whole-file byte-occ POWER={a_power} ORDER={a_order} | (b) walked1275 containing POWER={b_power} ORDER={b_order} occ POWER={b_power_occ} ORDER={b_order_occ} | (c) whole-file colon POWER+colon={c_power} ORDER+colon={c_order}")
+        check((a_power, a_order, b_power, b_order, b_power_occ, b_order_occ, c_power, c_order) == (28, 0, 14, 0, 14, 0, 28, 0),
+              f"COUNTS a28/0 b14/0 c28/0 (got a={a_power}/{a_order} b={b_power}/{b_order} bocc={b_power_occ}/{b_order_occ} c={c_power}/{c_order})")
+        # Task4: #1029 first24 bytes + verdict line
+        r1029 = by_num[1029]
+        raw24 = data[r1029[1]:r1029[1]+24]
+        pos09_29 = list(raw24[:9])
+        print(f"RAW1029 entry#1029 walk-offset={r1029[1]:#x} dec24={list(raw24)} hex24={[hex(b) for b in raw24]} ascii24={raw24.decode('latin1')!r}")
+        print(f"SPELLING-VERDICT bytes-show-POWER-variant: #1024 pos0-8={pos09} #1029 pos0-8={pos09_29} both==POWER-codes={pos09==POWER_CODES and pos09_29==POWER_CODES} ORDER-variant-occurrences=0 (GPU22 ORDER claim contradicted; GPU23 claim confirmed)")
+        check(len(raw24) == 24 and pos09_29 == POWER_CODES and a_order == 0 and a_power == 28,
+              f"RAW1029 pos0-8==POWER-codes verdict-POWER (got pos09={pos09_29} ascii={raw24.decode('latin1')!r})")
+        # Task5: fuzz (GPU23 basis quoted in docstring)
+        fwall0 = time.monotonic()
+        region = data[REGION_BASE:REGION_END]
+        check(len(region) == REGION_END - REGION_BASE, f"FUZZ REGION [{REGION_BASE:#x},{REGION_END:#x}) len={len(region)} relStart={REL_START:#x}")
+        base_path = SCRATCH / "fz-baseline.bin"; base_path.write_bytes(region)
+        brows, bbrk, biters = walk_region(base_path.read_bytes())
+        bpart = Counter(classify(r[4]) for r in brows)
+        b_vp = sum(1 for r in brows if SPELL_POWER in r[4])
+        b_whole_order = base_path.read_bytes().count(SPELL_ORDER.encode())
+        print(f"FUZZ-BASELINE rows={len(brows)} break#{bbrk[0]}@{bbrk[1]:#x}({bbrk[2]}) partition={dict(bpart)} vpPowerEntries={b_vp} regionOrderBytes={b_whole_order}")
+        check(len(brows) == 1275 and bbrk == (1334, 0x2b5350, 'zero/nonprintable@start') and [(n, bpart.get(n,0)) for n, _ in EXPECTED_PARTITION] == EXPECTED_PARTITION and b_vp == 14,
+              f"FUZZ-BASELINE reproduces partition + POWER-variant-walk14 verbatim (whole-file28 stated task3a; got part={dict(bpart)} vp={b_vp})")
+        bres = run_case(0, 'baseline', 'unmutated-copy', base_path.read_bytes())
+        check(bres['viol'] == 0 and bres['entries'] == 1275, f"FUZZ-BASELINE invariants viol0 entries1275 (got {bres})")
+        # Generator basis quoted: test-gpulane23.py:207-238, adapted Random(0x24) flip6+len6 (no trunc)
+        rng = random.Random(FUZZ_SEED)
+        cases = []
+        for k in range(6):
+            buf = bytearray(region); pos = rng.randrange(REL_START, len(region)); old = buf[pos]; new = rng.randrange(256)
+            while new == old: new = rng.randrange(256)
+            buf[pos] = new
+            cases.append(('flip', f"abs@{REGION_BASE+pos:#x} {old:#04x}->{new:#04x}", bytes(buf)))
+        a_rows = [r for r in brows if r[2] == 'A']
+        subtypes = ('len-extend-nul', 'len-force-utf16', 'len-shorten-nul', 'len-firstbyte-break')
+        for k in range(6):
+            sub = subtypes[k % 4]; buf = bytearray(region)
+            if sub == 'len-extend-nul':
+                elig = [x for x in a_rows if x[3] >= 8 and x[0] < brows[-1][0]]
+                r = rng.choice(elig); idx = next(i for i, x in enumerate(brows) if x[0] == r[0])
+                pos = (r[1] - REGION_BASE) + r[3]; nxt = brows[idx+1][1] - REGION_BASE
+                detail = f"entry#{r[0]} nul+pad@{r[1]+r[3]:#x}..{brows[idx+1][1]:#x} 0x00->X"
+                for p in range(pos, nxt): buf[p] = ord('X')
+            elif sub == 'len-force-utf16':
+                r = rng.choice([x for x in a_rows if x[3] >= 2]); pos = (r[1] - REGION_BASE) + 1
+                detail = f"entry#{r[0]} byte1@{r[1]+1:#x} ->0x00 (U slot)"
+                buf[pos] = 0
+            elif sub == 'len-shorten-nul':
+                r = rng.choice([x for x in a_rows if x[3] >= 8]); pos = (r[1] - REGION_BASE) + 3
+                detail = f"entry#{r[0]} byte3@{r[1]+3:#x} ->0x00 (A slot shrinks)"
+                buf[pos] = 0
+            else:
+                r = rng.choice(brows[10:]); pos = r[1] - REGION_BASE
+                detail = f"entry#{r[0]} byte0@{r[1]:#x} ->0x00 (break-at-start)"
+                buf[pos] = 0
+            cases.append((sub, detail, bytes(buf)))
+        print(f"FUZZ seed=0x24({FUZZ_SEED}) mutated-cases={len(cases)} (flip6 len-targeted6: extend2/force2/shorten1/firstbyte1; trunc0) +baseline=13 executions (<=16)")
+        results = [bres]
+        for i, (kind, detail, buf) in enumerate(cases, 1):
+            p = SCRATCH / f"fz{i:02d}-{kind}.bin"; p.write_bytes(buf)
+            results.append(run_case(i, kind, detail, p.read_bytes()))
+        mut = results[1:]
+        bykind = Counter(r['kind'] for r in mut)
+        tot_viol = sum(r['viol'] for r in results); tot_exc = sum(r['exc'] for r in results); maxdt = max(r['dt'] for r in results)
+        fwall = time.monotonic() - fwall0
+        print(f"FUZZ-BREAKDOWN cases={len(results)} mutated={len(mut)} kinds={dict(sorted(bykind.items()))} entries-range=[{min(r['entries'] for r in mut)},{max(r['entries'] for r in mut)}] violations={tot_viol} exceptions={tot_exc} hangs=0 max-case-dt={maxdt:.3f}s fuzz-wall={fwall:.3f}s")
+        check(len(cases) == 12 and len(results) == 13, f"FUZZ counts mutated12 total13<=16 (got mutated={len(cases)} total={len(results)})")
+        check(tot_viol == 0 and tot_exc == 0, f"FUZZ violations0 exceptions0 hangs0 (got viol={tot_viol} exc={tot_exc})")
+        check(maxdt <= 2.0 and fwall <= 45.0, f"FUZZ per-case<=2s wall<=45s (got maxdt={maxdt:.3f} wall={fwall:.3f})")
+        if FAILURES:
+            print(f"HARNESS_FAIL ({len(FAILURES)} failures)"); return 1
+        print("HARNESS_PASS"); return 0
+    finally:
+        shutil.rmtree(SCRATCH, ignore_errors=True)
+if __name__ == "__main__":
+    sys.exit(main())

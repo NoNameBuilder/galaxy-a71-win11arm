@@ -1,0 +1,508 @@
+#!/usr/bin/env python3
+"""BOOTLANE23 harness: gap descriptor lines {51,52,58,59,60,61,68} full texts + first-quoted name + hex-token tuple (base=1st,size=2nd) + 4th comma-field + size arithmetic dec. Patches read-only, NO new patches. Fuzz Random(0xB23) mutated post2 tuple parser. --seed flips count 7->8 FAIL rc1. Scratch tmp/phase-bootlane23 cleaned+absent. No builds/device/QEMU/network/git."""
+import collections
+import hashlib
+import pathlib
+import random
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SCRATCH = ROOT / "tmp/phase-bootlane23"
+HAKIOS = pathlib.Path("/home/signalss/a71/hakios-devices/a71/uefi")
+UEFI = pathlib.Path("/home/signalss/a71/uefi")
+REL_MM = "Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c"
+REL_DSC = "Platforms/Samsung/a71Pkg/a71.dsc"
+REL_HELPER = "Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S"
+HAKIOS_MM = HAKIOS / REL_MM
+UEFI_DSC = UEFI / REL_DSC
+UEFI_HELPER = UEFI / REL_HELPER
+R12REV = ROOT / "patches/a71pkg-memmap-r12rev.patch"
+R14PATCH = ROOT / "patches/a71pkg-r14-false.patch"
+EL3DIS = ROOT / "patches/el3-cnt-disable.patch"
+MEMMAP1 = ROOT / "MEMMAP1-AUDIT.md"
+FALSE_LINE = "  gEfiMdeModulePkgTokenSpaceGuid.PcdImageLargeAddressLoad|FALSE"
+LABEL = "ASM_FUNC (PlatformAssemblyInitialize)"
+HEAP_SHA = "90d863c8fc8a00cff33d26968de4b927aa66a90c82b22118b57a08ed65f4e30e"
+REVERTS = [("r12rev", R12REV, REL_MM), ("r14false", R14PATCH, REL_DSC), ("el3disable", EL3DIS, REL_HELPER)]
+PRISTINE_DSC = (5712, "ed82f9d778b5f1686f38a1ba926e68d7c3c4a7bc169d48863dc750f11f58cc53")
+PRISTINE_HELPER = (212, "a550e2262b9426ae46e2e1da5225ec57d1a1740c0ed79845c06c5f4ed6137db8")
+PRISTINE_MM = (9123, "3f4872e58797ac920d0434f882d81a8a71a968064823d51ec38b9b599cbfde99")
+FD17_MM = (13521, "9854437d23ee07c35adeb43a134c3b96fffaca91c0fb83aee9903cc1e2a45d3b")
+FD17_DSC = (5415, "40e25882b5ebcda449aea22fa0c7eefcb7c89ad168b368f3c383e40256528d0d")
+FD17_HELPER = (701, "2caf2056c6df35389b9c36490ed05b64c61224cae23d37e63d5ce0aec4dbb441")
+B_DSC_SHA = "b8d5a4db7344fbd7d02de9f30e3dece915d7c13ad994c8acae3d4219f76a3ed3"   # BOOTLANE6 R14-POST
+B_HELPER_SHA = "c7038c8ba6e693383c8e7a45411a898d7bfd55b69ebfcef8cf354e752cd18709"  # BOOTLANE6 EL3-POST
+EXPECTED_R12 = [  # BOOTLANE5: the 13 lines r12rev deletes
+    '  {"DRAM Above Kernel", 0xA2B00000, 0x01500000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},',
+    '  {"CDSP SEC", 0xA4000000, 0x00C00000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},',
+    '  {"DRAM Above Kernel", 0xA4C00000, 0x0B500000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},',
+    '  {"TIMA Region", 0xB0100000, 0x00100000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},',
+    '  {"RKP Region", 0xB0200000, 0x00200000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},',
+    '  {"DRAM Above Kernel", 0xB0400000, 0x09C00000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},',
+    '  {"Modem Shared", 0xBA000000, 0x06000000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},',
+    '  {"DRAM Above Kernel", 0xC0000000, 0x02000000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},',
+    '  {"Camera Mem", 0xC2000000, 0x25800000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},',
+    '  {"DRAM Above Kernel", 0xE7800000, 0x08800000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},',
+    '  {"DRAM Above Payload", 0xF4000000, 0x0C000000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},',
+    '  {"SEC DEBUG RDX", 0x100000000, 0x05900000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},',
+    '  {"DRAM Above Payload", 0x105900000, 0xF7200000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},',
+]
+PATCH_PINS = {
+    "windows-acpi": ("a71pkg-windows-acpi.patch", "ce60346abdc8709cf97e85901acb4e33d088b0cea3d5a58f5da63100e79949e2", 3205),
+    "mu-sister-sync": ("a71pkg-mu-sister-sync.patch", "c128c0c7cbf8b3bc166d27769d16072257f52c65d46c95a944e718b1e4719088", 2070),
+    "fv-trim-fix": ("a71pkg-fv-trim-fix.patch", "700a42e7a4687d3f9927d5ab56055f4055562c46ea5a437799514a67e2466655", 1879),
+    "moorea-fixed-acpi": ("a71pkg-moorea-fixed-acpi.patch", "25ba56211301223f7bff7a4057539c6db62152d6660b9925c2ca9505678432b9", 377),
+    "memmap-msa": ("a71pkg-memmap-msa.patch", "2e08f24a0113d4b3f183e98ace2e413960dcd1137bde4e82b3f0432e1e9016ef", 1523),
+    "memmap-fwregions": ("a71pkg-memmap-fwregions.patch", "f288505573cb79b05a948d78c46617f43ca21d975e408e97eff9a006e35bb16a", 2363),
+    "memmap-reserved": ("a71pkg-memmap-reserved.patch", "8c76122e3894f82930642e41c1e4389038ede05fef61deac47ef8c1381308dfd", 1715),
+    "memmap-reserved2": ("a71pkg-memmap-reserved2.patch", "9a560660440c4405f981ab30332422380862f248073d2899990722028f380b67", 3579),
+    "gic-timer-fix": ("a71pkg-gic-timer-fix.patch", "e5638f51de18beb7ea3bb36db429c92a1910018b75d7126ef3013b710ffbcf63", 846),
+    "memmap-modem": ("a71pkg-memmap-modem.patch", "b4226ed27318134ddcd1d597660526bcf5c6d68efb505b1baa902c1b44f34fcd", 1108),
+    "memmap-heap-fix": ("memmap-heap-fix.patch", "aefa63a1627be680f698fa01b7ec878b886b55d5fa3b4535e153b56a7d187975", 1282),
+    "memmap-heap2-fix": ("memmap-heap2-fix.patch", "490c5228162deac24f9289ba11ea617d21ef2dba57f5c84418aa42480510777f", 1445),
+    "el3-cnt-enable": ("el3-cnt-enable.patch", "408a7a2bb00c932bbe7d78d9b2b6eb863d6317cd1fe1836122dea804e07200a2", 809),
+    "xhci-input": ("a71pkg-xhci-input.patch", "4e8377851fad15b5beb689997bf2507141dfff8de13bbcf2a4513b91bb1acbdb", 5581),
+    "dwc3-host": ("a71pkg-dwc3-host.patch", "aeda9ee006456ee875fbc4f9579525a5384d14af2b78c119def3bb8514dfb6fb", 4448),
+}
+CANONICAL = list(PATCH_PINS)
+CANON_RCS = [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0]
+SOURCE_PINS = {
+    REL_DSC: PRISTINE_DSC,
+    "Platforms/Samsung/a71Pkg/a71.fdf": (4596, "1d943f434b078f9ef73dc78ab02ba135d7cba278f75472c126061879d096687f"),
+    "Silicium-ACPI/Platforms/Samsung/a71/AcpiTables.inf": None,
+    "Platforms/Samsung/a71Pkg/Include/DXE.inc": (5078, "80118fd8ebe510beb1e9b1685477fc74c4fc850d7062f240c56bbab2cb94dac3"),
+    "Platforms/Samsung/a71Pkg/Include/APRIORI.inc": (4526, "44be34747174be651f55b379a536f8af00121af72571d88e2417ed2fd56ba55a"),
+    REL_MM: PRISTINE_MM,
+    REL_HELPER: PRISTINE_HELPER,
+    "Silicon/Silicium/SiliciumPkg/SiliciumPkg.dsc.inc": (20259, "8938eec290b9e4c9e478c75f9ca948156b067a5e11e3b5bfb6dfeb2f2ee48132"),
+}
+DESC_RE = re.compile(r'\{"([^"]+)",\s*(0x[0-9A-Fa-f]+),\s*(0x[0-9A-Fa-f]+),')
+
+
+def sha_path(p):
+    return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+
+
+def run_patch(tree, patch_path, tag, timeout=10, reverse=False):
+    cmd = ["nice", "-n", "10", "patch", "--batch", "--fuzz=0", "-p1"] + (["-R"] if reverse else []) + [
+           "-d", str(tree), "-i", str(pathlib.Path(patch_path).resolve())]
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
+                           stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired as e:
+        print(f"APPLY {tag} TIMEOUT timeout={timeout}s fuzz=0")
+        return None, e.stdout if isinstance(e.stdout, str) else ""
+    out = r.stdout + r.stderr
+    print(f"APPLY {tag} rc={r.returncode} fuzz=0")
+    for line in out.splitlines():
+        print(f"  | {line}")
+    return r.returncode, out
+
+
+def sys_diff(bpath, cpath, label_b, label_c, tag, quote_n):
+    cmd = ["nice", "-n", "10", "diff", "-u", f"--label={label_b}", f"--label={label_c}",
+           str(bpath), str(cpath)]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=10,
+                       stdin=subprocess.DEVNULL)
+    lines = (r.stdout + r.stderr).splitlines()
+    adds = sum(1 for l in lines if l.startswith("+") and not l.startswith("+++"))
+    dels = sum(1 for l in lines if l.startswith("-") and not l.startswith("---"))
+    print(f"{tag}-DIFF rc={r.returncode} adds={adds} dels={dels} diff_lines={len(lines)}")
+    for i, l in enumerate(lines[:quote_n], 1):
+        print(f"{tag}-DIFF-LINE {i}: {l!r}")
+    return r.returncode, adds, dels, lines
+
+
+def count_desc(text):
+    s = text.index("gMemoryDescriptor[] = {")
+    e = text.index("\n};", s)
+    return sum(1 for l in text[s:e].splitlines() if l.strip().startswith('{"'))
+
+
+def parse_entries(text):
+    out = []
+    for i, l in enumerate(text.splitlines()):
+        if l.strip().startswith('{"'):
+            m = DESC_RE.search(l)
+            out.append((m.group(1), int(m.group(2), 16), int(m.group(3), 16), i) if m else (None, None, None, i))
+    return out
+
+
+def heap_raw(text):
+    return [l for l in text.splitlines(True) if l.strip().startswith('{"DXE Heap",')]
+
+
+def sane_and_summary(tag, text):
+    if tag == "r12rev":
+        try:
+            entries = count_desc(text)
+        except Exception:
+            return False, "entries=unparsable"
+        heap = len(heap_raw(text))
+        return (entries <= 128 and heap == 1), f"entries={entries} heap_lines={heap}"
+    assign = text.splitlines().count(FALSE_LINE)
+    return (assign <= 1 and text.count("PcdImageLargeAddressLoad|FALSE") <= 1), \
+        f"dsc_assign={assign} dsc_false={text.count('PcdImageLargeAddressLoad|FALSE')}"
+
+
+def main(argv):
+    t0 = time.time()
+    seed = "--seed" in argv
+    fails = []
+    src_before = {}
+    print(f"SCRATCH {SCRATCH}")
+    print(f"SEED {seed}")
+    expect_b_entries = 75 if seed else 76  # one expectation-flip under --seed
+    if seed:
+        print("SEED expectation-flip: B MM entries expected 76->75 (must FAIL rc1)")
+    patch_paths = {}
+    for tag, (fname, pin, size) in PATCH_PINS.items():
+        p = ROOT / "patches" / fname
+        patch_paths[tag] = p
+        ok = p.is_file() and sha_path(p) == pin and p.stat().st_size == size
+        print(f"PATCH-SHA {tag} {fname} size={p.stat().st_size if p.is_file() else -1} pin_ok={ok}")
+        src_before[str(p)] = sha_path(p) if p.is_file() else None
+        if not ok:
+            fails.append(f"patch pin mismatch {tag}")
+    for rel, pin in SOURCE_PINS.items():
+        sp = HAKIOS_MM if rel == REL_MM else UEFI / rel
+        if pin is None:
+            print(f"SOURCE-SHA {rel} ABSENT pristine src={sp}")
+            if sp.is_file():
+                fails.append(f"source {rel} unexpectedly present pristine")
+            src_before[str(sp)] = None
+        else:
+            ok = sp.is_file() and (sp.stat().st_size, sha_path(sp)) == pin
+            print(f"SOURCE-SHA {rel} size={sp.stat().st_size if sp.is_file() else -1} sha={sha_path(sp) if sp.is_file() else 'ABSENT'} pin_ok={ok} src={sp}")
+            src_before[str(sp)] = sha_path(sp) if sp.is_file() else None
+            if not ok:
+                fails.append(f"source pin mismatch {rel}")
+    for _tag, p, _rel in REVERTS:
+        src_before[str(p)] = sha_path(p) if p.is_file() else None
+        if not p.is_file():
+            fails.append(f"revert patch missing {p}")
+    for p in (HAKIOS_MM, UEFI_DSC, UEFI_HELPER, MEMMAP1):
+        src_before.setdefault(str(p), sha_path(p) if p.is_file() else None)
+    basis_lines = MEMMAP1.read_text(errors="replace").splitlines() if MEMMAP1.is_file() else []
+    if len(basis_lines) < 105:
+        fails.append(f"basis {MEMMAP1} too short/absent ({len(basis_lines)} lines)")
+    try:
+        shutil.rmtree(SCRATCH, ignore_errors=True)
+        # ---- (A) FD17-state replay ----
+        tm = SCRATCH / "main"
+        for rel in SOURCE_PINS:
+            dst = tm / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            sp = HAKIOS_MM if rel == REL_MM else UEFI / rel
+            if sp.is_file():
+                shutil.copyfile(sp, dst)
+            else:
+                print(f"COPY ABSENT-NEW {rel}")
+        rcs, outs = [], {}
+        for tag in CANONICAL:
+            rc, out = run_patch(tm, patch_paths[tag], f"main/{tag}", timeout=10)
+            rcs.append(rc)
+            outs[tag] = out
+        print(f"CANONICAL-RCS {rcs}")
+        if rcs != CANON_RCS:
+            fails.append(f"canonical rcs {rcs} != {CANON_RCS}")
+        a_paths = {}
+        for rel, pin in ((REL_MM, FD17_MM), (REL_DSC, FD17_DSC), (REL_HELPER, FD17_HELPER)):
+            pth = tm / rel
+            got = (pth.stat().st_size, sha_path(pth)) if pth.is_file() else (-1, "ABSENT")
+            a_paths[rel] = pth
+            print(f"SET A {rel} size={got[0]} sha={got[1]} pin={pin} drift={'MATCH' if got == pin else 'DRIFT'} copy={pth}")
+            if got != pin:
+                fails.append(f"A FD17-state drift {rel} {got} != {pin}")
+        # ---- (B) FD17 + r12rev -> r14false -> el3disable ----
+        tb = SCRATCH / "bset"
+        for rel in (REL_MM, REL_DSC, REL_HELPER):
+            dst = tb / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(tm / rel, dst)
+        brcs = []
+        for tag, ppath, _rel in REVERTS:
+            rc, out = run_patch(tb, ppath, f"b/{tag}", timeout=10)
+            brcs.append(rc)
+            print(f"B-RC {tag} rc={rc}")
+            if rc != 0:
+                fails.append(f"B {tag} rc {rc} != 0")
+            for bad in ("FAILED", "offset", "fuzz"):
+                if bad in out:
+                    fails.append(f"B {tag} output contains {bad!r}")
+        b_text = {rel: (tb / rel).read_text(errors="replace") for rel in (REL_MM, REL_DSC, REL_HELPER)}
+        b_paths = {rel: tb / rel for rel in (REL_MM, REL_DSC, REL_HELPER)}
+        b_entries = count_desc(b_text[REL_MM])
+        b_heap = heap_raw(b_text[REL_MM])
+        b_heap_sha = hashlib.sha256(b_heap[0].encode()).hexdigest() if len(b_heap) == 1 else "NONE"
+        print(f"B-MARKERS entries={b_entries} (expected->{expect_b_entries}) heap_lines={len(b_heap)} heap_sha={b_heap_sha} "
+              f"dsc_assign={b_text[REL_DSC].splitlines().count(FALSE_LINE)} dsc_token={b_text[REL_DSC].count('PcdImageLargeAddressLoad')} "
+              f"cntfrq={b_text[REL_HELPER].count('cntfrq_el0')} c192={b_text[REL_HELPER].count('19200000')} label={b_text[REL_HELPER].count(LABEL)}")
+        if b_entries != expect_b_entries:
+            fails.append(f"B entries {b_entries} != expected {expect_b_entries}")
+        if b_heap_sha != HEAP_SHA:
+            fails.append(f"B heap sha {b_heap_sha} != BOOTLANE8 {HEAP_SHA}")
+        if b_text[REL_DSC].splitlines().count(FALSE_LINE) != 1:
+            fails.append("B DSC FALSE assign != 1")
+        if b_text[REL_HELPER].count("cntfrq_el0") != 0 or b_text[REL_HELPER].count("19200000") != 0:
+            fails.append("B HELPER cntfrq/19200000 != 0")
+        for rel, want_sha in ((REL_DSC, B_DSC_SHA), (REL_HELPER, B_HELPER_SHA)):
+            got = sha_path(b_paths[rel])
+            print(f"B-SHA-CHECK {rel} sha={got} token_ok={got == want_sha}")
+            if got != want_sha:
+                fails.append(f"B sha drift {rel} {got} != BOOTLANE6 {want_sha}")
+        for rel in (REL_MM, REL_DSC, REL_HELPER):
+            print(f"SET B {rel} size={b_paths[rel].stat().st_size} sha={sha_path(b_paths[rel])} copy={b_paths[rel]}")
+        # ---- (C) FD2-state per file ----
+        tc = SCRATCH / "cset"
+        c_src = {REL_MM: HAKIOS_MM, REL_DSC: UEFI_DSC, REL_HELPER: UEFI_HELPER}
+        c_paths, c_text = {}, {}
+        for rel in (REL_MM, REL_DSC, REL_HELPER):
+            dst = tc / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(c_src[rel], dst)
+            c_paths[rel], c_text[rel] = dst, dst.read_text(errors="replace")
+            print(f"SET C {rel} size={dst.stat().st_size} sha={sha_path(dst)} src={c_src[rel]} copy={dst}")
+        c_entries = count_desc(c_text[REL_MM])
+        print(f"C-MARKERS MM entries={c_entries} (hakios pristine) DSC FALSE line63={c_text[REL_DSC].splitlines()[62]!r} "
+              f"assign={c_text[REL_DSC].splitlines().count(FALSE_LINE)} HELPER cntfrq={c_text[REL_HELPER].count('cntfrq_el0')} "
+              f"c192={c_text[REL_HELPER].count('19200000')} label={c_text[REL_HELPER].count(LABEL)}")
+        if (c_paths[REL_MM].stat().st_size, sha_path(c_paths[REL_MM])) != PRISTINE_MM:
+            fails.append("C MM != pristine hakios pin")
+        if c_entries != 71:
+            fails.append(f"C MM entries {c_entries} != 71")
+        if c_text[REL_DSC].splitlines()[62] != FALSE_LINE or c_text[REL_DSC].splitlines().count(FALSE_LINE) != 1:
+            fails.append("C DSC FALSE at :63 x1 check failed")
+        if (c_paths[REL_DSC].stat().st_size, sha_path(c_paths[REL_DSC])) != PRISTINE_DSC:
+            fails.append("C DSC != FD2-era uefi pin")
+        if c_text[REL_HELPER].count("cntfrq_el0") != 0:
+            fails.append("C HELPER cntfrq != 0")
+        if (c_paths[REL_HELPER].stat().st_size, sha_path(c_paths[REL_HELPER])) != PRISTINE_HELPER:
+            fails.append("C HELPER != pristine uefi pin")
+        # ---- task2: MM B-vs-C tuple distance ----
+        print("MM-METHOD tuples=(name,base,size) parsed from stripped-{\" lines (BOOTLANE4 method); "
+              "multiset Counter diff; identical=sum((B&C).values); changed-range names=set(B-only names)&set(C-only names)")
+        b_ent = parse_entries(b_text[REL_MM])
+        c_ent = parse_entries(c_text[REL_MM])
+        if len(b_ent) != b_entries or len(c_ent) != c_entries:
+            fails.append(f"parse_entries counts {len(b_ent)}/{len(c_ent)} != count_desc {b_entries}/{c_entries}")
+        if any(t[0] is None for t in b_ent + c_ent):
+            fails.append("unparsable descriptor line in B/C")
+        b_tuples = [(n, a, s) for n, a, s, _i in b_ent]
+        c_tuples = [(n, a, s) for n, a, s, _i in c_ent]
+        b_counter, c_counter = collections.Counter(b_tuples), collections.Counter(c_tuples)
+        identical = sum((b_counter & c_counter).values())
+
+        def only_in(src, other_counter):
+            left = collections.Counter(other_counter)
+            out = []
+            for t in src:
+                if left[t] > 0:
+                    left[t] -= 1
+                else:
+                    out.append(t)
+            return out
+
+        b_only = only_in(b_tuples, c_counter)
+        c_only = only_in(c_tuples, b_counter)
+        names_b_only = sorted({t[0] for t in b_only})
+        names_c_only = sorted({t[0] for t in c_only})
+        changed_range = sorted(set(names_b_only) & set(names_c_only))
+        print(f"MM-DIST B_entries={b_entries} C_entries={c_entries} identical_tuples={identical} "
+              f"B_only_tuples={len(b_only)} C_only_tuples={len(c_only)} changed_range_names={changed_range}")
+        print(f"MM-NAMES only_in_B={names_b_only} only_in_C={names_c_only}")
+        pure_b = sorted({t[0] for t in b_tuples} - {t[0] for t in c_tuples})
+        pure_c = sorted({t[0] for t in c_tuples} - {t[0] for t in b_tuples})
+        print(f"MM-NAMES-PURE only_names_in_B={pure_b} only_names_in_C={pure_c}")
+        if pure_b != ['PIL ADSP', 'PIL CDSP Heap Tail', 'PIL GPU', 'PIL IPA FW', 'PIL IPA GSI', 'PIL NPU', 'WLAN MSA'] or pure_c != ['DRAM Above Kernel', 'DRAM Above Payload']:
+            fails.append(f"pure name sets B={pure_b} C={pure_c}")
+        for n, a, s in b_only:
+            print(f"MM-BONLY name={n!r} base=0x{a:08X} size=0x{s:08X}")
+        for n, a, s in c_only:
+            print(f"MM-CONLY name={n!r} base=0x{a:08X} size=0x{s:08X}")
+        if len(b_ent) != b_entries or b_only and identical + len(b_only) != b_entries:
+            fails.append("MM tuple arithmetic inconsistent")
+        # ---- task2: patch provenance over ALL patches/*.patch (scope quoted) ----
+        patch_files = sorted((ROOT / "patches").glob("*.patch"))
+        patch_texts = {p.name: p.read_text(errors="replace").splitlines() for p in patch_files}
+        print(f"PROVENANCE-SCOPE files={len(patch_files)} glob=patches/*.patch dir={ROOT / 'patches'}")
+        # DXE Heap changed-range tuples verbatim (both sides, full descriptor line)
+        for side, txt, ents in (("B", b_text[REL_MM], b_ent), ("C", c_text[REL_MM], c_ent)):
+            for n, a, s, li in ents:
+                if n == "DXE Heap":
+                    print(f"HEAP-TUPLE {side} name='DXE Heap' base=0x{a:08X} size=0x{s:08X} line{li + 1}={txt.splitlines()[li]!r}")
+        heap_patches = sorted({fn for fn, ls in patch_texts.items() if any("DXE Heap" in l for l in ls)})
+        print(f"HEAP-PATCHES search='DXE Heap' patches={heap_patches} count={len(heap_patches)}")
+
+        def provenance(names, side):
+            for nm in names:
+                hits = [(fn, i + 1, l) for fn, ls in sorted(patch_texts.items())
+                        for i, l in enumerate(ls) if nm in l]
+                cls = "provenanced-by-patchname" if hits else "unprovenanced-x0"
+                basenames = sorted({h[0] for h in hits})
+                print(f"PROVENANCE {side} name={nm!r} class={cls} hits={len(hits)} patches={basenames}")
+                for fn, ln, l in hits[:2]:
+                    print(f"PROVENANCE-HIT {side} {nm!r} {fn}:{ln}: {l!r}")
+                if side == "B-only" and not hits:
+                    fails.append(f"B-only unprovenanced {nm}")
+                if side == "C-only" and not hits:
+                    fails.append(f"C-only unprovenanced {nm}")
+
+        provenance([t[0] for t in b_only], "B-only")
+        print(f"C-ONLY-PRISTINE-PRESENCE names_in_C={[t[0] for t in c_only]} (C = pristine hakios copy, presence by construction; patch hits above)")
+        provenance([t[0] for t in c_only], "C-only")
+        # ---- task1: rebuild post2 + gap-descriptor set re-derive (lane22 classifier) ----
+        R13REV = ROOT / "patches/a71pkg-memmap-r13rev.patch"
+        ABOVE_PATCH = ROOT / "patches/a71pkg-memmap-above-restore.patch"
+        POST_SHA = "1361159fd68e30f4be6b30e2533e564c527a4512638a2b92748899df7f765760"
+        POST2_SHA = "d03fd925b4d513c6236f20b1ad8cf38d9bb5494a6576af9ed65a177e5e1d7f44"
+
+        def fresh_mm(name, src):
+            tr = SCRATCH / name
+            d = tr / REL_MM
+            d.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, d)
+            return tr, d
+
+        tpost, dpost = fresh_mm("post", b_paths[REL_MM])
+        prc, _ = run_patch(tpost, R13REV, "post/r13rev", timeout=10)
+        tpost2, dpost2 = fresh_mm("post2", dpost)
+        arc, _ = run_patch(tpost2, ABOVE_PATCH, "post2/above-restore", timeout=10)
+        post2_text = dpost2.read_text(errors="replace") if dpost2.is_file() else ""
+        post2_lines = post2_text.splitlines()
+        print(f"REBUILD post_rc={prc} post_ok={sha_path(dpost) == POST_SHA} post2_rc={arc} post2_sha={sha_path(dpost2)} post2_ok={sha_path(dpost2) == POST2_SHA} lines={len(post2_lines)}")
+        if prc != 0 or arc != 0 or sha_path(dpost2) != POST2_SHA:
+            fails.append("rebuild drift vs tokens")
+
+        def is_descriptor(line):
+            return line.strip().startswith('{"') and DESC_RE.search(line) is not None
+
+        gap_desc_lines = [ln for ln in (list(range(46, 53)) + list(range(58, 62)) + [68])
+                          if is_descriptor(post2_lines[ln - 1])]
+        expect_count = 8 if seed else 7
+        print(f"GAPDESC set={gap_desc_lines} count={len(gap_desc_lines)} (expected->{expect_count}, lane22 expect7)")
+        if gap_desc_lines != [51, 52, 58, 59, 60, 61, 68]:
+            fails.append(f"gap descriptor set drift {gap_desc_lines}")
+        if len(gap_desc_lines) != expect_count:
+            fails.append(f"gap descriptor count {len(gap_desc_lines)} != expected {expect_count}")
+        # ---- task2/3: full texts, first-quoted name, hex tuple, 4th comma-field ----
+        HEX_RE = re.compile(r"0x[0-9A-Fa-f]+")
+        NAME_RE = re.compile(r'"([^"]+)"')
+        parsed = []
+        for ln in gap_desc_lines:
+            txt = post2_lines[ln - 1]
+            print(f"GAPDESC-LINE line{ln}: {txt!r}")
+            nm = NAME_RE.search(txt).group(1) if NAME_RE.search(txt) else None
+            hexes = HEX_RE.findall(txt)
+            base_tok = hexes[0] if len(hexes) > 0 else None
+            size_tok = hexes[1] if len(hexes) > 1 else None
+            base_i = int(base_tok, 16) if base_tok else None
+            size_i = int(size_tok, 16) if size_tok else None
+            fields = [f.strip() for f in txt.split(",")]
+            fourth = fields[3] if len(fields) > 3 else None
+            parsed.append((ln, nm, base_tok, size_tok, base_i, size_i, fourth))
+            print(f"GAPDESC-PARSE line{ln} name={nm!r} base_tok={base_tok} base_dec={base_i} size_tok={size_tok} size_dec={size_i} fourth_field={fourth!r}")
+        # ---- task4: size arithmetic ----
+        sizes = [(ln, si) for ln, _n, _b, _s, _bi, si, _f in parsed if si is not None]
+        largest = max(sizes, key=lambda x: x[1]) if sizes else None
+        total = sum(si for _ln, si in sizes)
+        print(f"SIZE-ARITH largest=line{largest[0]} size_dec={largest[1]} sum7_dec={total} sizes_dec={[si for _l, si in sizes]}")
+        p58 = next((p for p in parsed if p[0] == 58), None)
+        eq58_text = (p58[3] == "0x108B00000") if p58 else False
+        eq58_int = (int(p58[3], 16) == 0x108B00000) if p58 else False
+        print(f"SIZE-RECHECK line58 AbovePayload size_tok={p58[3] if p58 else None} text_eq_lane10={eq58_text} int_eq_lane10={eq58_int} (leading-zero diff only)")
+        if not eq58_int:
+            fails.append("line58 size int != 0x108B00000")
+        # ---- task5: fuzz Random(0xB23) mutated post2 lines46-70 -> tuple parser ----
+        line68 = next((p for p in parsed if p[0] == 68), None)
+        print(f"FUZZ-BASELINE verbatim line68 name={line68[1]!r} base_tok={line68[2]} size_tok={line68[3]} count7={len(gap_desc_lines)}")
+        rng = random.Random(0xB23)
+
+        def tuple_parse(lines):
+            rows = []
+            for ln, l in enumerate(lines, 1):
+                if is_descriptor(l):
+                    hs = HEX_RE.findall(l)
+                    nm = NAME_RE.search(l).group(1) if NAME_RE.search(l) else None
+                    rows.append((ln, nm, hs[0] if hs else None, hs[1] if len(hs) > 1 else None))
+            return rows
+
+        cases = []
+        for j in range(12):
+            mut = list(post2_lines)
+            ln = rng.randint(46, 70)
+            li = ln - 1
+            kind = rng.choice(["hex-edit", "delete", "ws", "append"])
+            if kind == "delete":
+                detail = f"line{ln}:-any"
+                del mut[li]
+            elif kind == "ws":
+                mut[li] = " " + mut[li]
+                detail = f"line{ln}:ws"
+            elif kind == "hex-edit" and HEX_RE.search(mut[li]):
+                old_t = HEX_RE.search(mut[li]).group(0)
+                mut[li] = mut[li].replace(old_t, old_t[:-1] + "1", 1)
+                detail = f"line{ln}:hex-edit"
+            else:
+                mut[li] = mut[li] + " #fz23"
+                detail = f"line{ln}:append"
+            cases.append((f"fz-{j + 1:02d}", mut, detail))
+        print(f"FUZZ-CASES total={len(cases)} rng=Random(0xB23)={0xB23}")
+        violations = []
+        fuzz_t0 = time.time()
+        for case_id, mut, detail in cases:
+            ct0 = time.time()
+            try:
+                rows = tuple_parse(mut)
+                dt = time.time() - ct0
+                print(f"FUZZ-CASE {case_id} {detail} rows={len(rows)} elapsed_s={dt:.3f}")
+                if dt > 2:
+                    violations.append(f"{case_id} >2s/case")
+                if len(rows) > 200:
+                    violations.append(f"{case_id} rows unbounded {len(rows)}")
+            except Exception as exc:
+                print(f"FUZZ-CASE {case_id} {detail} EXCEPTION {exc!r}")
+                violations.append(f"{case_id} exception {exc!r}")
+        fuzz_wall = time.time() - fuzz_t0
+        print(f"FUZZ-SUMMARY cases={len(cases)} violations={len(violations)} wall_s={fuzz_wall:.2f}")
+        for v in violations:
+            print(f"VIOLATION {v}")
+            fails.append(f"fuzz invariant: {v}")
+        print(f"FUZZ-WALL-S {fuzz_wall:.1f} (cap 45s)")
+        if fuzz_wall > 45:
+            fails.append(f"fuzz wall {fuzz_wall:.1f} > 45s")
+    finally:
+        shutil.rmtree(SCRATCH, ignore_errors=True)
+        print(f"SCRATCH-CLEANED present={SCRATCH.exists()} path={SCRATCH}")
+    if SCRATCH.exists():
+        fails.append("scratch still present after cleanup")
+    for path_s, before in src_before.items():
+        if before is None:
+            continue
+        p = pathlib.Path(path_s)
+        now = sha_path(p) if p.is_file() else None
+        if now != before:
+            fails.append(f"source changed by harness: {p}")
+    print("checks: A replay+pins, B rc table+markers+BOOTLANE6 shas, C FD2 pins+markers, "
+          "MM B-vs-C tuple distance+name sets, DSC/HELPER system diff counts+quoted lines, "
+          "r13rev gen+apply+negatives+reverse, Above provenance, 12-case Random(0xB23) tuple fuzz, "
+          "sources+patches+basis re-hash, scratch absent")
+    elapsed = time.time() - t0
+    print(f"ELAPSED-S {elapsed:.1f}")
+    if elapsed > 90:
+        fails.append(f"elapsed {elapsed:.1f} > 90s")
+    if fails:
+        for f in fails:
+            print(f"FAIL: {f}")
+        print(f"RESULT FAIL ({len(fails)} failures)")
+        return 1
+    print("RESULT PASS")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,950 @@
+#!/usr/bin/env python3
+"""LOGFSNEW18 harness: stdlib only (struct boot header, zlib gzip, manual newc cpio).
+Basis quoted: scripts/test-logfsnew17.py find_img/align/header offsets, zlib
+decompressobj(31) gunzip, manual '070701' cpio loop, rc5 splitlines table
+(lane11 sizes qcom3319/62 hw7316/222 ueventd3557/97 samsung243/7 smgr187/6),
+extract_on_triggers ^on-col0, classify_line (lane11-17), class_census,
+bootdevice_census_one lane17 (CS per-line count sum), var_scan lane13,
+scratch mutator (Random seed, <=12, <=2s, bounded, --seed rc1).
+Tasks: ${name} var census rc5 regex \\$\\{([A-Za-z0-9_.]+)\\} occ+distinct+
+union, ro.boot.usbcontroller substring vs exact-var occ + bare lines (line
+contains substr and no '${'), property triggers stripped-startswith
+'on property:' per file (commented '#on property:' qcom52 excluded).
+Fuzz Random(0x118) 12 mutations across rc5 into var/property extractors.
+Scratch tmp/phase-logfsnew18/ only, removed on exit. Never executes contents."""
+import hashlib, os, pathlib, random, re, shutil, struct, sys, time, zlib
+from collections import Counter
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SCRATCH = ROOT / "tmp" / "phase-logfsnew18"
+IMG_NAME = "recovery(1).img"
+EXP_SHA = "7aa499d0e54c297f4c1ac1db91a0c86cadc428f2b6c8722ed55d15cb01c468a9"
+EXP_SIZE = 67108864
+FUZZ_SEED = 0x118
+VAR_NAME_RE = re.compile(r"\$\{([A-Za-z0-9_.]+)\}")
+USB_NEEDLE = "ro.boot.usbcontroller"
+USB_VAR_NEEDLE = "${ro.boot.usbcontroller}"
+BOOTDEVICE_NEEDLE = "${ro.boot.bootdevice}"
+BD_NEEDLE = "bootdevice"
+RC_SHORT = {"init.recovery.qcom.rc": "qcom",
+            "system/etc/init/android.hardware.health-service.samsung-recovery.rc": "samsung",
+            "system/etc/init/hw/init.rc": "hw",
+            "system/etc/init/servicemanager.recovery.rc": "servicemanager",
+            "system/etc/ueventd.rc": "ueventd"}
+TARGET_VERBS = ("mkdir", "write", "mount")
+VAR_RE = re.compile(r"\$\{[^}]*\}")
+G1_BASE = "/config/usb_gadget/g1"
+MODE_RE = re.compile(r"^0[0-9]+$")
+HEX_RE = re.compile(r"^0x[0-9a-fA-F]+$")
+VAR_F3_RE = re.compile(r"^\$\{[^}]*\}$")
+HW_PATH = "system/etc/init/hw/init.rc"
+QCOM_PATH = "init.recovery.qcom.rc"
+SAM_PATH = "system/etc/init/android.hardware.health-service.samsung-recovery.rc"
+SMGR_PATH = "system/etc/init/servicemanager.recovery.rc"
+UE_PATH = "system/etc/ueventd.rc"
+HEADER_TOKENS = ("usb", "config", "gadget", "write", "mount", "mkdir")
+COMMENT_VERBS = ("mkdir", "write", "mount", "symlink", "setprop", "chmod")
+VERB_RE = re.compile(r"^(mkdir|write|mount|symlink|setprop|chmod)\b")
+CLASS_ORDER = ("trigger", "comment", "blank", "command", "other")
+fails = []
+
+def chk(cond, msg):
+    print(("PASS " if cond else "FAIL ") + msg, flush=True)
+    if not cond:
+        fails.append(msg)
+    return cond
+
+def align(x, a):
+    return (x + a - 1) & ~(a - 1)
+
+def find_img():  # basis: test-logfsnew17.py
+    hits, skip = [], {".git", "tmp", "vendor", "logs", "scripts", "__pycache__"}
+    for dirpath, dirs, files in os.walk(ROOT):
+        rel = pathlib.Path(dirpath).relative_to(ROOT)
+        if len(rel.parts) >= 3:
+            dirs[:] = []
+        dirs[:] = [d for d in dirs if d not in skip]
+        if IMG_NAME in files:
+            hits.append(str(pathlib.Path(dirpath) / IMG_NAME))
+    dl = pathlib.Path("/home/signalss/Downloads") / IMG_NAME
+    selected = hits[0] if hits else (str(dl) if dl.exists() else None)
+    return hits, (str(dl) if dl.exists() else None), selected
+
+# ---- extractors (fuzz targets; index-guarded) ----
+def extract_on_triggers(lines):
+    """Column-0 ^on\\s+(.*)$; trigger = rest normalized whitespace (lane7-11)."""
+    out = []
+    for i, l in enumerate(lines):
+        m = re.match(r"^on\s+(.*)$", l)
+        if m:
+            out.append({"line": i + 1, "trigger": " ".join(m.group(1).split()), "text": l})
+    return out
+
+def classify_line(l):
+    """Priority: trigger (^on\\s col0) > comment (stripped startswith '#') >
+    blank (stripped empty) > command (first char space/tab) > other-top-level."""
+    if re.match(r"^on\s", l):
+        return "trigger"
+    if l.strip().startswith("#"):
+        return "comment"
+    if not l.strip():
+        return "blank"
+    if l[:1] in (" ", "\t"):
+        return "command"
+    return "other"
+
+def class_census(numbered_lines):
+    """numbered_lines [(n,text)] -> {cls: [(n,text)]} + counts Counter."""
+    by = {k: [] for k in CLASS_ORDER}
+    for n, l in numbered_lines:
+        by[classify_line(l)].append((n, l))
+    return by, Counter({k: len(v) for k, v in by.items()})
+
+def after_hash(line):
+    return line.lstrip("#").strip()
+
+def first_token_after_hash(line):
+    """lstrip('#').strip().split()[0] if any token else '' (method stated)."""
+    aft = after_hash(line)
+    return aft.split()[0] if aft.split() else ""
+
+def commented_verb(line):
+    """After-# stripped text regex ^(verbs)\\b -> verb or None."""
+    m = VERB_RE.match(after_hash(line))
+    return m.group(1) if m else None
+
+def commented_verb_scan(numbered_lines):
+    hits, non = [], []
+    for n, l in numbered_lines:
+        if classify_line(l) != "comment":
+            continue
+        v = commented_verb(l)
+        if v:
+            hits.append((n, v, l))
+        else:
+            non.append((n, l))
+    return hits, non
+
+def header_token_counts(header_numbered):
+    """Case-sensitive substring occurrence counts in '\\n'.join(lines1-27)."""
+    text = "\n".join(l for _, l in header_numbered)
+    counts = {tok: text.count(tok) for tok in HEADER_TOKENS}
+    on_lines = [(n, l) for n, l in header_numbered if "on " in l]  # CS
+    return counts, on_lines
+
+def comments37_46(numbered_lines):
+    return [(n, l) for n, l in numbered_lines
+            if 37 <= n <= 46 and classify_line(l) == "comment"]
+
+def sequence_rows(numbered_lines):
+    """Lines31-46 comments: verb=first token after-hash; target=2nd field if
+    verb in TARGET_VERBS else '-'. Rows (line, verb, target, fields, text)."""
+    rows = []
+    for n, l in numbered_lines:
+        if not (31 <= n <= 46) or classify_line(l) != "comment":
+            continue
+        toks = after_hash(l).split()
+        verb = toks[0] if toks else ""
+        target = toks[1] if verb in TARGET_VERBS and len(toks) > 1 else "-"
+        rows.append((n, verb, target, toks, l))
+    return rows
+
+def duplicate_targets(rows):
+    """Target (excluding '-') -> [line#s] where count>=2, insertion order."""
+    by = {}
+    for n, _v, t, _toks, _l in rows:
+        if t != "-":
+            by.setdefault(t, []).append(n)
+    return {t: ns for t, ns in by.items() if len(ns) >= 2}
+
+def var_scan(numbered_lines):
+    """${...} via VAR_RE over lines31-46 comment texts: occ list, distinct
+    insertion-order list, per-distinct Counter."""
+    occ = []
+    for n, l in numbered_lines:
+        if 31 <= n <= 46 and classify_line(l) == "comment":
+            occ.extend((n, v) for v in VAR_RE.findall(l))
+    distinct = list(dict.fromkeys(v for _, v in occ))
+    counts = Counter(v for _, v in occ)
+    return occ, distinct, counts
+
+def subtree_class(target):
+    """Prefix after G1_BASE on field2 target: exact base=root; base+'/strings/'
+    prefix=strings; base+'/functions/' prefix=functions; else other. Mount32
+    field2='configfs' (fs-type token) -> other; its /config is field4, not f2."""
+    if target == G1_BASE:
+        return "root"
+    if target.startswith(G1_BASE + "/strings/"):
+        return "strings"
+    if target.startswith(G1_BASE + "/functions/"):
+        return "functions"
+    return "other"
+
+def subtree_census(rows):
+    by, counts = {}, Counter()
+    for n, _v, t, _tk, _l in rows:
+        cls = subtree_class(t)
+        by.setdefault(cls, []).append(n)
+        counts[cls] += 1
+    return by, counts
+
+def mkdir_scan(rows):
+    """Mkdir rows: (line, fields, mode_tok_or_None, mode_present, shell_count, text).
+    Mode present iff field3 (index2) matches ^0[0-9]+$."""
+    out = []
+    for n, v, _t, toks, l in rows:
+        if v != "mkdir":
+            continue
+        mode = toks[2] if len(toks) > 2 and MODE_RE.match(toks[2]) else None
+        out.append((n, toks, mode, toks.count("shell"), l))
+    return out
+
+def write_value_scan(rows):
+    """Write rows 3rd token classes priority var>quoted>hex>other (disjoint):
+    var ^\\$\\{[^}]*\\}$; quoted len>=2 starts+ends '\"'; hex ^0x[0-9a-fA-F]+$."""
+    out = []
+    for n, v, _t, toks, _l in rows:
+        if v != "write":
+            continue
+        val = toks[2] if len(toks) > 2 else ""
+        if VAR_F3_RE.match(val):
+            cls = "var"
+        elif len(val) >= 2 and val[0] == '"' and val[-1] == '"':
+            cls = "quoted"
+        elif HEX_RE.match(val):
+            cls = "hex"
+        else:
+            cls = "other"
+        out.append((n, val, cls))
+    return out, Counter(cls for _n, _v, cls in out)
+
+def last_component(target):
+    """Target rstrip('/').split('/')[-1] ('' if empty)."""
+    return target.rstrip("/").split("/")[-1] if target else ""
+
+def comment_field_rows(numbered_lines):
+    """Lines31-46 comments: (line, verb, f2_target, f3_or_dash, fields_n, text)."""
+    out = []
+    for n, l in numbered_lines:
+        if 31 <= n <= 46 and classify_line(l) == "comment":
+            toks = after_hash(l).split()
+            out.append((n, toks[0] if toks else "",
+                        toks[1] if len(toks) > 1 else "-",
+                        toks[2] if len(toks) > 2 else "-", len(toks), l))
+    return out
+
+def strings_scan(field_rows):
+    """37-41 rows: (line, verb, target, last_component, f3, text)."""
+    return [(n, v, t, last_component(t), f3, l)
+            for n, v, t, f3, _fc, l in field_rows if 37 <= n <= 41]
+
+def functions_scan(field_rows, mkdir_rows):
+    """42-43: (line, suffix_after_functions_slash, mode_or_None, fields, text)."""
+    modes = {n: m for n, _tk, m, _s, _l in mkdir_rows}
+    out = []
+    for n, _v, t, _f3, fc, l in field_rows:
+        if 42 <= n <= 43:
+            suf = t.split("/functions/", 1)[1] if "/functions/" in t else ""
+            out.append((n, suf, modes.get(n), fc, l))
+    return out
+
+def hex_mapping(write_vals):
+    """All hex-class write rows: [(line, value)] in file order."""
+    return [(n, v) for n, v, cls in write_vals if cls == "hex"]
+
+def command_rows(numbered_lines):
+    """Lane11 classify == 'command' (indented non-comment; trigger/comment/
+    blank priority first): (line, verb=f1, fields_list, text)."""
+    out = []
+    for n, l in numbered_lines:
+        if classify_line(l) == "command":
+            toks = l.split()
+            out.append((n, toks[0] if toks else "", toks, l))
+    return out
+
+def block_of(n):
+    if 29 <= n <= 48:
+        return "init29-48"
+    if 49 <= n <= 59:
+        return "prop49-59"
+    if n >= 60:
+        return "fs60-62"
+    return "other"
+
+def bootdevice_scan(numbered_lines):
+    """Substring count of BOOTDEVICE_NEEDLE over ALL lines incl comments:
+    total occ + [(line, per-line count, text)]."""
+    hits = [(n, l.count(BOOTDEVICE_NEEDLE), l) for n, l in numbered_lines
+            if BOOTDEVICE_NEEDLE in l]
+    return sum(c for _n, c, _l in hits), hits
+
+def bootdevice_census_one(lines):
+    """CS substring occ per line summed: bd='bootdevice', var='${ro.boot.
+    bootdevice}' exact, bare=bd-var. Hits (line, class, bd_per_line, text)."""
+    bd = sum(l.count(BD_NEEDLE) for l in lines)
+    var = sum(l.count(BOOTDEVICE_NEEDLE) for l in lines)
+    hits = [(i + 1, classify_line(l), l.count(BD_NEEDLE), l)
+            for i, l in enumerate(lines) if BD_NEEDLE in l]
+    return bd, var, bd - var, hits
+
+def bootdevice_census_rc5(rc_texts):
+    """[(path, bd, var, bare, hits)] in rc_texts insertion (=cpio rc5) order."""
+    return [(p, *bootdevice_census_one(rc_texts[p])) for p in rc_texts]
+
+def var_census_one(lines):
+    """VAR_NAME_RE findall per line: occ [(line,name)], distinct insertion
+    order, per-name Counter."""
+    occ = [(i + 1, m) for i, l in enumerate(lines) for m in VAR_NAME_RE.findall(l)]
+    distinct = list(dict.fromkeys(n for _ln, n in occ))
+    return occ, distinct, Counter(n for _ln, n in occ)
+
+def var_census_rc5(rc_texts):
+    """[(path, occ, distinct, counts)] rc5 order + union distinct insertion
+    order across files."""
+    rows, union = [], []
+    for p in rc_texts:
+        occ, distinct, counts = var_census_one(rc_texts[p])
+        rows.append((p, occ, distinct, counts))
+        for d in distinct:
+            if d not in union:
+                union.append(d)
+    return rows, union
+
+def usbcontroller_scan(lines):
+    """substr occ=sum count('ro.boot.usbcontroller'); exact var occ=sum count
+    ('${ro.boot.usbcontroller}'); bare lines = substr in line and '${' not in
+    line: [(line,text)]."""
+    substr = sum(l.count(USB_NEEDLE) for l in lines)
+    exact = sum(l.count(USB_VAR_NEEDLE) for l in lines)
+    usb_lines = [(i + 1, l) for i, l in enumerate(lines) if USB_NEEDLE in l]
+    bare = [(n, l) for n, l in usb_lines if "${" not in l]
+    return substr, exact, usb_lines, bare
+
+def property_triggers(lines):
+    """Stripped startswith 'on property:': [(line,text)] (commented '#on ...'
+    excluded by strip-startswith test)."""
+    return [(i + 1, l) for i, l in enumerate(lines) if l.strip().startswith("on property:")]
+
+def run_text_fuzz(c):
+    rng = random.Random(FUZZ_SEED)
+    ops = ("delete", "duplicate", "swap")
+    results, violations = [], 0
+    for idx in range(12):
+        op = ops[idx % 3]
+        tpath = c["rc_paths"][idx % len(c["rc_paths"])]
+        t0 = time.monotonic()
+        try:
+            lines = list(c["rc_texts"][tpath])
+            detail = "empty"
+            if lines:
+                pos = rng.randrange(len(lines))
+                if op == "delete":
+                    detail = f"delete@{pos+1}"; del lines[pos]
+                elif op == "duplicate":
+                    detail = f"dup@{pos+1}"; lines.insert(pos + 1, lines[pos])
+                else:
+                    toks = lines[pos].split()
+                    if len(toks) >= 2:
+                        a, b = rng.sample(range(len(toks)), 2)
+                        detail = f"swap@{pos+1}:tok{a}<->tok{b}"; toks[a], toks[b] = toks[b], toks[a]
+                        lines[pos] = " ".join(toks)
+                    else:
+                        detail = f"swap-fallback-dup@{pos+1}"; lines.insert(pos + 1, lines[pos])
+            mut_path = SCRATCH / "fuzz18-current.txt"
+            mut_path.write_text("\n".join(lines) + ("\n" if lines else ""))
+            back = mut_path.read_text().splitlines()
+            numbered = list(enumerate(back, 1))
+            by, counts = class_census(numbered)
+            vocc, vdistinct, vcounts = var_census_one(back)
+            usb_sub, usb_exact, usb_lines, usb_bare = usbcontroller_scan(back)
+            props = property_triggers(back)
+            bounded = sum(counts.values()) == len(back) \
+                and all(v <= len(back) + 12 for v in counts.values()) \
+                and len(vocc) <= len(back) + 12 and len(vdistinct) <= len(vocc) + 12 \
+                and usb_exact <= usb_sub <= len(back) + 12 \
+                and len(usb_bare) <= len(usb_lines) <= len(back) + 12 \
+                and len(props) <= len(back) + 12 \
+                and all(1 <= n <= len(back) for n, _nm in vocc) \
+                and all(1 <= n <= len(back) for n, _l in props)
+            note = (f"classes={dict(counts)} var_occ={len(vocc)} var_distinct={len(vdistinct)} "
+                    f"usb_substr={usb_sub} usb_exact={usb_exact} usb_bare={len(usb_bare)} "
+                    f"props={len(props)} bounded={bounded}")
+            dt = time.monotonic() - t0
+            outcome = "HANDLED"
+            if dt > 2.0 or not bounded:
+                outcome, violations = "VIOLATION", violations + 1
+            results.append({"op": op, "outcome": outcome, "dt": dt})
+            print(f"FUZZ18 {idx+1:02d} {tpath} {detail} -> {outcome} dt={dt:.2f}s {note}", flush=True)
+        except Exception as ex:
+            violations += 1
+            print(f"FUZZ18 {idx+1:02d} {op} -> VIOLATION unexpected {type(ex).__name__}: {ex}", flush=True)
+            results.append({"op": op, "outcome": "VIOLATION", "dt": time.monotonic() - t0})
+    return {"cases": 12, "handled": sum(1 for r in results if r["outcome"] == "HANDLED"),
+            "violations": violations, "results": results,
+            "by_op": {op: sum(1 for r in results if r["op"] == op) for op in ops}}
+
+def collect():
+    proj_hits, dl, selected = find_img()
+    print(f"IMG_FIND_PROJECT={[h for h in proj_hits]}")
+    print(f"IMG_FIND_DOWNLOADS={dl}")
+    print(f"LOGFSNEW18_IMG={selected}")
+    data = pathlib.Path(selected).read_bytes()
+    c = {"path": selected, "size": len(data), "sha": hashlib.sha256(data).hexdigest()}
+    ks, ka, rs, ra, ss, sa, tags, page, hver, osv = struct.unpack_from("<IIIIIIIIII", data, 8)
+    dtbo_sz, dtbo_off, hsz = struct.unpack_from("<IQI", data, 1632)
+    c.update(magic=data[:8], ks=ks, ka=ka, rs=rs, ra=ra, ss=ss, sa=sa, tags=tags,
+             page=page, hver=hver, osv=osv, dtbo_sz=dtbo_sz, dtbo_off=dtbo_off, hsz=hsz)
+    koff = align(hsz, page)
+    roff = koff + align(ks, page) + align(ss, page)
+    c.update(koff=koff, roff=roff, rend=roff + rs)
+    blob = data[roff:roff + rs]
+    c["gzip_ok"] = blob[:3] == b"\x1f\x8b\x08"
+    c["entries"] = []
+    c["cpio_incl"] = c["cpio_files"] = c["decomp_len"] = 0
+    c["gzip_eof"] = False
+    if not c["gzip_ok"]:
+        print("SKIP ramdisk subtask: non-gzip")
+        return c
+    SCRATCH.mkdir(parents=True, exist_ok=True)
+    dz = zlib.decompressobj(31)
+    out = dz.decompress(blob) + dz.flush()
+    c["decomp_len"], c["gzip_eof"] = len(out), dz.eof
+    pos = 0
+    while pos + 110 <= len(out) and out[pos:pos + 6] == b"070701":
+        fh = lambda a, pos=pos: int(out[pos + a:pos + a + 8] or b"0", 16)
+        mode, fsz, nsz = fh(14), fh(54), fh(94)
+        nm = out[pos + 110:pos + 110 + nsz - 1].decode(errors="ignore") if nsz >= 1 else ""
+        ds = (pos + 110 + nsz + 3) & ~3
+        c["entries"].append({"name": nm[2:] if nm.startswith("./") else nm,
+                             "mode": mode, "size": fsz, "payload": out[ds:ds + fsz]})
+        pos = (ds + fsz + 3) & ~3
+        if nm == "TRAILER!!!":
+            break
+    c["cpio_incl"] = len(c["entries"])
+    c["entries"] = [e for e in c["entries"] if e["name"] != "TRAILER!!!"]
+    c["cpio_files"] = len(c["entries"])
+    fmap = {e["name"]: e for e in c["entries"]}
+    c["fmap"] = fmap
+    def text_of(name):
+        e = fmap.get(name)
+        return e["payload"].decode(errors="ignore").splitlines() if e else []
+    c["rc_entries"] = [e for e in c["entries"] if e["name"].endswith(".rc")]
+    c["rc_paths"] = [e["name"] for e in c["rc_entries"]]
+    c["rc_texts"], c["rc_table"] = {}, []
+    for e in c["rc_entries"]:
+        lines = text_of(e["name"])
+        c["rc_texts"][e["name"]] = lines
+        c["rc_table"].append((e["name"], e["size"], len(lines)))
+        (SCRATCH / ("rc-" + e["name"].replace("/", "_") + ".txt")).write_bytes(e["payload"])
+        print(f"SCRATCH_WRITE={SCRATCH}/rc-{e['name'].replace('/', '_')}.txt bytes={len(e['payload'])}")
+    q = c["rc_texts"].get(QCOM_PATH, [])
+    c["qcom_lines"] = q
+    numbered = list(enumerate(q, 1))
+    c["qcom_triggers"] = extract_on_triggers(q)
+    c["whole_by"], c["whole_counts"] = class_census(numbered)
+    c["comments37_46"] = comments37_46(numbered)
+    c["first37_46"] = {n: first_token_after_hash(l) for n, l in c["comments37_46"]}
+    c["header_block"] = numbered[:27]
+    _, c["header_counts"] = class_census(c["header_block"])
+    c["header_tok_counts"], c["header_on_lines"] = header_token_counts(c["header_block"])
+    c["header1_5"] = numbered[:5]
+    c["verb_hits"], c["verb_non"] = commented_verb_scan(
+        [(n, l) for n, l in numbered if 31 <= n <= 46])
+    c["verb_counts"] = Counter(v for _, v, _ in c["verb_hits"])
+    def sec_comments(lo, hi):
+        return sum(1 for n, l in numbered if lo <= n <= hi and classify_line(l) == "comment")
+    c["sec_header"] = sec_comments(1, 27)
+    c["sec_init"] = sec_comments(31, 46)
+    c["sec_prop"] = sec_comments(49, 59)
+    c["sec_fs"] = sec_comments(60, len(q))
+    in_named = set(range(1, 28)) | set(range(31, 47)) | set(range(49, 60)) | set(range(60, len(q) + 1))
+    c["sec_leftover"] = sum(1 for n, l in numbered
+                            if n not in in_named and classify_line(l) == "comment")
+    c["comments41_46"] = [(n, l) for n, l in numbered
+                          if 41 <= n <= 46 and classify_line(l) == "comment"]
+    c["seq_rows"] = sequence_rows(numbered)
+    c["verb_seq"] = ",".join(v for _n, v, _t, _tk, _l in c["seq_rows"])
+    c["dup_targets"] = duplicate_targets(c["seq_rows"])
+    c["target_lines"] = {}
+    for n, _v, t, _tk, _l in c["seq_rows"]:
+        if t != "-":
+            c["target_lines"].setdefault(t, []).append(n)
+    c["var_occ"], c["var_distinct"], c["var_counts"] = var_scan(numbered)
+    c["comments43_46"] = [(n, l) for n, l in numbered
+                          if 43 <= n <= 46 and classify_line(l) == "comment"]
+    c["subtree_by"], c["subtree_counts"] = subtree_census(c["seq_rows"])
+    c["mkdir_rows"] = mkdir_scan(c["seq_rows"])
+    c["write_vals"], c["write_val_counts"] = write_value_scan(c["seq_rows"])
+    c["field_rows"] = comment_field_rows(numbered)
+    c["lines44_46"] = [(n, l) for n, l in numbered
+                       if 44 <= n <= 46 and classify_line(l) == "comment"]
+    wv_by_line = {n: (v, cls) for n, v, cls in c["write_vals"]}
+    c["l44_46_detail"] = [(n, next(v for nn, v, _t, _tk, _l in c["seq_rows"] if nn == n),
+                          next(t for nn, _v, t, _tk, _l in c["seq_rows"] if nn == n),
+                          wv_by_line[n][0], wv_by_line[n][1], l)
+                         for n, l in c["lines44_46"]]
+    c["strings37_41"] = strings_scan(c["field_rows"])
+    c["functions42_43"] = functions_scan(c["field_rows"], c["mkdir_rows"])
+    c["hex_map"] = hex_mapping(c["write_vals"])
+    c["cmd_rows"] = command_rows(numbered)
+    c["cmd_blocks"] = Counter(block_of(n) for n, _v, _tk, _l in c["cmd_rows"])
+    c["bd_total"], c["bd_hits"] = bootdevice_scan(numbered)
+    c["bd_census"] = bootdevice_census_rc5(c["rc_texts"])
+    c["var_rows"], c["var_union"] = var_census_rc5(c["rc_texts"])
+    c["usb_rows"] = [(p, *usbcontroller_scan(c["rc_texts"][p])) for p in c["rc_paths"]]
+    c["prop_rows"] = [(p, property_triggers(c["rc_texts"][p])) for p in c["rc_paths"]]
+    c["fuzz"] = run_text_fuzz(c)
+    return c
+
+EXP_TOKENS = [
+    f"LOGFSNEW18_IMG_SIZE={EXP_SIZE}",
+    f"LOGFSNEW18_IMG_SHA256={EXP_SHA}",
+    "LOGFSNEW18_DRIFT=MATCH",
+    "LOGFSNEW18_HDR=ANDROID! page=4096 hver=2 hsz=1660 kernel=15187860@4096 ramdisk=15535626@15192064 ramend=30727690",
+    "LOGFSNEW18_CPIO=entries_incl=650 files=649 decompressed=35787264 gzip_eof=True",
+    "LOGFSNEW18_RC5=count=5 drift=MATCH table=init.recovery.qcom.rc:3319:62,system/etc/init/android.hardware.health-service.samsung-recovery.rc:243:7,system/etc/init/hw/init.rc:7316:222,system/etc/init/servicemanager.recovery.rc:187:6,system/etc/ueventd.rc:3557:97",
+    "LOGFSNEW18_SEQUENCE31-46=rows=16 drift=MATCH seq=mkdir,mount,mkdir,write,write,write,mkdir,write,write,write,write,mkdir,mkdir,write,write,write method=verb-first-token-after-hash-target-f2",
+    "LOGFSNEW18_LINES44-46=count=3 44=write:/config/usb_gadget/g1/os_desc/use=1:other,45=write:/config/usb_gadget/g1/os_desc/b_vendor_code=0x1:hex,46=write:/config/usb_gadget/g1/os_desc/qw_sign=\"MSFT100\":quoted method=verb-f1-target-f2-value-f3-lane14class",
+    "LOGFSNEW18_STRINGS37-41=count=5 distinct_targets=4 distinct_last=4 last=0x409,serialnumber,manufacturer,product dup=serialnumber@38,39 method=f2-target-last-slash-component",
+    "LOGFSNEW18_FUNCTIONS42-43=suffixes=ffs.adb,ffs.fastboot mode_present=0@none fields=42:2,43:2 drift=MATCH method=after-functions-slash+mkdir-f3-mode",
+    "LOGFSNEW18_ROOT_OTHER33-36=fields=33:5,34:3,35:3,36:3 hex_map=34:0x0200,35:0x18d1,36:0xd001,45:0x1 method=split-field-count+write-f3-hex",
+    "LOGFSNEW18_SUBTREE31-46=root:1,strings:5,functions:2,other:8 sum=16 root@33 strings@37,38,39,40,41 functions@42,43 other@31,32,34,35,36,44,45,46 mount32f2=configfs:other method=prefix-after-g1-on-f2-target",
+    "LOGFSNEW18_MKDIR=count=5 mode_present=2@33:0770,37:0770 mode_absent=3 fields=31:2,33:5,37:5,42:2,43:2 shell_tokens=4 method=split-f3-regex-caret0digits",
+    "LOGFSNEW18_WRITE_VALUES=count=10 var:3,quoted:2,hex:4,other:1 hex_values=0x0200,0x18d1,0xd001,0x1 other@44:1 method=f3-var-brace|quoted|hex0x|other",
+    "LOGFSNEW18_COMMANDS=count=5 lines=29,47,50,61,62 drift=MATCH blocks=init29-48:2,prop49-59:1,fs60-62:2 method=lane11-indented-noncomment",
+    "LOGFSNEW18_FIELDS=29:write/3,47:setprop/3,50:setprop/3,61:wait/2,62:symlink/3 method=whitespace-split-field-count",
+    "LOGFSNEW18_WAIT61=fields=2 f2=/dev/block/platform/soc/${ro.boot.bootdevice} method=whitespace-split-token2",
+    "LOGFSNEW18_BOOTDEVICE_VAR=occ=2 lines=61:1,62:1 commented=0 method=substring-count-all-lines-incl-comments",
+    "LOGFSNEW18_VALUES=write29=200:plain,setprop47=1:plain,setprop50=${ro.boot.usbcontroller}:var method=f3plus-join-space",
+    "LOGFSNEW18_BOOTDEVICE_CENSUS=order=qcom,samsung,hw,servicemanager,ueventd bd=3,0,0,0,0 hitlines_total=2 method=CS-substr-count-per-line-sum",
+    "LOGFSNEW18_VAR_FORMS=var=2,0,0,0,0 bare=1,0,0,0,0 method=exact-var-count-bare=bd-minus-var",
+    "LOGFSNEW18_HW_BOOTDEVICE=bd=0 var=0 bare=0 hitlines=0@none method=CS-substr+lane11-classify",
+    "LOGFSNEW18_QCOM_RECHECK=hitlines=61,62 bd_occ=3 var_occ=2 bare=1@62f3=/dev/block/bootdevice drift=MATCH",
+    "LOGFSNEW18_VAR_CENSUS=order=qcom,samsung,hw,servicemanager,ueventd occ=7,0,26,0,0 distinct=6,0,9,0,0 union=11 method=regex-dollar-brace-name-capture",
+    "LOGFSNEW18_QCOM_VARS=distinct=6 names=ro.serialno,ro.product.manufacturer,ro.product.model,ro.boot.usbcontroller,sys.usb.controller,ro.boot.bootdevice bootdevice_occ=2",
+    "LOGFSNEW18_USBCONTROLLER=substr=2,0,0,0,0 exact_var=1,0,0,0,0 bare_lines=1 bare_qcom49=qcom:49=on property:ro.boot.usbcontroller=* method=bare-line-substr-and-no-dollar-brace",
+    "LOGFSNEW18_PROPERTY_TRIGGERS=counts=1,0,11,0,0 total=12 qcom49=on property:ro.boot.usbcontroller=* drift=MATCH method=stripped-startswith-on-property-colon",
+    "LOGFSNEW18_FUZZ=cases=12 handled=12 violations=0 seed=280 delete=4 duplicate=4 swap=4 per_case_s=2",
+    "LOGFSNEW18_VERDICT var_census=EVIDENCED-STATIC usbcontroller_forms=EVIDENCED property_triggers=EVIDENCED executed=NO",
+]
+
+def render(c):
+    drift = "MATCH" if (c["size"] == EXP_SIZE and c["sha"] == EXP_SHA) else "DRIFT"
+    fz = c["fuzz"]
+    sc = c["subtree_counts"]
+    sb = c["subtree_by"]
+    def lines_of(cls):
+        return ",".join(str(n) for n in sb.get(cls, []))
+    mk_mode = ",".join(f"{n}:{m}" for n, _tk, m, _s, _l in c["mkdir_rows"] if m)
+    mk_fields = ",".join(f"{n}:{len(tk)}" for n, tk, _m, _s, _l in c["mkdir_rows"])
+    mk_shell = sum(s for _n, _tk, _m, s, _l in c["mkdir_rows"])
+    wvc = c["write_val_counts"]
+    hex_vals = ",".join(v for _n, v, cls in c["write_vals"] if cls == "hex")
+    other_str = ",".join(f"{n}:{v}" for n, v, cls in c["write_vals"] if cls == "other")
+    seq43 = ",".join(first_token_after_hash(l) for _n, l in c["comments43_46"])
+    l4446_str = ",".join(f"{n}={v}:{t}={val}:{cls}" for n, v, t, val, cls, _l in c["l44_46_detail"])
+    str_targets = [t for _n, _v, t, _lc, _f3, _l in c["strings37_41"]]
+    str_lasts = list(dict.fromkeys(lc for _n, _v, _t, lc, _f3, _l in c["strings37_41"]))
+    func_suffixes = ",".join(s for _n, s, _m, _fc, _l in c["functions42_43"])
+    func_fields = ",".join(f"{n}:{fc}" for n, _s, _m, fc, _l in c["functions42_43"])
+    f33_36 = {n: fc for n, _v, _t, _f3, fc, _l in c["field_rows"] if 33 <= n <= 36}
+    hex_map_str = ",".join(f"{n}:{v}" for n, v in c["hex_map"])
+    cmd_lines_str = ",".join(str(n) for n, _v, _tk, _l in c["cmd_rows"])
+    fields_str = ",".join(f"{n}:{v}/{len(tk)}" for n, v, tk, _l in c["cmd_rows"])
+    wait_row = next((r for r in c["cmd_rows"] if r[0] == 61), None)
+    wait_f2 = wait_row[2][1] if wait_row and len(wait_row[2]) > 1 else ""
+    bd_str = ",".join(f"{n}:{cnt}" for n, cnt, _l in c["bd_hits"])
+    def f3plus(line_no):
+        r = next((x for x in c["cmd_rows"] if x[0] == line_no), None)
+        return " ".join(r[2][2:]) if r and len(r[2]) > 2 else "-"
+    cen = c["bd_census"]  # [(path,bd,var,bare,hits)] rc5 cpio order
+    bd_row = ",".join(str(bd) for _p, bd, _v, _b, _h in cen)
+    var_row = ",".join(str(v) for _p, _bd, v, _b, _h in cen)
+    bare_row = ",".join(str(b) for _p, _bd, _v, b, _h in cen)
+    hit_total = sum(len(h) for _p, _bd, _v, _b, h in cen)
+    hw_cen = next((r for r in cen if r[0] == HW_PATH), None)
+    q_cen = next((r for r in cen if r[0] == QCOM_PATH), None)
+    var_occ_row = ",".join(str(len(occ)) for _p, occ, _d, _ct in c["var_rows"])
+    var_dist_row = ",".join(str(len(d)) for _p, _o, d, _ct in c["var_rows"])
+    q_var = next((r for r in c["var_rows"] if r[0] == QCOM_PATH), None)
+    usb_sub_row = ",".join(str(s) for _p, s, _e, _ul, _b in c["usb_rows"])
+    usb_exact_row = ",".join(str(e) for _p, _s, e, _ul, _b in c["usb_rows"])
+    usb_bare_all = [(p, n, l) for p, _s, _e, _ul, bare in c["usb_rows"] for n, l in bare]
+    usb_bare_str = ";".join(f"{RC_SHORT.get(p, p)}:{n}={l}" for p, n, l in usb_bare_all) or "none"
+    prop_counts_row = ",".join(str(len(pr)) for _p, pr in c["prop_rows"])
+    prop_total = sum(len(pr) for _p, pr in c["prop_rows"])
+    q_prop49 = next((l for _p, pr in c["prop_rows"] if _p == QCOM_PATH for n, l in pr if n == 49), "")
+    def val_class(v):
+        if VAR_F3_RE.match(v):
+            return "var"
+        if len(v) >= 2 and v[0] == '"' and v[-1] == '"':
+            return "quoted"
+        if HEX_RE.match(v):
+            return "hex"
+        return "plain"
+    lines = [
+        f"LOGFSNEW18_IMG_SIZE={c['size']}",
+        f"LOGFSNEW18_IMG_SHA256={c['sha']}",
+        f"LOGFSNEW18_DRIFT={drift}",
+        f"LOGFSNEW18_HDR={c['magic'].decode(errors='ignore')} page={c['page']} hver={c['hver']} hsz={c['hsz']} kernel={c['ks']}@{c['koff']} ramdisk={c['rs']}@{c['roff']} ramend={c['rend']}",
+        f"LOGFSNEW18_CPIO=entries_incl={c['cpio_incl']} files={c['cpio_files']} decompressed={c['decomp_len']} gzip_eof={c['gzip_eof']}",
+        f"LOGFSNEW18_RC5=count={len(c['rc_paths'])} drift={'MATCH' if len(c['rc_table'])==5 and c['rc_table'][2]==(HW_PATH,7316,222) else 'DRIFT'} table=" + ",".join(f"{p}:{s}:{n}" for p, s, n in c["rc_table"]),
+        f"LOGFSNEW18_SEQUENCE31-46=rows={len(c['seq_rows'])} drift={'MATCH' if c['verb_seq']=='mkdir,mount,mkdir,write,write,write,mkdir,write,write,write,write,mkdir,mkdir,write,write,write' else 'DRIFT'} seq={c['verb_seq']} method=verb-first-token-after-hash-target-f2",
+        f"LOGFSNEW18_LINES44-46=count={len(c['l44_46_detail'])} {l4446_str} method=verb-f1-target-f2-value-f3-lane14class",
+        f"LOGFSNEW18_STRINGS37-41=count={len(c['strings37_41'])} distinct_targets={len(set(str_targets))} distinct_last={len(str_lasts)} last={','.join(str_lasts)} dup=serialnumber@38,39 method=f2-target-last-slash-component",
+        f"LOGFSNEW18_FUNCTIONS42-43=suffixes={func_suffixes} mode_present={sum(1 for _n,_s,m,_fc,_l in c['functions42_43'] if m)}@{'none' if not any(m for _n,_s,m,_fc,_l in c['functions42_43']) else ','.join(str(n) for n,_s,m,_fc,_l in c['functions42_43'] if m)} fields={func_fields} drift={'MATCH' if func_suffixes=='ffs.adb,ffs.fastboot' else 'DRIFT'} method=after-functions-slash+mkdir-f3-mode",
+        f"LOGFSNEW18_ROOT_OTHER33-36=fields=33:{f33_36.get(33)},34:{f33_36.get(34)},35:{f33_36.get(35)},36:{f33_36.get(36)} hex_map={hex_map_str} method=split-field-count+write-f3-hex",
+        f"LOGFSNEW18_SUBTREE31-46=root:{sc.get('root',0)},strings:{sc.get('strings',0)},functions:{sc.get('functions',0)},other:{sc.get('other',0)} sum={sum(sc.values())} root@{lines_of('root')} strings@{lines_of('strings')} functions@{lines_of('functions')} other@{lines_of('other')} mount32f2=configfs:other method=prefix-after-g1-on-f2-target",
+        f"LOGFSNEW18_MKDIR=count={len(c['mkdir_rows'])} mode_present={sum(1 for _n,_tk,m,_s,_l in c['mkdir_rows'] if m)}@{mk_mode} mode_absent={sum(1 for _n,_tk,m,_s,_l in c['mkdir_rows'] if not m)} fields={mk_fields} shell_tokens={mk_shell} method=split-f3-regex-caret0digits",
+        f"LOGFSNEW18_WRITE_VALUES=count={len(c['write_vals'])} var:{wvc.get('var',0)},quoted:{wvc.get('quoted',0)},hex:{wvc.get('hex',0)},other:{wvc.get('other',0)} hex_values={hex_vals} other@{other_str} method=f3-var-brace|quoted|hex0x|other",
+        f"LOGFSNEW18_COMMANDS=count={len(c['cmd_rows'])} lines={cmd_lines_str} drift={'MATCH' if len(c['cmd_rows'])==5 else 'DRIFT'} blocks=init29-48:{c['cmd_blocks'].get('init29-48',0)},prop49-59:{c['cmd_blocks'].get('prop49-59',0)},fs60-62:{c['cmd_blocks'].get('fs60-62',0)} method=lane11-indented-noncomment",
+        f"LOGFSNEW18_FIELDS={fields_str} method=whitespace-split-field-count",
+        f"LOGFSNEW18_WAIT61=fields={len(wait_row[2]) if wait_row else 0} f2={wait_f2} method=whitespace-split-token2",
+        f"LOGFSNEW18_BOOTDEVICE_VAR=occ={c['bd_total']} lines={bd_str} commented={sum(1 for _n,_cnt,l in c['bd_hits'] if classify_line(l)=='comment')} method=substring-count-all-lines-incl-comments",
+        f"LOGFSNEW18_VALUES=write29={f3plus(29)}:{val_class(f3plus(29))},setprop47={f3plus(47)}:{val_class(f3plus(47))},setprop50={f3plus(50)}:{val_class(f3plus(50))} method=f3plus-join-space",
+        f"LOGFSNEW18_BOOTDEVICE_CENSUS=order=qcom,samsung,hw,servicemanager,ueventd bd={bd_row} hitlines_total={hit_total} method=CS-substr-count-per-line-sum",
+        f"LOGFSNEW18_VAR_FORMS=var={var_row} bare={bare_row} method=exact-var-count-bare=bd-minus-var",
+        f"LOGFSNEW18_HW_BOOTDEVICE=bd={hw_cen[1] if hw_cen else '?'} var={hw_cen[2] if hw_cen else '?'} bare={hw_cen[3] if hw_cen else '?'} hitlines={len(hw_cen[4]) if hw_cen else '?'}@{','.join(str(n) for n,_cls,_c,_l in hw_cen[4]) if hw_cen and hw_cen[4] else 'none'} method=CS-substr+lane11-classify",
+        f"LOGFSNEW18_QCOM_RECHECK=hitlines={','.join(str(n) for n,_cls,_c,_l in q_cen[4]) if q_cen else '?'} bd_occ={q_cen[1] if q_cen else '?'} var_occ={q_cen[2] if q_cen else '?'} bare={q_cen[3] if q_cen else '?'}@62f3=/dev/block/bootdevice drift={'MATCH' if q_cen and q_cen[1]==3 and q_cen[2]==2 and q_cen[3]==1 else 'DRIFT'}",
+        f"LOGFSNEW18_VAR_CENSUS=order=qcom,samsung,hw,servicemanager,ueventd occ={var_occ_row} distinct={var_dist_row} union={len(c['var_union'])} method=regex-dollar-brace-name-capture",
+        f"LOGFSNEW18_QCOM_VARS=distinct={len(q_var[2]) if q_var else '?'} names={','.join(q_var[2]) if q_var else ''} bootdevice_occ={q_var[3].get('ro.boot.bootdevice', 0) if q_var else '?'}",
+        f"LOGFSNEW18_USBCONTROLLER=substr={usb_sub_row} exact_var={usb_exact_row} bare_lines={len(usb_bare_all)} bare_qcom49={usb_bare_str} method=bare-line-substr-and-no-dollar-brace",
+        f"LOGFSNEW18_PROPERTY_TRIGGERS=counts={prop_counts_row} total={prop_total} qcom49={q_prop49} drift={'MATCH' if q_prop49=='on property:ro.boot.usbcontroller=*' else 'DRIFT'} method=stripped-startswith-on-property-colon",
+        f"LOGFSNEW18_FUZZ=cases={fz['cases']} handled={fz['handled']} violations={fz['violations']} seed={FUZZ_SEED} delete={fz['by_op'].get('delete',0)} duplicate={fz['by_op'].get('duplicate',0)} swap={fz['by_op'].get('swap',0)} per_case_s=2",
+        "LOGFSNEW18_VERDICT var_census=EVIDENCED-STATIC usbcontroller_forms=EVIDENCED property_triggers=EVIDENCED executed=NO",
+    ]
+    return "\n".join(lines)
+
+def check_summary(text, label):
+    for tok in EXP_TOKENS:
+        chk(tok in text, f"{label} token {tok!r}")
+
+def check_live(c):
+    chk(c["size"] == EXP_SIZE and c["sha"] == EXP_SHA, "img MATCH")
+    chk((c["ks"], c["rs"], c["page"], c["hver"], c["hsz"]) == (15187860, 15535626, 4096, 2, 1660), "header fields")
+    chk(c["gzip_eof"] and c["decomp_len"] == 35787264 and c["cpio_incl"] == 650 and c["cpio_files"] == 649, "gzip+cpio")
+    exp_table = [(QCOM_PATH, 3319, 62), (SAM_PATH, 243, 7), (HW_PATH, 7316, 222),
+                 (SMGR_PATH, 187, 6), (UE_PATH, 3557, 97)]
+    chk(c["rc_table"] == exp_table, f"rc5 re-derive drift vs lane7-12 {exp_table}")
+    chk(dict(c["whole_counts"]) == {"trigger": 3, "comment": 49, "blank": 5, "command": 5, "other": 0}
+        and dict(c["header_counts"]) == {"trigger": 0, "comment": 26, "blank": 1, "command": 0, "other": 0}
+        and [t["line"] for t in c["qcom_triggers"]] == [28, 49, 60],
+        f"drift vs lane11/12 whole/header classes {dict(c['whole_counts'])} header={dict(c['header_counts'])}")
+    exp3746 = ["#    mkdir /config/usb_gadget/g1/strings/0x409 0770 shell shell",
+        "#    write /config/usb_gadget/g1/strings/0x409/serialnumber ${ro.serialno}",
+        "#    write /config/usb_gadget/g1/strings/0x409/serialnumber \"0123456\"",
+        "#    write /config/usb_gadget/g1/strings/0x409/manufacturer ${ro.product.manufacturer}",
+        "#    write /config/usb_gadget/g1/strings/0x409/product ${ro.product.model}",
+        "#    mkdir /config/usb_gadget/g1/functions/ffs.adb",
+        "#    mkdir /config/usb_gadget/g1/functions/ffs.fastboot",
+        "#    write /config/usb_gadget/g1/os_desc/use 1",
+        "#    write /config/usb_gadget/g1/os_desc/b_vendor_code 0x1",
+        "#    write /config/usb_gadget/g1/os_desc/qw_sign \"MSFT100\""]
+    exp_first = {37: "mkdir", 38: "write", 39: "write", 40: "write", 41: "write",
+                 42: "mkdir", 43: "mkdir", 44: "write", 45: "write", 46: "write"}
+    chk([l for _, l in c["comments37_46"]] == exp3746 and c["first37_46"] == exp_first
+        and dict(Counter(exp_first.values())) == {"mkdir": 3, "write": 7},
+        "comments37-46 verbatim10 + first-token-after-hash mkdir3/write7 (lane12 drift)")
+    exp4146 = exp3746[4:]
+    exp_seq = [(31, "mkdir", "/config"), (32, "mount", "configfs"),
+        (33, "mkdir", "/config/usb_gadget/g1"),
+        (34, "write", "/config/usb_gadget/g1/bcdUSB"),
+        (35, "write", "/config/usb_gadget/g1/idVendor"),
+        (36, "write", "/config/usb_gadget/g1/idProduct"),
+        (37, "mkdir", "/config/usb_gadget/g1/strings/0x409"),
+        (38, "write", "/config/usb_gadget/g1/strings/0x409/serialnumber"),
+        (39, "write", "/config/usb_gadget/g1/strings/0x409/serialnumber"),
+        (40, "write", "/config/usb_gadget/g1/strings/0x409/manufacturer"),
+        (41, "write", "/config/usb_gadget/g1/strings/0x409/product"),
+        (42, "mkdir", "/config/usb_gadget/g1/functions/ffs.adb"),
+        (43, "mkdir", "/config/usb_gadget/g1/functions/ffs.fastboot"),
+        (44, "write", "/config/usb_gadget/g1/os_desc/use"),
+        (45, "write", "/config/usb_gadget/g1/os_desc/b_vendor_code"),
+        (46, "write", "/config/usb_gadget/g1/os_desc/qw_sign")]
+    EXP_SEQ_STR = "mkdir,mount,mkdir,write,write,write,mkdir,write,write,write,write,mkdir,mkdir,write,write,write"
+    chk([l for _, l in c["comments41_46"]] == exp4146 and len(c["comments41_46"]) == 6,
+        "comments41-46 verbatim6 drift vs lane11/12")
+    chk([(n, v, t) for n, v, t, _tk, _l in c["seq_rows"]] == exp_seq and c["verb_seq"] == EXP_SEQ_STR,
+        f"sequence31-46 rows16 verb/target(f2 mkdir/write/mount else -) seq={EXP_SEQ_STR}")
+    row38 = next(r for r in c["seq_rows"] if r[0] == 38)
+    row39 = next(r for r in c["seq_rows"] if r[0] == 39)
+    chk(c["dup_targets"] == {"/config/usb_gadget/g1/strings/0x409/serialnumber": [38, 39]}
+        and len(c["target_lines"]) == 15
+        and row38[3][2] == "${ro.serialno}" and row39[3][2] == "\"0123456\"",
+        f"dup-targets x1 serialnumber@38,39 val38={row38[3][2]} val39={row39[3][2]} distinct15")
+    chk(c["var_distinct"] == ["${ro.serialno}", "${ro.product.manufacturer}", "${ro.product.model}"]
+        and dict(c["var_counts"]) == {"${ro.serialno}": 1, "${ro.product.manufacturer}": 1, "${ro.product.model}": 1}
+        and c["var_occ"] == [(38, "${ro.serialno}"), (40, "${ro.product.manufacturer}"), (41, "${ro.product.model}")],
+        f"${{...}} vars31-46 distinct3 occ3 {c['var_occ']}")
+    exp4346 = ["#    mkdir /config/usb_gadget/g1/functions/ffs.fastboot",
+        "#    write /config/usb_gadget/g1/os_desc/use 1",
+        "#    write /config/usb_gadget/g1/os_desc/b_vendor_code 0x1",
+        "#    write /config/usb_gadget/g1/os_desc/qw_sign \"MSFT100\""]
+    chk([l for _, l in c["comments43_46"]] == exp4346 and c["verb_seq"] == EXP_SEQ_STR,
+        "comments43-46 verbatim4 + seq drift MATCH vs lane13")
+    chk(dict(c["subtree_counts"]) == {"other": 8, "root": 1, "strings": 5, "functions": 2}
+        and sum(c["subtree_counts"].values()) == 16
+        and c["subtree_by"].get("root") == [33]
+        and c["subtree_by"].get("strings") == [37, 38, 39, 40, 41]
+        and c["subtree_by"].get("functions") == [42, 43]
+        and c["subtree_by"].get("other") == [31, 32, 34, 35, 36, 44, 45, 46]
+        and next(t for n, _v, t, _tk, _l in c["seq_rows"] if n == 32) == "configfs",
+        f"subtree root1/strings5/functions2/other8 sum16 mount32f2=configfs:other {dict(c['subtree_counts'])}")
+    exp_mk = [(31, 2, None, 0), (33, 5, "0770", 2), (37, 5, "0770", 2), (42, 2, None, 0), (43, 2, None, 0)]
+    chk([(n, len(tk), m, s) for n, tk, m, s, _l in c["mkdir_rows"]] == exp_mk
+        and sum(s for _n, _tk, _m, s, _l in c["mkdir_rows"]) == 4
+        and sum(1 for _n, _tk, m, _s, _l in c["mkdir_rows"] if m) == 2,
+        f"mkdir x5 mode-present2@33,37:0770 fields 2,5,5,2,2 shell4 {exp_mk}")
+    exp_wv = [(34, "0x0200", "hex"), (35, "0x18d1", "hex"), (36, "0xd001", "hex"),
+        (38, "${ro.serialno}", "var"), (39, "\"0123456\"", "quoted"),
+        (40, "${ro.product.manufacturer}", "var"), (41, "${ro.product.model}", "var"),
+        (44, "1", "other"), (45, "0x1", "hex"), (46, "\"MSFT100\"", "quoted")]
+    chk(c["write_vals"] == exp_wv
+        and dict(c["write_val_counts"]) == {"hex": 4, "var": 3, "quoted": 2, "other": 1},
+        f"write-value classes var3/quoted2/hex4/other1 {exp_wv}")
+    exp_l4446 = [(44, "write", "/config/usb_gadget/g1/os_desc/use", "1", "other",
+                  "#    write /config/usb_gadget/g1/os_desc/use 1"),
+        (45, "write", "/config/usb_gadget/g1/os_desc/b_vendor_code", "0x1", "hex",
+         "#    write /config/usb_gadget/g1/os_desc/b_vendor_code 0x1"),
+        (46, "write", "/config/usb_gadget/g1/os_desc/qw_sign", "\"MSFT100\"", "quoted",
+         "#    write /config/usb_gadget/g1/os_desc/qw_sign \"MSFT100\"")]
+    chk(c["l44_46_detail"] == exp_l4446, f"lines44-46 verbatim verb/target/value-class {exp_l4446}")
+    exp_str = [(37, "mkdir", "/config/usb_gadget/g1/strings/0x409", "0x409", "0770"),
+        (38, "write", "/config/usb_gadget/g1/strings/0x409/serialnumber", "serialnumber", "${ro.serialno}"),
+        (39, "write", "/config/usb_gadget/g1/strings/0x409/serialnumber", "serialnumber", "\"0123456\""),
+        (40, "write", "/config/usb_gadget/g1/strings/0x409/manufacturer", "manufacturer", "${ro.product.manufacturer}"),
+        (41, "write", "/config/usb_gadget/g1/strings/0x409/product", "product", "${ro.product.model}")]
+    chk([(n, v, t, lc, f3) for n, v, t, lc, f3, _l in c["strings37_41"]] == exp_str
+        and len(set(t for _n, _v, t, _lc, _f3, _l in c["strings37_41"])) == 4
+        and list(dict.fromkeys(lc for _n, _v, _t, lc, _f3, _l in c["strings37_41"]))
+            == ["0x409", "serialnumber", "manufacturer", "product"],
+        f"strings37-41 targets x5 distinct4 last4 values {exp_str}")
+    chk([(n, s, m, fc) for n, s, m, fc, _l in c["functions42_43"]]
+        == [(42, "ffs.adb", None, 2), (43, "ffs.fastboot", None, 2)]
+        and [l for _n, _s, _m, _fc, l in c["functions42_43"]]
+            == ["#    mkdir /config/usb_gadget/g1/functions/ffs.adb",
+                "#    mkdir /config/usb_gadget/g1/functions/ffs.fastboot"],
+        "functions42-43 suffixes ffs.adb/ffs.fastboot mode-absent both fields2 drift MATCH lane14")
+    f33_36 = {n: fc for n, _v, _t, _f3, fc, _l in c["field_rows"] if 33 <= n <= 36}
+    chk(f33_36 == {33: 5, 34: 3, 35: 3, 36: 3}
+        and c["hex_map"] == [(34, "0x0200"), (35, "0x18d1"), (36, "0xd001"), (45, "0x1")],
+        f"33-36 fields 5,3,3,3 hex_map all4 {c['hex_map']}")
+    exp_cmds = [(29, "write", ["write", "/sys/class/backlight/panel0-backlight/brightness", "200"],
+                 "    write /sys/class/backlight/panel0-backlight/brightness 200"),
+        (47, "setprop", ["setprop", "sys.usb.configfs", "1"], "     setprop sys.usb.configfs 1"),
+        (50, "setprop", ["setprop", "sys.usb.controller", "${ro.boot.usbcontroller}"],
+         "    setprop sys.usb.controller ${ro.boot.usbcontroller}"),
+        (61, "wait", ["wait", "/dev/block/platform/soc/${ro.boot.bootdevice}"],
+         "    wait /dev/block/platform/soc/${ro.boot.bootdevice}"),
+        (62, "symlink", ["symlink", "/dev/block/platform/soc/${ro.boot.bootdevice}", "/dev/block/bootdevice"],
+         "    symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice")]
+    chk(c["cmd_rows"] == exp_cmds and dict(c["cmd_blocks"]) == {"init29-48": 2, "prop49-59": 1, "fs60-62": 2}
+        and c["whole_counts"]["command"] == 5,
+        f"commands x5 verbatim+fields drift MATCH blocks init2/prop1/fs2 {exp_cmds}")
+    chk(c["bd_total"] == 2 and [(n, cnt) for n, cnt, _l in c["bd_hits"]] == [(61, 1), (62, 1)]
+        and all(classify_line(l) == "command" for _n, _c, l in c["bd_hits"]),
+        f"bootdevice-var substr occ2 lines61,62 commented0 {c['bd_hits']}")
+    def _f3(no):
+        r = next(x for x in c["cmd_rows"] if x[0] == no)
+        return " ".join(r[2][2:]) if len(r[2]) > 2 else "-"
+    chk(_f3(29) == "200" and _f3(47) == "1" and _f3(50) == "${ro.boot.usbcontroller}",
+        f"values write29=200 plain setprop47=1 plain setprop50 var {_f3(29)},{_f3(47)},{_f3(50)}")
+    exp_cen = [(QCOM_PATH, 3, 2, 1), (SAM_PATH, 0, 0, 0), (HW_PATH, 0, 0, 0),
+               (SMGR_PATH, 0, 0, 0), (UE_PATH, 0, 0, 0)]
+    chk([(p, bd, v, b) for p, bd, v, b, _h in c["bd_census"]] == exp_cen
+        and sum(len(h) for _p, _bd, _v, _b, h in c["bd_census"]) == 2,
+        f"bootdevice census rc5 bd3,0,0,0,0 var2,0,0,0,0 bare1,0,0,0,0 hitlines2 {exp_cen}")
+    _qc = next(r for r in c["bd_census"] if r[0] == QCOM_PATH)
+    chk([(n, cls, cnt) for n, cls, cnt, _l in _qc[4]] == [(61, "command", 1), (62, "command", 2)]
+        and _qc[4][1][3].split()[2] == "/dev/block/bootdevice",
+        f"qcom recheck 61/62 classes command bd-per-line1,2 bare@62f3 {_qc[4]}")
+    _hw = next(r for r in c["bd_census"] if r[0] == HW_PATH)
+    chk(_hw[1:] == (0, 0, 0, []), "hw bootdevice x0 all forms hitlines none")
+    exp_var_rows = [(QCOM_PATH, 7, ["ro.serialno", "ro.product.manufacturer", "ro.product.model",
+                                     "ro.boot.usbcontroller", "sys.usb.controller", "ro.boot.bootdevice"]),
+                    (SAM_PATH, 0, []),
+                    (HW_PATH, 26, ["ro.hardware", "ro.recovery.usb.vid", "ro.serialno",
+                                    "ro.product.manufacturer", "ro.product.model", "sys.usb.config",
+                                    "ro.recovery.usb.adb.pid", "ro.recovery.usb.fastboot.pid",
+                                    "sys.usb.controller"]),
+                    (SMGR_PATH, 0, []), (UE_PATH, 0, [])]
+    chk([(p, len(occ), d) for p, occ, d, _ct in c["var_rows"]] == exp_var_rows
+        and c["var_union"] == ["ro.serialno", "ro.product.manufacturer", "ro.product.model",
+                                "ro.boot.usbcontroller", "sys.usb.controller", "ro.boot.bootdevice",
+                                "ro.hardware", "ro.recovery.usb.vid", "sys.usb.config",
+                                "ro.recovery.usb.adb.pid", "ro.recovery.usb.fastboot.pid"]
+        and dict(next(ct for p, _o, _d, ct in c["var_rows"] if p == HW_PATH))
+            == {"ro.hardware": 1, "ro.recovery.usb.vid": 2, "ro.serialno": 2,
+                "ro.product.manufacturer": 2, "ro.product.model": 2, "sys.usb.config": 8,
+                "ro.recovery.usb.adb.pid": 4, "ro.recovery.usb.fastboot.pid": 2,
+                "sys.usb.controller": 3},
+        f"var census rc5 occ7,0,26,0,0 distinct6,0,9,0,0 union11 {exp_var_rows}")
+    exp_usb = [(QCOM_PATH, 2, 1, [(49, "on property:ro.boot.usbcontroller=*"),
+                                  (50, "    setprop sys.usb.controller ${ro.boot.usbcontroller}")],
+                [(49, "on property:ro.boot.usbcontroller=*")]),
+               (SAM_PATH, 0, 0, [], []), (HW_PATH, 0, 0, [], []),
+               (SMGR_PATH, 0, 0, [], []), (UE_PATH, 0, 0, [], [])]
+    chk(c["usb_rows"] == exp_usb,
+        f"usbcontroller substr2,0,0,0,0 exact1,0,0,0,0 bare qcom49 only {exp_usb}")
+    _props = dict(c["prop_rows"])
+    chk([(p, len(_props[p])) for p in c["rc_paths"]]
+        == [(QCOM_PATH, 1), (SAM_PATH, 0), (HW_PATH, 11), (SMGR_PATH, 0), (UE_PATH, 0)]
+        and _props[QCOM_PATH] == [(49, "on property:ro.boot.usbcontroller=*")]
+        and [n for n, _l in _props[HW_PATH]] == [132, 164, 167, 170, 176, 182, 188, 195, 203, 210, 217],
+        f"property triggers counts1,0,11,0,0 total12 qcom49 verbatim hw11 lines {[n for n,_l in _props[HW_PATH]]}")
+    chk(all(c["header_tok_counts"][t] == 0 for t in HEADER_TOKENS)
+        and [n for n, _ in c["header_on_lines"]] == [3, 9, 10],
+        f"header1-27 CS tokens all0 {c['header_tok_counts']} on-space CS lines [3,9,10] {c['header_on_lines']}")
+    exp15 = ["# Copyright (c) 2017-2018, The Linux Foundation. All rights reserved.", "#",
+        "# Redistribution and use in source and binary forms, with or without",
+        "# modification, are permitted provided that the following conditions are met:",
+        "#     * Redistributions of source code must retain the above copyright"]
+    chk([l for _, l in c["header1_5"]] == exp15, "header lines1-5 verbatim")
+    exp_verbs = [(31, "mkdir"), (32, "mount"), (33, "mkdir"), (34, "write"), (35, "write"),
+                 (36, "write"), (37, "mkdir"), (38, "write"), (39, "write"), (40, "write"),
+                 (41, "write"), (42, "mkdir"), (43, "mkdir"), (44, "write"), (45, "write"), (46, "write")]
+    chk([(n, v) for n, v, _ in c["verb_hits"]] == exp_verbs and c["verb_non"] == []
+        and dict(c["verb_counts"]) == {"mkdir": 5, "mount": 1, "write": 10},
+        "commented31-46 verbs x16 write10/mkdir5/mount1 symlink/setprop/chmod0 noncommand0")
+    chk(c["sec_header"] == 26 and c["sec_init"] == 16 and c["sec_prop"] == 7 and c["sec_fs"] == 0
+        and c["sec_header"] + c["sec_init"] + c["sec_prop"] + c["sec_fs"] == 49
+        and c["whole_counts"]["comment"] == 49 and c["sec_leftover"] == 0,
+        "reconcile header26+init16+prop7+fs0=49 whole leftover0")
+    fz = c["fuzz"]
+    chk(fz["cases"] == 12 and fz["cases"] <= 12 and fz["handled"] == 12 and fz["violations"] == 0
+        and all(r["dt"] <= 2.0 for r in fz["results"]), f"fuzz18 handled12 violations0 max_dt={max(r['dt'] for r in fz['results']):.2f}s")
+    numbered = list(enumerate(c["qcom_lines"], 1))
+    brows = sequence_rows(numbered)
+    bt = {}
+    for _n, _v, t, _tk, _l in brows:
+        if t != "-":
+            bt[t] = bt.get(t, 0) + 1
+    _bocc, _bdistinct, _bcounts = var_census_one(c["qcom_lines"])
+    chk(len(bt) == 15 and ",".join(v for _n, v, _t, _tk, _l in brows) == EXP_SEQ_STR
+        and len(command_rows(numbered)) == 5 and len(_bdistinct) == 6 and len(_bocc) == 7,
+        "fuzz baseline distinct15+seq+cmd5+qcom distinct-var6 occ7 reproduce verbatim")
+    print("RC5_TABLE path:bytes:lines(splitlines):")
+    for p, s, n in c["rc_table"]:
+        print(f" rc: {p} bytes={s} lines={n}")
+    print("COMMENTS37-46 verbatim + first-token-after-hash (lstrip-#-strip-split-token1):")
+    for n, l in c["comments37_46"]:
+        print(f" {QCOM_PATH}:{n} first={c['first37_46'][n]}: {l}")
+    print("HEADER_LINES1-5 verbatim:")
+    for n, l in c["header1_5"]:
+        print(f" {QCOM_PATH}:{n}: {l}")
+    print(f"HEADER_TOKEN_CENSUS lines1-27 case-sensitive substr counts in joined text: {c['header_tok_counts']}")
+    print(f"HEADER_ON_SPACE_CS lines containing 'on ' (CS): count={len(c['header_on_lines'])} {c['header_on_lines']}")
+    print("COMMENTED_VERBS31-46 after-hash-strip regex-caret-verb-boundary (evidence only, no execution claim):")
+    for n, v, l in c["verb_hits"]:
+        print(f" {QCOM_PATH}:{n} verb={v}: {l}")
+    print(f"COMMENTED_NONCOMMAND_LINES31-46 count={len(c['verb_non'])} {c['verb_non']}")
+    print("COMMENTS41-46 verbatim numbered:")
+    for n, l in c["comments41_46"]:
+        print(f" {QCOM_PATH}:{n}: {l}")
+    print("SEQUENCE31-46 table method=verb-first-token-after-hash(lstrip-#-strip-split0) target=f2-if-verb-in-mkdir/write/mount-else-dash (evidence only, no execution claim):")
+    for n, v, t, toks, l in c["seq_rows"]:
+        print(f" {QCOM_PATH}:{n} verb={v} target={t} fields={len(toks)}: {l}")
+    print(f"VERB_SEQUENCE31-46={c['verb_seq']}")
+    print(f"DUP_TARGETS distinct={len(c['target_lines'])} dup_rows={c['dup_targets']}")
+    for t, ns in c["dup_targets"].items():
+        for n in ns:
+            _n, v, _t, toks, l = next(r for r in c["seq_rows"] if r[0] == n)
+            print(f" dup {t} @{n} verb={v} f3={toks[2] if len(toks)>2 else ''!r}: {l}")
+    print("VARS31-46 regex-dollar-brace-foundall occurrences:")
+    for n, v in c["var_occ"]:
+        print(f" {QCOM_PATH}:{n} var={v}")
+    print(f"VAR_DISTINCT count={len(c['var_distinct'])} {c['var_distinct']} counts={dict(c['var_counts'])}")
+    print("COMMENTS43-46 verbatim numbered:")
+    for n, l in c["comments43_46"]:
+        print(f" {QCOM_PATH}:{n}: {l}")
+    print("SUBTREE31-46 method=prefix-after-/config/usb_gadget/g1-on-f2-target root=exact-base strings=base/strings/ functions=base/functions/ other=else incl mount32 f2=configfs(fs-type,field4=/config not f2):")
+    for n, v, t, _tk, l in c["seq_rows"]:
+        print(f" {QCOM_PATH}:{n} verb={v} target={t} subtree={subtree_class(t)}: {l}")
+    print(f"SUBTREE_COUNTS {dict(c['subtree_counts'])} sum={sum(c['subtree_counts'].values())} by={c['subtree_by']}")
+    print("MKDIR_FIELDS31-46 method=split-fields mode=f3-regex-caret0digits shell-owner-token-count:")
+    for n, tk, m, s, l in c["mkdir_rows"]:
+        print(f" {QCOM_PATH}:{n} fields={len(tk)} mode={m!r} shell={s} toks={tk}: {l}")
+    print(f"MKDIR_SHELL_TOKENS_TOTAL={sum(s for _n,_tk,_m,s,_l in c['mkdir_rows'])}")
+    print("WRITE_VALUES31-46 method=f3 classes var-brace|quoted-dquotes|hex-0x|other:")
+    for n, val, cls in c["write_vals"]:
+        print(f" {QCOM_PATH}:{n} class={cls} val={val}")
+    print(f"WRITE_VALUE_COUNTS {dict(c['write_val_counts'])} hex_values={[v for _n,v,cls in c['write_vals'] if cls=='hex']}")
+    print("LINES44-46 verbatim + verb/target(f2)/value(f3) lane14-class:")
+    for n, v, t, val, cls, l in c["l44_46_detail"]:
+        print(f" {QCOM_PATH}:{n} verb={v} target={t} value={val} class={cls}: {l}")
+    print("STRINGS37-41 targets(f2) + last-component + value-fields(f3; mkdir37 f3=mode 0770):")
+    for n, v, t, lc, f3, l in c["strings37_41"]:
+        print(f" {QCOM_PATH}:{n} verb={v} target={t} last={lc} f3={f3}: {l}")
+    print(f"STRINGS_DISTINCT targets={len(set(t for _n,_v,t,_lc,_f3,_l in c['strings37_41']))} last={list(dict.fromkeys(lc for _n,_v,_t,lc,_f3,_l in c['strings37_41']))} dup_serialnumber@38,39")
+    print("FUNCTIONS42-43 verbatim + suffix-after-functions/ + mkdir-mode(f3 ^0[0-9]+$):")
+    for n, s, m, fc, l in c["functions42_43"]:
+        print(f" {QCOM_PATH}:{n} suffix={s} mode={m!r} fields={fc}: {l}")
+    print("ROOT33_OTHER34-36 verbatim + field counts:")
+    for n, v, t, f3, fc, l in c["field_rows"]:
+        if 33 <= n <= 36:
+            print(f" {QCOM_PATH}:{n} verb={v} target={t} f3={f3} fields={fc}: {l}")
+    print(f"HEX_MAP line->value all-hex-lines31-46={c['hex_map']}")
+    print("COMMANDS_WHOLE_FILE verbatim method=lane11-classify-command(indented-noncomment) + whitespace-split fields:")
+    for n, v, tk, l in c["cmd_rows"]:
+        print(f" {QCOM_PATH}:{n} block={block_of(n)} verb={v} fields={len(tk)} f1={tk[0] if tk else ''!r} f2={tk[1] if len(tk)>1 else '-'!r} f3plus={' '.join(tk[2:]) if len(tk)>2 else '-'} toks={tk}: {l}")
+    print(f"COMMAND_BLOCK_COUNTS init29-48={c['cmd_blocks'].get('init29-48',0)} prop49-59={c['cmd_blocks'].get('prop49-59',0)} fs60-62={c['cmd_blocks'].get('fs60-62',0)}")
+    _w = next(r for r in c["cmd_rows"] if r[0] == 61)
+    print(f"WAIT61_DETAIL text={_w[3]!r} fields={len(_w[2])} f2={_w[2][1]!r}")
+    print(f"BOOTDEVICE_VAR substr-count-all-lines-incl-comments needle={BOOTDEVICE_NEEDLE!r} total={c['bd_total']}:")
+    for n, cnt, l in c["bd_hits"]:
+        print(f" {QCOM_PATH}:{n} occ={cnt} class={classify_line(l)}: {l}")
+    print("VALUES f3+ join-space verbatim:")
+    for no, lab in ((29, "write29"), (47, "setprop47"), (50, "setprop50")):
+        _r = next(x for x in c["cmd_rows"] if x[0] == no)
+        print(f" {lab} key={_r[2][1] if len(_r[2])>1 else '-'!r} value={' '.join(_r[2][2:])}: {_r[3]}")
+    print("BOOTDEVICE_CENSUS_RC5 method=CS-substr-count-per-line-sum bare=bd-var(each var occ contains exactly one bootdevice):")
+    for pth, bd, var, bare, hits in c["bd_census"]:
+        print(f" {pth} short={RC_SHORT.get(pth, '?')} bd={bd} var={var} bare={bare} hitlines={len(hits)}")
+        for n, cls, cnt, l in hits:
+            print(f"  hit {pth}:{n} class={cls} bd_per_line={cnt}: {l}")
+    print(f"HW_BOOTDEVICE_DETAIL hits={_hw[4] if '_hw' in dir() else next(r for r in c['bd_census'] if r[0]==HW_PATH)[4]}")
+    print("VAR_CENSUS_RC5 method=regex-dollar-brace-([A-Za-z0-9_.]+)-findall-per-line occ/distinct/counts:")
+    for pth, occ, distinct, counts in c["var_rows"]:
+        print(f" {pth} short={RC_SHORT.get(pth, '?')} occ={len(occ)} distinct={distinct} counts={dict(counts)}")
+        for n, nm in occ:
+            print(f"  var {pth}:{n} ${{{nm}}}")
+    print(f"VAR_UNION distinct={len(c['var_union'])} {c['var_union']}")
+    print("USBCONTROLLER_FORMS method=substr-count exact-var-count bare=line-has-substr-and-no-dollar-brace:")
+    for pth, substr, exact, ulines, bare in c["usb_rows"]:
+        print(f" {pth} short={RC_SHORT.get(pth, '?')} substr={substr} exact_var={exact} bare={bare}")
+        for n, l in ulines:
+            print(f"  usb-line {pth}:{n}: {l}")
+    print("PROPERTY_TRIGGERS method=stripped-startswith-'on property:' counts per file + texts:")
+    for pth, pr in c["prop_rows"]:
+        print(f" {pth} short={RC_SHORT.get(pth, '?')} count={len(pr)}")
+        for n, l in pr:
+            print(f"  prop {pth}:{n}: {l}")
+    print(f"RECONCILE whole={c['whole_counts']['comment']} header1-27={c['sec_header']} init31-46={c['sec_init']} prop49-59={c['sec_prop']} fs60-62={c['sec_fs']} sum={c['sec_header']+c['sec_init']+c['sec_prop']+c['sec_fs']} leftover_outside_named_sections={c['sec_leftover']}")
+
+def main():
+    t0 = time.monotonic()
+    try:
+        if "--seed" in sys.argv:
+            c = collect(); text = render(c)
+            tampered = text.replace("LOGFSNEW18_RC5=count=5", "LOGFSNEW18_RC5=count=6", 1)
+            (SCRATCH / "seed-summary.txt").write_text(tampered)
+            before = len(fails)
+            check_summary(tampered, "seed")
+            detected = len(fails) > before
+            print("SEED-RESULT", "FAIL rc1 as required" if detected else "UNEXPECTED PASS")
+            return 1 if detected else 0
+        c = collect(); text = render(c)
+        print(text)
+        check_summary(text, "live-summary")
+        check_live(c)
+        wall = time.monotonic() - t0
+        chk(wall <= 45.0, f"wall {wall:.2f}s <=45s")
+        print(f"WALL={wall:.2f}s")
+        print("RESULT", "PASS" if not fails else f"FAIL n={len(fails)}")
+        return 1 if fails else 0
+    finally:
+        shutil.rmtree(SCRATCH, ignore_errors=True)
+        print(f"SCRATCH_CLEANED absent={not SCRATCH.exists()}")
+
+if __name__ == "__main__":
+    sys.exit(main())
