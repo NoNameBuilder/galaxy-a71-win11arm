@@ -83,6 +83,11 @@ class _Parser(argparse.ArgumentParser):
 
 
 def main(argv=None):
+    try:
+        sys.stdout.reconfigure(errors="backslashreplace")
+        sys.stderr.reconfigure(errors="backslashreplace")
+    except Exception:
+        pass
     argv = list(sys.argv[1:] if argv is None else argv)
     ap = _Parser(description=__doc__)
     ap.add_argument("--iso", default=None, help="Windows ARM64 ISO (env WIN11ARM_ISO)")
@@ -126,6 +131,9 @@ def main(argv=None):
         return fail(f"ISO {iso} size {ist.st_size} B below minimum {MIN_ISO_BYTES} B "
                     f"(floor: >524288000 B class, ISOSPEC-AUDIT.md/TEST-GUIDE.md; "
                     f"validate.py/old builder have no size check)")
+    if ist.st_size == 0:
+        return fail(f"ISO {iso} is empty (0 B); refusing "
+                    f"(Windows partition would have 0 sectors)")
 
     # --- preflight: out ---
     out = Path(a.out)

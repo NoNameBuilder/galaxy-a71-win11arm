@@ -23,7 +23,7 @@ Optional --fd embeds the FD at /EFI/BOOT/SILICIUM_UEFI.fd on the ESP
 (EFI/Microsoft/Boot/bootmgfw.efi, EFI/Microsoft/Boot/BCD, sources/boot.wim)
 fail clean BEFORE any output image is written.
 """
-import argparse, hashlib, importlib.util, os, shutil, struct, subprocess, sys, uuid, zlib
+import argparse, hashlib, importlib.util, os, shutil, stat, struct, subprocess, sys, uuid, zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,6 +32,12 @@ ESP_TYPE = uuid.UUID("C12A7328-F81F-11D2-BA4B-00A0C93EC93B")
 PE_TYPE = uuid.UUID("EBD0A0A2-B9E5-4433-87C0-68B6B6B644A7")  # basic data (project WIN_TYPE)
 REQUIRED = ("EFI/Microsoft/Boot/bootmgfw.efi", "EFI/Microsoft/Boot/BCD", "sources/boot.wim")
 BASE_TOOLS = ("mkfs.fat", "mcopy", "mmd", "mdir")
+
+
+class _Parser(argparse.ArgumentParser):
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        self.exit(1, f"{self.prog}: error: {message}\n")
 
 
 def sha256(p):
@@ -145,7 +151,7 @@ def mcopy_tree(img, src_root, env, label):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = _Parser(description=__doc__)
     ap.add_argument("--pe-dir", required=True, help="WinPE file tree (fixture stand-in for Driverless WinPE zip)")
     ap.add_argument("--out", default="out/a71-winpe.img", help="output GPT image (default out/a71-winpe.img)")
     ap.add_argument("--size-mib", type=int, default=64, help="total image size MiB (default 64)")
@@ -186,14 +192,48 @@ def main():
         print(f"FAIL  --fd artifact missing: {fd} -- no output written")
         return 1
 
-    n_pe_files = sum(1 for p in pe_dir.rglob("*") if p.is_file())
-    print(f"INFO  pe-dir file count: {n_pe_files}")
-
     screen = work / "pe-tree"
     # ponytail: --work-dir inside --pe-dir makes copytree recurse into its own output; fail fast instead of RecursionError (upgrade: copytree ignore callback if nested work ever legitimate)
     if screen.resolve().is_relative_to(pe_dir.resolve()) or pe_dir.resolve().is_relative_to(screen.resolve()):
         print(f"FAIL  --work-dir overlaps --pe-dir: work={work} pe-dir={pe_dir} -- no output written")
         return 1
+    # ponytail: alias/fifo/size guards before tree scan or any writes; --out must not alias inputs/work (upgrade: allowlist only if --out-in-work ever legitimate)
+    if total_mib > 1048576 or esp_mib > 1048576:
+        print(f"FAIL  sizes unusable: total={total_mib} MiB ESP={esp_mib} MiB (cap 1048576 MiB each) -- no output written")
+        return 1
+    _outr = out.resolve()
+    _alias = _outr.is_relative_to(pe_dir.resolve()) or _outr.is_relative_to(work)
+    if fd:
+        _fdr = fd.resolve()
+        _alias = _alias or _outr == _fdr or _fdr.is_relative_to(work)
+        if out.exists() and not out.is_symlink() and os.path.samefile(out, fd):
+            _alias = True
+    if out.is_symlink() or (out.exists() and not out.is_file()) or (out.exists() and out.is_file() and out.stat().st_nlink > 1):
+        print(f"FAIL  --out is not a single-link regular file (symlink/fifo/device/hardlink refused): {out} -- no output written")
+        return 1
+    if _alias:
+        print(f"FAIL  --out overlaps --pe-dir/--fd/--work-dir: out={out} -- no output written")
+        return 1
+    for _wp in (work / "esp.fat", work / "pe.fat", work / "A71WINPE.txt"):
+        if _wp.is_symlink() or (_wp.exists() and not _wp.is_file()) or (_wp.exists() and _wp.is_file() and _wp.stat().st_nlink > 1):
+            print(f"FAIL  --work-dir contains non-regular/symlink/multi-link file: {_wp} -- no output written")
+            return 1
+    _bad = None
+    for _p in pe_dir.rglob("*"):
+        try:
+            _m = _p.stat().st_mode if _p.is_symlink() else os.lstat(_p).st_mode
+        except OSError:
+            continue
+        if not (stat.S_ISREG(_m) or stat.S_ISDIR(_m)):
+            _bad = _p
+            break
+    if _bad is not None:
+        print(f"FAIL  --pe-dir contains special file (fifo/device/socket refused): {_bad} -- no output written")
+        return 1
+
+    n_pe_files = sum(1 for p in pe_dir.rglob("*") if p.is_file())
+    print(f"INFO  pe-dir file count: {n_pe_files}")
+
     env = dict(os.environ, MTOOLS_SKIP_CHECK="1")
     # Staged copy: verbatim tree + synthesized bootmgfw.efi/BOOTAA64.EFI
     # fallbacks when absent (same binary; input tree untouched).
@@ -267,6 +307,7 @@ def main():
         crc, entry, header, gpt_src = load_make_gpt()
         print(f"INFO  GPT writer: {gpt_src}")
         out.parent.mkdir(parents=True, exist_ok=True)
+        out.unlink(missing_ok=True)  # pre-existing regular out verified above; fresh inode avoids slow ext4 close-flush on overwrite under load
         out_started = True
         disk_guid = uuid.uuid4()
         entries = entry(ESP_TYPE, uuid.uuid4(), esp_first, esp_last, "ESP")

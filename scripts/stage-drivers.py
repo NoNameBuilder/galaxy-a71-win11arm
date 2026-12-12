@@ -176,25 +176,41 @@ def patch_targets(patch_path):
 
 def apply_patch(staging, patch_path):
     """Replicate prior verification method: decoded temp copy + git apply."""
-    targets = patch_targets(patch_path)
+    try:
+        targets = patch_targets(patch_path)
+    except OSError as e:
+        raise SystemExit(f"FAIL: cannot read patch {patch_path}: {e}")
     if not targets:
         raise SystemExit(f"FAIL: no targets parsed from {patch_path}")
-    work = staging.parent / f".decoded-{patch_path.stem}"
-    if work.exists():
-        if work.is_dir() and not work.is_symlink():
-            shutil.rmtree(work)
-        else:
-            work.unlink()
-    encoders = {}
     for rel in targets:
-        src = staging / rel
-        if not src.is_file():
-            raise SystemExit(f"FAIL: patch target missing in staging: {rel}")
-        text, encode = decode_inf(src.read_bytes())
-        encoders[rel] = encode
-        dst = work / rel
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        dst.write_text(text, encoding="utf-8", newline="")
+        rp = pathlib.PurePosixPath(rel)
+        if rp.is_absolute() or not rp.parts or ".." in rp.parts:
+            raise SystemExit(f"FAIL: patch target escapes staging: {rel}")
+        if not (staging / rel).resolve().is_relative_to(staging.resolve()):
+            raise SystemExit(f"FAIL: patch target escapes staging: {rel}")
+    work = staging.parent / f".decoded-{patch_path.stem}"
+    if work.is_symlink() or work.exists():
+        try:
+            if work.is_dir() and not work.is_symlink():
+                shutil.rmtree(work)
+            else:
+                work.unlink()
+        except OSError as e:
+            raise SystemExit(f"FAIL: cannot clear decoded work {work}: {e}")
+    encoders = {}
+    try:
+        for rel in targets:
+            src = staging / rel
+            if not src.is_file():
+                raise SystemExit(f"FAIL: patch target missing in staging: {rel}")
+            text, encode = decode_inf(src.read_bytes())
+            encoders[rel] = encode
+            dst = work / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_text(text, encoding="utf-8", errors="surrogateescape",
+                           newline="")
+    except (OSError, UnicodeError) as e:
+        raise SystemExit(f"FAIL: cannot decode patch target: {e}")
     proc = subprocess.run(
         ["git", "apply", "--whitespace=nowarn", str(patch_path.resolve())],
         cwd=work, capture_output=True, text=True)
@@ -208,10 +224,20 @@ def apply_patch(staging, patch_path):
         raise SystemExit(
             f"FAIL: patch {patch_path.name} exit={proc.returncode} "
             f"(work kept at {work})\n{proc.stdout}{proc.stderr}")
-    for rel in targets:
-        text = (work / rel).read_text(encoding="utf-8")
-        (staging / rel).write_bytes(encoders[rel](text))
-    shutil.rmtree(work)
+    try:
+        for rel in targets:
+            text = (work / rel).read_text(encoding="utf-8",
+                                          errors="surrogateescape")
+            target = staging / rel
+            if target.is_symlink() or not target.resolve().is_relative_to(
+                    staging.resolve()):
+                raise SystemExit(f"FAIL: patch target escapes staging: {rel}")
+            if target.exists():
+                target.chmod(target.stat().st_mode & 0o7777 | 0o200)
+            target.write_bytes(encoders[rel](text))
+        shutil.rmtree(work)
+    except (OSError, UnicodeError) as e:
+        raise SystemExit(f"FAIL: cannot write patched INF: {e}")
     try:
         rel_file = patch_path.resolve().relative_to(ROOT.resolve()).as_posix()
     except ValueError:
@@ -281,10 +307,14 @@ def resolve_sub(segment, psub, clean):
 
 
 def _hrv_int(s):
+    t = s[2:] if s[:2].lower() == "0x" else s
+    if len(t.lstrip("0")) > 20:  # absurd magnitude; also avoids digit-limit int()
+        return None
     try:
-        return int(s, 0)
+        v = int(s, 0)
     except ValueError:  # >4300-digit runs hit the int conversion digit limit
         return None
+    return v if v.bit_length() <= 64 else None
 
 
 def resolve_hrv(segment, clean):
@@ -301,6 +331,8 @@ def resolve_hrv(segment, clean):
 
 
 def parse_dsdt(path):
+    if not path.is_file():
+        raise SystemExit(f"FAIL: cannot read DSDT {path}: not a regular file")
     try:
         raw = path.read_text(encoding="utf-8", errors="replace")
     except OSError as e:
@@ -353,11 +385,11 @@ def build_checklist(inf_entries, dsdt):
         matching = by_code.get(code, [])
         subs = sorted({d["subsys"] for d in devs if d["subsys"]})
         hwids = sorted({h for e in matching for h in e["hid_models"]
-                        if re.search(rf"(?:DEV_|QCOM){code}\b", h, re.I)})
+                        if re.search(rf"(?:DEV_|QCOM){re.escape(code)}\b", h, re.I)})
         sec = [h for h in hwids if "&SUBSYS_SEC07150" in h]
         # plain = HWID ends at the code (allow URS &HOST/&FUNCTION role suffix)
         plain = [h for h in hwids
-                 if re.search(rf"(?:DEV_|QCOM){code}(?:&(?:HOST|FUNCTION))?$",
+                 if re.search(rf"(?:DEV_|QCOM){re.escape(code)}(?:&(?:HOST|FUNCTION))?$",
                               h, re.I)]
         revs = sorted({m.group(1) for h in hwids
                        for m in [re.search(r"&REV_([0-9A-Fa-f]+)", h)] if m})
@@ -473,6 +505,11 @@ def ensure_pristine(src):
 
 def fresh_tree(out):
     """Remove+recreate out; only inside ROOT/tmp (scratch) may we delete."""
+    if out.is_symlink() and not out.exists():  # broken link: unlink, never follow
+        try:
+            out.unlink()
+        except OSError as e:
+            raise SystemExit(f"FAIL: cannot clear out {out}: {e}")
     resolved = out.resolve()
     if not resolved.is_relative_to((ROOT / "tmp").resolve()):
         if out.exists():
@@ -495,6 +532,13 @@ def fresh_tree(out):
 
 
 def cmd_stage(src, out, manifest_path, dsdt_path, extra_patches=None):
+    src_res, out_res = src.resolve(), out.resolve()
+    if src_res == out_res or out_res.is_relative_to(src_res) \
+            or src_res.is_relative_to(out_res):
+        raise SystemExit(f"FAIL: out {out} overlaps src {src}; "
+                         "staging would delete or write into the source tree")
+    if manifest_path.is_symlink():
+        raise SystemExit(f"FAIL: manifest path is a symlink: {manifest_path}")
     commit = ensure_pristine(src)
     if dsdt_path is None:
         for cand in DSDT_CANDIDATES:
@@ -504,12 +548,18 @@ def cmd_stage(src, out, manifest_path, dsdt_path, extra_patches=None):
     if dsdt_path is None or not dsdt_path.exists():
         raise SystemExit(f"FAIL: no DSDT at {DSDT_CANDIDATES} (or --dsdt)")
     before = {}
-    for p in scan_infs(src):
-        rel = p.relative_to(src).as_posix()
-        before[rel] = (sha256_file(p), p.stat().st_size)
+    try:
+        for p in scan_infs(src):
+            rel = p.relative_to(src).as_posix()
+            before[rel] = (sha256_file(p), p.stat().st_size)
+    except OSError as e:
+        raise SystemExit(f"FAIL: cannot read src INF {p}: {e}")
     fresh_tree(out)
-    shutil.copytree(src, out, dirs_exist_ok=True,
-                    ignore=shutil.ignore_patterns(".git"))
+    try:
+        shutil.copytree(src, out, dirs_exist_ok=True,
+                        ignore=shutil.ignore_patterns(".git"))
+    except (OSError, shutil.Error) as e:
+        raise SystemExit(f"FAIL: cannot copy src {src} to {out}: {e}")
     patches_done, patched_paths = [], set()
     patched_by = {}
 
@@ -557,7 +607,10 @@ def cmd_stage(src, out, manifest_path, dsdt_path, extra_patches=None):
     gap_line_counts = {hid[4:]: 0 for hid in GAP_HIDS}
     for p in scan_infs(out):
         rel = p.relative_to(out).as_posix()
-        raw = p.read_bytes()
+        try:
+            raw = p.read_bytes()
+        except OSError as e:
+            raise SystemExit(f"FAIL: cannot read staged INF {rel}: {e}")
         text, _ = decode_inf(raw)
         for code in gap_line_counts:
             gap_line_counts[code] += sum(
@@ -568,6 +621,8 @@ def cmd_stage(src, out, manifest_path, dsdt_path, extra_patches=None):
         is_patched = rel in patched_paths and before.get(rel, (None,))[0] != sha_after
         if rel in patched_paths and not is_patched:
             raise SystemExit(f"FAIL: {rel} is a patch target but unchanged")
+        if rel not in before:
+            raise SystemExit(f"FAIL: staged INF not in src: {rel}")
         infs.append({
             "path": rel,
             "size": len(raw), "size_before": before[rel][1],
@@ -627,7 +682,7 @@ def cmd_stage(src, out, manifest_path, dsdt_path, extra_patches=None):
     try:
         manifest_path.parent.mkdir(parents=True, exist_ok=True)
         manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    except OSError as e:
+    except (OSError, ValueError) as e:
         raise SystemExit(f"FAIL: cannot write manifest {manifest_path}: {e}")
     print(f"staged {summary['inf_total']} INFs ({summary['patched_inf_count']} patched) "
           f"-> {out} (pil_ext_patch: {pil_ext_patch})")
@@ -646,12 +701,22 @@ def is_relative(p, base):
         return False
 
 
+def _reject_dup_keys(pairs):
+    obj = {}
+    for k, v in pairs:
+        if k in obj:
+            raise ValueError(f"duplicate key {k!r}")
+        obj[k] = v
+    return obj
+
+
 def cmd_verify(out, manifest_path):
     if not manifest_path.is_file():
         print(f"FAIL: manifest missing: {manifest_path}")
         return 1
     try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"),
+                              object_pairs_hook=_reject_dup_keys)
     except (OSError, UnicodeDecodeError, ValueError) as e:
         print(f"VERIFY FAIL: manifest unparseable {manifest_path}: {e}")
         return 1
@@ -661,6 +726,9 @@ def cmd_verify(out, manifest_path):
         print(f"VERIFY FAIL: manifest bad shape {manifest_path}")
         return 1
     entries = {e["path"]: e for e in infs}
+    if len(entries) != len(infs):
+        print(f"VERIFY FAIL: manifest bad shape {manifest_path} (duplicate paths)")
+        return 1
     scanned = {p.relative_to(out).as_posix(): p for p in scan_infs(out)} \
         if out.is_dir() else {}
     bad, ignored = [], []
@@ -681,8 +749,12 @@ def cmd_verify(out, manifest_path):
                 bad.append(f"EXTRA {rel}")
         else:
             p = scanned[rel]
-            if sha256_file(p) != entries[rel].get("sha256_after") \
-                    or p.stat().st_size != entries[rel].get("size"):
+            try:
+                ok = sha256_file(p) == entries[rel].get("sha256_after") \
+                    and p.stat().st_size == entries[rel].get("size")
+            except OSError:
+                ok = False
+            if not ok:
                 bad.append(f"HASH-MISMATCH {rel}")
     for rel in ignored:
         print(f"  EXTRA-IGNORED {rel} (allowlisted tas256X_win/fingertips556a/uke_ufs)")

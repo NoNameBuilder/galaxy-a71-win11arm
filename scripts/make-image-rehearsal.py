@@ -25,6 +25,12 @@ ESP_GUID = uuid.UUID("a71e5000-0002-4000-8000-000000000002")
 WIN_GUID = uuid.UUID("a71e5000-0003-4000-8000-000000000003")
 TOOLS = ("mkfs.fat", "mcopy", "mmd", "mdir")
 
+
+class _Parser(argparse.ArgumentParser):
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        self.exit(1, f"{self.prog}: error: {message}\n")
+
 README_TEMPLATE = """\
 A71 ESP REHEARSAL - NOT BOOTABLE - NO WINDOWS INSTALLED HERE
 ============================================================
@@ -142,7 +148,7 @@ def load_make_gpt():
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = _Parser(description=__doc__)
     ap.add_argument("--out", default="out/a71-esp-rehearsal.img")
     ap.add_argument("--fd", default="out/SILICIUM_UEFI-windows3.fd")
     ap.add_argument("--manifest", default="out/driver-manifest.json")
@@ -157,6 +163,9 @@ def main():
 
     out, fd, manifest, work = rp(a.out), rp(a.fd), rp(a.manifest), rp(a.work_dir)
     print(f"INFO  rehearsal image: {out} ESP={a.esp_mib} MiB Windows-placeholder={a.win_mib} MiB")
+    if a.esp_mib < 1 or a.win_mib < 1 or a.esp_mib > 1048576 or a.win_mib > 1048576 or a.esp_mib + a.win_mib > 1048576:
+        print(f"FAIL  sizes unusable: ESP={a.esp_mib} MiB Windows={a.win_mib} MiB (need >=1 MiB each, sum <=1048576 MiB)")
+        return 1
 
     # Tool check first: fail clean before creating any output.
     missing = [t for t in TOOLS if not shutil.which(t)]
@@ -166,8 +175,8 @@ def main():
         print(f"FAIL  missing host tool(s): {', '.join(missing)} (install mtools/dosfstools)")
         return 1
     for p, label in ((fd, "FD"), (manifest, "driver-manifest")):
-        if not p.exists():
-            print(f"FAIL  {label} input missing: {p}")
+        if not p.is_file():
+            print(f"FAIL  {label} input missing/not a regular file: {p}")
             return 1
 
     # Snapshot inputs at start (AR lane may regenerate manifest concurrently).
@@ -180,10 +189,26 @@ def main():
         return 1
 
     work = work.resolve()
+    # ponytail: alias/fifo guards before staging writes; staged names fixed so fd/man basename collisions cannot overwrite each other/README (upgrade: per-input staged names if work dir ever inspected externally)
+    _outr = out.resolve()
+    _fdr, _manr = fd.resolve(), manifest.resolve()
+    _alias = _outr.is_relative_to(work) or _outr == _fdr or _outr == _manr or _fdr.is_relative_to(work) or _manr.is_relative_to(work)
+    if out.exists() and not out.is_symlink() and (os.path.samefile(out, fd) or os.path.samefile(out, manifest)):
+        _alias = True
+    if out.is_symlink() or (out.exists() and not out.is_file()) or (out.exists() and out.is_file() and out.stat().st_nlink > 1):
+        print(f"FAIL  --out is not a single-link regular file (symlink/fifo/device/hardlink refused): {out}")
+        return 1
+    if _alias or work.is_relative_to(_fdr.parent) or work.is_relative_to(_manr.parent):
+        print(f"FAIL  --out/--work-dir overlaps input/work: out={out} work={work} -- no output written")
+        return 1
+    for _wp in (work / "input", work / "input" / "input.fd", work / "input" / "input.json", work / "input" / "README.txt", work / "esp.fat"):
+        if _wp.is_symlink() or (_wp.exists() and not _wp.is_file() and _wp.name != "input") or (_wp.exists() and _wp.is_file() and _wp.stat().st_nlink > 1):
+            print(f"FAIL  --work-dir contains non-regular/symlink/multi-link file: {_wp} -- no output written")
+            return 1
     try:
         (work / "input").mkdir(parents=True, exist_ok=True)
-        staged_fd = work / "input" / fd.name
-        staged_man = work / "input" / manifest.name
+        staged_fd = work / "input" / "input.fd"
+        staged_man = work / "input" / "input.json"
         shutil.copy2(fd, staged_fd)
         shutil.copy2(manifest, staged_man)
         readme = work / "input" / "README.txt"

@@ -763,21 +763,37 @@ def main(argv=None):
         emit("FAIL", "input", f"dsl not found: {dsl_path}")
         return 1
     compile_path = dsl_path
-    if dsl_path.suffix.lower() == ".aml":
+    aml_input = dsl_path.suffix.lower() == ".aml" or (args.dsl and Path(args.dsl).suffix.lower() == ".aml")
+    if aml_input:
         iasl_bin = shutil.which("iasl")
         if not iasl_bin:
             emit("FAIL", "aml", "iasl not found on PATH; cannot disassemble .aml input (install acpica-tools)")
+            return 1
+        if not dsl_path.is_file():
+            emit("FAIL", "aml", f"AML input not a regular file: {dsl_path}")
+            return 1
+        try:
+            aml_size = dsl_path.stat().st_size
+        except OSError as e:
+            emit("FAIL", "aml", f"AML input cannot be stat'ed: {dsl_path}: {e}")
+            return 1
+        if aml_size > 4 * 1024 * 1024:
+            emit("FAIL", "aml", f"AML input oversize ({aml_size} bytes > 4194304): {dsl_path}")
             return 1
         aml_td = tempfile.mkdtemp(prefix="check-acpi-aml-")
         atexit.register(shutil.rmtree, aml_td, ignore_errors=True)
         print(f"INFO input aml={dsl_path}")
         try:
+            # ponytail: 2s (was 4s): legit disasm ~0.01s; BOMB-1 total >5s with 4s+§1.
             r = subprocess.run([iasl_bin, "-d", "-p", aml_td + "/out", str(dsl_path)],
-                               capture_output=True, text=True, errors="replace", timeout=4)
+                               capture_output=True, text=True, errors="replace", timeout=2)
         except (OSError, subprocess.TimeoutExpired) as e:
             emit("FAIL", "aml", f"iasl -d failed to run on {dsl_path}: {e}")
             return 1
         dis = Path(aml_td) / "out.dsl"
+        if r.returncode == 0 and dis.exists() and dis.stat().st_size > 4 * 1024 * 1024:
+            emit("FAIL", "aml", f"AML disassembly oversize ({dis.stat().st_size} bytes): {dsl_path}")
+            return 1
         if r.returncode != 0 or not dis.exists():
             out = ((r.stdout or "") + (r.stderr or "")).strip().splitlines()
             tail = out[-1] if out else "no output"
