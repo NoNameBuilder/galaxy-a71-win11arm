@@ -1,0 +1,12 @@
+--- a/Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S
++++ b/Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S
+@@ -17,9 +17,5 @@
+   orr   x1, x1, #(BIT0 | BIT1)
+   msr   cnthctl_el2, x1
+ 1:
+-  mrs   x0, cntfrq_el0
+-  cbnz  x0, 2f
+-  ldr   x0, =19200000
+-  msr   cntfrq_el0, x0
+ 2:
+   ret

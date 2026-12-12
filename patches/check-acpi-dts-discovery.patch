@@ -1,0 +1,12 @@
+--- a/scripts/check-acpi.py
++++ b/scripts/check-acpi.py
+@@ -715,7 +715,9 @@
+ 
+ def default_dts(root):
+     qcom = Path("/home/signalss/a71-mainline/linux-mainline/arch/arm64/boot/dts/qcom")
++    qcom2 = Path("/home/signalss/a71-mainline/arch/arm64/boot/dts/qcom")
+     cands = [qcom / "sm7150.dtsi", qcom / "sm7150-samsung-a71.dts", qcom / "sm7150-samsung-a715f.dts",
++             qcom2 / "sm7150.dtsi", qcom2 / "sm7150-samsung-a71.dts", qcom2 / "sm7150-samsung-a715f.dts",
+              Path("/home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-a71-eur-overlay-r07.dts")]
+     return [str(p) for p in cands if p.exists()]
+ 

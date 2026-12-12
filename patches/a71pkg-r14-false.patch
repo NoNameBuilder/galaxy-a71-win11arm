@@ -1,0 +1,10 @@
+--- a/Platforms/Samsung/a71Pkg/a71.dsc
++++ b/Platforms/Samsung/a71Pkg/a71.dsc
+@@ -60,6 +60,7 @@
+   # CoreLoadImage). The hakios |FALSE override existed only for the
+   # HakiOS loader linked at 0xA1000000. See acpi/MU-SISTER-AUDIT.md.
+   #
++  gEfiMdeModulePkgTokenSpaceGuid.PcdImageLargeAddressLoad|FALSE
+ 
+   #
+   # DDR Memory
