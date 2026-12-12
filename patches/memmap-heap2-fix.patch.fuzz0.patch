@@ -1,0 +1,11 @@
+--- a/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
++++ b/Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c
+@@ -108,2 +108,8 @@
+   // "DXE Heap Upper"). Reserv carves above unchanged.
++  // GCD-AUDIT (heap2 NEGATIVE): segment size 0x12E9000 is NOT the
++  // cause of the reported DxeCore Length assert. Modelled PHIT-free
++  // Length (0x966000, SizeOfImage model) clears MinimalMemorySizeNeeded
++  // (0x1D2000) by 0x794000; every DxeCore Length-word assert is either
++  // guarded or has only page-aligned modelled inputs. Resize only on
++  // photo evidence of actual BaseAddress/Length/Minimal values.
+   {"DXE Heap", 0x9A917000, 0x012E9000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},

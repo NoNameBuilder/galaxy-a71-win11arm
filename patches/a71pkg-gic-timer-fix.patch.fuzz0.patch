@@ -1,0 +1,17 @@
+--- a/Platforms/Samsung/a71Pkg/a71.dsc
++++ b/Platforms/Samsung/a71Pkg/a71.dsc
+@@ -64,2 +64,14 @@
+   #
++  # Arch timer PPIs not overridden by MooreaPkg.dsc.inc (it sets only
++  # Sec=17/Intr=18). SM7150 DT timer node (sm7150.dtsi:248-251, same in
++  # stock-a71.dts:522) lists GIC_PPI 1,2,3,0 = INTID 17,18,19,16
++  # (sec, EL1 NS phys, virt, hyp) -- matches GTDT.asl:30,36,42,48.
++  # ArmPkg.dec defaults Virt=27/Hyp=26 are the generic ARM values and
++  # are wrong on SM7150; TimerDxe registers handlers for all four.
++  # HypVirt has no DT/GTDT entry and no TimerDxe consumer: unchanged.
++  #
++  gArmTokenSpaceGuid.PcdArmArchTimerVirtIntrNum|19
++  gArmTokenSpaceGuid.PcdArmArchTimerHypIntrNum|16
++
++  #
+   # DDR Memory

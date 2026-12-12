@@ -22,3 +22,13 @@ logs/*.log
 # Stage drivers with scripts/stage-drivers.py; see README "Drivers".
 vendor/*
 !vendor/.gitkeep
+
+# root documents: lane audits/reports stay local only, never commit.
+# Root of this repo carries only README.md / Building.md / Status.md.
+/*.md
+!README.md
+!Building.md
+!Status.md
+/*.txt
+
+docs/

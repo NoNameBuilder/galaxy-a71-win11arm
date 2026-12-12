@@ -1,5 +1,0 @@
-# Galaxy A71 Win11ARM v0.1.0-alpha release assets (verify: cd out && sha256sum -c ../SHA256SUMS.txt)
-# Mu-a71-boot.img size=1519616
-f2cd324ddc4b9f31d82a714c1dbb8d537ef8d952a1d4a81a4e3757bf076ef5aa  Mu-a71-boot.img
-# SILICIUM_UEFI-windows8.fd size=3145728
-eb07c96378856d172b328c18327e4616b4c59ca19b0aa9b6ce6ef7c51a3987e4  SILICIUM_UEFI-windows8.fd
