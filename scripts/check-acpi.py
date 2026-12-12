@@ -62,10 +62,13 @@ def emit(status, check, msg):
 
 def parse_int(tok):
     tok = tok.strip()
-    if re.fullmatch(r"0[xX][0-9a-fA-F]+", tok):
-        return int(tok, 16)
-    if re.fullmatch(r"\d+", tok):
-        return int(tok, 10)
+    try:
+        if re.fullmatch(r"0[xX][0-9a-fA-F]+", tok):
+            return int(tok, 16)
+        if re.fullmatch(r"\d+", tok):
+            return int(tok, 10)
+    except ValueError:  # >4300-digit decimal (CPython int limit): invalid, not a crash
+        return None
     return None
 
 
@@ -128,7 +131,9 @@ def parse_dts(files):
             body = m.group(1)
             for grp, dest in (("GIC_SPI", spi), ("GIC_PPI", ppi)):
                 for n in re.findall(rf"\b{grp}\s+(\d+)", body):
-                    dest.add(int(n))
+                    v = parse_int(n)
+                    if v is not None:
+                        dest.add(v)
     return bases, ranges, spi, ppi
 
 
@@ -160,7 +165,9 @@ def parse_pdc(files):
     pat = re.compile(r"<&(" + "|".join(sorted(map(re.escape, labels))) + r")\s+(\d+)\b")
     for path, text in texts.items():
         for m in pat.finditer(text):
-            refs.setdefault(int(m.group(2)), (str(path), line_of(text, m.start())))
+            v = parse_int(m.group(2))
+            if v is not None:
+                refs.setdefault(v, (str(path), line_of(text, m.start())))
     return ranges, refs
 
 
@@ -441,7 +448,10 @@ def dsl_descriptors(clean):
         trig = args[1] if len(args) > 1 else ""
         pol = args[2] if len(args) > 2 else ""
         for tok in re.findall(r"0[xX][0-9A-Fa-f]+|\d+", m.group(2)):
-            out.append({"num": int(tok, 0), "trigger": trig, "polarity": pol,
+            v = parse_int(tok)
+            if v is None:
+                continue  # oversize int: FAIL already emitted by main() irq scan
+            out.append({"num": v, "trigger": trig, "polarity": pol,
                         "offset": m.start(), "line": line_of(clean, m.start())})
     return out
 
@@ -818,11 +828,19 @@ def main(argv=None):
     ctx = device_contexts(clean)
     mem32 = []
     for m in re.finditer(r"Memory32Fixed\s*\(\s*[^,]+,\s*(0[xX][0-9A-Fa-f]+|\d+)\s*,\s*(0[xX][0-9A-Fa-f]+|\d+)", clean):
-        mem32.append((int(m.group(1), 0), int(m.group(2), 0), dev_at(ctx, m.start()), line_of(clean, m.start())))
+        b, s = parse_int(m.group(1)), parse_int(m.group(2))
+        if b is None or s is None:
+            emit("FAIL", "dsl-int", f"{dev_at(ctx, m.start())} line{line_of(clean, m.start())} Memory32Fixed oversize/invalid integer skipped")
+            continue
+        mem32.append((b, s, dev_at(ctx, m.start()), line_of(clean, m.start())))
     irqs = []
     for m in re.finditer(r"Interrupt\s*\((?:[^()]|\([^()]*\))*\)\s*\{\s*([^}]*)\}", clean):
         for tok in re.findall(r"0[xX][0-9A-Fa-f]+|\d+", m.group(1)):
-            irqs.append((int(tok, 0), dev_at(ctx, m.start()), line_of(clean, m.start())))
+            v = parse_int(tok)
+            if v is None:
+                emit("FAIL", "dsl-int", f"{dev_at(ctx, m.start())} line{line_of(clean, m.start())} Interrupt() oversize/invalid integer ({len(tok)} digits) skipped")
+                continue
+            irqs.append((v, dev_at(ctx, m.start()), line_of(clean, m.start())))
     print(f"INFO dsl devices_top={sorted(top_devices)} mem32={len(mem32)} irqs={len(irqs)}")
 
     # 3. overlaps (v4 reserved map, QWLN-AUDIT recipe): hard-reserved
@@ -916,7 +934,9 @@ def main(argv=None):
     for m in re.finditer(r"Memory32Fixed\s*\(\s*[^,]+,\s*(0[xX][0-9A-Fa-f]+|\d+)", clean):
         di = innermost_dev(devs, m.start())
         if di is not None:
-            dev_bases[di].append(int(m.group(1), 0))
+            v = parse_int(m.group(1))
+            if v is not None:  # oversize: FAIL already emitted in mem32 scan above
+                dev_bases[di].append(v)
     by_addr = {}
     for n in dt_nodes:
         for b in n["bases"]:
