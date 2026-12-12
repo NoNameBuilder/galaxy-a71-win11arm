@@ -45,8 +45,8 @@ Model must be SM-A715F only. Battery at least 50%.
    - No positive `heimdall detect`: stop. Do not retry blindly.
 6. **If hung/stuck after photo:** hold Volume Down + Power ~10 s
    (VolDn+Power for 10 seconds) until power-off, then tell agent.
-7. **Stock restore needs AP tarball.** Exact file:
-   `AP_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5.zip`
-   It is not present locally yet; until it arrives the phone may not boot Android after a `--BOOT` flash. Recovery and Download Mode
-   remain reachable. CSC/OJM-only or BL-only files cannot restore the boot partition.
-   Do not invent restore steps — ask the agent.
+7. **Stock restore needs AP tarball.** Exact file on disk now (`AP-PRESENT: YES`):
+   `AP_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT_meta_OS13.tar.md5.zip`
+   It is present locally now (5853721210 B); until same-package CP+CSC arrive the phone may not boot Android after a `--BOOT` flash. Recovery and Download Mode remain reachable. CSC/OJM-only or BL-only files cannot restore the boot partition.
+   Supply source found (SUPPLY-SOURCE-FOUND, WEBSTOCK2, Samfrew fetched + Samfw corroborates): `CP_A715FXXSBDXB1_CP26043001_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5`, `CSC_OXM_A715FOXMBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5`, `HOME_CSC_OXM_A715FOXMBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5` named at source — user download same-package needed.
+   Still absent on disk: `CP-PRESENT: NO`, `CSC-PRESENT: NO`, `HOME_CSC-PRESENT: NO`, slot readiness 2/4. Do not invent restore steps — ask the agent.
