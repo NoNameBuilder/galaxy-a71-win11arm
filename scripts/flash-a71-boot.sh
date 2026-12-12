@@ -94,6 +94,13 @@ case "$BASE" in
   Mu-hakios-orig.img)        EXPECTED="82aad9fb61a666f9bed2690724eaacd032bdd5ae4c9c18706e9c2db8dfb07188" ;;
   Mu-hakios-fd17.img)        EXPECTED="f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56" ;;
   Mu-hakios-fd18.img)        EXPECTED="981321046441cc57396c9d7c8743e624c9aba139efef1b8a871b74a6b46e4a41" ;;
+  Mu-hakios-fd17-r08rev.img) EXPECTED="ddc84bad1a727cf7ac5a22d40a677596efd0dee98431c08e773b9bc295d93ece" ;;
+  Mu-hakios-fd17-r11rev.img) EXPECTED="a73cd34700e595d207e1a68210fca3d6cefbc51262db984f9f4aff9165ede5f1" ;;
+  Mu-hakios-fd17-r09rev.img) EXPECTED="318d9d9d800e4719552bd6994319bcfd82519c7ae89db92eaa351b7d1fa6543e" ;;
+  Mu-hakios-fd17-r12rev.img) EXPECTED="3727e9d42bf899d09c93188f9262cc42b88966e8cee3bfe70356c9b66c4253f3" ;;
+  Mu-hakios-fd17-el3off.img) EXPECTED="29412ae1c51c410e8f627fefbb8841453f85e25e786fadfdabcc20e3bb1c5d80" ;;
+  Mu-hakios-fd17-r14false.img) EXPECTED="55f37d11d08c86af9baafacfd71e9c941424ac8ef95d0c9decd759b5b24b1efc" ;;
+  Mu-hakios-fd17-post2equiv.img) EXPECTED="6418f6befe15336e70799ab7e00dc7bbe5f5f3d099cd0e5560b91d834a98616f" ;;
 esac
 if [ -n "$EXPECTED" ]; then
   if [ "$IMG_SHA" != "$EXPECTED" ]; then

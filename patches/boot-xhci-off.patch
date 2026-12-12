@@ -1,0 +1,12 @@
+--- a/Platforms/Samsung/a71Pkg/Include/DXE.inc
++++ b/Platforms/Samsung/a71Pkg/Include/DXE.inc
+@@ -87,2 +87 @@
+-  INF Binaries/a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.inf
+-  INF Binaries/a71/QcomPkg/Drivers/XhciDxe/XhciDxe.inf
++  # XHCI-OFF isolation marker (lane221 scratch draft)
+--- a/Platforms/Samsung/a71Pkg/Include/APRIORI.inc
++++ b/Platforms/Samsung/a71Pkg/Include/APRIORI.inc
+@@ -70,2 +70 @@
+-  INF Binaries/a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.inf
+-  INF Binaries/a71/QcomPkg/Drivers/XhciDxe/XhciDxe.inf
++  # XHCI-OFF isolation marker (lane221 scratch draft)
