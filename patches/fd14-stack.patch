@@ -1,0 +1,50 @@
+--- a/scripts/fd-build-windows11.sh
++++ b/scripts/fd-build-windows11.sh
+@@ -78,6 +78,8 @@
+ PATCH_MODEM="$ROOT/patches/a71pkg-memmap-modem.patch"
+ PATCH_GIC="$ROOT/patches/a71pkg-gic-timer-fix.patch"
+ PATCH_HEAP="$ROOT/patches/memmap-heap-fix.patch"
++PATCH_TRACE="$ROOT/patches/sec-dxe-trace.patch"
++PATCH_CNT="$ROOT/patches/el3-cnt-enable.patch"
+ MEMMAP_C_REL="Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c"
+ # MERGED6_DSL resolved after config/a71.env sourcing below (exported
+ # MERGED8_DSDT / MERGED7_DSDT / MERGED6_DSDT win over config, same
+@@ -122,6 +124,8 @@
+ [ -f "$PATCH_MODEM" ] || fail "patch missing: $PATCH_MODEM"
+ [ -f "$PATCH_GIC" ] || fail "patch missing: $PATCH_GIC"
+ [ -f "$PATCH_HEAP" ] || fail "patch missing: $PATCH_HEAP"
++[ -f "$PATCH_TRACE" ] || fail "patch missing: $PATCH_TRACE"
++[ -f "$PATCH_CNT" ] || fail "patch missing: $PATCH_CNT"
+ command -v patch >/dev/null || fail "patch(1) not found"
+ [ -f "$MERGED6_DSL" ] || fail "MERGED8_DSDT/MERGED7_DSDT/MERGED6_DSDT missing: $MERGED6_DSL (FD11 DSDT source not delivered yet: set MERGED8_DSDT (or MERGED7_DSDT/MERGED6_DSDT) to the merged8/merged7/merged6 DSL path, default acpi/merged8/a71-merged8.dsl (set MERGED6_DSDT=$ROOT/acpi/merged6/a71-merged6.dsl to force merged6); to rebuild FD10 unchanged use scripts/fd-build-windows10.sh)"
+ [ -d "$MOOREA_FIXED" ] || fail "moorea-fixed dir missing: $MOOREA_FIXED"
+@@ -230,6 +234,17 @@
+ else
+   echo "WARN heap2-gate: memmap-heap2-fix.patch absent, FD11_ALLOW_NO_HEAP2=1 dry testing only (backward-compat override, never a real build)"
+ fi
++# 9d. FD14 SEC->DxeCore trace (TRACEPATCH1-AUDIT.md T01-T07): immediately
++# after heap-fix/heap2, before xhci-input. FD14 outputs per existing
++# windows11 naming pattern: out/SILICIUM_UEFI-windows14.fd, packed
++# (separate pack-bootimg.py step) as out/Mu-a71-boot14-fd14.img.
++apply_patch sec-dxe-trace "$PATCH_TRACE" "Silicon/Silicium/SiliciumPkg/Sec/Sec.c" fatal
++grep -q "T01 SEC heap-found" "$UEFI/Silicon/Silicium/SiliciumPkg/Sec/Sec.c" || fail "sec-dxe-trace: T01 SEC heap-found missing in Sec.c"
++grep -q "T07 pre-MemoryBaseAddress" "$UEFI/Mu_Basecore/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c" || fail "sec-dxe-trace: T07 pre-MemoryBaseAddress missing in DxeMain.c"
++# 9e. FD14 EL3-counter enable (CNTFIX1-AUDIT.md): file-disjoint from the
++# FD12 stack, order vs stack irrelevant, must be present before compile.
++apply_patch el3-cnt-enable "$PATCH_CNT" "Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S" fatal
++grep -q "cnthctl_el2" "$UEFI/Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S" || fail "el3-cnt-enable: cnthctl_el2 missing in PlatformHelper.S"
+ # 10. XHCI-input lane (UiApp only; positive-present at script-write
+ # snapshot): after fv-trim-fix (CX stackfix order). No longer last Mu
+ # patch in FD11: dwc3-host follows it (step 11).
+@@ -308,7 +323,7 @@
+ FD="$UEFI/Build/a71Pkg/${FD_BUILD_TYPE:-DEBUG}_CLANGPDB/FV/SILICIUM_UEFI.fd"
+ [ -f "$FD" ] || fail "FD not produced at $FD"
+ mkdir -p "$ROOT/out"
+-cp "$FD" "$ROOT/out/SILICIUM_UEFI-windows11.fd"
+-sha256sum "$ROOT/out/SILICIUM_UEFI-windows11.fd"
+-stat -c 'size %s' "$ROOT/out/SILICIUM_UEFI-windows11.fd"
+-echo "Windows FD v11: out/SILICIUM_UEFI-windows11.fd"
++cp "$FD" "$ROOT/out/SILICIUM_UEFI-windows14.fd"
++sha256sum "$ROOT/out/SILICIUM_UEFI-windows14.fd"
++stat -c 'size %s' "$ROOT/out/SILICIUM_UEFI-windows14.fd"
++echo "Windows FD v14: out/SILICIUM_UEFI-windows14.fd"
