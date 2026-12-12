@@ -31,6 +31,13 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 
+class _Parser(argparse.ArgumentParser):
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        print(f"{self.prog}: error: {message}", file=sys.stderr)
+        raise SystemExit(1)
+
+
 def load_deploy():
     path = HERE / "deploy-winpe-pe.py"
     try:
@@ -59,13 +66,18 @@ def sha256_stream(f, nbytes=None):
 
 
 def main(argv=None):
+    try:
+        sys.stdout.reconfigure(errors="backslashreplace")
+        sys.stderr.reconfigure(errors="backslashreplace")
+    except Exception:
+        pass
     argv = list(sys.argv[1:] if argv is None else argv)
     for tok in argv:
         if tok == "--whole" or tok.startswith("--whole-") or tok.startswith("--whole="):
             print("FAIL refused --whole flag: whole-image dd/deployment is PROHIBITED "
                   "(TEST-GUIDE Step 2: only the `pe` partition slice may be written, never the whole image)")
             return 1
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = _Parser(description=__doc__)
     ap.add_argument("image", help="already-deployed GPT image file with a `pe` partition (regular file only)")
     ap.add_argument("--pe-image", required=True, help="WinPE image/contents file to push into the `pe` slice (regular file only)")
     ap.add_argument("--execute", action="store_true",
@@ -134,8 +146,24 @@ def main(argv=None):
         if len(pes) != 1:
             raise Fail(f"expected exactly one `pe` partition, found {len(pes)}")
         pe = pes[0]
+        if pe["name"] != "pe":
+            raise Fail(f"partition named {pe['name']!r} is not exact `pe`; refusing")
+        _esz = prim["ent_size"]
+        _nf = bytes(g["entries_raw"][pe["idx"] * _esz + 56:(pe["idx"] + 1) * _esz])
+        if _nf != "pe".encode("utf-16-le").ljust(_esz - 56, b"\0"):
+            raise Fail(f"`pe` entry [{pe['idx']}] name field is not canonical 'pe' (junk after NUL?); refusing")
+        if pe["first"] > pe["last"]:
+            raise Fail(f"`pe` range inverted [{pe['first']},{pe['last']}]; refusing")
+        if pe["first"] < max(34, prim["first_usable"]) or pe["last"] > prim["last_usable"]:
+            raise Fail(f"`pe` [{pe['first']},{pe['last']}] outside usable "
+                       f"[{prim['first_usable']},{prim['last_usable']}]; refusing")
+        for e in entries:
+            if e and e["idx"] != pe["idx"] and e["first"] <= pe["last"] and pe["first"] <= e["last"]:
+                raise Fail(f"`pe` [{pe['first']},{pe['last']}] overlaps partition [{e['idx']}] {e['name']!r}; refusing")
         pe_offset = pe["first"] * SECTOR
         pe_bytes = (pe["last"] - pe["first"] + 1) * SECTOR
+        if pe_offset + pe_bytes > ist.st_size:
+            raise Fail(f"`pe` slice [{pe_offset},{pe_offset + pe_bytes}) exceeds image size {ist.st_size} B; refusing")
         if pst.st_size > pe_bytes:
             raise Fail(f"--pe-image size {pst.st_size} B exceeds `pe` partition size {pe_bytes} B "
                        f"(pe [{pe['first']},{pe['last']}] = {pe_bytes} B); refusing")
@@ -157,17 +185,23 @@ def main(argv=None):
         with open(pe_image, "rb") as pf:
             pe_sha = sha256_stream(pf)
         written = 0
-        with open(image, "r+b") as f:
-            f.seek(pe_offset)
-            with open(pe_image, "rb") as pf:
-                while True:
-                    chunk = pf.read(1 << 20)
+        with open(pe_image, "rb") as pf:
+            fst = os.fstat(pf.fileno())
+            if (fst.st_size, fst.st_ino, fst.st_dev, fst.st_mtime_ns) != (pst.st_size, pst.st_ino, pst.st_dev, pst.st_mtime_ns):
+                print("FAIL --pe-image changed on disk after hashing (size/inode/mtime differ from stat); refusing before any write")
+                return 1
+            with open(image, "r+b") as f:
+                f.seek(pe_offset)
+                left = pst.st_size
+                while left > 0:
+                    chunk = pf.read(min(1 << 20, left))
                     if not chunk:
                         break
                     f.write(chunk)
                     written += len(chunk)
-            f.flush()
-            os.fsync(f.fileno())
+                    left -= len(chunk)
+                f.flush()
+                os.fsync(f.fileno())
         if written != pst.st_size:
             print(f"FAIL short write: wrote {written} B, pe-image was {pst.st_size} B")
             return 1
