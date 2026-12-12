@@ -59,20 +59,20 @@ differs, stop and report — do not flash.
   already unlocked (no unlock steps here), battery at least 50%,
   USB data cable (not charge-only) directly into the computer.
   Check `adb --version` and `heimdall version` answer first.
-- **BOOT overwrite risk — stock AP is absent.** Every flash below is
+- **BOOT overwrite risk — stock AP present (`AP-PRESENT: YES`).** Every flash below is
   Gate for any `--BOOT` flash: image size must be ≤ BOOT size else STOP — do not flash.
   `heimdall flash --BOOT ...`: it overwrites the phone's BOOT
   partition. The exact-variant stock AP tarball that can restore
   stock BOOT,
-  `AP_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5.zip`
-  (`TEST-GUIDE.md` GUIDE2 §3, `RECOVERYALT-AUDIT.md`), is **not
-  present locally yet**. Until it arrives, the phone may not boot
+  `AP_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT_meta_OS13.tar.md5.zip`
+  (`TEST-GUIDE.md` GUIDE2 §3, `RECOVERYALT-AUDIT.md`), is **present
+  locally now (5853721210 B)**. Until stock BOOT is restored from it, the phone may not boot
   Android after a bisect flash. The recovery partition is not
   touched by a `--BOOT` flash and Download Mode entry remains
   available, so you can always re-enter Download Mode for the next
   stage or a later stock restore — but do not start Stage 1 unless
-  you accept the phone staying unbootable-to-Android until the AP
-  file is downloaded and stock BOOT is restored.
+  you accept the phone staying unbootable-to-Android until stock
+  BOOT is restored from the AP file.
 - **Pristine control flash (Stage 1.5) overwrites BOOT same as others; recovery path unchanged** (recovery partition untouched, Download Mode entry unchanged).
 - **Stop conditions (stop, photograph, report — do not improvise):**
   sha256 mismatch; `heimdall detect` shows no device; flash command
