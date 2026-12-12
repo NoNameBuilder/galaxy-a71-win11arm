@@ -12,11 +12,15 @@
 set -eu
 # FUZZFIX6: fail closed rc1 (no rc127 leak) if a core command needed below
 # is missing from PATH (dirname at ROOT resolution, df/awk disk gate, cp/...
+# FUZZFIX26: command -v alone passes a sole non-executable PATH entry
+# (permission-denied dump / bypass later); require regular + executable.
 for _need in dirname df awk cp mkdir rm grep head cut tail cmp patch python3 bash; do
-  command -v "$_need" >/dev/null 2>&1 \
-    || { echo "STOP CHECK_ONLY_FAIL required command missing: $_need" >&2; exit 1; }
+  _p=$(command -v "$_need" 2>/dev/null || true)
+  if [ -z "$_p" ] || [ ! -f "$_p" ] || [ ! -x "$_p" ]; then
+    echo "STOP CHECK_ONLY_FAIL required command missing: $_need" >&2; exit 1
+  fi
 done
-unset _need
+unset _need _p
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 WORKDIR="$ROOT/tmp/phase-fd14script"
 DISK_MIN=7441920000
@@ -33,13 +37,24 @@ guard_workdir() {
     *) echo "STOP: unsafe WORKDIR $WORKDIR" >&2; exit 2 ;;
   esac
 }
-disk_avail() { df -B1 "$ROOT" 2>/dev/null | awk 'NR==2 {print $4}'; }
+# FUZZFIX26: -P keeps one unwrapped line per filesystem (avail stays $4 on
+# line 2 even for long device names that GNU df wraps without -P).
+disk_avail() { df -P -B1 "$ROOT" 2>/dev/null | awk 'NR==2 {print $4}'; }
 is_uint() { [[ "$1" =~ ^[0-9]+$ ]]; }
+# FUZZFIX26: length-aware avail < DISK_MIN. Plain [ -lt ] overflows int64 on
+# huge avail values (>9223372036854775807) and dumps "integer expected".
+avail_lt_gate() {
+  local a="$1" g="$DISK_MIN"
+  while [ ${#a} -gt 1 ] && [ "${a#0}" != "$a" ]; do a="${a#0}"; done
+  if [ ${#a} -ne ${#g} ]; then [ ${#a} -lt ${#g} ]; return; fi
+  [[ "$a" < "$g" ]]
+}
 need_file() {
   if [ -f "$1" ]; then echo "PREREQ OK $1"; else echo "PREREQ MISSING $1"; MISSING+=("$1"); fi
 }
 need_cmd() {
-  if command -v "$1" >/dev/null 2>&1; then echo "PREREQ OK cmd $1"; else echo "PREREQ MISSING cmd $1"; MISSING+=("cmd:$1"); fi
+  local _p; _p=$(command -v "$1" 2>/dev/null || true)
+  if [ -n "$_p" ] && [ -f "$_p" ] && [ -x "$_p" ]; then echo "PREREQ OK cmd $1"; else echo "PREREQ MISSING cmd $1"; MISSING+=("cmd:$1"); fi
 }
 resolve_src_tree() {
   if [ -n "${MU_SILICIUM_SRC:-}" ]; then SRC_TREE="$MU_SILICIUM_SRC";
@@ -73,7 +88,7 @@ prereq_check() {
   local avail; avail=$(disk_avail)
   echo "DISK avail_B=$avail gate_B=$DISK_MIN"
   is_uint "$avail" || { echo "STOP disk gate: avail not numeric: '$avail'" >&2; exit 3; }
-  if [ "$avail" -lt "$DISK_MIN" ]; then
+  if avail_lt_gate "$avail"; then
     echo "PREREQ MISSING disk>=$DISK_MIN avail=$avail"; MISSING+=("disk>=$DISK_MIN")
   fi
 }
@@ -86,7 +101,7 @@ report_missing() {
 # identical insertions (PATCH_TRACE/PATCH_CNT vars+gates, steps 9d/9e after
 # the heap2 `fi` anchor, windows11->windows14 output rename).
 embedded_fd14_stack() {
-  python3 - "$1" <<'PYEOF'
+  python3 - "$1" 2>/dev/null <<'PYEOF'
 import pathlib, sys
 p = pathlib.Path(sys.argv[1]); t = p.read_text()
 def rep(old, new, label):
@@ -125,7 +140,7 @@ PYEOF
 # ROOT pin, SCRATCH re-guard, EDK2 -n 2 cap). Final-cp edit of FD12BUILD is
 # NOT taken: windows14.fd is a new name, canonical windows11.fd untouched.
 tmp_edits() {
-  python3 - "$1" "$ROOT" <<'PYEOF'
+  python3 - "$1" "$ROOT" 2>/dev/null <<'PYEOF'
 import pathlib, sys
 p = pathlib.Path(sys.argv[1]); root = sys.argv[2]; t = p.read_text()
 def rep(old, new, label):
@@ -139,8 +154,12 @@ rep('SCRATCH="${FD11_SCRATCH:-$ROOT/tmp/phase-fd11}"',
 rep('case "$SCRATCH" in "$ROOT"/tmp/phase-fd11|"$ROOT"/tmp/phase-fd11/*|"$ROOT"/tmp/phase-fd11prep|"$ROOT"/tmp/phase-fd11prep/*) ;; *) fail "unsafe SCRATCH path: $SCRATCH";; esac',
     'case "$SCRATCH" in "$ROOT"/tmp/phase-fd14script/build-scratch|"$ROOT"/tmp/phase-fd14script/build-scratch/*) ;; *) fail "unsafe SCRATCH path: $SCRATCH";; esac', "scratch-guard")
 rep('\nbuild -p Platforms/Samsung/a71Pkg/a71.dsc',
-    '\n# FD14SCRIPT cap: EDK2 -n 2 (canonical -n 4 ignores MAKEFLAGS)\nbuild -p Platforms/Samsung/a71Pkg/a71.dsc', "cap-comment")
-rep('-t CLANGPDB -n 4', '-t CLANGPDB -n 2', "cap-n2")
+    '\n# FD14SCRIPT cap: EDK2 -n 2 (canonical jobs cap ignores MAKEFLAGS)\nbuild -p Platforms/Samsung/a71Pkg/a71.dsc', "cap-comment")
+# FUZZFIX26: FDFIX1 canonical spells the cap -n "${FD_JOBS:-2}"; legacy -n 4.
+if '-t CLANGPDB -n "${FD_JOBS:-2}"' in t:
+    rep('-t CLANGPDB -n "${FD_JOBS:-2}"', '-t CLANGPDB -n 2', "cap-fd_jobs")
+else:
+    rep('-t CLANGPDB -n 4', '-t CLANGPDB -n 2', "cap-n2")
 p.write_text(t); print("tmp_edits applied (merged9+ROOT-pins+scratch-guard+-n 2)")
 PYEOF
 }
@@ -152,6 +171,18 @@ prepare_workcopy() {
   mkdir -p "$1/scripts"
   cp "$ROOT/scripts/fd-build-windows11.sh" "$dest" 2>/dev/null \
     || { echo "CHECK_ONLY_FAIL cp failed: $ROOT/scripts/fd-build-windows11.sh" >&2; return 1; }
+  # FUZZFIX26: FDFIX1 canonical copies windows11.fd atomically (cp to
+  # .tmp.$$ + mv); shipped fd14-stack.patch and the embedded rename expect
+  # the legacy single-cp block. Normalize the scratch copy only (live
+  # canonical and patch file untouched); absent block leaves the later
+  # clean stack-patch dry-run failure.
+  python3 - "$dest" 2>/dev/null <<'PYEOF' || true
+import pathlib, sys
+p = pathlib.Path(sys.argv[1]); t = p.read_text()
+old = 'cp "$FD" "$ROOT/out/.SILICIUM_UEFI-windows11.fd.tmp.$$"\nmv "$ROOT/out/.SILICIUM_UEFI-windows11.fd.tmp.$$" "$ROOT/out/SILICIUM_UEFI-windows11.fd"'
+if t.count(old) == 1:
+    p.write_text(t.replace(old, 'cp "$FD" "$ROOT/out/SILICIUM_UEFI-windows11.fd"'))
+PYEOF
   if [ -f "$STACK_PATCH" ]; then
     [ -s "$STACK_PATCH" ] \
       || { echo "CHECK_ONLY_FAIL stack-patch empty: $STACK_PATCH" >&2; return 1; }
@@ -161,10 +192,12 @@ prepare_workcopy() {
       || { echo "CHECK_ONLY_FAIL stack-patch apply failed: $STACK_PATCH" >&2; return 1; }
     echo "STACK_MECH=patch-file applied: $STACK_PATCH"
   else
-    embedded_fd14_stack "$dest"
+    embedded_fd14_stack "$dest" \
+      || { echo "CHECK_ONLY_FAIL embedded-fallback failed" >&2; return 1; }
     echo "STACK_MECH=embedded-fallback applied"
   fi
-  tmp_edits "$dest"
+  tmp_edits "$dest" \
+    || { echo "CHECK_ONLY_FAIL tmp-edits failed" >&2; return 1; }
   bash -n "$dest" && echo "bash -n ok: $dest"
   printf '%s\n' "$dest"
 }
@@ -295,7 +328,7 @@ build_all() {
   local avail; avail=$(disk_avail)
   echo "DISK avail_B=$avail gate_B=$DISK_MIN"
   is_uint "$avail" || { echo "STOP disk gate: avail not numeric: '$avail'" >&2; exit 3; }
-  if [ "$avail" -lt "$DISK_MIN" ]; then
+  if avail_lt_gate "$avail"; then
     echo "STOP disk gate: avail $avail < $DISK_MIN" >&2; exit 3
   fi
   prereq_check
