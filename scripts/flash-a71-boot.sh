@@ -70,7 +70,8 @@ fi
 
 # Gate 4: known-sha table (live-verified vs BISECT-PROTOCOL.md artifacts
 # table; splits vs R08FD2/R11FD2/R09FD4-AUDIT.md; boot12-fd12 vs
-# FD12BUILD-AUDIT.md). Unknown basename -> refuse unless flag.
+# FD12BUILD-AUDIT.md; boot13-fd13/boot14-fd14/boot15-fd15 vs
+# FD13BUILD/FD14BUILD/FD15BUILD-AUDIT.md). Unknown basename -> refuse.
 IMG_SHA="$(sha256sum -- "$IMG" | cut -d' ' -f1)"
 BASE="$(basename -- "$IMG")"
 EXPECTED=""
@@ -82,6 +83,10 @@ case "$BASE" in
   Mu-a71-boot11.img)         EXPECTED="592331d97f6d4a1786841ba22e7d51cbd58614f8b2250d2ad0594d2db8e94c17" ;;
   Mu-a71-boot12.img)         EXPECTED="81fbd008fac58be1043b2341cadedaba874f5ffa4cd1ff581fcb6a274982e3e5" ;;
   Mu-a71-boot12-fd12.img)    EXPECTED="5b82dc2045243305b93114e22672c43c219dbe6ab7360e84c913698d8ae5db15" ;;
+  Mu-a71-boot13-fd13.img)    EXPECTED="704d003cf7feb28baba9137b7f0622a360a0791ba3faae7637764590a5b369be" ;;
+  Mu-a71-boot14-fd14.img)    EXPECTED="f648208b3a8d3ebebef13dc915da9d1ec3399240dd5b4e46d5c7421ddeb0cd51" ;;
+  Mu-a71-boot15-fd15.img)    EXPECTED="d2966e8fb7bb150876a08a9bf6d1af8f67aa0f3f782f0c1caae1898b58f8eaed" ;;
+  Mu-a71-boot16-fd16.img)    EXPECTED="daf48e92b02f971b05ef127f0d384d13c80e126b0bbb2a70f33b186bc7dc398a" ;;
   Mu-a71-boot-memmaprev.img) EXPECTED="731d8033f04e418cb1a4f73328b027abd5a79d0d06ec2c8b8823d28077fe01d4" ;;
   Mu-a71-boot-r08rev.img)    EXPECTED="7518706f2aa0f37b9c621c200c73b690012f67a622a68dd500bfb5793f1868bb" ;;
   Mu-a71-boot-r11rev.img)    EXPECTED="cacbb7ada8c5fc520590552e9ce1ca9a6bf5fc97223b200af189038e110aab4b" ;;

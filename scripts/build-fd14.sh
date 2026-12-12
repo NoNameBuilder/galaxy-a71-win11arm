@@ -10,6 +10,13 @@
 # FD12BUILD tmp-copy edits are embedded transforms with per-anchor asserts.
 # Modes: (none)=full build+pack+verify, --dry-run, --check-only.
 set -eu
+# FUZZFIX6: fail closed rc1 (no rc127 leak) if a core command needed below
+# is missing from PATH (dirname at ROOT resolution, df/awk disk gate, cp/...
+for _need in dirname df awk cp mkdir rm grep head cut tail cmp patch python3 bash; do
+  command -v "$_need" >/dev/null 2>&1 \
+    || { echo "STOP CHECK_ONLY_FAIL required command missing: $_need" >&2; exit 1; }
+done
+unset _need
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 WORKDIR="$ROOT/tmp/phase-fd14script"
 DISK_MIN=7441920000
@@ -26,7 +33,8 @@ guard_workdir() {
     *) echo "STOP: unsafe WORKDIR $WORKDIR" >&2; exit 2 ;;
   esac
 }
-disk_avail() { df -B1 "$ROOT" | awk 'NR==2 {print $4}'; }
+disk_avail() { df -B1 "$ROOT" 2>/dev/null | awk 'NR==2 {print $4}'; }
+is_uint() { [[ "$1" =~ ^[0-9]+$ ]]; }
 need_file() {
   if [ -f "$1" ]; then echo "PREREQ OK $1"; else echo "PREREQ MISSING $1"; MISSING+=("$1"); fi
 }
@@ -64,6 +72,7 @@ prereq_check() {
   echo "STACK_MECH=$STACK_MECH"
   local avail; avail=$(disk_avail)
   echo "DISK avail_B=$avail gate_B=$DISK_MIN"
+  is_uint "$avail" || { echo "STOP disk gate: avail not numeric: '$avail'" >&2; exit 3; }
   if [ "$avail" -lt "$DISK_MIN" ]; then
     echo "PREREQ MISSING disk>=$DISK_MIN avail=$avail"; MISSING+=("disk>=$DISK_MIN")
   fi
@@ -141,9 +150,15 @@ PYEOF
 prepare_workcopy() {
   local stage="$1" dest="$1/scripts/fd-build-windows11.sh"
   mkdir -p "$1/scripts"
-  cp "$ROOT/scripts/fd-build-windows11.sh" "$dest"
+  cp "$ROOT/scripts/fd-build-windows11.sh" "$dest" 2>/dev/null \
+    || { echo "CHECK_ONLY_FAIL cp failed: $ROOT/scripts/fd-build-windows11.sh" >&2; return 1; }
   if [ -f "$STACK_PATCH" ]; then
-    patch --batch -p1 -d "$1" -i "$STACK_PATCH"
+    [ -s "$STACK_PATCH" ] \
+      || { echo "CHECK_ONLY_FAIL stack-patch empty: $STACK_PATCH" >&2; return 1; }
+    patch --batch --dry-run -p1 -d "$1" -i "$STACK_PATCH" >/dev/null 2>&1 \
+      || { echo "CHECK_ONLY_FAIL stack-patch dry-run failed: $STACK_PATCH" >&2; return 1; }
+    patch --batch -p1 -d "$1" -i "$STACK_PATCH" 2>/dev/null \
+      || { echo "CHECK_ONLY_FAIL stack-patch apply failed: $STACK_PATCH" >&2; return 1; }
     echo "STACK_MECH=patch-file applied: $STACK_PATCH"
   else
     embedded_fd14_stack "$dest"
@@ -161,7 +176,11 @@ check_only() {
   if [ "${#MISSING[@]}" -ne 0 ]; then report_missing; exit 2; fi
   local checkdir="$WORKDIR/check" stage="$WORKDIR/check/stage"
   rm -rf "$checkdir"; mkdir -p "$checkdir"
-  local workcopy; workcopy=$(prepare_workcopy "$stage" | tail -1)
+  local workcopy_raw workcopy
+  workcopy_raw=$(prepare_workcopy "$stage") \
+    || { echo "CHECK_ONLY_FAIL prepare-workcopy failed" >&2; exit 1; }
+  workcopy=$(printf '%s\n' "$workcopy_raw" | tail -1)
+  [ -f "$workcopy" ] || { echo "CHECK_ONLY_FAIL workcopy missing: $workcopy" >&2; exit 1; }
   echo "WORKCOPY=$workcopy"
   local l_heap2 l_trace l_cnt l_xhci
   l_heap2=$(line_of 'apply_patch memmap-heap2-fix' "$workcopy")
@@ -169,12 +188,15 @@ check_only() {
   l_cnt=$(line_of 'apply_patch el3-cnt-enable' "$workcopy")
   l_xhci=$(line_of 'apply_patch xhci-input' "$workcopy")
   echo "ORDER heap2=$l_heap2 trace=$l_trace cnt=$l_cnt xhci=$l_xhci"
+  if ! is_uint "$l_heap2" || ! is_uint "$l_trace" || ! is_uint "$l_cnt" || ! is_uint "$l_xhci"; then
+    echo "CHECK_ONLY_FAIL stack order heap2<trace<cnt<xhci violated" >&2; exit 1
+  fi
   [ "$l_heap2" -lt "$l_trace" ] && [ "$l_trace" -lt "$l_cnt" ] && [ "$l_cnt" -lt "$l_xhci" ] \
     || { echo "CHECK_ONLY_FAIL stack order heap2<trace<cnt<xhci violated" >&2; exit 1; }
   grep -q 'acpi/merged9/a71-merged9.dsl' "$workcopy" || { echo "CHECK_ONLY_FAIL merged9 default missing" >&2; exit 1; }
   grep -q 'SILICIUM_UEFI-windows14.fd' "$workcopy" || { echo "CHECK_ONLY_FAIL windows14 output missing" >&2; exit 1; }
   # Apply trace+cnt patches to scratch copies of the uefi source files only.
-  local tree="$checkdir/uefi-src" rel
+  local tree="$checkdir/uefi-src" rel src_missing=""
   mkdir -p "$tree"
   for rel in \
     "Silicon/Silicium/SiliciumPkg/Sec/Sec.c" \
@@ -182,11 +204,23 @@ check_only() {
     "Mu_Basecore/MdeModulePkg/Core/Dxe/Gcd/Gcd.c" \
     "Mu_Basecore/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c" \
     "Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S"; do
-    mkdir -p "$tree/$(dirname "$rel")"; cp "$SRC_TREE/$rel" "$tree/$rel"
+    [ -f "$SRC_TREE/$rel" ] || src_missing="$src_missing $SRC_TREE/$rel"
   done
-  patch --batch -p1 -d "$tree" -i "$ROOT/patches/sec-dxe-trace.patch" \
+  [ -z "$src_missing" ] \
+    || { echo "CHECK_ONLY_FAIL SRC incomplete, missing:$src_missing" >&2; exit 1; }
+  for rel in \
+    "Silicon/Silicium/SiliciumPkg/Sec/Sec.c" \
+    "Mu_Basecore/EmbeddedPkg/Library/PrePiLib/PrePiLib.c" \
+    "Mu_Basecore/MdeModulePkg/Core/Dxe/Gcd/Gcd.c" \
+    "Mu_Basecore/MdeModulePkg/Core/Dxe/DxeMain/DxeMain.c" \
+    "Silicon/Qualcomm/MooreaPkg/Library/PlatformSecLib/AArch64/PlatformHelper.S"; do
+    mkdir -p "$tree/$(dirname "$rel")"
+    cp "$SRC_TREE/$rel" "$tree/$rel" 2>/dev/null \
+      || { echo "CHECK_ONLY_FAIL SRC copy failed $rel" >&2; exit 1; }
+  done
+  patch --batch -p1 -d "$tree" -i "$ROOT/patches/sec-dxe-trace.patch" 2>/dev/null \
     || { echo "CHECK_ONLY_FAIL sec-dxe-trace.patch apply" >&2; exit 1; }
-  patch --batch -p1 -d "$tree" -i "$ROOT/patches/el3-cnt-enable.patch" \
+  patch --batch -p1 -d "$tree" -i "$ROOT/patches/el3-cnt-enable.patch" 2>/dev/null \
     || { echo "CHECK_ONLY_FAIL el3-cnt-enable.patch apply" >&2; exit 1; }
   local tok
   for tok in "T01 SEC heap-found" "T02 SEC DxeCore-load start" "T03 SEC DxeCore-load end" \
@@ -198,7 +232,7 @@ check_only() {
   # merged9 == merged8 + merged8-fixes.patch (MERGED9 method, scratch copy).
   local mtree="$checkdir/merged9-tree"
   mkdir -p "$mtree/acpi/merged8"; cp "$ROOT/acpi/merged8/a71-merged8.dsl" "$mtree/acpi/merged8/a71-merged8.dsl"
-  patch --batch -p1 -d "$mtree" -i "$ROOT/patches/merged8-fixes.patch" \
+  patch --batch -p1 -d "$mtree" -i "$ROOT/patches/merged8-fixes.patch" 2>/dev/null \
     || { echo "CHECK_ONLY_FAIL merged8-fixes.patch apply" >&2; exit 1; }
   cmp "$mtree/acpi/merged8/a71-merged8.dsl" "$ROOT/acpi/merged9/a71-merged9.dsl" \
     || { echo "CHECK_ONLY_FAIL merged9 != merged8+fixes" >&2; exit 1; }
@@ -260,6 +294,7 @@ build_all() {
   guard_workdir
   local avail; avail=$(disk_avail)
   echo "DISK avail_B=$avail gate_B=$DISK_MIN"
+  is_uint "$avail" || { echo "STOP disk gate: avail not numeric: '$avail'" >&2; exit 3; }
   if [ "$avail" -lt "$DISK_MIN" ]; then
     echo "STOP disk gate: avail $avail < $DISK_MIN" >&2; exit 3
   fi
@@ -267,7 +302,11 @@ build_all() {
   if [ "${#MISSING[@]}" -ne 0 ]; then report_missing; exit 2; fi
   rm -rf "$WORKDIR/stage" "$WORKDIR/build-scratch" "$WORKDIR/work-pack"
   mkdir -p "$WORKDIR"
-  local workcopy; workcopy=$(prepare_workcopy "$WORKDIR/stage" | tail -1)
+  local workcopy_raw workcopy
+  workcopy_raw=$(prepare_workcopy "$WORKDIR/stage") \
+    || { echo "BUILD_FAILED CHECK_ONLY_FAIL prepare-workcopy failed" >&2; exit 1; }
+  workcopy=$(printf '%s\n' "$workcopy_raw" | tail -1)
+  [ -f "$workcopy" ] || { echo "BUILD_FAILED workcopy missing: $workcopy" >&2; exit 1; }
   echo "WORKCOPY=$workcopy"
   export MAKEFLAGS=-j2
   echo "BUILD_CMD MAKEFLAGS=-j2 nice -n 10 env -u MERGED8_DSDT -u MERGED7_DSDT -u MERGED6_DSDT -u FD11_ALLOW_NO_HEAP2 -u FD11_SCRATCH -u FD_BUILD_TYPE -u MU_EDK2_DIR -u EDK_TOOLS_PATH -u PACKAGES_PATH -u UNIXNU_PACKAGES bash $workcopy"

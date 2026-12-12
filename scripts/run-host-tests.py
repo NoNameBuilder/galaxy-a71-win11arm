@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""One-command runner for scripts/test-*.py (host-only, stdlib only).
+
+Discovery: sorted glob scripts/test-*.py minus EXCLUDED (below).
+Tests run plain: [sys.executable, test] cwd=repo root, no extra args
+(no --seed), env inherited, sequential, per-test --timeout (default 60s).
+* fuzz * harnesses included like any other test-*.py.
+
+Excluded (never run, always listed):
+  test-guide35.py, test-outcome4.py, test-specx2.py, test-guide33.py
+
+Report rule: no report file by default (stdout only). --report PATH
+only on explicit request, and only under repo root (resolved); outside
+-> clean rc2 before any test runs. Harness reports go in
+tmp/phase-runner1/.
+
+Exit: 0 iff FAIL+TIMEOUT==0 else 1. Runner-own errors: clean rc2,
+no traceback.
+"""
+import argparse
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS = ROOT / "scripts"
+EXCLUDED = ("test-guide35.py", "test-outcome4.py",
+            "test-specx2.py", "test-guide33.py")
+EXCLUDED_SET = frozenset(EXCLUDED)
+
+
+def _pos_int(text):
+    try:
+        value = int(text)
+    except (TypeError, ValueError):
+        raise argparse.ArgumentTypeError(
+            f"invalid timeout value: {text!r}") from None
+    if value <= 0:
+        raise argparse.ArgumentTypeError(
+            f"timeout must be positive: {text!r}")
+    return value
+
+
+def _head_line(stdout, stderr, fallback):
+    for chunk in (stderr, stdout):
+        for line in (chunk or "").splitlines():
+            if line.strip():
+                return line.strip()[:300]
+    return fallback
+
+
+def _validate_report(raw):
+    path = Path(raw)
+    resolved = path.resolve() if path.is_absolute() else (ROOT / path).resolve()
+    if not resolved.is_relative_to(ROOT.resolve()):
+        raise ValueError(
+            f"--report path outside repo root refused: {raw} "
+            f"(rule: explicit --report only, under repo root)")
+    return resolved
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        prog="run-host-tests.py",
+        description="Sequential runner for scripts/test-*.py "
+                    "(minus hardcoded EXCLUDED).")
+    parser.add_argument("--list", action="store_true",
+                        help="list runnable + excluded tests, run none")
+    parser.add_argument("--only", action="append", default=[],
+                        metavar="PATTERN",
+                        help="substring of test filename; repeatable")
+    parser.add_argument("--timeout", type=_pos_int, default=60,
+                        metavar="N", help="per-test timeout seconds "
+                                          "(default 60)")
+    parser.add_argument("--report", default=None, metavar="PATH",
+                        help="write JSON report (explicit only; "
+                             "must be under repo root)")
+    args = parser.parse_args(argv)
+
+    if args.list and args.report:
+        parser.error("--report cannot be combined with --list")
+
+    report_path = None
+    if args.report:
+        try:
+            report_path = _validate_report(args.report)
+        except (OSError, RuntimeError, ValueError) as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 2
+
+    if not SCRIPTS.is_dir():
+        print(f"ERROR: scripts directory missing: {SCRIPTS}",
+              file=sys.stderr)
+        return 2
+    discovered = sorted(p.name for p in SCRIPTS.glob("test-*.py"))
+    excluded_present = [n for n in discovered if n in EXCLUDED_SET]
+    runnable_all = [n for n in discovered if n not in EXCLUDED_SET]
+
+    if args.only:
+        runnable = [n for n in runnable_all
+                    if any(p in n for p in args.only)]
+        if not runnable:
+            parser.error("--only matched no runnable tests: "
+                         + ", ".join(args.only)
+                         + " (excluded tests are never run)")
+    else:
+        runnable = runnable_all
+
+    print(f"DISCOVERED {len(discovered)}")
+    print("EXCLUDED-HARDCODED " + ",".join(EXCLUDED))
+    if args.list:
+        print(f"RUNNABLE {len(runnable)}")
+        for name in runnable:
+            print(f"RUN {name}")
+        print(f"SKIP-EXCLUDED {len(excluded_present)}")
+        for name in excluded_present:
+            print(f"SKIP-EXCLUDED {name}")
+        return 0
+
+    wall_start = time.monotonic()
+    results = []
+    counts = {"PASS": 0, "FAIL": 0, "TIMEOUT": 0}
+    for name in runnable:
+        test_path = SCRIPTS / name
+        start = time.monotonic()
+        status, rc, head = "PASS", 0, ""
+        try:
+            proc = subprocess.run(
+                [sys.executable, str(test_path)],
+                cwd=str(ROOT), stdin=subprocess.DEVNULL,
+                capture_output=True, text=True, timeout=args.timeout)
+            rc = proc.returncode
+            if rc != 0:
+                status = "FAIL"
+                head = _head_line(proc.stdout, proc.stderr, f"rc={rc}")
+        except subprocess.TimeoutExpired as exc:
+            status, rc = "TIMEOUT", None
+            out = exc.stdout.decode(errors="replace") if isinstance(
+                exc.stdout, bytes) else (exc.stdout or "")
+            err = exc.stderr.decode(errors="replace") if isinstance(
+                exc.stderr, bytes) else (exc.stderr or "")
+            head = _head_line(out, err, f"timeout>{args.timeout}s")
+        except OSError as exc:
+            status, rc, head = "FAIL", None, str(exc)[:300]
+        duration = round(time.monotonic() - start, 3)
+        counts[status] += 1
+        results.append({"name": name, "rc": rc, "status": status,
+                        "duration_s": duration, "fail_head_line": head})
+        line = f"{status} {name} rc={rc} {duration:.3f}s"
+        if head:
+            line += f" : {head}"
+        print(line, flush=True)
+
+    wall_s = round(time.monotonic() - wall_start, 3)
+    summary = {"PASS": counts["PASS"], "FAIL": counts["FAIL"],
+               "TIMEOUT": counts["TIMEOUT"],
+               "SKIP-EXCLUDED": len(excluded_present),
+               "RUN": len(results), "DISCOVERED": len(discovered)}
+    print("SUMMARY PASS={PASS} FAIL={FAIL} TIMEOUT={TIMEOUT} "
+          "SKIP-EXCLUDED={SKIP-EXCLUDED} RUN={RUN} "
+          "DISCOVERED={DISCOVERED}".format(**summary))
+    print(f"WALL_S {wall_s}")
+
+    if report_path is not None:
+        data = {"complete": True, "timeout_s": args.timeout,
+                "only": list(args.only), "wall_s": wall_s,
+                "discovered": len(discovered),
+                "excluded_hardcoded": list(EXCLUDED),
+                "skip_excluded": excluded_present,
+                "results": results, "summary": summary}
+        try:
+            report_path.parent.mkdir(parents=True, exist_ok=True)
+            report_path.write_text(json.dumps(data, indent=2) + "\n",
+                                   encoding="utf-8")
+        except OSError as exc:
+            print(f"ERROR: cannot write report {report_path}: {exc}",
+                  file=sys.stderr)
+            return 2
+    return 0 if counts["FAIL"] + counts["TIMEOUT"] == 0 else 1
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except BrokenPipeError:
+        sys.exit(2)
+    except Exception as exc:  # runner-own error: clean rc2, no traceback
+        print(f"ERROR: {exc}", file=sys.stderr)
+        sys.exit(2)

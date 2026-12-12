@@ -460,6 +460,11 @@ reachable; `BISECT-PROTOCOL.md` Safety).
    outcome (A)/(B)/(C) per `BISECT-PROTOCOL.md` Stage 1:
 
    Gate: bisect img 1517568 B must be ≤ BOOT size else STOP — do not flash (same-session print-pit/pit-parse).
+   (GUIDECUR1: the direct `heimdall flash` commands in Stages 1/1.5/2
+   below are superseded — use `scripts/capture-pit.sh` then
+   `scripts/flash-a71-boot.sh` dry-run → `--execute` with `PITGO=1`
+   per the GUIDECUR1 FLASH section at the end. Kept verbatim for
+   history; do not run them direct for a candidate image.)
    ```bash
    heimdall flash --BOOT out/Mu-a71-boot-bisect.img
    ```
@@ -544,6 +549,10 @@ Send that file back. It is read-only: it changes nothing on the phone.
   file in `~/Downloads/` with that exact name. CSC/OJM-only or
   BL-only files cannot restore the boot partition — only this AP file
   can. Tell us "AP here" once it is downloaded.
+  (GUIDECUR1 superseded note: live file present 2026-12 is
+  `AP_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT_meta_OS13.tar.md5.zip`,
+  5853721210 B, in `~/Downloads/` — the filename/absence wording above
+  is superseded by that live name; see GUIDECUR1 section at end.)
 - **Windows 11 ARM64 ISO (Step 3 only, not yet usable).** Get it
   yourself from the official Microsoft download page (no download
   URL is recorded in this guide). Keep the file **outside this
@@ -659,3 +668,129 @@ partition size UNKNOWN (no real print-pit sample), margin uncomputable
 — fit not claimed. Same-session print-pit at flash time decides.
 
 Gate: image size must be ≤ BOOT size else STOP — do not flash (`BISECT-PROTOCOL.md` Stage 1 pit-parse compare).
+
+## 2026-12 update (GUIDECUR1) — shipped flash tools, FD13-16 candidates
+
+This section is the current operator manual (live-verified against disk
+2026-12). It supersedes, and does not delete, older lines noted as
+superseded inline above: direct `heimdall flash --BOOT` in §1
+Stages 1/1.5/2, the manual `heimdall print-pit > tmp/phase-flash-pit.txt`
+sequence in §2, the §3 AP filename/absence wording, and the §5 /
+Boot-image-assets tables ending at boot12-fd12.
+
+### FLASH — capture → dry-run → execute (only sanctioned path)
+
+Tools on disk: `scripts/flash-a71-boot.sh` (sha256
+`12dcecb8f3e6b0d9deb1170167c913c7b658fa5cfc57a9668d0b3fbe565583a5`),
+`scripts/capture-pit.sh` (sha256
+`549380df3cf77c5909463a4841ac230f739e6c3db5f7d40aba5730f4375d454b`),
+`scripts/pit-parse.py`, `scripts/rehearse-flash.py`. Heimdall cannot send `.lz4` files directly — UNSUPPORTED direct
+(https://github.com/Benjamin-Dobell/Heimdall/issues/502): flash only
+the decompressed `.img` candidates below via the script, never a
+`.lz4` file direct.
+
+Exact commands (phone in Samsung Download mode, USB connected,
+project root; substitute the candidate `.img`):
+
+```bash
+heimdall detect
+bash scripts/capture-pit.sh --img out/Mu-a71-boot15-fd15.img
+bash scripts/flash-a71-boot.sh out/Mu-a71-boot15-fd15.img
+PITGO=1 bash scripts/flash-a71-boot.sh out/Mu-a71-boot15-fd15.img --execute
+```
+
+Run `capture-pit.sh` in the **same session** as the flash (it always
+writes a fresh `tmp/phase-flash-pit.txt`, replacing any stale dump;
+default `--img` is the bisect image, so pass `--img` per candidate).
+Review the dry-run output **before** `--execute`: dry-run is the
+default, prints `heimdall flash --BOOT <img>` and executes nothing.
+Only then, with explicit go-ahead, run `--execute` with `PITGO=1`.
+
+Gates (all in code, stop on any refusal):
+
+- **PIT parse gate:** `pit-parse.py` prints
+  `BOOT raw_token=<tok> parsed_int=<value>` rc0, or
+  `BOOT-SIZE-NOT-FOUND` rc2. Parser does no conversion; scripts apply
+  `BOOT_bytes = parsed_int * 4096`. rc2 → `REFUSE rc2` /
+  `PIT-STOP rc2`, BOOT_bytes unknown → STOP, do not flash.
+  `capture-pit.sh` rc: 0 `PIT-GO`, 2 `PIT-STOP` (parser), 3 too-small /
+  img-missing, 4 heimdall failure (`PIT-STOP-HEIMDALL`).
+- **Known-sha gate:** `flash-a71-boot.sh` Gate 4 table (15 entries,
+  incl. boot13 `704d003cf7feb28baba9137b7f0622a360a0791ba3faae7637764590a5b369be`,
+  boot14 `f648208b3a8d3ebebef13dc915da9d1ec3399240dd5b4e46d5c7421ddeb0cd51`,
+  boot15 `d2966e8fb7bb150876a08a9bf6d1af8f67aa0f3f782f0c1caae1898b58f8eaed`).
+  Mismatch or unknown basename → rc1 refuse (do not use
+  `--allow-unknown-sha` for a listed candidate).
+- **Size gate:** `img_size <= BOOT_bytes` else rc1 `STOP — do not flash`.
+- **Execute gate:** `--execute` without `PITGO=1` → rc1 refuse, nothing
+  executed.
+
+PIT numbers — keep the distinction explicit: web evidence
+`BOOT_bytes=67108864` (= 16384 × 4096 B; rejected 512 B candidate
+8388608 B noted rejected in §2) is **not** a device dump. The
+same-session measured dump governs. Until a same-session capture
+parses rc0, BOOT_bytes unknown and the gate is PIT-STOP.
+
+Rehearsal (host-only, stub heimdall, no device): 
+`python3 scripts/rehearse-flash.py --img out/Mu-a71-boot15-fd15.img --workdir tmp/phase-guidecur1/rehearse`
+(workdir must be under project `tmp/`). Per `FLASHREHEARSE1-AUDIT.md`:
+5 legs — 1 stub detect rc0, 2 capture `PIT-GO BOOT_bytes=67108864`,
+3 flash dry-run `KNOWN MATCH` + nothing executed, 4 junk PIT rc2
+refuse, 5 flipped-byte copy rc1 unknown-sha refuse;
+`REHEARSAL-PASS legs=5 ... stub_flash=0`. Stub ≠ device.
+
+### CANDIDATE IMAGES (GUIDECUR1, live `out/`)
+
+| Image | FD | sha256 (full; prefix = first 8) | Size | T01-T07 state | Use |
+|---|---|---|---:|---|---|
+| `out/Mu-a71-boot-bisect.img` | FD2 | `c4ff708b7f6a5de6fd764cf42b9462c72225ae7c489f314770ea9dc5fbcd5c82` | 1517568 B | — (no trace stack) | bisect — Stage 1 first (`BISECT-PROTOCOL.md`) |
+| `out/Mu-a71-boot12-fd12.img` | FD12 | `5b82dc2045243305b93114e22672c43c219dbe6ab7360e84c913698d8ae5db15` | 1564672 B | — (no sec-dxe-trace) | clean canonical FD12, NOT a fix (`FD12BUILD-AUDIT.md`) |
+| `out/Mu-a71-boot13-fd13.img` | FD13 | `704d003cf7feb28baba9137b7f0622a360a0791ba3faae7637764590a5b369be` | 1564672 B | — (exact FD12 stack, seclog NOT stacked) | clean rebuild, NOT a fix (`FD13BUILD-AUDIT.md`) |
+| `out/Mu-a71-boot14-fd14.img` | FD14 | `f648208b3a8d3ebebef13dc915da9d1ec3399240dd5b4e46d5c7421ddeb0cd51` | 1564672 B | T01/T02 only (T03-T07 absent, feed-compile) | trace-diagnostic partial (`FD14BUILD-AUDIT.md`) |
+| `out/Mu-a71-boot15-fd15.img` | FD15 | `d2966e8fb7bb150876a08a9bf6d1af8f67aa0f3f782f0c1caae1898b58f8eaed` | 1564672 B | T01-T07 ALL present | trace-diagnostic full (`FD15BUILD-AUDIT.md`) |
+| `out/Mu-a71-boot16-fd16.img` | FD16 | `daf48e92b02f971b05ef127f0d384d13c80e126b0bbb2a70f33b186bc7dc398a` | 1564672 B | T01-T07 ALL ABSENT (trace stripped) | clean candidate (FD15 minus trace: timer fix + merged9) (`FD16BUILD-AUDIT.md`, landed mid-GUIDECUR1 lane) |
+
+### DEVICE SESSION checklist (live state)
+
+Live state (`DEVSESS-LIVE-AUDIT.md`): NOT-IN-DOWNLOAD — `heimdall detect`
+rc1 (`ERROR: Failed to detect compatible download-mode device.`),
+`adb devices` empty. `tmp/phase-flash-pit.txt` is stale 389 B junk
+(sha256 `5288ab756353bcacc01b8d3742390ae637891cf1d8bca3cc30c094cf6784b45b`,
+`ERROR: Protocol initialisation failed!`): PIT-STOP, BOOT_bytes unknown.
+Do not flash from that dump.
+
+Next device session, in order:
+
+1. Phone → Samsung Download mode first (blue screen showing
+   SM-A715F; VolDn+Power ~10 s from off, or `adb reboot download`
+   from recovery). Battery ≥50%, USB data cable.
+2. `heimdall detect` must succeed — rc1 = STOP, no capture, no flash.
+3. Same session: `bash scripts/capture-pit.sh --img <candidate.img>`
+   → require `PIT-GO` rc0. Send `tmp/phase-flash-pit.txt` back.
+4. `bash scripts/flash-a71-boot.sh <candidate.img>` dry-run — review
+   `img_size`, `sha_gate=KNOWN MATCH`, `BOOT_bytes`, `size_gate=PASS`
+   before proceeding. No `--execute` yet.
+5. Only with go-ahead: `PITGO=1 bash scripts/flash-a71-boot.sh <candidate.img> --execute`.
+6. Bisect order (`BISECT-PROTOCOL.md`): FD2 bisect first, always;
+   pristine (1.5) only on FD2 class (A); boot12-class (2) only on
+   class (B). One flash, then stop and report.
+7. **Photo duty:** photograph **ALL** screen text (whole screen,
+   top to bottom, last lines first) as soon as it freezes, **before**
+   any power cycle. Transcribe every visible line verbatim.
+8. Recovery from a hang: hold Volume Down + Power ~10 s until the
+   phone powers off / force-reboots, then re-enter Download mode as
+   needed. Do not repeatedly flash the same image.
+
+### WinPE chain tools (present state)
+
+On disk: `scripts/deploy-winpe-pe.py` (creates `pe` in a GPT image),
+`scripts/push-winpe-contents.py` (pushes WinPE contents into the
+`pe` slice only), `scripts/rehearse-winpe-deploy.py` (host rehearsal
+chain), `scripts/make-production-image.py`. Production payload state
+per `PRODPAYLOAD1-AUDIT.md` (landed): `--execute` does a real streaming
+raw-ISO copy into the Windows slice with sha256 slice-verify
+(`slice-verify=OK`); ESP carries only a placeholder marker (no FAT32,
+no `bootmgfw.efi`/BCD written), `pe` stays zeroed until
+`push-winpe-contents.py` runs separately. LIMIT: raw ISO bytes only,
+not an extracted/applied Windows install and not bootable by itself —
+honest limit, Step 3 stays gated as above.

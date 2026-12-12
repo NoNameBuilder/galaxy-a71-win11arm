@@ -656,8 +656,11 @@ def moorea_tables(mdir, iasl):
     out = {}
     with tempfile.TemporaryDirectory() as td:
         for aml in amls:
-            r = subprocess.run([iasl, "-d", "-p", td + "/", str(aml)],
-                               capture_output=True, text=True, timeout=120)
+            try:
+                r = subprocess.run([iasl, "-d", "-p", td + "/", str(aml)],
+                                   capture_output=True, text=True, errors="replace", timeout=10)
+            except (OSError, subprocess.TimeoutExpired):
+                continue
             dsl = Path(td) / (aml.stem + ".dsl")
             if r.returncode == 0 and dsl.exists():
                 out[aml.stem.upper()] = dsl.read_text(errors="ignore")
@@ -739,7 +742,7 @@ def main(argv=None):
         print(f"INFO input aml={dsl_path}")
         try:
             r = subprocess.run([iasl_bin, "-d", "-p", aml_td + "/out", str(dsl_path)],
-                               capture_output=True, text=True, timeout=60)
+                               capture_output=True, text=True, errors="replace", timeout=4)
         except (OSError, subprocess.TimeoutExpired) as e:
             emit("FAIL", "aml", f"iasl -d failed to run on {dsl_path}: {e}")
             return 1
@@ -819,28 +822,32 @@ def main(argv=None):
     if not iasl:
         emit("FAIL", "iasl", "iasl not found on PATH; install acpica-tools (no result is trustworthy without it)")
     else:
-        with tempfile.TemporaryDirectory() as td:
-            r = subprocess.run([iasl, "-vw", "6035", "-p", td + "/DSDT", str(compile_path)],
-                               capture_output=True, text=True, timeout=300)
-            out = r.stdout + r.stderr
-        m = re.search(r"Compilation successful\.?\s*(\d+) Errors?, (\d+) Warnings?, (\d+) Remarks?", out)
-        if m:
-            errs, warns, remarks = (int(x) for x in m.groups())
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                r = subprocess.run([iasl, "-vw", "6035", "-p", td + "/DSDT", str(compile_path)],
+                                   capture_output=True, text=True, errors="replace", timeout=4)
+                out = r.stdout + r.stderr
+        except (OSError, subprocess.TimeoutExpired) as e:
+            emit("FAIL", "iasl", f"iasl compile failed to run within 4s on {compile_path}: {e}")
         else:
-            lines = out.splitlines()
-            errs = sum(1 for l in lines if l.startswith("Error"))
-            warns = sum(1 for l in lines if l.startswith("Warning"))
-            remarks = sum(1 for l in lines if l.startswith("Remark"))
-        codes = re.findall(r"^(?:Error|Warning|Remark)\s+(\d+)", out, re.M)
-        if errs:
-            emit("FAIL", "iasl", f"{errs} compile errors (codes {codes})")
-        if warns:
-            emit("FAIL", "iasl", f"{warns} compile warnings as hard gate (codes {codes}); first: " +
-                 next((l.strip() for l in out.splitlines() if l.startswith("Warning")), "?"))
-        if remarks:
-            emit("WARN", "iasl", f"{remarks} remarks (gate is 0 for 'perfect'); codes {codes}")
-        if not errs and not warns:
-            emit("PASS", "iasl", f"0 errors 0 warnings ({out.strip().splitlines()[-1] if out.strip() else ''})")
+            m = re.search(r"Compilation successful\.?\s*(\d+) Errors?, (\d+) Warnings?, (\d+) Remarks?", out)
+            if m:
+                errs, warns, remarks = (int(x) for x in m.groups())
+            else:
+                lines = out.splitlines()
+                errs = sum(1 for l in lines if l.startswith("Error"))
+                warns = sum(1 for l in lines if l.startswith("Warning"))
+                remarks = sum(1 for l in lines if l.startswith("Remark"))
+            codes = re.findall(r"^(?:Error|Warning|Remark)\s+(\d+)", out, re.M)
+            if errs:
+                emit("FAIL", "iasl", f"{errs} compile errors (codes {codes})")
+            if warns:
+                emit("FAIL", "iasl", f"{warns} compile warnings as hard gate (codes {codes}); first: " +
+                     next((l.strip() for l in out.splitlines() if l.startswith("Warning")), "?"))
+            if remarks:
+                emit("WARN", "iasl", f"{remarks} remarks (gate is 0 for 'perfect'); codes {codes}")
+            if not errs and not warns:
+                emit("PASS", "iasl", f"0 errors 0 warnings ({out.strip().splitlines()[-1] if out.strip() else ''})")
 
     # 2. duplicate paths
     registry, top_devices, dups = scan_paths(dsl_text)

@@ -30,6 +30,12 @@ SECTOR = 512
 STEP = 0
 
 
+class _Parser(argparse.ArgumentParser):
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        self.exit(1, f"{self.prog}: error: {message}\n")
+
+
 class Fail(Exception):
     def __init__(self, step, rc, msg):
         super().__init__(msg); self.step, self.rc, self.msg = step, rc, msg
@@ -75,7 +81,7 @@ def load_deploy():
         spec = importlib.util.spec_from_file_location("a71_deploy_winpe_pe", path)
         mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
         return mod
-    except Exception as e:
+    except (Exception, SystemExit) as e:
         fail(f"cannot import GPT parser {path}: {e}")
 
 
@@ -112,7 +118,9 @@ def sha256_slice(path, off, n):
 
 def main(argv=None):
     global STEP
-    ap = argparse.ArgumentParser(description=__doc__)
+    try: sys.stdout.reconfigure(errors="backslashreplace")
+    except Exception: pass
+    ap = _Parser(description=__doc__)
     ap.add_argument("--workdir", default=str(SCRATCH / "run1"),
                     help="scratch workdir (default tmp/phase-rehearse1/run1)")
     a = ap.parse_args(argv)
@@ -125,11 +133,11 @@ def main(argv=None):
         print(f"REHEARSAL-FAIL step0 rc=1 workdir refused: {workdir} "
               f"(rule: must be under {SCRATCH}, never '/' or ROOT/out/)")
         return 1
-    workdir.mkdir(parents=True, exist_ok=True)
-    image, pe_image, iso = workdir / "disk.img", workdir / "pe-synth.bin", workdir / "synth.iso"
-    dep = load_deploy()
     sentinels = {}
     try:
+        workdir.mkdir(parents=True, exist_ok=True)
+        image, pe_image, iso = workdir / "disk.img", workdir / "pe-synth.bin", workdir / "synth.iso"
+        dep = load_deploy()
         # STEP1: synthetic GPT via make-gpt.py subprocess. 1024MiB/128MiB ESP:
         # ESP [34,262177], Windows/userdata [262178,2097117].
         STEP = 1
