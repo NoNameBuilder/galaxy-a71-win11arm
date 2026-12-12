@@ -94,22 +94,46 @@ def main():
     if missing:
         fail_missing(missing)
 
-    work.mkdir(parents=True, exist_ok=True)
-    inputs = work / "inputs"
-    inputs.mkdir(parents=True, exist_ok=True)
+    try:
+        work.mkdir(parents=True, exist_ok=True)
+        inputs = work / "inputs"
+        inputs.mkdir(parents=True, exist_ok=True)
+    except OSError as e:
+        print(f"ERROR: cannot create work dir {work}: {e}", file=sys.stderr)
+        sys.exit(1)
 
     # --- a71.toml (copy; read model + all pack params from the copy) ---
     toml_copy = inputs / "a71.toml"
-    shutil.copyfile(toml_src, toml_copy)
-    with toml_copy.open("rb") as f:
-        cfg = tomllib.load(f)
-    fd_base = cfg["uefi_fd"]["base"]
-    fd_size = cfg["uefi_fd"]["size"]
-    header_version = cfg["boot_image"]["header_version"]
-    kernel_compression = cfg["boot_image_kernel"]["kernel_compression"]
-    append_dtb = cfg["boot_image_kernel"]["append_dtb"]
-    requires_khdr = cfg.get("boot_shim", {}).get("requires_kernel_header", False)
-    model_count = cfg.get("status", {}).get("model_count")
+    try:
+        shutil.copyfile(toml_src, toml_copy)
+        with toml_copy.open("rb") as f:
+            cfg = tomllib.load(f)
+    except (tomllib.TOMLDecodeError, UnicodeDecodeError, OSError) as e:
+        print(f"ERROR: cannot parse a71.toml {toml_src}: {e}", file=sys.stderr)
+        sys.exit(1)
+    try:
+        fd_base = cfg["uefi_fd"]["base"]
+        fd_size = cfg["uefi_fd"]["size"]
+        header_version = cfg["boot_image"]["header_version"]
+        kernel_compression = cfg["boot_image_kernel"]["kernel_compression"]
+        append_dtb = cfg["boot_image_kernel"]["append_dtb"]
+        requires_khdr = cfg.get("boot_shim", {}).get("requires_kernel_header", False)
+        model_count = cfg.get("status", {}).get("model_count")
+    except (KeyError, TypeError, AttributeError) as e:
+        print(f"ERROR: missing/invalid key in a71.toml {toml_src}: {e!r}", file=sys.stderr)
+        sys.exit(1)
+    def _is_int(v):
+        return isinstance(v, int) and not isinstance(v, bool)
+    if (not _is_int(fd_base) or not _is_int(fd_size) or not _is_int(header_version)
+            or not isinstance(kernel_compression, str) or not isinstance(append_dtb, bool)
+            or not isinstance(requires_khdr, bool)
+            or (model_count is not None and not _is_int(model_count))):
+        print(f"ERROR: wrong type in a71.toml {toml_src}: uefi_fd.base={fd_base!r} "
+              f"uefi_fd.size={fd_size!r} header_version={header_version!r} "
+              f"kernel_compression={kernel_compression!r} append_dtb={append_dtb!r} "
+              f"requires_kernel_header={requires_khdr!r} model_count={model_count!r}",
+              file=sys.stderr)
+        sys.exit(1)
     model = 0 if args.model is None else args.model
     if model_count is not None and not (0 <= model < model_count):
         print(f"ERROR: model {model} out of range for model_count={model_count} in {toml_src}",
@@ -141,7 +165,11 @@ def main():
     else:
         print(f"BootShim.bin: prebuilt absent ({bootshim_prebuilt}); building from tmp copy")
         shim_src_dir = work / "BootShim"
-        shim_src_dir.mkdir(parents=True, exist_ok=True)
+        try:
+            shim_src_dir.mkdir(parents=True, exist_ok=True)
+        except OSError as e:
+            print(f"ERROR: cannot create work dir {shim_src_dir}: {e}", file=sys.stderr)
+            sys.exit(1)
         for name in ("Makefile", "BootShim.S"):
             shutil.copyfile(mu / "BootShim" / name, shim_src_dir / name)
         cmd = ["make", f"REQUIRES_KERNEL_HEADER={int(requires_khdr)}",
@@ -158,6 +186,10 @@ def main():
     # Kernel-header check: TextOffset/image_size quads must match toml FD geometry.
     shim = bootshim_copy.read_bytes()
     if requires_khdr:
+        if len(shim) < 24:
+            print(f"ERROR: BootShim.bin too short for kernel header ({len(shim)} < 24 bytes): {bootshim_prebuilt}",
+                  file=sys.stderr)
+            sys.exit(1)
         text_off, image_size = struct.unpack_from("<QQ", shim, 8)
         print(f"BootShim kernel-header check: text_offset={text_off:#x} image_size={image_size:#x}")
         if (text_off, image_size) != (fd_base, fd_size):
@@ -189,7 +221,11 @@ def main():
           f"kernel(gzip+dtb)={kernel.stat().st_size}")
 
     out = args.out if args.out.is_absolute() else (Path.cwd() / args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        out.parent.mkdir(parents=True, exist_ok=True)
+    except OSError as e:
+        print(f"ERROR: cannot create output parent dir {out.parent}: {e}", file=sys.stderr)
+        sys.exit(1)
     cmd = [sys.executable, str(mkbootimg_copy),
            "--kernel", str(kernel), "--ramdisk", str(ramdisk_copy),
            "-o", str(out), "--header_version", str(header_version)]

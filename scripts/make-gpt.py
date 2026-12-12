@@ -31,32 +31,44 @@ def main():
     ap.add_argument("--size-mib", type=int, required=True)
     ap.add_argument("--esp-mib", type=int, default=512)
     a = ap.parse_args()
+    if a.esp_mib < 0:
+        raise SystemExit(f"esp-mib must be >= 0: {a.esp_mib}")
+    if a.size_mib < 0:
+        raise SystemExit(f"image too small: {a.size_mib} MiB")
     total = a.size_mib * 1024 * 1024 // SECTOR
     gap = 34
     esp_first, esp_last = gap, gap + a.esp_mib * 2048 - 1
     win_first, win_last = esp_last + 1, total - gap - 1
     if win_last <= win_first:
         raise SystemExit(f"image too small: {a.size_mib} MiB")
+    if max(esp_last, win_first, win_last, total - 1) > 0xFFFFFFFFFFFFFFFF:
+        raise SystemExit(f"image too large: {a.size_mib} MiB esp-mib {a.esp_mib}")
     entries = entry(ESP_TYPE, uuid.uuid4(), esp_first, esp_last, "ESP")
     entries += entry(WIN_TYPE, uuid.uuid4(), win_first, win_last, "Windows")
     entries = entries.ljust(128 * 32, b"\0")
     ecrc = crc(entries)
     guid = uuid.uuid4()
     p = Path(a.out)
-    p.parent.mkdir(parents=True, exist_ok=True)
-    with open(p, "wb") as f:
-        f.truncate(total * SECTOR)
-        f.seek(446)
-        f.write(bytes([0x00, 0x00, 0x02, 0x00, 0xEE, 0xFF, 0xFF, 0xFF]) + struct.pack("<II", 1, min(total - 1, 0xFFFFFFFF)))
-        f.write(b"\0" * 48 + b"\x55\xaa")
-        f.seek(SECTOR)
-        f.write(header(1, total - 1, 2, guid, ecrc, total))
-        f.seek(2 * SECTOR)
-        f.write(entries)
-        f.seek((total - 33) * SECTOR)
-        f.write(entries)
-        f.seek((total - 1) * SECTOR)
-        f.write(header(total - 1, 1, total - 33, guid, ecrc, total))
+    try:
+        p.parent.mkdir(parents=True, exist_ok=True)
+    except OSError as e:
+        raise SystemExit(f"cannot create output parent dir {p.parent}: {e}")
+    try:
+        with open(p, "wb") as f:
+            f.truncate(total * SECTOR)
+            f.seek(446)
+            f.write(bytes([0x00, 0x00, 0x02, 0x00, 0xEE, 0xFF, 0xFF, 0xFF]) + struct.pack("<II", 1, min(total - 1, 0xFFFFFFFF)))
+            f.write(b"\0" * 48 + b"\x55\xaa")
+            f.seek(SECTOR)
+            f.write(header(1, total - 1, 2, guid, ecrc, total))
+            f.seek(2 * SECTOR)
+            f.write(entries)
+            f.seek((total - 33) * SECTOR)
+            f.write(entries)
+            f.seek((total - 1) * SECTOR)
+            f.write(header(total - 1, 1, total - 33, guid, ecrc, total))
+    except (OSError, OverflowError) as e:
+        raise SystemExit(f"cannot write output {p}: {e}")
     print(f"{p}: {a.size_mib} MiB ESP=[{esp_first},{esp_last}] Windows=[{win_first},{win_last}]")
 
 if __name__ == "__main__":
