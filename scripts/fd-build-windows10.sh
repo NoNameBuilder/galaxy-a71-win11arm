@@ -62,6 +62,7 @@ PATCH_GIC="$ROOT/patches/a71pkg-gic-timer-fix.patch"
 PATCH_HEAP="$ROOT/patches/memmap-heap-fix.patch"
 PATCH_MEMINIT="$ROOT/patches/siliciumpkg-memoryinitpei-conv.patch"
 PATCH_UNDER4GB="$ROOT/patches/a71pkg-memmap-under4gb.patch"
+PATCH_ALLOCCAP="$ROOT/patches/mde-dxe-alloccap.patch"
 MEMMAP_C_REL="Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c"
 # MERGED6_DSL resolved after config/a71.env sourcing below (exported
 # MERGED7_DSDT / MERGED6_DSDT win over config, same convention as other vars).
@@ -95,6 +96,7 @@ fail() { echo "BLOCKED: $*"; exit 1; }
 [ -f "$PATCH_GIC" ] || fail "patch missing: $PATCH_GIC"
 [ -f "$PATCH_HEAP" ] || fail "patch missing: $PATCH_HEAP"
 [ -f "$PATCH_UNDER4GB" ] || fail "patch missing: $PATCH_UNDER4GB"
+[ -f "$PATCH_ALLOCCAP" ] || fail "patch missing: $PATCH_ALLOCCAP"
 command -v patch >/dev/null || fail "patch(1) not found"
 [ -f "$MERGED6_DSL" ] || fail "MERGED6_DSDT missing: $MERGED6_DSL (FD10 DSDT source not delivered yet: wait for merge6 lane to land acpi/merged6/a71-merged6.dsl, or set MERGED6_DSDT (or MERGED7_DSDT) to the merged6/merged7 DSL path; to rebuild FD9 unchanged use scripts/fd-build-windows9.sh)"
 [ -d "$MOOREA_FIXED" ] || fail "moorea-fixed dir missing: $MOOREA_FIXED"
@@ -208,8 +210,16 @@ grep -q "MemoryType != EfiConventionalMemory" "$UEFI/Silicon/Silicium/SiliciumPk
 # mapped). Windows adaptation only: stock ABL allocates from DXE Heap
 # (<4GB) only; grow-down from 0x1FCB00000 faulted on device, Reserv tail
 # proven to reach UFSDxe installs. See patches/a71pkg-memmap-under4gb.patch.
+if [ "${FD10_UNDER4GB:-1}" = "1" ]; then
 apply_patch memmap-under4gb "$PATCH_UNDER4GB" "$MEMMAP_C_REL" fatal
 grep -q '{"DRAM Above Payload", 0x105900000, 0xF7200000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN}' "$UEFI/$MEMMAP_C_REL" || fail "memmap-under4gb: Reserv tail missing"
+fi
+# 9d2. DxeCore allocation cap (FD10_ALLOCCAP=1): clamp FindFreePages to
+# <4GB (allocations only; memmap/OS RAM unchanged). Alternative to 9d.
+if [ "${FD10_ALLOCCAP:-0}" = "1" ]; then
+apply_patch dxe-alloccap "$PATCH_ALLOCCAP" "Mu_Basecore/MdeModulePkg/Core/Dxe/Mem/Page.c" fatal
+grep -q "DXE_ALLOC_MAX_ADDRESS" "$UEFI/Mu_Basecore/MdeModulePkg/Core/Dxe/Mem/Page.c" || fail "dxe-alloccap: clamp missing"
+fi
 # 9e. Optional test-only extra patch (FD10_EXTRA_PATCH env, unset = stack
 # unchanged). Used for isolation builds; not a stack landing by itself.
 if [ -n "${FD10_EXTRA_PATCH:-}" ]; then

@@ -1,0 +1,24 @@
+--- a/Mu_Basecore/MdeModulePkg/Core/Dxe/Mem/Page.c
++++ b/Mu_Basecore/MdeModulePkg/Core/Dxe/Mem/Page.c
+@@ -18,6 +18,9 @@
+ 
+ #define MAX_MAP_DEPTH  6
+ 
++#define DXE_ALLOC_MAX_ADDRESS  0xFFFFFFFFULL
++
++
+ ///
+ /// mMapDepth - depth of new descriptor stack
+ ///
+@@ -1092,6 +1095,11 @@
+ {
+   UINT64  Start;
+ 
++  if (MaxAddress > DXE_ALLOC_MAX_ADDRESS) {
++    MaxAddress = DXE_ALLOC_MAX_ADDRESS;
++  }
++
++
+   //
+   // Attempt to find free pages in the preferred bin based on the requested memory type
+   //
