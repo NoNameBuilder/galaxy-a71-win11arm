@@ -58,6 +58,7 @@ PATCH_RES2="$ROOT/patches/a71pkg-memmap-reserved2.patch"
 PATCH_MODEM="$ROOT/patches/a71pkg-memmap-modem.patch"
 PATCH_GIC="$ROOT/patches/a71pkg-gic-timer-fix.patch"
 PATCH_HEAP="$ROOT/patches/memmap-heap-fix.patch"
+PATCH_MEMINIT="$ROOT/patches/siliciumpkg-memoryinitpei-conv.patch"
 MEMMAP_C_REL="Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c"
 # MERGED6_DSL resolved after config/a71.env sourcing below (exported
 # MERGED7_DSDT / MERGED6_DSDT win over config, same convention as other vars).
@@ -179,6 +180,12 @@ apply_patch memmap-modem "$PATCH_MODEM" "$MEMMAP_C_REL" nonfatal
 # and hung on device. Restore exact name on the 0x9A917000 Conv segment.
 apply_patch memmap-heap-fix "$PATCH_HEAP" "$MEMMAP_C_REL" fatal
 grep -q '{"DXE Heap", 0x9A917000' "$UEFI/$MEMMAP_C_REL" || fail "memmap-heap-fix: exact DXE Heap descriptor missing in MemoryMapLib.c"
+# 9c. MemoryInitPei Conv allocation-HOB fix: stock AddHob marks every
+# SYS_MEM region fully allocated (incl. Conv DRAM), so DxeCore GCD sees
+# zero free bytes in all regions and asserts Length >=
+# MinimalMemorySizeNeeded on device. Exempt EfiConventionalMemory.
+apply_patch memoryinitpei-conv "$PATCH_MEMINIT" "Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c" fatal
+grep -q "MemoryType != EfiConventionalMemory" "$UEFI/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c" || fail "memoryinitpei-conv: Conv exemption missing in MemoryInitPei.c"
 # 10. XHCI-input lane (UiApp only; positive-present at script-write
 # snapshot): last among Mu patches, after fv-trim-fix (CX stackfix order).
 apply_patch xhci-input "$PATCH_XHCI" "Platforms/Samsung/a71Pkg/Include/DXE.inc" fatal

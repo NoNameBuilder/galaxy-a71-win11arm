@@ -1,0 +1,21 @@
+--- a/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c
++++ b/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c
+@@ -91,10 +91,16 @@ AddHob (IN EFI_MEMORY_REGION_DESCRIPTOR MemoryRegion)
+     BuildResourceDescriptorHob (MemoryRegion.ResourceType, MemoryRegion.ResourceAttribute, MemoryRegion.Address, MemoryRegion.Length);
+   }
+ 
+-  // Build Memory Allocation HOB
+-  if (MemoryRegion.ResourceType == EFI_RESOURCE_SYSTEM_MEMORY || MemoryRegion.MemoryType == EfiRuntimeServicesData) {
++  // Build Memory Allocation HOB. Conventional DRAM regions are free RAM,
++  // not carved UEFI allocations: marking them allocated makes every
++  // SYS_MEM region appear fully used to DxeCore GCD FindLargestFreeRegion
++  // (allocation-HOB subtraction), so CoreInitializeMemoryServices finds
++  // no region >= MinimalMemorySizeNeeded and asserts
++  // "Length >= MinimalMemorySizeNeeded" (Gcd.c). Carved SYS_MEM regions
++  // (BsData/RtData/Reserv) keep their allocation HOBs unchanged.
++  if ((MemoryRegion.ResourceType == EFI_RESOURCE_SYSTEM_MEMORY && MemoryRegion.MemoryType != EfiConventionalMemory) || MemoryRegion.MemoryType == EfiRuntimeServicesData) {
+     BuildMemoryAllocationHob (MemoryRegion.Address, MemoryRegion.Length, MemoryRegion.MemoryType);
+   }
+ }
+ 
+ EFI_STATUS
