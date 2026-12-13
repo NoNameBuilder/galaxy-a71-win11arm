@@ -1,0 +1,53 @@
+BLUETOOTH364 btqca firmware loader naming census (host-side, no compile/device)
+VERDICT: NOT-EVIDENCED (vendor loader mapping) — btqca uart loader demands image/* names disjoint from vendor-present and Win-demanded names; wcn3990 slim files load no firmware.
+
+SOURCE (scratch clone only, deleted after hunt; harness re-derives when present)
+  repo https://github.com/UN1CA/kernel_samsung_sm7150.git  clone: git clone --filter=blob:none --no-checkout
+  scratch tmp/phase-bluetooth-364/sm7150-kernel (deleted after verify; absent incl clone)
+  pin 94f64a6ccc5c93030fe4977e74deb3618cde6506  (ls-tree/show at pin only; cat only loader files below)
+  ls-tree -r pin drivers/bluetooth/ count48; whole tree count75588 (manifest tmp/srcdiff-manifests/sm7150-kernel.files.txt 75589 incl header line)
+  hunted paths x5: drivers/bluetooth/btqca.c btqca.h btfm_slim_wcn3990.c btfm_slim_wcn3990.h hci_qca.c
+  qca6172 path x0 in whole tree; cherokee path x0; wcn3990 paths x2 (btfm_slim_wcn3990.c/.h only)
+FETCHED PINS (size bytes, lines, sha256, git blob at pin)
+  btqca.c 18598 730 2115e6b4da7bb86b0afad3d22c25c00e5e1e27955e07e9c21cba70980cf756cf1 blob 61878634bff03d7dc87f337a2da227ed39f4dace
+  btqca.h 4223 206 195431040d9e96ab04734ca054d358a83320dbc088a217f48250ba6482049f73 blob f8a936eee1c8d9b1f7614340ef8c3ad15dd735e7
+  btfm_slim_wcn3990.c 6568 224 831b936a6c81b42b2780f51176159f8bf6bd074dd9f3dc01f23fc79e8caaf60b blob 6a4313c50032d5ab7ff38ccf447b2b05d618158b
+  btfm_slim_wcn3990.h 6171 179 eadc358d5e93d4a86002714ff53f61e6aa582a01083ed725d7baf9314ca18a1a blob 545d21ec67e97a9e6e72779d83371cc34802d2f1
+  hci_qca.c 25486 1031 718c0bef42fcaccb2284169ea4685ac6833656fd8307d5009fd5f1537bcac340 blob 6b00d0d8d399cf6f2dfe58cc75706d5864c6fb7b
+
+CENSUS (fetched x5 only; token counts per file)
+  btqca.c: crnv0 crbtfw0 apbtfw0 nvm_tlv0 qcrome0 qca6172-0 cherokee-0 wcn3990-0 rampatch1 request_firmware1 image/6 .tlv3 .bin3 .nvm0 fwname14
+  btqca.h: crnv0 crbtfw0 apbtfw0 nvm_tlv0 qcrome0 qca6172-0 cherokee-0 wcn3990-0 rampatch0 request_firmware0 image/0 fwname1
+  btfm_slim_wcn3990.c: crnv0 crbtfw0 apbtfw0 nvm_tlv0 qcrome0 qca6172-0 cherokee0 rampatch0 request_firmware0 image/0 fwname0, wcn3990-token4
+  btfm_slim_wcn3990.h: crnv0 crbtfw0 apbtfw0 nvm_tlv0 qcrome0 qca6172-0 rampatch0 request_firmware0 image/0 fwname0, cherokee8 wcn3990-token14
+  hci_qca.c: crnv0 crbtfw0 apbtfw0 nvm_tlv0 qcrome0 qca6172-0 cherokee-0 wcn3990-0 rampatch0 request_firmware0 image/0 fwname0
+  format-pattern: snprintf(config.fwname x6 in btqca.c (L671,674,677,692,695,698), every call a pure literal; %-format construction x0 (no %s-built fwname, no image/%s pattern)
+
+VERBATIM QUOTES (file:line)
+  btqca.c:510 BT_INFO("%s: QCA Downloading file: %s", hdev->name, config->fwname);
+  btqca.c:511 ret = request_firmware(&fw, config->fwname, &hdev->dev);
+  btqca.c:660-664 if (!(qca_ver == ROME_VER_3_2 || qca_ver == HST_VER_2_0 || qca_ver == GNA_VER_2_0)) { BT_ERR("%s: Not supported chip version 0x%x", ... return -EUNATCH; }
+  btqca.c:668 /* Download rampatch file */  (sole rampatch hit; comment, not a filename)
+  btqca.c:671-672 snprintf(config.fwname, sizeof(config.fwname), "image/btfw32.tlv");   [ROME_VER_3_2 patch]
+  btqca.c:674-675 snprintf(config.fwname, sizeof(config.fwname), "image/htbtfw20.tlv"); [HST_VER_2_0 patch]
+  btqca.c:677-678 snprintf(config.fwname, sizeof(config.fwname), "image/gnbtfw20.tlv"); [GNA_VER_2_0 patch]
+  btqca.c:692-693 snprintf(config.fwname, sizeof(config.fwname), "image/btnv32.bin");   [ROME_VER_3_2 NVM]
+  btqca.c:695-696 snprintf(config.fwname, sizeof(config.fwname), "image/htnv20.bin");   [HST_VER_2_0 NVM]
+  btqca.c:698-699 snprintf(config.fwname, sizeof(config.fwname), "image/gnnv20.bin");   [GNA_VER_2_0 NVM]
+  btqca.h:81 ROME_VER_3_2 = QCA_BT_VER(ROME_SOC_ID_44, ROME_PROD_ID, ROME_BUILD_VER_0302),
+  btqca.h:83 HST_VER_2_0  = QCA_BT_VER(HST_SOC_ID_0200, HST_PROD_ID, HST_BUILD_VER_0200),
+  btqca.h:85 GNA_VER_2_0  = QCA_BT_VER(GNA_SOC_ID_0200, GNA_PROD_ID, GNA_BUILD_VER_0200),
+  btqca.h:120 char fwname[64];
+  hci_qca.c:985 ret = qca_uart_setup_rome(hdev, qca_baudrate, qca_enqueue_and_send);  (sole loader entry; fw literal x0)
+  btfm_slim_wcn3990.c:14 #include "btfm_slim_wcn3990.h" ; :16-17 /* WCN3990 Port assignment */ struct btfmslim_ch wcn3990_rxport[] (Slimbus codec ports SCO/FM/A2DP only; quoted strings are port names, firmware/request tokens x0)
+  btfm_slim_wcn3990.h:88-95 QCA_CHEROKEE_SOC_ID_0100 = 0x40010100 ... QCA_CHEROKEE_SOC_ID_0320 = 0x40010320 (8 ids; no firmware name, no loader call in either wcn3990 file)
+
+MAPPING (plainly)
+  upstream demanded basenames x6: btfw32.tlv htbtfw20.tlv gnbtfw20.tlv btnv32.bin htnv20.bin gnnv20.bin (all under image/)
+  vendor-present x7 (task set, verified in vendor/drivers/Drivers/Bluetooth/BTFMUART/): crnv11.bin crnv20.bin crnv21.bin crbtfw11.tlv crbtfw20.tlv crbtfw21.tlv apbtfw11.tlv (dir also holds apbtfw10.tlv apnv10.bin apnv11.bin)
+  Win-demanded x19 (qcbtfmuart7150.sys census, sha cf02bd6e7d3275b22f522f9470c16cda2e633692a21bc75532096bc99d842f2b size406280): crbtfw10.tlv crbtfw11.tlv crbtfw20.tlv crbtfw21.tlv crbtfw30.tlv crbtfw32.tlv crbtnv10.bin crnv11.bin crnv20.bin crnv21.bin crnv30.bin crnv32.bin crnv32u.bin nvm_tlv_3.0.bin nvm_tlv_3.2.bin qcromebtboard_21.nvm qcromebtfw_21.bin rampatch_tlv_3.0.tlv rampatch_tlv_3.2.tlv
+  intersections: upstream6 ∩ vendor7 = empty; upstream6 ∩ demanded19 = empty; upstream6 ∩ stock-firmware {apbtfw11.tlv, apnv11.bin} = empty
+  suffix-only near misses (no mapping in source): 32 (btfw32/btnv32 vs demanded crbtfw32/crnv32, absent vendor), 20 (ht/gn*20 vs present crbtfw20/crnv20 with different prefixes)
+  btqca accepts only ROME_VER_3_2/HST_VER_2_0/GNA_VER_2_0 else -EUNATCH; cherokee/wcn3990 ids appear only in slim codec header, never in btqca gate
+VERDICT: NOT-EVIDENCED — no fetched loader file maps crnv*/crbtfw*/apbtfw* vendor names (or demanded19) to request_firmware; renaming vendor files to image/btfw32.tlv etc would be invention, not source-backed.
+Harness scripts/test-bluetooth364.py (stdlib; baseline PASS rc0 on scratch-fetched files; --seed N FAIL rc1; fuzz <=2s/case). No edits to vendor packs.

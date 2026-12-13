@@ -1,0 +1,122 @@
+GPU175 re-adjudication of proposal-only GPU0 methods (_ROM DPCC DPIN PMCL)
+(host-side text only; acpi/a71.dsl and acpi/merged9/a71-merged9.dsl NOT edited)
+
+VERDICTS (detail below):
+  _ROM  STILL-PROPOSAL(panel-mismatch)   refs=[] but body is sister-panel XML, not copyable verbatim for A71
+  DPCC  PROMOTABLE(merged9)              refs=[\_SB.CCST]; surya=a52q verbatim 94B; CCST defined in merged9 only
+  DPIN  STILL-PROPOSAL(PINA-missing)     refs=[\_SB.PINA]; PINA defined in neither galaxy file
+  PMCL  STILL-PROPOSAL(SIDx-missing+SOIDconst) refs=[\_SB.SIDT,\_SB.SIDV,\_SB.SOID]; none defined in galaxy
+  AVS0  referenced by NONE of the four bodies (all AVS0inBody=False) -- lane173 proposalpack phrase
+        "needs AVS0 subtree with CCST/PINA" conflates siblings: direct blockers are the \_SB.* refs only.
+
+PINNED FILES
+  a71.dsl    acpi/a71.dsl                                  sha256 1c1e4a889e9804da8c2a28eb7d9f27690b201158490f3cbf51d3f69f871221f4 size 28624
+  merged9    acpi/merged9/a71-merged9.dsl                  sha256 c7941fae9d382711816e70bd0b2888daca10750466f052c438eee56c7bfe435b size 161533
+  surya      Platforms/Xiaomi/surya/Decompiled/DSDT.dsl    sha256 7334b604955cc4de4a73b29b31c5bb37d427f14bfd134e5560899e0b036b58ab size 1736519
+  a52q       Platforms/Samsung/a52q/Decompiled/DSDT.dsl    sha256 2404b60c7c7511be303e2cd329bf6a9fc4181d40d19e0bed5c1e51df21103bb9 size 2228478
+  a52sxq     Platforms/Samsung/a52sxq/Decompiled/DSDT.dsl  sha256 9a92012112d6be7fd02e84b2e0a9156b9838aa2cb3bb46297b6043842f9cfc50 size 803129
+  miatoll    Platforms/Xiaomi/miatoll/Decompiled/DSDT.dsl  sha256 8ae8f4bd30c605f2fae1f9d99f60c94ecd843fda5f90b8aac0a35395f36c0a53 size 2231636
+  a71 panel  /home/signalss/a71/uefi/Platforms/Samsung/a71Pkg/RawFiles/Panel_ss_a71_S6E3FA9_fhd_cmd.xml
+             sha256 6c1236a27de01d8d40788ffd3e2ee48a8226bf5901623a170803b66b42fcf011 size 2999
+             content: "<PanelDescription>ss a71 S6E3FA9 AMB667UM06 Command Mode Panel (1080x2400 24bpp)</PanelDescription>", NT36672C x0
+
+SISTER DEFINITION CENSUS (scope-tracked paths; full 40-file census in logs/phase-gpu175-pass.log SISTER lines)
+  surya (/home/signalss/a71/uefi/Silicium-ACPI/Platforms/Xiaomi/surya/Decompiled/DSDT.dsl), all under Scope (\_SB) L74 unless AVS0:
+    L77   \_SB.SOID       Name:   Name (SOID, 0xFFFFFFFF)
+    L80   \_SB.SIDV       Name:   Name (SIDV, 0xFFFFFFFF)
+    L89   \_SB.SIDT       Name:   Name (SIDT, 0xFFFFFFFF)
+    L38613 \_SB.GPU0.AVS0 Device: Device (AVS0)   [child of GPU0; body L38613-38631: _ADR 0x00024321, _CRS RBUF{0x79,0x00}, _DEP{MMU0,IMM0,VFE0}]
+    L42635 \_SB.PINA      Name:   Name (PINA, Zero)
+    L42636 \_SB.CCST      Name:   Name (CCST, Buffer (One) { 0x02 })  [3-line form L42636-42639]
+  a52q (Platforms/Samsung/a52q/Decompiled/DSDT.dsl), analogous:
+    L116  \_SB.SOID  Name (SOID, 0xFFFFFFFF)
+    L119  \_SB.SIDV  Name (SIDV, 0xFFFFFFFF)
+    L126  \_SB.SIDT  Name (SIDT, 0xFFFFFFFF)
+    L49652 \_SB.GPU0.AVS0 Device (AVS0)  [same _ADR/_CRS/_DEP body]
+    L53555 \_SB.PINA Name (PINA, Zero)
+    L53556 \_SB.CCST Name (CCST, Buffer (One) { 0x02 })
+  a52sxq: SOID L206, SIDV L209, SIDT L218 (all Name 0xFFFFFFFF under \_SB), AVS0 L15025 Device \_SB.GPU0.AVS0,
+          CCST L18821 Name \_SB.CCST; PINA def x0 (word x0).
+  miatoll: SOID L78, SIDV L81, SIDT L88, AVS0 L49277 Device \_SB.GPU0.AVS0, PINA L53114 Name (PINA, Zero),
+          CCST L53115 Name \_SB.CCST.
+  Invariant over all 40 sister DSDTs: every AVS0 def is Device at \_SB.GPU0.AVS0, every SIDT/SIDV/SOID/CCST/PINA
+  def is Name at \_SB.<NAME>; External decls for these six x0 in all 40. Count of sisters defining each:
+  AVS0 x15, SIDT x23, SIDV x28, SOID x28, CCST x27, PINA x24 (rest missing per pass.log missing= lists).
+
+GALAXY EXISTENCE (definition = Name/Device/Method def at tracked path; code-word counts exclude comments/strings)
+                    a71.dsl                          merged9
+  AVS0   def x0 word0/code0              def x0 word4/code0  COMMENT-ONLY (L1043-1044 "// AVS0 camera child...", L3185, L3400)
+  SIDT   def x0 word0/code0              def x0 word0/code0
+  SIDV   def x0 word0/code0              def x0 word0/code0
+  SOID   def x0 word0/code0              def x0 word9/code0  COMMENT-ONLY (L1406,1560,1612,1613,1653,3047,3048,3049: "needs \_SB.SOID",
+                                          "SOID never assigned" -- no Name (SOID...) definition anywhere)
+  CCST   def x0 word0/code0              def x1 word4/code4  L493 \_SB.CCST: Name (CCST, Buffer (One) { 0x02 })
+                                          uses: L513 \_SB.CCST = Arg0, L516 Return (\_SB.CCST), L528 \_SB.CCST = Arg1 (UCS0 shim, sibling HPDS/HSFL/DPPN/MUXC/HDFL)
+  PINA   def x0 word0/code0              def x0 word0/code0
+  Methods _ROM/DPCC/DPIN/PMCL: Method( x0 and word x0 in BOTH galaxy files.
+
+GPU0 METHOD BODIES (from GPU0 segment, brace-matched; surya vs a52q)
+  DPCC surya len94 sha cd186e429d52530c43037a60e64c16f44844edd962fe577a3977f937ddb36e82 == a52q verbatim, refs=[\_SB.CCST], surya L38658-38661 / a52q L49697-49700
+  DPIN surya len94 sha 5d092bbce4edcc3cac8b87b3c5f06f5f65f846c9fda45d07f88c10ca10477741 == a52q verbatim, refs=[\_SB.PINA], surya L38663-38666 / a52q L49702-49705
+  PMCL surya len203349 sha f6eee657c655a204eaa23db33b61567946a417df02a697cca513f481280bcefd, a52q len203349
+       sha 299c45e1b0d10f2ba0bbed00afd2b915546a6b46908342798ece509661e1d453, refs=[\_SB.SIDT,\_SB.SIDV,\_SB.SOID],
+       bodies differ ONLY at SOID const: surya 0x01A9 vs a52q 0x0197 (normalized replace 0x01A9->0x0197 == equal)
+  _ROM surya len125911 sha 9bb02b201eadf271acea081d12fa672a0f2005998eb613fec78d10fe0941ebaf refs=[]
+       a52q len75340 sha 76a7e06c05e47b9f14c42bf208930c5b8ddc582f640126b583e2a197b3b7494c, a52sxq len47064 Buffer (0x0F4B)
+  a52sxq GPU0: _ROM x1, DPCC/DPIN/PMCL Method x0 (its DPCC words are \_SB.PEP0.DPCC Name Package, different path -- not GPU0 DPCC)
+
+PER-METHOD VERDICT + PROOF
+
+  DPCC = PROMOTABLE(merged9)  [STILL-PROPOSAL into standalone a71.dsl: CCST x0 there]
+    Verbatim body (surya == a52q, len 94) to copy into merged9 \_SB.GPU0:
+        Method (DPCC, 2, NotSerialized)
+        {
+            Return (\_SB.CCST)
+        }
+    Only ref \_SB.CCST: defined merged9 L493 "Name (CCST, Buffer (One) { 0x02 })" at path \_SB.CCST,
+    value-identical to surya L42636-42639 / a52q L53556-53559 (Buffer(One){0x02}). No AVS0 ref.
+    Caveat: a71.dsl fragment has CCST word/def x0, so promoting DPCC there alone would dangle;
+    merged9 already carries the CCST transplant (UCS0 shim), a71.dsl does not.
+
+  DPIN = STILL-PROPOSAL(PINA-missing)
+    Body (surya == a52q, len 94) for reference only:
+        Method (DPIN, 2, NotSerialized)
+        {
+            Return (\_SB.PINA)
+        }
+    Missing-ref proof: \_SB.PINA defined surya L42635 / a52q L53555 / miatoll L53114 (Name (PINA, Zero)),
+    but galaxy a71.dsl PINA word/def x0 AND merged9 PINA word/def x0. Copying body alone dangles.
+
+  PMCL = STILL-PROPOSAL(SIDx-missing+SOIDconst)
+    Refs (exact, only non-local refs in 203349B body): \_SB.SIDT, \_SB.SIDV, \_SB.SOID.
+    Ref lines (surya PMCL tail L36733-36734; a52q PMCL L48318-48319 with 0x0197):
+        If (((((\_SB.SOID == 0x01A9) && (\_SB.SIDV == 0x00010001)) && (\_SB.SIDT ==
+            0x07)) || (((\_SB.SOID == 0x01A9) && (\_SB.SIDV == 0x00010001)) && (\_SB.SIDT == 0x08))))
+    Missing-ref proof: SIDT/SIDV defined surya L89/L80, a52q L126/L119 (Name 0xFFFFFFFF at \_SB.*);
+    galaxy a71.dsl all x0; merged9 SIDT/SIDV x0, SOID comment-only x9/code x0 (no definition).
+    Second blocker: surya/a52q PMCL bodies are NOT verbatim-equal -- sole diff is the platform
+    SOID==0x01A9 (surya SM7125) vs 0x0197 (a52q SM7325) constant x2 each; A71 SM7150 SOID value is
+    not established by either sister, so even with SID names added the constant cannot be copied blind.
+
+  _ROM = STILL-PROPOSAL(panel-mismatch)
+    Refs: [] (no \_SB.* refs; locals PCFG/RBUF only) -- ref test alone would pass, copy test fails.
+    Head (surya L36746-36748):
+        Method (_ROM, 3, NotSerialized)  // _ROM: Read-Only Memory
+        {
+            Name (PCFG, Buffer (0x1623)
+    Embedded panel XML (hex-decoded PCFG) differs per sister -- three different panels, three lengths:
+        surya  Buffer (0x1623) len125911 <PanelName>NT36672C Tianma</PanelName> / NT36672C Huaxing FHD Video Mode Panel
+        a52q   Buffer (0x18CF) len75340  <PanelName>AMS646YD04</PanelName>
+        a52sxq Buffer (0x0F4B) len47064  <PanelName>AMS646YD01</PanelName>
+    A71 panel is S6E3FA9/AMB667UM06 (panel_xml pin above), matching none. Verbatim copy of any sister
+    _ROM would ship the wrong panel; needs generation from the A71 panel XML (lane173 proposal stands).
+
+HARNESS (scripts/test-gpu175.py, stdlib only)
+  baseline: PASS rc0 (logs/phase-gpu175-pass.log, HARNESS_PASS; 40-file SISTER census + DEFINE/GALAXY/BODY/QUOTE/VERDICT lines)
+  --seed 175: 8/8 scratch mutations DETECTED, rc1 expected (logs/phase-gpu175-seed.log), per-case dt 0.079-0.133s (limit 2s)
+  spot seeds 42 (hits mut2 a71 DPCC-create) and 7 (hits mut5 merged PINA-create, mut6 a71 PMCL-create) also 8/8 rc1 in-session.
+  Mutations: merged CCST value/def-rename, a71 DITH->DPCC / BLCP->PMCL creates, PSUB->SIDT/SOID creates,
+  HPDS->PINA create, HDFL->SIDV create -- all on scratch copies in tmp/phase-gpu-175/.
+  Scratch tmp/phase-gpu-175/ self-cleaned by harness; verified absent after every run.
+  acpi/a71.dsl + acpi/merged9/a71-merged9.dsl sha unchanged after all runs (pins above re-verified).
+  No compiling/device/flash/QEMU/git.
