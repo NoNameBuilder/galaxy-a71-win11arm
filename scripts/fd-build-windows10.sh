@@ -197,7 +197,8 @@ rm -f "$MOOREA_DIR/CSRT.aml" "$MOOREA_DIR/MCFG.aml"
 
 # Merged6 (or MERGED7_DSDT override) DSDT candidate replaces the old
 # acpi/DSDT.aml at the v1 path.
-iasl -p "$SCRATCH/DSDT" "$MERGED6_DSL" || fail "iasl failed on MERGED6_DSDT/MERGED7_DSDT=$MERGED6_DSL"
+# -vw 6035: waive TAS256X _HID error (stock surya form; INF binds ACPI\TAS256X).
+iasl -vw 6035 -p "$SCRATCH/DSDT" "$MERGED6_DSL" || fail "iasl failed on MERGED6_DSDT/MERGED7_DSDT=$MERGED6_DSL"
 [ -f "$SCRATCH/DSDT.aml" ] || fail "merged6 DSDT.aml not produced at $SCRATCH/DSDT.aml"
 mkdir -p "$UEFI/Silicium-ACPI/Platforms/Samsung/a71"
 cp "$SCRATCH/DSDT.aml" "$UEFI/Silicium-ACPI/Platforms/Samsung/a71/DSDT.aml"
