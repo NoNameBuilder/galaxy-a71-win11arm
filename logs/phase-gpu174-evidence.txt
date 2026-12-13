@@ -1,0 +1,83 @@
+GPU174 PORT10 discrepancy resolution (host-side bytes only, a71.dsl NOT edited)
+Verdict: GPU lane claim SUPPORTED. Wifi lane257 literal "PORT text x0" observation is true
+but its inference (PORT10 absent) is invalid: PORT10 is lane shorthand for 10 named methods,
+not a literal token in either file.
+
+PINNED FILES
+  galaxy acpi/a71.dsl: sha256 1c1e4a889e9804da8c2a28eb7d9f27690b201158490f3cbf51d3f69f871221f4 size 28624
+  galaxy GPU0 segment (Device (GPU0) brace-matched): 6811 B sha fa130ab8ed425d11deddc9c9af8fb73df129a72d0030717b4a34010dc32a098b
+  surya  /home/signalss/a71/uefi/Silicium-ACPI/Platforms/Xiaomi/surya/Decompiled/DSDT.dsl:
+         sha256 7334b604955cc4de4a73b29b31c5bb37d427f14bfd134e5560899e0b036b58ab size 1736519
+  surya GPU0 segment: 388941 B sha 3d9809266ce6b05b9f548d8d58b1c5f8c9f96e4c03013cfa109136f8ed6ac200
+
+GPU0 METHOD CENSUS (galaxy, name x count, total 13; order of appearance)
+  _ADR x1, _CRS x1, _STA x1, BLCP x1, PPCC x1, PLGC x1, PIGC x1, PGRT x1,
+  PBRT x1, HSIC x1, PGMT x1, PWGM x1, DITH x1
+  Name census (galaxy GPU0, total 16): _HID x1, _UID x1, _CLS x1, _HRV x1, _DEP x1,
+  ABUF x1, RBUF x7, TBUF x3
+  Surya GPU0 has the same 10 PORT10 methods x1 each, plus excluded extras
+  (RESI/ENGS/TMDT/PMCL/_ROM/PGCT/FEEN/FEDS/ROE1-6/CHDV/DPCC/DPIN/REGR, _CRS x2nd in AVS0 child).
+
+PORT10 BODY BYTE-COMPARE (galaxy GPU0 body == surya GPU0 body, raw bytes, brace-matched)
+  BLCP len163  sha7a6682197bd97cb2e453cdb505a4b85c256f67b4d6326bbee8597a6f8f10175f byteEq=True
+  PPCC len269  sha d9bae330d847075121840166ae959871f302a266dfa3e6adace8cb57fef17746 byteEq=True
+  PLGC len1031 sha ec1e0fb7826f8cdd03ea0d2cd796c4910a3cec858066956db5019124e441b9c9 byteEq=True
+  PIGC len269  sha bad6ef319b028fccf996b4e6fee39a67b3c651abf9899ea7e00af421ece3c9a8 byteEq=True
+  PGRT len269  sha 2d80a41463056c7cee816554459248e66b107c523b8af00856bebb8d54cf80a6 byteEq=True
+  PBRT len269  sha 6d8df903f1462560321eb4bff46228e498ec79f8ecac6a28cf4051ed1642fea6 byteEq=True
+  HSIC len269  sha b9d8426436a4e5bdc3c2f419366527341efc00b901e252ef634ba1b078f02a0b byteEq=True
+  PGMT len1031 sha b1a7af901a0ea7b23574f5d133141db49259a9c53941fa7cec4b85632035664e byteEq=True
+  PWGM len1031 sha c8fab513b630d6fef37f2728aa1b8aa9473e0abdc14190f014b8bd4b97c762af byteEq=True
+  DITH len269  sha 0810603ff456b9cb3aa796a44a2664f4286b293cadfdb5be612a87a45617ac59 byteEq=True
+
+_CLS FORM
+  galaxy: Name (_CLS, 0x0003000000000000) x1 (integer form, no trailing comment)
+  surya GPU0: same value x1, only suffix differs: " // _CLS: Class Code". Value-identical.
+
+_DEP FORM
+  galaxy GPU0: Name (_DEP, Package (0x04) { \_SB.MMU0, \_SB.PEP0, \_SB.PMIC, \_SB.SCM0 }) x1
+  surya GPU0 first _DEP: Package (0x0A) {MMU0, MMU1, IMM0, IMM1, PEP0, PMIC, PILC, RPEN, TREE, SCM0}
+  -> form landed, entry list intentionally reduced to the 4 present galaxy devices (lanes169-172);
+     not entry-identical to surya. Surya second _DEP Package(0x03){MMU0,IMM0,VFE0} is inside child
+     AVS0, which galaxy excludes.
+
+_CRS FORM
+  galaxy GPU0: Method (_CRS, 0, NotSerialized) x1, Name (ABUF, ResourceTemplate...), Return (ABUF)
+  surya GPU0: Method (_CRS...) x2; second is AVS0 child's Buffer form. First _CRS tuples equal galaxy:
+    Memory32Fixed x10 (base,len): (0x0AE00000,0x00151000) (0x088E0000,0x000F4000) (0x05000000,0x0003F010)
+      (0x05060000,0x0003F000) (0x0B290000,0x0000FFFF) (0x0B490000,0x00010000) (0x05090000,0x00009000)
+      (0x0508D000,0x00001C00) (0x0C200000,0x0000FFFF) (0x0AA00000,0x00200000)
+    Interrupt x3: 0x73, 0x14C, 0xCE   GpioIo pin x1: 0x21
+  Raw _CRS bytes differ (galaxy len1302 vs surya len2939) only cosmetically: galaxy drops surya
+  per-entry trailing commas and //Address Base/Length comments; GpioIo string galaxy "\_SB.GIO0"
+  vs surya source "\\_SB.GIO0". Resource tuples identical.
+
+_STA FORM
+  galaxy: Method (_STA, 0, NotSerialized) { Return (0x0F) } len89 sha28e28cb118c77ce45d3733e5fd9a6b8771cc9a5eb931af2739ab8747e30f7d37
+  surya: same normalized body len106 sha7555b9d48335f42ea6701de23ae59e15e0402807bde0d5cf779f9a1dd3ef0179
+  (raw diff = surya trailing "// _STA: Status" comment). Normalized bodies equal.
+
+LITERAL TOKEN COUNTS (the discrepancy core)
+  galaxy whole file: "PORT" x0, "PORT10" x0 (case-sensitive; also wifilane257 upper() search x0)
+  surya whole file: "PORT10" x0. Surya GPU0 segment: "PORT10" x0, "Method (PORT10," x0,
+  "PORT" x2 -- both incidental strings VIDEO_AXI_PORT_BW / VIDEO_LLC_AXI_PORT_BW inside large
+  excluded surya bodies, not methods. Galaxy GPU0 segment: "PORT" x0.
+
+WHICH LANE THE BYTES SUPPORT + ERROR MECHANISM
+  GPU lanes172/173: supported in full -- sha 1c1e4a889e98.../28624B current, _CLS/_DEP/_CRS/_STA
+  forms present as above, PORT10 = the 10 methods BLCP..DITH (defined in test-gpulane172.py:67)
+  each x1 in galaxy GPU0 with bodies byte-identical to surya.
+  Wifi lane257 (scripts/test-wifilane257.py:55): its assertion `"PORT" in l.upper()` x0 is literally
+  correct, and both lanes pinned the same file (wifi by prefix 1c1e4a88, gpu by full sha). The error
+  was semantic: it searched for the lane shorthand label itself ("no PORT10 in landed text") instead
+  of enumerating the 10 method names. Since literal PORT10 is x0 even in the surya origin file,
+  x0 cannot distinguish pre- vs post-insertion state. Surya's incidental PORT strings sit in bodies
+  galaxy deliberately excludes, so an uppercase PORT substring count conflates excluded tables with
+  the PORT10 methods. No sha/file divergence occurred.
+
+HARNESS (scripts/test-gpu174.py, stdlib only)
+  baseline: PASS rc0 (logs/phase-gpu174-pass.log, HARNESS_PASS)
+  --seed 174: 8/8 targeted scratch mutations DETECTED, rc1 expected (logs/phase-gpu174-seed.log);
+    each validation case <=0.003s (limit 2s). Spot seeds 1/42/257 also 8/8 rc1 in-session.
+  Scratch tmp/phase-gpu-174/ self-cleaned by harness; verified absent after runs.
+  acpi/a71.dsl sha unchanged after all runs. No compiling/device/flash/QEMU/git staging.

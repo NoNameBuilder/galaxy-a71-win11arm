@@ -1,0 +1,76 @@
+BLUETOOTH363 SIMULATION PACK (execution-simulate BT-PROPOSAL.txt steps 1-4, textual only)
+Refreshed beside prior BT docs in this repo (logs/phase-bluetoothlane353-*, logs/phase-bluetoothlane362-*).
+Not placed in the uefi tree: task forbade editing merged9/uefi tree. Scratch tmp/phase-bluetooth-363/ used, then deleted and verified absent.
+
+VERDICT: textual simulation PASS. Real wiring NOT done (no IASL compile, no stock extract, no build/flash).
+
+PINNED SOURCES (sha256, bytes; unchanged before/after)
+  acpi/merged9/a71-merged9.dsl
+    c7941fae9d382711816e70bd0b2888daca10750466f052c438eee56c7bfe435b 161533
+  Silicium-ACPI/Platforms/Samsung/a71/BT-PROPOSAL.txt
+    b724a517eb8203b174d6eb7d48dc222198cf9380933ee6b124834edf972db87f 3240
+  Silicium-ACPI/Platforms/Xiaomi/surya/Decompiled/DSDT.dsl
+    7334b604955cc4de4a73b29b31c5bb37d427f14bfd134e5560899e0b036b58ab 1736519
+  Silicium-ACPI/Platforms/Xiaomi/surya/AcpiTables.inf
+    155c806cea978ba4e1b914fbd5dd6a6bbbdd87a9694bbfc743d4f36720e7c30f 508
+  a71Pkg/a71.dsc
+    ed82f9d778b5f1686f38a1ba926e68d7c3c4a7bc169d48863dc750f11f58cc53 5712
+  a71Pkg/a71.fdf
+    1d943f434b078f9ef73dc78ab02ba135d7cba278f75472c126061879d096687f 4596
+
+EDIT SCRIPT APPLIED TO SCRATCH COPIES ONLY (steps 1-4)
+  Step1 (textual stand-in for stock extract): copy acpi/merged9/a71-merged9.dsl
+    bytes -> scratch Decompiled/DSDT.dsl (byte-identical, sha above).
+  Step2: IASL compile NOT-EVIDENCED (no-compiling rule; iasl never run).
+    Textual acceptance only: BTH0 namespace node present in the copy (below).
+  Step3: copy surya AcpiTables.inf bytes -> scratch AcpiTables.inf (byte-identical).
+  Step4 (verbatim uncomment: drop leading '#', keep two-space indent):
+    a71.dsc L150:  "  #a71/AcpiTables.inf" -> "  a71/AcpiTables.inf"
+    a71.fdf L97:   "  #INF MdeModulePkg/Universal/Acpi/AcpiTableDxe/AcpiTableDxe.inf"
+                -> "  INF MdeModulePkg/Universal/Acpi/AcpiTableDxe/AcpiTableDxe.inf"
+    a71.fdf L98:   "  #INF MdeModulePkg/Universal/Acpi/AcpiPlatformDxe/AcpiPlatformDxe.inf"
+                -> "  INF MdeModulePkg/Universal/Acpi/AcpiPlatformDxe/AcpiPlatformDxe.inf"
+    a71.fdf L99:   "  #INF RuleOverride = ACPITABLE a71/AcpiTables.inf"
+                -> "  INF RuleOverride = ACPITABLE a71/AcpiTables.inf"
+    (surya active lines confirm the same indent/forms, with surya/ prefix.)
+
+ANCHORS x1 ON SIMULATED FILES
+  Device (BTH0): x1 scratch, x1 surya (a71 merged9 L1438-1459).
+  BTH0 tokens (comment-stripped, lane362 convention excl. closing brace):
+    surya 70 == a71-scratch 70, token-identical.
+  Inside BTH0 x1 each: _HID "QCOM1471", Alias (\_SB.PSUB, _SUB),
+    UartSerialBusV2, FlowControlHardware, Exclusive, Return (0x0F);
+    \_SB.UAR4 x2 (_DEP + CRS string); _DEP \_SB.PEP0, \_SB.PMIC x1 each.
+  PSUB correct form outside node: Name (PSUB, "SEC07150") x1 in a71 scratch,
+    0 inside BTH0, offset before BTH0; surya template Name (PSUB, "IDP07150") x1.
+  INF: FILE_GUID 7E374E25-8E01-4FEE-87F2-390C23C606CD x1;
+    ASL list x11 verbatim [DSDT.aml, Common/SSDT.aml, Moorea/APIC, CSRT, DBG2,
+    FACP, FACS, GTDT, IORT, MCFG, PPTT (.aml)] = 9 Moorea + 2 = 11 lines.
+  dsc/fdf: each commented target x1 pre-edit, x0 post-edit; active form x1 post-edit.
+
+BALANCE + REVERT
+  Brace/paren balance (scanner ignoring strings/comments): whole scratch DSL
+    brace depth 0, paren depth 0, never negative, no unterminated string/comment; BTH0 span also 0.
+  Reverse-applying the 4 edits above restored scratch a71.dsc/a71.fdf
+    byte-exact (sha256 == pinned sources). DSL/INF copies byte-identical to
+    merged9/surya before scratch deletion.
+
+LIVE CHECKER (scripts/check-acpi.py, positional DSL path accepted)
+  Ran READ-ONLY vs scratch Decompiled/DSDT.dsl with PATH stripped
+    (/usr/bin/python3, PATH=/nonexistent) so no iasl compile could run.
+  Result rc=1: SUMMARY pass=15 fail=1 warn=246.
+  Sole FAIL: "iasl not found on PATH" (deliberate; compile gate NOT-EVIDENCED).
+  Relevant PASS: duplicate (0 among 655 objects), psub (PSUB=SEC07150;
+    SUBSYS_SEC07150 x5 in moorea-a71-subsys.patch), cls-format.
+  WARN moorea: Moorea dir absent at default tmp/phase-acpi-check/... path.
+
+HARNESS scripts/test-bluetooth363.py (stdlib only)
+  Baseline: PASS rc0, case 0.098s (<2s). Scratch deleted each run.
+  --seed N: seeds 2,1,7,0,5 cover all 5 mutation kinds; 363, 999999 also FAIL.
+    Every seeded run rc1 on scratch copy, scratch absent after.
+  Mutation kinds: PSUB string, INF GUID, dsc active line, fdf active line, BTH0 _HID.
+
+BLOCKERS / NOT-EVIDENCED
+  Step2 IASL compile of DSDT.aml: NOT-EVIDENCED (no-compiling rule).
+  Step1 real stock A71 DSDT extract: NOT done (merged9 copy is textual stand-in).
+  Real AcpiTables.inf/.aml artifacts, dsc/fdf wiring in uefi tree: NOT done (forbidden).
