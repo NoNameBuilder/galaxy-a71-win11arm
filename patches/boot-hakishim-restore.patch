@@ -1,0 +1,17 @@
+--- a/Platforms/Samsung/a71Pkg/a71.dsc
++++ b/Platforms/Samsung/a71Pkg/a71.dsc
+@@ -143,3 +143,4 @@
+ #a71/AcpiTables.inf
+ 
+   a71Pkg/Drivers/A71KeysDxe/A71KeysDxe.inf
++  a71Pkg/Application/HakiShim/HakiShim.inf
+--- a/Platforms/Samsung/a71Pkg/a71.fdf
++++ b/Platforms/Samsung/a71Pkg/a71.fdf
+@@ -84,6 +84,7 @@
+   !include Include/RAW.inc
+ 
+   # Windows variant (phase 3): HakiShim removed (HakiOS/XNU loader).
++  INF a71Pkg/Application/HakiShim/HakiShim.inf
+ 
+   # RAM Manager
+   INF SiliciumPkg/Drivers/RamManagerDxe/RamManagerDxe.inf

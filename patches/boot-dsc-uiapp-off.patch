@@ -1,0 +1,9 @@
+--- a/Silicon/Silicium/SiliciumPkg/SiliciumPkg.dsc.inc
++++ b/Silicon/Silicium/SiliciumPkg/SiliciumPkg.dsc.inc
+@@ -506,6 +506,5 @@
+   # UEFI Applications
+   #
+   MdeModulePkg/Application/BootManagerMenuApp/BootManagerMenuApp.inf
+-  MdeModulePkg/Application/UiApp/UiApp.inf
+   SiliciumPkg/Applications/UFPLoader/UFPLoader.inf
+   SiliciumPkg/Applications/MassStorage/MassStorage.inf

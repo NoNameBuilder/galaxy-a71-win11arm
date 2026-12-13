@@ -407,11 +407,211 @@ DefinitionBlock ("", "DSDT", 2, "QCOMM ", "SDM7150 ", 0x00000003)
             Name (_HID, "QCOM143A")
             Alias (\_SB.PSUB, _SUB)
             Name (_UID, Zero)
-            Name (_CLS, Package (0x04) { 0x01, 0x03, 0x00, 0x00 })
+            Name (_CLS, 0x0003000000000000)
             Name (_HRV, 0x7C)
             Device (MON0)
             {
                 Method (_ADR, 0, NotSerialized) { Return (Zero) }
+            }
+            Name (_DEP, Package (0x04)
+            {
+                \_SB.MMU0,
+                \_SB.PEP0,
+                \_SB.PMIC,
+                \_SB.SCM0
+            })
+            Method (_CRS, 0, NotSerialized)
+            {
+                Name (ABUF, ResourceTemplate ()
+                {
+                    Memory32Fixed (ReadWrite, 0x0AE00000, 0x00151000)
+                    Memory32Fixed (ReadWrite, 0x088E0000, 0x000F4000)
+                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, ) { 0x00000073 }
+                    Memory32Fixed (ReadWrite, 0x05000000, 0x0003F010)
+                    Memory32Fixed (ReadWrite, 0x05060000, 0x0003F000)
+                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, ) { 0x0000014C }
+                    Memory32Fixed (ReadWrite, 0x0B290000, 0x0000FFFF)
+                    Memory32Fixed (ReadWrite, 0x0B490000, 0x00010000)
+                    Memory32Fixed (ReadWrite, 0x05090000, 0x00009000)
+                    Memory32Fixed (ReadWrite, 0x0508D000, 0x00001C00)
+                    Memory32Fixed (ReadWrite, 0x0C200000, 0x0000FFFF)
+                    Memory32Fixed (ReadWrite, 0x0AA00000, 0x00200000)
+                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, ) { 0x000000CE }
+                    GpioIo (Shared, PullUp, 0x0000, 0x0000, IoRestrictionNone, "\_SB.GIO0", 0x00, ResourceConsumer, , ) { 0x0021 }
+                })
+                Return (ABUF)
+            }
+            Method (_STA, 0, NotSerialized)
+            {
+                Return (0x0F)
+            }
+
+Method (BLCP, 2, NotSerialized)
+            {
+                Name (RBUF, Buffer (0x0100){})
+                Return (RBUF) /* \_SB_.GPU0.BLCP.RBUF */
+            }
+
+Method (PPCC, 2, NotSerialized)
+            {
+                Name (RBUF, Buffer (One)
+                {
+                     0x00                                             // .
+                })
+                Return (RBUF) /* \_SB_.GPU0.PPCC.RBUF */
+            }
+
+Method (PLGC, 3, NotSerialized)
+            {
+                Name (TBUF, Buffer (One)
+                {
+                     0x00                                             // .
+                })
+                If ((Arg1 >= SizeOf (TBUF)))
+                {
+                    Return (Buffer (One)
+                    {
+                         0x00                                             // .
+                    })
+                }
+                Else
+                {
+                    Local1 = Arg1
+                }
+
+                If ((Arg2 > 0x1000))
+                {
+                    Local2 = 0x1000
+                }
+                Else
+                {
+                    Local2 = Arg2
+                }
+
+                If (((Local1 + Local2) > SizeOf (TBUF)))
+                {
+                    Local2 = (SizeOf (TBUF) - Local1)
+                }
+
+                CreateField (TBUF, (0x08 * Local1), (0x08 * Local2), RBUF)
+                Return (RBUF) /* \_SB_.GPU0.PLGC.RBUF */
+            }
+
+Method (PIGC, 2, NotSerialized)
+            {
+                Name (RBUF, Buffer (One)
+                {
+                     0x00                                             // .
+                })
+                Return (RBUF) /* \_SB_.GPU0.PIGC.RBUF */
+            }
+
+Method (PGRT, 2, NotSerialized)
+            {
+                Name (RBUF, Buffer (One)
+                {
+                     0x00                                             // .
+                })
+                Return (RBUF) /* \_SB_.GPU0.PGRT.RBUF */
+            }
+
+Method (PBRT, 2, NotSerialized)
+            {
+                Name (RBUF, Buffer (One)
+                {
+                     0x00                                             // .
+                })
+                Return (RBUF) /* \_SB_.GPU0.PBRT.RBUF */
+            }
+
+Method (HSIC, 2, NotSerialized)
+            {
+                Name (RBUF, Buffer (One)
+                {
+                     0x00                                             // .
+                })
+                Return (RBUF) /* \_SB_.GPU0.HSIC.RBUF */
+            }
+
+Method (PGMT, 2, NotSerialized)
+            {
+                Name (TBUF, Buffer (One)
+                {
+                     0x00                                             // .
+                })
+                If ((Arg0 >= SizeOf (TBUF)))
+                {
+                    Return (Buffer (One)
+                    {
+                         0x00                                             // .
+                    })
+                }
+                Else
+                {
+                    Local0 = Arg0
+                }
+
+                If ((Arg1 > 0x1000))
+                {
+                    Local1 = 0x1000
+                }
+                Else
+                {
+                    Local1 = Arg1
+                }
+
+                If (((Local0 + Local1) > SizeOf (TBUF)))
+                {
+                    Local1 = (SizeOf (TBUF) - Local0)
+                }
+
+                CreateField (TBUF, (0x08 * Local0), (0x08 * Local1), RBUF)
+                Return (RBUF) /* \_SB_.GPU0.PGMT.RBUF */
+            }
+
+Method (PWGM, 2, NotSerialized)
+            {
+                Name (TBUF, Buffer (One)
+                {
+                     0x00                                             // .
+                })
+                If ((Arg0 >= SizeOf (TBUF)))
+                {
+                    Return (Buffer (One)
+                    {
+                         0x00                                             // .
+                    })
+                }
+                Else
+                {
+                    Local0 = Arg0
+                }
+
+                If ((Arg1 > 0x1000))
+                {
+                    Local1 = 0x1000
+                }
+                Else
+                {
+                    Local1 = Arg1
+                }
+
+                If (((Local0 + Local1) > SizeOf (TBUF)))
+                {
+                    Local1 = (SizeOf (TBUF) - Local0)
+                }
+
+                CreateField (TBUF, (0x08 * Local0), (0x08 * Local1), RBUF)
+                Return (RBUF) /* \_SB_.GPU0.PWGM.RBUF */
+            }
+
+Method (DITH, 2, NotSerialized)
+            {
+                Name (RBUF, Buffer (One)
+                {
+                     0x00                                             // .
+                })
+                Return (RBUF) /* \_SB_.GPU0.DITH.RBUF */
             }
         }
 

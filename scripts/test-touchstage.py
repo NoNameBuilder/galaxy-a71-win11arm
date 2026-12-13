@@ -31,7 +31,7 @@ PATCH = ROOT / "patches/stage-drivers-touchfix.patch"
 
 EXPECTED_HEAD = "da4c28f26ea886c66691537d0c432cd2377d2309"
 TRIO = {
-    "FingerTipS556A.inf": (4968, "9a13578d526205a1ea85c194dbd7b8af11926780264ffdf2a0e4e68626d536d9"),
+    "FingerTipS556A.inf": (4968, "72d703f62efd1178a65ee84e11c1684207e205abf90801d40862a9597b77a8b5"),
     "FingerTipS556A.sys": (36400, "6cabb7809953165dc712f2ac283d0b570ddc88430582c60136286b06661985f7"),
     "fingertips556a.cat": (11887, "2ac2e523bf2ac94af8b4c3bae66f8c0d509bf59aa6998a3c590e0687b1355052"),
 }

@@ -1,0 +1,10 @@
+--- a/Platforms/Samsung/a71Pkg/Include/DXE.inc
++++ b/Platforms/Samsung/a71Pkg/Include/DXE.inc
+@@ -109,7 +109,6 @@
+   # UiApp is an APPLICATION: not added to APRIORI.inc (BootManagerMenuApp
+   # precedent). BDS launcher registration (FrontPage hotkey/boot option) is
+   # a follow-up; Silicium BdsDxe/PlatformBootManagerLib has no UiApp hook.
+-  INF MdeModulePkg/Application/UiApp/UiApp.inf
+ 
+   INF Binaries/a71/QcomPkg/Drivers/PILDxe/PILDxe.inf
+   INF Binaries/a71/QcomPkg/Drivers/ShmBridgeDxe/ShmBridgeDxeLA.inf

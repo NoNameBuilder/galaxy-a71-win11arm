@@ -19,7 +19,7 @@ SCRATCH = ROOT / "tmp/phase-touchvendor"
 AUDIT = ROOT / "TOUCHVENDOR-AUDIT.md"
 COMMIT = "da4c28f26ea886c66691537d0c432cd2377d2309"
 TRIO = {
-    "FingerTipS556A.inf": (4968, "9a13578d526205a1ea85c194dbd7b8af11926780264ffdf2a0e4e68626d536d9"),
+    "FingerTipS556A.inf": (4968, "72d703f62efd1178a65ee84e11c1684207e205abf90801d40862a9597b77a8b5"),
     "FingerTipS556A.sys": (36400, "6cabb7809953165dc712f2ac283d0b570ddc88430582c60136286b06661985f7"),
     "fingertips556a.cat": (11887, "2ac2e523bf2ac94af8b4c3bae66f8c0d509bf59aa6998a3c590e0687b1355052"),
 }
@@ -76,7 +76,7 @@ def trio_check(base, label):
         text = decode_inf(raw)
         check(f"{label} inf UTF-16LE+BOM", raw[:2] == b"\xff\xfe")
         for tok in ("ACPI\\STFT556A", "%DeviceDesc% = FingerTipS556A, ACPI\\STFT556A",
-                    "Class       = HIDClass", "CatalogFile = FingerTipS556A.cat",
+                    "Class       = HIDClass", "CatalogFile = fingertips556a.cat",
                     "ServiceBinary = %13%\\FingerTipS556A.sys", "KmdfLibraryVersion = 1.15",
                     "DriverVer = 06/03/2025,13.26.59.980"):
             check(f"{label} inf token {tok!r}", tok in text)

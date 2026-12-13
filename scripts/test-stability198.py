@@ -1,0 +1,427 @@
+#!/usr/bin/env python3
+"""STABILITY198 harness (stdlib only): canonical double-replay determinism
+(two independent forwards, finals byte-equal) + exact-reverse pristine
++ census/promoted-9 headline + parser fuzz.
+
+Read-only inputs: patches/, /home/signalss/a71/uefi (scratch copies only in
+tmp/phase-stability198/). Canonical basis imported live from
+scripts/test-buglesslane10.py (lane6 verbatim PATCHES/FORWARD_SEQ/SOURCE_PINS/
+POST_SHA, INF pristine None/absent).
+(1) Census headline: count measured (baseline >=83; any boot-*.patch beyond
+promoted-9 listed plainly as EXTRA-BOOT), per-file size+sha12 logged, orphans
+(0 boundary-regex refs in scripts/test-*.py excl self) NONE asserted, dup
+full-sha groups {} asserted. Promoted-9 LEVEL=census-token-only (plainly;
+apply proofs in boot-lane harnesses, not repeated here).
+(2) Forward canonical 21 in scratch --fuzz=0 (2s/step, stop-at-first-fail
+recorded): expect 21/21 rc0, finals 11/11 == POST_SHA, tuple (sha256 of concat
+sha12s in TARGET_RELS order [:12]) == 2cb3c6320bcf, MM 13947B 0fec3c1d..,
+DSC 6006B c81bb8cb...
+(3) EXACT reverse in same scratch tree: reversed canonical order, each
+patch -R --fuzz=0 (2s/step): expect 21/21 rc0, .rej files NONE. Then INF
+guard (lane8): log pre-guard INF pin, remove 0B empty-INF leftover iff
+pristine SOURCE_PINS[INF] is None; pristine check expect 11/11 == SOURCE_PINS.
+(4) Fuzz: stdlib random.Random(0xB198), 12 cases cycling truncate/byteflip/
+line-delete/garbage on scratch patch copies, lane187 parser must never raise,
+wall <=2s/case; baseline census count + finals tuple re-printed verbatim.
+--seed flips first malformed fuzz case asserted parse-ok -> FAIL rc1. Wall
+<=300s asserted. patches/ + sources re-hashed intact; scratch removed.
+nice -n 10 patch.
+"""
+import collections
+import hashlib
+import importlib.util
+import pathlib
+import random
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SCRATCH = ROOT / "tmp/phase-stability198"
+PATCHDIR = ROOT / "patches"
+SCRIPTDIR = ROOT / "scripts"
+LANE10_SCRIPT = ROOT / "scripts/test-buglesslane10.py"
+SELF_NAME = pathlib.Path(__file__).name
+NCASES = 12
+CASE_BUDGET_S = 2.0
+MIN_COUNT = 83
+EXPECTED_TUPLE = "2cb3c6320bcf"
+EMPTY_PIN = (0, hashlib.sha256(b"").hexdigest())
+EXPECTED_PROMOTED = {
+    "boot-acpi-off.patch": (607, "0e3d1402f2d7"),
+    "boot-xhci-off.patch": (610, "1be19e69bb5f"),
+    "boot-cnthctl-off.patch": (646, "975c6c145d3f"),
+    "boot-uiapp-off.patch": (514, "6b00219f45e7"),
+    "boot-dsc-uiapp-off.patch": (380, "97aa08292231"),
+    "boot-hakishim-restore.patch": (531, "ed417b6780d7"),
+    "boot-boottimeout-restore.patch": (359, "7f602bea195d"),
+    "boot-seclog-restore.patch": (507, "a2ee143c789e"),
+    "boot-devbootmgr-restore.patch": (411, "d743de8da702"),
+}
+HUNK_RE = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
+
+
+def load_basis():
+    spec = importlib.util.spec_from_file_location("lane10basis", LANE10_SCRIPT)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def pin_of(p):
+    p = pathlib.Path(p)
+    return (p.stat().st_size, hashlib.sha256(p.read_bytes()).hexdigest()) if p.is_file() else None
+
+
+def fmt_pin(pin):
+    return "ABSENT" if pin is None else f"size={pin[0]} sha={pin[1]}"
+
+
+def parse_diff(data):
+    """Lane187 lightweight unified-diff parser. Returns (errors, nhunks). Never raises."""
+    errors = []
+    try:
+        lines = bytes(data).decode("utf-8", errors="replace").splitlines()
+    except Exception as e:
+        return [f"decode-error:{e}"], 0
+    if not any(l.startswith("--- a/") for l in lines):
+        errors.append("no-diff-headers:no --- a/ line")
+    if not any(l.startswith("+++ b/") for l in lines):
+        errors.append("no-diff-headers:no +++ b/ line")
+    nhunks = 0
+    i = 0
+    while i < len(lines):
+        m = HUNK_RE.match(lines[i])
+        if not m:
+            i += 1
+            continue
+        nhunks += 1
+        oc = int(m.group(2) or 1)
+        nc = int(m.group(4) or 1)
+        hdr_line = i + 1
+        i += 1
+        o = n = 0
+        bad = None
+        while i < len(lines) and (o < oc or n < nc):
+            l = lines[i]
+            if l.startswith("\\"):
+                i += 1
+                continue
+            if l.startswith("+"):
+                n += 1
+            elif l.startswith("-"):
+                o += 1
+            elif l.startswith(" ") or l == "":
+                o += 1
+                n += 1
+            else:
+                bad = f"bad-hunk-prefix@{i + 1}:{l[:40]!r}"
+                break
+            i += 1
+        if bad:
+            errors.append(bad)
+        if o != oc or n != nc:
+            errors.append(f"hunk-count-mismatch@line{hdr_line}:o={o}/{oc} n={n}/{nc}")
+    return errors, nhunks
+
+
+def run_patch(tree, patch_path, tag, timeout=2, reverse=False, label="APPLY"):
+    cmd = ["nice", "-n", "10", "patch", "--batch"]
+    if reverse:
+        cmd.append("-R")
+    cmd += ["--fuzz=0", "-p1", "-d", str(tree), "-i", str(pathlib.Path(patch_path).resolve())]
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
+        rc, out = r.returncode, r.stdout + r.stderr
+    except subprocess.TimeoutExpired as e:
+        rc, out = "TIMEOUT", ""
+        for part in (getattr(e, "stdout", None), getattr(e, "stderr", None)):
+            if part:
+                out += part.decode(errors="replace") if isinstance(part, bytes) else str(part)
+    if rc != 0:
+        print(f"{label} {tag} rc={rc} reverse={reverse} fuzz=0 timeout={timeout}s")
+        for line in out.splitlines()[:10]:
+            print(f"  | {line}")
+    return rc, out
+
+
+def main(argv):
+    t0 = time.time()
+    seed = "--seed" in argv
+    fails = []
+    print(f"SCRATCH {SCRATCH}")
+    print("QUESTION two independent canonical forwards produce byte-equal finals (determinism)?")
+    if seed:
+        print("SEED-ARMED expectation-flip: first malformed fuzz case asserted parse-ok -> FAIL expected")
+
+    L = load_basis()
+    PATCHES, SOURCE_PINS, POST_SHA = L.PATCHES, L.SOURCE_PINS, L.POST_SHA
+    FORWARD_SEQ, TARGET_RELS = L.FORWARD_SEQ, L.TARGET_RELS
+    patch_paths = {tag: PATCHDIR / PATCHES[tag][0] for tag in PATCHES}
+    for tag, (fname, pin, size, files, hunks) in PATCHES.items():
+        if pin_of(PATCHDIR / fname) != (size, pin):
+            fails.append(f"{tag}: replay patch pin mismatch {fname}")
+        fails += L.scope(tag, PATCHDIR / fname, files, hunks)
+
+    def stage(work):
+        work.mkdir(parents=True, exist_ok=True)
+        for rel in TARGET_RELS:
+            src = L.src_path(rel)
+            if src.is_file():
+                dst = work / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(src, dst)
+
+    def finals_of(work):
+        return {rel: pin_of(work / rel) for rel in TARGET_RELS}
+
+    def tuple_id(finals):
+        joined = "".join((finals[r][1][:12] if finals[r] else "ABSENT") for r in TARGET_RELS)
+        return hashlib.sha256(joined.encode()).hexdigest()[:12]
+
+    def pristine_check(work, label):
+        """Lane8 INF guard: log pre-guard pin, remove 0B INF leftover iff pristine absent."""
+        inf_path = work / L.INF_REL
+        pre = pin_of(inf_path)
+        removed = False
+        if pre == EMPTY_PIN and SOURCE_PINS[L.INF_REL] is None:
+            inf_path.unlink()
+            removed = True
+        fin = finals_of(work)
+        same = sum(1 for r in TARGET_RELS if fin[r] == SOURCE_PINS[r])
+        print(f"PRISTINE {label} preGuardINF={fmt_pin(pre)} removed0B={removed} "
+              f"pristineSRC={fmt_pin(SOURCE_PINS[L.INF_REL])} same={same}/11")
+        for rel in TARGET_RELS:
+            ok = fin[rel] == SOURCE_PINS[rel]
+            print(f"PRISTINE-FILE {label} {rel} {fmt_pin(fin[rel])} expectPristine={fmt_pin(SOURCE_PINS[rel])} {'MATCH' if ok else 'DIFF'}")
+        return same, fin, pre
+
+    shutil.rmtree(SCRATCH, ignore_errors=True)
+    classifications = []
+    try:
+        # --- Census/promoted headline (concise) ---
+        patch_files = sorted(PATCHDIR.glob("*.patch"))
+        print(f"CENSUS-COUNT {len(patch_files)} baselineMin={MIN_COUNT}")
+        if len(patch_files) < MIN_COUNT:
+            fails.append(f"patch count {len(patch_files)} < baseline {MIN_COUNT}")
+        census = {}
+        for f in patch_files:
+            size, sha = pin_of(f)
+            census[f.name] = (size, sha)
+            print(f"CENSUS {f.name} size={size} sha12={sha[:12]}")
+        extra_boot = sorted(n for n in census if n.startswith("boot-") and n not in EXPECTED_PROMOTED)
+        print(f"EXTRA-BOOT-SINCE192BASELINE {[(n, census[n][0], census[n][1][:12]) for n in extra_boot]} count={len(extra_boot)} (plain concurrent promotions, not failures)")
+        script_texts = {}
+        for s in sorted(SCRIPTDIR.glob("test-*.py")):
+            if s.name == SELF_NAME:
+                continue
+            script_texts[s.name] = s.read_text(errors="replace")
+        orphans = []
+        for name in census:
+            rx = re.compile(re.escape(name) + r"(?![0-9A-Za-z._-])")
+            occ = sum(len(rx.findall(t)) for t in script_texts.values())
+            if occ == 0:
+                orphans.append(name)
+        print(f"ORPHAN-LIST {orphans} count={len(orphans)} scope=scripts/test-*.py excl-self {SELF_NAME} boundary-regex")
+        if orphans:
+            fails.append(f"orphan patch files unexpectedly present: {orphans}")
+        groups = collections.defaultdict(list)
+        for name, (_size, sha) in census.items():
+            groups[sha].append(name)
+        dup_groups = {h[:12]: sorted(g) for h, g in groups.items() if len(g) > 1}
+        print(f"DUP-GROUPS {dup_groups} groupCount={len(dup_groups)} over={len(census)} files")
+        if dup_groups:
+            fails.append(f"duplicate-content sha groups unexpectedly present: {dup_groups}")
+        print("PROMOTED-LEVEL census-token-only (apply proofs in boot-lane harnesses, not here)")
+        promoted_rows = []
+        for name, (exp_size, exp_sha12) in EXPECTED_PROMOTED.items():
+            got = census.get(name)
+            ok = got is not None and got[0] == exp_size and got[1][:12] == exp_sha12
+            print(f"PROMOTED {name} size={got[0] if got else None} sha12={got[1][:12] if got else None} expect=({exp_size},{exp_sha12}) {'MATCH' if ok else 'DRIFT'} level=census-token-only")
+            promoted_rows.append(ok)
+            if not ok:
+                fails.append(f"promoted {name} token drift got={got} expect=({exp_size},{exp_sha12})")
+        print(f"PROMOTED-SUMMARY match={sum(promoted_rows)}/9 level=census-token-only")
+
+        # --- Forward canonical 21 ---
+        work = SCRATCH / "canon/work"
+        stage(work)
+        # staged pristine sanity == SOURCE_PINS for present files
+        staged = finals_of(work)
+        staged_same = sum(1 for r in TARGET_RELS if staged[r] == SOURCE_PINS[r])
+        print(f"STAGED-PRISTINE same={staged_same}/11 (INF absent-pristine matches by construction)")
+        fwd_rcs = []
+        ff = None
+        for sno, tag in enumerate(FORWARD_SEQ, 1):
+            rc, out = run_patch(work, patch_paths[tag], f"canon/s{sno}/{tag}", timeout=2)
+            fwd_rcs.append(rc)
+            print(f"FWD step={sno} tag={tag} patch={PATCHES[tag][0]} rc={rc}")
+            if rc != 0:
+                ff = (sno, tag, rc, out[:200])
+                break
+        fin = finals_of(work) if ff is None else {}
+        tid = tuple_id(fin) if ff is None else None
+        match = sum(1 for r in TARGET_RELS if fin.get(r) == POST_SHA[r]) if ff is None else 0
+        print(f"FWD-RCS {fwd_rcs} ff={ff}")
+        print(f"FWD-FINAL-MATCH {match}/11 tuple={tid} expectTuple={EXPECTED_TUPLE}")
+        if ff is None:
+            print(f"FWD-HEADLINE-MM {fmt_pin(fin[L.MM_REL])} {'MATCH' if fin[L.MM_REL] == POST_SHA[L.MM_REL] else 'DRIFT'}")
+            print(f"FWD-HEADLINE-DSC {fmt_pin(fin[L.DSC_REL])} {'MATCH' if fin[L.DSC_REL] == POST_SHA[L.DSC_REL] else 'DRIFT'}")
+        if ff is not None or fwd_rcs != [0] * 21 or match != 11 or tid != EXPECTED_TUPLE:
+            fails.append(f"forward replay drift ff={ff} rcs={fwd_rcs} match={match}/11 tuple={tid}")
+        baseline_finals = fin if ff is None else {}
+        baseline_tuple = tid
+
+        # --- Determinism: second independent forward replay ---
+        if ff is None:
+            finals_run1 = dict(baseline_finals)
+            shutil.rmtree(SCRATCH / "canon", ignore_errors=True)
+            stage(work)
+            rcs2 = []
+            ff2 = None
+            for sno, tag in enumerate(FORWARD_SEQ, 1):
+                rc, out = run_patch(work, patch_paths[tag], f"canon2/s{sno}/{tag}", timeout=2)
+                rcs2.append(rc)
+                print(f"FWD2 step={sno} tag={tag} patch={PATCHES[tag][0]} rc={rc}")
+                if rc != 0:
+                    ff2 = (sno, tag, rc, out[:200])
+                    break
+            fin2 = finals_of(work) if ff2 is None else {}
+            tuple2 = tuple_id(fin2) if ff2 is None else None
+            print(f"DETERMINISM run1tuple={baseline_tuple} run2tuple={tuple2} finalsEqual={fin2 == finals_run1} rcs2all0={rcs2 == [0] * 21} ff2={ff2}")
+            if ff2 is not None or rcs2 != [0] * 21 or fin2 != finals_run1 or tuple2 != baseline_tuple:
+                fails.append(f"determinism drift ff2={ff2} rcs2={rcs2} tuple2={tuple2} equal={fin2 == finals_run1}")
+            baseline_finals = fin2
+
+        # --- Exact reverse in same tree ---
+        rev_rcs = []
+        rff = None
+        rev_seq = list(reversed(FORWARD_SEQ))
+        print(f"REV-SEQUENCE {' '.join(rev_seq)}")
+        if ff is None:
+            for ridx, tag in enumerate(rev_seq, 1):
+                rc, out = run_patch(work, patch_paths[tag], f"rev/r{ridx}/{tag}", timeout=2, reverse=True, label="REVERSE")
+                rev_rcs.append(rc)
+                print(f"REV step={ridx} tag={tag} patch={PATCHES[tag][0]} rc={rc}")
+                if rc != 0:
+                    rff = (ridx, tag, rc, out[:200])
+                    break
+        print(f"REV-RCS {rev_rcs} rff={rff}")
+        rej = sorted(str(p.relative_to(work)) for p in work.rglob("*.rej")) if work.exists() else []
+        print(f"REV-REJ {rej} count={len(rej)}")
+        pristine_same = None
+        if ff is None and rff is None:
+            pristine_same, _pfin, _pre = pristine_check(work, "exactRev")
+        print(f"REV-SUMMARY revRcsAll0={rev_rcs == [0] * 21} pristineSame={pristine_same}/11 rejCount={len(rej)}")
+        if ff is None and (rff is not None or rev_rcs != [0] * 21 or pristine_same != 11 or rej):
+            fails.append(f"exact-reverse drift rff={rff} revRcs={rev_rcs} pristine={pristine_same}/11 rej={rej}")
+        shutil.rmtree(SCRATCH / "canon", ignore_errors=True)
+
+        # --- Fuzz Random(0xB198) ---
+        print("FUZZ-BASELINE-CENSUS-VERBATIM (name size sha12):")
+        for name in sorted(census):
+            print(f"FUZZ-BASELINE {name} size={census[name][0]} sha12={census[name][1][:12]}")
+        print(f"FUZZ-BASELINE-COUNT {len(census)} fwdFinalsTuple={baseline_tuple} revPristineSame={pristine_same}/11")
+        rng = random.Random(0xB198)
+        classes = ["truncate", "byteflip", "line-delete", "garbage"]
+        names_sorted = sorted(census)
+        fuzz_rows = []
+        for ci in range(NCASES):
+            caseid = f"case{ci:02d}"
+            cls = classes[ci % 4]
+            src_name = rng.choice(names_sorted)
+            data = bytearray((PATCHDIR / src_name).read_bytes())
+            detail = ""
+            if cls == "truncate" and data:
+                cut = rng.randrange(0, len(data))
+                detail = f"cut@{cut}/{len(data)}"
+                data = data[:cut]
+            elif cls == "byteflip" and data:
+                flips = []
+                for _ in range(rng.randrange(1, 5)):
+                    pos = rng.randrange(len(data))
+                    data[pos] ^= 0xFF
+                    flips.append(pos)
+                detail = f"xorFF@{flips}"
+            elif cls == "line-delete":
+                lines_b = bytes(data).splitlines(keepends=True)
+                if lines_b:
+                    a = rng.randrange(len(lines_b))
+                    b = rng.randrange(a, len(lines_b))
+                    detail = f"delLines[{a}:{b}]of{len(lines_b)}"
+                    lines_b = lines_b[:a] + lines_b[b + 1:]
+                    data = bytearray(b"".join(lines_b))
+                else:
+                    detail = "empty-orig"
+            else:
+                data += b"\n@@ -999,999 +999,999 @@\n+garbage-mutation\n"
+                detail = "append bad @@ -999,999 +999,999 @@ hunk"
+            cdir = SCRATCH / caseid
+            cdir.mkdir(parents=True, exist_ok=True)
+            mut_path = cdir / src_name
+            mut_path.write_bytes(bytes(data))
+            mut_pin = pin_of(mut_path)
+            case_t0 = time.time()
+            crashed = None
+            try:
+                errors, nhunks = parse_diff(bytes(data))
+            except Exception as e:
+                crashed = f"{type(e).__name__}:{e}"
+                errors, nhunks = [f"crashed:{crashed}"], 0
+            wall = time.time() - case_t0
+            kind = "crashed" if crashed else ("parse-ok" if not errors else "parse-malformed")
+            print(f"FUZZ-CASE {caseid} class={cls} src={src_name} detail={detail} "
+                  f"origSize={census[src_name][0]} origSha12={census[src_name][1][:12]} "
+                  f"mutSize={mut_pin[0]} mutSha12={mut_pin[1][:12]} wall={wall:.4f}s cap={CASE_BUDGET_S}s "
+                  f"kind={kind} hunks={nhunks} errors={errors[:3]}")
+            if crashed:
+                fails.append(f"{caseid}: parser crashed {crashed}")
+            if wall > CASE_BUDGET_S:
+                fails.append(f"{caseid}: wall {wall:.3f}s > {CASE_BUDGET_S}s/case")
+            fuzz_rows.append((caseid, cls, src_name, kind, errors[0] if errors else None))
+            classifications.append((caseid, cls, src_name, kind, errors))
+            shutil.rmtree(cdir, ignore_errors=True)
+        cnt = collections.Counter(k for _c, _cl, _s, k, _e in fuzz_rows)
+        print(f"FUZZ-SUMMARY cases={NCASES} seed=0xB198 classify={dict(cnt)} "
+              f"rows={[(c, cl, s, k) for c, cl, s, k, _e in fuzz_rows]}")
+        if seed:
+            mal_cases = [r for r in fuzz_rows if r[3] == "parse-malformed"]
+            if mal_cases:
+                c0, _cl0, _s0, _k0, e0 = mal_cases[0]
+                fails.append(f"SEED expectation-flip: asserted {c0} malformed ({e0}) parse-ok (actual malformed)")
+                print(f"SEED-FLIP asserted {c0} parse-malformed == parse-ok -> FAIL required")
+            else:
+                fails.append(f"SEED expectation-flip: asserted census count==wrong-token (actual {len(census)})")
+                print("SEED-FLIP fallback -> FAIL required")
+    finally:
+        shutil.rmtree(SCRATCH, ignore_errors=True)
+        print(f"SCRATCH-CLEANED present={SCRATCH.exists()}")
+
+    if SCRATCH.exists():
+        fails.append("scratch still present after cleanup")
+    L.sources_intact(fails, "post-cleanup")
+    for tag, (fname, pin, size, _f, _h) in PATCHES.items():
+        if pin_of(PATCHDIR / fname) != (size, pin):
+            fails.append(f"patches/ file changed by harness: {fname}")
+    elapsed = time.time() - t0
+    print(f"WALL total={elapsed:.1f}s cap=300s")
+    if elapsed > 300:
+        fails.append(f"wall {elapsed:.1f}s > 300s")
+    print("checks: census>=83 + promoted9 census-token-only MATCH; orphans NONE; dups NONE; "
+          "forward x2 21/21 fuzz0 tuple2cb3c6320bcf finals11 byte-equal determinism; exact-reverse 21/21 -R fuzz0 rejNONE "
+          "pristine11/11 SOURCE_PINS with lane8 INF 0B guard logged; fuzz12 Random(0xB198) "
+          "parser-no-crash <=2s/case census+finals-verbatim; seed-flip; sources+patches rehash; scratch clean; wall<=300s")
+    print(f"ELAPSED-S {elapsed:.1f}")
+    if fails:
+        for f in fails:
+            print(f"FAIL: {f}")
+        print(f"RESULT FAIL ({len(fails)} failures)")
+        return 1
+    print("RESULT PASS")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

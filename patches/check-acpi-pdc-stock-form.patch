@@ -1,0 +1,73 @@
+# check-acpi PDC stock-form patch (STABILITY232 landing; live checker untouched).
+# parse_pdc: + qcom,pdc-pins pairs as cnt=1 pseudo-ranges; + stock
+# <&pdc GIC_SPI N> refs (drivers/irqchip/qcom/pdc.c translate delegates
+# to GIC parent => hwirq==SPI identity, cnt=1 pseudo-ranges appended
+# after real ranges). parse_dt_nodes: <&pdc GIC_SPI N> kind=pdc (identity
+# via pseudo-range) instead of misclassified kind=gic-spi; GIC_PPI via
+# pdc => kind=other (never guess). Mainline digit/ranges dialect
+# unchanged (proof: live (16,0,247), patched final22 (84,0,42) identical).
+diff --git a/scripts/check-acpi.py b/scripts/check-acpi.py
+--- a/scripts/check-acpi.py
++++ b/scripts/check-acpi.py
+@@ -167,7 +167,8 @@
+ 
+ 
+ def parse_pdc(files):
+-    """Parse qcom,pdc-ranges triples + <&pdc_label N> refs (v2).
++    """Parse qcom,pdc-ranges triples + qcom,pdc-pins pairs + <&pdc_label N>
++    and stock <&pdc_label GIC_SPI N> refs (v2 + STABILITY232 stock form).
+ 
+     Triple = (pin_base, parent_base, cnt). Driver semantics
+     (qcom-pdc.c pin_to_hwirq): parent_hwirq = parent_base + (pin - pin_base).
+@@ -188,6 +189,18 @@
+                                        text[:m.start()]))
+             if headers:
+                 labels.add(headers[-1].group(1))
++    for path in files:
++        text = texts[path]
++        for m in re.finditer(r"qcom,pdc-pins\s*=\s*((?:<[^>]*>\s*,?\s*)+);", text):
++            vals = [parse_int(x) for e in re.findall(r"<([^>]*)>", m.group(1)) for x in e.split()]
++            if len(vals) % 2 or any(v is None for v in vals):
++                continue  # macro / unparsed entry: skip, never guess
++            ranges += [(vals[i], vals[i + 1], 1, str(path), line_of(text, m.start()))
++                       for i in range(0, len(vals), 2)]
++            headers = list(re.finditer(r"(?m)^\s*([A-Za-z_][\w]*)\s*:\s*[^\n{]*\{\s*$",
++                                       text[:m.start()]))
++            if headers:
++                labels.add(headers[-1].group(1))
+     if not labels:
+         labels = {"pdc"}
+     refs = {}
+@@ -197,6 +210,18 @@
+             v = parse_int(m.group(2))
+             if v is not None:
+                 refs.setdefault(v, (str(path), line_of(text, m.start())))
++    # Stock dialect (drivers/irqchip/qcom/pdc.c translate delegates to the
++    # GIC parent): <&pdc GIC_SPI N> hwirq IS the SPI number (identity).
++    # Represent identity as cnt=1 pseudo-ranges appended after real
++    # ranges/pins so mainline ranges win on any collision. GIC_PPI form
++    # has no upstream evidence: never guess (skipped).
++    gpat = re.compile(r"<&(" + "|".join(sorted(map(re.escape, labels))) + r")\s+GIC_SPI\s+(\d+)\b")
++    for path, text in texts.items():
++        for m in gpat.finditer(text):
++            v = parse_int(m.group(2))
++            if v is not None:
++                refs.setdefault(v, (str(path), line_of(text, m.start())))
++                ranges.append((v, v, 1, str(path), line_of(text, m.start())))
+     return ranges, refs
+ 
+ 
+@@ -318,7 +343,12 @@
+                         continue
+                     kind = num = None
+                     rest = []
+-                    if "GIC_SPI" in toks or "GIC_PPI" in toks:
++                    if ctrl in pdc_labels and "GIC_SPI" in toks:
++                        i = toks.index("GIC_SPI")
++                        kind, num, rest = "pdc", parse_int(toks[i + 1]) if i + 1 < len(toks) else None, toks[i + 2:]
++                    elif ctrl in pdc_labels and "GIC_PPI" in toks:
++                        kind, num, rest = "other", None, toks[toks.index("GIC_PPI") + 1:]
++                    elif "GIC_SPI" in toks or "GIC_PPI" in toks:
+                         tag = "GIC_SPI" if "GIC_SPI" in toks else "GIC_PPI"
+                         i = toks.index(tag)
+                         kind = "gic-spi" if tag == "GIC_SPI" else "gic-ppi"

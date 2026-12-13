@@ -1,0 +1,413 @@
+#!/usr/bin/env python3
+"""DISPLAYLANE173 harness (stdlib only, read-only, nice -n 10, fuzz <=45s).
+
+read_ddi_id/DDI contexts, 46B-stride name-table around PanelId,
+panel_list_max +-512 list/loop context.
+Parser reuse basis (quoted): sha/ck/a8/find_all/embedded/fv_start/walk/
+inner_of/pe_of/a_runs/xml_runs_of/are2_runs/u32/aligned_pairs/bodies_of/
+run_at/win_runs/sp_tokens/panel_tokens/id_tokens_of/hex_runs_of
+verbatim-pattern from scripts/test-displaylane172.py (gzip2048 kernel,
+BootShim 464B+FD, LZMA FORMAT_ALONE FV_IMAGE 9E21FD93-... decompress,
+FFS walk base 8, UI name 0x15, PE32 section 0x10). Census regenerated
+in scratch PE copy.
+Task1 method: exact bytes read_ddi_id/ddi/DDI/Ddi whole-PE; ALL ARE4
+runs containing 'ddi' (insens) logged; maximal tokens containing
+ddi/i2c/register classified by substring census. +-512 windows centred
+on num_panel substring sites @197672/@197806, ALL overlapping ARE4
+runs logged. False-positive class: 'padding' contains ddi substring.
+Task2 method: maximal 46-stride run chain containing PanelId@255742
+in ARE4 run order; entry = run start; +-10 entries logged verbatim.
+Class evidenced only: standalone field-name strings matching XML
+element names (no '%'), i.e. field-name descriptor table.
+Task3 method: panel_list_max @196179 +-512 window ALL runs logged;
+per-keyword counts (runs substring insens + slice bytes) for
+max/index/count/list/loop/idx/num/next/found/matched/choose/last.
+Verdict plain: iteration wording runs vs index/count/loop tokens.
+Task4 fuzz: Random(0xD173) master, 12 cases flip1/flipN/trunc on
+mutated scratch copies, per-case signal.setitimer 2s, invariants on
+are2 runs/bodies_of/panel_tokens/aligned pairs; unmutated scratch
+baseline reproduces PE sha + token counts verbatim before fuzz.
+--seed expectation-flip: patch scratch 'r' @197656 -> 'x', assert
+seeded b"read_ddi_id" count==6 (baseline, incl. _cont) -> FAIL rc1.
+Scratch tmp/phase-displaylane173/ self-cleaned + verified absent.
+"""
+import argparse, hashlib, lzma, random, re, shutil, signal, struct, sys, time, uuid, zlib
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRATCH = ROOT / "tmp/phase-displaylane173"
+IMG = ROOT / "out/Mu-hakios-fd17.img"
+EXT_EFI = Path("/home/signalss/a71/uefi/Binaries/a71/QcomPkg/Drivers/DisplayDxe/DisplayDxe.efi")
+
+IMG_SHA = "f155fde385ac2758ebed2dca18b40861b4107ceaea8d4bc61ff12a4378892d56"
+FD_SHA = "1521ec9d51ec47df04c37faa09582e7478dbd7f1dd2d5f07ce5b8699a040775c"
+INNER_SHA = "060d51b06c20b12bed205ba3976d169ab075401fdbfc6031da4d8016b21bcfbc"
+DD_GUID, DD_TYPE, DD_FFS, DD_PE_LEN = "4138022F-06C7-4F79-9C94-7E33B511A4E7", 0x07, 323770, 323584
+DD_PE_SHA = "d4c6d9b0ee4e5b07300841832ef9a43bdfc3231e18693162d93a2ce336c1dde6"
+VERDICT = "DISPLAYLANE173-DDI9-NAMETBL142-LISTITERWORDEV-IDXNOTEV"
+FV_GUID = uuid.UUID("9E21FD93-9C72-4C15-8C4B-E77F1DB2D792")
+fails = []
+
+ARE4 = re.compile(rb"[\x20-\x7e]{4,}")
+ARE2 = re.compile(rb"[\x20-\x7e]{2,}")
+PANELRE = re.compile(r"<PanelName>([^<]*)</PanelName>")
+BODIES_EXPECT = [
+    ("VirtioDSI", 211892, 213851, "640", "480", "DSI Model (640x480 24bpp)", 213822, 213874),
+    ("AMS622MR01", 224460, 226558, "1080", "1920", "LSI Single DSI Vidoe Mode Panel (1080x1920 24bpp)", 228737, 228802),
+    ("AMB667UM06", 230033, 232374, "1080", "2400", "LSI Single DSI Command Mode Panel (1080x2400 24bpp)", 234218, 234535),
+    ("AMS667UK01", 235034, 237375, "1080", "2400", "LSI Single DSI Command Mode Panel (1080x2400 24bpp)", 239219, 239479),
+    ("AMS646UJ01", 239958, 242299, "1080", "2400", "LSI Single DSI Command Mode Panel (1080x2400 24bpp)", 244143, 244397),
+    ("AMS670TA01", 244854, 247193, "1080", "2400", "LSI Single DSI Command Mode Panel (1080x2400 24bpp)", 249037, 249207),
+]
+SP_TOKENS_EXPECT = {"samsung_panel_power_up": [196089], "samsung_panel_reset": [195554],
+                    "samsung_panel_select_xml_data": [196532]}
+PANELID_OFF = 255742
+DDI_RUNS_EXPECT = [
+    (196302, 196314, "ddi_id: 0x%x"),
+    (197656, 197684, "read_ddi_id ++: num_panel=%d"),
+    (197686, 197767, "read_ddi_id[%d]: id1: 0x%02x, id2: 0x%02x, id3: 0x%02x type: 0x%02x color: 0x%02x"),
+    (197769, 197783, "read_ddi_id --"),
+    (197785, 197818, "read_ddi_id_cont ++: num_panel=%d"),
+    (197820, 197875, "read_ddi_id_cont: id1: 0x%02x, id2: 0x%02x, id3: 0x%02x"),
+    (197877, 197896, "read_ddi_id_cont --"),
+    (198148, 198169, "update_cmdline_ddi_id"),
+    (252863, 252923, "Invalid padding data size:%d, size_item:%d smem_type:0x%04X."),
+]
+DDI_BYTE_OFFS = [196302, 197661, 197691, 197774, 197790, 197825, 197882, 198163, 252873]
+READ_DDI_BYTE_OFFS = [197656, 197686, 197769, 197785, 197820, 197877]
+DDI_TOKENS_EXPECT = {"read_ddi_id": 3, "read_ddi_id_cont": 3, "ddi_id": 1,
+                     "update_cmdline_ddi_id": 1, "padding": 1}
+NUM1_OFF, NUM2_OFF = 197672, 197806
+NUM1_WIN512_STARTS = [197159, 197193, 197220, 197248, 197273, 197314, 197334, 197342, 197359, 197404,
+    197427, 197470, 197478, 197506, 197542, 197568, 197576, 197604, 197616, 197634, 197656, 197686,
+    197769, 197785, 197820, 197877, 197898, 197921, 197952, 197979, 198008, 198047, 198062, 198117, 198148]
+NUM2_WIN512_STARTS = [197273, 197314, 197334, 197342, 197359, 197404, 197427, 197470, 197478, 197506,
+    197542, 197568, 197576, 197604, 197616, 197634, 197656, 197686, 197769, 197785, 197820, 197877,
+    197898, 197921, 197952, 197979, 198008, 198047, 198062, 198117, 198148, 198248, 198268, 198300]
+REG_RUNS_IN_NUMWIN = [(197273, "%a [R%02xh] SIZE : %d START_ADDR : 0x%x"),
+    (197314, "debug_read_register"), (197342, "%a [R%02xh] END"),
+    (197576, "[R%02xh] response_size: %d")]
+NAMETBL_PM10_EXPECT = [
+    (255282, "VerticalSyncPulse"), (255328, "HorizontalLeftBorder"), (255374, "HorizontalRightBorder"),
+    (255420, "VerticalTopBorder"), (255466, "VerticalBottomBorder"), (255512, "BorderColor"),
+    (255558, "UnderflowColor"), (255604, "InvertDataPolarity"), (255650, "InvertVsyncPolairty"),
+    (255696, "InvertHsyncPolarity"), (255742, "PanelId"), (255788, "DSIRefreshRate"),
+    (255834, "DSIDynamicRefreshRates"), (255880, "DSIBitClockFrequency"), (255926, "DSILanes"),
+    (255972, "DSICPhyMode"), (256018, "DSIChannelId"), (256064, "DSIVirtualId"),
+    (256110, "DSIColorFormat"), (256156, "DSIPacketTransferHS"), (256202, "DSIClockHSForceRequest")]
+LISTMAX_OFF = 196179
+LISTMAX_WIN512_STARTS = [195639, 195686, 195732, 195780, 195809, 195849, 195902, 195947, 195989, 196020,
+    196061, 196079, 196089, 196112, 196143, 196176, 196204, 196232, 196263, 196302, 196316, 196361,
+    196393, 196414, 196445, 196491, 196517, 196525, 196532, 196562, 196593, 196606, 196628, 196672, 196685]
+LISTMAX_KW_EXPECT = {"max": (1, 1), "index": (0, 0), "count": (0, 0), "list": (1, 1),
+    "loop": (0, 0), "idx": (0, 0), "num": (4, 4), "next": (1, 1), "found": (1, 1),
+    "matched": (1, 1), "choose": (1, 1), "last": (1, 1)}
+LISTMAX_ITER_RUNS_EXPECT = [
+    (196361, 196391, "%a: panel is matched : num(%d)"),
+    (196414, 196443, "%a: found supported panel: %d"),
+    (196445, 196489, "%a: can not find supported panel, NEXT..: %d"),
+    (196491, 196515, "%a: choose last panel %d")]
+SEED_OFF = 197656
+
+class CaseTimeout(Exception):
+    pass
+
+def _alarm(signum, frame): raise CaseTimeout()
+
+def sha(b): return hashlib.sha256(b).hexdigest()
+def ck(cond, msg):
+    print(("ok   " if cond else "FAIL ") + msg)
+    if not cond: fails.append(msg)
+    return cond
+def a8(x): return (x + 7) & ~7
+def find_all(b, pat):
+    out, i = [], 0
+    while True:
+        j = b.find(pat, i)
+        if j < 0: return out
+        out.append(j); i = j + 1
+def embedded(img):
+    ks = struct.unpack_from("<I", img, 8)[0]
+    d = zlib.decompressobj(31)
+    plain = d.decompress(img[2048:2048 + ks])
+    return plain, plain[464:], d
+def fv_start(blob, base):
+    fvlen, = struct.unpack_from("<Q", blob, base + 0x20)
+    hlen, = struct.unpack_from("<H", blob, base + 0x30)
+    ext, = struct.unpack_from("<H", blob, base + 0x34)
+    if ext: return fvlen, a8(base + ext + struct.unpack_from("<I", blob, base + ext + 16)[0])
+    return fvlen, a8(base + hlen)
+def walk(blob, base):
+    fvlen, start = fv_start(blob, base)
+    rows, p, end = [], start, base + fvlen
+    while p + 24 <= end:
+        g = blob[p:p + 16]
+        if g in (b"\xff" * 16, b"\x00" * 16): break
+        size = int.from_bytes(blob[p + 0x14:p + 0x17], "little")
+        if size < 24 or p + size > end: break
+        name, secs, q = "", [], p + 24
+        while q + 4 <= p + size:
+            ss = int.from_bytes(blob[q:q + 3], "little"); st = blob[q + 3]
+            if ss < 4 or q + ss > p + size: break
+            pl = blob[q + 4:q + ss]; secs.append((st, q + 4, pl))
+            if st == 0x15: name = pl.decode("utf-16-le", "replace").rstrip("\x00")
+            q = (q + ss + 3) & ~3
+        rows.append(dict(off=p, guid=str(uuid.UUID(bytes_le=g)).upper(),
+                         type=blob[p + 0x12], size=size, name=name, secs=secs,
+                         raw=blob[p:p + size]))
+        p = a8(p + size)
+    return rows
+def inner_of(fd):
+    i = fd.find(FV_GUID.bytes_le); sec = i + 24
+    size = int.from_bytes(fd[sec:sec + 3], "little")
+    doff, = struct.unpack_from("<H", fd, sec + 20)
+    return lzma.LZMADecompressor(format=lzma.FORMAT_ALONE).decompress(fd[sec + doff:sec + size])
+def pe_of(row):
+    for s, o, d in row["secs"]:
+        if s == 0x10: return d, o
+    return None, None
+def a_runs(blob):
+    return [(mm.start(), mm.end(), mm.group().decode("ascii")) for mm in ARE4.finditer(blob)]
+def xml_runs_of(blob):
+    out = []
+    for s, e, t in a_runs(blob):
+        if e - s >= 500 and "<?xml" in t:
+            pm = PANELRE.search(t)
+            out.append((s, e, pm.group(1) if pm else None))
+    return sorted(out)
+def are2_runs(blob):
+    return [(mm.start(), mm.end(), mm.group().decode("ascii", "replace")) for mm in ARE2.finditer(blob)]
+def u32(blob, o): return struct.unpack_from("<I", blob, o)[0]
+def aligned_pairs(blob, lo=240, hi=8192):
+    return [(o, u32(blob, o), u32(blob, o + 4)) for o in range(0, len(blob) - 7, 4)
+            if lo <= u32(blob, o) <= hi and lo <= u32(blob, o + 4) <= hi]
+def bodies_of(blob):
+    out = []
+    for s, e, name in xml_runs_of(blob):
+        txt = blob.find(b"</DSIInitSequence>", s)
+        seg = blob[s:(txt + 18) if txt >= 0 else e].decode("ascii", "replace")
+        dm = re.search(r"<PanelDescription>([^<]*)", seg)
+        hm = re.search(r"<HorizontalActive[^>]*>([^<]*)", seg)
+        vm = re.search(r"<VerticalActive[^>]*>([^<]*)", seg)
+        op = blob.find(b"<DSIInitSequence>", s)
+        out.append((name, s, e, hm.group(1) if hm else None, vm.group(1) if vm else None,
+                    dm.group(1) if dm else None, op, (txt + 18) if txt >= 0 else None))
+    return out
+def run_at(runs, o):
+    for s, e, t in runs:
+        if s <= o < e: return (s, e, t)
+    return None
+def win_runs(runs, centre, half):
+    lo, hi = centre - half, centre + half
+    return lo, hi, [(s, e, t) for s, e, t in runs if e > lo and s < hi]
+def sp_tokens(blob):
+    runs = a_runs(blob); out = {}
+    for s, e, t in runs:
+        for mm in re.finditer(r"[A-Za-z0-9_]+", t):
+            w = mm.group()
+            if "samsung_panel" in w.lower():
+                out.setdefault(w, []).append(s + mm.start())
+    return {k: sorted(v) for k, v in sorted(out.items())}
+def panel_tokens(blob):
+    runs = a_runs(blob); cnt = Counter(); first = {}
+    for s, e, t in runs:
+        for mm in re.finditer(r"[A-Za-z0-9_]+", t):
+            w = mm.group()
+            if "panel" in w.lower():
+                cnt[w] += 1; first.setdefault(w, s + mm.start())
+    return {w: (cnt[w], first[w]) for w in cnt}
+def id_tokens_of(wruns):
+    return sorted({w for s, e, t in wruns for w in re.findall(r"[A-Za-z0-9_]+", t) if "id" in w.lower()})
+def hex_runs_of(wruns):
+    return [(s, re.findall(r"0[xX][0-9a-fA-F]+", t)) for s, e, t in wruns
+            if re.search(r"0[xX][0-9a-fA-F]+", t)]
+def substr_token_counts(runs, sub):
+    cnt = Counter()
+    for s, e, t in runs:
+        for w in re.findall(r"[A-Za-z0-9_]+", t):
+            if sub in w.lower(): cnt[w] += 1
+    return dict(cnt)
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--seed", action="store_true"); args = ap.parse_args()
+    try:
+        ck(IMG.exists(), f"exists {IMG}")
+        if fails: raise SystemExit(2)
+        signal.signal(signal.SIGALRM, _alarm)
+        img = IMG.read_bytes()
+        ck(len(img) == 1564672 and sha(img) == IMG_SHA, f"FD17 img MATCH size=1564672 sha={sha(img)}")
+        plain, fd, dec = embedded(img)
+        ck(len(fd) == 3145728 and sha(fd) == FD_SHA and dec.eof, f"FD sha={sha(fd)} size=3145728 gzipEOF={dec.eof}")
+        inn = inner_of(fd)
+        ck(len(inn) == 9232392 and sha(inn) == INNER_SHA, f"inner FV sha={sha(inn)} size=9232392")
+        rows = walk(inn, 8)
+        ck(len(rows) == 97, f"inner FFS count={len(rows)} (expect 97)")
+        r = next(x for x in rows if x["name"] == "DisplayDxe")
+        pe0, pe_off = pe_of(r)
+        SCRATCH.mkdir(parents=True, exist_ok=True)
+        base_path = SCRATCH / "DisplayDxePE-baseline.bin"; base_path.write_bytes(pe0)
+        pe = base_path.read_bytes()
+        match = (r["guid"] == DD_GUID and r["type"] == DD_TYPE and r["size"] == DD_FFS
+                 and pe == pe0 and len(pe) == DD_PE_LEN and sha(pe) == DD_PE_SHA)
+        print(f"PE-EXTRACT DisplayDxe guid={r['guid']} type={hex(r['type'])} FFS={r['size']} PElen={len(pe)} PEsha={sha(pe)} scratch={base_path} MATCH={match}")
+        ck(match, f"DisplayDxe PE(from scratch copy) len=323584 sha={DD_PE_SHA} MATCH={match}")
+        if EXT_EFI.exists():
+            ck(EXT_EFI.read_bytes() == pe, "tree DisplayDxe.efi byte-identical to FD17 PE")
+        runs4 = a_runs(pe)
+        bodies = bodies_of(pe)
+        ck(bodies == BODIES_EXPECT, f"6 bodies anchor n={len(bodies)}")
+        # ---- task1: read_ddi_id/DDI contexts ----
+        ddi_runs = [(s, e, t) for s, e, t in runs4 if "ddi" in t.lower()]
+        ddi_byte = find_all(pe, b"ddi"); ddi_up = find_all(pe, b"DDI"); ddi_mix = find_all(pe, b"Ddi")
+        read_byte = find_all(pe, b"read_ddi_id")
+        ddi_toks = substr_token_counts(runs4, "ddi"); i2c_toks = substr_token_counts(runs4, "i2c")
+        reg_toks = substr_token_counts(runs4, "register")
+        print(f"DDI-BYTES ddi={ddi_byte} DDI={ddi_up} Ddi={ddi_mix} read_ddi_id={read_byte}")
+        print(f"DDI-TOKENS {ddi_toks} distinct={len(ddi_toks)} occ={sum(ddi_toks.values())}")
+        print(f"I2C-TOKENS distinct={len(i2c_toks)} occ={sum(i2c_toks.values())} {dict(sorted(i2c_toks.items()))}")
+        print(f"REG-TOKENS {reg_toks} distinct={len(reg_toks)} occ={sum(reg_toks.values())}")
+        for s, e, t in ddi_runs:
+            print(f"DDI-RUN {s} {e} {t!r}")
+        print("DDI-CLASS read/print function tokens read_ddi_id x3 + read_ddi_id_cont x3; "
+              "identifier ddi_id x1 + update_cmdline_ddi_id x1; false-positive padding x1 "
+              "(ddi substring @252873, run @252863 unrelated smem padding print); DDI/Ddi exact x0")
+        for lab, centre, starts_exp in [("NUM1", NUM1_OFF, NUM1_WIN512_STARTS),
+                                        ("NUM2", NUM2_OFF, NUM2_WIN512_STARTS)]:
+            wlo, whi, wwr = win_runs(runs4, centre, 512)
+            reg_runs = [(s, t) for s, e, t in wwr if "register" in t.lower() or "[R%02x" in t]
+            print(f"{lab}512 centre={centre} window=[{wlo},{whi}) runs_n={len(wwr)} starts={[s for s,e,t in wwr]}")
+            for s, e, t in wwr:
+                print(f"{lab}512-RUN {s} {e} {t!r}")
+            print(f"{lab}512-REG runs={reg_runs} id_tokens={id_tokens_of(wwr)}")
+            ck([s for s, e, t in wwr] == starts_exp and reg_runs == REG_RUNS_IN_NUMWIN,
+               f"{lab} +-512 runs verbatim n={len(wwr)} + register-read runs x4")
+        ck(ddi_runs == DDI_RUNS_EXPECT and len(ddi_runs) == 9 and ddi_byte == DDI_BYTE_OFFS
+           and ddi_up == [] and ddi_mix == [] and read_byte == READ_DDI_BYTE_OFFS
+           and ddi_toks == DDI_TOKENS_EXPECT and len(i2c_toks) == 17 and sum(i2c_toks.values()) == 28
+           and reg_toks == {"Unregister": 2, "register": 1, "debug_read_register": 1, "Register": 1},
+           "DDI runs/tokens verbatim: 9 runs (incl padding false+), I2C 17distinct/28occ, register 4/5")
+        # ---- task2: 46B name-table around PanelId ----
+        pi = next(i for i, (s, e, t) in enumerate(runs4) if s == PANELID_OFF)
+        a = pi
+        while a > 0 and runs4[a][0] - runs4[a - 1][0] == 46: a -= 1
+        b = pi
+        while b + 1 < len(runs4) and runs4[b + 1][0] - runs4[b][0] == 46: b += 1
+        chain = runs4[a:b + 1]
+        pm10 = [(runs4[j][0], runs4[j][2]) for j in range(pi - 10, pi + 11)]
+        print(f"NAMETBL chain_n={len(chain)} range=[{chain[0][0]},{chain[-1][0]}] first={chain[0]} last={chain[-1]} "
+              f"pct_runs={sum('%' in t for s,e,t in chain)} space_runs={[(s,t) for s,e,t in chain if ' ' in t]}")
+        for off_rel, (s, name) in zip(range(-10, 11), pm10):
+            print(f"NAMETBL-PM10 rel={off_rel} off={s} name={name!r} delta_from_PanelId={s - PANELID_OFF}")
+        print("NAMETBL-VERDICT evidenced class only: field-name descriptor/string table "
+              "(142 standalone CamelCase names at 46B stride, matching XML element names "
+              "InterfaceType/HorizontalActive/DSILanes/PanelId etc., no '%' runs); "
+              "struct layout/descriptor fields beyond name strings NOT-EVIDENCED by strings")
+        ck(len(chain) == 142 and chain[0] == (254776, 254789, "InterfaceType")
+           and chain[-1] == (261262, 261277, "EDPMaxAuxRetry ")
+           and all(chain[i + 1][0] - chain[i][0] == 46 for i in range(len(chain) - 1))
+           and all("%" not in t for s, e, t in chain) and pm10 == NAMETBL_PM10_EXPECT,
+           "name-table 46B chain verbatim n=142 + +-10 entries (21) verbatim")
+        # ---- task3: panel_list_max +-512 list/loop context ----
+        lo, hi, wr = win_runs(runs4, LISTMAX_OFF, 512)
+        print(f"LISTMAX512 centre={LISTMAX_OFF} window=[{lo},{hi}) runs_n={len(wr)} starts={[s for s,e,t in wr]} run={run_at(runs4, LISTMAX_OFF)}")
+        for s, e, t in wr:
+            print(f"LISTMAX512-RUN {s} {e} {t!r}")
+        kw = {}
+        for k in LISTMAX_KW_EXPECT:
+            kr = [(s, t) for s, e, t in wr if k in t.lower()]
+            kw[k] = (len(kr), pe[lo:hi].lower().count(k.encode()))
+            print(f"LISTMAX512-KW {k} runs_n={len(kr)} slice_occ={kw[k][1]} {kr}")
+        iter_runs = [(s, e, t) for s, e, t in wr if t in [x[2] for x in LISTMAX_ITER_RUNS_EXPECT]]
+        print(f"LISTMAX-ITER-RUNS {iter_runs}")
+        print("LISTMAX-VERDICT list-iteration wording EVIDENCED in adjacent prints "
+              "(panel is matched:num / found supported panel / can not find..NEXT.. / choose last panel), "
+              "but index/count/loop/idx tokens x0 in +-512 window (max/list only in containing run, "
+              "num runs are gpio_num etc + matched num) — numeric loop-counter binding NOT-EVIDENCED plainly")
+        ck([s for s, e, t in wr] == LISTMAX_WIN512_STARTS and len(wr) == 35 and kw == LISTMAX_KW_EXPECT
+           and iter_runs == LISTMAX_ITER_RUNS_EXPECT
+           and run_at(runs4, LISTMAX_OFF) == (196176, 196202, "%a panel_list_max : %d ++ ")
+           and find_all(pe, b"panel_list_max") == [LISTMAX_OFF],
+           "panel_list_max +-512 verbatim n=35, kw counts + iteration runs verbatim")
+        # ---- task5: baseline + fuzz ----
+        pt = panel_tokens(pe); spt = sp_tokens(pe)
+        print(f"BASELINE sha={sha(pe)} bodies_n={len(bodies)} panel_distinct={len(pt)} ddi_runs={len(ddi_runs)} "
+              f"ddi_toks={ddi_toks} i2c_occ={sum(i2c_toks.values())} reg_toks={reg_toks} nametbl_n={len(chain)} listmax_kw={kw}")
+        ck(sha(pe) == DD_PE_SHA and bodies == BODIES_EXPECT and len(pt) == 68
+           and ddi_runs == DDI_RUNS_EXPECT and ddi_toks == DDI_TOKENS_EXPECT
+           and len(i2c_toks) == 17 and sum(i2c_toks.values()) == 28 and len(chain) == 142
+           and kw == LISTMAX_KW_EXPECT and spt == SP_TOKENS_EXPECT,
+           "unmutated baseline (scratch copy) reproduces PE sha+token counts verbatim")
+        master = random.Random(0xD173)
+        print(f"FUZZ-START Random(0xD173)=Random({0xD173}) cases=12 per-case-timeout=2s wall<=45s region=173700-250000 scratch={SCRATCH}")
+        violations, ok_cases, t0 = [], 0, time.monotonic()
+        for idxc in range(12):
+            case_seed = master.getrandbits(32); crng = random.Random(case_seed)
+            kind = ["flip1", "flipN", "trunc", "flip1"][idxc % 4]
+            mut = bytearray(pe); offsets, trunc_to = [], None
+            if kind == "trunc":
+                trunc_to = crng.randrange(173701, 220601); mut = mut[:trunc_to]; offsets = [trunc_to]
+            else:
+                nflip = 1 if kind == "flip1" else crng.randrange(2, 9)
+                offsets = sorted(crng.sample(range(173700, 250000), nflip))
+                for o in offsets: mut[o] = (mut[o] + crng.randrange(1, 256)) & 0xFF
+            mut = bytes(mut)
+            sp = SCRATCH / f"fuzz-{idxc:02d}-DisplayDxePE.bin"; sp.write_bytes(mut)
+            signal.setitimer(signal.ITIMER_REAL, 2.0)
+            try:
+                back = sp.read_bytes()
+                r1, r2 = are2_runs(back), are2_runs(back)
+                b1, b2 = bodies_of(back), bodies_of(back)
+                p1, p2 = panel_tokens(back), panel_tokens(back)
+                a1 = aligned_pairs(back)
+                nonov = all(r1[i][1] <= r1[i + 1][0] for i in range(len(r1) - 1))
+                checks = {
+                    "scratch_sha_stable": back == mut and sha(back) == sha(mut),
+                    "rescan_stable": r1 == r2 and b1 == b2 and p1 == p2,
+                    "runs_nonoverlap_sorted": nonov and all(r1[i][0] < r1[i + 1][0] for i in range(len(r1) - 1)),
+                    "runs_within_len_ge2": all(0 <= s < e <= len(back) and e - s >= 2 for s, e, t in r1),
+                    "bodies_within_len": all(0 <= b[1] < b[2] <= len(back) for b in b1),
+                    "panel_tokens_bounded": all(0 <= f < len(back) and 1 <= c for c, f in p1.values()),
+                    "aligned_bounded": len(a1) <= max(1, len(back) // 8) and all(o % 4 == 0 and o + 8 <= len(back) for o, x, y in a1),
+                }
+                bad = [k for k, v in checks.items() if not v]
+                if bad: violations.append(dict(case=idxc, kind=kind, seed=case_seed, offsets=offsets, trunc_to=trunc_to, error=f"invariant:{bad}"))
+                else: ok_cases += 1
+                print(f"FUZZ-CASE idx={idxc} kind={kind} seed={case_seed} offsets={offsets} trunc_to={trunc_to} mut_len={len(mut)} sha={sha(mut)} checks={checks} runs={len(r1)} bodies={len(b1)} panel_toks={len(p1)} aligned={len(a1)} status={'VIOLATION:' + str(bad) if bad else 'ok'}")
+            except CaseTimeout:
+                violations.append(dict(case=idxc, kind=kind, seed=case_seed, offsets=offsets, trunc_to=trunc_to, error="HANG>2s FINDING"))
+                print(f"FUZZ-CASE idx={idxc} kind={kind} seed={case_seed} offsets={offsets} trunc_to={trunc_to} status=HANG-FINDING")
+            except Exception as e:
+                violations.append(dict(case=idxc, kind=kind, seed=case_seed, offsets=offsets, trunc_to=trunc_to, error=f"EXCEPTION {type(e).__name__}: {e}"))
+                print(f"FUZZ-CASE idx={idxc} kind={kind} seed={case_seed} offsets={offsets} trunc_to={trunc_to} status=EXCEPTION-FINDING {type(e).__name__}: {e}")
+            finally:
+                signal.setitimer(signal.ITIMER_REAL, 0)
+        elapsed = time.monotonic() - t0
+        print(f"FUZZ-SUMMARY cases=12 ok={ok_cases} violations={len(violations)} records={violations} elapsed={elapsed:.3f}s budget<=45s master=Random(0xD173)")
+        ck(elapsed <= 45.0, f"fuzz wall elapsed={elapsed:.3f}s <=45s")
+        ck(violations == [], f"fuzz extractor invariants no-crash/no-hang/bounded violations={violations}")
+        ck(ok_cases == 12, f"fuzz ok cases={ok_cases}/12")
+        ck(sha(IMG.read_bytes()) == IMG_SHA, "production FD17 img untouched by fuzz")
+        # ---- seed ----
+        if args.seed:
+            orig = bytes(pe[SEED_OFF:SEED_OFF + 1])
+            seeded = bytearray(pe); seeded[SEED_OFF:SEED_OFF + 1] = b"x"
+            sp = SCRATCH / "seed-DisplayDxePE.bin"; sp.write_bytes(bytes(seeded))
+            scount = sp.read_bytes().count(b"read_ddi_id")
+            print(f"SEED expectation-flip patched 'r' @{SEED_OFF} orig={orig!r}->b'x' in {sp}; seeded b'read_ddi_id' count={scount} baseline=6")
+            ck(orig == b"r" and scount == 6, "seeded read_ddi_id count==baseline(6) expectation-flip (must FAIL; orig-anchor also asserted)")
+            ck(sha(IMG.read_bytes()) == IMG_SHA, "production FD17 img untouched by seed")
+        print(f"VERDICT={VERDICT}")
+        print(f"IMG_SHA={IMG_SHA} DD_PE={DD_PE_SHA} DD_PE_LEN={len(pe)} BODIES_N={len(bodies)} PANEL_DISTINCT={len(pt)} FUZZMASTER=Random(0xD173)")
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        shutil.rmtree(SCRATCH, ignore_errors=True)
+        absent = not SCRATCH.exists()
+        print(f"scratch {SCRATCH} absent={absent}")
+        if not absent: fails.append("scratch not absent")
+    if fails:
+        print(f"RESULT FAIL ({len(fails)} failures): {fails}"); return 1
+    print("RESULT PASS"); return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

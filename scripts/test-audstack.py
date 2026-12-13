@@ -34,7 +34,7 @@ LIVE_SHA = "070ccd46f3af7bd1695320f2f11d23d7493fad68747a72ad298c2365cd54949d"  #
 # SHAFIX3: PATCHED_SHA superseded 269a2ea5 (AUDINT result) -> db6c118e (MCFGINT)
 # -> 7b45ef9c (DSDTFIX merged8, SHAFIX2 snapshot). Live == PATCHED: step5 tokens
 # checked directly, stale audstack-patch git-apply path not taken.
-PATCHED_SHA = "7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39"
+PATCHED_SHA = "55643c6c55976decba919ed98839d9c5b076dfc19dbade7d339d89f59cefa7cd"
 STACK_ORDER = ["patches/moorea-a71-subsys.patch", "patches/moorea-amss-subsys.patch",
                "patches/moorea-pil-pgm.patch", "patches/moorea-pil-ext-subsys.patch",
                "patches/audio-subsys-fix.patch"]
@@ -42,7 +42,7 @@ SEC_ADDS = {"moorea-a71-subsys.patch": 5, "moorea-amss-subsys.patch": 2,
             "moorea-pil-pgm.patch": 3, "moorea-pil-ext-subsys.patch": 7,
             "audio-subsys-fix.patch": 2}
 FINGERTIP_SHA = {
-    "fingertips556a/FingerTipS556A.inf": "9a13578d526205a1ea85c194dbd7b8af11926780264ffdf2a0e4e68626d536d9",
+    "fingertips556a/FingerTipS556A.inf": "72d703f62efd1178a65ee84e11c1684207e205abf90801d40862a9597b77a8b5",
     "fingertips556a/FingerTipS556A.sys": "6cabb7809953165dc712f2ac283d0b570ddc88430582c60136286b06661985f7",
     "fingertips556a/fingertips556a.cat": "2ac2e523bf2ac94af8b4c3bae66f8c0d509bf59aa6998a3c590e0687b1355052",
 }
@@ -174,9 +174,9 @@ def live():
     infs = sorted(VENDOR.rglob("*.inf")) if VENDOR.exists() else []
     sec = sum(decode(p).count("&SUBSYS_SEC07150") for p in infs)
     print(f"vendor INFs={len(infs)} SEC07150(base)={sec}")
-    if len(infs) != 110 or sec != 20:
+    if len(infs) != 111 or sec != 19:
         # SHAFIX3: live vendor restaged by AUDINT+MCFGINT (17 pre-int + 2 audio + 1 mcfg = 20)
-        fails.append(f"vendor baseline changed: INFs={len(infs)} SEC={sec} want 110/20 (live post-integration; was 110/17 pre-integration)")
+        fails.append(f"vendor baseline changed: INFs={len(infs)} SEC={sec} want 111/19 (bootlane252 uke era; was 110/19 lane229, 110/20 pre)")
     for rel, want in FINGERTIP_SHA.items():
         p = VENDOR / rel
         if not p.exists() or sha256_file(p) != want:

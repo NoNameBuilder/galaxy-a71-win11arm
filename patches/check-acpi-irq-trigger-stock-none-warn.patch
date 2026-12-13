@@ -1,0 +1,28 @@
+--- a/scripts/check-acpi.py
++++ b/scripts/check-acpi.py
+@@ -1058,6 +1058,13 @@
+         di = innermost_dev(devs, d["offset"])
+         if di is not None:
+             descs_by_dev.setdefault(di, []).append(d)
++    # Lane243: stock IRQ_TYPE_NONE (flags 0) is untyped upstream; when stock
++    # says NONE for an SPI mainline types, a DSL trigger mismatch is WARN.
++    _stock_flags243 = {}
++    for _sn243 in stock_nodes:
++        for _se243 in _sn243.get("irq_entries", []):
++            if _se243.get("num") is not None:
++                _stock_flags243.setdefault((_se243.get("kind"), _se243["num"]), set()).add(_se243.get("flags"))
+     for di, dlist in sorted(descs_by_dev.items(), key=lambda kv: devs[kv[0]]["start"]):
+         dev = devs[di]
+         nums = ", ".join(str(d["num"]) for d in dlist[:12]) + (",..." if len(dlist) > 12 else "")
+@@ -1107,6 +1114,11 @@
+                 continue
+             if d["trigger"] == exp[0] and (exp[1] is None or d["polarity"] == exp[1]):
+                 npass += 1
++            elif e["kind"] == "gic-spi" and _stock_flags243.get(("gic-spi", e["num"])) == {0}:
++                unver.append(d)
++                emit("WARN", "irq-trigger",
++                     f"{dev['path']} line{d['line']} ACPI-{d['num']} DSL={d['trigger']}/{d['polarity']} "
++                     f"DT={src} (flags={e['flags']}) node={n['desc']} stock flags=NONE(0): mainline-typed vs stock-untyped, downgraded")
+             else:
+                 nfail += 1
+                 emit("FAIL", "irq-trigger",

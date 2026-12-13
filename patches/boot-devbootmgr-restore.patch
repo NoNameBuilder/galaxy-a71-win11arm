@@ -1,0 +1,10 @@
+--- a/Platforms/Samsung/a71Pkg/a71.dsc
++++ b/Platforms/Samsung/a71Pkg/a71.dsc
+@@ -137,6 +137,7 @@
+   UefiDecompressLib|MdePkg/Library/BaseUefiDecompressLib/BaseUefiDecompressLib.inf
+   FdtLib|MdePkg/Library/BaseFdtLib/BaseFdtLib.inf
+ 
++  DeviceBootManagerLib|a71Pkg/Library/DeviceBootManagerLib/DeviceBootManagerLib.inf
+ [Components]
+   #
+   # ACPI Tables (Windows variant: Moorea common tables + A71 DSDT from

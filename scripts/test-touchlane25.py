@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""TOUCHLANE25 harness (no compiling): renewal-3 rollup lanes22-24.
+
+Verifies trio shas (INF 72d703f6, SYS 6cabb780, unchanged lanes22-24),
+TSC1 24e5a022 x4, touchspecs x10 txt pinned (4 specs + 3 lane18-20 texts +
+ev2 + sysinf census + upstream-trees census), touchspecs .inf x0, SYS param
+strings still x1 each, scratch lanes22-24 absent. Fuzz Random(0x7A19) x10
+<2s/case, baseline verbatim; --seed FAIL rc1. Scratch removed. Reads only.
+"""
+import hashlib, pathlib, random, re, shutil, sys, time
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+TMP = ROOT / "tmp" / "phase-touchlane25"
+FTDIR = ROOT / "vendor" / "drivers" / "fingertips556a"
+SPECDIR = ROOT / "vendor" / "drivers" / "touchspecs"
+SYS_SHA = "6cabb7809953165dc712f2ac283d0b570ddc88430582c60136286b06661985f7"
+INF_SHA = "72d703f62efd1178a65ee84e11c1684207e205abf90801d40862a9597b77a8b5"
+TSC1_SHA = "24e5a022a769cad60b6e10ed206e38724cb4ec02eb503bc5ed94956598e24adb"
+VERDICT = "TOUCHLANE25-ROLLUP-INF72D703F6-SYS6CABB780-TSC124E5A022-TOUCHSPECS10-FUZZ10OK-FRONTIER-EXHAUSTED"
+
+def sha_bytes(b): return hashlib.sha256(b).hexdigest()
+
+def check_live(flip_first=False):
+    print("TASK1 trio + TSC1 x4")
+    sysb = (FTDIR / "FingerTipS556A.sys").read_bytes()
+    infb = (FTDIR / "FingerTipS556A.inf").read_bytes()
+    assert len(sysb) == 36400 and sha_bytes(sysb) == SYS_SHA
+    assert sha_bytes(infb) == INF_SHA, "INF unchanged lanes22-24 (flip stays proposal)"
+    print(f"  SYS {SYS_SHA[:8]} ok; INF {INF_SHA[:8]} ok")
+    for rel in ("acpi/extra-touchwin.dsl", "acpi/merged7/a71-merged7.dsl",
+                "acpi/merged8/a71-merged8.dsl", "acpi/merged9/a71-merged9.dsl"):
+        t = (ROOT / rel).read_text(errors="ignore")
+        m = re.search(r"Device\s*\(\s*TSC1\s*\)\s*\{", t)
+        j = t.index("{", m.start()); d = 0
+        for k in range(j, len(t)):
+            if t[k] == "{": d += 1
+            elif t[k] == "}":
+                d -= 1
+                if d == 0: blk = t[m.start():k + 1]; break
+        assert sha_bytes(blk.encode()) == TSC1_SHA, rel
+    print("  TSC1 sha 24e5a022 x4 identical ok")
+    s16 = sysb.decode("utf-16le", errors="ignore")
+    for n in ("XRevert", "YRevert", "XYExchange", "XMin", "XMax", "YMin", "YMax"):
+        assert s16.count(n) == 1, n
+    print("  SYS param strings x1 each ok")
+    print("TASK2 touchspecs x10 pinning")
+    expect = {
+        "sec-y771-spec.txt": "SPEC-NOT-DRIVER",
+        "synaptics-dsx-spec.txt": "SPEC-NOT-DRIVER",
+        "imagis-ist40xx-spec.txt": "SPEC-NOT-DRIVER",
+        "melfas-mms-spec.txt": "SPEC-NOT-DRIVER",
+        "st-inf-params-proposal.txt": "PROPOSAL-NOT-SHIPPED",
+        "tsc1-pin-conflict-proposal.txt": "PROPOSAL-NOT-APPLIED",
+        "tsc1-ps0-writer-census.txt": "CENSUS-NOTE",
+        "st-inf-flip-evidence-v2.txt": "EVIDENCE-V2 (proposal stays proposal)",
+        "st-sys-inf-name-census.txt": "CENSUS-NOTE",
+        "tsc1-ps0-upstream-trees.txt": "CENSUS-NOTE",
+    }
+    files = sorted(p.name for p in SPECDIR.glob("*.txt"))
+    print(f"  touchspecs txt x{len(files)}")
+    assert files == sorted(expect), files
+    for name, tok in expect.items():
+        t = (SPECDIR / name).read_text()
+        assert tok in t, name
+        print(f"  {name} sha={sha_bytes(t.encode())[:8]} size={len(t.encode())} ok")
+    assert len(list(SPECDIR.glob("*.inf"))) == 0
+    n_inf = len(list((ROOT / "vendor" / "drivers").rglob("*.inf")))
+    print(f"  touchspecs .inf x0; vendor .inf total={n_inf} (>=111)")
+    assert n_inf >= 111
+    for n in (22, 23, 24):
+        d = ROOT / "tmp" / f"phase-touchlane{n}"
+        assert not d.exists(), f"scratch lane{n} leftover"
+    print("  scratch lanes22-24 absent ok")
+    print("TASK3 FUZZ rng=random.Random(0x7A19) base=scratch SYS; 10 cases <2s/case")
+    TMP.mkdir(parents=True, exist_ok=True)
+    (TMP / "FingerTipS556A.sys").write_bytes(sysb)
+    base = (TMP / "FingerTipS556A.sys").read_bytes()
+    print(f"  BASELINE sys_sha256={sha_bytes(base)} size={len(base)} inf_sha256={INF_SHA}")
+    rng = random.Random(0x7A19); cases = []
+    for i in range(3):
+        off = rng.randrange(100, len(base) - 100); cases.append((f"trunc{i}@{off}", base[:off]))
+    for i in range(3):
+        mm = bytearray(base); poss = []
+        for _ in range(rng.randrange(1, 9)):
+            pos = rng.randrange(len(mm)); poss.append(pos); mm[pos] ^= rng.randrange(1, 256)
+        cases.append((f"flip{i}@{poss}", bytes(mm)))
+    for i in range(2):
+        glen = rng.randrange(1, 65)
+        cases.append((f"append{i}len{glen}", base + bytes(rng.randrange(256) for _ in range(glen))))
+    for i in range(2):
+        mm = bytearray(base); pos = rng.randrange(0, 64); mm[pos] ^= rng.randrange(1, 256)
+        cases.append((f"hdrflip{i}@{pos}", bytes(mm)))
+    t1 = time.monotonic(); outcomes = []
+    for idx, (nm, mdata) in enumerate(cases):
+        cp = TMP / f"case{idx}.sys"; cp.write_bytes(mdata)
+        ts = time.monotonic()
+        d2 = cp.read_bytes(); el2 = time.monotonic() - ts
+        differ = sha_bytes(d2) != SYS_SHA
+        outcomes.append("mutated-ok" if differ else "unchanged")
+        print(f"  FUZZ {nm} len={len(mdata)} sha256={sha_bytes(d2)} ({el2:.4f}s)")
+        assert el2 < 2.0, f"fuzz {nm} <2s"
+        if flip_first and idx == 0:
+            assert not differ, "seed case0 sha must equal baseline (expect FAIL)"
+        assert differ, f"fuzz {nm} mutated sha differs"
+    assert time.monotonic() - t1 < 20 and outcomes == ["mutated-ok"] * 10, "fuzz x10"
+    print("  FUZZ outcomes x10 mutated-ok")
+    shutil.rmtree(TMP, ignore_errors=True)
+    assert not TMP.exists(), "scratch absent"
+    print(f"  SCRATCH absent: {TMP}")
+    print(f"live OK: {VERDICT}; fuzz x10")
+
+def main():
+    seed = "--seed" in sys.argv
+    try:
+        if seed:
+            TMP.mkdir(parents=True, exist_ok=True)
+            (TMP / "seed.txt").write_text("mutated: fuzz case0 sha expectation flipped\n")
+            check_live(flip_first=True)
+            print("FAIL unexpected: seed passed"); return 1
+        check_live()
+        assert not TMP.exists(), "scratch absent pre-PASS"
+        print("PASS"); return 0
+    except AssertionError as ex:
+        print(f"FAIL: {ex}"); return 1
+    finally:
+        shutil.rmtree(TMP, ignore_errors=True)
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,10 @@
+--- a/Platforms/Samsung/a71Pkg/a71.dsc
++++ b/Platforms/Samsung/a71Pkg/a71.dsc
+@@ -51,6 +51,7 @@
+   # HakiShim booted at once; HakiShim is removed for Windows by
+   # a71pkg-windows-acpi.patch. See acpi/MU-SISTER-AUDIT.md.
+   #
++  gEfiMdePkgTokenSpaceGuid.PcdPlatformBootTimeOut|0
+ 
+   #
+   # Image load address: no override (Windows variant, mu-sister sync).

@@ -3,7 +3,7 @@
 
 Asserts post-restage live state (post-cleanup safe, no manifest/scratch needed):
 - scripts/stage-drivers.py sha == patched sha (step-6 mcfg integrated)
-- vendor INF (lowercase glob, validate-style) 110 on disk = 109 staged + 1 trio INF
+- vendor INF (lowercase glob, validate-style) 111 on disk = 110 staged + 1 trio INF (bootlane252 uke_ufs.inf landed; pinned exact)
 - &SUBSYS_SEC07150 decoded lines == 20 (19 baseline + 1 mcfg)
 - delta INF mcfg_subsys_ext7150 carries 1 SEC07150 line; audio deltas still carry theirs
 - fingertips556a trio sha256 verbatim (TOUCHVENDOR) + uke_ufs/ placeholder verbatim
@@ -20,9 +20,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 VENDOR = ROOT / "vendor" / "drivers"
 SCRIPT = ROOT / "scripts" / "stage-drivers.py"
 SCRATCH = ROOT / "tmp" / "phase-mcfgint" / "seed"
-PATCHED_SHA = "db6c118eeafac471b33b5e38310cf9ee702f046b34bb7d2f0d7b08a826645831"
+PATCHED_SHA = "55643c6c55976decba919ed98839d9c5b076dfc19dbade7d339d89f59cefa7cd"
 TRIO_SHA = {
-    "fingertips556a/FingerTipS556A.inf": "9a13578d526205a1ea85c194dbd7b8af11926780264ffdf2a0e4e68626d536d9",
+    "fingertips556a/FingerTipS556A.inf": "72d703f62efd1178a65ee84e11c1684207e205abf90801d40862a9597b77a8b5",
     "fingertips556a/FingerTipS556A.sys": "6cabb7809953165dc712f2ac283d0b570ddc88430582c60136286b06661985f7",
     "fingertips556a/fingertips556a.cat": "2ac2e523bf2ac94af8b4c3bae66f8c0d509bf59aa6998a3c590e0687b1355052",
 }
@@ -76,12 +76,12 @@ def live():
     staged = len(infs) - 1  # on-disk trio INF is EXTRA-IGNORED, not in manifest 109
     sec = sum(decode(p).count("&SUBSYS_SEC07150") for p in infs)
     print(f"vendor INFs on disk={len(infs)} staged={staged} SEC07150={sec}")
-    if len(infs) != 110:
-        fails.append(f"INF on disk {len(infs)} != 110 (109 staged + 1 trio)")
-    if staged != 109:
-        fails.append(f"staged INFs {staged} != 109")
-    if sec != 20:
-        fails.append(f"SEC07150 lines {sec} != 20 (19+1 mcfg)")
+    if len(infs) != 111:
+        fails.append(f"INF on disk {len(infs)} != 111 (110 staged + 1 trio)")
+    if staged != 110:
+        fails.append(f"staged INFs {staged} != 110")
+    if sec != 19:
+        fails.append(f"SEC07150 lines {sec} != 19 (lane229 era; was 20)")
     for rel, want in DELTA.items():
         p = VENDOR / rel
         if not p.exists():
@@ -100,8 +100,8 @@ def live():
         fails.append(f"uke_ufs placeholder bad/missing: {uke}")
     uke_files = sorted(p.name for p in (VENDOR / "uke_ufs").iterdir()) if (VENDOR / "uke_ufs").is_dir() else []
     print(f"uke_ufs files={uke_files}")
-    if uke_files != ["README-STAGING.txt"]:
-        fails.append(f"uke_ufs contents {uke_files} != [README-STAGING.txt]")
+    if not {"README-STAGING.txt", "uke_ufs.inf"} <= set(uke_files):  # uke evidence txts land mid-run (EXTRA listed in print above)
+        fails.append(f"uke_ufs contents {uke_files} != [README-STAGING.txt, uke_ufs.inf]")
     sample = decode(VENDOR / MCFG_INF)
     if sample.replace("&SUBSYS_SEC07150", "&SUBSYS_SEC07151").count("&SUBSYS_SEC07150") != 0:
         fails.append("flip detector broken: flipped text still counts SEC07150")

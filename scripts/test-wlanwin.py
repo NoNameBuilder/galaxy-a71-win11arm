@@ -226,8 +226,8 @@ def main():
           "AddVSC HWIDs QCA_SHB\\UART_H4_CHE + SystemBusQc\\SMD_BT")
 
     # services
-    check("AddService = QcBluetooth, 0x00000002, BTUART_Service" in bt
-          and "ServiceBinary = %13%\\qcbtfmuart7150.sys" in bt, "BT service QcBluetooth")
+    check("AddService = qcbtuart, 0x00000002, BTUART_Service" in bt
+          and "ServiceBinary = %13%\\qcbtfmuart7150.sys" in bt, "BT service qcbtuart (sys Services\qcbtuart\parameters lane317)")
     check(bt.count("AddService") == 1 and "AddService" not in btx, "BT ext has no service")
     check("AddService = qcwlan, 2, QcWlan.Service, QcWlan.EventLog" in wlan
           and "ServiceBinary  = %13%\\qcwlan7150.sys" in wlan, "WLAN service qcwlan")

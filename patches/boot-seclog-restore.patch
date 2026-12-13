@@ -1,0 +1,10 @@
+--- a/Platforms/Samsung/a71Pkg/a71.dsc
++++ b/Platforms/Samsung/a71Pkg/a71.dsc
+@@ -132,6 +132,7 @@
+   # overrides removed — SecLog is the UniXNU/sec_log debug channel and
+   # DeviceBootManagerLib only registered HakiShim first. Defaults from
+   # SiliciumPkg.dsc.inc apply, as on a52q/surya.
++  SerialPortLib|a71Pkg/Library/SecLogSerialPortLib/SecLogSerialPortLib.inf
+ 
+   UefiDecompressLib|MdePkg/Library/BaseUefiDecompressLib/BaseUefiDecompressLib.inf
+   FdtLib|MdePkg/Library/BaseFdtLib/BaseFdtLib.inf

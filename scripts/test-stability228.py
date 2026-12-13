@@ -1,0 +1,453 @@
+#!/usr/bin/env python3
+"""STABILITY228 harness (DSL-no-INF 5 ids adjudicated) (stdlib only): drivers-first census.
+
+Vendor driver INFs (vendor/drivers, 110 UTF-16LE) vs merged9 DSL HWIDs
+(read-only) and upstream proprietary-files.txt (a71-device/a71-common,
+single-file git show only). Two CatalogFile typo fixes (lane220, driver
+domain text):
+  Extensions/Audio/Device/qcauddev_ext7150.inf
+    before size=10904 sha12=c807f2232f63 CatalogFile=qcauddev7150_ext.cat
+    after  size=10904 sha12=e2e7852c6c1a CatalogFile=qcauddev_ext7150.cat
+  Extensions/Audio/AudMiniport/qcaudminiport_Extension7150.inf
+    before size=478906 sha12=e545d3bcdefc CatalogFile=qcaudminiportCLS_Extension7150.cat
+    after  size=478900 sha12=803d5183cc1b CatalogFile=qcaudminiport_extension7150.cat
+Fuzz Random(0xB228) on mutated scratch INF copies (decode+regex, never
+raise, <=2s/case); baseline SUMMARY verbatim; --seed flips first malformed
+case -> FAIL rc1. Scratch tmp/phase-stability228/ cleaned+verified absent.
+No compiles. patches/ census count line only (drivers first).
+"""
+import collections
+import hashlib
+import pathlib
+import random
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SCRATCH = ROOT / "tmp/phase-stability228"
+VENDOR = ROOT / "vendor/drivers"
+DSL = ROOT / "acpi/merged9/a71-merged9.dsl"
+SEED = 0xB228
+NCASES = 12
+HWID_RE = re.compile(r"(?:ACPI\\)?(QCOM[0-9A-F]{4}|VEN_QCOM)")
+CAT_RE = re.compile(r"CatalogFile(?:\.\w+)?\s*=\s*([^\r\n;]+)", re.I)  # lane222: .NT suffix + lowercase Catalogfile (supersedes lane220/221 none=6)
+FIXED = {
+    "vendor/drivers/Extensions/Audio/Device/qcauddev_ext7150.inf":
+        (10904, "e2e7852c6c1a", "qcauddev7150_ext.cat", "qcauddev_ext7150.cat"),
+    "vendor/drivers/Extensions/Audio/AudMiniport/qcaudminiport_Extension7150.inf":
+        (478900, "803d5183cc1b", "qcaudminiportCLS_Extension7150.cat", "qcaudminiport_extension7150.cat"),
+}
+EXP_DSL_NO_INF = ["QCOM1409", "QCOM1471", "QCOM149F", "QCOM2466", "QCOM24A5"]
+EXP_SRC_ABSENT = [("vendor/drivers/Drivers/Audio/AudMiniport/qcaudminiport_Base7150.inf", "qcaudminiportti7150.sys"),
+                  ("vendor/drivers/Drivers/Audio/Device/qcauddev7150.inf", "qcauddevti7150.sys")]
+# Plain [SourceDisksFiles] only; arch-section qcdx12arm32um7150.dll ref (DXKM) briefed, not counted.
+EXP_PROP = {"a71-device": (428, sorted(["Bluetooth_cal.acdb", "Codec_cal.acdb", "General_cal.acdb",
+                                        "Global_cal.acdb", "Handset_cal.acdb", "Hdmi_cal.acdb",
+                                        "Headset_cal.acdb", "Speaker_cal.acdb", "workspaceFile.qwsp"])),
+            "a71-common": (721, sorted(["Data.msc", "apbtfw11.tlv", "apnv11.bin", "bdwlan.bin",
+                                       "ipa_fws.elf", "libdsp_streamer_skel.so"]))}
+
+
+def read_inf_bytes(b):
+    return b.decode("utf-16", errors="replace")
+
+
+def main():
+    t0 = time.time()
+    seed_mode = "--seed" in sys.argv[1:]
+    fails = []
+    SCRATCH.mkdir(parents=True, exist_ok=True)
+    try:
+        # --- Census ---
+        infs = sorted(VENDOR.rglob("*.inf"))
+        patch_count = len(list((ROOT / "patches").glob("*.patch")))
+        print(f"DRV-CENSUS infs={len(infs)} patchesCountLine={patch_count}")
+        if len(infs) != 110 or patch_count != 83:
+            fails.append(f"census drift infs={len(infs)} patches={patch_count} expect 110/83")
+        bom = sum(1 for p in infs if p.read_bytes()[:2] == b"\xff\xfe")
+        print(f"DRV-ENC utf16BOM={bom}/110")
+        if bom != 110:
+            fails.append(f"utf16 BOM count {bom} != 110")
+        remote = [p for p in infs if p.name == "qcremotefs7150.inf"]
+        rshas = {hashlib.sha256(p.read_bytes()).hexdigest()[:12] for p in remote}
+        print(f"DRV-DUP qcremotefs7150.inf x{len(remote)} sha12s={sorted(rshas)}")
+        if len(remote) != 3 or rshas != {"2b875b4d2c75"}:
+            fails.append(f"remotefs dup drift n={len(remote)} shas={rshas}")
+
+        # --- Fixed CatalogFile tokens/shas (before recorded in docstring) ---
+        for rel, (exp_size, exp_sha12, old_tok, new_tok) in FIXED.items():
+            p = ROOT / rel
+            b = p.read_bytes()
+            txt = read_inf_bytes(b)
+            m = CAT_RE.search(txt)
+            got_cat = m.group(1).strip().strip('"') if m else "<none>"
+            ok = (p.stat().st_size == exp_size and hashlib.sha256(b).hexdigest()[:12] == exp_sha12
+                  and got_cat == new_tok and old_tok not in txt and (p.parent / new_tok).exists())
+            print(f"DRV-FIX {rel} size={p.stat().st_size} sha12={hashlib.sha256(b).hexdigest()[:12]} catalog={got_cat} resolves={ok}")
+            if not ok:
+                fails.append(f"lane220 fix drift {rel} catalog={got_cat}")
+
+        # --- CatalogFile + SourceDisksFiles classification (case-insensitive) ---
+        all_lowers = {q.name.lower() for q in VENDOR.rglob("*") if q.is_file()}
+        cat_cls = collections.Counter()
+        nocat = []
+        src_cls = collections.Counter()
+        src_absent = []
+        inf_hw = {}
+        for p in infs:
+            rel = str(p.relative_to(ROOT))
+            txt = read_inf_bytes(p.read_bytes())
+            inf_hw[rel] = set(HWID_RE.findall(txt))
+            adj = {q.name.lower() for q in p.parent.iterdir() if q.is_file()}
+            m = CAT_RE.search(txt)
+            if not m:
+                cat_cls["none"] += 1
+                nocat.append(rel)
+            else:
+                cat = m.group(1).strip().strip('"')
+                if cat.lower() in adj:
+                    cat_cls["adjacent"] += 1
+                elif cat.lower() in all_lowers:
+                    cat_cls["elsewhere"] += 1
+                else:
+                    cat_cls["absent"] += 1
+            sec = re.search(r"\[SourceDisksFiles\](.*?)(?=\n\[|\Z)", txt, re.S)
+            if sec:
+                for line in sec.group(1).splitlines():
+                    line = line.strip()
+                    if not line or line.startswith(";"):
+                        continue
+                    fn = line.split("=")[0].strip().strip('"')
+                    if not fn:
+                        continue
+                    if fn.lower() in adj:
+                        src_cls["adjacent"] += 1
+                    elif fn.lower() in all_lowers:
+                        src_cls["elsewhere"] += 1
+                    else:
+                        src_cls["absent"] += 1
+                        src_absent.append((rel, fn))
+        print(f"DRV-CATALOG cls={dict(cat_cls)} nocat={nocat}")
+        if dict(cat_cls) != {"adjacent": 110}:
+            fails.append(f"catalog classification drift {dict(cat_cls)} expect adjacent110/none0 wide-regex (lane220 none=6 superseded: 3x CatalogFile.NT + 3x lowercase Catalogfile)")
+        print(f"DRV-SOURCEDISKS cls={dict(src_cls)} absent={src_absent}")
+        if dict(src_cls) != {"adjacent": 208, "elsewhere": 310, "absent": 2} or \
+                sorted(src_absent) != sorted(EXP_SRC_ABSENT):
+            fails.append(f"sourcedisks drift {dict(src_cls)} absent={src_absent} (TI/arm32 payloads: brief to drivers domain, no text fix)")
+
+        # --- HWID cross-check vs merged9 DSL (read-only) ---
+        allhw = set().union(*inf_hw.values()) if inf_hw else set()
+        dsl_txt = DSL.read_text(errors="replace")
+        cids = set(re.findall(r'"(QCOM[0-9A-F]{4})"', dsl_txt))
+        qcom_only = allhw - {"VEN_QCOM"}
+        dsl_no_inf = sorted(cids - qcom_only)
+        ven_infs = [r for r, hs in inf_hw.items() if "VEN_QCOM" in hs]
+        nohw_infs = [r for r, hs in inf_hw.items() if not hs]
+        orphan_infs = [r for r, hs in inf_hw.items() if (hs - {"VEN_QCOM"}) and not ((hs - {"VEN_QCOM"}) & cids)]
+        print(f"DRV-HWID distinct={len(allhw)} qcom+ven matched={len(cids & qcom_only)}/{len(cids)} dslNoInf={dsl_no_inf} infOnly={len(qcom_only - cids)} venInfs={len(ven_infs)} noHwidInfs={len(nohw_infs)} orphanInfs={len(orphan_infs)}")
+        print(f"DRV-SUMMARY-BASELINE infs=110 utf16=110 catalogAdjacent=110 catalogNone=0 srcAbsent=2 dslMatched=64/69 dslNoInf={len(dsl_no_inf)} ven={len(ven_infs)} noHwid={len(nohw_infs)} orphan={len(orphan_infs)}")
+        if dsl_no_inf != EXP_DSL_NO_INF or len(cids & qcom_only) != 64 or len(qcom_only - cids) != 64 \
+                or len(ven_infs) != 32 or len(nohw_infs) != 6 or len(orphan_infs) != 26:
+            fails.append(f"HWID cross-check drift dslNoInf={dsl_no_inf} matched={len(cids & qcom_only)} infOnly={len(qcom_only - cids)} ven={len(ven_infs)} noHwid={len(nohw_infs)} orphan={len(orphan_infs)}")
+
+        # --- [Version] header census: Class (normalized lower), Provider, DriverVer ---
+        hdr_cls = collections.Counter()
+        noprov = []
+        nodriverver = []
+        for rel in sorted(inf_hw):
+            txt = read_inf_bytes((ROOT / rel).read_bytes())
+            m = re.search(r"^Class\s*=\s*([^\r\n;]+)", txt, re.M)
+            hdr_cls[m.group(1).strip().lower() if m else "<none>"] += 1
+            if not re.search(r"^Provider\s*=", txt, re.M):
+                noprov.append(rel)
+            if not re.search(r"^DriverVer\s*=", txt, re.M):
+                nodriverver.append(rel)
+        exp_hdr = {"system": 57, "extension": 21, "camera": 5, "net": 4, "softwarecomponent": 4, "usbdevice": 4,
+                   "bluetooth": 2, "computer": 2, "hidclass": 2, "media": 2, "ports": 2, "battery": 1,
+                   "display": 1, "nettrans": 1, "sensor": 1, "usb": 1}
+        exp_noprov = ["vendor/drivers/Drivers/Audio/AudMiniport/qcaudminiport_Base7150.inf",
+                      "vendor/drivers/Extensions/Audio/AudMiniport/qcaudminiport_Extension7150.inf"]
+        print(f"DRV-HEADER classes={dict(sorted(hdr_cls.items()))} noprov={noprov} nodriverver={nodriverver}")
+        if dict(hdr_cls) != exp_hdr or noprov != exp_noprov or nodriverver:
+            fails.append(f"[Version] header drift classes={dict(hdr_cls)} noprov={noprov} nodriverver={nodriverver}")
+
+        # --- ServiceBinary=%13%\\ targets classification ---
+        sb_cls = collections.Counter()
+        sb_absent = []
+        for rel in sorted(inf_hw):
+            pth = ROOT / rel
+            txt = read_inf_bytes(pth.read_bytes())
+            adj = {q.name.lower() for q in pth.parent.iterdir() if q.is_file()}
+            for m in re.finditer(r"ServiceBinary\s*=\s*%13%\\([^\r\n;]+)", txt):
+                fn = m.group(1).strip()
+                if fn.lower() in adj:
+                    sb_cls["adjacent"] += 1
+                elif fn.lower() in all_lowers:
+                    sb_cls["elsewhere"] += 1
+                else:
+                    sb_cls["absent"] += 1
+                    sb_absent.append((rel, fn))
+        inbox = {(r, f) for r, f in sb_absent if f.lower() == "wudfrd.sys"}
+        vendor_absent = sorted(set(sb_absent) - inbox)
+        print(f"DRV-SERVICEBINARY cls={dict(sb_cls)} vendorAbsentUnique={vendor_absent} inboxAbsent={sorted(inbox)}")
+        exp_vendor_absent = [("vendor/drivers/Drivers/Audio/AudMiniport/qcaudminiport_Base7150.inf", "qcaudminiportti7150.sys"),
+                             ("vendor/drivers/Drivers/Audio/Device/qcauddev7150.inf", "qcauddevti7150.sys")]
+        if dict(sb_cls) != {"adjacent": 94, "absent": 4} or vendor_absent != exp_vendor_absent or len(inbox) != 1:
+            fails.append(f"ServiceBinary drift cls={dict(sb_cls)} vendorAbsent={vendor_absent} inbox={sorted(inbox)} (TI sys variant unknown: brief drivers domain, no text fix)")
+
+        # --- Upstream proprietary-files overlap (single-file git show) ---
+        vfiles = {p.name for p in VENDOR.rglob("*") if p.is_file()}
+        for repo, (exp_entries, exp_overlap) in EXP_PROP.items():
+            r = subprocess.run(["nice", "-n", "10", "git", "-C", str(ROOT / f"tmp/srcdiff/{repo}"),
+                                "show", "HEAD:proprietary-files.txt"],
+                               capture_output=True, text=True, timeout=120)
+            entries = [l.strip().lstrip("-") for l in r.stdout.splitlines()
+                       if l.strip() and not l.strip().startswith("#")]
+            bases = {pathlib.PurePosixPath(e.split(";")[0].split(":")[0]).name for e in entries}
+            overlap = sorted(bases & vfiles)
+            print(f"DRV-PROP {repo} rc={r.returncode} entries={len(entries)} overlap={overlap}")
+            if r.returncode != 0 or len(entries) != exp_entries or overlap != exp_overlap:
+                fails.append(f"proprietary overlap drift {repo} entries={len(entries)} overlap={overlap}")
+
+        # --- Node proposals: timer QCOM1403 / watchdog QCOM1404 / SPSS QCOM1499 ---
+        dsl_now = DSL.read_text(errors="replace") if False else (ROOT / "acpi/merged9/a71-merged9.dsl").read_text(errors="replace")
+        counts_1499 = {tok: dsl_now.count(tok) for tok in ("QCOM1403", "QCOM1404", "QCOM1499")}
+        print(f"NODEPROPOSAL DSL counts={counts_1499} (expect all 0, merged9 read-only)")
+        if any(counts_1499.values()):
+            fails.append(f"node proposal DSL presence drift {counts_1499} (proposal landed outside this lane?)")
+        timer_inf = "vendor/drivers/Drivers/HALs/Timer/HalExtQCTimer7150.inf"
+        wdog_inf = "vendor/drivers/Drivers/HALs/WatchDog/HalExtQCWdogTimer7150.inf"
+        subsys_inf = "vendor/drivers/Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.inf"
+        exp_lines = {timer_inf: ["QC_TIMERS, ACPI\\QCOM1403", "VEN_QCOM&DEV_100A"],
+                     wdog_inf: ["QC_TIMERS, ACPI\\QCOM1404", "VEN_QCOM&DEV_100B"],
+                     subsys_inf: ["QCOM1499"]}
+        for rel, toks in exp_lines.items():
+            txt_i = read_inf_bytes((ROOT / rel).read_bytes())
+            ok_i = all(tok in txt_i for tok in toks)
+            print(f"NODEPROPOSAL INF {rel} tokensOK={ok_i} expect={toks}")
+            if not ok_i:
+                fails.append(f"node proposal INF token drift {rel}")
+        # Upstream sdmmagpie.dtsi single-file fetch (sm7150-kernel pinned HEAD lane219)
+        r_up = subprocess.run(["nice", "-n", "10", "git", "-C", str(ROOT / "tmp/srcdiff/sm7150-kernel"),
+                               "show", "HEAD:arch/arm64/boot/dts/qcom/sdmmagpie.dtsi"],
+                              capture_output=True, text=True, timeout=180)
+        up = r_up.stdout
+        exp_up = ["timer@0x17c20000", 'compatible = "arm,armv7-timer-mem"', "reg = <0x17c20000 0x1000>",
+                  "frame-number = <0>", "qcom,wdt@17c10000", 'compatible = "qcom,msm-watchdog"',
+                  "reg = <0x17c10000 0x1000>", "sp_mem: sp_region", "SPSS-HLOS ION shared mem",
+                  'compatible = "shared-dma-pool"']
+        missing_up = [s for s in exp_up if s not in up]
+        spss_device_compat = up.count('compatible = "qcom,spss')
+        print(f"NODEPROPOSAL UPSTREAM sdmmagpie.dtsi rc={r_up.returncode} bytes={len(up.encode())} sha12={hashlib.sha256(up.encode()).hexdigest()[:12]} missing={missing_up} spssDeviceCompat={spss_device_compat}")
+        if r_up.returncode != 0 or missing_up or spss_device_compat != 0:
+            fails.append(f"upstream dts evidence drift rc={r_up.returncode} missing={missing_up} spssCompat={spss_device_compat}")
+        print("NODEPROPOSAL-ADJUDICATION timer=QCOM1403 GROUNDED(dts timer@0x17c20000+HalExtINF,DSLabsent) watchdog=QCOM1404 GROUNDED(dts qcom,wdt@17c10000+HalExtINF,DSLabsent) spss=QCOM1499 NOT-GROUNDED-AS-DEVICE(dts memory-region-only+subsysINFclaim) landing=proposal-only(DSL read-only; ACPI domain patch discipline)")
+
+        # --- Open-blocker registry (asserted knowns, no invented fixes) ---
+        def cat_has(cat_rel, toks):
+            b = (ROOT / cat_rel).read_bytes()
+            got = {tok: (tok.encode("utf-16le") in b) for tok in toks}
+            print(f"REGISTRY-CAT {cat_rel} sha12={hashlib.sha256(b).hexdigest()[:12]} tokens={got}")
+            return got
+        g = cat_has("vendor/drivers/Drivers/Graphics/DXKM/qcdx7150.cat",
+                    ["qcvidencmfth2647180.dll", "qcvidencarm64xum7180.dll"])
+        bt = cat_has("vendor/drivers/Drivers/Bluetooth/BTFMUART/qcbtfmuart7150.cat",
+                     ["qcbtfmuart8150.inf", "qcbtfmuart8150.sys", "subsys_hdka8150"])
+        tree = cat_has("vendor/drivers/Drivers/SOC/TrEE/QcTrEE7150.cat",
+                       ["qctree8150.sys", "acpi\\qcom0576"])
+        touch_cat = cat_has("vendor/drivers/fingertips556a/fingertips556a.cat",
+                            ["fingertips556a.inf", "fingertips556a.sys", "acpi\\stft556a"])
+        if not (all(g.values()) and all(bt.values()) and all(tree.values()) and all(touch_cat.values())):
+            fails.append(f"registry cat token drift gpu={g} bt={bt} tree={tree} touch={touch_cat}")
+        print("REGISTRY-CATS gpu=qcdx7150.cat members-are-7180-names bt=qcbtfmuart7150.cat members-are-8150 tree=QcTrEE7150.cat member-qctree8150+hwid-qcom0576 touch=fingertips556a.cat lowercase-members")
+        # Touch cat stale-by-construction: cat sha pinned lane1-era while INF token-edited (lane7 known cost)
+        touch_inf_sha = hashlib.sha256((ROOT / "vendor/drivers/fingertips556a/FingerTipS556A.inf").read_bytes()).hexdigest()
+        touch_cat_sha = hashlib.sha256((ROOT / "vendor/drivers/fingertips556a/fingertips556a.cat").read_bytes()).hexdigest()
+        print(f"REGISTRY-TOUCHCAT infSha={touch_inf_sha[:12]} catSha={touch_cat_sha[:12]} catStaleByConstruction=inf-edited-after-cat")
+        if touch_cat_sha != "2ac2e523bf2ac94af8b4c3bae66f8c0d509bf59aa6998a3c590e0687b1355052":
+            fails.append(f"touch cat sha drift {touch_cat_sha}")
+        # UFS: no host INF anywhere; uke_ufs placeholder only
+        ufs_infs = [str(pp) for pp in VENDOR.rglob("*.inf") if "ufs" in pp.name.lower()]
+        ufs_content = [str(pp) for pp in VENDOR.rglob("*.inf")
+                       if "ufs" in read_inf_bytes(pp.read_bytes()).lower()]
+        uke_dir = VENDOR / "uke_ufs"
+        uke_files = sorted((q.name, q.stat().st_size) for q in uke_dir.iterdir() if q.is_file())
+        print(f"REGISTRY-UFS infBasenames={ufs_infs} infContent={ufs_content} uke_ufs={uke_files}")
+        if ufs_infs or ufs_content or uke_files != [("README-STAGING.txt", 237)]:
+            fails.append(f"UFS registry drift basenames={ufs_infs} content={ufs_content} uke={uke_files}")
+        # WiFi/BT firmware refs: adjacent-present (folded 'name gaps' NOT proven host-side; staging layer unknown)
+        fw_expect = {"vendor/drivers/Drivers/WLAN/qcwlan7150.inf": ["WLANMDSP.MBN", "bdwlan.bin", "Data.msc"],
+                     "vendor/drivers/Drivers/Bluetooth/BTFMUART/qcbtfmuart7150.inf":
+                         ["apbtfw10.tlv", "apbtfw11.tlv", "apnv10.bin", "apnv11.bin", "crbtfw11.tlv",
+                          "crbtfw20.tlv", "crbtfw21.tlv", "crnv11.bin", "crnv20.bin", "crnv21.bin"]}
+        for rel, names in fw_expect.items():
+            pth = ROOT / rel
+            adj = {q.name.lower() for q in pth.parent.iterdir() if q.is_file()}
+            miss = [n for n in names if n.lower() not in adj]
+            print(f"REGISTRY-FW {rel} adjacentMissing={miss} (expect none; staging-copy gaps unknown plainly)")
+            if miss:
+                fails.append(f"firmware ref drift {rel} missing={miss}")
+        print("REGISTRY-SUMMARY ufsHostInf=ABSENT gpuCat7180=PINNED btCat8150=PINNED treeCatMismatch=PINNED touchCatStale=PINNED wifiBtFwAdjacent=ALL-PRESENT")
+
+        # --- Checker text-rules vs upstream bindings (checker live read-only) ---
+        checker_txt = (ROOT / "scripts/check-acpi.py").read_text(errors="replace")
+        m_irq = re.search(r"DT_IRQ_TYPE = \{([^}]+)\}", checker_txt)
+        exp_irq_types = {"IRQ_TYPE_NONE": 0, "IRQ_TYPE_EDGE_RISING": 1, "IRQ_TYPE_EDGE_FALLING": 2,
+                         "IRQ_TYPE_EDGE_BOTH": 3, "IRQ_TYPE_LEVEL_HIGH": 4, "IRQ_TYPE_LEVEL_LOW": 8}
+        got_irq_types = {k: int(v) for k, v in re.findall(r'"(IRQ_TYPE_[A-Z_]+)":\s*(\d+)', m_irq.group(1))} if m_irq else {}
+        print(f"CHKBIND DT_IRQ_TYPE checker={got_irq_types}")
+        if got_irq_types != exp_irq_types:
+            fails.append(f"checker DT_IRQ_TYPE drift {got_irq_types}")
+        def upstream_show(path):
+            r = subprocess.run(["nice", "-n", "10", "git", "-C", str(ROOT / "tmp/srcdiff/sm7150-kernel"),
+                                "show", f"HEAD:{path}"], capture_output=True, text=True, timeout=180)
+            return r
+        r_irqh = upstream_show("include/dt-bindings/interrupt-controller/irq.h")
+        exp_irqh = ["#define IRQ_TYPE_NONE\t\t0", "#define IRQ_TYPE_EDGE_RISING\t1",
+                    "#define IRQ_TYPE_EDGE_FALLING\t2", "#define IRQ_TYPE_LEVEL_HIGH\t4",
+                    "#define IRQ_TYPE_LEVEL_LOW\t8"]
+        miss_irqh = [s for s in exp_irqh if s not in r_irqh.stdout]
+        # EDGE_BOTH is expression form upstream
+        both_ok = "#define IRQ_TYPE_EDGE_BOTH\t(IRQ_TYPE_EDGE_FALLING | IRQ_TYPE_EDGE_RISING)" in r_irqh.stdout
+        print(f"CHKBIND irq.h rc={r_irqh.returncode} missing={miss_irqh} edgeBothExpr={both_ok}")
+        if r_irqh.returncode != 0 or miss_irqh or not both_ok:
+            fails.append(f"upstream irq.h drift missing={miss_irqh} both={both_ok}")
+        r_gic = upstream_show("include/dt-bindings/interrupt-controller/arm-gic.h")
+        print(f"CHKBIND arm-gic.h rc={r_gic.returncode} GIC_SPIdef={'#define GIC_SPI 0' in r_gic.stdout} GIC_PPIdef={'#define GIC_PPI 1' in r_gic.stdout}")
+        if r_gic.returncode != 0 or "#define GIC_SPI 0" not in r_gic.stdout or "#define GIC_PPI 1" not in r_gic.stdout:
+            fails.append("upstream arm-gic.h GIC_SPI/PPI define drift")
+        r_pdcb = upstream_show("Documentation/devicetree/bindings/interrupt-controller/qti,pdc.txt")
+        pb = r_pdcb.stdout
+        print(f"CHKBIND qti,pdc.txt rc={r_pdcb.returncode} sdmmagpieCompat={chr(34)+'qcom,pdc-sdmmagpie'+chr(34) in pb} pdcPins={'qcom,pdc-pins' in pb} pdcRangesCount={pb.count('qcom,pdc-ranges')} cells3={'Value must be 3.' in pb}")
+        if r_pdcb.returncode != 0 or '"qcom,pdc-sdmmagpie"' not in pb or "qcom,pdc-pins" not in pb or pb.count("qcom,pdc-ranges") != 0:
+            fails.append("upstream qti,pdc binding drift")
+        r_pm = upstream_show("arch/arm64/boot/dts/qcom/sdmmagpie.dtsi")
+        pm = r_pm.stdout
+        n_wp_gs = pm.count("<&pdc GIC_SPI")
+        n_wp_dig = len(re.findall(r"<&pdc \d+", pm))
+        print(f"CHKBIND upstream sdmmagpie.dtsi rc={r_pm.returncode} pdcGicSpiRefs={n_wp_gs} digitRefs={n_wp_dig} pdcRanges={pm.count('pdc-ranges')} pdcPins={pm.count('pdc-pins')} compatSdmmagpie={chr(34)+'qcom,pdc-sdmmagpie'+chr(34) in pm}")
+        if r_pm.returncode != 0 or n_wp_gs != 3 or n_wp_dig != 0 or pm.count("pdc-ranges") != 0:
+            fails.append(f"upstream sdmmagpie pdc form drift gs={n_wp_gs} dig={n_wp_dig}")
+        # Local mainline dialect the checker was built for
+        local_pm = pathlib.Path("/home/signalss/a71-mainline/arch/arm64/boot/dts/qcom/sm7150.dtsi")
+        local_txt = local_pm.read_text(errors="replace") if local_pm.is_file() else ""
+        exp_triples = "qcom,pdc-ranges = <0 480 94>, <94 609 31>, <125 63 1>;"
+        print(f"CHKBIND local sm7150.dtsi exists={local_pm.is_file()} triplesExact={exp_triples in local_txt} rangesCount={local_txt.count('qcom,pdc-ranges')}")
+        if exp_triples not in local_txt:
+            fails.append("local sm7150.dtsi pdc-ranges triples drift")
+        ref_pat = ('\\s+(\\d+)\\b' in checker_txt)  # parse_pdc digit-form ref pattern
+        print(f"CHKBIND checker parse_pdc refPatternDigitOnly={ref_pat} checkerUsesRanges={'qcom,pdc-ranges' in checker_txt} checkerUsesPins={'qcom,pdc-pins' in checker_txt}")
+        print("CHKBIND-ADJUDICATION irqTypes=MATCH-upstream6/6 gicDefs=MATCH checkerPdcDialect=local-mainline-ranges-triples upstreamStockDialect=pins-binding+<&pdc GIC_SPI n>refs(NOT digit-form) proposal=checker-domain-optionally-accept-GIC_SPI-ref-form(brief-only)")
+        if "qcom,pdc-ranges" not in checker_txt:
+            fails.append("checker parse_pdc ranges token vanished")
+
+        # --- DSL-no-INF ids: roles in merged9 (read-only) + INF coverage + upstream dts ---
+        dsl_txt228 = (ROOT / "acpi/merged9/a71-merged9.dsl").read_text(errors="replace")
+        exp_hid = {"QCOM1409": 2, "QCOM1471": 1, "QCOM149F": 1, "QCOM2466": 1, "QCOM24A5": 1}
+        got_hid = {tok: len(re.findall(rf'_HID, "{tok}"', dsl_txt228)) for tok in exp_hid}
+        cid146c = len(re.findall(r'_CID, "QCOM146C"', dsl_txt228))
+        sen2_at = dsl_txt228.find("Device (SEN2)")
+        sen2_blk = dsl_txt228[sen2_at:sen2_at + 600] if sen2_at >= 0 else ""
+        bth0_at = dsl_txt228.find("Device (BTH0)")
+        bth0_blk = dsl_txt228[bth0_at:bth0_at + 800] if bth0_at >= 0 else ""
+        sensors_txt = read_inf_bytes((ROOT / "vendor/drivers/Drivers/Sensors/SSC/qcSensors7150.inf").read_bytes())
+        smmu_txt = read_inf_bytes((ROOT / "vendor/drivers/Drivers/SOC/SMMU/qcsmmu7150.inf").read_bytes())
+        print(f"NOINF DSL HIDcounts={got_hid} CID146C={cid146c} SEN2blk={('QCOM149F' in sen2_blk and 'QCOM146C' in sen2_blk)} BTH0blk={('QCOM1471' in bth0_blk and 'UAR4' in bth0_blk)}")
+        print(f"NOINF INF qcSensors146C={'QCOM146C' in sensors_txt} qcsmmuHWIDs={sorted(set(HWID_RE.findall(smmu_txt)))}")
+        if got_hid != exp_hid or cid146c != 1 or "QCOM149F" not in sen2_blk or "QCOM146C" not in sen2_blk \
+                or "QCOM1471" not in bth0_blk or "QCOM146C" not in sensors_txt:
+            fails.append(f"DSL-no-INF role drift hid={got_hid} cid146c={cid146c}")
+        still_no_inf = [tok for tok in exp_hid if tok in qcom_only]
+        print(f"NOINF stillNoINF={still_no_inf} (expect none of the 5 in INF HWID set)")
+        if still_no_inf:
+            fails.append(f"DSL-no-INF set changed {still_no_inf}")
+        def up_show228(path):
+            r = subprocess.run(["nice", "-n", "10", "git", "-C", str(ROOT / "tmp/srcdiff/sm7150-kernel"),
+                                "show", f"HEAD:{path}"], capture_output=True, text=True, timeout=180)
+            return r
+        r_sd = up_show228("arch/arm64/boot/dts/qcom/sdmmagpie.dtsi")
+        exp_sd = ["bluetooth: bt_wcn3990", "sdhc_1: sdhci@7c4000", 'compatible = "qcom,sdhci-msm-v5"',
+                  "ufshc1 = &ufshc_mem", "qcom,ssctl-instance-id"]
+        miss_sd = [s for s in exp_sd if s not in r_sd.stdout]
+        print(f"NOINF upstream sdmmagpie rc={r_sd.returncode} missing={miss_sd}")
+        if r_sd.returncode != 0 or miss_sd:
+            fails.append(f"upstream sdmmagpie tokens drift missing={miss_sd}")
+        r_smmu = up_show228("arch/arm64/boot/dts/qcom/msm-arm-smmu-sdmmagpie.dtsi")
+        exp_smmu = ["apps-smmu@0x15000000", 'compatible = "qcom,qsmmu-v500"']
+        miss_smmu = [s for s in exp_smmu if s not in r_smmu.stdout]
+        print(f"NOINF upstream smmu rc={r_smmu.returncode} missing={miss_smmu}")
+        if r_smmu.returncode != 0 or miss_smmu:
+            fails.append(f"upstream smmu tokens drift missing={miss_smmu}")
+        r07_local = pathlib.Path("/home/signalss/a71-mainline/linux-android/arch/arm64/boot/dts/samsung/sm7150-sec-a71-eur-overlay-r07.dts")
+        r07_txt = r07_local.read_text(errors="replace") if r07_local.is_file() else ""
+        print(f"NOINF r07overlay(local==upstream a71-kernel lane219) ssc_core={r07_txt.count('ssc_core')} ufsHits={r07_txt.lower().count('ufs')} sdhcHits={r07_txt.lower().count('sdhc')}")
+        if r07_txt.count("ssc_core") < 1 or r07_txt.lower().count("ufs") < 1:
+            fails.append("r07 overlay ssc/ufs token drift")
+        print("NOINF-ADJUDICATION QCOM1409=MMU0 apps-smmu grounded-dts INF-claims-QCOM0200-only(mismatch-known) QCOM1471=BTH0 bt_wcn3990 grounded QCOM149F=SEN2 CID-QCOM146C INF-covered QCOM2466=SDC2 sdhc grounded QCOM24A5=UFS0 ufshc grounded+registry-noINF")
+
+        # --- Fuzz mutated scratch INF copies ---
+        rng = random.Random(SEED)
+        classes = ["truncate", "byteflip", "line-delete", "garbage"]
+        rows = []
+        flipped = False
+        for ci in range(NCASES):
+            caseid = f"case{ci:02d}"
+            cls = classes[ci % 4]
+            src = rng.choice(infs)
+            data = bytearray(src.read_bytes())
+            if cls == "truncate" and data:
+                data = data[:rng.randrange(len(data))]
+            elif cls == "byteflip" and data:
+                for _ in range(8):
+                    data[rng.randrange(len(data))] ^= 0xFF
+            elif cls == "line-delete" and data:
+                txt = read_inf_bytes(bytes(data)).splitlines()
+                if txt:
+                    del txt[rng.randrange(len(txt))]
+                data = bytearray("\n".join(txt).encode("utf-16"))
+            elif cls == "garbage":
+                data = bytearray(rng.randbytes(512))
+            mutant = SCRATCH / f"{caseid}.inf"
+            mutant.write_bytes(bytes(data))
+            t1 = time.time()
+            try:
+                txt = read_inf_bytes(mutant.read_bytes())
+                cat_ok = CAT_RE.search(txt) is not None
+                hw_ok = HWID_RE.search(txt) is not None
+                verdict = "parse-ok" if (cat_ok or hw_ok) else "parse-malformed"
+            except Exception as e:  # must never happen
+                verdict = f"CRASH:{type(e).__name__}"
+            dt = time.time() - t1
+            if dt > 2.0:
+                fails.append(f"fuzz {caseid} wall {dt:.2f}s > 2s")
+            if verdict.startswith("CRASH"):
+                fails.append(f"fuzz {caseid} crash {verdict}")
+            if seed_mode and not flipped and verdict == "parse-malformed":
+                flipped = True
+                print(f"SEED-FLIP asserted {caseid} parse-malformed == parse-ok -> FAIL required")
+                fails.append(f"SEED expectation-flip: asserted {caseid} malformed parse-ok (actual malformed)")
+                verdict = "parse-ok"
+            rows.append((caseid, cls, src.name, verdict))
+            mutant.unlink(missing_ok=True)
+        print(f"FUZZ-SUMMARY cases={NCASES} seed=0x{SEED:X} rows={rows}")
+
+        wall = time.time() - t0
+        print(f"WALL {wall:.1f}s")
+        if wall > 300:
+            fails.append(f"wall {wall:.1f}s > 300s")
+        if fails:
+            for f in fails:
+                print(f"FAIL: {f}")
+            print(f"RESULT FAIL ({len(fails)} failures)")
+            return 1
+        print("RESULT PASS")
+        return 0
+    finally:
+        shutil.rmtree(SCRATCH, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

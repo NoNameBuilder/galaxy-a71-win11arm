@@ -20,8 +20,9 @@ scratch copy: PASS = all21 rc0 + finals11 MATCH baseline + tupleEQ baseline
 (lane20 tuple method), else FAIL first-fail (orderpos, canon step, tag, rc,
 exact line) recorded.
 (2) Single-violation negatives: for each of the 8 edges, canonical order with
-predecessor/successor POSITIONS swapped (only that pair inverted; all other
-relative order canonical — verified edge-by-edge in harness). Expect FAIL.
+successor MOVED to just-before-predecessor (successor inserted at predecessor's
+canonical position, rest relative order preserved; only that edge inverted —
+verified edge-by-edge in harness). Expect FAIL.
 Measured first-fail expectation per edge from lane182/183 probes: successor
 itself for 7 edges; EXCEPTION s2->s9: successor s9 applies rc0 first, then
 predecessor s2 fails 'Hunk #1 FAILED at 43.' (lane182 s9@pos2 downstream s2) —
@@ -183,14 +184,6 @@ def main(argv):
             return (pos, sno, tag, rc, failed_line(out)), pos - 1, rcs
         return None, len(step_nos), rcs
 
-    def run_order(step_nos, label):
-        pdir = SCRATCH / label.replace(" ", "_").replace("/", "_")
-        work = pdir / "work"
-        stage(work)
-        ff, succ, _rcs = replay_nos(work, step_nos, label, timeout=2)
-        shutil.rmtree(pdir, ignore_errors=True)
-        return ff, succ, work
-
     shutil.rmtree(SCRATCH, ignore_errors=True)
     classifications = []
     baseline_finals = baseline_tuple = None
@@ -257,11 +250,12 @@ def main(argv):
         if npass != 20:
             fails.append(f"topo pass {npass}/20 != 20/20")
 
-        # --- Task 2: single-violation negatives (swap pred/succ positions in canonical) ---
+        # --- Task 2: single-violation negatives (move successor just before predecessor) ---
         viol_rows = []
         for a, b in EDGES:
             o = list(range(1, 22))
-            o[a - 1], o[b - 1] = o[b - 1], o[a - 1]
+            o.pop(b - 1)
+            o.insert(a - 1, b)  # successor just before predecessor, rest preserved
             pos = {s: i + 1 for i, s in enumerate(o)}
             inverted = [(x, y) for x, y in EDGES if pos[x] > pos[y]]
             only_target = inverted == [(a, b)]
@@ -273,9 +267,9 @@ def main(argv):
             exp_canon, exp_tag, exp_line = VIOL_EXPECT[(a, b)]
             is_succ_ff = ff is not None and ff[1] == b
             ok = ff is not None and ff[1] == exp_canon and ff[2] == exp_tag and ff[3] == 1 and exp_line in ff[4] and only_target
-            note = ("first-fail=succecessor" if is_succ_ff else
+            note = ("first-fail=successor" if is_succ_ff else
                     "EXCEPTION first-fail=predecessor (successor applied rc0 earlier in order, then predecessor fails; lane182 evidence)")
-            print(f"VIOL-ROW s{a}->s{b} swapcanonpos order={o} onlyTargetInverted={only_target} inverted={inverted} "
+            print(f"VIOL-ROW s{a}->s{b} succ-just-before-pred order={o} onlyTargetInverted={only_target} inverted={inverted} "
                   f"outcome={'FAIL' if ff else 'all0'} ff={ff} expectCanon=s{exp_canon} {note} ok={ok}")
             if not ok:
                 fails.append(f"violation s{a}->s{b}: expected FAIL s{exp_canon} {exp_tag} line~{exp_line!r} onlyTarget, got ff={ff} inverted={inverted}")
@@ -417,7 +411,7 @@ def main(argv):
     if elapsed > 300:
         fails.append(f"wall {elapsed:.1f}s > 300s")
     print("checks: 20 distinct Kahn Random(0xB184) topo orders (8 edges verified per order) all21 finals11 tupleEQ "
-          "or MISSING-CANDIDATE plain + FAIL, 8 single-violation swap-pos negatives (7 ff=successor, s2->s9 ff=predecessor s2@43 "
+          "or MISSING-CANDIDATE plain + FAIL, 8 single-violation succ-just-before-pred negatives (7 ff=successor, s2->s9 ff=predecessor s2@43 "
           "exception plain), baseline-after forward+reverse rc0 finals11 POST_SHA MM0fec3c1d/DSCc81bb8cb, "
           "fuzz12 Random(0xB184) separate-stream <=2s/case, seed-flip, sources+patches rehash, scratch clean, wall<=300s")
     print(f"ELAPSED-S {elapsed:.1f}")

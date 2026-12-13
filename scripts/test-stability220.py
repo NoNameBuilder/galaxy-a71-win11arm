@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""STABILITY220 harness (stdlib only): drivers-first census.
+
+Vendor driver INFs (vendor/drivers, 110 UTF-16LE) vs merged9 DSL HWIDs
+(read-only) and upstream proprietary-files.txt (a71-device/a71-common,
+single-file git show only). Two CatalogFile typo fixes (lane220, driver
+domain text):
+  Extensions/Audio/Device/qcauddev_ext7150.inf
+    before size=10904 sha12=c807f2232f63 CatalogFile=qcauddev7150_ext.cat
+    after  size=10904 sha12=e2e7852c6c1a CatalogFile=qcauddev_ext7150.cat
+  Extensions/Audio/AudMiniport/qcaudminiport_Extension7150.inf
+    before size=478906 sha12=e545d3bcdefc CatalogFile=qcaudminiportCLS_Extension7150.cat
+    after  size=478900 sha12=803d5183cc1b CatalogFile=qcaudminiport_extension7150.cat
+Fuzz Random(0xB220) on mutated scratch INF copies (decode+regex, never
+raise, <=2s/case); baseline SUMMARY verbatim; --seed flips first malformed
+case -> FAIL rc1. Scratch tmp/phase-stability220/ cleaned+verified absent.
+No compiles. patches/ census count line only (drivers first).
+"""
+import collections
+import hashlib
+import pathlib
+import random
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SCRATCH = ROOT / "tmp/phase-stability220"
+VENDOR = ROOT / "vendor/drivers"
+DSL = ROOT / "acpi/merged9/a71-merged9.dsl"
+SEED = 0xB220
+NCASES = 12
+HWID_RE = re.compile(r"(?:ACPI\\)?(QCOM[0-9A-F]{4}|VEN_QCOM)")
+CAT_RE = re.compile(r"CatalogFile\s*=\s*([^\r\n;]+)")
+FIXED = {
+    "vendor/drivers/Extensions/Audio/Device/qcauddev_ext7150.inf":
+        (10904, "e2e7852c6c1a", "qcauddev7150_ext.cat", "qcauddev_ext7150.cat"),
+    "vendor/drivers/Extensions/Audio/AudMiniport/qcaudminiport_Extension7150.inf":
+        (478900, "803d5183cc1b", "qcaudminiportCLS_Extension7150.cat", "qcaudminiport_extension7150.cat"),
+}
+EXP_DSL_NO_INF = ["QCOM1409", "QCOM1471", "QCOM149F", "QCOM2466", "QCOM24A5"]
+EXP_SRC_ABSENT = [("vendor/drivers/Drivers/Audio/AudMiniport/qcaudminiport_Base7150.inf", "qcaudminiportti7150.sys"),
+                  ("vendor/drivers/Drivers/Audio/Device/qcauddev7150.inf", "qcauddevti7150.sys")]
+# Plain [SourceDisksFiles] only; arch-section qcdx12arm32um7150.dll ref (DXKM) briefed, not counted.
+EXP_PROP = {"a71-device": (428, sorted(["Bluetooth_cal.acdb", "Codec_cal.acdb", "General_cal.acdb",
+                                        "Global_cal.acdb", "Handset_cal.acdb", "Hdmi_cal.acdb",
+                                        "Headset_cal.acdb", "Speaker_cal.acdb", "workspaceFile.qwsp"])),
+            "a71-common": (721, sorted(["Data.msc", "apbtfw11.tlv", "apnv11.bin", "bdwlan.bin",
+                                       "ipa_fws.elf", "libdsp_streamer_skel.so"]))}
+
+
+def read_inf_bytes(b):
+    return b.decode("utf-16", errors="replace")
+
+
+def main():
+    t0 = time.time()
+    seed_mode = "--seed" in sys.argv[1:]
+    fails = []
+    SCRATCH.mkdir(parents=True, exist_ok=True)
+    try:
+        # --- Census ---
+        infs = sorted(VENDOR.rglob("*.inf"))
+        patch_count = len(list((ROOT / "patches").glob("*.patch")))
+        print(f"DRV-CENSUS infs={len(infs)} patchesCountLine={patch_count}")
+        if len(infs) != 110 or patch_count != 83:
+            fails.append(f"census drift infs={len(infs)} patches={patch_count} expect 110/83")
+        bom = sum(1 for p in infs if p.read_bytes()[:2] == b"\xff\xfe")
+        print(f"DRV-ENC utf16BOM={bom}/110")
+        if bom != 110:
+            fails.append(f"utf16 BOM count {bom} != 110")
+        remote = [p for p in infs if p.name == "qcremotefs7150.inf"]
+        rshas = {hashlib.sha256(p.read_bytes()).hexdigest()[:12] for p in remote}
+        print(f"DRV-DUP qcremotefs7150.inf x{len(remote)} sha12s={sorted(rshas)}")
+        if len(remote) != 3 or rshas != {"2b875b4d2c75"}:
+            fails.append(f"remotefs dup drift n={len(remote)} shas={rshas}")
+
+        # --- Fixed CatalogFile tokens/shas (before recorded in docstring) ---
+        for rel, (exp_size, exp_sha12, old_tok, new_tok) in FIXED.items():
+            p = ROOT / rel
+            b = p.read_bytes()
+            txt = read_inf_bytes(b)
+            m = CAT_RE.search(txt)
+            got_cat = m.group(1).strip().strip('"') if m else "<none>"
+            ok = (p.stat().st_size == exp_size and hashlib.sha256(b).hexdigest()[:12] == exp_sha12
+                  and got_cat == new_tok and old_tok not in txt and (p.parent / new_tok).exists())
+            print(f"DRV-FIX {rel} size={p.stat().st_size} sha12={hashlib.sha256(b).hexdigest()[:12]} catalog={got_cat} resolves={ok}")
+            if not ok:
+                fails.append(f"lane220 fix drift {rel} catalog={got_cat}")
+
+        # --- CatalogFile + SourceDisksFiles classification (case-insensitive) ---
+        all_lowers = {q.name.lower() for q in VENDOR.rglob("*") if q.is_file()}
+        cat_cls = collections.Counter()
+        nocat = []
+        src_cls = collections.Counter()
+        src_absent = []
+        inf_hw = {}
+        for p in infs:
+            rel = str(p.relative_to(ROOT))
+            txt = read_inf_bytes(p.read_bytes())
+            inf_hw[rel] = set(HWID_RE.findall(txt))
+            adj = {q.name.lower() for q in p.parent.iterdir() if q.is_file()}
+            m = CAT_RE.search(txt)
+            if not m:
+                cat_cls["none"] += 1
+                nocat.append(rel)
+            else:
+                cat = m.group(1).strip().strip('"')
+                if cat.lower() in adj:
+                    cat_cls["adjacent"] += 1
+                elif cat.lower() in all_lowers:
+                    cat_cls["elsewhere"] += 1
+                else:
+                    cat_cls["absent"] += 1
+            sec = re.search(r"\[SourceDisksFiles\](.*?)(?=\n\[|\Z)", txt, re.S)
+            if sec:
+                for line in sec.group(1).splitlines():
+                    line = line.strip()
+                    if not line or line.startswith(";"):
+                        continue
+                    fn = line.split("=")[0].strip().strip('"')
+                    if not fn:
+                        continue
+                    if fn.lower() in adj:
+                        src_cls["adjacent"] += 1
+                    elif fn.lower() in all_lowers:
+                        src_cls["elsewhere"] += 1
+                    else:
+                        src_cls["absent"] += 1
+                        src_absent.append((rel, fn))
+        print(f"DRV-CATALOG cls={dict(cat_cls)} nocat={nocat}")
+        if dict(cat_cls) != {"adjacent": 104, "none": 6}:
+            fails.append(f"catalog classification drift {dict(cat_cls)} expect adjacent104/none6 (post-fix)")
+        print(f"DRV-SOURCEDISKS cls={dict(src_cls)} absent={src_absent}")
+        if dict(src_cls) != {"adjacent": 208, "elsewhere": 310, "absent": 2} or \
+                sorted(src_absent) != sorted(EXP_SRC_ABSENT):
+            fails.append(f"sourcedisks drift {dict(src_cls)} absent={src_absent} (TI/arm32 payloads: brief to drivers domain, no text fix)")
+
+        # --- HWID cross-check vs merged9 DSL (read-only) ---
+        allhw = set().union(*inf_hw.values()) if inf_hw else set()
+        dsl_txt = DSL.read_text(errors="replace")
+        cids = set(re.findall(r'"(QCOM[0-9A-F]{4})"', dsl_txt))
+        qcom_only = allhw - {"VEN_QCOM"}
+        dsl_no_inf = sorted(cids - qcom_only)
+        ven_infs = [r for r, hs in inf_hw.items() if "VEN_QCOM" in hs]
+        nohw_infs = [r for r, hs in inf_hw.items() if not hs]
+        orphan_infs = [r for r, hs in inf_hw.items() if (hs - {"VEN_QCOM"}) and not ((hs - {"VEN_QCOM"}) & cids)]
+        print(f"DRV-HWID distinct={len(allhw)} qcom+ven matched={len(cids & qcom_only)}/{len(cids)} dslNoInf={dsl_no_inf} infOnly={len(qcom_only - cids)} venInfs={len(ven_infs)} noHwidInfs={len(nohw_infs)} orphanInfs={len(orphan_infs)}")
+        print(f"DRV-SUMMARY-BASELINE infs=110 utf16=110 catalogAdjacent=104 catalogNone=6 srcAbsent=2 dslMatched=64/69 dslNoInf={len(dsl_no_inf)} ven={len(ven_infs)} noHwid={len(nohw_infs)} orphan={len(orphan_infs)}")
+        if dsl_no_inf != EXP_DSL_NO_INF or len(cids & qcom_only) != 64 or len(qcom_only - cids) != 64 \
+                or len(ven_infs) != 32 or len(nohw_infs) != 6 or len(orphan_infs) != 26:
+            fails.append(f"HWID cross-check drift dslNoInf={dsl_no_inf} matched={len(cids & qcom_only)} infOnly={len(qcom_only - cids)} ven={len(ven_infs)} noHwid={len(nohw_infs)} orphan={len(orphan_infs)}")
+
+        # --- Upstream proprietary-files overlap (single-file git show) ---
+        vfiles = {p.name for p in VENDOR.rglob("*") if p.is_file()}
+        for repo, (exp_entries, exp_overlap) in EXP_PROP.items():
+            r = subprocess.run(["nice", "-n", "10", "git", "-C", str(ROOT / f"tmp/srcdiff/{repo}"),
+                                "show", "HEAD:proprietary-files.txt"],
+                               capture_output=True, text=True, timeout=120)
+            entries = [l.strip().lstrip("-") for l in r.stdout.splitlines()
+                       if l.strip() and not l.strip().startswith("#")]
+            bases = {pathlib.PurePosixPath(e.split(";")[0].split(":")[0]).name for e in entries}
+            overlap = sorted(bases & vfiles)
+            print(f"DRV-PROP {repo} rc={r.returncode} entries={len(entries)} overlap={overlap}")
+            if r.returncode != 0 or len(entries) != exp_entries or overlap != exp_overlap:
+                fails.append(f"proprietary overlap drift {repo} entries={len(entries)} overlap={overlap}")
+
+        # --- Fuzz mutated scratch INF copies ---
+        rng = random.Random(SEED)
+        classes = ["truncate", "byteflip", "line-delete", "garbage"]
+        rows = []
+        flipped = False
+        for ci in range(NCASES):
+            caseid = f"case{ci:02d}"
+            cls = classes[ci % 4]
+            src = rng.choice(infs)
+            data = bytearray(src.read_bytes())
+            if cls == "truncate" and data:
+                data = data[:rng.randrange(len(data))]
+            elif cls == "byteflip" and data:
+                for _ in range(8):
+                    data[rng.randrange(len(data))] ^= 0xFF
+            elif cls == "line-delete" and data:
+                txt = read_inf_bytes(bytes(data)).splitlines()
+                if txt:
+                    del txt[rng.randrange(len(txt))]
+                data = bytearray("\n".join(txt).encode("utf-16"))
+            elif cls == "garbage":
+                data = bytearray(rng.randbytes(512))
+            mutant = SCRATCH / f"{caseid}.inf"
+            mutant.write_bytes(bytes(data))
+            t1 = time.time()
+            try:
+                txt = read_inf_bytes(mutant.read_bytes())
+                cat_ok = CAT_RE.search(txt) is not None
+                hw_ok = HWID_RE.search(txt) is not None
+                verdict = "parse-ok" if (cat_ok or hw_ok) else "parse-malformed"
+            except Exception as e:  # must never happen
+                verdict = f"CRASH:{type(e).__name__}"
+            dt = time.time() - t1
+            if dt > 2.0:
+                fails.append(f"fuzz {caseid} wall {dt:.2f}s > 2s")
+            if verdict.startswith("CRASH"):
+                fails.append(f"fuzz {caseid} crash {verdict}")
+            if seed_mode and not flipped and verdict == "parse-malformed":
+                flipped = True
+                print(f"SEED-FLIP asserted {caseid} parse-malformed == parse-ok -> FAIL required")
+                fails.append(f"SEED expectation-flip: asserted {caseid} malformed parse-ok (actual malformed)")
+                verdict = "parse-ok"
+            rows.append((caseid, cls, src.name, verdict))
+            mutant.unlink(missing_ok=True)
+        print(f"FUZZ-SUMMARY cases={NCASES} seed=0x{SEED:X} rows={rows}")
+
+        wall = time.time() - t0
+        print(f"WALL {wall:.1f}s")
+        if wall > 300:
+            fails.append(f"wall {wall:.1f}s > 300s")
+        if fails:
+            for f in fails:
+                print(f"FAIL: {f}")
+            print(f"RESULT FAIL ({len(fails)} failures)")
+            return 1
+        print("RESULT PASS")
+        return 0
+    finally:
+        shutil.rmtree(SCRATCH, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

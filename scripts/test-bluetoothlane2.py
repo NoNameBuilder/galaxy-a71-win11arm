@@ -53,7 +53,7 @@ INF_CHAINS = {  # rel -> [(lineno, expected substring)]; <=4 rows/INF (ServiceBi
         (9, "Class          = Bluetooth"),
         (44, "ACPI\\VEN_QCOM&DEV_1471&SUBSYS_IDP07150"),
         (51, "CopyFiles = BTUART.Files"),
-        (76, "AddService = QcBluetooth, 0x00000002, BTUART_Service")],
+        (76, "AddService = qcbtuart, 0x00000002, BTUART_Service")],
     "Drivers/Bluetooth/AddVSCRegistry/qcbtaddvscregistry7150.inf": [
         (17, "Class          = Bluetooth"),
         (34, "QCA_SHB\\UART_H4_CHE"),

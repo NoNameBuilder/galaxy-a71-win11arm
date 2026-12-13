@@ -41,7 +41,7 @@ INF_KEYS = {  # rel -> [(lineno, substring)]; BTFMUART <=12 rows, others <=8
         (17, "BTUART.Files = 13"), (44, "ACPI\\VEN_QCOM&DEV_1471&SUBSYS_IDP07150"),
         (48, "ACPI\\VEN_QCOM&DEV_1471&SUBSYS_QRDA7150"), (51, "CopyFiles = BTUART.Files"),
         (55, "crnv11.bin"), (66, "qcbtfmuart7150.sys"),
-        (76, "AddService = QcBluetooth, 0x00000002, BTUART_Service"),
+        (76, "AddService = qcbtuart, 0x00000002, BTUART_Service"),
         (81, "StartType     = 3  ; SERVICE_DEMAND_START")],
     "Drivers/Bluetooth/AddVSCRegistry/qcbtaddvscregistry7150.inf": [
         (16, "Provider       = %QC%"), (17, "Class          = Bluetooth"),

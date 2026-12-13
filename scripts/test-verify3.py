@@ -27,7 +27,7 @@ WORK = ROOT / "tmp" / "phase-verify3" / "test"
 LIVE = ROOT / "scripts" / "stage-drivers.py"
 VENDOR = ROOT / "vendor" / "drivers"
 # ponytail: HEAD-blob pin; bump when stage-drivers.py lands a new blob
-POST_SHA = "7b45ef9cee6bdc290f7e42a365f45e3199893825e4be8d88f97c81ad8e54db39"
+POST_SHA = "55643c6c55976decba919ed98839d9c5b076dfc19dbade7d339d89f59cefa7cd"
 FAILS = []
 
 QCOM_INF = ("; fixture QCOM\n[Version]\nSignature=\"$Windows NT$\"\n"
@@ -60,7 +60,7 @@ REL_UKE = "uke_ufs/uke_ufs.inf"
 
 TRIO_SHA = {
     "fingertips556a/FingerTipS556A.inf":
-        "9a13578d526205a1ea85c194dbd7b8af11926780264ffdf2a0e4e68626d536d9",
+        "72d703f62efd1178a65ee84e11c1684207e205abf90801d40862a9597b77a8b5",
     "fingertips556a/FingerTipS556A.sys":
         "6cabb7809953165dc712f2ac283d0b570ddc88430582c60136286b06661985f7",
     "fingertips556a/fingertips556a.cat":
@@ -199,7 +199,7 @@ def main():
         print(f"INFO verify3 work={WORK}")
         live_sha0 = sha(LIVE)
         text = LIVE.read_text(encoding="utf-8")
-        check("live-sha-7b45ef9c", live_sha0 == POST_SHA, f"{live_sha0[:16]}...")
+        check("live-sha-55643c6c", live_sha0 == POST_SHA, f"{live_sha0[:16]}...")
         check("live-tokens", all(t in text for t in (
             "HWID_RE", "--verify", "cmd_verify", "EXTRA", "EXTRA-IGNORED",
             PRINT_LINE, REL_TAS, REL_TOUCH, REL_UKE, "UKESTAGE",
@@ -225,7 +225,7 @@ def main():
         sec = sum(decode(p).count("&SUBSYS_SEC07150") for p in infs)
         check("vendor-inf-counts", len(infs) == 110 and len(staged) == 109,
               f"on_disk={len(infs)} staged={len(staged)} (110=109+trio)")
-        check("vendor-sec07150-20", sec == 20, f"SEC07150={sec}")
+        check("vendor-sec07150-19", sec == 19, f"SEC07150={sec}")
         for rel, want in DELTA_SEC.items():
             p = VENDOR / rel
             lines = [ln.strip() for ln in decode(p).splitlines()

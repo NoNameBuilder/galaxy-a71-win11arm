@@ -1,0 +1,64 @@
+# merged10-timer-watchdog patch (STABILITY230 landing, canonical step 22).
+# Adds \_SB.TMR0 QCOM1403 (HalExtQCTimer7150.inf) + \_SB.WDG0 QCOM1404
+# (HalExtQCWdogTimer7150.inf) to acpi/merged9/a71-merged9.dsl post-s21.
+# Grounded in upstream sm7150-kernel sdmmagpie.dtsi @pinned HEAD (lane219):
+# timer@0x17c20000 arm,armv7-timer-mem reg<0x17c20000 0x1000>, frame0
+# 0x17c21000/0x17c22000 SPI8/SPI6 LEVEL_HIGH (frames1-6 disabled upstream,
+# excluded); qcom,wdt@17c10000 qcom,msm-watchdog reg<0x17c10000 0x1000>
+# SPI0/SPI1 IRQ_TYPE_NONE -> ACPI 32/33 Level/ActiveHigh (no exact NONE
+# encoding; checker SKIP-identical). SPSS QCOM1499 deliberately absent:
+# upstream has only sp_mem shared-dma-pool region, no device (lane225).
+diff --git a/acpi/merged9/a71-merged9.dsl b/acpi/merged9/a71-merged9.dsl
+--- a/acpi/merged9/a71-merged9.dsl
++++ b/acpi/merged9/a71-merged9.dsl
+@@ -424,6 +424,50 @@
+             }
+         }
+ 
++
++        // Timer (STABILITY230 landing; upstream sdmmagpie.dtsi timer@0x17c20000
++        // arm,armv7-timer-mem reg <0x17c20000 0x1000>; frame0 enabled
++        // reg 0x17c21000/0x17c22000 SPI8/SPI6 LEVEL_HIGH; frames1-6 disabled upstream).
++        // HalExtQCTimer7150.inf binds ACPI\QCOM1403.
++        Device (TMR0)
++        {
++            Name (_HID, "QCOM1403")
++            Alias (\_SB.PSUB, _SUB)
++            Name (_UID, Zero)
++            Method (_CRS, 0, NotSerialized)
++            {
++                Name (RBUF, ResourceTemplate ()
++                {
++                    Memory32Fixed (ReadWrite, 0x17C20000, 0x00001000)
++                    Memory32Fixed (ReadWrite, 0x17C21000, 0x00001000)
++                    Memory32Fixed (ReadWrite, 0x17C22000, 0x00001000)
++                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, ) { 40 }
++                    Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive, ,, ) { 38 }
++                })
++                Return (RBUF)
++            }
++        }
++
++        // Watchdog (upstream sdmmagpie.dtsi qcom,wdt@17c10000 qcom,msm-watchdog
++        // reg <0x17c10000 0x1000>, interrupts SPI0/SPI1 IRQ_TYPE_NONE).
++        // HalExtQCWdogTimer7150.inf binds ACPI\QCOM1404.
++        Device (WDG0)
++        {
++            Name (_HID, "QCOM1404")
++            Alias (\_SB.PSUB, _SUB)
++            Name (_UID, Zero)
++            Method (_CRS, 0, NotSerialized)
++            {
++                Name (RBUF, ResourceTemplate ()
++                {
++                    Memory32Fixed (ReadWrite, 0x17C10000, 0x00001000)
++                    Interrupt (ResourceConsumer, Edge, ActiveHigh, Exclusive, ,, ) { 32 }
++                    Interrupt (ResourceConsumer, Edge, ActiveHigh, Exclusive, ,, ) { 33 }
++                })
++                Return (RBUF)
++            }
++        }
++
+         // UFS host controller. Length 0x14000 mirrors surya/a52q (covers
+         // HC + PHY aperture); dtsi splits HC 0x3000 @1D84000, PHY @1D87000.
+         Device (UFS0)
