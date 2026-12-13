@@ -3,7 +3,13 @@
 #   windows-acpi -> mu-sister-sync -> fv-trim-fix -> moorea-fixed-acpi ->
 #   memmap-msa -> memmap-fwregions -> memmap-reserved ->
 #   memmap-reserved2 -> gic-timer-fix -> memmap-modem (non-fatal attempt)
-#   -> memmap-heap-fix -> xhci-input -> dwc3-host (post-xhci addition, boot lane289 ACCEPT).
+#   -> memmap-heap-fix -> xhci-input (last Mu patch, UiApp only).
+# dwc3-host (patches/a71pkg-dwc3-host.patch) REJECTED at build 2026-12-13:
+# its Binaries/a71 XhciDxe+XhciPciEmulationDxe pair exists nowhere -- stock
+# XBL has no XHCI host driver (FILE_GUID B7F50E91-A759-412C-ADE4-DCD03E7F7C28
+# x0 bytes, ASCII/UTF-16 UI strings x0), Binaries/generic absent from tree,
+# and same-SoC surya DXE.inc carries no XHCI lines. EDK2 error 000E names
+# the missing INF. Patch file kept as rejected candidate; do not apply.
 # MODE_DG=dg-inert-drop-fvtrim-fix MODE_DE=de-negative-excluded
 # Canonical Mu patch: patches/a71pkg-mu-sister-sync.patch ONLY.
 # patches/a71pkg-perfect-mu.patch EXCLUDED: same single a71.dsc hunk, same
@@ -44,7 +50,6 @@ PATCH="$ROOT/patches/a71pkg-windows-acpi.patch"
 PATCH_MU="$ROOT/patches/a71pkg-mu-sister-sync.patch"
 PATCH_FVTRIMFIX="$ROOT/patches/a71pkg-fv-trim-fix.patch"
 PATCH_XHCI="$ROOT/patches/a71pkg-xhci-input.patch"
-PATCH_DWC3="$ROOT/patches/a71pkg-dwc3-host.patch"
 PATCH2="$ROOT/patches/a71pkg-moorea-fixed-acpi.patch"
 PATCH_MSA="$ROOT/patches/a71pkg-memmap-msa.patch"
 PATCH_FW="$ROOT/patches/a71pkg-memmap-fwregions.patch"
@@ -75,7 +80,6 @@ fail() { echo "BLOCKED: $*"; exit 1; }
 [ -f "$PATCH_MU" ] || fail "patch missing: $PATCH_MU"
 [ -f "$PATCH_FVTRIMFIX" ] || fail "patch missing: $PATCH_FVTRIMFIX"
 [ -f "$PATCH_XHCI" ] || fail "patch missing: $PATCH_XHCI"
-[ -f "$PATCH_DWC3" ] || fail "patch missing: $PATCH_DWC3"
 [ -f "$PATCH2" ] || fail "patch missing: $PATCH2"
 [ -f "$PATCH_MSA" ] || fail "patch missing: $PATCH_MSA"
 [ -f "$PATCH_FW" ] || fail "patch missing: $PATCH_FW"
@@ -99,7 +103,9 @@ command -v iasl >/dev/null || fail "iasl not found (needed to compile $MERGED6_D
 [ -x "$A71_CLANG_BIN/clang" ] || fail "clang missing under $A71_CLANG_BIN"
 SRC="${MU_SILICIUM_SRC:-$ROOT/tmp/reference/mu-silicium}"
 [ -f "$SRC/Platforms/Samsung/a71Pkg/a71.dsc" ] || fail "a71Pkg absent: set MU_SILICIUM_SRC (searched $SRC)"
-[ -f "$SRC/Silicium-ACPI/Platforms/Samsung/a71/AcpiTables.inf" ] || fail "AcpiTables.inf missing in SRC tree: $SRC/Silicium-ACPI/Platforms/Samsung/a71/AcpiTables.inf (windows-acpi + moorea-fixed-acpi patches target it; restore it from surya template GUID 7E374E25-8E01-4FEE-87F2-390C23C606CD or point MU_SILICIUM_SRC at a tree that has it)"
+# NOTE: a71 AcpiTables.inf is intentionally absent in SRC. The windows-acpi
+# patch creates it (hunk @@ -0,0 +1,19 @@); a pre-existing copy makes that
+# patch prepend a second [Defines] block. Post-step assert below catches it.
 
 # Fresh copy (scratch only; guard the rm -rf target before deleting).
 case "$SCRATCH" in "$ROOT"/tmp/phase-fd10|"$ROOT"/tmp/phase-fd10prep|"$ROOT"/tmp/phase-fd10prep/*) ;; *) fail "unsafe SCRATCH path: $SCRATCH";; esac
@@ -128,6 +134,8 @@ apply_patch() {
 
 # 1. FD2 stack base: windows ACPI.
 apply_patch windows-acpi "$PATCH" "Platforms/Samsung/a71Pkg/a71.dsc" fatal
+[ -f "$UEFI/Silicium-ACPI/Platforms/Samsung/a71/AcpiTables.inf" ] || fail "windows-acpi: AcpiTables.inf not created in copied tree"
+[ "$(grep -c 'BASE_NAME' "$UEFI/Silicium-ACPI/Platforms/Samsung/a71/AcpiTables.inf" || true)" = "1" ] || fail "windows-acpi: AcpiTables.inf BASE_NAME count != 1 (pre-existing SRC copy duplicated by creation hunk?)"
 # 2. Mu sister sync (a71.dsc PCD overrides -> sister inherited defaults):
 # right after windows-acpi (disjoint hunks; windows is the base patch).
 # Post-mu-sync the overrides are gone, so effective values are the sister
@@ -175,11 +183,7 @@ grep -q '{"DXE Heap", 0x9A917000' "$UEFI/$MEMMAP_C_REL" || fail "memmap-heap-fix
 # snapshot): last among Mu patches, after fv-trim-fix (CX stackfix order).
 apply_patch xhci-input "$PATCH_XHCI" "Platforms/Samsung/a71Pkg/Include/DXE.inc" fatal
 grep -q "UiApp/UiApp.inf" "$UEFI/Platforms/Samsung/a71Pkg/Include/DXE.inc" || fail "xhci-input: UiApp.inf missing in DXE.inc"
-# 11. DWC3 USB host (boot lane289 ACCEPT as post-xhci addition; mini-stack
-# fv-trim-fix -> xhci-input -> dwc3-host dry-run rc0): stock XhciDxe pair
-# extracted from stock XBL at the extract-stock-drivers step below.
-apply_patch dwc3-host "$PATCH_DWC3" "Platforms/Samsung/a71Pkg/Include/DXE.inc" fatal
-grep -q "XhciPciEmulationDxe/XhciPciEmulationDxe.inf" "$UEFI/Platforms/Samsung/a71Pkg/Include/DXE.inc" || fail "dwc3-host: XhciPciEmulationDxe.inf missing in DXE.inc"
+# 11. dwc3-host: NOT applied (see header REJECT note; binaries absent).
 
 # Moorea common tables: moorea-fixed AMLs replace pristine at the path the
 # v1 AcpiTables.inf resolves (Silicium-ACPI/Silicon/Qualcomm/Moorea/).
