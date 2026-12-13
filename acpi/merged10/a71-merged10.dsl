@@ -33,6 +33,8 @@ DefinitionBlock ("", "DSDT", 2, "QCOMM ", "SDM7150 ", 0x00000003)
         // scripts/test-subsys-acpi.py. This comment is the whole
         // patch -- see patches/subsys-complete.patch header.
         Name (PSUB, "SEC07150")
+        Name (SOID, 0xFFFFFFFF)
+        Name (PLST, 0xFFFFFFFF)
         Name (SVMJ, 0xFFFF)
 
         // Power Episode. Honest stub: HID/CID + _SUB + wakeup _CRS +
@@ -1533,6 +1535,17 @@ Scope (\_SB)
                 Method (_ON, 0, NotSerialized) {}
                 Method (_OFF, 0, NotSerialized) {}
                 Method (_RST, 0, NotSerialized) {}
+                Method (_STA, 0, NotSerialized)
+                {
+                    If (((\_SB.SOID == 0x0194) && (\_SB.PLST == One)))
+                    {
+                        Return (Zero)
+                    }
+                    Else
+                    {
+                        Return (0x0F)
+                    }
+                }
             }
         }
     }
@@ -1661,6 +1674,17 @@ Scope (\_SB)
         Name (_DEP, Package (One) { \_SB.IPC0 })
         Name (_HID, "QCOM1417")
         Alias (\_SB.PSUB, _SUB)
+        Method (_STA, 0, NotSerialized)
+        {
+            If (((\_SB.SOID == 0x0194) && (\_SB.PLST == One)))
+            {
+                Return (Zero)
+            }
+            Else
+            {
+                Return (0x0B)
+            }
+        }
     }
 }
 
@@ -2306,7 +2330,17 @@ Scope (\_SB)
     {
         Name (_HID, "QCOM149E")
         Name (_UID, Zero)
-        Method (_STA, 0, NotSerialized) { Return (0x0F) }
+        Method (_STA, 0, NotSerialized)
+        {
+            If ((\_SB.SOID == 0x01EF))
+            {
+                Return (Zero)
+            }
+            Else
+            {
+                Return (0x0F)
+            }
+        }
         Name (_TZD, Package (0x01) { \_SB.PEP0 })
         Name (TPSV, 0x0F28)
         Method (_PSV, 0, NotSerialized) { Return (\_SB.TZ9.TPSV) }
@@ -3117,7 +3151,21 @@ Scope (\_SB)
         Name (_HID, "QCOM1472")
         Alias (\_SB.PSUB, _SUB)
         Name (_UID, Zero)
-        Method (_STA, 0, NotSerialized) { Return (0x0F) }
+        Method (_STA, 0, NotSerialized)
+        {
+            If (((\_SB.SOID == 0x0194) && ((\_SB.PLST == One) || (\_SB.PLST == 0x02))))
+            {
+                Return (Zero)
+            }
+            ElseIf (((\_SB.SOID == 0x0154) && (\_SB.PLST == 0x02)))
+            {
+                Return (Zero)
+            }
+            Else
+            {
+                Return (0x0F)
+            }
+        }
     }
 
     // RVRM (RevRmNet, reverse RmNet channel modem->host).

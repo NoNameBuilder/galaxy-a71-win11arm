@@ -3,13 +3,14 @@
 #   windows-acpi -> mu-sister-sync -> fv-trim-fix -> moorea-fixed-acpi ->
 #   memmap-msa -> memmap-fwregions -> memmap-reserved ->
 #   memmap-reserved2 -> gic-timer-fix -> memmap-modem (non-fatal attempt)
-#   -> memmap-heap-fix -> xhci-input (last Mu patch, UiApp only).
-# dwc3-host (patches/a71pkg-dwc3-host.patch) REJECTED at build 2026-12-13:
-# its Binaries/a71 XhciDxe+XhciPciEmulationDxe pair exists nowhere -- stock
-# XBL has no XHCI host driver (FILE_GUID B7F50E91-A759-412C-ADE4-DCD03E7F7C28
-# x0 bytes, ASCII/UTF-16 UI strings x0), Binaries/generic absent from tree,
-# and same-SoC surya DXE.inc carries no XHCI lines. EDK2 error 000E names
-# the missing INF. Patch file kept as rejected candidate; do not apply.
+#   -> memmap-heap-fix -> xhci-input -> dwc3-host (LAST Mu patch).
+# dwc3-host ACCEPTED with vendoring (supersedes 2026-12-13 REJECT: stock
+# XBL has no XHCI host driver): 5 files staged from $FD10_VENDOR_DWC3
+# (default $ROOT/vendor/dwc3-host/Binaries; edk2-sm7150 Rennell SM7125
+# .efi pair + Mu-Aloha Kona .inf/.depex; GUIDs XhciPciEmulationDxe
+# BEB12BEE-F6E1-11E1-9FB8-6C626DE4AEB1, XhciDxe
+# B7F50E91-A759-412C-ADE4-DCD03E7F7C28). Staging fail-clean pre-copy;
+# cp -a after extract-stock-drivers, rechecked under $UEFI pre-build.
 # MODE_DG=dg-inert-drop-fvtrim-fix MODE_DE=de-negative-excluded
 # Canonical Mu patch: patches/a71pkg-mu-sister-sync.patch ONLY.
 # patches/a71pkg-perfect-mu.patch EXCLUDED: same single a71.dsc hunk, same
@@ -50,6 +51,7 @@ PATCH="$ROOT/patches/a71pkg-windows-acpi.patch"
 PATCH_MU="$ROOT/patches/a71pkg-mu-sister-sync.patch"
 PATCH_FVTRIMFIX="$ROOT/patches/a71pkg-fv-trim-fix.patch"
 PATCH_XHCI="$ROOT/patches/a71pkg-xhci-input.patch"
+PATCH_DWC3="$ROOT/patches/a71pkg-dwc3-host.patch"
 PATCH2="$ROOT/patches/a71pkg-moorea-fixed-acpi.patch"
 PATCH_MSA="$ROOT/patches/a71pkg-memmap-msa.patch"
 PATCH_FW="$ROOT/patches/a71pkg-memmap-fwregions.patch"
@@ -59,6 +61,7 @@ PATCH_MODEM="$ROOT/patches/a71pkg-memmap-modem.patch"
 PATCH_GIC="$ROOT/patches/a71pkg-gic-timer-fix.patch"
 PATCH_HEAP="$ROOT/patches/memmap-heap-fix.patch"
 PATCH_MEMINIT="$ROOT/patches/siliciumpkg-memoryinitpei-conv.patch"
+PATCH_UNDER4GB="$ROOT/patches/a71pkg-memmap-under4gb.patch"
 MEMMAP_C_REL="Platforms/Samsung/a71Pkg/Library/MemoryMapLib/MemoryMapLib.c"
 # MERGED6_DSL resolved after config/a71.env sourcing below (exported
 # MERGED7_DSDT / MERGED6_DSDT win over config, same convention as other vars).
@@ -75,12 +78,14 @@ fi
 # FD10 DSDT source: MERGED7_DSDT env if set, else MERGED6_DSDT env
 # (default merged6 under acpi/).
 MERGED6_DSL="${MERGED7_DSDT:-${MERGED6_DSDT:-$ROOT/acpi/merged6/a71-merged6.dsl}}"
+FD10_VENDOR_DWC3="${FD10_VENDOR_DWC3:-$ROOT/vendor/dwc3-host/Binaries}"
 
 fail() { echo "BLOCKED: $*"; exit 1; }
 [ -f "$PATCH" ] || fail "patch missing: $PATCH"
 [ -f "$PATCH_MU" ] || fail "patch missing: $PATCH_MU"
 [ -f "$PATCH_FVTRIMFIX" ] || fail "patch missing: $PATCH_FVTRIMFIX"
 [ -f "$PATCH_XHCI" ] || fail "patch missing: $PATCH_XHCI"
+[ -f "$PATCH_DWC3" ] || fail "patch missing: $PATCH_DWC3"
 [ -f "$PATCH2" ] || fail "patch missing: $PATCH2"
 [ -f "$PATCH_MSA" ] || fail "patch missing: $PATCH_MSA"
 [ -f "$PATCH_FW" ] || fail "patch missing: $PATCH_FW"
@@ -89,6 +94,7 @@ fail() { echo "BLOCKED: $*"; exit 1; }
 [ -f "$PATCH_MODEM" ] || fail "patch missing: $PATCH_MODEM"
 [ -f "$PATCH_GIC" ] || fail "patch missing: $PATCH_GIC"
 [ -f "$PATCH_HEAP" ] || fail "patch missing: $PATCH_HEAP"
+[ -f "$PATCH_UNDER4GB" ] || fail "patch missing: $PATCH_UNDER4GB"
 command -v patch >/dev/null || fail "patch(1) not found"
 [ -f "$MERGED6_DSL" ] || fail "MERGED6_DSDT missing: $MERGED6_DSL (FD10 DSDT source not delivered yet: wait for merge6 lane to land acpi/merged6/a71-merged6.dsl, or set MERGED6_DSDT (or MERGED7_DSDT) to the merged6/merged7 DSL path; to rebuild FD9 unchanged use scripts/fd-build-windows9.sh)"
 [ -d "$MOOREA_FIXED" ] || fail "moorea-fixed dir missing: $MOOREA_FIXED"
@@ -96,14 +102,26 @@ for t in APIC DBG2 FACP FACS GTDT IORT PPTT; do
   [ -f "$MOOREA_FIXED/$t.aml" ] || fail "moorea-fixed AML missing: $MOOREA_FIXED/$t.aml"
 done
 command -v iasl >/dev/null || fail "iasl not found (needed to compile $MERGED6_DSL)"
-[ -n "${A71_STOCK_XBL:-}" ] || fail "A71_STOCK_XBL unset: set to stock A71 xbl.img/xbl.elf path (DXE volume, UFSDxe GUID 0D35CD8E-97EA-4F9A-96AF-0F0D89F76567)"
-[ -f "$A71_STOCK_XBL" ] || fail "A71_STOCK_XBL not found: $A71_STOCK_XBL"
-[ -n "${MU_EDK2_DIR:-}" ] || fail "MU_EDK2_DIR unset (Mu_Basecore feed with BaseTools/Source/C/bin/GenFw)"
-[ -f "$MU_EDK2_DIR/BaseTools/Source/C/bin/GenFw" ] || fail "GenFw missing under $MU_EDK2_DIR (build BaseTools first)"
+# Mu-tree ONLY: no feed packages/tools, no stock-XBL extraction (Mu
+# Binaries/a71 already carries the identical stock drivers, verified
+# byte-identical 42/42). BaseTools/tools resolve from $SRC/Mu_Basecore.
 [ -n "${A71_CLANG_BIN:-}" ] || fail "A71_CLANG_BIN unset (clang/lld-link dir)"
 [ -x "$A71_CLANG_BIN/clang" ] || fail "clang missing under $A71_CLANG_BIN"
 SRC="${MU_SILICIUM_SRC:-$ROOT/tmp/reference/mu-silicium}"
 [ -f "$SRC/Platforms/Samsung/a71Pkg/a71.dsc" ] || fail "a71Pkg absent: set MU_SILICIUM_SRC (searched $SRC)"
+[ -f "$SRC/Mu_Basecore/BaseTools/Source/C/bin/GenFw" ] || fail "GenFw missing under $SRC/Mu_Basecore (Mu BaseTools incomplete)"
+MU_EDK2_DIR="$SRC/Mu_Basecore"
+for sub in MdeModulePkg/Library/BrotliCustomDecompressLib/brotli MdePkg/Library/BaseFdtLib/libfdt SecurityPkg/DeviceSecurity/SpdmLib/libspdm BaseTools/Source/C/BrotliCompress/brotli; do
+  [ -d "$SRC/Mu_Basecore/$sub" ] && [ -n "$(ls -A "$SRC/Mu_Basecore/$sub")" ] || fail "Mu submodule empty: $sub (run: git -C $SRC/Mu_Basecore submodule update --init $sub)"
+done
+[ -f "$SRC/Binaries/a71/QcomPkg/Drivers/UFSDxe/UFSDxe.efi" ] || fail "Mu Binaries UFSDxe missing: $SRC/Binaries/a71/QcomPkg/Drivers/UFSDxe/UFSDxe.efi"
+DWC3_VENDOR_REFILL="refill from edk2-porting/edk2-sm7150@b8c0f566... Rennell Dxe/all .efi pair (XhciDxe.efi, XhciPciEmulation.efi->XhciPciEmulationDxe.efi) + Project-Aloha/mu_aloha_platforms@14ef986c... Kona qcom-mtp8250 .inf/.depex (see acpi/DWC3VENDOR-AUDIT.md)"
+if [ "${FD10_DWC3:-1}" = "1" ]; then
+[ -d "$FD10_VENDOR_DWC3" ] || fail "dwc3-host vendor dir missing: $FD10_VENDOR_DWC3 ($DWC3_VENDOR_REFILL; or set FD10_VENDOR_DWC3)"
+for v in "a71/QcomPkg/Drivers/XhciDxe/XhciDxe.inf" "a71/QcomPkg/Drivers/XhciDxe/XhciDxe.efi" "a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.inf" "a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.efi" "a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.depex"; do
+  [ -f "$FD10_VENDOR_DWC3/$v" ] || fail "dwc3-host vendor file missing in staging: $FD10_VENDOR_DWC3/$v ($DWC3_VENDOR_REFILL)"
+done
+fi
 # NOTE: a71 AcpiTables.inf is intentionally absent in SRC. The windows-acpi
 # patch creates it (hunk @@ -0,0 +1,19 @@); a pre-existing copy makes that
 # patch prepend a second [Defines] block. Post-step assert below catches it.
@@ -186,11 +204,31 @@ grep -q '{"DXE Heap", 0x9A917000' "$UEFI/$MEMMAP_C_REL" || fail "memmap-heap-fix
 # MinimalMemorySizeNeeded on device. Exempt EfiConventionalMemory.
 apply_patch memoryinitpei-conv "$PATCH_MEMINIT" "Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c" fatal
 grep -q "MemoryType != EfiConventionalMemory" "$UEFI/Silicon/Silicium/SiliciumPkg/Library/MemoryInitPeiLib/MemoryInitPei.c" || fail "memoryinitpei-conv: Conv exemption missing in MemoryInitPei.c"
+# 9d. Under-4GB cap: DRAM Above Payload tail (>4GB) Conv->Reserv (still
+# mapped). Windows adaptation only: stock ABL allocates from DXE Heap
+# (<4GB) only; grow-down from 0x1FCB00000 faulted on device, Reserv tail
+# proven to reach UFSDxe installs. See patches/a71pkg-memmap-under4gb.patch.
+apply_patch memmap-under4gb "$PATCH_UNDER4GB" "$MEMMAP_C_REL" fatal
+grep -q '{"DRAM Above Payload", 0x105900000, 0xF7200000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_BACK_XN}' "$UEFI/$MEMMAP_C_REL" || fail "memmap-under4gb: Reserv tail missing"
+# 9e. Optional test-only extra patch (FD10_EXTRA_PATCH env, unset = stack
+# unchanged). Used for isolation builds; not a stack landing by itself.
+if [ -n "${FD10_EXTRA_PATCH:-}" ]; then
+  apply_patch extra-test "$FD10_EXTRA_PATCH" "$MEMMAP_C_REL" fatal
+fi
 # 10. XHCI-input lane (UiApp only; positive-present at script-write
 # snapshot): last among Mu patches, after fv-trim-fix (CX stackfix order).
 apply_patch xhci-input "$PATCH_XHCI" "Platforms/Samsung/a71Pkg/Include/DXE.inc" fatal
 grep -q "UiApp/UiApp.inf" "$UEFI/Platforms/Samsung/a71Pkg/Include/DXE.inc" || fail "xhci-input: UiApp.inf missing in DXE.inc"
-# 11. dwc3-host: NOT applied (see header REJECT note; binaries absent).
+# 11. DWC3 host (acpi/DWC3-AUDIT.md): LAST Mu patch, after xhci-input.
+# Text patch only here; 5 vendor binaries staged into $UEFI/Binaries/
+# after extract-stock-drivers (below), rechecked there.
+if [ "${FD10_DWC3:-1}" = "1" ]; then
+apply_patch dwc3-host "$PATCH_DWC3" "Platforms/Samsung/a71Pkg/Include/DXE.inc" fatal
+grep -q "XhciPciEmulationDxe/XhciPciEmulationDxe.inf" "$UEFI/Platforms/Samsung/a71Pkg/Include/DXE.inc" || fail "dwc3-host: XhciPciEmulationDxe INF missing in DXE.inc"
+grep -q "XhciDxe/XhciDxe.inf" "$UEFI/Platforms/Samsung/a71Pkg/Include/DXE.inc" || fail "dwc3-host: XhciDxe INF missing in DXE.inc"
+grep -q "XhciPciEmulationDxe/XhciPciEmulationDxe.inf" "$UEFI/Platforms/Samsung/a71Pkg/Include/APRIORI.inc" || fail "dwc3-host: XhciPciEmulationDxe INF missing in APRIORI.inc"
+grep -q "XhciDxe/XhciDxe.inf" "$UEFI/Platforms/Samsung/a71Pkg/Include/APRIORI.inc" || fail "dwc3-host: XhciDxe INF missing in APRIORI.inc"
+fi
 
 # Moorea common tables: moorea-fixed AMLs replace pristine at the path the
 # v1 AcpiTables.inf resolves (Silicium-ACPI/Silicon/Qualcomm/Moorea/).
@@ -214,20 +252,40 @@ cp "$SCRATCH/DSDT.aml" "$UEFI/Silicium-ACPI/Platforms/Samsung/a71/DSDT.aml"
 mkdir -p "$WORK/edk2-conf"
 CONF="$WORK/edk2-conf"
 for n in target tools_def build_rule; do
-  [ -f "$CONF/$n.txt" ] || cp "$MU_EDK2_DIR/BaseTools/Conf/$n.template" "$CONF/$n.txt"
+  [ -f "$CONF/$n.txt" ] || cp "$UEFI/Mu_Basecore/BaseTools/Conf/$n.template" "$CONF/$n.txt"
 done
 
-python3 scripts/extract-stock-drivers.py "$A71_STOCK_XBL" "$UEFI/Binaries/a71/QcomPkg/Drivers"
+# Mu Binaries used as-is (stock-identical, verified); no XBL extraction.
+if [ "${FD10_DWC3:-1}" = "1" ]; then
+cp -a "$FD10_VENDOR_DWC3"/. "$UEFI/Binaries/"
+for v in "Binaries/a71/QcomPkg/Drivers/XhciDxe/XhciDxe.inf" "Binaries/a71/QcomPkg/Drivers/XhciDxe/XhciDxe.efi" "Binaries/a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.inf" "Binaries/a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.efi" "Binaries/a71/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.depex"; do
+  [ -f "$UEFI/$v" ] || fail "dwc3-host vendor file missing under \$UEFI post-copy: $UEFI/$v (staging $FD10_VENDOR_DWC3; $DWC3_VENDOR_REFILL)"
+done
+fi
 
 rm -f "$UEFI/BootShim/BootShim.elf" "$UEFI/BootShim/BootShim.bin"
 make -C "$UEFI/BootShim" REQUIRES_KERNEL_HEADER=1 FD_BASE=0x9FC00000 FD_SIZE=0x300000
 
+# Mu-tree Mu_Basecore submodules must be initialized in SRC (asserted
+# preflight); rsync from SRC is a belt-and-braces no-op when populated.
+for sub in MdeModulePkg/Library/BrotliCustomDecompressLib/brotli MdePkg/Library/BaseFdtLib/libfdt SecurityPkg/DeviceSecurity/SpdmLib/libspdm BaseTools/Source/C/BrotliCompress/brotli; do
+  if [ -d "$UEFI/Mu_Basecore/$sub" ] && [ -z "$(ls -A "$UEFI/Mu_Basecore/$sub")" ]; then
+    rsync -a "$MU_EDK2_DIR/$sub/" "$UEFI/Mu_Basecore/$sub/"
+  fi
+done
+
+# Mu BaseTools C binaries are not all shipped; build missing ones in the
+# scratch copy (host tools only, target code unaffected).
+if [ ! -x "$UEFI/Mu_Basecore/BaseTools/Source/C/bin/BrotliCompress" ]; then
+  make -C "$UEFI/Mu_Basecore/BaseTools/Source/C" -j4 || fail "Mu BaseTools C build failed"
+fi
+
 export WORKSPACE="$UEFI"
-export EDK_TOOLS_PATH="$MU_EDK2_DIR/BaseTools"
+export EDK_TOOLS_PATH="$UEFI/Mu_Basecore/BaseTools"
 export CONF_PATH="$CONF"
-export PACKAGES_PATH="$UEFI:$UEFI/Platforms/Samsung:$UEFI/Common/Mu:$UEFI/Common/Mu_OEM_Sample:$MU_EDK2_DIR:$UEFI/Silicon/Qualcomm:$UEFI/Silicon/Silicium:$UEFI/Silicium-ACPI:$UEFI/Silicium-ACPI/Platforms/Samsung:$UEFI/Silicium-ACPI/Silicon/Qualcomm${UNIXNU_PACKAGES:+:$UNIXNU_PACKAGES}"
+export PACKAGES_PATH="$UEFI:$UEFI/Platforms/Samsung:$UEFI/Common/Mu:$UEFI/Common/Mu_OEM_Sample:$UEFI/Mu_Basecore:$UEFI/Silicon/Qualcomm:$UEFI/Silicon/Silicium:$UEFI/Silicium-ACPI:$UEFI/Silicium-ACPI/Platforms/Samsung:$UEFI/Silicium-ACPI/Silicon/Qualcomm${UNIXNU_PACKAGES:+:$UNIXNU_PACKAGES}"
 export PYTHON_COMMAND=python3
-export PATH="$MU_EDK2_DIR/BaseTools/BinWrappers/PosixLike:$MU_EDK2_DIR/BaseTools/Source/C/bin:$PATH"
+export PATH="$UEFI/Mu_Basecore/BaseTools/BinWrappers/PosixLike:$UEFI/Mu_Basecore/BaseTools/Source/C/bin:$PATH"
 export CLANG_BIN="${A71_CLANG_BIN%/}/"
 export SOURCE_DATE_EPOCH=$(git -C "$UEFI" log -1 --format=%ct 2>/dev/null || echo 0)
 cd "$UEFI"
