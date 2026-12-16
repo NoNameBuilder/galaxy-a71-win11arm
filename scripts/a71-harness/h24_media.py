@@ -15,6 +15,9 @@ Checks the files `scripts/uup-to-media.sh` produces, using wimlib's own reader:
   - the embedded /a71 scripts, tool, driver files, test-signed driver
     catalogs, BCD and WinPE startnet/winpeshl.ini are byte-equal to freshly
     generated/checked files, and each WIM catalog validates its INF+SYS
+  - the vendor GPU0 dependency closure under /a71/drivers/vendor is present,
+    byte-equal to the freshly staged bundle, and every regenerated catalog
+    validates all of its package files
   - the recorded sha256 matches, so the bytes on disk are the bytes noted in
     docs/install/WIN11-PLAN.md
 
@@ -115,6 +118,14 @@ def main():
     check("a71/drivers/a71guard.sys" in low, "WinPE carries the write guard driver")
     check("a71/drivers/a71guard.inf" in low, "WinPE carries the write guard INF")
     check("a71/drivers/a71guard.cat" in low, "WinPE carries the guard catalog")
+    check("a71/drivers/vendor/qcdx7150/qcdx7150.inf" in low,
+          "WinPE carries the GPU driver INF")
+    check("a71/drivers/vendor/qcdx7150/qcdx7150.cat" in low,
+          "WinPE carries the test-signed GPU driver catalog")
+    check("a71/drivers/vendor/qcsmmu7150/qcsmmu7150.inf" in low,
+          "WinPE carries the GPU SMMU prerequisite")
+    check("a71/drivers/vendor/qciommu7150/qciommu7150.inf" in low,
+          "WinPE carries the GPU IOMMU prerequisite")
     check("a71/a71lun0.exe" in low, "WinPE carries the LUN0 arming tool")
     check("a71/bcd" in low, "WinPE carries the host-built BCD")
     for name in ("lba1-primary-header.bin", "lba2-primary-entries.bin",
@@ -235,6 +246,44 @@ def main():
                 else:
                     okc, whyc = False, "missing WIM driver files"
                 check(okc, "WinPE %s.cat validates the WIM INF+SYS" % pkg, whyc)
+
+            # The complete vendor closure must be the current staged tree.
+            shutil.rmtree(xdir, ignore_errors=True)
+            os.makedirs(xdir)
+            rx = subprocess.run(["wimlib-imagex", "extract", BOOT, "1",
+                                 "/a71/drivers/vendor", "--dest-dir", xdir],
+                                capture_output=True, text=True)
+            got_vendor = os.path.join(xdir, "vendor")
+            want_vendor = os.path.join(stage, "drivers", "vendor")
+
+            def tree_bytes(root):
+                out = {}
+                for base, _dirs, files in os.walk(root):
+                    for name in files:
+                        full = os.path.join(base, name)
+                        out[os.path.relpath(full, root)] = hashlib.sha256(
+                            open(full, "rb").read()).hexdigest()
+                return out
+
+            same = (rx.returncode == 0 and os.path.isdir(got_vendor) and
+                    os.path.isdir(want_vendor) and
+                    tree_bytes(got_vendor) == tree_bytes(want_vendor))
+            check(same, "WinPE vendor closure tree is byte-equal to the generated bundle",
+                  (rx.stderr or "")[-200:])
+            if same:
+                for pkg in sorted(os.listdir(got_vendor)):
+                    pdir = os.path.join(got_vendor, pkg)
+                    infs = [f for f in os.listdir(pdir) if f.lower().endswith(".inf")]
+                    cats = [f for f in os.listdir(pdir) if f.lower().endswith(".cat")]
+                    blobs = [open(os.path.join(pdir, f), "rb").read()
+                             for f in sorted(os.listdir(pdir))
+                             if not f.lower().endswith(".cat")]
+                    okc, whyc = (lib.catalog_signature(
+                        open(os.path.join(pdir, cats[0]), "rb").read(), blobs)
+                        if len(infs) == 1 and len(cats) == 1 else
+                        (False, "expected one INF and one CAT"))
+                    check(okc, "WinPE vendor %s catalog validates every package file" % pkg,
+                          whyc)
         shutil.rmtree(xdir, ignore_errors=True)
         os.makedirs(xdir)
         rx = subprocess.run(["wimlib-imagex", "extract", BOOT, "1",

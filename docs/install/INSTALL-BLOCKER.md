@@ -137,6 +137,13 @@ and after the write. This is built and host-tested only; no Windows runtime
 has loaded it yet, so it stays NOT-EVIDENCED until device testing is
 authorised. Open runtime risks that the host harnesses cannot settle:
 
+- GPU/display: the nine-package SM7150 BSP closure (PEP, PMIC, SCM, TrEE,
+  IOMMU, SMMU, PIL, RPEN, DXKM) is staged under `/a71/drivers/vendor` with
+  regenerated test-signed catalogs and added by `install.cmd` with
+  `dism /Add-Driver /ForceUnsigned` before guard/boot setup (H41, H24 host
+  checks). No Windows runtime has bound these devices; GPU0 binding, firmware
+  loading and panel/display output remain NOT-EVIDENCED, and the panel/
+  companion display driver path is still unimplemented.
 - The installed-Windows guard starts in DENY. Any write Windows issues before
   the `A71Lun0` auto-start service runs (for example pagefile or NTFS/registry
   updates) will fail until the service arms the window; the phone test must

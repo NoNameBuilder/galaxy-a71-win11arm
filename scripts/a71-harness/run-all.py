@@ -52,6 +52,7 @@ SUITE = [
     ("H38", "h38_guard_dispatch.py", "real A71Guard.c dispatch/completion host test with mock WDK"),
     ("H39", "h39_lun0_tool.py", "real a71lun0.c console/service/diskpart/write-gpt host test with mock Win32"),
     ("H40", "h40_touch_driver.py", "real A71Touch.c WDF/HID driver host test with mock WDF"),
+    ("H41", "h41_gpu_driver_bundle.py", "GPU0 _DEP driver closure staged, test-signed and added by install.cmd"),
 ]
 
 

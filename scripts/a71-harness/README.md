@@ -49,6 +49,7 @@ python3 scripts/a71-harness/run-all.py
 | H38 | `h38_guard_dispatch.py` | compiles the real `A71Guard.c` + `GuardCore.c` against a mock WDK and drives DriverEntry/AddDevice/dispatch: control IOCTLs, selector collisions, capacity completion, sense bytes, WINDOW writes, remove/power, 10 mutants |
 | H39 | `h39_lun0_tool.py` | compiles the real `a71lun0.c` against a mock Win32/IOCTL layer and drives console/service entry, diskpart template rewrite, `--write-gpt` block order/readback, failure DENY cleanup, 11 mutants |
 | H40 | `h40_touch_driver.py` | compiles the real `A71Touch.c` + `Transport.c` + `Report.c` against a mock WDF/HID layer and drives DriverEntry/AddDevice/PnP/PrepareHardware/timer/IOCTL: AVDD ownership, boot drain, polling/report suppression/reset/restart and every HID IOCTL, 94 checks, 17 mutants |
+| H41 | `h41_gpu_driver_bundle.py` | stages the real SM7150 BSP GPU0 `_DEP` closure (9 packages: PEP, PMIC, SCM, TrEE, IOMMU, SMMU, PIL, RPEN, DXKM), verifies byte-equal vendor files, ARM64 ServiceBinaries, regenerated test-signed multi-file catalogs, merged10 `_DEP` -> INF coverage, and `install.cmd` prerequisite-first `dism /Add-Driver /ForceUnsigned` adds; 38 checks, 10 mutants |
 
 ## Building the two FDs
 

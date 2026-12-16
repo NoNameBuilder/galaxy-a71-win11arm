@@ -104,6 +104,28 @@ to the applied image, copies the `.sys` to `System32\drivers` and turns on
 testsigning because the drivers carry an embedded test-only Authenticode
 signature rather than a production signature.
 
+## GPU/display dependency closure (`drivers/vendor`)
+
+`acpi/GPUWIN-AUDIT.md` and `acpi/GPUIMM-AUDIT.md` show GPU0 (`QCOM143A`)
+binds `qcdx7150.inf` and its `_DEP` requires MMU0, MMU1, IMM0, IMM1, PEP0,
+PMIC, PILC, RPEN, TREE and SCM0. `scripts/a71-stage-hwdrivers.py` stages nine
+packages from `vendor/drivers`: `qcpep.wd7150`, `qcpmic7150`, `qcscm7150`,
+`QcTrEE7150`, `qciommu7150`, `qcsmmu7150`, `qcpil7150`, `qcrpen7150` and
+`qcdx7150`. It copies only the files each INF lists (SourceDisksFiles objects
+plus ServiceBinary files plus the INF) byte-equal from the vendor tree, checks
+every ServiceBinary is an ARM64 PE, and regenerates a deterministic v2 SHA-256
+catalog per package with the A71 test certificate, because the vendor
+catalogs do not cover the staged files (the vendor tree contains patched INFs
+whose original catalogs are stale). `scripts/a71-install-stage.py` places the
+closure under `/a71/drivers/vendor/<package>/`; `install.cmd` checks each
+INF and catalog and runs `dism /Image:W:\ /Add-Driver /Driver:<inf>
+/ForceUnsigned` in prerequisite-first order after Apply-Image and before guard
+registration, EFI/BCD, testsigning and GPT restore. H41 checks the staged
+bytes, catalogs, ARM64 ServiceBinaries, merged10 `_DEP` to INF coverage and
+install.cmd ordering (38 checks, 10 mutants); H24 checks the same tree inside
+`boot.wim`. On-device binding/start/runtime for these drivers remains
+NOT-EVIDENCED; the panel/display companion driver path is still unimplemented.
+
 ## Windows write guard (`A71Guard` + `a71lun0.exe`)
 
 `windrv/A71Guard` is a WDM disk lower filter on `DiskDrive` (below disk.sys /
@@ -321,8 +343,8 @@ the write firmware embeds the patched WinPE BCD and its write path.
                   install.esd sha256 `93b4351128efcaf45816a240becb6597dbcf08b071d79c76cb9cd15f12e83fe7`
                   one image, Windows 11 Pro, ARM64, 16,019,017,042 bytes unpacked,
                   LZMS solid; `wimlib-imagex verify` passes
-    boot.wim        449,066,366 bytes
-                  boot.wim sha256 `c98e2be9faac604b41f6e2a23600ba4c7dbd137290b3c94885ccc707b7c9edb3`
+    boot.wim        494,755,530 bytes
+                  boot.wim sha256 `9c4ea17466b734b904b20ff4d0487a3a235dc457693503be29ecca2af90d8789`
                   one image, WinRE-based WinPE, LZX; verify passes
 
 Shipped host artifacts built for the media:

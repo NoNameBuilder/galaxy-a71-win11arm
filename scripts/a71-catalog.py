@@ -12,6 +12,9 @@ and signed with the A71 test RSA key.
       --cert windrv/test-sign/A71-test.cer \
       --pvk windrv/test-sign/A71-test.pvk --out out/A71Touch.cat
 
+Multi-file packages (vendor BSP driver folders) use repeatable --file
+arguments listing every staged file except the catalog itself.
+
 The output is reproducible: timestamps and the list identifier are derived
 from the inputs, and RSA PKCS#1 v1.5 signing is deterministic.
 """
@@ -254,18 +257,30 @@ def build_catalog(file_blobs, key, cert_der, effective_time=FIXED_TIME):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--inf", required=True)
-    ap.add_argument("--sys", required=True)
+    ap.add_argument("--inf")
+    ap.add_argument("--sys")
+    ap.add_argument("--file", action="append", default=[],
+                    help="additional package file covered by the catalog "
+                         "(repeatable; use for multi-file driver packages)")
     ap.add_argument("--cert", default=DEFAULT_CERT)
     ap.add_argument("--pvk", default=DEFAULT_PVK)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
-    for label, path in (("INF", a.inf), ("driver", a.sys), ("cert", a.cert),
-                        ("PVK", a.pvk)):
+    if bool(a.inf) != bool(a.sys):
+        sys.stderr.write("a71-catalog: --inf and --sys must be given together\n")
+        return 2
+    if not a.inf and not a.file:
+        sys.stderr.write("a71-catalog: give --inf/--sys or at least one --file\n")
+        return 2
+    paths = []
+    if a.inf:
+        paths.extend([("INF", a.inf), ("driver", a.sys)])
+    paths.extend(("file", path) for path in a.file)
+    for label, path in paths + [("cert", a.cert), ("PVK", a.pvk)]:
         if not os.path.isfile(path):
             sys.stderr.write("a71-catalog: missing %s %s\n" % (label, path))
             return 2
-    blobs = [open(a.inf, "rb").read(), open(a.sys, "rb").read()]
+    blobs = [open(path, "rb").read() for _, path in paths]
     cert_der = open(a.cert, "rb").read()
     key = load_pvk(a.pvk)
     cert = x509.load_der_x509_certificate(cert_der)

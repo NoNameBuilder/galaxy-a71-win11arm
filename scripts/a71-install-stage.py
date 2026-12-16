@@ -15,10 +15,12 @@ the same region.
     scripts/a71-install-stage.py --out DIR [--media X:\\a71]
 
 Outputs in DIR: startnet.cmd, diskpart.txt, install.cmd, README.txt,
-a71lun0.exe, drivers/ (A71Touch, A71Guard), gpt/ (the six pinned GPT blocks),
+a71lun0.exe, drivers/ (A71Touch, A71Guard, and vendor/ with the test-signed
+GPU0 ACPI _DEP driver closure), gpt/ (the six pinned GPT blocks),
 BCD (host-built with make-bcd.py) and efi/ (the phone's boot files).
 """
 import argparse
+import importlib.util
 import os
 import shutil
 import subprocess
@@ -76,6 +78,7 @@ dism /Image:W:\\ /Add-Driver /Driver:X:\\a71\\drivers\\A71Touch.inf /ForceUnsign
 if errorlevel 1 goto fail
 copy /y X:\\a71\\drivers\\A71Touch.sys W:\\Windows\\System32\\drivers\\A71Touch.sys
 if errorlevel 1 goto fail
+{vendor_drivers}
 rem A71Guard is the boot-start DiskDrive lower filter and a71lun0 arms it
 if not exist X:\\a71\\drivers\\A71Guard.sys goto fail
 if not exist X:\\a71\\drivers\\A71Guard.cat goto fail
@@ -136,7 +139,7 @@ echo A71: install failed, nothing else was touched
 exit /b 1
 :end
 exit /b 0
-""".format(media="{media}")
+""".format(media="{media}", vendor_drivers="{vendor_drivers}")
 
 STARTNET = """\
 @echo off
@@ -170,6 +173,12 @@ This directory is already inside boot.wim as \\a71, together with
 Put install.esd from tmp/uup/media on the volume WinPE reads, and tell
 install.cmd its drive letter with --media.
 
+drivers/vendor/ carries the SM7150 BSP GPU0 dependency closure (qcpep,
+qcpmic, qcscm, QcTrEE, qciommu, qcsmmu, qcpil, qcrpen, qcdx). Its INFs and
+binaries are byte-equal to vendor/drivers; each package catalog is re-signed
+with the A71 test certificate because the BSP catalogs do not cover the
+staged bytes. install.cmd adds every package to W: with dism /Add-Driver.
+
 This bundle uses the write-enabled firmware variant
 (scripts/build-a71-fd.py --write), whose UEFI write path is bounded to the same
 four GPT ranges as Windows-side A71Guard. Before bootmgfw runs, that firmware
@@ -186,6 +195,31 @@ pinned GPT blocks). No bcdboot runs on the device. The ESP is {esp} MiB at LBA
 {efirst}..{elast}; win is {wmib} MiB at LBA {wfirst}..{wlast}.
 """.format(esp=ESP_MIB, efirst=ESP_FIRST, elast=ESP_LAST,
            wmib=WIN_MIB, wfirst=WIN_FIRST, wlast=WIN_LAST)
+
+
+def load_hwdrivers():
+    path = os.path.join(ROOT, "scripts", "a71-stage-hwdrivers.py")
+    spec = importlib.util.spec_from_file_location("a71_stage_hwdrivers", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def render_vendor_drivers(results):
+    lines = [
+        "rem GPU0 ACPI _DEP closure from the SM7150 Windows BSP (test-signed catalogs)",
+    ]
+    for row in results:
+        base = "X:\\a71\\drivers\\vendor\\%s" % row["name"]
+        inf = base + "\\" + row["inf"]
+        cat = base + "\\" + row["catalog"]
+        lines.extend([
+            "if not exist %s goto fail" % inf,
+            "if not exist %s goto fail" % cat,
+            "dism /Image:W:\\ /Add-Driver /Driver:%s /ForceUnsigned" % inf,
+            "if errorlevel 1 goto fail",
+        ])
+    return "\n".join(lines)
 
 
 def main():
@@ -212,6 +246,15 @@ def main():
     tool = os.path.join(ROOT, "windrv", "a71lun0", "out", "a71lun0.exe")
     if os.path.exists(tool):
         shutil.copy(tool, a.out)
+
+    # Vendor SM7150 BSP closure for GPU0's ACPI _DEP (test-signed catalogs).
+    hwdrivers = load_hwdrivers()
+    try:
+        hw_results = hwdrivers.stage_all(os.path.join(dest, "vendor"))
+    except (OSError, ValueError, RuntimeError) as e:
+        sys.stderr.write("a71-install-stage: vendor drivers: %s\n" % e)
+        return 1
+    vendor_block = render_vendor_drivers(hw_results)
 
     # Pinned GPT blocks (the same six blocks repartition-a71.py and H20 check).
     gpt_dir = os.path.join(a.out, "gpt")
@@ -247,13 +290,14 @@ def main():
     with open(os.path.join(a.out, "diskpart.txt"), "w", newline="\r\n") as f:
         f.write(DISKPART)
     with open(os.path.join(a.out, "install.cmd"), "w", newline="\r\n") as f:
-        f.write(INSTALL.replace("{media}", a.media))
+        f.write(INSTALL.replace("{media}", a.media).replace(
+            "{vendor_drivers}", vendor_block))
     with open(os.path.join(a.out, "startnet.cmd"), "w", newline="\r\n") as f:
         f.write(STARTNET)
     with open(os.path.join(a.out, "README.txt"), "w", newline="\r\n") as f:
         f.write(README)
 
-    print("wrote %s: startnet.cmd diskpart.txt install.cmd README.txt BCD gpt/ efi/" % a.out)
+    print("wrote %s: startnet.cmd diskpart.txt install.cmd README.txt BCD gpt/ efi/ drivers/" % a.out)
     print("  ESP %d MiB (%d..%d), win %d MiB (%d..%d)" % (
         ESP_MIB, ESP_FIRST, ESP_LAST, WIN_MIB, WIN_FIRST, WIN_LAST))
     return 0
