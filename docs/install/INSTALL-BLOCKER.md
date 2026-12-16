@@ -105,7 +105,7 @@ WinPE SYSTEM hive and puts `A71Guard.sys` in `Windows\System32\drivers`;
 startnet only checks the driver and runs the tool before `diskpart` (no
 `pnputil`/`drvload` function-driver install). Both drivers carry embedded
 SHA-256 test signatures (`windrv/test-sign`), so testsigning must be enabled.
-The installed Windows BCD is patched with `bcdedit /set testsigning on`.
+The installed Windows BCD is patched with `bcdedit /store ... /set {default} testsigning on`.
 The old ESP BCD that loads WinPE has no testsigning element, so the
 write-enabled firmware overwrites it with the patched 16 KiB
 `firmware/BCD-winpe-test.bin` (both loader objects get element `16000049`)

@@ -190,8 +190,8 @@ def main():
           "install.cmd copies A71Guard.sys to drivers")
     check("copy /y X:\\a71\\a71lun0.exe W:\\Windows\\System32\\a71lun0.exe" in inst,
           "install.cmd copies a71lun0.exe to System32")
-    check("bcdedit /store S:\\EFI\\Microsoft\\Boot\\BCD /set testsigning on" in inst,
-          "testsigning is enabled in the installed BCD")
+    check("bcdedit /store S:\\EFI\\Microsoft\\Boot\\BCD /set {default} testsigning on" in inst,
+          "testsigning is enabled on the installed BCD default loader")
     check(inst.index("/Apply-Image") < inst.index("/Add-Driver") <
           inst.index("xcopy /E /I /Y /Q X:\\a71\\efi S:\\EFI") <
           inst.index("bcdedit /store S:\\EFI\\Microsoft\\Boot\\BCD") <
@@ -366,6 +366,9 @@ def main():
           "M6b a missing touch catalog check is caught")
     bad = inst.replace("testsigning on", "testsigning off")
     check("testsigning on" not in bad, "M7 testsigning off is caught")
+    bad = inst.replace("/set {default} testsigning on", "/set testsigning on")
+    check("/set {default} testsigning on" not in bad,
+          "M7b a testsigning write without the default loader id is caught")
     bad = start.replace("if not exist X:\\Windows\\System32\\drivers\\A71Guard.sys goto fail\n", "")
     check("if not exist X:\\Windows\\System32\\drivers\\A71Guard.sys goto fail" not in bad,
           "M8 a missing guard driver check is caught")
@@ -396,7 +399,7 @@ def main():
     bad = inst.replace("xcopy /E /I /Y /Q X:\\a71\\efi S:\\EFI", "")
     check("xcopy /E /I /Y /Q X:\\a71\\efi S:\\EFI" not in bad,
           "M14 missing EFI boot file copy is caught")
-    bad = inst.replace("bcdedit /store S:\\EFI\\Microsoft\\Boot\\BCD /set testsigning on",
+    bad = inst.replace("bcdedit /store S:\\EFI\\Microsoft\\Boot\\BCD /set {default} testsigning on",
                        "bcdboot W:\\Windows /s S: /f UEFI")
     check(re.search(r"^\s*bcdboot\b", bad, re.M) is not None,
           "M15 reintroducing bcdboot is caught")

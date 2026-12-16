@@ -123,7 +123,7 @@ xcopy /E /I /Y /Q X:\\a71\\efi S:\\EFI
 if errorlevel 1 goto fail
 copy /y X:\\a71\\BCD S:\\EFI\\Microsoft\\Boot\\BCD
 if errorlevel 1 goto fail
-bcdedit /store S:\\EFI\\Microsoft\\Boot\\BCD /set testsigning on
+bcdedit /store S:\\EFI\\Microsoft\\Boot\\BCD /set {{default}} testsigning on
 if errorlevel 1 goto fail
 rem restore the exact pinned GPT table diskpart's create/format replaced
 if not exist X:\\a71\\gpt\\lba1-primary-header.bin goto fail
