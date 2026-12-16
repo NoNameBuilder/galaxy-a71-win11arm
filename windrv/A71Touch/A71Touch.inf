@@ -1,0 +1,72 @@
+;
+; A71Touch: HID miniport for the Galaxy A71's Samsung sec_ts (Y771) controller.
+; The controller is described by the ACPI node TCH0 in the phone's DSDT, whose
+; _HID is A71T0001. The driver bit-bangs I2C on gpio6/gpio7 (the QUPv3 SE7
+; engine on this SoC is GSI-only), so it needs no SPB resource.
+;
+; SPDX-License-Identifier: BSD-2-Clause-Patent
+;
+
+[Version]
+Signature="$WINDOWS NT$"
+Class=HIDClass
+ClassGuid={745A17A0-74D3-11D0-B6FE-00A0C90F57DA}
+Provider=%ProviderString%
+DriverVer=12/15/2026,1.0.0.0
+CatalogFile=A71Touch.cat
+PnpLockdown=1
+
+[Manufacturer]
+%ManufacturerString%=Samsung,NT$ARCH$.10.0...19041
+
+[Samsung.NT$ARCH$.10.0...19041]
+%DeviceDesc%=A71Touch, ACPI\A71T0001
+%DeviceDesc%=A71Touch, ACPI\A71T0000
+
+[A71Touch.NT$ARCH$]
+CopyFiles=KMDriverCopy
+
+[A71Touch.NT$ARCH$.hw]
+AddReg=A71Touch_AddReg
+
+[A71Touch.NT$ARCH$.Services]
+AddService=A71Touch,0x00000002,A71Touch_Service_Inst
+
+[A71Touch_AddReg]
+HKR,,"UpperFilters",%REG_MULTI_SZ%,mshidkmdf
+HKR,,"MultiportDevice",%REG_DWORD%,0
+HKR,,"XRevert",0x00010001,0
+HKR,,"YRevert",0x00010001,0
+HKR,,"XYExchange",0x00010001,0
+HKR,,"XMin",0x00010001,0
+HKR,,"XMax",0x00010001,1079
+HKR,,"YMin",0x00010001,0
+HKR,,"YMax",0x00010001,2399
+
+[A71Touch_Service_Inst]
+DisplayName=%ServiceDesc%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\A71Touch.sys
+
+[KMDriverCopy]
+A71Touch.sys
+
+[SourceDisksNames]
+1=%DiskDesc%,,,
+
+[SourceDisksFiles]
+A71Touch.sys=1
+
+[DestinationDirs]
+KMDriverCopy=12
+
+[Strings]
+ProviderString="A71 Windows port"
+ManufacturerString="Samsung Electronics Co."
+DeviceDesc="Samsung Galaxy A71 touch screen (sec_ts Y771)"
+ServiceDesc="Galaxy A71 touch screen service"
+DiskDesc="Galaxy A71 touch screen installation disk"
+REG_MULTI_SZ=0x00010000
+REG_DWORD=0x00010001

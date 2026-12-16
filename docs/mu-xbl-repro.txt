@@ -1,0 +1,75 @@
+MU XBL REPRO -- stock XBL extraction reproducibility end-to-end (lane292)
+Host-side byte evidence only. No compiling, no device, flash or QEMU.
+Harness: scripts/test-boot292.py. Exact manual commands below were run
+from the repo root, output only under tmp/phase-boot-292/ (deleted
+after; see SCRATCH at the end). Nothing in the uefi tree was modified.
+
+EXACT COMMANDS (manual chain, all rc0)
+  mkdir -p tmp/phase-boot-292
+  unzip -o /home/signalss/Downloads/BL_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5.zip -d tmp/phase-boot-292/zip
+  tar -xf tmp/phase-boot-292/zip/BL_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5 -C tmp/phase-boot-292 xbl.elf.lz4
+  lz4 -dc tmp/phase-boot-292/xbl.elf.lz4 > tmp/phase-boot-292/xbl.elf
+  sha256sum /home/signalss/Downloads/BL_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5.zip tmp/phase-boot-292/zip/BL_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5 tmp/phase-boot-292/xbl.elf.lz4 tmp/phase-boot-292/xbl.elf
+  file tmp/phase-boot-292/xbl.elf
+  python3 scripts/extract-stock-drivers.py tmp/phase-boot-292/xbl.elf tmp/phase-boot-292/out/Drivers
+
+OBSERVED SIZES AND SHA256 (matched task pins where pinned)
+  BL zip          50958440 B  a6d6fa4a569d4ee719e45ec40f76799390bc6a335e53f45a98abcd975ff3ee50
+  .tar.md5 member 64655472 B  61f3adb4d54538afe42cc227dbe5375bcc433c720e0ed448fcf04e2519be15d3
+    (BL_A715FXXSBDXB1_A715FXXSBDXB1_MQB77793475_REV00_user_low_ship_MULTI_CERT.tar.md5)
+  xbl.elf.lz4     2752506 B   a0dff29ab27f820dd8daba6e4d7f9c12e774c8a229567ec80a307a798ebcacb2
+  xbl.elf         4194304 B   abd42e71ecc2f73148ded6aa9f17c860f3dd1d3cded9bcd660653510dc8f3500
+  file: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV),
+    statically linked, no section header. Header bytes: class 2,
+    data 1, e_type 2 (EXEC), e_machine 183 (AArch64).
+
+EXTRACT CENSUS vs FD10 BUILD LOG
+  extract-stock rc0. Last line: "extracted 42 drivers, missing 0: none".
+  Scratch output: 42 .efi, 42 .inf, 38 .depex under out/Drivers, plus
+  out/RawFiles/{SecParti.cfg, QcomChargerCfg.cfg,
+  Panel_boe_amoled_fhd_plus_dsc_cmd.xml}.
+  FD10-stack build log logs/phase-bootlane217-build-control2.log:
+  line 365 source line carries the same xbl.elf sha256 abd42e71...3500
+  (path there is tmp/stockxbl/xbl.elf, here tmp/phase-boot-292/xbl.elf),
+  line 411 "extracted 42 drivers, missing 0: none". The 46 lines after
+  the source line (42 driver rows + 3 raw rows + census) are
+  byte-identical between this run and that log segment. The FD10
+  builder is scripts/fd-build-windows10.sh; line 213 runs the same
+  extract-stock-drivers.py invocation shape on $A71_STOCK_XBL.
+
+HARNESS (scripts/test-boot292.py, python stdlib; lz4 via host lz4(1))
+  Baseline: python3 scripts/test-boot292.py -> PASS rc0.
+    Harness verify elapsed_s=0.422 (whole process ~1.3 s; internal
+    <=2 s/case cap asserted). Re-derives zip -> tar (streamed, stops
+    after xbl.elf.lz4) -> lz4 round-trip -> elf pins -> extract parse,
+    rows compared to the FD10 log segment above. The full .tar.md5
+    sha256 is not rehashed in-harness (64 MB deflate would break the
+    2 s budget); it is pinned by zip-directory size in-harness and by
+    the manual sha256sum line above.
+  Seed: --seed N (N 1..10 = N cases, other N = RNG seed for 3 cases)
+    writes scratch lz4/elf copies, flips one byte per case alternating
+    lz4/elf target, each copy must FAIL, overall rc1:
+    --seed 1 rc1 (1 case, lz4 offset 2379640, 0.386 s);
+    --seed 292 rc1 (3 cases: lz4 offset 856813 0.495 s, elf offset
+    743303 0.433 s, lz4 offset 150397 0.438 s; all <=2 s/case).
+    Any flipped byte fails a pinned sha256 by construction; observed
+    lz4 flips also failed lz4 -dc (error 34 content-checksum /
+    decompression), the elf flip also failed round-trip equality.
+
+NOT-EVIDENCED (stated, not guessed)
+  N1 Boot/runtime behaviour on device: nothing here proves the stock
+     drivers dispatch or that any image boots. Host-side reproducible
+     extraction only.
+  N2 BL zip provenance: sha256 pins prove this copy reproduces the
+     pinned xbl.elf; they are not a Samsung signature verification.
+
+SCRATCH
+  tmp/phase-boot-292/ created by the manual chain and by the harness,
+  removed on harness exit in every mode, verified absent afterwards
+  (harness prints absent_after_cleanup=True; checked again after runs).
+
+OVERALL VERDICT
+  PASS. Stock XBL extraction reproduces end-to-end from the BL zip:
+  xbl.elf.lz4 2752506 B -> xbl.elf 4194304 B sha256 abd42e71...3500,
+  extracted 42 / missing 0, rows byte-identical to the FD10 build log.
+  No blocker.

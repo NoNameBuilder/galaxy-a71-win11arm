@@ -1,0 +1,77 @@
+MU CANDIDATE VERDICTS -- every unapplied a71pkg-* patch (lane289)
+Authority order: scripts/fd-build-windows10.sh (FD9-proven stack)
+> patch headers > this file. Scratch dry-runs vs pristine tree copies
+in lane289 harness (logs/phase-bootlane289-*.log). Nothing applied
+to the tree; builds remain main-gated.
+
+IN FD10 STACK (for reference, replayed lane286): windows-acpi,
+mu-sister-sync, fv-trim-fix, moorea-fixed-acpi (blocked: missing
+AcpiTables.inf target), memmap-msa, memmap-fwregions,
+memmap-reserved, memmap-reserved2, gic-timer-fix, memmap-modem,
+memmap-heap-fix, xhci-input.
+
+CANDIDATES AND VERDICTS
+ V1 a71pkg-dwc3-host.patch
+    ACCEPT as post-xhci stack addition (build-lane decision).
+    Header: stacks after xhci-input, anchors disjoint (after
+    UsbfnDwc3Dxe, before UsbBusDxe in DXE.inc/APRIORI.inc).
+    Not in FD10 script today; adding = one apply_patch line after
+    xhci-input. Device USB-host benefit untestable host-side.
+ V2 a71pkg-fv-reclaim.patch
+    REJECT (negative). Zero-hunk placeholder by design; FD9 did not
+    overflow (script header, acpi/FVSIZE-AUDIT.md). Never apply.
+ V3 a71pkg-fv-trim.patch
+    REJECT as separate step. Superseded in FD10 by fv-trim-fix
+    (comment-only DisplayReEnabler omission, DG verdict in script
+    header). Applying fv-trim's INF hunk would re-add the inert
+    DisplayReEnablerDxe the DG audit excludes.
+ V4 a71pkg-gic-timer-fix.patch.fuzz0.patch
+    REJECT duplicate variant. Same Virt19/Hyp16 insertion as the
+    in-stack gic-timer-fix, fuzz0-anchored spelling. Use the plain
+    in-stack file only (default fuzz after mu-sync, lane286).
+ V5 a71pkg-memmap-above-restore.patch
+    REJECT for FD10 windows stack; RETAIN for B-state/post2equiv
+    replay stack. Dry-run vs pristine tree FAILS (hunk at 48):
+    authored for B-state MemoryMapLib.c, not pristine/FD10 base.
+    FD10 msa/fwregions chain replaces those regions anyway.
+ V6 a71pkg-memmap-r12rev.patch
+    REJECT for FD10; RETAIN for B-state replay (same reasoning V5).
+ V7 a71pkg-memmap-r13rev.patch
+    REJECT for FD10; RETAIN for B-state replay (same reasoning V5).
+ V8 a71pkg-r14-false.patch
+    REJECT for FD10; RETAIN for B-state replay. Re-adds
+    PcdImageLargeAddressLoad|FALSE (post-mu-sync context); in FD10
+    it would undo mu-sister-sync. Lane220 exonerated r14 FALSE as
+    device-hang cause in B/C stacks -- retained there on evidence.
+ V9 a71pkg-seclog-restore.patch
+    REJECT for FD10; RETAIN for HakiOS variant. Restores the
+    SerialPortLib SecLog DSC line windows-acpi removes; applying in
+    FD10 partially undoes windows-acpi.
+ V10 a71pkg-perfect-mu.patch
+    REJECT for canonical stack (duplicate of mu-sister-sync).
+    Script rule: non-superset overlap keeps FD9-proven sister-sync;
+    never stack both (lane284 scratch-proved second-apply fails
+    both orders). CORRECTION to lane281 recommendation: build
+    script authority overrides perfect-mu header supersession claim
+    for the canonical stack; perfect-mu remains a valid alternate
+    single-patch spelling if the stack is ever re-cut.
+ V11 a71pkg-mu-perfect2.patch
+    REJECT (negative). Deliberate zero-hunk file; header says do not
+    apply. Its audit stands (FD10 delta fully explained by stack).
+
+DRY-RUN EVIDENCE (lane289, scratch pristine copies, --fuzz=0)
+ rc0: V1 dwc3-host, V3 fv-trim, V4 gic-fuzz0 (offset 1), V9
+ seclog-restore, V10 perfect-mu.
+ rc!=0 pristine (B-state/post-mu-sync context only): V5
+ above-restore, V6 r12rev, V7 r13rev, V8 r14-false.
+ rc2 garbage-only (zero hunks, negative by design): V2 fv-reclaim,
+ V11 mu-perfect2.
+
+SCRIPT DISCREPANCY FOUND (lane289, for build lane)
+ fd-build-windows10.sh applies windows-acpi + moorea-fixed-acpi
+ whose AcpiTables.inf hunks target a file absent from current uefi
+ tree and tmp/reference/mu-silicium (lane286). patch --batch skips
+ the missing file silently and the script asserts only the primary
+ DSC target, so builds would proceed with those hunks inert. Either
+ restore Silicium-ACPI/Platforms/Samsung/a71/AcpiTables.inf into the
+ SRC tree or add an existence assert for it in the script.

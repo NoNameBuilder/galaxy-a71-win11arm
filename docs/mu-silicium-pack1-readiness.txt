@@ -1,0 +1,38 @@
+PACK1 REMOVAL READINESS -- a71Pkg Drivers/DecompressDxe (text only, lane280)
+Landing gated on main-agent build. Nothing applied to the uefi tree by
+this lane; dry-run patch proven in scratch only (lane280 harness).
+
+TARGET (exact, complete directory contents)
+  Platforms/Samsung/a71Pkg/Drivers/DecompressDxe/DecompressDxe.c   (133 lines)
+  Platforms/Samsung/a71Pkg/Drivers/DecompressDxe/DecompressDxe.inf (32 lines)
+  No other files, no subdirectories.
+
+EVIDENCE FOR SAFE REMOVAL
+  1. Zero references to "DecompressDxe" outside its own directory in
+     Platforms/ + Silicon/ across .dsc/.fdf/.inc/.inf/.c/.h/.py/.dec
+     (lane280 tree grep, empty result).
+  2. Zero provisioning: absent from a71.dsc, a71.fdf, Include/DXE.inc,
+     Include/APRIORI.inc, Include/RAW.inc (lane277 five-source matrix).
+  3. Zero consumers of its published protocol
+     (gEfiDecompressProtocolGuid) in a71Pkg + Silicon/Qualcomm outside
+     the producer itself (lane276).
+  4. No sister package carries a DecompressDxe analog (lane276
+     tree-wide directory census: a71Pkg only).
+
+REMOVAL PATCH SHAPE (generate at landing time from pristine files)
+  Per file, one deletion hunk:
+    --- a/Platforms/Samsung/a71Pkg/Drivers/DecompressDxe/<file>
+    +++ /dev/null
+    @@ -1,N +0,0 @@
+    -<every line>
+  Then remove the now-empty directory. Lane280 proves this exact shape
+  applies (rc0), deletes both files byte-exactly, and reverse-applies
+  to sha256-identical originals on a scratch tree copy.
+
+LANDING CHECKLIST (build lane)
+  [ ] Regenerate deletion patch from then-current pristine files.
+  [ ] Re-run zero-reference grep (1) immediately before applying.
+  [ ] Apply patch (patch -p1) at uefi root; remove empty dir.
+  [ ] Build a71Pkg; expect identical boot behavior (driver was never
+      in any FV, so image delta should be nil except build metadata).
+  [ ] If build surprises: reverse patch restores both files exactly.

@@ -1,0 +1,135 @@
+# UFS writes: implemented, still not flashed
+
+Every host-side piece of the Windows 11 install is ready, and the firmware now
+has two build variants. What is still missing is the phone-side run, which needs
+an explicit go-ahead (the phone is back on stock firmware).
+
+## What the firmware does now
+
+`scripts/build-a71-fd.py` produces two FDs from one description:
+
+- **read** (default): `A71_UFS_WRITE_PATH` is absent. LUN 0 is published
+  read-only, `BootWrite` returns `EFI_WRITE_PROTECTED`, and `UfsWrite.c` is not
+  linked. This is the image for normal boots.
+- **write** (`--write`): `A71_UFS_WRITE_PATH` is defined, `UfsWrite.c` is linked
+  and the boot block device advertises writable media. LUN 0 accepts WRITE(10)
+  only inside the guard allow-list, under a block budget.
+
+`PartitionRoDxe` no longer hard-refuses writes. It forwards `WriteDisk` /
+`WriteDiskEx` to the parent block device and still returns `EFI_WRITE_PROTECTED`
+when that parent says `Media.ReadOnly`. So the read variant stays read-only at
+both layers, and the write variant forwards.
+
+The write allow-list is four inclusive 4096-byte ranges:
+
+    1 .. 3                          primary GPT header + entry array
+    20937474 .. 31218654            guard window (old win data, new win/ESP)
+    31218655 .. 31218656            backup GPT entry array
+    31218687                        backup GPT header
+
+Writes that straddle a range are refused; every other LBA and LUN 1-3 are
+refused. The budget is 10,281,187 blocks, the total of the allowed ranges.
+
+`UfsRead.c` still sends only SET FLAG `fPowerOnWPEn` outside the write path,
+which locks boot LUNs 1-3 until the next power cycle. The UFSDxe driver in
+`Silicon/Samsung/SamsungPkg/Drivers/UfsDxe` is still **not** in the image, and
+H2 asserts its absence.
+
+## What the harnesses prove
+
+- **H25** (83 checks, 15 mutants): WRITE(10) CDB bytes, window arithmetic,
+  budget charging, COMMAND UPIU, TRD, PRDT and RESPONSE validation, all against
+  the same canonical `UfsWrite.c` the firmware links.
+- **H33** (36 checks, 4 mutants): `SendWrite` and `A71UfsWriteBlocks` extracted
+  from the real `UfsRead.c` and run against a UFS controller model - one
+  doorbell per write, UPIU/TRD/PRDT addresses, tag advance and wrap, refusals
+  before any register write, and stop-for-good on timeout, wrong tag/type and
+  residual with no second doorbell.
+- **H34** (4 mutants): the write-enabled `WinBootCore.h` path matches a Python
+  model over 5,219 requests: block 0 is refused, only the four write ranges
+  pass, straddling writes fail before the backend, pieces are at most 8 blocks,
+  and failed/closed latches stop further backend calls.
+- **H3** (11 mutants): the default `Variant.h` has no write option and the
+  default INF does not link `UfsWrite.c`.
+- **H32** (4 mutants): both FDs carry the same 48 FFS files in the same order;
+  the read FD contains the READ-ONLY publish line and no write-progress line;
+  the write FD is the opposite and its FV is larger.
+- **H20/H26**: the GPT split and the WinPE scripts agree on the same ranges,
+  the generated startnet arms the guard and rewrites the diskpart template
+  with the detected UFS disk index before running `diskpart`, and install.cmd
+  registers the applied-image guard service/filter. H24 checks that the WinPE
+  SYSTEM hive carries the boot-start `A71Guard` service and DiskDrive
+  `LowerFilters` (`EhStorClass` + `A71Guard`) and that the driver shipped at
+  `Windows\System32\drivers\A71Guard.sys` is the built binary.
+- **H35** (21 constant checks, 5 mutants): `windrv/A71Guard/GuardCore.c` matches
+  the Python model over 6,282 CDB cases, 27 ABI/IOCTL scenarios and 14
+  request/selector validation cases; block 0 and straddles are refused, only
+  the exact LUN 0 window can be armed, all unrecognised data-out commands are
+  denied.
+- **H36** (23 checks, 13 mutants): the built `A71Guard.sys` is an ARM64 WDM
+  native PE importing only ntoskrnl, embeds the default DENY report, and its
+  INF declares the DiskDrive lower filter and boot-start service;
+  `a71lun0.exe` is ARM64 console, imports only kernel32/advapi32 (no CRT),
+  embeds the PhysicalDrive path, PASS/FAIL banner, pinned limits and the SCM
+  service entry point.
+
+## Windows-side guard
+
+`windrv/A71Guard` is a WDM disk lower filter on `DiskDrive` and
+`windrv/a71lun0` is the ARM64 arming tool. The guard begins every disk in
+DENY; `a71lun0.exe` verifies the pinned GPT table with `A71Lun0Core.c`,
+configures the guard identity, arms WINDOW only on UFS path 0 target 0 LUN 0
+with `20937474..31218654`, puts LUN 1-3 offline/read-only and re-checks the
+system. Its four allowed write ranges equal the UEFI allow-list above.
+
+The WinPE image already carries the guard: `scripts/patch-winpe.py` adds the
+boot-start service and DiskDrive lower-filter class entry to the offline
+WinPE SYSTEM hive and puts `A71Guard.sys` in `Windows\System32\drivers`;
+startnet only checks the driver and runs the tool before `diskpart` (no
+`pnputil`/`drvload` function-driver install). install.cmd copies `A71Guard.sys` and `a71lun0.exe` into the applied Windows
+image and writes the `A71Guard` boot-start lower-filter service (`SCSI Class`,
+`LowerFilters=EhStorClass\0A71Guard`) and the `A71Lun0` LocalSystem auto-start
+service into the applied SYSTEM hive. It also copies the host-built EFI boot
+files and BCD (no `bcdboot` on the device) and calls
+`a71lun0.exe --write-gpt` to restore the exact six pinned GPT blocks that
+diskpart's create/format replaced, verified with `A71Lun0CheckTable` before
+and after the write. This is built and host-tested only; no Windows runtime
+has loaded it yet, so it stays NOT-EVIDENCED until device testing is
+authorised. Open runtime risks that the host harnesses cannot settle:
+
+- The installed-Windows guard starts in DENY. Any write Windows issues before
+  the `A71Lun0` auto-start service runs (for example pagefile or NTFS/registry
+  updates) will fail until the service arms the window; the phone test must
+  show whether Windows boots through that interval.
+- The control selector now learns each guard instance's BusType by completing
+  `IOCTL_STORAGE_QUERY_PROPERTY` requests and requires BusType plus PathId,
+  TargetId and Lun to match; more than one match returns a collision. That
+  completion path and the collision check have not run on Windows, so install
+  media testing with the real USB device attached remains required.
+- `diskpart` offset/alignment handling, the runtime `--write-diskpart` index
+  rewrite and `a71lun0.exe` re-querying LUN 1-3 after setting them offline are
+  checked only as generated script bytes and model code, not on Windows.
+
+## What that means for the plan
+
+`dism /Apply-Image`, `diskpart`, `format`, the BCD edit and the pinned GPT
+restore all need writes to LUN 0.
+With the write variant they get them, but only inside the window; anything a
+buggy installer aims outside it is refused, and the boot LUNs stay protected.
+
+The destructive part - flashing the write build, deleting partitions 33/35,
+applying the image - has not been run. The phone is on stock firmware and the
+boot partition is not to be touched without an explicit instruction.
+
+## Order, when it is authorised
+
+1. Flash `Mu-a71.img` from the write build (`flash-a71 --BOOT` only).
+2. Boot WinPE; `A71Guard` is loaded from the patched WinPE image,
+   `startnet.cmd` arms it with `a71lun0.exe`, generates `diskpart-run.txt`
+   with `a71lun0.exe --write-diskpart`, then runs diskpart and `install.cmd`.
+3. Rebuild the read-only variant, flash it, and boot Windows 11.
+4. Keep the GPT dumps and the ESP copy from before step 2.
+
+Step 2 erases the current Windows 10 install and its drivers. A failure inside
+the window is recoverable by reinstalling; nothing outside the window is
+writable from the firmware.

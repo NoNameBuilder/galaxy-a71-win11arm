@@ -1,0 +1,47 @@
+--- a/Platforms/Samsung/a71Pkg/Library/DeviceBootManagerLib/A71Lun0Core.h
++++ b/Platforms/Samsung/a71Pkg/Library/DeviceBootManagerLib/A71Lun0Core.h
+@@ -19,8 +19,8 @@
+ #define A71L_BLOCK          4096u
+ #define A71L_DISK_BLOCKS    31218688ull
+ #define A71L_WIN_FIRST      20937474ull           /* win: this phone's partition 35 */
+-#define A71L_WIN_LAST       30170078ull
+-#define A71L_ESP_FIRST      30170079ull           /* esp (winpe, FAT32): partition 33 */
++#define A71L_WIN_LAST       31087582ull
++#define A71L_ESP_FIRST      31087583ull           /* esp (winpe, FAT32): partition 33 */
+ #define A71L_ESP_LAST       31218654ull
+ #define A71L_WINDOW_FIRST   20937474ull           /* the guard's one window: win + esp, one range */
+ #define A71L_WINDOW_LAST    31218654ull
+@@ -32,9 +32,9 @@
+ #define A71L_BACKUP_HEADER  31218687ull
+ #define A71L_SLOTS          36u
+ #define A71L_ENTRY_SIZE     128u
+-#define A71L_CRC_ENTRIES    0x7c5db795ul          /* this phone's table, read at LBA 0..33 and 31218687 */
+-#define A71L_CRC_PRIMARY    0xc063c2f0ul
+-#define A71L_CRC_BACKUP     0xa486980cul
++#define A71L_CRC_ENTRIES    0x88438915ul          /* this phone's table, read at LBA 0..33 and 31218687 */
++#define A71L_CRC_PRIMARY    0x6d5eb58bul
++#define A71L_CRC_BACKUP     0x09bbef77ul
+ #define A71L_BUS_UFS        0x13u
+ #define A71L_GUARD_MAGIC    0x47313741ul
+ #define A71L_GUARD_WINDOW   2u
+--- a/Platforms/Samsung/a71Pkg/Library/DeviceBootManagerLib/A71Lun0Core.c
++++ b/Platforms/Samsung/a71Pkg/Library/DeviceBootManagerLib/A71Lun0Core.c
+@@ -68,8 +68,8 @@
+         "the disk GUID is not 98101b32-bbe2-4bf2-a06e-2bb33d000c20",
+         "the entry array's CRC is wrong",
+         "entry 32 is not linux at 2475264..11706868",
+-        "entry 33 is not winpe at 30170079..31218654",
+-        "entry 35 is not win at 20937474..30170078",
++        "entry 33 is not winpe at 31087583..31218654",
++        "entry 35 is not win at 20937474..31087582",
+         "entry 36 is not empty",
+         "a partition overlaps the window or another partition",
+         "a partition entry names a block outside LUN 0",
+--- a/Platforms/Samsung/a71Pkg/Library/DeviceBootManagerLib/Variant.h
++++ b/Platforms/Samsung/a71Pkg/Library/DeviceBootManagerLib/Variant.h
+@@ -18,4 +18,4 @@
+ #define A71_SMEM_SOSI
+ #define A71_BUS_FLOOR
+ #define A71_OPTIONS  "btns,btv1,busfloor,clock,fullacpi5=p5,otgon,quiet,smbios,smemsosi,touchbb,ufswp,usb,winboot,wincpu=g7"
+-#define A71_EXPECTED_CRC  0x506fbce7U
++#define A71_EXPECTED_CRC  0x020a9803U

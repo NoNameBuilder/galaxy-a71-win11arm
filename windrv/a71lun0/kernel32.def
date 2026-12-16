@@ -1,0 +1,14 @@
+LIBRARY kernel32.dll
+EXPORTS
+CreateFileW
+DeviceIoControl
+CloseHandle
+ExitProcess
+FlushFileBuffers
+GetCommandLineW
+GetFileSizeEx
+GetLastError
+GetStdHandle
+WriteFile
+SetFilePointerEx
+ReadFile

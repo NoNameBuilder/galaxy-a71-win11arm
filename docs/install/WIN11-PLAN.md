@@ -1,0 +1,290 @@
+# Windows 11 on the A71: media, partition change, install
+
+Status: plan only. Nothing here has run on the phone. Facts below come from
+`tmp/gpt4k.bin`, `tmp/gpt-backup.bin` and `tmp/esp.dump`, which were read from
+the phone earlier.
+
+## The disk as it is
+
+Logical block size 4096 B, 31,218,688 blocks (128 GB). GPT, 36 entries,
+primary array at LBA 2, backup entries at 31,218,655..31,218,656, backup header
+at 31,218,687.
+
+| # | name | first LBA | last LBA | size |
+|---|------|-----------|----------|------|
+| 32 | linux | 2,475,264 | 11,706,868 | 36,060 MiB |
+| 34 | hakios | 11,706,869 | 20,937,473 | 36,057 MiB |
+| 35 | win | 20,937,474 | 30,170,078 | 36,064 MiB |
+| 33 | winpe | 30,170,079 | 31,218,654 | 4,096 MiB |
+
+`winpe` is the only FAT32 volume and the only one with `\EFI`, so it is the
+ESP *and* it carries a 593 MB `\sources\boot.wim`. The other 3.5 GB of it are
+free. "Remove WinPE" therefore means: delete the WinPE payload and shrink the
+ESP; the ESP itself cannot go, because `bootmgfw.efi` and the BCD live on it.
+
+## Target layout
+
+| # | name | first LBA | last LBA | blocks | size |
+|---|------|-----------|----------|--------|------|
+| 35 | win | 20,937,474 | 31,087,582 | 10,150,109 | 39,648 MiB |
+| 33 | ESP | 31,087,583 | 31,218,654 | 131,072 | 512 MiB |
+
+win grows by 3,584 MiB (3.5 GiB). Exactly +4 GiB is impossible while an ESP
+still exists on this disk, because the 4 GiB is the ESP's own extent.
+
+The guard window `win.first .. ESP.last` stays 20,937,474..31,218,654, so the
+UEFI's one read window does not move. What does change:
+
+- the GPT primary/backup CRC32s (pinned in `A71Lun0Core.h` as
+  `A71L_CRC_ENTRIES`, `A71L_CRC_PRIMARY`, `A71L_CRC_BACKUP`);
+- `A71L_ESP_FIRST/LAST`, `A71L_WIN_LAST`;
+- the entry-index checks in `A71Lun0Core.c` ("entry 33 is not winpe at
+  30170079..31218654", "entry 35 is not win at ...");
+- `scripts/check-a71-winboot-geometry.py` expectations;
+- the ESP volume itself: reformat FAT32, `bcdboot` for the new Windows.
+
+## Windows media
+
+Windows 11 25H2 arm64, build 26200.5074, Professional, en-us, from UUP dump
+(uuid `8bc0f607-1758-44bd-b192-b9f8214438e3`). `scripts/uup-fetch.py` fetches
+and sha256-verifies the 67 files (6.67 GiB) into `tmp/uup/files`. The UUP
+converter then builds `install.wim`/`boot.wim`; only those two are needed,
+because the install is done by applying the image from WinPE, not by running
+Windows Setup.
+
+## Install flow
+
+1. Build the firmware with touch power-on before Windows (option `touchon`,
+   already in `TouchProbe.c`) so the new touch driver only has to bit-bang.
+2. Build the write-enabled boot image: `scripts/build-a71-fd.py --write --build`.
+   The default read-only variant is correct for normal boots; the install needs
+   the write variant, whose WRITE(10) path is limited to the guard allow-list
+   and a block budget.
+3. Boot WinPE (from the ESP's `\sources\boot.wim` via `bootmgfw.efi`).
+4. In WinPE: `A71Guard` is already installed in the WinPE image (boot-start
+   service + DiskDrive class `LowerFilters` in its offline SYSTEM hive), so
+   `startnet.cmd` runs `a71lun0.exe` to verify LUN 0's GPT and arm the guard
+   window, regenerates the diskpart script with the UFS disk's actual index,
+   deletes partitions 33 and 35, recreates ESP (512 MiB, FAT32) and win (rest
+   of the region), formats win NTFS, `dism /Apply-Image` the Windows 11 image,
+   copies
+   the drivers and registers `A71Guard` as a boot-start DiskDrive lower filter
+   with `a71lun0.exe` as a LocalSystem auto-start service, copies the host-built
+   EFI boot files and BCD, enables testsigning, and calls
+   `a71lun0.exe --write-gpt` to restore the six pinned GPT blocks that
+   diskpart's create/format replaced, then shuts down.
+5. Rebuild the firmware with the new pinned CRCs and geometry, flash `boot`
+   only, and boot Windows 11 with the disk read-only again. The Windows-side
+   guard keeps the same four-range write allow-list at runtime; H35/H36 check
+   its policy core and artifacts, but it has not been run on Windows yet.
+
+Steps 4 and 5 both change state that cannot be undone without a full
+repartition, and step 4 erases the Windows 10 install and its drivers. Do not
+start it without an explicit go-ahead and a saved copy of the GPT dumps and
+the ESP.
+
+## Touch after Windows 11
+
+`windrv/A71Touch` is written and built: `Transport.c` (bit-banged I2C, sec_ts
+y771 command set and event parser), `Report.c` (five-finger contact tracking
+and the 32-byte HID report), and the KMDF HID miniport `A71Touch.c` with
+`A71Touch.inf`. Host tests are H19 (transport against a bit-level I2C slave),
+H21 (report state), H22 (the built `A71Touch.sys` PE), and H23 (TCH0 `_CRS`
+windows equal the pages the driver maps). It is not yet loaded on the phone;
+`docs/touch/TOUCH-PLAN.md` records the build and test steps. The bundle in
+`boot.wim` carries `A71Touch.sys` and `A71Touch.inf`; `install.cmd` adds them
+to the applied image, copies the `.sys` to `System32\drivers` and turns on
+testsigning for the unsigned build.
+
+## Windows write guard (`A71Guard` + `a71lun0.exe`)
+
+`windrv/A71Guard` is a WDM disk lower filter on `DiskDrive` (below disk.sys /
+classpnp, `LowerFilters` with `EhStorClass` preserved). It starts in DENY mode
+for every disk and parses SCSI CDBs in `IRP_MJ_SCSI`; only the same four
+inclusive LBA ranges as the UEFI write path are ever allowed in WINDOW mode.
+`windrv/a71lun0` is the ARM64 arming tool: it verifies the pinned GPT table
+with `A71Lun0Core.c`, configures the guard identity, arms the exact
+`20937474..31218654` window on UFS path 0 target 0 LUN 0, marks boot LUNs 1-3
+offline and read-only, and re-checks the whole system. It can run both as a
+console command (WinPE startnet) and as a LocalSystem service (Windows boot).
+Because a disk lower filter cannot receive custom IOCTLs through
+`\\.\PhysicalDriveN` (the function driver above it rejects unknown requests),
+the driver creates its own `\Device\A71Guard` control device
+(`\\.\A71Guard`). The guard learns each disk's bus type from the
+`IOCTL_STORAGE_QUERY_PROPERTY` descriptor it passes down, and the tool selects
+a disk instance by BusType plus the path/target/LUN identity observed in that
+instance's SCSI traffic. A selector that matches more than one instance fails
+with a collision instead of choosing the first.
+
+`scripts/patch-winpe.py` installs `A71Guard.sys` into `boot.wim` at
+`Windows\System32\drivers` and adds the boot-start service and DiskDrive
+class `LowerFilters` (`EhStorClass\0A71Guard`) to the offline WinPE SYSTEM hive.
+The WinPE startnet order is guard presence check, arm (`a71lun0.exe`),
+runtime diskpart template rewrite (`a71lun0.exe --write-diskpart`), `diskpart`,
+`install.cmd`; it never runs `pnputil`/`drvload` on the guard (a
+filter INF installed that way would rank as a disk function driver), and every
+step stops the install on error. `install.cmd` copies `A71Guard.sys` and `a71lun0.exe`, writes the
+`A71Guard` boot-start driver service in the checked `SCSI Class` group, sets
+DiskDrive class `LowerFilters` to `EhStorClass\0A71Guard` (the base image
+ships `EhStorClass`), registers the `A71Lun0` LocalSystem auto-start service
+in the applied SYSTEM hive, copies the host-built EFI tree and BCD (no
+`bcdboot` on the device), enables testsigning with `bcdedit /store`, and calls
+`a71lun0.exe --write-gpt` to put back the exact six pinned GPT blocks (the tool
+verifies the blocks and the read-back with `A71Lun0CheckTable`). Host evidence is
+H35 (6,282 CDB cases, 27 ABI scenarios, 14 selector cases against
+`GuardCore.c`), H36 (ARM64 PE, imports, INF and embedded constants of the
+shipped artifacts) and H26 (bundle scripts/registration). Running the guard under Windows remains NOT-EVIDENCED.
+
+## The exact table change, generated and checked
+
+`scripts/repartition-a71.py` turns the phone's dumps into the six blocks a
+writer has to put down; `scripts/a71-harness/h20_repartition.py` re-checks the
+bytes (both headers, both entry arrays, CRCs, geometry, window, overlaps) and
+runs four mutants that must fail.
+
+| where | block | content |
+|---|---|---|
+| LBA 1 | 1 | new primary header |
+| LBA 2 | 1 | new entry array |
+| LBA 31,218,655 | 2 | new backup entry array |
+| LBA 31,218,687 | 1 | new backup header |
+
+New values:
+
+    win      20,937,474 .. 31,087,582   (10,150,109 blocks, 39,648 MiB)
+    winpe    31,087,583 .. 31,218,654   (131,072 blocks, 512 MiB)
+    entries CRC32 0x88438915
+    primary CRC32 0x6d5eb58b
+    backup  CRC32 0x09bbef77
+
+The partition name stays `winpe`: the firmware compares it, so renaming it
+would cost a firmware change for no gain. The WinPE payload (`\sources\boot.wim`,
+`\boot`) is what goes away.
+
+## Firmware edits that follow the change
+
+- `A71Lun0Core.h`: `A71L_WIN_LAST` 31087582, `A71L_ESP_FIRST` 31087583,
+  `A71L_CRC_ENTRIES` 0x88438915, `A71L_CRC_PRIMARY` 0x6d5eb58b,
+  `A71L_CRC_BACKUP` 0x09bbef77.
+- `A71Lun0Core.c`: the two reason strings ("entry 33 is not winpe at ...",
+  "entry 35 is not win at ...").
+- `scripts/check-a71-winboot-geometry.py`: the same two ranges.
+- `Variant.h`: `A71_EXPECTED_CRC` 0x020a9803.
+- `WinBootCore.h` window: unchanged (20,937,474 .. 31,218,654).
+
+Without this rebuild the firmware refuses the new table and Windows will not
+start, so the rebuild and the `boot` flash belong to the same step as the
+repartition.
+
+The firmware side is a patch file, not an edit: `docs/install/plan3.patch`
+applies cleanly to `a71/uefi` with `patch -p1` (checked with `--dry-run`).
+Apply, rebuild, flash `boot`, and the firmware accepts the new table.
+
+## Building the install image on this host
+
+The host has ~14 GiB free, so the upstream Linux converter's ISO path does not
+fit. `scripts/uup-to-esd.sh` runs a patched copy of it that stops after the
+`install.esd` export:
+
+- each package `.cab` is deleted right after it is captured into a temp `.esd`
+  (the temp `.esd` is what the export references);
+- the applied ISO payload tree (`\Windows`, `\Program Files`) is dropped once
+  `boot.wim` exists;
+- no ISO is made; the result is `tmp/uup/work/ISODIR/sources/install.esd`
+  (~3.5 GiB, solid) and `boot.wim`.
+
+The two `.msu` files in the UUP set (the 3.1 GiB cumulative update
+`Windows11.0-KB5064081` and `Windows11.0-KB5043080`) are deleted: the Linux
+converter cannot integrate cumulative updates, and they are not referenced by
+any path it runs. The image is therefore the build in the metadata ESD; Windows
+Update applies the cumulative update after the install.
+
+`scripts/uup-one.py` fetches a single UUP file with a freshly issued URL per
+attempt and resumes with `curl -C -`; the CDN returns 403 for a range request
+against a stale or zero-length part, which is what broke the first attempts.
+
+## The phone-side scripts, generated from this plan
+
+`scripts/a71-install-stage.py --out DIR` writes the WinPE bundle: `diskpart.txt`
+(a template that deletes partitions 33 and 35 only, and recreates `win` then
+the 512 MiB FAT32 ESP at the pinned offsets 20,937,474..31,087,582 and
+31,087,583..31,218,654 using explicit KB offsets and `align=4`, so diskpart can
+neither put the ESP first nor round to a 1 MiB boundary),
+`install.cmd` (`dism /Apply-Image /Index:1` to `W:\`, copies drivers and
+registers `A71Guard`/`A71Lun0`, copies host-built EFI boot files + BCD,
+testsigning, restores the pinned GPT blocks) and `startnet.cmd` (checks the
+guard driver shipped in the WinPE image, arms the guard, asks
+`a71lun0.exe --write-diskpart` for `diskpart-run.txt` with the detected UFS
+disk index rather than hard-coded disk 0, then runs diskpart and install). It never emits `clean` and never runs
+`bcdboot` on the device. The bundle also carries `gpt/` (the six blocks
+`repartition-a71.py` produces), `BCD` (from `make-bcd.py`) and `efi/` (the
+ESP boot files). H26 reads the generated files back, checks every number
+against the table H20 verified, checks the guard load/arm order, the
+applied-image registry entries and the GPT restore, checks that partitions
+1-32 and 34 are never selected, and checks the staged files are byte-equal to
+the built/generated artifacts.
+
+The bundle cannot run on the read-only firmware: LUN 0 refuses every write. The
+write-enabled variant (`scripts/build-a71-fd.py --write`) links `UfsWrite.c` and
+publishes LUN 0 as writable inside the guard window; `docs/install/INSTALL-BLOCKER.md`
+records the two variants and the order to flash them in. `firmware/UfsWrite.c`
+plus H25 (83 checks: the WRITE(10) CDB byte for byte, the window arithmetic, the
+budget, the UPIU/TRD/PRDT descriptors and the response check) are host-tested;
+H32 reads both built FDs and proves the read one has no write path and the write
+one does.
+
+## Firmware image with the new TCH0 windows
+
+`python3 build_uefi.py -d a71 -r DEBUG` after recompiling the AML gives
+`Mu-a71.img` `1cbd535c5222b0ec641168bb34ec0eca70c5494db3ef9ed2c5f0138bcd1a3509`
+(868 KiB). H6 and H23 pass on that FD. It is not flashed: the same flash would
+carry the new GPT pins only after the repartition, and the repartition needs
+the write path above.
+
+## The media: what the UUP set is, and what it is not
+
+The fetched set is `updateName "Windows 11, version 25H2 (26200.5074)"` with
+`hasUpdates: true`. Its `professional_en-us.esd` (470 MB) is the *metadata*
+image: three images (Setup Media, WinRE, Windows 11 Pro) whose file lists are
+complete but whose payload is split out into the set's separate package images.
+Those carry an upper-case extension - `Microsoft-Windows-Client-Desktop-
+Required-Package.ESD`, `Client-Features-Package.ESD`,
+`Client-Desktop-Required-WOW64-Package.ESD`, `Win4-Feature.ESD` - about 1.5 GiB
+of payload in total.
+
+That case is the whole trap. The upstream converter's `--ref` glob is
+`*.[eE][sS][dD]`, so it picks them up; a plain `"$FILES"/*.esd` does **not**,
+and the export then stops on the first blob it cannot find
+(`arm64_windows-ui-shellcommon-core ... WiFiNetworkManagerWarningToast`). Both
+scripts here use the case-insensitive pattern, and the export then completes.
+
+WinPE is taken from the metadata image 2 (WinRE): it is the image that carries
+`diskpart.exe`, `Dism.exe`, `bcdboot.exe` and `storufs.sys`. The Setup Media
+image has none of those tools. `winpeshl.ini` is replaced with one line that
+runs `X:\Windows\System32\startnet.cmd`, and `\a71` holds the generated
+diskpart/install scripts.
+
+`\a71\drivers` carries the built `A71Touch.sys`/INF and `A71Guard.sys`/INF,
+and `\a71\a71lun0.exe` is the arming tool. `\Windows\System32\drivers\A71Guard.sys`
+is the driver the patched WinPE SYSTEM hive loads at boot. install.cmd adds the touch driver
+with `dism /Add-Driver /ForceUnsigned`, copies the `.sys` files to
+`System32\drivers`, registers `A71Guard` as the boot-start DiskDrive lower
+filter and `A71Lun0` as a LocalSystem auto-start service in the applied SYSTEM
+hive, copies the host-built EFI boot files and BCD, turns testsigning on in
+that BCD because the drivers are not signed, and restores the pinned GPT
+blocks. H26 pins the order (apply, drivers, guard registration, EFI/BCD,
+testsigning, GPT restore) and the exact registry values.
+
+## Built media (verified)
+
+    install.esd   2,482,605,958 bytes
+                  install.esd sha256 `93b4351128efcaf45816a240becb6597dbcf08b071d79c76cb9cd15f12e83fe7`
+                  one image, Windows 11 Pro, ARM64, 16,019,017,042 bytes unpacked,
+                  LZMS solid; `wimlib-imagex verify` passes
+    boot.wim        449,059,948 bytes
+                  boot.wim sha256 `e1bbf22e6ba790ba479db6e9014d09f8ea6d3681d8ab446f4acbbcd43cd71ac4`
+                  one image, WinRE-based WinPE, LZX; verify passes
+
+Build them with `scripts/uup-to-media.sh`. The install.esd export needs about
+3 GiB of free space and roughly 25 minutes; it writes straight from the
+metadata ESD, no ISO and no applied image tree.

@@ -1,0 +1,87 @@
+MU FD10 IMAGE VERIFY -- just-built FD10 vs stack expectations (lane291)
+Host-side byte evidence only, stdlib only. No compiling, no device,
+flash or QEMU. Harness: scripts/test-boot291.py. Authority order:
+task pin > scripts/fd-build-windows10.sh header > prior mu-* docs.
+Nothing in the uefi tree or the FD was modified by this lane.
+
+TARGET PINNED (matched before any content check)
+  out/SILICIUM_UEFI-windows10.fd  3145728 B
+  sha256 e5e6ef1d12d653e0167149420b87abd003d2fcbd8406e6e8f9e982232b62ba2b
+  Outer FV _FVH signature at 0x28 intact. NOTE: this sha differs from
+  the earlier FD10 audited in acpi/FD10FV-AUDIT.md (11e99730...); all
+  numbers below are recomputed from THIS file's bytes, not carried
+  over from that audit.
+
+TWO EVIDENCE LAYERS (kept separate in harness output and here)
+  RAW-FD layer: bytes.count on the FD file as-saved (GUID bytes_le,
+    ASCII name, UTF-16LE name). The inner FVMAIN sits LZMA-compressed
+    in a GUIDED section (EE4E5898..., FORMAT_ALONE; fvimage_off 499712,
+    guided_size 1107880, comp_len 1107856, lzma_usize 9097224), so
+    inner content is invisible at this layer.
+  FV layer: stdlib lzma decompress of that GUIDED section, inner FFS
+    walk (method of scripts/test-fd10fv.py). Inner FV: FvLength
+    9097216, 96 FFS rows, inner _FVH intact.
+
+VERDICTS PER EXPECTATION
+ RAW-FD layer (bare file bytes): ALL FIVE NOT-EVIDENCED.
+   UiApp, AcpiTables, DisplayReEnablerDxe, XhciDxe,
+   XhciPciEmulationDxe and every Moorea signature (APIC DBG2 FACP
+   FACS GTDT IORT PPTT DSDT SSDT) count guid/ascii/utf16 = 0/0/0 in
+   the raw FD. A raw 0 is identical for a present token hidden in
+   the compressed FV and for a truly absent token, so the bare raw
+   layer settles none of the five expectations, in either direction.
+   Reported NOT-EVIDENCED-RAW; not read as present or absent.
+
+ FV layer (decompressed FFS bytes): ALL FIVE EVIDENCED, PASS.
+  1. UiApp present. One FFS row: GUID
+     462CAA21-7614-4503-836E-8AB6F4662331, name "UiApp", 136288 B.
+     Blob counts guid/ascii/utf16 = 1/4/1.
+  2. AcpiTables GUID present. One FFS row: GUID
+     7E374E25-8E01-4FEE-87F2-390C23C606CD (task pin), name
+     "AcpiTables", 19850 B. Blob guid/ascii/utf16 = 2/0/1.
+  3. DisplayReEnablerDxe absent. No FFS row by GUID
+     BB137A47-96F3-4A7B-BFA3-BDBFF9678076 or by exact UI name;
+     blob guid/ascii/utf16 for the exact name = 0/0/0. The
+     Display-named row present is DisplayDxe, a different module;
+     not counted either way.
+  4. XhciDxe / XhciPciEmulationDxe absent. No FFS row by GUID
+     (B7F50E91-A759-412C-ADE4-DCD03E7F7C28 /
+      BEB12BEE-F6E1-11E1-9FB8-6C626DE4AEB1) or exact UI name for
+     either; blob guid/ascii/utf16 = 0/0/0 for both names. Consistent
+     with dwc3-host rejected in fd-build-windows10.sh.
+  5. Moorea tables present. Inside the AcpiTables FFS RAW payloads:
+     APIC 724 B, DBG2 348 B, FACP 276 B, FACS 64 B, GTDT 156 B,
+     IORT 1921 B, PPTT 414 B; plus DSDT 15792 B (sha256
+     dab10e0d0b205f36834ebc421869f905921fdc60d5c06770a677113ca3f4eeb6)
+     and SSDT 61 B. CSRT and MCFG payloads absent, matching the
+     moorea-fixed-acpi removals in the FD10 stack.
+
+NOT-EVIDENCED (stated, not guessed)
+  N1 RAW-FD layer: all five expectations (see above). Settled only
+     at the FV layer after LZMA decompress.
+  N2 "Xhci binaries nowhere" tree-wide: this lane evidences absence
+     from this FD only. The tree-wide nowhere claim is build-script
+     context (fd-build-windows10.sh header), not re-proven here.
+  N3 Boot/runtime behaviour on device: nothing here proves the
+     image boots, dispatches UiApp, or installs ACPI tables.
+     Host-side byte audit only.
+
+HARNESS (scripts/test-boot291.py, stdlib only)
+  Baseline: python3 scripts/test-boot291.py -> PASS rc0, verify
+    elapsed ~0.25 s (cap 2 s enforced in-harness).
+  Seed: --seed N (N 1..10 = N cases, other N = RNG seed for 3 cases)
+    copies the FD under tmp/phase-boot-291/, flips one byte per
+    copy (Random(N)), each copy must FAIL and overall rc1. Observed:
+    --seed 1 rc1 (1 case, offset 2715648, ~0.25 s);
+    --seed 291 rc1 (3 cases, offsets 3124006 / 1989204 / 29457,
+    ~0.26-0.32 s each, all <=2 s/case). Any flipped byte fails the
+    pinned sha256 check by construction; parse/content failures on
+    a copy also count as the required FAIL, never as a pass.
+  Scratch tmp/phase-boot-291/ created only in seed mode, removed on
+    exit in every mode, verified absent (harness prints
+    absent_after_cleanup=True; checked again after runs).
+
+OVERALL VERDICT
+  PASS at the FV-byte layer for all five FD10 stack expectations;
+  NOT-EVIDENCED at the bare RAW-FD layer for all five (compressed
+  inner FV). No expectation failed. No blocker.

@@ -1,0 +1,58 @@
+MU FINAL DIFF -- a71Pkg vs surya/a52sxq/Moorea (lane287, token-exact)
+Every remaining DSC/FDF/dec discrepancy dispositioned. "CLEARED" =
+proven correct/by-design host-side. No uefi edit made or proposed
+except where a patch verdict (lane289) says so.
+
+DSC ROWS
+ D1 SOC_TYPE a71=0 surya=2 a52sxq=0 (MooreaPkg.dsc.inc SMBIOS map
+    SM7150-AA/AB/AC). CLEARED: A715F=SD730=type0; surya=SD732G=type2.
+ D2 PcdPlatformType a71="WP" surya="WP" a52sxq="LA". CLEARED:
+    a71 matches its same-SoC WP sister surya exactly.
+ D3 PcdPlatformBootTimeOut|0 + PcdImageLargeAddressLoad|FALSE
+    overrides in a71.dsc; sisters inherit |3 / TRUE. HAKIOS-REQUIRED
+    in pristine tree (HakiShim instant boot + 0xA1000000 loader);
+    Windows stack removes both (mu-sister-sync, replayed lane286).
+    CLEARED with stack disposition.
+ D4 a71-only DSC keys: DeviceBootManagerLib + SerialPortLib(SecLog)
+    resolutions, boot-policy PCDs. CLEARED: libs present, INF class ==
+    resolution (lane271); Windows stack removes overrides
+    (windows-acpi, replayed lane286 DSC leg).
+ D5 GIC PCDs (MooreaPkg.dsc.inc: GICD 0x17A00000, GICR 0x17A60000,
+    TimerSec 17, TimerIntr 18) == upstream atoll intc regs. CLEARED
+    (lane269). Virt/Hyp IntrNum overrides absent in tree DSC;
+    Windows stack adds 19/16 (gic-timer-fix, lane289 verdict).
+ D6 Shared spine identical across all three DSCs: SystemMemoryBase
+    0x80000000, stack base 0x9FF90000 size 0x40000, FB 1080x2400x32.
+    CLEARED (lane268).
+
+FDF ROWS
+ F1 HakiShim INF active in a71.fdf, absent surya. BY DESIGN (HakiOS
+    loader entry); Windows stack removes (windows-acpi FDF leg ok).
+ F2 ACPI table INFs (AcpiTableDxe/AcpiPlatformDxe + RuleOverride)
+    active in surya.fdf, commented in a71.fdf. BY DESIGN for HakiOS
+    tree (tables via Silicium-ACPI path). FINDING (lane286): the a71
+    AcpiTables.inf target file
+    Silicium-ACPI/Platforms/Samsung/a71/AcpiTables.inf is ABSENT from
+    uefi tree and tmp/reference/mu-silicium, so windows-acpi's
+    AcpiTables hunk and moorea-fixed-acpi step4 are inert/blocked in
+    current inputs -- flagged for build lane (restore file from
+    sister Samsung pkg pattern or drop those hunks from stack).
+ F3 FD_BASE/FD_SIZE/FD_BLOCKS env-sourced (DeviceBuild.py) both pkgs;
+    memmap FV Region 0x9F800000/0x200000 matches Samsung sister
+    a52sxq (surya 0x400000). CLEARED (lanes270/273).
+ F4 .dec files 0 bytes in a71/surya/a52sxq. CLEARED: inherited
+    placeholder pattern, identical in sisters.
+
+INCLUDE ROWS
+ I1 Binaries/a71 vs Binaries/surya paths in DXE/APRIORI/RAW.inc.
+    CLEARED: per-device binary volumes.
+ I2 DXE.inc a71-only actives PILDxe/Vib/A71KeysDxe. CLEARED:
+    device drivers + lane277 provisioning proof.
+ I3 DisplayReEnablerDxe: surya-only active; a71 absent (commented by
+    fv-trim-fix in Windows stack). CLEARED per DG audit (lane286).
+
+REMAINING OPEN (build-lane gated, not host-provable)
+ O1 AcpiTables.inf a71 target restoration (F2 finding).
+ O2 Pack1 DecompressDxe removal landing (docs/mu-silicium-pack1-*).
+ O3 mu-sister-sync vs perfect-mu stack choice (script uses
+    sister-sync; lane289 verdict).

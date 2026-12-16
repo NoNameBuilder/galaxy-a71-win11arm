@@ -1,0 +1,46 @@
+MU-SILICIUM ADJUDICATION PACKS -- a71Pkg Drivers provisioning (text only)
+Bootlane276. Owner: uefi build lane (main-agent-gated builds). This text
+edits nothing in /home/signalss/a71/uefi; it records tree evidence and
+recommended dispositions.
+
+EVIDENCE BASE (token-exact, lanes272/276)
+  DSC [Components] a71Pkg-local executables: HakiShim.inf,
+  A71KeysDxe.inf. Libraries (ConfigurationMapLib, DeviceBootManagerLib,
+  MemoryMapLib, SecLogSerialPortLib) are DSC-only by design (linked,
+  never FV-resident). FDF INF lines for a71Pkg-local files: HakiShim
+  only. No other platform in Platforms/ (all vendors checked) has a
+  DecompressDxe or *KeysDxe directory; no .dsc/.fdf/.inc anywhere in
+  Platforms/ references DecompressDxe.
+
+PACK 1 -- Drivers/DecompressDxe (dead, recommend REMOVE)
+  DecompressDxe.inf: DXE_DRIVER, FILE_GUID 8A71DEC0-3D7E-4A11-9C1E-6F0E2D5B7C41,
+  publishes EFI_DECOMPRESS_PROTOCOL via installed
+  gEfiDecompressProtocolGuid (DecompressDxe.c:129).
+  Provisioning: absent from a71.dsc, a71.fdf, RAW.inc/DXE.inc/
+  APRIORI.inc, DeviceBuild.py -- i.e. never built, never in FV.
+  Consumers of gEfiDecompressProtocolGuid in a71Pkg + Silicon/Qualcomm:
+  only DecompressDxe itself (producer). No consumer found = nothing
+  breaks if the protocol is never published.
+  Recommendation: delete Platforms/Samsung/a71Pkg/Drivers/DecompressDxe/
+  at next uefi maintenance pass, OR provision DSC+FDF if a future
+  consumer is identified. Do not leave half-wired indefinitely: a
+  never-built driver misleads audits (this lane found it by census).
+
+PACK 2 -- Drivers/A71KeysDxe (provisioned via DXE.inc; lane277 CORRECTION)
+  A71KeysDxe.inf: DXE_DRIVER, FILE_GUID 6F2A4C11-9D3B-4E77-B0A5-2D6E8C41F3B7;
+  sources A71KeysDxe.c (608 lines) + A71KeysCore.c.
+  Provisioning (full include chain, lane277): a71.dsc [Components]
+  line 152 AND a71.fdf:83 "!include Include/DXE.inc" with
+  DXE.inc:76 "INF a71Pkg/Drivers/A71KeysDxe/A71KeysDxe.inf".
+  Lanes272/276 checked only a71.dsc/a71.fdf and wrongly called this
+  DSC-only; the DXE.inc include (FDF lines 82-84: APRIORI/DXE/RAW)
+  is the third provisioning leg. A71KeysDxe is built AND packaged.
+  CORRECTION: the earlier FDF-provision recommendation is WITHDRAWN;
+  no action needed. Sibling HakiShim is provisioned DSC + direct FDF
+  INF (a71.fdf:87); DecompressDxe remains absent from DSC, FDF and
+  all three .inc files (Pack 1 unaffected).
+
+NOT PROVEN HERE
+  Runtime need for either driver (device/build test, main-gated).
+  Whether other DSC-only executables exist tree-wide in sister pkgs
+  (out of scope; a71Pkg-local census only).

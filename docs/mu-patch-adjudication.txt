@@ -1,0 +1,48 @@
+MU PATCH ADJUDICATION -- a71pkg-mu-sister-sync vs a71pkg-perfect-mu (lane281)
+Text only; no patch applied to the uefi tree. Scratch proofs in lane281
+harness (logs/phase-bootlane281-*.log).
+
+SUBJECT LINES (both patches, one hunk @@ -43,24 each, a71.dsc only)
+  S1  gEfiMdePkgTokenSpaceGuid.PcdPlatformBootTimeOut|0        (remove)
+  S2  gEfiMdeModulePkgTokenSpaceGuid.PcdImageLargeAddressLoad|FALSE (remove)
+  Difference between the patches: comment wording only. Semantics equal.
+
+INHERITED VALUES VERIFIED IN TREE (lane281)
+  S1 inherit: Silicon/Silicium/SiliciumPkg/SiliciumPkg.dsc.inc:89
+     "gEfiMdePkgTokenSpaceGuid.PcdPlatformBootTimeOut|3"
+  S2 inherit: Mu_Basecore/MdeModulePkg/MdeModulePkg.dec:1366
+     PcdImageLargeAddressLoad|TRUE|BOOLEAN|0x30001059
+
+OVERLAP (scratch-proven, lane281)
+  sister-sync applied alone rc0; perfect-mu after it FAILS (hunk cannot
+  apply, tokens already gone); reverse order likewise. Apply EITHER one,
+  never both in sequence -- matching perfect-mu header's own warning.
+
+DEPENDENCY STATE
+  Both patches are Windows-variant stack pieces: rationale assumes
+  a71pkg-windows-acpi.patch already removed HakiShim (DSC+FDF) and the
+  a71 DeviceBootManagerLib override. Tree check (lane281): a71.dsc
+  still carries HakiShim component + BootTimeOut|0 + LargeAddressLoad
+  FALSE, i.e. windows-acpi NOT applied in tree. Perfect-mu header:
+  apply after windows-acpi. Sister-sync has no header but same two
+  removals + comments naming windows-acpi removal.
+
+RECOMMENDATIONS
+  R1  Tree promotion: REJECT both for the pristine tree. The overrides
+      exist for the HakiOS loader path (HakiShim linked 0xA1000000,
+      instant boot); removing them in the HakiOS tree reintroduces the
+      sec_log ConvertPages failure the FALSE override was written for.
+  R2  Windows-variant stack: ACCEPT perfect-mu as the superseding
+      reissue (richer evidence header, explicit GIC-anchor note);
+      DROP sister-sync from that stack to avoid the proven overlap
+      conflict. Order: windows-acpi -> perfect-mu (gic-timer-fix
+      anchor refresh if stack order changes, per perfect-mu header).
+  R3  Doc drift: both patches cite acpi/MU-SISTER-AUDIT.md, which does
+      not exist in this repo (acpi/MUPERFECT-AUDIT.md does). Fix the
+      citation when the stack next changes; harmless to application.
+
+NOT ADJUDICATED HERE
+  The other 67 PCD rows of the MUPERFECT table (A71-REQUIRED /
+  DARWIN-LEFTOVER / BENIGN-DIFF verdicts stand on that audit).
+  Runtime effect of |3 boot wait / TRUE large-address load on device
+  (build/device test, main-gated).

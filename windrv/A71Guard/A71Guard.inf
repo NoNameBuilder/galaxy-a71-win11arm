@@ -1,0 +1,72 @@
+;
+; A71Guard: disk lower filter enforcing the A71 UFS write allow-list.
+;
+; Installs as a LowerFilter on DiskDrive (below disk.sys/classpnp) and as a
+; boot-start service. The filter starts in DENY mode for every disk; the
+; user-mode a71lun0.exe tool verifies LUN 0's GPT table and arms WINDOW mode
+; on that one disk via IOCTL_A71GUARD_WINDOW.
+;
+; The driver is unsigned, so testsigning must be on (set in the installed
+; Windows BCD). Do NOT install this INF with pnputil /install: a filter INF
+; can rank as the disk function driver. WinPE gets the service and class
+; LowerFilters in its offline SYSTEM hive (scripts/patch-winpe.py) and the
+; applied Windows image gets them from install.cmd; this file documents the
+; same service/registry contract for tooling and checks.
+;
+; SPDX-License-Identifier: BSD-2-Clause-Patent
+;
+
+[Version]
+Signature="$WINDOWS NT$"
+Class=DiskDrive
+ClassGuid={4D36E967-E325-11CE-BFC1-08002BE10318}
+Provider=%ProviderString%
+DriverVer=12/16/2026,1.0.0.0
+CatalogFile=A71Guard.cat
+PnpLockdown=1
+
+[Manufacturer]
+%ManufacturerString%=A71Guard,NT$ARCH$.10.0...19041
+
+[A71Guard.NT$ARCH$.10.0...19041]
+%DeviceDesc%=A71Guard_Install, SCSI\Disk
+
+[A71Guard_Install]
+CopyFiles=A71Guard_CopyFiles
+
+[A71Guard_Install.HW]
+AddReg=A71Guard_AddReg
+
+[A71Guard_Install.Services]
+AddService=A71Guard,%SPSVCINST_ASSOCSERVICE%,A71Guard_Service_Inst
+
+[A71Guard_AddReg]
+HKR,,"LowerFilters",%REG_MULTI_SZ%,"A71Guard"
+
+[A71Guard_Service_Inst]
+DisplayName=%ServiceDesc%
+ServiceType=1
+StartType=0
+ErrorControl=3
+ServiceBinary=%12%\A71Guard.sys
+
+[A71Guard_CopyFiles]
+A71Guard.sys
+
+[SourceDisksNames]
+1=%DiskDesc%,,,
+
+[SourceDisksFiles]
+A71Guard.sys=1
+
+[DestinationDirs]
+A71Guard_CopyFiles=12
+
+[Strings]
+ProviderString="A71 Windows port"
+ManufacturerString="Samsung Electronics Co."
+DeviceDesc="Galaxy A71 UFS write guard"
+ServiceDesc="Galaxy A71 UFS write guard"
+DiskDesc="Galaxy A71 UFS write guard installation disk"
+REG_MULTI_SZ=0x00010000
+SPSVCINST_ASSOCSERVICE=0x00000002

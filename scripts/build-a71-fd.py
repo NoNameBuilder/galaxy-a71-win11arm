@@ -1,0 +1,425 @@
+#!/usr/bin/env python3
+"""Deterministic a71Pkg build configuration (replaces the lost mka71pkg.py).
+
+The a71 platform package is only buildable from a generated state: the tracked
+DXE.inc/APRIORI.inc/a71.fdf list Qualcomm storage, IOMMU, SDCC and HakiShim
+drivers, and the tracked DeviceBootManagerLib.inf contains a single source.
+The FD under Build/ was produced from a reduced, generated state that no longer
+exists on disk.  This script reproduces that state from one description, then
+optionally builds it.
+
+Two variants exist:
+
+    read   (default)  A71_UFS_WRITE_PATH is absent.  Every write entry point
+                      returns EFI_WRITE_PROTECTED.  This is the current FD.
+    write             A71_UFS_WRITE_PATH is defined and UfsWrite.c is added to
+                      the library.  WinBoot and PartitionRoDxe forward writes
+                      through the UFS allow-list.
+
+Usage:
+    python3 scripts/build-a71-fd.py            # write read-only config
+    python3 scripts/build-a71-fd.py --write    # write write-enabled config
+    python3 scripts/build-a71-fd.py --build    # write config, then build
+    python3 scripts/build-a71-fd.py --check    # exit 1 on any drift
+
+The tree is left in the generated state; the previous content of each edited
+file is kept once under tmp/build-config/orig/.
+"""
+
+import argparse
+import gzip
+import hashlib
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+UEFI_ROOT = Path("/home/signalss/a71/uefi")
+PKG = UEFI_ROOT / "Platforms/Samsung/a71Pkg"
+LIB = PKG / "Library/DeviceBootManagerLib"
+PROJECT = Path("/home/signalss/galaxy-a71-win11arm")
+BACKUP_DIR = PROJECT / "tmp/build-config/orig"
+
+FD_BASE = "0x9fc00000"
+FD_SIZE = "0x300000"
+FD_BLOCKS = "0x300"
+
+#
+# Modules of the built FD, in FFS order.  Anything that is not here is not in
+# the firmware; the Qualcomm UFS/IOMMU/SDCC drivers stay out because their
+# entry points fault or reset the phone before BDS.
+#
+APRIORI_MODULES = [
+    "MdeModulePkg/Core/Dxe/DxeMain.inf",
+    "MdeModulePkg/Universal/PCD/Dxe/Pcd.inf",
+    "Binaries/a71/QcomPkg/Drivers/EnvDxe/EnvDxe.inf",
+    "Binaries/a71/QcomPkg/Drivers/SmemDxe/SmemDxe.inf",
+]
+
+DXE_MODULES = [
+    "MdeModulePkg/Core/Dxe/DxeMain.inf",
+    "MdeModulePkg/Universal/PCD/Dxe/Pcd.inf",
+    "ArmPkg/Drivers/CpuDxe/CpuDxe.inf",
+    "MdeModulePkg/Core/RuntimeDxe/RuntimeDxe.inf",
+    "MdeModulePkg/Universal/SecurityStubDxe/SecurityStubDxe.inf",
+    "MdeModulePkg/Universal/WatchdogTimerDxe/WatchdogTimer.inf",
+    "MdeModulePkg/Universal/CapsuleRuntimeDxe/CapsuleRuntimeDxe.inf",
+    "MdeModulePkg/Universal/ReportStatusCodeRouter/RuntimeDxe/ReportStatusCodeRouterRuntimeDxe.inf",
+    "MdeModulePkg/Universal/StatusCodeHandler/RuntimeDxe/StatusCodeHandlerRuntimeDxe.inf",
+    "MdeModulePkg/Universal/Variable/RuntimeDxe/VariableRuntimeDxe.inf",
+    "EmbeddedPkg/EmbeddedMonotonicCounter/EmbeddedMonotonicCounter.inf",
+    "EmbeddedPkg/SimpleTextInOutSerial/SimpleTextInOutSerial.inf",
+    "MdeModulePkg/Universal/ResetSystemRuntimeDxe/ResetSystemRuntimeDxe.inf",
+    "EmbeddedPkg/RealTimeClockRuntimeDxe/RealTimeClockRuntimeDxe.inf",
+    "EmbeddedPkg/MetronomeDxe/MetronomeDxe.inf",
+    "MdeModulePkg/Universal/PrintDxe/PrintDxe.inf",
+    "MdeModulePkg/Universal/DevicePathDxe/DevicePathDxe.inf",
+    "MdeModulePkg/Universal/Console/ConPlatformDxe/ConPlatformDxe.inf",
+    "MdeModulePkg/Universal/Console/ConSplitterDxe/ConSplitterDxe.inf",
+    "MdeModulePkg/Universal/Console/GraphicsConsoleDxe/GraphicsConsoleDxe.inf",
+    "MdeModulePkg/Universal/HiiDatabaseDxe/HiiDatabaseDxe.inf",
+    "ArmPkg/Drivers/ArmGicDxe/ArmGicDxe.inf",
+    "ArmPkg/Drivers/TimerDxe/TimerDxe.inf",
+    "MdeModulePkg/Universal/Disk/DiskIoDxe/DiskIoDxe.inf",
+    "a71Pkg/Drivers/PartitionRoDxe/PartitionDxe.inf",
+    "FatPkg/EnhancedFatDxe/Fat.inf",
+    "MdeModulePkg/Universal/Disk/UnicodeCollation/EnglishDxe/EnglishDxe.inf",
+    "SiliciumPkg/Drivers/SimpleFbDxe/SimpleFbDxe.inf",
+    "MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe.inf",
+    "MdeModulePkg/Bus/Usb/UsbKbDxe/UsbKbDxe.inf",
+    "MdeModulePkg/Bus/Usb/UsbMassStorageDxe/UsbMassStorageDxe.inf",
+    "MdeModulePkg/Universal/BdsDxe/BdsDxe.inf",
+    "Binaries/a71/QcomPkg/Drivers/EnvDxe/EnvDxe.inf",
+    "Binaries/a71/QcomPkg/Drivers/SmemDxe/SmemDxe.inf",
+]
+
+FDF_TAIL = """  # RAM Manager
+  INF SiliciumPkg/Drivers/RamManagerDxe/RamManagerDxe.inf
+
+  # SmBios
+  INF MdeModulePkg/Universal/SmbiosDxe/SmbiosDxe.inf
+  INF SiliciumPkg/Drivers/SmBiosTableDxe/SmBiosTableDxe.inf
+
+  # ACPI: the full A71 DSDT (stage P5 USB) plus the Moorea static tables.
+  INF MdeModulePkg/Universal/Acpi/AcpiTableDxe/AcpiTableDxe.inf
+  INF MdeModulePkg/Universal/Acpi/AcpiPlatformDxe/AcpiPlatformDxe.inf
+  INF RuleOverride = ACPITABLE a71Pkg/AcpiFull/AcpiTables.inf
+
+  !include Include/Extra.inc
+"""
+
+INF_HEADER = """##
+#  DeviceBootManagerLib for the Galaxy A71.
+#
+#  GENERATED by scripts/build-a71-fd.py - do not hand-edit.
+#
+#  Copyright (c) 2026, HakiOS contributors. All rights reserved.
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = A71DeviceBootManagerLib
+  FILE_GUID                      = 6B1D2C0E-5A71-4F0B-9D3A-715F0000A002
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = DeviceBootManagerLib|DXE_DRIVER
+
+[Sources]
+"""
+
+INF_READ_SOURCES = [
+    "BusFloor.c",
+    "CpuSetStub.S",
+    "DeviceBootManager.c",
+    "EarlyLog.c",
+    "OtgOn.c",
+    "OtgProbe.c",
+    "Quiet.c",
+    "RamReport.c",
+    "SmemSosi.c",
+    "StorageProbe.c",
+    "TouchProbe.c",
+    "Trace.c",
+    "UfsRead.c",
+    "UsbHost.c",
+    "WinBootPin.c",
+    "WinPe.c",
+]
+
+INF_WRITE_SOURCES = ["UfsWrite.c"]
+
+INF_FOOTER = """
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  ArmPkg/ArmPkg.dec
+  MsCorePkg/MsCorePkg.dec
+  QcomPkg/QcomPkg.dec
+  SiliciumPkg/SiliciumPkg.dec
+
+[LibraryClasses]
+  ArmMonitorLib
+  BaseLib
+  BaseMemoryLib
+  CacheMaintenanceLib
+  DebugLib
+  DebugPrintErrorLevelLib
+  DevicePathLib
+  IoLib
+  MemoryAllocationLib
+  MemoryMapLib
+  PcdLib
+  PrintLib
+  ReportStatusCodeLib
+  SynchronizationLib
+  TimerLib
+  UefiBootServicesTableLib
+  UefiLib
+  UefiRuntimeServicesTableLib
+
+[Protocols]
+  gEfiAcpiSdtProtocolGuid               ## CONSUMES
+  gEfiAcpiTableProtocolGuid             ## CONSUMES
+  gEfiBlockIoProtocolGuid               ## CONSUMES
+  gEfiDevicePathProtocolGuid            ## CONSUMES
+  gEfiFirmwareVolume2ProtocolGuid       ## CONSUMES
+  gEfiLoadedImageProtocolGuid           ## CONSUMES
+  gEfiRamPartitionProtocolGuid          ## CONSUMES
+  gEfiSimpleFileSystemProtocolGuid      ## CONSUMES
+
+[Guids]
+  gEfiEventExitBootServicesGuid         ## CONSUMES
+  gEfiGlobalVariableGuid                ## CONSUMES
+
+[Pcd]
+  gSiliciumPkgTokenSpaceGuid.PcdFrameBufferWidth
+  gSiliciumPkgTokenSpaceGuid.PcdFrameBufferHeight
+
+[Depex]
+  TRUE
+"""
+
+VARIANT_HEADER = "// GENERATED by scripts/build-a71-fd.py - do not hand-edit.\n"
+VARIANT_READ = """#define A71_WINPE
+#define A71_USB_HOST
+#define A71_USB_WRITE
+#define A71_USB_ACCEPT_BANK_OFF  1
+#define A71_TOUCH_PROBE
+#define A71_TOUCH_POWER
+#define A71_TOUCH_BITBANG
+#define A71_UFS_INFO
+#define A71_UFS_WP
+#define A71_OTG_ON
+#define A71_WINBOOT
+#define A71_WIN_CPU
+#define A71_WC_GOLD_ROW  7
+#define A71_WC_RECHECK
+#define A71_QUIET
+#define A71_QUIET_KEEP  0x00000000U
+#define A71_SMEM_SOSI
+#define A71_BUS_FLOOR
+#define A71_OPTIONS  "btns,btv1,busfloor,clock,fullacpi5=p5,otgon,quiet,smbios,smemsosi,touchbb,ufswp,usb,winboot,wincpu=g7"
+#define A71_EXPECTED_CRC  0x020a9803U
+"""
+
+WRITE_EXTRA = "/* Write-enabled build: UFS WRITE(10) behind the guard window. */\n#define A71_UFS_WRITE_PATH\n"
+
+DSC_COMPONENTS = """
+[Components]
+  #
+  # GENERATED by scripts/build-a71-fd.py.  Only modules that the FD needs (or
+  # that must exist as a build input) are listed; the Qualcomm driver set comes
+  # from QcomPkg.dsc.inc.
+  #
+  a71Pkg/Drivers/AutoResetDxe/AutoResetDxe.inf
+  a71Pkg/Drivers/PartitionRoDxe/PartitionDxe.inf
+  a71Pkg/AcpiFull/AcpiTables.inf
+"""
+
+
+def read(path):
+    return path.read_text()
+
+
+def save_original(path):
+    BACKUP_DIR.mkdir(parents=True, exist_ok=True)
+    dst = BACKUP_DIR / path.name
+    if not dst.exists() and path.exists():
+        shutil.copy2(path, dst)
+
+
+def write_if_changed(path, text):
+    if path.exists() and path.read_text() == text:
+        return False
+    save_original(path)
+    path.write_text(text)
+    return True
+
+
+def apriori_text():
+    body = "".join(f"  INF {m}\n" for m in APRIORI_MODULES)
+    return f"APRIORI DXE {{\n{body}}}\n"
+
+
+def dxe_text():
+    out = []
+    for m in DXE_MODULES:
+        out.append(f"  INF {m}\n")
+    return "".join(out)
+
+
+def fdf_text(current):
+    """Keep the tracked a71.fdf shell; replace the FvMain module list."""
+    start = current.index("  !include Include/APRIORI.inc")
+    end = current.index("[FV.FVMAIN_COMPACT]")
+    body = "  !include Include/APRIORI.inc\n  !include Include/DXE.inc\n\n" + FDF_TAIL + "\n"
+    return current[:start] + body + current[end:]
+
+
+def dsc_text(current):
+    """Keep everything before [Components]; regenerate the component list."""
+    pos = current.index("[Components]")
+    head = current[:pos]
+    # The FD carries SiliciumPkg SimpleFbDxe, which SiliciumPkg.dsc.inc only
+    # adds when this is 0.  DisplayDxe is not in any DSC include set, so 1
+    # makes the FDF reference an unbuilt module.
+    head = re.sub(
+        r"(?m)^(\s*USE_CUSTOM_DISPLAY_DRIVER\s*=\s*)\d+",
+        r"\g<1>0",
+        head,
+    )
+    return head.rstrip("\n") + "\n" + DSC_COMPONENTS
+
+
+def inf_text(write_variant):
+    sources = INF_READ_SOURCES + (INF_WRITE_SOURCES if write_variant else [])
+    body = "".join(f"  {s}\n" for s in sources)
+    return INF_HEADER + body + INF_FOOTER
+
+
+def variant_text(write_variant):
+    text = VARIANT_HEADER + VARIANT_READ
+    if write_variant:
+        text += WRITE_EXTRA
+    return text
+
+
+def planned(write_variant):
+    return [
+        (PKG / "Include/APRIORI.inc", apriori_text()),
+        (PKG / "Include/DXE.inc", dxe_text()),
+        (PKG / "a71.fdf", fdf_text(read(PKG / "a71.fdf"))),
+        (PKG / "a71.dsc", dsc_text(read(PKG / "a71.dsc"))),
+        (LIB / "DeviceBootManagerLib.inf", inf_text(write_variant)),
+        (LIB / "Variant.h", variant_text(write_variant)),
+    ]
+
+
+def apply(write_variant):
+    changed = []
+    for path, text in planned(write_variant):
+        if write_if_changed(path, text):
+            changed.append(path)
+    return changed
+
+
+def check(write_variant):
+    drift = []
+    for path, text in planned(write_variant):
+        if not path.exists() or path.read_text() != text:
+            drift.append(path)
+    return drift
+
+
+def build():
+    cmd = [
+        sys.executable,
+        str(UEFI_ROOT / "build_uefi.py"),
+        "-d",
+        "a71",
+        "-r",
+        "DEBUG",
+    ]
+    print("+ " + " ".join(cmd))
+    rc = subprocess.run(cmd, cwd=UEFI_ROOT).returncode
+    if rc != 0:
+        return rc
+
+    # build_uefi.py packs a v1 image from a71.toml's [boot_image] block, which
+    # that block sets to header_version 1 with the DTB appended inside the
+    # gzip stream.  Stock ABL loads v2 with a separate DTB section at
+    # 0x1f00000, and H10 pins that layout.  Rebuild Mu-a71.img the way the
+    # phone needs: gzip(BootShim.bin + FD) as the kernel, the 5-byte "dummy"
+    # ramdisk, and a71.dtb in its own section.
+    fv = UEFI_ROOT / "Build/a71Pkg/DEBUG_CLANGPDB/FV"
+    fd = fv / "SILICIUM_UEFI.fd"
+    shim = UEFI_ROOT / "BootShim/BootShim.bin"
+    kernel = PROJECT / "tmp/build-config/kernel.bin"
+    kernel.parent.mkdir(parents=True, exist_ok=True)
+    with open(kernel, "wb") as raw, gzip.GzipFile(
+        filename="", mode="wb", fileobj=raw, mtime=0
+    ) as gz:
+        gz.write(shim.read_bytes() + fd.read_bytes())
+
+    out = UEFI_ROOT / "Mu-a71.img"
+    mk = [
+        sys.executable,
+        str(UEFI_ROOT / "Resources/Scripts/mkbootimg.py"),
+        "--kernel",
+        str(kernel),
+        "--ramdisk",
+        "Resources/ramdisk",
+        "--dtb",
+        "Resources/DTBs/a71.dtb",
+        "--header_version",
+        "2",
+        "--pagesize",
+        "4096",
+        "--base",
+        "0",
+        "-o",
+        str(out),
+    ]
+    print("+ " + " ".join(mk))
+    rc = subprocess.run(mk, cwd=UEFI_ROOT).returncode
+    if rc != 0:
+        return rc
+
+    # build_uefi.py's v1 image is not bootable by ABL; drop it so it cannot be
+    # flashed by mistake.
+    stale = UEFI_ROOT / "Mu-a71-0.img"
+    if stale.is_file():
+        stale.unlink()
+    print(f"PACKED {out} ({out.stat().st_size} bytes)")
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--write", action="store_true", help="generate the write-enabled variant")
+    ap.add_argument("--build", action="store_true", help="build after generating")
+    ap.add_argument("--check", action="store_true", help="report drift, change nothing")
+    args = ap.parse_args()
+
+    variant = "write" if args.write else "read"
+    if args.check:
+        drift = check(args.write)
+        for path in drift:
+            print(f"DRIFT {path}")
+        print(f"{variant}: {'DRIFT' if drift else 'IN-SYNC'} ({len(drift)} files)")
+        return 1 if drift else 0
+
+    changed = apply(args.write)
+    for path in changed:
+        print(f"WROTE {path}")
+    print(f"{variant}: {len(changed)} files changed")
+
+    if args.build:
+        return build()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
