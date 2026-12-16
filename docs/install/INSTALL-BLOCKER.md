@@ -79,6 +79,16 @@ H2 asserts its absence.
   `a71lun0.exe` is ARM64 console, imports only kernel32/advapi32 (no CRT),
   embeds the PhysicalDrive path, PASS/FAIL banner, pinned limits and the SCM
   service entry point.
+- **H38** (124 host checks, 10 mutants): the real `A71Guard.c` and `GuardCore.c`
+  compile against a mock WDK and run on the host through `DriverEntry`,
+  `AddDevice` and the driver dispatch routines. It covers control-device
+  CREATE/CLOSE/IOCTL validation, CONFIGURE/WINDOW/DENY and broadcast, selector
+  matching by capacity or BusType with collision and identity updates,
+  READ CAPACITY(10)/(16) completion and PendingReturned propagation,
+  STORAGE_QUERY_PROPERTY BusType capture, SRB_FUNCTION_IO_CONTROL denial,
+  CDB denial sense bytes, allowed/refused WINDOW writes and straddles,
+  IRP_MN_REMOVE_DEVICE detach/delete and POWER dispatch. This is host
+  simulation, not Windows kernel/classpnp/storufs execution.
 
 ## Windows-side guard
 

@@ -79,8 +79,9 @@ Windows Setup.
    and already carries testsigning.
 5. Rebuild the firmware with the new pinned CRCs and geometry, flash `boot`
    only, and boot Windows 11 with the disk read-only again. The Windows-side
-   guard keeps the same four-range write allow-list at runtime; H35/H36 check
-   its policy core and artifacts, but it has not been run on Windows yet.
+   guard keeps the same four-range write allow-list at runtime; H35/H36/H38
+   check its policy core, artifacts and host-side dispatch, but it has not
+   been run on Windows yet.
 
 Steps 4 and 5 both change state that cannot be undone without a full
 repartition, and step 4 erases the Windows 10 install and its drivers. Do not
@@ -157,7 +158,9 @@ test-signed drivers, and calls
 verifies the blocks and the read-back with `A71Lun0CheckTable`). Host evidence is
 H35 (6,282 CDB cases, 27 ABI scenarios, 14 selector cases against
 `GuardCore.c`), H36 (ARM64 PE, imports, embedded test signature, INF and
-embedded constants of the shipped artifacts), H22 (the signed touch driver
+embedded constants of the shipped artifacts), H38 (real `A71Guard.c` dispatch,
+completion, sense, selector and IOCTL behavior compiled against a mock WDK:
+124 host checks, 10 mutants), H22 (the signed touch driver
 PE), H24 (WinPE media and signed guard) and H26 (bundle scripts, signed
 staged drivers and registration). Running the guard under Windows remains NOT-EVIDENCED.
 

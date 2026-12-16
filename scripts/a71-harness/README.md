@@ -46,6 +46,7 @@ python3 scripts/a71-harness/run-all.py
 | H35 | `h35_guard_core.py` | `GuardCore.c` differential test: 6,226 CDB cases, 27 ABI scenarios, pinned constants, 5 mutants |
 | H36 | `h36_guard_artifacts.py` | built `A71Guard.sys`/`a71lun0.exe`: ARM64 PE, imports, default DENY report, INF filter/service, test-signed catalog, embedded limits |
 | H37 | `h37_bcd_winpe.py` | the WinPE BCD patch adds testsigning value `01` to both loader objects, idempotently, and rejects incomplete patches |
+| H38 | `h38_guard_dispatch.py` | compiles the real `A71Guard.c` + `GuardCore.c` against a mock WDK and drives DriverEntry/AddDevice/dispatch: control IOCTLs, selector collisions, capacity completion, sense bytes, WINDOW writes, remove/power, 10 mutants |
 
 ## Building the two FDs
 
