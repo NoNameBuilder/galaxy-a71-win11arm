@@ -51,10 +51,13 @@ H2 asserts its absence.
   and failed/closed latches stop further backend calls.
 - **H3** (11 mutants): the default `Variant.h` has no write option and the
   default INF does not link `UfsWrite.c`.
-- **H32** (6 mutants): both FDs carry the same 48 FFS files in the same order;
+- **H32** (8 mutants): both FDs carry the same 48 FFS files in the same order;
   the read FD contains the READ-ONLY publish line and no write-progress line;
   the write FD is the opposite and its FV is larger; only the write FD embeds
-  the patched WinPE BCD fixture and the BCD-patch code before `bootmgfw.efi`.
+  the patched WinPE BCD fixture and the BCD-patch code/refusal strings before
+  `bootmgfw.efi`; H37 checks the old and patched BCD fixtures with reged
+  readback (element `16000049` = `01` in both loaders, idempotent patch, five
+  mutants rejected).
 - **H20/H26**: the GPT split and the WinPE scripts agree on the same ranges,
   the generated startnet arms the guard and rewrites the diskpart template
   with the detected UFS disk index before running `diskpart`, and install.cmd

@@ -45,6 +45,7 @@ python3 scripts/a71-harness/run-all.py
 | H34 | `h34_write_path.py` | write-enabled `WinBootCore.h` `A71BootWriteData` differential fuzz: block 0 refused, four ranges, straddle refusal, 8-block pieces, failed/closed latch |
 | H35 | `h35_guard_core.py` | `GuardCore.c` differential test: 6,226 CDB cases, 27 ABI scenarios, pinned constants, 5 mutants |
 | H36 | `h36_guard_artifacts.py` | built `A71Guard.sys`/`a71lun0.exe`: ARM64 PE, imports, default DENY report, INF filter/service, embedded limits |
+| H37 | `h37_bcd_winpe.py` | the WinPE BCD patch adds testsigning value `01` to both loader objects, idempotently, and rejects incomplete patches |
 
 ## Building the two FDs
 

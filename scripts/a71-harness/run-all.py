@@ -48,6 +48,7 @@ SUITE = [
     ("H34", "h34_write_path.py", "write-enabled WinBootCore write path == model"),
     ("H35", "h35_guard_core.py", "GuardCore CDB/ABI matches the guarded write policy"),
     ("H36", "h36_guard_artifacts.py", "A71Guard.sys/a71lun0.exe: ARM64 PE, imports, INF, constants"),
+    ("H37", "h37_bcd_winpe.py", "WinPE BCD patch adds testsigning value 01 to both loaders"),
 ]
 
 

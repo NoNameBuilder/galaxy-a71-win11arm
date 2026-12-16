@@ -137,7 +137,8 @@ WinPE loader's BCD. The old ESP BCD has no testsigning element
 writes it to `\EFI\Microsoft\Boot\BCD` through its bounded write path before
 loading `bootmgfw.efi`, verifies the readback and refuses to start Windows if
 the write fails. A BCD that already names the element (the installed Windows
-BCD) is left unchanged; the read-only firmware has no patch code.
+BCD) is left unchanged; the read-only firmware has no patch code. H37 checks
+the old and patched fixtures and the element value in both loader objects.
 The WinPE startnet order is guard presence check, arm (`a71lun0.exe`),
 runtime diskpart template rewrite (`a71lun0.exe --write-diskpart`), `diskpart`,
 `install.cmd`; it never runs `pnputil`/`drvload` on the guard (a

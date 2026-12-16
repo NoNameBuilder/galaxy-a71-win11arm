@@ -16,7 +16,8 @@ This harness reads both images as bytes and checks:
   - the write image carries the WRITE-ENABLED publish line and the write
     progress/refusal texts, and does not carry the READ-ONLY publish line;
   - only the write image embeds the testsigning-patched ESP BCD and the code
-    that rewrites the old ESP BCD before bootmgfw runs;
+    that rewrites the old ESP BCD before bootmgfw runs, including its refusal
+    strings when the BCD cannot be opened, written or verified;
   - neither image names LUN 1..3 as writable;
   - the write FV is larger than the read FV (UfsWrite.c is linked in) but the
     whole thing still fits the 3 MiB FD.
@@ -43,6 +44,12 @@ READ_REFUSAL = b"A71: %a refused a write of 0x%08x to 0x%08x"
 NO_LUN123 = b"no LUN 1-3"
 BCD_PATCH = os.path.join(lib.PROJECT, "firmware", "BCD-winpe-test.bin")
 BCD_MARK = b"A71: BCD: testsigning enabled in the ESP WinPE hive"
+BCD_FAIL_MARK = b"A71: the WinPE BCD could not be made test-signing: Windows is NOT started"
+BCD_STRINGS = (
+    b"A71: BCD: cannot open ESP BCD for write",
+    b"A71: BCD: unexpected size %lu, refusing to patch",
+    b"A71: BCD: write verification failed",
+)
 
 
 def parse(fd):
@@ -107,6 +114,15 @@ def check(rfiles, rtext, wfiles, wtext, rfv, wfv):
         fails.append("write image has no BCD-patch success line")
     if BCD_MARK in rtext:
         fails.append("read image carries the BCD-patch success line")
+    if BCD_FAIL_MARK not in wtext:
+        fails.append("write image has no refusal text when the BCD patch fails")
+    if BCD_FAIL_MARK in rtext:
+        fails.append("read image carries the BCD-patch refusal text")
+    for marker in BCD_STRINGS:
+        if marker not in wtext:
+            fails.append("write image lacks BCD patch string %r" % marker)
+        if marker in rtext:
+            fails.append("read image carries BCD patch string %r" % marker)
     return fails
 
 
@@ -167,8 +183,16 @@ def main():
         if not check(rfiles, rtext, rfiles, rtext, rfv, wfv):
             print("SELF-TEST FAIL: read image accepted as write failed to fail")
             bad += 1
+        nowrite = check(wfiles, wtext.replace(BCD_FAIL_MARK, b""), wfiles, wtext, rfv, wfv)
+        if not nowrite:
+            print("SELF-TEST FAIL: write image without BCD refusal string passed")
+            bad += 1
+        bad_refusal = wfv.replace(BCD_STRINGS[0], b"\0" * len(BCD_STRINGS[0]))
+        if not check(wfiles, wtext, wfiles, wtext, rfv, bad_refusal):
+            print("SELF-TEST FAIL: write image without BCD write-failure path passed")
+            bad += 1
 
-        print("self-test: %d/6 mutants rejected" % (6 - bad))
+        print("self-test: %d/8 mutants rejected" % (8 - bad))
         if bad:
             return 1
     return 0
