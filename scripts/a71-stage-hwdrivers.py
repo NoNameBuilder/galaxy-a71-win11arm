@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
-"""Stage the test-signed Windows driver closure for the A71 GPU/display path.
+"""Stage the test-signed Windows driver closures for the A71 GPU and WLAN paths.
 
-The Snapdragon 730 Windows BSP tree in vendor/drivers has the GPU (DXKM) and
-SoC drivers, but its original catalogs do not cover the staged INFs/binaries.
-This script copies only the files an INF references (SourceDisksFiles) plus
-the INF itself into a clean output tree and generates a deterministic v2
-SHA-256 catalog signed with the A71 test certificate for every package.  It
-never patches vendor bytes; the INF and driver binaries copied to the output
-are byte-equal to vendor/drivers.
+The Snapdragon 730 Windows BSP tree in vendor/drivers has the GPU (DXKM), SoC,
+WLAN, Bluetooth and subsystem drivers, but its original catalogs do not cover
+the staged INFs/binaries (several catalogs even name the wrong SoC generation).
+This script copies only the files an INF references (SourceDisksFiles,
+CopyFiles sections, ServiceBinary, plus the INF itself) into a clean output
+tree and generates a deterministic v2 SHA-256 catalog signed with the A71 test
+certificate for every package.  It never patches vendor bytes; the INF and
+driver binaries copied to the output are byte-equal to vendor/drivers.
 
-Package set: GPU0 plus every device in GPU0's ACPI _DEP closure (merged10),
-so Windows can bind and start the IOMMU/SMMU/SoC prerequisites before DXKM.
-The file is retained under /a71/drivers/vendor/<package>/ for install.cmd to
+Package sets:
+  * GPU: GPU0 plus its transitive ACPI _DEP closure in merged10 (MMU/IMM, PEP,
+    PMIC, SPMI, SCM, TrEE, PIL, RPEN, DXKM).
+  * WLAN/BT: the WLAN and Bluetooth stack plus AMSS/GLINK/UART/PIL extension
+    prerequisites bound from merged10.
+The files are retained under /a71/drivers/vendor/<package>/ for install.cmd to
 add to the offline Windows image with dism /Add-Driver /ForceUnsigned.
 
 Usage:
@@ -39,6 +43,12 @@ PACKAGES = [
         "inf": "Drivers/SOC/PowerManagement/qcpep.wd7150.inf",
         "acpi": ["QCOM1419"],
         "role": "PEP0",
+    },
+    {
+        "name": "qcspmi7150",
+        "inf": "Drivers/SOC/SPMI/qcspmi7150.inf",
+        "acpi": ["QCOM140C"],
+        "role": "SPMI",
     },
     {
         "name": "qcpmic7150",
@@ -90,6 +100,85 @@ PACKAGES = [
     },
 ]
 
+# WLAN/Bluetooth stack bound from merged10 (QWLN/BTH0/UAR4/AMSS and the QCMS
+# WLAN child registered by qcsubsys). Order: prerequisites first, WLAN last.
+WLAN_PACKAGES = [
+    {
+        "name": "qcglink7150",
+        "inf": "Drivers/SOC/Buses/GLINK/qcglink7150.inf",
+        "acpi": ["QCOM148D"],
+        "role": "GLNK",
+    },
+    {
+        "name": "qcuart7150",
+        "inf": "Drivers/SOC/UART/qcuart7150.inf",
+        "acpi": ["QCOM1418"],
+        "role": "UAR4/UARD",
+    },
+    {
+        "name": "qcipcrouter7150",
+        "inf": "Drivers/Cellular/IPCRouter/qcipcrouter7150.inf",
+        "acpi": ["QCOM140E"],
+        "role": "IPC0",
+    },
+    {
+        "name": "qcremotefs7150",
+        "inf": "Drivers/Cellular/RemoteFS/Normal/qcremotefs7150.inf",
+        "acpi": ["QCOM1417"],
+        "role": "RFS0",
+    },
+    {
+        "name": "QcTftpKmdf",
+        "inf": "Drivers/SOC/Transports/QcTftpKmdf.inf",
+        "acpi": ["QCOM148B"],
+        "role": "TFTP",
+    },
+    {
+        "name": "qcpdsr",
+        "inf": "Drivers/Subsystems/ProtectionDomainServiceRegistry/qcpdsr.inf",
+        "acpi": ["QCOM14DC"],
+        "role": "PDSR",
+    },
+    {
+        "name": "qcpilEXT7150",
+        "inf": "Extensions/HexagonLoader/qcpilEXT7150.inf",
+        "acpi": ["QCOM14DF"],
+        "role": "PILC-ext",
+    },
+    {
+        "name": "qcsubsys7150",
+        "inf": "Drivers/Subsystems/CombinedSubsystem/qcsubsys7150.inf",
+        "acpi": ["QCOM141E", "QCOM1422", "QCOM1423", "QCOM141D"],
+        "role": "AMSS/SSDD/CDSP/ADSP",
+    },
+    {
+        "name": "qcbtfmuart7150",
+        "inf": "Drivers/Bluetooth/BTFMUART/qcbtfmuart7150.inf",
+        "acpi": ["QCOM1471"],
+        "role": "BTH0",
+    },
+    {
+        "name": "qcbtfmuart_ext7150",
+        "inf": "Extensions/Bluetooth/qcbtfmuart_ext7150.inf",
+        "acpi": ["QCOM1471"],
+        "role": "BTH0-ext",
+    },
+    {
+        "name": "qcbtaddvscregistry7150",
+        "inf": "Drivers/Bluetooth/AddVSCRegistry/qcbtaddvscregistry7150.inf",
+        "acpi": [],
+        "role": "BT-radio-registry",
+    },
+    {
+        "name": "qcwlan7150",
+        "inf": "Drivers/WLAN/qcwlan7150.inf",
+        "acpi": ["QCOM142B"],
+        "role": "WLAN",
+    },
+]
+
+ALL_PACKAGES = PACKAGES + WLAN_PACKAGES
+
 PE_ARM64 = 0xAA64
 
 
@@ -102,14 +191,13 @@ def decode_inf(raw):
 
 
 def parse_inf(raw):
-    """Return catalog name, SourceDisksFiles entries and ServiceBinary files."""
+    """Return catalog, referenced files, CopyFiles files and ServiceBinary names."""
     text = decode_inf(raw)
-    catalog = None
-    refs = []
-    binaries = []
+    lines = [raw_line.split(";", 1)[0].strip() for raw_line in text.splitlines()]
+    copy_sections = set()
+    direct_copy = []
     section = None
-    for raw_line in text.splitlines():
-        line = raw_line.split(";", 1)[0].strip()
+    for line in lines:
         if not line:
             continue
         if line.startswith("[") and line.endswith("]"):
@@ -118,13 +206,57 @@ def parse_inf(raw):
         if "=" not in line:
             continue
         lhs, rhs = (part.strip() for part in line.split("=", 1))
-        if lhs.lower() == "catalogfile":
-            catalog = rhs.strip().strip('"')
+        if lhs.lower() != "copyfiles":
             continue
-        if section and section.startswith("sourcedisksfiles"):
-            name = lhs.strip().strip('"')
-            if name:
-                refs.append(name)
+        for token in rhs.split(","):
+            token = token.strip().strip('"')
+            if not token:
+                continue
+            if token.startswith("@"):
+                name = token[1:].strip()
+                if name:
+                    direct_copy.append(name)
+            else:
+                copy_sections.add(token.lower())
+
+    catalog = None
+    refs = []
+    binaries = []
+    seen_names = set()
+
+    def add_ref(name):
+        name = name.strip().strip('"').lstrip("@")
+        if not name:
+            return
+        if name.lower() not in seen_names:
+            seen_names.add(name.lower())
+            refs.append(name)
+
+    for name in direct_copy:
+        add_ref(name)
+    section = None
+    for line in lines:
+        if not line:
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            section = line[1:-1].strip().lower()
+            continue
+        if section and (section == "sourcedisksfiles" or
+                        section.startswith("sourcedisksfiles.")):
+            if "=" in line:
+                add_ref(line.split("=", 1)[0].strip())
+            continue
+        if section and section in copy_sections:
+            token = line.split("=", 1)[0].split(",", 1)[0].strip()
+            add_ref(token)
+            continue
+        if "=" not in line:
+            continue
+        lhs, rhs = (part.strip() for part in line.split("=", 1))
+        if lhs.lower().startswith("catalogfile"):
+            if catalog and catalog != rhs.strip().strip('"'):
+                raise ValueError("INF has multiple CatalogFile entries")
+            catalog = rhs.strip().strip('"')
             continue
         if lhs.lower() == "servicebinary":
             binary = rhs.strip().strip('"').replace("/", "\\")
@@ -134,9 +266,8 @@ def parse_inf(raw):
     if "/" in catalog or "\\" in catalog or not catalog.lower().endswith(".cat"):
         raise ValueError("unsafe CatalogFile name: %r" % catalog)
     for name in refs:
-        if not name or "/" in name.replace("\\", "/").strip("/") or \
-                "\\" in name or name in (".", ".."):
-            raise ValueError("unsupported SourceDisksFiles path: %r" % name)
+        if not name or "/" in name or "\\" in name or name in (".", ".."):
+            raise ValueError("unsupported INF file reference: %r" % name)
     return {"catalog": catalog, "refs": refs, "binaries": binaries}
 
 
@@ -230,7 +361,7 @@ def stage_all(out, vendor=DEFAULT_VENDOR):
         shutil.rmtree(out)
     out.mkdir(parents=True)
     results = []
-    for pkg in PACKAGES:
+    for pkg in ALL_PACKAGES:
         results.append(stage_package(vendor, pkg, out))
     return results
 
@@ -248,7 +379,7 @@ def main():
     for row in results:
         print("staged %-13s %s (%d files, %s)" %
               (row["name"], row["inf"], len(row["files"]), row["catalog"]))
-    print("staged %d GPU/display dependency packages -> %s" %
+    print("staged %d GPU and WLAN/BT driver packages -> %s" %
           (len(results), a.out))
     return 0
 

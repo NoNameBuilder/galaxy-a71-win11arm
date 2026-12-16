@@ -97,7 +97,7 @@ python3 "$ROOT/scripts/patch-winpe.py" --wim "$WORK/boot.wim" \
   echo "add $BUNDLE/BCD /a71/BCD"
   echo "add $BUNDLE/a71lun0.exe /a71/a71lun0.exe"
   if wimlib-imagex dir "$WORK/boot.wim" 1 2>/dev/null | grep -qx '/a71/drivers/vendor'; then
-    echo "delete /a71/drivers/vendor"
+    echo "delete --recursive /a71/drivers/vendor"
   fi
   (cd "$BUNDLE/drivers" && find . -type f -print | sort) | while IFS= read -r rel; do
     rel=${rel#./}

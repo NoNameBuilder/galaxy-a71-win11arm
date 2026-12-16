@@ -18,19 +18,26 @@ reached over PCIe through the ICNSS/CNSS firmware loader, not a PCIe device
 that exists at reset. It has to be powered, its firmware loaded and the PCIe
 link trained before any PCIe function appears.
 
-## Why Windows has nothing to bind today
+## What now exists in the tree
 
-1. The DSDT has no PCIe root complex and no ICNSS node at all (0 occurrences of
-   `PNP0A08`/`PNP0A03`), so Windows never enumerates the endpoint.
-2. Windows has no in-box Qualcomm PCIe host controller driver for this SoC.
-3. The WLAN driver package that exists publicly (`woa-drivers`,
-   `components/SDM845/Device/Generic/WLAN/qcwlan850.sys`) is the SDM845
-   build: 2.4 MB driver plus a `bdwlan.*` board-data set that belongs to those
-   phones. The A71's own `bdwlan` lives on its Android `vendor`/`persist`
-   partitions, which are not dumped in this project.
-4. The supplies above are PM6150/PM8150 rails that our ACPI does not describe,
-   and the firmware file layout (`bdwlan.bin`, `bdwlan.b*`, `bdwlan.qor`) is
-   device specific.
+1. `vendor/drivers` carries the Moorea SM7150 WLAN package `qcwlan7150.inf` /
+   `.sys` with `bdwlan.bin`, `WLANMDSP.MBN` and `Data.msc`, plus the
+   Bluetooth UART driver with its firmware TLVs/BINs and the combined
+   subsystem driver `qcsubsys7150` that registers the QCMS `QCOM142B` WLAN
+   child. The old SDM845 `qcwlan850` note is superseded.
+2. `acpi/merged10/a71-merged10.dsl` describes AMSS (`QCOM141E`), its QWLN
+   resource holder, UAR4 (`QCOM1418`) and BTH0 (`QCOM1471`); the WLAN MSA
+   carve is reserved. `acpi/WLANWIN-AUDIT.md` records the bind mapping.
+3. `scripts/a71-stage-hwdrivers.py` stages the 12-package WLAN/BT closure
+   with byte-equal vendor files and regenerated test-signed catalogs; H42
+   checks it and `install.cmd` adds it with `dism /Add-Driver /ForceUnsigned`.
+4. Still **NOT-EVIDENCED**: no Windows runtime has created the QCMS child,
+   bound `qcwlan7150.sys`, loaded `WLANMDSP.MBN`/`bdwlan.bin`, or brought up
+   Wi-Fi or Bluetooth. The driver strings still name 12 legacy `.bin` files
+   (`bdwlctl.bin`, `codeswap.bin`, `otp*.bin`, `utf*.bin`, `qca61x4.bin`,
+   `fakeBoardData_AR6320.bin`, `qwlan30.bin`, `bdwlan30.bin`) that are absent
+   from `vendor/`; whether the WCN3990 path needs them is unresolved. The PIL
+   load path and the Android-supplied board data are unproven.
 
 ## What bringing it up would take
 

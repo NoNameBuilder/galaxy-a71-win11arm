@@ -104,27 +104,36 @@ to the applied image, copies the `.sys` to `System32\drivers` and turns on
 testsigning because the drivers carry an embedded test-only Authenticode
 signature rather than a production signature.
 
-## GPU/display dependency closure (`drivers/vendor`)
+## Driver closure (`drivers/vendor`)
 
 `acpi/GPUWIN-AUDIT.md` and `acpi/GPUIMM-AUDIT.md` show GPU0 (`QCOM143A`)
-binds `qcdx7150.inf` and its `_DEP` requires MMU0, MMU1, IMM0, IMM1, PEP0,
-PMIC, PILC, RPEN, TREE and SCM0. `scripts/a71-stage-hwdrivers.py` stages nine
-packages from `vendor/drivers`: `qcpep.wd7150`, `qcpmic7150`, `qcscm7150`,
-`QcTrEE7150`, `qciommu7150`, `qcsmmu7150`, `qcpil7150`, `qcrpen7150` and
-`qcdx7150`. It copies only the files each INF lists (SourceDisksFiles objects
-plus ServiceBinary files plus the INF) byte-equal from the vendor tree, checks
-every ServiceBinary is an ARM64 PE, and regenerates a deterministic v2 SHA-256
+binds `qcdx7150.inf`; its `_DEP` requires MMU0, MMU1, IMM0, IMM1, PEP0,
+PMIC, PILC, RPEN, TREE and SCM0, and PMIC itself depends on SPMI. The
+`acpi/WLANWIN-AUDIT.md` path binds UAR4 (`QCOM1418`), BTH0 (`QCOM1471`) and
+AMSS (`QCOM141E`), with AMSS/SSDD/RFS0/IPC0/PDSR/TFTP/GLINK transitive
+prerequisites and a QCMS `QCOM142B` WLAN child created by `qcsubsys7150`.
+`scripts/a71-stage-hwdrivers.py` stages 22 packages from `vendor/drivers`:
+10 for the GPU closure (`qcpep.wd7150`, `qcspmi7150`, `qcpmic7150`,
+`qcscm7150`, `QcTrEE7150`, `qciommu7150`, `qcsmmu7150`, `qcpil7150`,
+`qcrpen7150`, `qcdx7150`) and 12 for WLAN/BT (`qcglink7150`,
+`qcuart7150`, `qcipcrouter7150`, `qcremotefs7150`, `QcTftpKmdf`,
+`qcpdsr`, `qcpilEXT7150`, `qcsubsys7150`, `qcbtfmuart7150`,
+`qcbtfmuart_ext7150`, `qcbtaddvscregistry7150`, `qcwlan7150`). It copies
+only the files each INF references (SourceDisksFiles, CopyFiles sections,
+ServiceBinary and the INF) byte-equal from the vendor tree, checks every
+ServiceBinary is an ARM64 PE, and regenerates a deterministic v2 SHA-256
 catalog per package with the A71 test certificate, because the vendor
-catalogs do not cover the staged files (the vendor tree contains patched INFs
-whose original catalogs are stale). `scripts/a71-install-stage.py` places the
-closure under `/a71/drivers/vendor/<package>/`; `install.cmd` checks each
-INF and catalog and runs `dism /Image:W:\ /Add-Driver /Driver:<inf>
-/ForceUnsigned` in prerequisite-first order after Apply-Image and before guard
-registration, EFI/BCD, testsigning and GPT restore. H41 checks the staged
-bytes, catalogs, ARM64 ServiceBinaries, merged10 `_DEP` to INF coverage and
-install.cmd ordering (38 checks, 10 mutants); H24 checks the same tree inside
-`boot.wim`. On-device binding/start/runtime for these drivers remains
-NOT-EVIDENCED; the panel/display companion driver path is still unimplemented.
+catalogs do not cover the staged files (some vendor catalogs name the wrong
+SoC generation). `scripts/a71-install-stage.py` places the closure under
+`/a71/drivers/vendor/<package>/`; `install.cmd` checks each INF and catalog
+and runs `dism /Image:W:\ /Add-Driver /Driver:<inf> /ForceUnsigned` in
+prerequisite-first order after Apply-Image and before guard registration,
+EFI/BCD, testsigning and GPT restore. H41 checks the GPU closure (66 checks,
+12 mutants), H42 the WLAN/BT closure (58 checks, 13 mutants), and H24 the
+staged tree inside `boot.wim`. On-device binding/start/runtime for these
+drivers remains NOT-EVIDENCED; the panel/display companion driver path is
+not implemented, and WLAN firmware loading (including the vendor strings
+naming 12 other .bin files and the PIL load path) is unproven.
 
 ## Windows write guard (`A71Guard` + `a71lun0.exe`)
 
@@ -343,8 +352,8 @@ the write firmware embeds the patched WinPE BCD and its write path.
                   install.esd sha256 `93b4351128efcaf45816a240becb6597dbcf08b071d79c76cb9cd15f12e83fe7`
                   one image, Windows 11 Pro, ARM64, 16,019,017,042 bytes unpacked,
                   LZMS solid; `wimlib-imagex verify` passes
-    boot.wim        494,755,530 bytes
-                  boot.wim sha256 `9c4ea17466b734b904b20ff4d0487a3a235dc457693503be29ecca2af90d8789`
+    boot.wim        503,731,474 bytes
+                  boot.wim sha256 `ea486e991622749e46b337b16bf0a96d7fb36d4c44f2977c27ffd377f25679b0`
                   one image, WinRE-based WinPE, LZX; verify passes
 
 Shipped host artifacts built for the media:

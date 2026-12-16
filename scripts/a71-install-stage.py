@@ -174,10 +174,14 @@ Put install.esd from tmp/uup/media on the volume WinPE reads, and tell
 install.cmd its drive letter with --media.
 
 drivers/vendor/ carries the SM7150 BSP GPU0 dependency closure (qcpep,
-qcpmic, qcscm, QcTrEE, qciommu, qcsmmu, qcpil, qcrpen, qcdx). Its INFs and
-binaries are byte-equal to vendor/drivers; each package catalog is re-signed
-with the A71 test certificate because the BSP catalogs do not cover the
-staged bytes. install.cmd adds every package to W: with dism /Add-Driver.
+qcspmi, qcpmic, qcscm, QcTrEE, qciommu, qcsmmu, qcpil, qcrpen, qcdx) and the
+WLAN/Bluetooth stack (qcglink, qcuart, qcipcrouter, qcremotefs, QcTftpKmdf,
+qcpdsr, qcpilEXT, qcsubsys, qcbtfmuart + ext, qcbtaddvscregistry, qcwlan),
+including the Bluetooth firmware TLVs/BINs and WLAN bdwlan/WLANMDSP/Data.msc.
+Its INFs and binaries are byte-equal to vendor/drivers; each package catalog
+is re-signed with the A71 test certificate because the BSP catalogs do not
+cover the staged bytes. install.cmd adds every package to W: with dism
+/Add-Driver.
 
 This bundle uses the write-enabled firmware variant
 (scripts/build-a71-fd.py --write), whose UEFI write path is bounded to the same
@@ -207,7 +211,7 @@ def load_hwdrivers():
 
 def render_vendor_drivers(results):
     lines = [
-        "rem GPU0 ACPI _DEP closure from the SM7150 Windows BSP (test-signed catalogs)",
+        "rem GPU0 ACPI _DEP and WLAN/BT stack from the SM7150 Windows BSP (test-signed catalogs)",
     ]
     for row in results:
         base = "X:\\a71\\drivers\\vendor\\%s" % row["name"]

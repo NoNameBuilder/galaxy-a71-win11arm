@@ -50,6 +50,7 @@ python3 scripts/a71-harness/run-all.py
 | H39 | `h39_lun0_tool.py` | compiles the real `a71lun0.c` against a mock Win32/IOCTL layer and drives console/service entry, diskpart template rewrite, `--write-gpt` block order/readback, failure DENY cleanup, 11 mutants |
 | H40 | `h40_touch_driver.py` | compiles the real `A71Touch.c` + `Transport.c` + `Report.c` against a mock WDF/HID layer and drives DriverEntry/AddDevice/PnP/PrepareHardware/timer/IOCTL: AVDD ownership, boot drain, polling/report suppression/reset/restart and every HID IOCTL, 94 checks, 17 mutants |
 | H41 | `h41_gpu_driver_bundle.py` | stages the real SM7150 BSP GPU0 `_DEP` closure (9 packages: PEP, PMIC, SCM, TrEE, IOMMU, SMMU, PIL, RPEN, DXKM), verifies byte-equal vendor files, ARM64 ServiceBinaries, regenerated test-signed multi-file catalogs, merged10 `_DEP` -> INF coverage, and `install.cmd` prerequisite-first `dism /Add-Driver /ForceUnsigned` adds; 38 checks, 10 mutants |
+| H42 | `h42_wlan_driver_bundle.py` | stages the real SM7150 BSP WLAN/BT stack (12 packages: GLINK, IPC router, remote FS, TFTP, PDSR, UART, PIL extension, combined subsystem, BT UART + extension + radio registry, WLAN) with byte-equal vendor files/firmware and regenerated catalogs; verifies merged10 UAR4/BTH0/AMSS transitive `_DEP` coverage, QCMS `QCOM142B` child registration, BTH0 SEC07150 binding, WCNSS reservation and `install.cmd` adds; 58 checks, 13 mutants |
 
 ## Building the two FDs
 

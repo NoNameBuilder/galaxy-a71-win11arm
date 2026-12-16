@@ -38,6 +38,7 @@ VENDOR = os.path.join(ROOT, "vendor", "drivers")
 DSDT = os.path.join(ROOT, "acpi", "merged10", "a71-merged10.dsl")
 EXPECTED_DEP = {"MMU0", "MMU1", "IMM0", "IMM1", "PEP0", "PMIC",
                 "PILC", "RPEN", "TREE", "SCM0"}
+EXPECTED_CLOSURE = EXPECTED_DEP | {"GPU0", "SPMI"}
 
 FAILS = []
 PASS = 0
@@ -220,7 +221,7 @@ def inf_hid_codes(inf_path):
     for line in text.splitlines():
         if "=" not in line:
             continue
-        for m in re.finditer(r"(?:ACPI\\)(?:VEN_QCOM&DEV_|QCOM)([0-9A-Fa-f]{4})",
+        for m in re.finditer(r"(?:ACPI\\|QCMS\\)(?:VEN_QCOM&DEV_|QCOM)([0-9A-Fa-f]{4})",
                              line, re.I):
             out.add("QCOM" + m.group(1).upper())
     return out
@@ -261,6 +262,31 @@ def acpi_closure_problems(text, vendor, rows):
     for target in ("MMU0", "MMU1"):
         if devices.get(target, {}).get("hrv") != 1:
             problems.append("%s _HRV not 1" % target)
+    # Transitive _DEP closure: every prerequisite of a prerequisite must also
+    # have its binder staged (PMIC depends on SPMI).
+    closure = set()
+    queue = ["GPU0"]
+    while queue:
+        name = queue.pop()
+        if name in closure:
+            continue
+        closure.add(name)
+        dev = devices.get(name)
+        if dev is None:
+            problems.append("closure device missing: " + name)
+            continue
+        queue.extend(dev["dep"])
+    if closure != EXPECTED_CLOSURE:
+        problems.append("GPU0 transitive closure %s != %s" %
+                        (sorted(closure), sorted(EXPECTED_CLOSURE)))
+    for name in sorted(closure):
+        dev = devices.get(name)
+        if dev is None or not dev["hid"]:
+            continue
+        if dev["hid"] not in all_codes:
+            msg = "no staged INF covers closure device %s (%s)" % (name, dev["hid"])
+            if msg not in problems:
+                problems.append(msg)
     return problems
 
 
@@ -285,10 +311,11 @@ def main():
             return report()
         check(tree_hashes(out1) == tree_hashes(out2),
               "staged package tree is byte-identical across runs")
-        check(sorted(os.listdir(out1)) == sorted(p["name"] for p in hw.PACKAGES),
-              "exactly the nine GPU0 closure packages are staged")
+        check(sorted(os.listdir(out1)) ==
+              sorted(p["name"] for p in hw.ALL_PACKAGES),
+              "exactly the staged GPU and WLAN/BT packages are present")
 
-        for pkg in hw.PACKAGES:
+        for pkg in hw.ALL_PACKAGES:
             dest = os.path.join(out1, pkg["name"])
             probs = package_problems(VENDOR, pkg, dest)
             check(probs == [], "package %s is complete and test-signed" % pkg["name"],
@@ -300,7 +327,7 @@ def main():
 
         dsdt_text = open(DSDT, encoding="utf-8", errors="replace").read()
         probs = acpi_closure_problems(dsdt_text, VENDOR, hw.PACKAGES)
-        check(probs == [], "GPU0 _DEP closure maps to staged INFs across merged10",
+        check(probs == [], "GPU0 transitive _DEP closure maps to staged INFs",
               "; ".join(probs))
 
         # Bundle scripts and staged vendor tree.
@@ -362,6 +389,13 @@ def main():
             no_iommu = [p for p in hw.PACKAGES if p["name"] != "qciommu7150"]
             check(acpi_closure_problems(dsdt_text, VENDOR, no_iommu) != [],
                   "M6 dropping qciommu from the closure is caught")
+            no_spmi = [p for p in hw.PACKAGES if p["name"] != "qcspmi7150"]
+            check(acpi_closure_problems(dsdt_text, VENDOR, no_spmi) != [],
+                  "M6b dropping qcspmi from the transitive closure is caught")
+            no_pmic_dep = dsdt_text.replace(
+                "Name (_DEP, Package (One) { \\_SB.SPMI })", "", 1)
+            check(acpi_closure_problems(no_pmic_dep, VENDOR, hw.PACKAGES) != [],
+                  "M6c dropping PMIC's SPMI dependency is caught")
 
             # install.cmd mutants.
             row = rows[-1]
