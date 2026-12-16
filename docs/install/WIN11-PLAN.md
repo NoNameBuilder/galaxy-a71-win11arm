@@ -319,9 +319,9 @@ Shipped host artifacts built for the media:
     BCD-winpe-test.bin 16,384 bytes (old ESP BCD + testsigning in both loaders)
                     sha256 `7c24b3b6eb261395412af61ae51c9d69a7ea7c4af19ba9a102656a5730d039fa`
     SILICIUM_UEFI-write.fd
-                    sha256 `cf9167736a3fe91a0e5ebe9f98501bcbbab81dcc7f92d6432003a61052958e93`
+                    sha256 `0ae611958d193426abce5f11d9058bd11fa5f0eeb6d06035287b0dd303c8550b`
     SILICIUM_UEFI-read.fd
-                    sha256 `619752d5b6d6ae7efc9bd97499f169f99670fa6d7dd95e94ef317c91a1a5ac9e`
+                    sha256 `81952d518c8184355e3496a940b6bd9b61aa5bcf6f4aefb189123c69760ddf5e`
 
 Build them with `scripts/uup-to-media.sh`. The install.esd export needs about
 3 GiB of free space and roughly 25 minutes; it writes straight from the
