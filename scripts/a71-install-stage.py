@@ -174,10 +174,13 @@ Put install.esd from tmp/uup/media on the volume WinPE reads, and tell
 install.cmd its drive letter with --media.
 
 drivers/vendor/ carries the SM7150 BSP GPU0 dependency closure (qcpep,
-qcspmi, qcpmic, qcscm, QcTrEE, qciommu, qcsmmu, qcpil, qcrpen, qcdx) and the
+qcspmi, qcpmic, qcscm, QcTrEE, qciommu, qcsmmu, qcpil, qcrpen, qcdx), the
 WLAN/Bluetooth stack (qcglink, qcuart, qcipcrouter, qcremotefs, QcTftpKmdf,
-qcpdsr, qcpilEXT, qcsubsys, qcbtfmuart + ext, qcbtaddvscregistry, qcwlan),
-including the Bluetooth firmware TLVs/BINs and WLAN bdwlan/WLANMDSP/Data.msc.
+qcpdsr, qcpilEXT, qcsubsys, qcbtfmuart + ext, qcbtaddvscregistry, qcwlan)
+and all remaining complete ACPI-bound peripheral vendor packages (PMIC
+GPIO/apps, GPIO, I2C, SPI, ADC, ABD, BAM, cache, GPI, shutdown, UCSI, GNSS,
+cellular, ADSP RPC, audio service, camera, touch 556A, PEP/MPSS extensions),
+including Bluetooth firmware TLVs/BINs and WLAN bdwlan/WLANMDSP/Data.msc.
 Its INFs and binaries are byte-equal to vendor/drivers; each package catalog
 is re-signed with the A71 test certificate because the BSP catalogs do not
 cover the staged bytes. install.cmd adds every package to W: with dism

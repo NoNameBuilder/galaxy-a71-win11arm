@@ -180,6 +180,14 @@ authorised. Open runtime risks that the host harnesses cannot settle:
   test-signed boot driver, `storufs.sys` will own UFS without the guard, so the
   phone-side test must confirm the guard is loaded before running diskpart.
 
+- System peripherals: 35 further complete ACPI-bound vendor packages
+  (PMIC GPIO/apps, GPIO, I2C, SPI, ADC, ABD, BAM, cache, GPI, shutdown, UCSI,
+  GNSS, cellular bridges/diag/IPA/GSI, ADSP RPC, audio service, camera,
+  touch 556A, PEP/MPSS extensions) are staged the same way (H43, H24 host
+  checks). Explicit gaps remain: SDC2/SEN2/URS0 have no vendor INF, UFS0's
+  package is missing `uke_ufs.sys`, SPK1 `TAS256X` lacks its external amp
+  package, and audio/subsystem/MCFG extension packages reference missing
+  firmware/DLL files; none of these drivers has run under Windows.
 ## What that means for the plan
 
 `dism /Apply-Image`, `diskpart`, `format`, the BCD edit and the pinned GPT

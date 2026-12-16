@@ -112,13 +112,16 @@ PMIC, PILC, RPEN, TREE and SCM0, and PMIC itself depends on SPMI. The
 `acpi/WLANWIN-AUDIT.md` path binds UAR4 (`QCOM1418`), BTH0 (`QCOM1471`) and
 AMSS (`QCOM141E`), with AMSS/SSDD/RFS0/IPC0/PDSR/TFTP/GLINK transitive
 prerequisites and a QCMS `QCOM142B` WLAN child created by `qcsubsys7150`.
-`scripts/a71-stage-hwdrivers.py` stages 22 packages from `vendor/drivers`:
+`scripts/a71-stage-hwdrivers.py` stages 57 packages from `vendor/drivers`:
 10 for the GPU closure (`qcpep.wd7150`, `qcspmi7150`, `qcpmic7150`,
 `qcscm7150`, `QcTrEE7150`, `qciommu7150`, `qcsmmu7150`, `qcpil7150`,
-`qcrpen7150`, `qcdx7150`) and 12 for WLAN/BT (`qcglink7150`,
+`qcrpen7150`, `qcdx7150`), 12 for WLAN/BT (`qcglink7150`,
 `qcuart7150`, `qcipcrouter7150`, `qcremotefs7150`, `QcTftpKmdf`,
 `qcpdsr`, `qcpilEXT7150`, `qcsubsys7150`, `qcbtfmuart7150`,
-`qcbtfmuart_ext7150`, `qcbtaddvscregistry7150`, `qcwlan7150`). It copies
+`qcbtfmuart_ext7150`, `qcbtaddvscregistry7150`, `qcwlan7150`) and 35
+remaining complete ACPI-bound peripheral packages (PMIC GPIO/apps, TLMM GPIO,
+I2C, SPI, ADC, ACPI button, BAM, cache, GPI, shutdown, UCSI, GNSS, cellular,
+ADSP RPC, audio service, camera, touch 556A, PEP/MPSS extensions). It copies
 only the files each INF references (SourceDisksFiles, CopyFiles sections,
 ServiceBinary and the INF) byte-equal from the vendor tree, checks every
 ServiceBinary is an ARM64 PE, and regenerates a deterministic v2 SHA-256
@@ -128,12 +131,19 @@ SoC generation). `scripts/a71-install-stage.py` places the closure under
 `/a71/drivers/vendor/<package>/`; `install.cmd` checks each INF and catalog
 and runs `dism /Image:W:\ /Add-Driver /Driver:<inf> /ForceUnsigned` in
 prerequisite-first order after Apply-Image and before guard registration,
-EFI/BCD, testsigning and GPT restore. H41 checks the GPU closure (66 checks,
-12 mutants), H42 the WLAN/BT closure (58 checks, 13 mutants), and H24 the
-staged tree inside `boot.wim`. On-device binding/start/runtime for these
-drivers remains NOT-EVIDENCED; the panel/display companion driver path is
-not implemented, and WLAN firmware loading (including the vendor strings
-naming 12 other .bin files and the PIL load path) is unproven.
+EFI/BCD, testsigning and GPT restore. H41 checks the GPU closure (136 checks,
+12 mutants), H42 the WLAN/BT closure (93 checks, 13 mutants), H43 the system
+peripheral closure and exact uncovered-device gaps (101 checks, 10 mutants),
+and H24 the staged tree inside `boot.wim`. Uncovered devices stay explicit:
+SDC2/SEN2/URS0 have no vendor INF, UFS0's vendor `uke_ufs.inf` references a
+missing `uke_ufs.sys`, SPK1 `TAS256X` lacks its external audio-amp package,
+and five extension packages (`qcaudminiport_Base7150`, `qcauddev7150`,
+`qcsubsys_ext_adsp7150`, `qcsubsys_ext_cdsp7150`, `mcfg_subsys_ext7150`)
+reference absent firmware/DLL files and are not staged. On-device
+binding/start/runtime for all staged drivers remains NOT-EVIDENCED; the
+panel/display companion driver path is not implemented, and WLAN firmware
+loading (including the vendor strings naming 12 other .bin files and the PIL
+load path) is unproven.
 
 ## Windows write guard (`A71Guard` + `a71lun0.exe`)
 
@@ -352,8 +362,8 @@ the write firmware embeds the patched WinPE BCD and its write path.
                   install.esd sha256 `93b4351128efcaf45816a240becb6597dbcf08b071d79c76cb9cd15f12e83fe7`
                   one image, Windows 11 Pro, ARM64, 16,019,017,042 bytes unpacked,
                   LZMS solid; `wimlib-imagex verify` passes
-    boot.wim        503,731,474 bytes
-                  boot.wim sha256 `ea486e991622749e46b337b16bf0a96d7fb36d4c44f2977c27ffd377f25679b0`
+    boot.wim        544,925,916 bytes
+                  boot.wim sha256 `4b4a889a23e6a54b963907e4c861c97e454bd6427ca46d17638a103d547fe109`
                   one image, WinRE-based WinPE, LZX; verify passes
 
 Shipped host artifacts built for the media:

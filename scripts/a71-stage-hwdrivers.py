@@ -15,6 +15,10 @@ Package sets:
     PMIC, SPMI, SCM, TrEE, PIL, RPEN, DXKM).
   * WLAN/BT: the WLAN and Bluetooth stack plus AMSS/GLINK/UART/PIL extension
     prerequisites bound from merged10.
+  * System: every remaining complete ACPI-bound SM7150 peripheral vendor
+    package (PMIC GPIO/apps, TLIO GPIO, I2C, SPI, ADC, ACPI button, BAM, cache,
+    GPI, shutdown, UCSI, GNSS, cellular, ADSP RPC, audio service, camera,
+    touch controller 556A, PEP and MPSS extensions).
 The files are retained under /a71/drivers/vendor/<package>/ for install.cmd to
 add to the offline Windows image with dism /Add-Driver /ForceUnsigned.
 
@@ -177,7 +181,49 @@ WLAN_PACKAGES = [
     },
 ]
 
-ALL_PACKAGES = PACKAGES + WLAN_PACKAGES
+# Remaining ACPI-bound SM7150 platform peripherals whose vendor packages are
+# complete in the BSP tree: PMIC GPIO/apps, TLMM GPIO, I2C, SPI, ADC, ACPI
+# button, BAM, cache, GPI, shutdown, UCSI, GNSS, cellular, ADSP RPC, audio
+# service and camera.  Foundational SoC/PMIC drivers come first.
+SYSTEM_PACKAGES = [
+    {"name": "qcpmicgpio7150", "inf": "Drivers/SOC/PMIC/GPIO/qcpmicgpio7150.inf", "role": "PM01"},
+    {"name": "QcPmicApps7150", "inf": "Drivers/SOC/PMIC/Apps/QcPmicApps7150.inf", "role": "PMAP"},
+    {"name": "qcgpio7150", "inf": "Drivers/SOC/GPIO/qcgpio7150.inf", "role": "GIO0"},
+    {"name": "qci2c7150", "inf": "Drivers/SOC/I2C/qci2c7150.inf", "role": "I2C"},
+    {"name": "qcspi7150", "inf": "Drivers/SOC/SPI/qcspi7150.inf", "role": "SPI"},
+    {"name": "qcadc7150", "inf": "Drivers/SOC/VoltageCurrentMonitoring/qcadc7150.inf", "role": "ADC"},
+    {"name": "qcabd", "inf": "Drivers/SOC/ACPI/qcabd.inf", "role": "ABD"},
+    {"name": "qckmbam7150", "inf": "Drivers/SOC/System/BusAccessModule/qckmbam7150.inf", "role": "BAM"},
+    {"name": "qcsyscache7150", "inf": "Drivers/SOC/System/CacheController/qcsyscache7150.inf", "role": "LLC"},
+    {"name": "qcgpi7150", "inf": "Drivers/SOC/Buses/GPI/qcgpi7150.inf", "role": "QGP"},
+    {"name": "qcshutdownsvc", "inf": "Drivers/Shutdown/qcshutdownsvc.inf", "role": "SSVC"},
+    {"name": "qcusbcucsi7150", "inf": "Drivers/USB/UCSI/qcusbcucsi7150.inf", "role": "UCS0"},
+    {"name": "qcgnss7150", "inf": "Drivers/GPS/qcgnss7150.inf", "role": "GPS"},
+    {"name": "QcLteCoexMgr7150", "inf": "Drivers/Cellular/LteCoexistanceManager/QcLteCoexMgr7150.inf", "role": "COEX"},
+    {"name": "qcccidbridge7150", "inf": "Drivers/Cellular/CCID/qcccidbridge7150.inf", "role": "CCID"},
+    {"name": "qcdplbridge7150", "inf": "Drivers/Cellular/DPL/qcdplbridge7150.inf", "role": "DPLB"},
+    {"name": "qcdatabus7150", "inf": "Drivers/Cellular/DataBus/qcdatabus7150.inf", "role": "DBUS"},
+    {"name": "QCDiagBridge", "inf": "Drivers/Cellular/DiagBridge/QCDiagBridge.inf", "role": "QCDB"},
+    {"name": "qcdiagcsi7150", "inf": "Drivers/Cellular/DiagCSI/qcdiagcsi7150.inf", "role": "QDCI"},
+    {"name": "qcdiagrouter7150", "inf": "Drivers/Cellular/DiagRouter/qcdiagrouter7150.inf", "role": "QDIG"},
+    {"name": "qcgsi7150", "inf": "Drivers/Cellular/GSI/qcgsi7150.inf", "role": "GSI"},
+    {"name": "qcipa7150", "inf": "Drivers/Cellular/IPA/qcipa7150.inf", "role": "IPA"},
+    {"name": "qcmbrg7150", "inf": "Drivers/Cellular/ModemBridge/qcmbrg7150.inf", "role": "MBRG"},
+    {"name": "qcremoteat7150", "inf": "Drivers/Cellular/RemoteAT/qcremoteat7150.inf", "role": "RMAT"},
+    {"name": "qcrevrmnet7150", "inf": "Drivers/Cellular/RevRmnet/qcrevrmnet7150.inf", "role": "RVRM"},
+    {"name": "qcrmnetbridge7150", "inf": "Drivers/Cellular/RmNetBridge/qcrmnetbridge7150.inf", "role": "RMNT"},
+    {"name": "qcadsprpc7150", "inf": "Drivers/Audio/RPC/ADSPRPC/qcadsprpc7150.inf", "role": "ARPC"},
+    {"name": "qcadsprpcd7150", "inf": "Drivers/Audio/RPC/ADSPRPCD/qcadsprpcd7150.inf", "role": "ARPD"},
+    {"name": "AudioService7150", "inf": "Drivers/Audio/Orientation/AudioService7150.inf", "role": "AUDS"},
+    {"name": "qccamplatform7150", "inf": "Drivers/Camera/Platform/qccamplatform7150.inf", "role": "CAMP"},
+    {"name": "qccammipicsi7150", "inf": "Drivers/Camera/MIPICSI/qccammipicsi7150.inf", "role": "MPCS"},
+    {"name": "qccamjpege7150", "inf": "Drivers/Camera/JPEGEncoder/qccamjpege7150.inf", "role": "JPGE"},
+    {"name": "fingertips556a", "inf": "fingertips556a/FingerTipS556A.inf", "role": "TSC1"},
+    {"name": "qcpepextension7150", "inf": "Extensions/PowerManagement/qcpepextension7150.inf", "role": "PEP0-ext"},
+    {"name": "qcsubsys_ext_mpss7150", "inf": "Extensions/Subsystems/Modem/qcsubsys_ext_mpss7150.inf", "role": "AMSS-ext"},
+]
+
+ALL_PACKAGES = PACKAGES + WLAN_PACKAGES + SYSTEM_PACKAGES
 
 PE_ARM64 = 0xAA64
 
@@ -268,7 +314,10 @@ def parse_inf(raw):
     for name in refs:
         if not name or "/" in name or "\\" in name or name in (".", ".."):
             raise ValueError("unsupported INF file reference: %r" % name)
-    return {"catalog": catalog, "refs": refs, "binaries": binaries}
+    refs_lower = {r.lower() for r in refs}
+    package_binaries = [b for b in binaries if b.lower() in refs_lower]
+    return {"catalog": catalog, "refs": refs,
+            "binaries": package_binaries, "all_binaries": binaries}
 
 
 def pe_machine(data):
@@ -308,14 +357,13 @@ def package_sources(vendor, pkg):
         if actual.name.lower() not in seen:
             seen.add(actual.name.lower())
             out.append(actual)
-    # Every ServiceBinary must exist and be an ARM64 PE image.
+    # A package ServiceBinary that is copied by the INF must exist and be an
+    # ARM64 PE image.  ServiceBinary entries naming inbox binaries (WUDFRd.sys,
+    # svchost.exe) are not package files and are left to Windows.
     for binary in parsed["binaries"]:
         actual = files.get(binary.lower())
-        if actual is None:
-            raise ValueError("%s ServiceBinary %s missing" % (pkg["name"], binary))
         if binary.lower() not in seen:
-            seen.add(binary.lower())
-            out.append(actual)
+            continue
         machine = pe_machine(actual.read_bytes())
         if machine != PE_ARM64:
             raise ValueError("%s ServiceBinary %s machine %r is not ARM64" %
@@ -379,7 +427,7 @@ def main():
     for row in results:
         print("staged %-13s %s (%d files, %s)" %
               (row["name"], row["inf"], len(row["files"]), row["catalog"]))
-    print("staged %d GPU and WLAN/BT driver packages -> %s" %
+    print("staged %d GPU, WLAN/BT and system driver packages -> %s" %
           (len(results), a.out))
     return 0
 

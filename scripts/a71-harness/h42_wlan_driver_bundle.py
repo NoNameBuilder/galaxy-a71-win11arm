@@ -13,7 +13,7 @@ Checks the real staging script and install bundle:
   - merged10 UAR4/BTH0/AMSS and their transitive _DEP closure map to staged
     INFs; qcsubsys registers the QCMS WLAN child QCOM142B and qcwlan binds it;
     BTH0 uses the SEC07150 line; qcpilEXT carries the WCNSS memory reservation
-  - a71-install-stage.py places all 22 packages under /a71/drivers/vendor and
+  - a71-install-stage.py places all 57 staged packages under /a71/drivers/vendor and
     install.cmd checks each INF+CAT and adds each with dism /Add-Driver
     /ForceUnsigned in prerequisite-first order after Apply-Image and before
     boot/guard setup
@@ -212,7 +212,7 @@ def main():
               "staged package tree is byte-identical across runs")
         all_names = sorted(p["name"] for p in hw.ALL_PACKAGES)
         check(sorted(os.listdir(out1)) == all_names,
-              "exactly the 22 GPU and WLAN/BT packages are staged")
+              "exactly the staged GPU, WLAN/BT and system packages are present")
 
         for pkg in hw.ALL_PACKAGES:
             dest = os.path.join(out1, pkg["name"])

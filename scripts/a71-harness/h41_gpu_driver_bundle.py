@@ -106,9 +106,11 @@ def package_problems(vendor, pkg, staged):
         if os.path.isfile(orig_cat) and \
                 open(cat_path, "rb").read() == open(orig_cat, "rb").read():
             problems.append("shipped stale vendor catalog")
+    staged_by_lower = {n.lower(): os.path.join(staged, n)
+                       for n in os.listdir(staged)} if os.path.isdir(staged) else {}
     for binary in parsed["binaries"]:
-        p = os.path.join(staged, binary)
-        if not os.path.isfile(p):
+        p = staged_by_lower.get(binary.lower())
+        if p is None or not os.path.isfile(p):
             problems.append("missing ServiceBinary " + binary)
         elif hw.pe_machine(open(p, "rb").read()) != hw.PE_ARM64:
             problems.append("ServiceBinary not ARM64: " + binary)
@@ -221,9 +223,14 @@ def inf_hid_codes(inf_path):
     for line in text.splitlines():
         if "=" not in line:
             continue
-        for m in re.finditer(r"(?:ACPI\\|QCMS\\)(?:VEN_QCOM&DEV_|QCOM)([0-9A-Fa-f]{4})",
-                             line, re.I):
-            out.add("QCOM" + m.group(1).upper())
+        for m in re.finditer(r"(?:ACPI|QCMS)\\([^,\s;\"]+)", line, re.I):
+            token = m.group(1).strip().upper()
+            q = re.search(r"(?:VEN_QCOM&DEV_|QCOM)([0-9A-F]{4})(?:&|$)", token)
+            if q:
+                out.add("QCOM" + q.group(1))
+                continue
+            if re.match(r"^[A-Z0-9_]+$", token):
+                out.add(token)
     return out
 
 

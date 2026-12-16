@@ -54,6 +54,7 @@ SUITE = [
     ("H40", "h40_touch_driver.py", "real A71Touch.c WDF/HID driver host test with mock WDF"),
     ("H41", "h41_gpu_driver_bundle.py", "GPU0 _DEP driver closure staged, test-signed and added by install.cmd"),
     ("H42", "h42_wlan_driver_bundle.py", "WLAN/BT driver closure staged, test-signed and added by install.cmd"),
+    ("H43", "h43_system_driver_bundle.py", "complete ACPI peripheral vendor packages staged, test-signed and added"),
 ]
 
 
