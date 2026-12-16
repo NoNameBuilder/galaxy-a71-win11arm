@@ -97,6 +97,42 @@ A71GDispatchCreate (
   return A71GPassThrough (DeviceObject, Irp);
 }
 
+static int
+A71GIdentityMatchLocked (
+  IN const PA71G_DEVICE_EXTENSION ext,
+  IN const A71G_REQUEST      *Request)
+{
+  if (!ext->HaveSeen || ext->SeenPath != Request->PathId ||
+      ext->SeenTarget != Request->TargetId || ext->SeenLun != Request->Lun) {
+    return 0;
+  }
+  /* A selector only names a disk with at least one observed identity field.
+     Once BusType or capacity has been observed it must also agree. */
+  if (!ext->HaveBus && !ext->HaveCapacity) {
+    return 0;
+  }
+  if (ext->HaveBus && ext->SeenBus != Request->BusType) {
+    return 0;
+  }
+  if (ext->HaveCapacity &&
+      (ext->SeenBlockSize != Request->BlockSize ||
+       ext->SeenBlocks != Request->Blocks)) {
+    return 0;
+  }
+  return 1;
+}
+
+static int
+A71GObservedGeometryLocked (
+  IN const PA71G_DEVICE_EXTENSION ext,
+  IN const A71G_REQUEST      *Request)
+{
+  return ext->HaveBus && ext->HaveCapacity &&
+         ext->SeenBus == Request->BusType &&
+         ext->SeenBlockSize == Request->BlockSize &&
+         ext->SeenBlocks == Request->Blocks;
+}
+
 static PA71G_DEVICE_EXTENSION
 A71GFindLocked (
   IN const A71G_REQUEST *Request,
@@ -108,21 +144,13 @@ A71GFindLocked (
   for (entry = gDevices.Flink; entry != &gDevices; entry = entry->Flink) {
     PA71G_DEVICE_EXTENSION ext =
       CONTAINING_RECORD (entry, A71G_DEVICE_EXTENSION, Link);
-    ULONG identity = 0;
+    KIRQL    old;
+    int      identity;
 
-    if (!ext->HaveSeen || ext->SeenPath != Request->PathId ||
-        ext->SeenTarget != Request->TargetId || ext->SeenLun != Request->Lun) {
-      continue;
-    }
-    /* Capacity comes from the disk's own READ CAPACITY reply, which always
-       passes through this filter. BusType is a fallback for a selector issued
-       before any capacity request has completed. */
-    if (ext->HaveCapacity) {
-      identity = (ext->SeenBlockSize == Request->BlockSize &&
-                  ext->SeenBlocks == Request->Blocks);
-    } else if (ext->HaveBus) {
-      identity = (ext->SeenBus == Request->BusType);
-    }
+    KeAcquireSpinLock (&ext->Lock, &old);
+    identity = A71GIdentityMatchLocked (ext, Request);
+    KeReleaseSpinLock (&ext->Lock, old);
+
     if (identity) {
       if (found != NULL) {
         *Status = STATUS_OBJECT_NAME_COLLISION;
@@ -150,6 +178,33 @@ A71GReadBe64 (
   return ((uint64_t)A71GReadBe32 (p) << 32) | (uint64_t)A71GReadBe32 (p + 4);
 }
 
+static int
+A71GCapacityReplyShape (
+  IN PSCSI_REQUEST_BLOCK srb)
+{
+  PUCHAR cdb;
+  ULONG  flags;
+
+  if (srb == NULL || SrbGetSrbFunction (srb) != SRB_FUNCTION_EXECUTE_SCSI) {
+    return 0;
+  }
+  flags = SrbGetSrbFlags (srb);
+  if ((flags & SRB_FLAGS_DATA_IN) == 0 || (flags & SRB_FLAGS_DATA_OUT) != 0) {
+    return 0;
+  }
+  cdb = (PUCHAR)SrbGetCdb (srb);
+  if (cdb == NULL) {
+    return 0;
+  }
+  if (cdb[0] == 0x25) {
+    return SrbGetCdbLength (srb) >= 10;
+  }
+  if (cdb[0] == 0x9E) {
+    return SrbGetCdbLength (srb) >= 16 && (cdb[1] & 0x1F) == 0x10;
+  }
+  return 0;
+}
+
 static NTSTATUS
 A71GCapacityComplete (
   IN PDEVICE_OBJECT DeviceObject,
@@ -165,7 +220,8 @@ A71GCapacityComplete (
   if (NT_SUCCESS (Irp->IoStatus.Status) &&
       irpSp->MajorFunction == IRP_MJ_SCSI) {
     srb = (PSCSI_REQUEST_BLOCK)irpSp->Parameters.Scsi.Srb;
-    if (srb != NULL && SrbGetSrbStatus (srb) == SRB_STATUS_SUCCESS) {
+    if (srb != NULL && SrbGetSrbStatus (srb) == SRB_STATUS_SUCCESS &&
+        A71GCapacityReplyShape (srb)) {
       PUCHAR   cdb = (PUCHAR)SrbGetCdb (srb);
       PUCHAR   buf = (PUCHAR)SrbGetDataBuffer (srb);
       ULONG    len = SrbGetDataTransferLength (srb);
@@ -308,32 +364,44 @@ A71GControlIoctl (
       status = findStatus;
     } else {
       KeAcquireSpinLock (&ext->Lock, &old);
-      switch (code) {
-        case IOCTL_A71GUARD_QUERY:
-          out = ext->Report;
-          status = STATUS_SUCCESS;
-          break;
-        case IOCTL_A71GUARD_CONFIGURE:
-          if (A71GConfigure (&ext->Report, &request)) {
+      if (!A71GIdentityMatchLocked (ext, &request)) {
+        status = STATUS_OBJECT_NAME_NOT_FOUND;
+      } else {
+        switch (code) {
+          case IOCTL_A71GUARD_QUERY:
             out = ext->Report;
             status = STATUS_SUCCESS;
-          } else {
-            status = STATUS_INVALID_PARAMETER;
-          }
-          break;
-        case IOCTL_A71GUARD_WINDOW:
-          if (A71GArmWindow (&ext->Report, &request)) {
+            break;
+          case IOCTL_A71GUARD_CONFIGURE:
+            if (A71GObservedGeometryLocked (ext, &request)) {
+              A71G_REQUEST observed = request;
+              observed.BusType = ext->SeenBus;
+              observed.BlockSize = (ULONG)ext->SeenBlockSize;
+              observed.Blocks = ext->SeenBlocks;
+              if (A71GConfigure (&ext->Report, &observed)) {
+                out = ext->Report;
+                status = STATUS_SUCCESS;
+              } else {
+                status = STATUS_INVALID_PARAMETER;
+              }
+            } else {
+              status = STATUS_INVALID_PARAMETER;
+            }
+            break;
+          case IOCTL_A71GUARD_WINDOW:
+            if (A71GArmWindow (&ext->Report, &request)) {
+              out = ext->Report;
+              status = STATUS_SUCCESS;
+            } else {
+              status = STATUS_ACCESS_DENIED;
+            }
+            break;
+          case IOCTL_A71GUARD_DENY:
+            A71GDeny (&ext->Report);
             out = ext->Report;
             status = STATUS_SUCCESS;
-          } else {
-            status = STATUS_ACCESS_DENIED;
-          }
-          break;
-        case IOCTL_A71GUARD_DENY:
-          A71GDeny (&ext->Report);
-          out = ext->Report;
-          status = STATUS_SUCCESS;
-          break;
+            break;
+        }
       }
       KeReleaseSpinLock (&ext->Lock, old);
     }
@@ -423,9 +491,7 @@ A71GDispatchScsi (
       if (rc != A71G_OK) {
         return A71GComplete (Irp, A71GDenySrb (srb, rc), 0);
       }
-      if (cdb != NULL && dataOut == 0 && cdbLength >= 6 &&
-          (cdb[0] == 0x25 || (cdb[0] == 0x9E && cdbLength >= 16 &&
-                              (cdb[1] & 0x1F) == 0x10))) {
+      if (A71GCapacityReplyShape (srb)) {
         IoCopyCurrentIrpStackLocationToNext (Irp);
         IoSetCompletionRoutine (Irp, A71GCapacityComplete, ext, TRUE, TRUE, TRUE);
         return IoCallDriver (ext->Lower, Irp);

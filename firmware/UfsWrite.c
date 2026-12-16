@@ -114,6 +114,8 @@ A71WriteGate (
 {
   uint64_t Blocks;
   uint64_t Need;
+  uint32_t RangeFirst;
+  uint32_t RangeLast;
 
   if (!WriteEnabled) {
     return A71W_DISABLED;
@@ -125,6 +127,12 @@ A71WriteGate (
 
   if (Bytes == 0 || (Bytes % A71_WRITE_BLOCKS) != 0 || Bytes / A71_WRITE_BLOCKS != Count) {
     return A71W_SIZE;
+  }
+
+  /* Re-derive the canonical allow-list range here; never trust caller bounds. */
+  if (!A71WriteRange (Lba, Count, &RangeFirst, &RangeLast) ||
+      First != RangeFirst || Last != RangeLast) {
+    return A71W_RANGE;
   }
 
   /* First .. Last is inclusive; both ends are inside one allow-list range. */

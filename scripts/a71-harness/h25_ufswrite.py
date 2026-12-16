@@ -338,6 +338,10 @@ def run_tests(lib):
     ck(st == 0 and left == 0, "T18 backup header write passes and is charged", "%d/%d" % (st, left))
     st, _ = gate(lib, 1, META_FIRST - 1, 1, 4096, META_FIRST, META_LAST, budget=10)
     ck(st == 4, "T18 LBA 0 in the metadata range is refused", str(st))
+    st, _ = gate(lib, 1, META_FIRST, 1, 4096, 0, META_LAST, budget=10)
+    ck(st == 4, "T18 forged First bound is refused", str(st))
+    st, _ = gate(lib, 1, FIRST, 1, 4096, FIRST, LAST - 1, budget=10)
+    ck(st == 4, "T18 forged Last bound is refused", str(st))
 
     hdr = open(os.path.join(SRC, "UfsWrite.h")).read()
     total = ((META_LAST - META_FIRST + 1) + (LAST - FIRST + 1) +
@@ -353,6 +357,8 @@ def run_tests(lib):
 MUTANTS = [
     ("write opcode becomes READ(10)", "Cdb[0] = A71_CDB_WRITE10;", "Cdb[0] = 0x28;"),
     ("disabled build accepts", "if (!WriteEnabled) {", "if (WriteEnabled == 2) {"),
+    ("gate trusts forged bounds", "  if (!A71WriteRange (Lba, Count, &RangeFirst, &RangeLast) ||\n      First != RangeFirst || Last != RangeLast) {",
+     "  if (!A71WriteRange (Lba, Count, &RangeFirst, &RangeLast) ||\n      (First != RangeFirst && Last != RangeLast)) {"),
     ("last window block refused", "Lba > Last ||", "Lba >= Last ||"),
     ("LBA 0 allowed", "{ A71_WRITE_META_FIRST,           A71_WRITE_META_LAST           },",
      "{ 0u,                             A71_WRITE_META_LAST           },"),

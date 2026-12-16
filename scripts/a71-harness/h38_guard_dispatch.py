@@ -21,20 +21,27 @@ It checks:
     SRB_FUNCTION_IO_CONTROL denied, CDB denial statuses and CHECK CONDITION
     sense bytes (DATA PROTECT vs ILLEGAL REQUEST), short/absent sense buffer,
     no lower call on denial.
-  - READ CAPACITY(10)/(16) completion: capacity learned from the reply bytes,
-    PendingReturned propagation, short service action/DATA_OUT/short reply/
-    failed lower status do not record capacity.
-  - Selector matching by observed Path/Target/Lun + capacity (or BusType
-    fallback), collisions, identity updates after new traffic.
-  - CONFIGURE validation, LUN 0-only WINDOW pinning, allowed/refused write
-    ranges and straddles in WINDOW mode, DENY clearing and broadcast.
+  - READ CAPACITY(10)/(16) completion: capacity learned from the reply bytes
+    only when the SRB is EXECUTE_SCSI, DATA_IN (not DATA_OUT), has the full CDB
+    length and the action matches; PendingReturned propagation, short
+    service action/DATA_OUT/short reply/failed lower status, altered
+    completion SRB fields do not record capacity.
+  - Selector matching by observed Path/Target/Lun plus every observed
+    BusType/capacity field under the extension lock, collisions, identity
+    updates after new traffic.
+  - CONFIGURE validation requires observed BusType AND observed capacity and
+    refuses caller geometry or selectors that disagree with either; only the
+    exact observed geometry is copied into the report. LUN 0-only WINDOW
+    pinning, allowed/refused write ranges and straddles in WINDOW mode, DENY
+    clearing and broadcast.
   - IRP_MN_REMOVE_DEVICE detaches/deletes and unregisters the device; POWER
     dispatch for control and disk; default/create pass-through.
 
 --self-test mutates A71Guard.c (collision, sense class/length, IO_CONTROL,
 READ CAPACITY(16), BusType capture, broadcast DENY, remove detach, buffer
-length check, query property id) and requires each mutant to fail the
-corresponding check.
+length check, query property id, observed BusType/capacity CONFIGURE, capacity
+completion shape and observed-BusType selector matching) and requires each
+mutant to fail the corresponding check.
 """
 
 import os
@@ -103,6 +110,34 @@ MUTANTS = [
      "if (query->PropertyId == StorageDeviceProperty &&",
      "if (1 &&",
      "wrong STORAGE_QUERY_PROPERTY id does not record BusType"),
+    ("CONFIGURE trusts caller capacity before observation",
+     "            if (A71GObservedGeometryLocked (ext, &request)) {\n"
+     "              A71G_REQUEST observed = request;\n"
+     "              observed.BusType = ext->SeenBus;\n"
+     "              observed.BlockSize = (ULONG)ext->SeenBlockSize;\n"
+     "              observed.Blocks = ext->SeenBlocks;",
+     "            if (ext->HaveBus && ext->SeenBus == request.BusType) {\n"
+     "              A71G_REQUEST observed = request;",
+     "CONFIGURE refuses bus-only disk D before capacity is observed"),
+    ("CONFIGURE trusts caller BusType before observation",
+     "            if (A71GObservedGeometryLocked (ext, &request)) {\n"
+     "              A71G_REQUEST observed = request;\n"
+     "              observed.BusType = ext->SeenBus;\n"
+     "              observed.BlockSize = (ULONG)ext->SeenBlockSize;\n"
+     "              observed.Blocks = ext->SeenBlocks;",
+     "            if (ext->HaveCapacity && ext->SeenBlockSize == request.BlockSize &&\n"
+     "                ext->SeenBlocks == request.Blocks) {\n"
+     "              A71G_REQUEST observed = request;",
+     "CONFIGURE refuses capacity-only disk A before BusType is observed"),
+    ("capacity completion shape check removed",
+     "    if (srb != NULL && SrbGetSrbStatus (srb) == SRB_STATUS_SUCCESS &&\n"
+     "        A71GCapacityReplyShape (srb)) {",
+     "    if (srb != NULL && SrbGetSrbStatus (srb) == SRB_STATUS_SUCCESS) {",
+     "capacity completion rejects an altered SRB function"),
+    ("selector ignores observed BusType when capacity matches",
+     "  if (ext->HaveBus && ext->SeenBus != Request->BusType) {",
+     "  if (0 && ext->HaveBus && ext->SeenBus != Request->BusType) {",
+     "CONFIGURE refuses a selector with wrong observed BusType"),
 ]
 
 
@@ -166,8 +201,21 @@ def main():
         "READ CAPACITY(16) completion propagates PendingReturned",
         "CAPACITY(16) completion records 64-bit Blocks/BlockSize",
         "short READ CAPACITY(10) reply (len 4) does not record capacity",
+        "READ CAPACITY(10) without DATA_IN passes through without a completion hook",
+        "READ CAPACITY(10) without DATA_IN does not record capacity",
+        "short READ CAPACITY(10) CDB passes through without a completion hook",
+        "capacity completion rejects an altered SRB function",
+        "capacity completion rejects a shortened completion CDB",
+        "capacity completion rejects a cleared DATA_IN completion",
+        "capacity completion rejects a DATA_OUT completion",
+        "capacity completion rejects a NULL completion buffer",
         "duplicate matching disk instances return OBJECT_NAME_COLLISION",
+        "CONFIGURE refuses capacity-only disk A before BusType is observed",
+        "CONFIGURE refuses bus-only disk D before capacity is observed",
+        "CONFIGURE refuses a selector with wrong observed BusType",
         "CONFIGURE rejects Blocks larger than the phone disk",
+        "CONFIGURE rejects Blocks smaller than observed capacity",
+        "CONFIGURE rejects wrong BlockSize",
         "WINDOW arms exact window on configured UFS path0 target0 LUN0",
         "WINDOW refuses LUN 1",
         "WINDOW refuses path 1",

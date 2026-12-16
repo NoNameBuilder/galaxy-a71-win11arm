@@ -165,11 +165,15 @@ Because a disk lower filter cannot receive custom IOCTLs through
 the driver creates its own `\Device\A71Guard` control device
 (`\\.\A71Guard`). The guard learns each disk's capacity from the
 `READ CAPACITY(10)/(16)` replies it passes down, and its bus type from the
-`IOCTL_STORAGE_QUERY_PROPERTY` descriptor. The tool selects a disk instance by
-BlockSize/Blocks (or BusType before capacity has been observed) plus the
-path/target/LUN identity observed in that instance's SCSI traffic. A selector
-that matches more than one instance fails with a collision instead of choosing
-the first.
+`IOCTL_STORAGE_QUERY_PROPERTY` descriptor. The completion hook records capacity
+only for an `EXECUTE_SCSI` SRB with DATA_IN and no DATA_OUT, the full CDB
+length and matching service action. The tool selects a disk instance under the
+extension lock by PathId/TargetId/Lun plus every observed BusType/capacity
+field; an instance with no observed identity is refused, and a selector that
+matches more than one instance fails with a collision instead of choosing the
+first. CONFIGURE additionally requires both observed BusType and capacity and
+replaces caller geometry with observed geometry before the policy core sees
+it.
 
 `scripts/patch-winpe.py` installs `A71Guard.sys` into `boot.wim` at
 `Windows\System32\drivers` and adds the boot-start service and DiskDrive
@@ -204,14 +208,16 @@ verifies the blocks and the read-back with `A71Lun0CheckTable`). Host evidence i
 H35 (6,282 CDB cases, 27 ABI scenarios, 14 selector cases against
 `GuardCore.c`), H36 (ARM64 PE, imports, embedded test signature, INF and
 embedded constants of the shipped artifacts), H38 (real `A71Guard.c` dispatch,
-completion, sense, selector and IOCTL behavior compiled against a mock WDK:
-124 host checks, 10 mutants), H39 (real `a71lun0.c` console/service entry,
-diskpart rewrite and `--write-gpt` order/read-back/failure cleanup compiled
-against a mock Win32 layer: 112 host checks, 11 mutants), H40 (real
-`A71Touch.c` WDF/HID driver against a mock WDF layer: 94 host checks, 17
-mutants), H22 (the signed touch driver PE), H24 (WinPE media and signed guard)
-and H26 (bundle scripts, signed staged drivers and registration). Running
-the guard and tool under Windows remains NOT-EVIDENCED.
+completion, sense, locked selector and observed-identity CONFIGURE behavior
+compiled against a mock WDK: 141 host checks, 14 mutants), H39 (real
+`a71lun0.c` console/service entry, diskpart rewrite and `--write-gpt`
+order/read-back/failure cleanup compiled against a mock Win32 layer: 112 host
+checks, 11 mutants), H40 (real `A71Touch.c` WDF/HID driver against a mock WDF
+layer: 94 host checks, 17 mutants), H44 (adversarial UFS guard/gate/transport
+safety audit with static and compiled mutants: 14 checks), H22 (the signed
+touch driver PE), H24 (WinPE media and signed guard) and H26 (bundle scripts,
+signed staged drivers and registration). Running the guard and tool under
+Windows remains NOT-EVIDENCED.
 
 ## The exact table change, generated and checked
 
@@ -306,8 +312,9 @@ The bundle cannot run on the read-only firmware: LUN 0 refuses every write. The
 write-enabled variant (`scripts/build-a71-fd.py --write`) links `UfsWrite.c` and
 publishes LUN 0 as writable inside the guard window; `docs/install/INSTALL-BLOCKER.md`
 records the two variants and the order to flash them in. `firmware/UfsWrite.c`
-plus H25 (83 checks: the WRITE(10) CDB byte for byte, the window arithmetic, the
-budget, the UPIU/TRD/PRDT descriptors and the response check) are host-tested;
+plus H25 (85 checks: the WRITE(10) CDB byte for byte, the window arithmetic, the
+budget, canonical caller-bound checks, the UPIU/TRD/PRDT descriptors and the
+response check) are host-tested;
 H32 reads both built FDs and proves the read one has no write path and the write
 one does.
 
@@ -364,26 +371,26 @@ the write firmware embeds the patched WinPE BCD and its write path.
                   install.esd sha256 `93b4351128efcaf45816a240becb6597dbcf08b071d79c76cb9cd15f12e83fe7`
                   one image, Windows 11 Pro, ARM64, 16,019,017,042 bytes unpacked,
                   LZMS solid; `wimlib-imagex verify` passes
-    boot.wim        548,795,946 bytes
-                  boot.wim sha256 `c795e2a2bd67af03772e48d68ac804f7442af24029c21f49848bed7fe4e21455`
+    boot.wim        551,771,098 bytes
+                  boot.wim sha256 `721bc87616f65dd26d19d79506c2dc7f680eba40aff0fd314f3f22a3bff6d261`
                   one image, WinRE-based WinPE, LZX; verify passes
 
 Shipped host artifacts built for the media:
 
-    A71Guard.sys    12,744 bytes (test-signed)
-                    sha256 `f7fa4cd7b416e6a7dba672ec956ad19b69fe81da01f79c412bb81be739631a34`
+    A71Guard.sys    13,768 bytes (test-signed)
+                    sha256 `9faf739c95b55b175597b79915a7cf9a2b32ce352c028d42a5bb70df1b921a62`
     A71Touch.sys    23,496 bytes (test-signed)
                     sha256 `bd76fe6bfb174009ae0a3c3d6d32b57ad811388b3ea1013f0908b1f8000e61ac`
     A71Guard.cat     1,761 bytes (v2 SHA-256, test-signed INF+SYS)
-                    sha256 `038ab3c77e643ba9a90bb712972f39fd2975d1683ad5ef9bf2b5c05845d2f822`
+                    sha256 `60771b3ff2494903c09bab28ecea245028b3028c0d3d852c4b0d2cff482df928`
     A71Touch.cat     1,761 bytes (v2 SHA-256, test-signed INF+SYS)
                     sha256 `445d878c2ddd09123e56f8770703c8d1bd1404fc3ada2f160054bb15d210d41b`
     BCD-winpe-test.bin 16,384 bytes (old ESP BCD + testsigning in both loaders)
                     sha256 `7c24b3b6eb261395412af61ae51c9d69a7ea7c4af19ba9a102656a5730d039fa`
     SILICIUM_UEFI-write.fd
-                    sha256 `0ae611958d193426abce5f11d9058bd11fa5f0eeb6d06035287b0dd303c8550b`
+                    sha256 `42f885e2ebeb1900fcbc9faeda726fe3dfceadc1492f36c4b77f7dc02e8dd41e`
     SILICIUM_UEFI-read.fd
-                    sha256 `81952d518c8184355e3496a940b6bd9b61aa5bcf6f4aefb189123c69760ddf5e`
+                    sha256 `a5b68e1a1bb52a1d1f3c2907f55117ce7f0b4648b18cdb667e098e054ac211ef`
 
 Build them with `scripts/uup-to-media.sh`. The install.esd export needs about
 3 GiB of free space and roughly 25 minutes; it writes straight from the

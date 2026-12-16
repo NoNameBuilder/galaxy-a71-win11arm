@@ -18,8 +18,9 @@ The model completes a command by clearing TRD OCS (the builder leaves the HCI
 initial value 0x0F) and writing a RESPONSE UPIU at UCD+0x200, exactly what the
 controller does.
 
---self-test applies four source mutations (gate disabled, block cap raised,
-timeout latch removed, wrong doorbell bit) and requires each build to fail.
+--self-test applies five source mutations (gate disabled, block cap raised,
+timeout latch removed, wrong doorbell bit, SendWrite allow-list check removed)
+and requires each build to fail.
 """
 
 import os
@@ -326,7 +327,18 @@ refusals (void)
 
   reset ();
   ok = A71UfsWriteBlocks (4, 1, mBufBase);
-  EXPECT (ok == 0 && gDoorbells == 0 && mDead == FALSE, "refusal: block outside the allow-list");
+  EXPECT (ok == 0 && gDoorbells == 0 && !mDead,
+          "refusal: block outside the allow-list");
+
+  reset ();
+  ok = SendWrite ("direct", 4, 1, mBufBase);
+  EXPECT (ok == 0xFF && gDoorbells == 0 && mDead,
+          "refusal: direct SendWrite block outside the allow-list");
+
+  reset ();
+  ok = SendWrite ("direct", A71_WRITE_WINDOW_FIRST, 9, mBufBase);
+  EXPECT (ok == 0xFF && gDoorbells == 0 && mDead,
+          "refusal: direct SendWrite over the block cap");
 
   reset ();
   ok = A71UfsWriteBlocks (A71_WRITE_WINDOW_FIRST, 9, mBufBase);
@@ -518,6 +530,11 @@ def main():
                                       "Never ring the doorbell again."),
             "wrong doorbell bit": (send, "UfsRegWrite (UFS_HC_UTRLDBR_OFFSET, BIT0);",
                                    "UfsRegWrite (UFS_HC_UTRLDBR_OFFSET, BIT1);"),
+            "SendWrite range gate removed": (
+                send,
+                "      !A71WriteRange (Lba, Count, &First, &Last) ||\n"
+                "      !A71Write10 (Cdb, Lba, Count)) {",
+                "      !A71Write10 (Cdb, Lba, Count)) {"),
         }
         bad = 0
         for i, (name, (body, old, new)) in enumerate(mutants.items()):

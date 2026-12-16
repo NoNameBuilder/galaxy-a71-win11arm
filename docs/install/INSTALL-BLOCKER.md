@@ -37,14 +37,16 @@ H2 asserts its absence.
 
 ## What the harnesses prove
 
-- **H25** (83 checks, 15 mutants): WRITE(10) CDB bytes, window arithmetic,
+- **H25** (85 checks, 16 mutants): WRITE(10) CDB bytes, window arithmetic,
   budget charging, COMMAND UPIU, TRD, PRDT and RESPONSE validation, all against
-  the same canonical `UfsWrite.c` the firmware links.
-- **H33** (36 checks, 4 mutants): `SendWrite` and `A71UfsWriteBlocks` extracted
+  the same canonical `UfsWrite.c` the firmware links; caller-supplied
+  `First`/`Last` bounds must equal the range re-derived by `A71WriteRange`.
+- **H33** (38 checks, 5 mutants): `SendWrite` and `A71UfsWriteBlocks` extracted
   from the real `UfsRead.c` and run against a UFS controller model - one
   doorbell per write, UPIU/TRD/PRDT addresses, tag advance and wrap, refusals
-  before any register write, and stop-for-good on timeout, wrong tag/type and
-  residual with no second doorbell.
+  before any register write, direct out-of-range `SendWrite` refusal and
+  stop-for-good on timeout, wrong tag/type and residual with no second
+  doorbell.
 - **H34** (4 mutants): the write-enabled `WinBootCore.h` path matches a Python
   model over 5,219 requests: block 0 is refused, only the four write ranges
   pass, straddling writes fail before the backend, pieces are at most 8 blocks,
@@ -79,16 +81,18 @@ H2 asserts its absence.
   `a71lun0.exe` is ARM64 console, imports only kernel32/advapi32 (no CRT),
   embeds the PhysicalDrive path, PASS/FAIL banner, pinned limits and the SCM
   service entry point.
-- **H38** (124 host checks, 10 mutants): the real `A71Guard.c` and `GuardCore.c`
+- **H38** (141 host checks, 14 mutants): the real `A71Guard.c` and `GuardCore.c`
   compile against a mock WDK and run on the host through `DriverEntry`,
   `AddDevice` and the driver dispatch routines. It covers control-device
   CREATE/CLOSE/IOCTL validation, CONFIGURE/WINDOW/DENY and broadcast, selector
-  matching by capacity or BusType with collision and identity updates,
-  READ CAPACITY(10)/(16) completion and PendingReturned propagation,
-  STORAGE_QUERY_PROPERTY BusType capture, SRB_FUNCTION_IO_CONTROL denial,
-  CDB denial sense bytes, allowed/refused WINDOW writes and straddles,
-  IRP_MN_REMOVE_DEVICE detach/delete and POWER dispatch. This is host
-  simulation, not Windows kernel/classpnp/storufs execution.
+  lookup under the extension lock with collision/identity updates, CONFIGURE
+  requiring both observed BusType and observed capacity and copying only the
+  observed geometry, READ CAPACITY(10)/(16) completion shape/direction and
+  PendingReturned propagation, STORAGE_QUERY_PROPERTY BusType capture,
+  SRB_FUNCTION_IO_CONTROL denial, CDB denial sense bytes, allowed/refused
+  WINDOW writes and straddles, IRP_MN_REMOVE_DEVICE detach/delete and POWER
+  dispatch. This is host simulation, not Windows kernel/classpnp/storufs
+  execution.
 - **H39** (112 host checks, 11 mutants): the real `a71lun0.c` compiles against
   a mock Win32/IOCTL layer and runs its console and service entry points. It
   covers the SCM dispatcher 1063 fallback, `PhysicalDrive0..15` scan and
@@ -105,6 +109,16 @@ H2 asserts its absence.
   settle and boot-status drain, 8-event polling, unchanged-report suppression,
   reset/restart, powered-off idle and every HID IOCTL. This is host
   simulation, not Windows kernel/HID class execution.
+- **H44** (14 audit checks, static and compiled mutants rejected): the
+  adversarial UFS write-safety audit. It reads the real guard, gate and
+  transport sources and requires the extension lock around selector matching
+  plus an identity recheck under the lock before CONFIGURE/WINDOW/DENY,
+  observed BusType+capacity CONFIGURE with canonical geometry, capacity
+  completion SRB function/DATA_IN/CDB shape, `A71WriteGate` canonical range
+  re-derivation, direct `SendWrite` range refusal before the single doorbell,
+  and response/residual/status handling. Compiled mutants that restore old
+  permissive behavior or drop the gate are rejected. This is host evidence;
+  Windows storage-stack execution and phone hardware remain NOT-EVIDENCED.
 
 ## Windows-side guard
 
@@ -114,6 +128,20 @@ DENY; `a71lun0.exe` verifies the pinned GPT table with `A71Lun0Core.c`,
 configures the guard identity, arms WINDOW only on UFS path 0 target 0 LUN 0
 with `20937474..31218654`, puts LUN 1-3 offline/read-only and re-checks the
 system. Its four allowed write ranges equal the UEFI allow-list above.
+
+The UFS safety audit found and hardened five permissive edges while preserving
+the canonical four-range policy and 10,281,187-block budget: guard selector
+reads now hold the extension lock and control actions recheck identity under
+the lock; CONFIGURE requires observed BusType and capacity and uses only
+observed geometry; capacity completion validates SRB function, DATA_IN/DATA_OUT
+direction, CDB length and service action; `A71WriteGate` re-derives canonical
+`A71WriteRange` bounds instead of trusting caller `First`/`Last`; and
+`SendWrite` checks the allow-list before building descriptors or ringing the
+doorbell. H44 and the updated H25/H33/H35/H38 host harnesses cover these paths
+with mutants. That is complete host-side review evidence, not a guarantee of
+runtime safety: Windows storage-stack execution, test-signed guard loading and
+the phone's actual UFS behavior remain NOT-EVIDENCED until hardware testing is
+explicitly authorised.
 
 The WinPE image already carries the guard: `scripts/patch-winpe.py` adds the
 boot-start service and DiskDrive lower-filter class entry to the offline
@@ -157,13 +185,17 @@ authorised. Open runtime risks that the host harnesses cannot settle:
   the `A71Lun0` auto-start service runs (for example pagefile or NTFS/registry
   updates) will fail until the service arms the window; the phone test must
   show whether Windows boots through that interval.
-- The control selector now learns each guard instance's capacity by completing
+- The control selector learns each guard instance's capacity by completing
   `READ CAPACITY(10)/(16)` replies and its BusType by completing
-  `IOCTL_STORAGE_QUERY_PROPERTY` requests. It matches BlockSize/Blocks (or
-  BusType before capacity is known) plus PathId, TargetId and Lun; more than
-  one match returns a collision. Those completion paths and the collision
-  check have not run on Windows, so install media testing with the real USB
-  device attached remains required.
+  `IOCTL_STORAGE_QUERY_PROPERTY` requests. Selector lookup holds the extension
+  lock; matching requires PathId/TargetId/Lun plus every field that has been
+  observed (BusType and/or 4096-byte geometry) and refuses an instance with no
+  observed identity. Control actions recheck identity under the lock after
+  lookup. CONFIGURE requires both BusType and capacity to have been observed
+  and copies only the observed geometry into the canonical report; more than
+  one matching instance returns a collision. Those completion paths, the lock
+  sequence and the collision check have not run on Windows, so install media
+  testing with the real USB device attached remains required.
 - The SRB denial path now fills standard CHECK CONDITION sense data (DATA
   PROTECT/ILLEGAL REQUEST) and sets `SRB_STATUS_ERROR | AUTOSENSE_VALID`; it
   has not been exercised by Windows classpnp/disk.sys.

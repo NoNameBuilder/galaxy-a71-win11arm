@@ -50,6 +50,7 @@ ULONG          mock_lower_information;
 ULONG          mock_desc_size = 29;
 UCHAR          mock_desc_bus = 0x13;
 int            mock_completion_pending_return;
+int            mock_lower_alter_capacity;
 
 static size_t
 mock_wlen(PCWSTR S)
@@ -256,6 +257,17 @@ IoCallDriver(PDEVICE_OBJECT DeviceObject, PIRP Irp)
       }
     }
     if (Srb != NULL) {
+      if (mock_lower_alter_capacity == 1) {
+        Srb->Function = SRB_FUNCTION_IO_CONTROL;
+      } else if (mock_lower_alter_capacity == 2) {
+        Srb->CdbLength = 6;
+      } else if (mock_lower_alter_capacity == 3) {
+        Srb->SrbFlags &= ~SRB_FLAGS_DATA_IN;
+      } else if (mock_lower_alter_capacity == 4) {
+        Srb->SrbFlags |= SRB_FLAGS_DATA_OUT;
+      } else if (mock_lower_alter_capacity == 5) {
+        Srb->DataBuffer = NULL;
+      }
       SrbSetSrbStatus(Srb, SRB_STATUS_SUCCESS);
     }
     Status = STATUS_SUCCESS;
@@ -544,6 +556,37 @@ do_window(PDEVICE_OBJECT Unused, const A71G_REQUEST *Q, A71G_REPORT *Out)
   (void)Unused;
   RtlZeroMemory(Out, sizeof(*Out));
   return ctl_call(IOCTL_A71GUARD_WINDOW, Q, sizeof(*Q), Out, sizeof(*Out), 0, NULL);
+}
+
+static int
+observe_bus(PDEVICE_OBJECT Dev, UCHAR Bus)
+{
+  mock_lower_mode = 0;
+  mock_lower_status = STATUS_SUCCESS;
+  mock_lower_information = 128;
+  mock_desc_size = 29;
+  mock_desc_bus = Bus;
+  mock_lower_mode = 4;
+  return NT_SUCCESS(send_storage_query(Dev, StorageDeviceProperty,
+                                       PropertyStandardQuery, 128, 0, NULL));
+}
+
+static int
+observe_capacity(PDEVICE_OBJECT Dev, UCHAR Path, UCHAR Target, UCHAR Lun)
+{
+  SCSI_REQUEST_BLOCK Srb;
+  unsigned char Cdb[10];
+  unsigned char Data[8];
+  IRP Irp;
+
+  RtlZeroMemory(Cdb, sizeof(Cdb));
+  RtlZeroMemory(Data, sizeof(Data));
+  Cdb[0] = 0x25;
+  init_srb(&Srb, SRB_FUNCTION_EXECUTE_SCSI, SRB_FLAGS_DATA_IN,
+           Path, Target, Lun, Cdb, 10, Data, sizeof(Data), NULL, 0);
+  mock_lower_mode = 2;
+  mock_lower_alter_capacity = 0;
+  return NT_SUCCESS(send_scsi(Dev, &Srb, &Irp));
 }
 
 /* Helper for deny checks: send a WRITE(10) with a full sense buffer and check. */
@@ -952,8 +995,8 @@ main(void)
     RtlZeroMemory(Cdb, sizeof(Cdb));
     RtlZeroMemory(Data, sizeof(Data));
     Cdb[0] = 0x25;
-    init_srb(&Srb, SRB_FUNCTION_EXECUTE_SCSI, 0, 0, 0, 0, Cdb, 10,
-             Data, sizeof(Data), NULL, 0);
+    init_srb(&Srb, SRB_FUNCTION_EXECUTE_SCSI, SRB_FLAGS_DATA_IN,
+             0, 0, 0, Cdb, 10, Data, sizeof(Data), NULL, 0);
     mock_lower_mode = 2;
     mock_completion_pending_return = 0;
     St = send_scsi(diskA, &Srb, &Irp);
@@ -985,8 +1028,8 @@ main(void)
     RtlZeroMemory(Data, sizeof(Data));
     Cdb[0] = 0x9E;
     Cdb[1] = 0x10;
-    init_srb(&Srb, SRB_FUNCTION_EXECUTE_SCSI, 0, 0, 0, 3, Cdb, 16,
-             Data, sizeof(Data), NULL, 0);
+    init_srb(&Srb, SRB_FUNCTION_EXECUTE_SCSI, SRB_FLAGS_DATA_IN,
+             0, 0, 3, Cdb, 16, Data, sizeof(Data), NULL, 0);
     mock_lower_mode = 3;
     mock_completion_pending_return = 1;
     St = send_scsi(diskC, &Srb, &Irp);
@@ -1009,8 +1052,8 @@ main(void)
     RtlZeroMemory(Data, sizeof(Data));
     Cdb[0] = 0x9E;
     Cdb[1] = 0x11;
-    init_srb(&Srb, SRB_FUNCTION_EXECUTE_SCSI, 0, 3, 0, 0, Cdb, 16,
-             Data, sizeof(Data), NULL, 0);
+    init_srb(&Srb, SRB_FUNCTION_EXECUTE_SCSI, SRB_FLAGS_DATA_IN,
+             3, 0, 0, Cdb, 16, Data, sizeof(Data), NULL, 0);
     mock_lower_mode = 3;
     St = send_scsi(diskF, &Srb, &Irp);
     check(NT_SUCCESS(St), "READ CAPACITY(16) with wrong service action passes through");
@@ -1047,8 +1090,8 @@ main(void)
     RtlZeroMemory(Cdb, sizeof(Cdb));
     RtlZeroMemory(Data, sizeof(Data));
     Cdb[0] = 0x25;
-    init_srb(&Srb, SRB_FUNCTION_EXECUTE_SCSI, 0, 3, 0, 0, Cdb, 10,
-             Data, sizeof(Data), NULL, 0);
+    init_srb(&Srb, SRB_FUNCTION_EXECUTE_SCSI, SRB_FLAGS_DATA_IN,
+             3, 0, 0, Cdb, 10, Data, sizeof(Data), NULL, 0);
     mock_lower_mode = 2;
     Srb.DataTransferLength = 4;
     St = send_scsi(diskF, &Srb, &Irp);
@@ -1064,8 +1107,8 @@ main(void)
     RtlZeroMemory(Cdb, sizeof(Cdb));
     RtlZeroMemory(Data, sizeof(Data));
     Cdb[0] = 0x25;
-    init_srb(&Srb, SRB_FUNCTION_EXECUTE_SCSI, 0, 3, 0, 0, Cdb, 10,
-             Data, sizeof(Data), NULL, 0);
+    init_srb(&Srb, SRB_FUNCTION_EXECUTE_SCSI, SRB_FLAGS_DATA_IN,
+             3, 0, 0, Cdb, 10, Data, sizeof(Data), NULL, 0);
     mock_lower_mode = 1;
     mock_lower_status = STATUS_UNSUCCESSFUL_MOCK;
     St = send_scsi(diskF, &Srb, &Irp);
@@ -1081,8 +1124,8 @@ main(void)
     RtlZeroMemory(Cdb, sizeof(Cdb));
     RtlZeroMemory(Data, sizeof(Data));
     Cdb[0] = 0x25;
-    init_srb(&Srb, SRB_FUNCTION_EXECUTE_SCSI, 0, 3, 0, 0, Cdb, 10,
-             Data, sizeof(Data), NULL, 0);
+    init_srb(&Srb, SRB_FUNCTION_EXECUTE_SCSI, SRB_FLAGS_DATA_IN,
+             3, 0, 0, Cdb, 10, Data, sizeof(Data), NULL, 0);
     mock_lower_mode = 2;
     St = send_scsi(diskF, &Srb, &Irp);
     check(NT_SUCCESS(St) && !Irp.PendingMarked,
@@ -1099,8 +1142,8 @@ main(void)
     RtlZeroMemory(Cdb, sizeof(Cdb));
     RtlZeroMemory(Data, sizeof(Data));
     Cdb[0] = 0x25;
-    init_srb(&Srb, SRB_FUNCTION_EXECUTE_SCSI, 0, 4, 0, 0, Cdb, 10,
-             Data, sizeof(Data), NULL, 0);
+    init_srb(&Srb, SRB_FUNCTION_EXECUTE_SCSI, SRB_FLAGS_DATA_IN,
+             4, 0, 0, Cdb, 10, Data, sizeof(Data), NULL, 0);
     mock_lower_mode = 1;
     mock_lower_status = STATUS_UNSUCCESSFUL_MOCK;
     St = send_scsi(diskG, &Srb, &Irp);
@@ -1109,6 +1152,67 @@ main(void)
   Q = make_req(A71G_BUS_UFS, 4, 0, 0, A71G_DISK_BLOCKS, A71G_BLOCK, A71G_MODE_DENY, 0, 0);
   check(query_report(NULL, &Q, &Rep, &Info) == STATUS_OBJECT_NAME_NOT_FOUND,
         "failed capacity completion does not record disk G");
+  {
+    SCSI_REQUEST_BLOCK Srb;
+    unsigned char Cdb[10];
+    unsigned char Data[8];
+    IRP Irp;
+    RtlZeroMemory(Cdb, sizeof(Cdb));
+    RtlZeroMemory(Data, sizeof(Data));
+    Cdb[0] = 0x25;
+    init_srb(&Srb, SRB_FUNCTION_EXECUTE_SCSI, 0,
+             4, 0, 0, Cdb, 10, Data, sizeof(Data), NULL, 0);
+    mock_lower_mode = 2;
+    mock_lower_alter_capacity = 0;
+    St = send_scsi(diskG, &Srb, &Irp);
+    check(NT_SUCCESS(St) && !Irp.HasCompletion,
+          "READ CAPACITY(10) without DATA_IN passes through without a completion hook");
+    check(query_report(NULL, &Q, &Rep, &Info) == STATUS_OBJECT_NAME_NOT_FOUND,
+          "READ CAPACITY(10) without DATA_IN does not record capacity");
+  }
+  {
+    SCSI_REQUEST_BLOCK Srb;
+    unsigned char Cdb[10];
+    unsigned char Data[8];
+    IRP Irp;
+    RtlZeroMemory(Cdb, sizeof(Cdb));
+    RtlZeroMemory(Data, sizeof(Data));
+    Cdb[0] = 0x25;
+    init_srb(&Srb, SRB_FUNCTION_EXECUTE_SCSI, SRB_FLAGS_DATA_IN,
+             4, 0, 0, Cdb, 6, Data, sizeof(Data), NULL, 0);
+    mock_lower_mode = 2;
+    mock_lower_alter_capacity = 0;
+    St = send_scsi(diskG, &Srb, &Irp);
+    check(NT_SUCCESS(St) && !Irp.HasCompletion,
+          "short READ CAPACITY(10) CDB passes through without a completion hook");
+    check(query_report(NULL, &Q, &Rep, &Info) == STATUS_OBJECT_NAME_NOT_FOUND,
+          "short READ CAPACITY(10) CDB does not record capacity");
+  }
+  {
+    int Alter;
+    for (Alter = 1; Alter <= 5; Alter++) {
+      SCSI_REQUEST_BLOCK Srb;
+      unsigned char Cdb[10];
+      unsigned char Data[8];
+      IRP Irp;
+      RtlZeroMemory(Cdb, sizeof(Cdb));
+      RtlZeroMemory(Data, sizeof(Data));
+      Cdb[0] = 0x25;
+      init_srb(&Srb, SRB_FUNCTION_EXECUTE_SCSI, SRB_FLAGS_DATA_IN,
+               4, 0, 0, Cdb, 10, Data, sizeof(Data), NULL, 0);
+      mock_lower_mode = 2;
+      mock_lower_alter_capacity = Alter;
+      St = send_scsi(diskG, &Srb, &Irp);
+      mock_lower_alter_capacity = 0;
+      check(NT_SUCCESS(St) &&
+            query_report(NULL, &Q, &Rep, &Info) == STATUS_OBJECT_NAME_NOT_FOUND,
+            Alter == 1 ? "capacity completion rejects an altered SRB function" :
+            Alter == 2 ? "capacity completion rejects a shortened completion CDB" :
+            Alter == 3 ? "capacity completion rejects a cleared DATA_IN completion" :
+            Alter == 4 ? "capacity completion rejects a DATA_OUT completion" :
+                         "capacity completion rejects a NULL completion buffer");
+    }
+  }
 
   /* Collision: two disk instances with the same selector identity. */
   check(send_read10(diskB, 0, 0, 0), "disk B (LUN 1) observes identity");
@@ -1129,8 +1233,8 @@ main(void)
     RtlZeroMemory(Data, sizeof(Data));
     Cdb[0] = 0x25;
     /* Make disk B the same capacity identity as A (same path/target specifically 0/0). */
-    init_srb(&Srb, SRB_FUNCTION_EXECUTE_SCSI, 0, 0, 0, 0, Cdb, 10,
-             Data, sizeof(Data), NULL, 0);
+    init_srb(&Srb, SRB_FUNCTION_EXECUTE_SCSI, SRB_FLAGS_DATA_IN,
+             0, 0, 0, Cdb, 10, Data, sizeof(Data), NULL, 0);
     mock_lower_mode = 2;
     St = send_scsi(diskB, &Srb, &Irp);
     check(NT_SUCCESS(St), "disk B capacity reply completes");
@@ -1144,15 +1248,29 @@ main(void)
   check(query_report(NULL, &Q, &Rep, &Info) == STATUS_SUCCESS,
         "unique LUN 0 selector resolves after collision removed");
 
-  /* CONFIGURE and WINDOW. */
+  /* CONFIGURE requires both observed BusType and observed capacity. */
+  Q = make_req(A71G_BUS_UFS, 0, 0, 0, A71G_DISK_BLOCKS, A71G_BLOCK, A71G_MODE_DENY, 0, 0);
+  check(do_configure(NULL, &Q, &Rep) == STATUS_INVALID_PARAMETER,
+        "CONFIGURE refuses capacity-only disk A before BusType is observed");
+  Q = make_req(A71G_BUS_UFS, 1, 0, 0, A71G_DISK_BLOCKS, A71G_BLOCK, A71G_MODE_DENY, 0, 0);
+  check(do_configure(NULL, &Q, &Rep) == STATUS_INVALID_PARAMETER,
+        "CONFIGURE refuses bus-only disk D before capacity is observed");
+  check(observe_bus(diskA, A71G_BUS_UFS), "disk A records observed BusType");
+  check(observe_capacity(diskD, 1, 0, 0), "disk D records observed capacity");
+  Q = make_req(0x12, 1, 0, 0, A71G_DISK_BLOCKS, A71G_BLOCK, A71G_MODE_DENY, 0, 0);
+  check(do_configure(NULL, &Q, &Rep) == STATUS_OBJECT_NAME_NOT_FOUND,
+        "CONFIGURE refuses a selector with wrong observed BusType");
   Q = make_req(A71G_BUS_UFS, 1, 0, 0, 0, A71G_BLOCK, A71G_MODE_DENY, 0, 0);
-  check(do_configure(NULL, &Q, &Rep) == STATUS_INVALID_PARAMETER,
-        "CONFIGURE on bus-fallback disk D rejects zero Blocks");
+  check(do_configure(NULL, &Q, &Rep) == STATUS_OBJECT_NAME_NOT_FOUND,
+        "CONFIGURE rejects zero Blocks");
   Q = make_req(A71G_BUS_UFS, 1, 0, 0, A71G_DISK_BLOCKS + 1, A71G_BLOCK, A71G_MODE_DENY, 0, 0);
-  check(do_configure(NULL, &Q, &Rep) == STATUS_INVALID_PARAMETER,
+  check(do_configure(NULL, &Q, &Rep) == STATUS_OBJECT_NAME_NOT_FOUND,
         "CONFIGURE rejects Blocks larger than the phone disk");
+  Q = make_req(A71G_BUS_UFS, 1, 0, 0, A71G_DISK_BLOCKS - 1, A71G_BLOCK, A71G_MODE_DENY, 0, 0);
+  check(do_configure(NULL, &Q, &Rep) == STATUS_OBJECT_NAME_NOT_FOUND,
+        "CONFIGURE rejects Blocks smaller than observed capacity");
   Q = make_req(A71G_BUS_UFS, 1, 0, 0, A71G_DISK_BLOCKS, 512, A71G_MODE_DENY, 0, 0);
-  check(do_configure(NULL, &Q, &Rep) == STATUS_INVALID_PARAMETER,
+  check(do_configure(NULL, &Q, &Rep) == STATUS_OBJECT_NAME_NOT_FOUND,
         "CONFIGURE rejects wrong BlockSize");
   Q = make_req(A71G_BUS_UFS, 1, 0, 0, A71G_DISK_BLOCKS, A71G_BLOCK, A71G_MODE_DENY, 0, 0);
   check(do_configure(NULL, &Q, &Rep) == STATUS_SUCCESS &&
@@ -1165,9 +1283,11 @@ main(void)
   check(do_configure(NULL, &Q, &Rep) == STATUS_SUCCESS &&
         Rep.PathId == 0 && Rep.Lun == 0,
         "CONFIGURE succeeds for LUN 0");
+  check(observe_bus(diskC, A71G_BUS_UFS), "disk C records observed BusType");
   Q = make_req(A71G_BUS_UFS, 0, 0, 3, A71G_DISK_BLOCKS, A71G_BLOCK, A71G_MODE_DENY, 0, 0);
   check(do_configure(NULL, &Q, &Rep) == STATUS_SUCCESS && Rep.Lun == 3,
         "CONFIGURE succeeds for LUN 3");
+  check(observe_bus(diskF, A71G_BUS_UFS), "disk F records observed BusType");
   Q = make_req(A71G_BUS_UFS, 3, 0, 0, A71G_DISK_BLOCKS, A71G_BLOCK, A71G_MODE_DENY, 0, 0);
   check(do_configure(NULL, &Q, &Rep) == STATUS_SUCCESS && Rep.PathId == 3,
         "CONFIGURE succeeds for path 3");
