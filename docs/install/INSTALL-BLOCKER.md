@@ -180,14 +180,17 @@ authorised. Open runtime risks that the host harnesses cannot settle:
   test-signed boot driver, `storufs.sys` will own UFS without the guard, so the
   phone-side test must confirm the guard is loaded before running diskpart.
 
-- System peripherals: 35 further complete ACPI-bound vendor packages
+- System peripherals: 41 further complete ACPI-bound vendor packages
   (PMIC GPIO/apps, GPIO, I2C, SPI, ADC, ABD, BAM, cache, GPI, shutdown, UCSI,
-  GNSS, cellular bridges/diag/IPA/GSI, ADSP RPC, audio service, camera,
-  touch 556A, PEP/MPSS extensions) are staged the same way (H43, H24 host
-  checks). Explicit gaps remain: SDC2/SEN2/URS0 have no vendor INF, UFS0's
-  package is missing `uke_ufs.sys`, SPK1 `TAS256X` lacks its external amp
-  package, and audio/subsystem/MCFG extension packages reference missing
-  firmware/DLL files; none of these drivers has run under Windows.
+  GNSS, cellular bridges/diag/IPA/GSI, ADSP RPC, audio service, camera + ISP,
+  touch 556A, PEP/MPSS extensions, crash dump injector, FM transport, hardware
+  LED, SoC partition) are staged the same way (H43, H24 host checks). H43
+  audits the decompiled built-FD DSDT: TCH0 `A71T0001` is covered by
+  `A71Touch.inf`. Explicit gaps remain: CAMF/CAMS/HWN1/QDSS/QWPP/SDC2/SEN2/SSM
+  and S2MU `A71B0001` have no vendor INF, UFS0's package is missing
+  `uke_ufs.sys`, SPK1 `TAS256X` lacks its external amp package, and
+  audio/subsystem/MCFG extension packages reference missing firmware/DLL
+  files; none of these drivers has run under Windows.
 ## What that means for the plan
 
 `dism /Apply-Image`, `diskpart`, `format`, the BCD edit and the pinned GPT

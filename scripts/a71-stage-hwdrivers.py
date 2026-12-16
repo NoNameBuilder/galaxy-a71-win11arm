@@ -18,7 +18,8 @@ Package sets:
   * System: every remaining complete ACPI-bound SM7150 peripheral vendor
     package (PMIC GPIO/apps, TLIO GPIO, I2C, SPI, ADC, ACPI button, BAM, cache,
     GPI, shutdown, UCSI, GNSS, cellular, ADSP RPC, audio service, camera,
-    touch controller 556A, PEP and MPSS extensions).
+    touch controller 556A, PEP/MPSS extensions, crash dump injector, FM
+    transport, hardware LED, SoC partition and camera ISP).
 The files are retained under /a71/drivers/vendor/<package>/ for install.cmd to
 add to the offline Windows image with dism /Add-Driver /ForceUnsigned.
 
@@ -221,6 +222,12 @@ SYSTEM_PACKAGES = [
     {"name": "fingertips556a", "inf": "fingertips556a/FingerTipS556A.inf", "role": "TSC1"},
     {"name": "qcpepextension7150", "inf": "Extensions/PowerManagement/qcpepextension7150.inf", "role": "PEP0-ext"},
     {"name": "qcsubsys_ext_mpss7150", "inf": "Extensions/Subsystems/Modem/qcsubsys_ext_mpss7150.inf", "role": "AMSS-ext"},
+    {"name": "qccdi7150", "inf": "Drivers/SOC/ResetPower/CrashDumpInjector/qccdi7150.inf", "role": "CDI"},
+    {"name": "qcfmtransport7150", "inf": "Drivers/FMRadio/qcfmtransport7150.inf", "role": "FMSL"},
+    {"name": "qcfmtransportextension7150", "inf": "Extensions/FMRadio/qcfmtransportextension7150.inf", "role": "FMSL-ext"},
+    {"name": "qchwnled7150", "inf": "Drivers/SOC/LED/qchwnled7150.inf", "role": "HWN0"},
+    {"name": "QcSOCPartition", "inf": "Drivers/SOC/Provisioning/QcSOCPartition.inf", "role": "SOCP"},
+    {"name": "qccamisp7150", "inf": "Drivers/Camera/ISP/qccamisp7150.inf", "role": "VFE0"},
 ]
 
 ALL_PACKAGES = PACKAGES + WLAN_PACKAGES + SYSTEM_PACKAGES

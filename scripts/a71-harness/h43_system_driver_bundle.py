@@ -3,14 +3,15 @@
 
 Checks the real staging script and install bundle:
 
-  - all 57 packages are staged byte-equal from vendor/drivers with regenerated
+  - all 63 packages are staged byte-equal from vendor/drivers with regenerated
     A71-test-signed catalogs and ARM64 ServiceBinaries
-  - the 33 system packages cover PMIC GPIO/apps, GPIO, I2C, SPI, ADC, ABD, BAM,
+  - the 41 system packages cover PMIC GPIO/apps, GPIO, I2C, SPI, ADC, ABD, BAM,
     cache, GPI, shutdown, UCSI, GNSS, cellular, ADSP RPC, audio service,
-    camera, touch 556A, PEP and MPSS extensions
-  - merged10 coverage: every QCOM ACPI device HID is covered by a staged INF
-    except the explicit gaps SDC2/SEN2/UFS0/URS0; STFT556A is covered by
-    FingerTipS556A; the only remaining non-ACPI vendor gap is TAS256X
+    camera, touch 556A, PEP/MPSS extensions, CDI, FM radio transport, LED,
+    SoC partition and camera ISP
+  - built-FD DSDT coverage: every vendor ACPI device HID is covered by a
+    staged INF (TCH0 A71T0001 by the project A71Touch INF) except explicit
+    gaps CAMF/CAMS/HWN1/QDSS/QWPP/SDC2/SEN2/SSM/UFS0 and S2MU A71B0001
   - the four incomplete vendor extension packages and uke_ufs remain
     unstaged because they reference missing files
   - install.cmd checks each system INF+CAT and adds each with dism
@@ -29,16 +30,19 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import lib
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 TMP = os.path.join(ROOT, "tmp", "h43")
 VENDOR = os.path.join(ROOT, "vendor", "drivers")
-DSDT = os.path.join(ROOT, "acpi", "merged10", "a71-merged10.dsl")
+CUSTOM_INF = os.path.join(ROOT, "windrv", "A71Touch", "A71Touch.inf")
 
 EXPECTED_QCOM_GAPS = {
-    ("SDC2", "QCOM2466"), ("SEN2", "QCOM149F"),
-    ("UFS0", "QCOM24A5"), ("URS0", "QCOM1497"),
+    ("CAMF", "QCOM1406"), ("CAMS", "QCOM1429"), ("HWN1", "QCOM146E"),
+    ("QDSS", "QCOM145A"), ("QWPP", "QCOM1481"), ("SDC2", "QCOM2466"),
+    ("SEN2", "QCOM149F"), ("SSM", "QCOM1415"), ("UFS0", "QCOM24A5"),
 }
-EXPECTED_OTHER_GAPS = {("SPK1", "TAS256X")}
+EXPECTED_OTHER_GAPS = {("S2MU", "A71B0001")}
 INCOMPLETE_VENDOR = [
     ("qcaudminiport_Base7150", "Drivers/Audio/AudMiniport/qcaudminiport_Base7150.inf"),
     ("qcauddev7150", "Drivers/Audio/Device/qcauddev7150.inf"),
@@ -79,15 +83,20 @@ def tree_hashes(root):
     return out
 
 
-def coverage_problems(text, rows):
-    devices = h41.parse_acpi(text)
-    covered = set()
+def covered_codes(rows):
+    covered = set(h41.inf_hid_codes(CUSTOM_INF))
     for pkg in rows:
         try:
             inf, _raw, _parsed, _src = hw.package_sources(VENDOR, pkg)
         except Exception:
             continue
         covered |= h41.inf_hid_codes(inf)
+    return covered
+
+
+def coverage_problems(text, rows):
+    devices = h41.parse_acpi(text)
+    covered = covered_codes(rows)
     missing_qcom = set()
     missing_other = set()
     for name, dev in devices.items():
@@ -107,6 +116,8 @@ def coverage_problems(text, rows):
                         (sorted(missing_other), sorted(EXPECTED_OTHER_GAPS)))
     if "STFT556A" not in covered:
         problems.append("STFT556A touch controller is not covered")
+    if "A71T0001" not in covered or devices.get("TCH0", {}).get("hid") != "A71T0001":
+        problems.append("built TCH0 A71T0001 is not covered by the A71Touch INF")
     for gap in EXPECTED_QCOM_GAPS:
         dev = devices.get(gap[0], {})
         if dev.get("hid") != gap[1]:
@@ -134,16 +145,16 @@ def main():
             return report()
         check(sorted(os.listdir(out)) ==
               sorted(p["name"] for p in hw.ALL_PACKAGES),
-              "exactly all 57 packages are staged")
-        check(len(hw.ALL_PACKAGES) == 57, "package manifest has 57 entries")
+              "exactly all 63 packages are staged")
+        check(len(hw.ALL_PACKAGES) == 63, "package manifest has 63 entries")
 
         for pkg in hw.SYSTEM_PACKAGES:
             probs = h41.package_problems(VENDOR, pkg,
                                          os.path.join(out, pkg["name"]))
             check(probs == [], "system package %s is complete and test-signed" %
                   pkg["name"], "; ".join(probs))
-        check(len(hw.SYSTEM_PACKAGES) == 35,
-              "35 system packages are staged")
+        check(len(hw.SYSTEM_PACKAGES) == 41,
+              "41 system packages are staged")
 
         # Touch controller files and multiple-file system packages.
         touch = os.path.join(out, "fingertips556a")
@@ -163,9 +174,12 @@ def main():
                   (name, min_files))
 
         # Stale vendor catalogs must not be shipped for system packages.
+        by_name = {p["name"]: p for p in hw.SYSTEM_PACKAGES}
         for pkg, rel_cat in (
-                (hw.SYSTEM_PACKAGES[5], "Drivers/SOC/VoltageCurrentMonitoring/qcadc7150.cat"),
-                (hw.SYSTEM_PACKAGES[11], "Drivers/USB/UCSI/qcusbcucsi7150.cat")):
+                (by_name["qcadc7150"],
+                 "Drivers/SOC/VoltageCurrentMonitoring/qcadc7150.cat"),
+                (by_name["qcusbcucsi7150"],
+                 "Drivers/USB/UCSI/qcusbcucsi7150.cat")):
             d = os.path.join(out, pkg["name"])
             cats = [f for f in os.listdir(d) if f.lower().endswith(".cat")]
             if len(cats) == 1:
@@ -177,9 +191,21 @@ def main():
             else:
                 check(False, "%s has one catalog" % pkg["name"])
 
-        dsdt = open(DSDT, encoding="utf-8", errors="replace").read()
+        # Decompile the actual DSDT carried by the built firmware FD.
+        fd = open(lib.FD, "rb").read()
+        _fv, files = lib.load_image(fd)
+        tables = dict(lib.acpi_tables(files))
+        aml_path = os.path.join(TMP, "DSDT.aml")
+        open(aml_path, "wb").write(tables[b"DSDT"])
+        r = subprocess.run(["iasl", "-d", aml_path], capture_output=True,
+                           text=True)
+        dsl_path = os.path.join(TMP, "DSDT.dsl")
+        if r.returncode != 0 or not os.path.isfile(dsl_path):
+            raise RuntimeError("iasl decompile failed: " + r.stderr[-300:])
+        dsdt = open(dsl_path, encoding="utf-8", errors="replace").read()
         probs = coverage_problems(dsdt, hw.ALL_PACKAGES)
-        check(probs == [], "all complete ACPI HID devices are covered; gaps exact",
+        check(probs == [],
+              "all built-DSDT vendor ACPI HID devices covered; gaps exact",
               "; ".join(probs))
 
         # Incomplete vendor packages must stay unstaged and fail resolution.
@@ -203,7 +229,7 @@ def main():
                         encoding="ascii").read()
             rows = hw.stage_all(os.path.join(bundle, "drivers", "vendor"))
             iprobs = h41.install_cmd_problems(inst, rows)
-            check(iprobs == [], "install.cmd checks and adds all 57 packages",
+            check(iprobs == [], "install.cmd checks and adds all 63 packages",
                   "; ".join(iprobs))
             check(tree_hashes(os.path.join(bundle, "drivers", "vendor")) ==
                   tree_hashes(out), "bundle vendor tree equals staged tree")
@@ -253,7 +279,7 @@ def main():
             bad_rows = [p for p in hw.ALL_PACKAGES if p["name"] != "qcadc7150"]
             check(coverage_problems(dsdt, bad_rows) != [],
                   "M5 dropping qcadc from the staged set is caught")
-            broken = dsdt.replace('Name (_HID, "QCOM140F")',
+            broken = dsdt.replace('Name (_HID, "QCOM142E")',
                                   'Name (_HID, "QCOM9999")', 1)
             check(coverage_problems(broken, hw.ALL_PACKAGES) != [],
                   "M6 uncovering a QCOM ACPI HID is caught")
@@ -261,6 +287,11 @@ def main():
                                      'Name (_HID, "QCOM24A4")', 1)
             check(coverage_problems(reordered, hw.ALL_PACKAGES) != [],
                   "M7 changing the expected gap device HID is caught")
+            no_tch = [p for p in hw.ALL_PACKAGES]  # custom INF checked separately
+            broken_touch = dsdt.replace('Name (_HID, "A71T0001")',
+                                        'Name (_HID, "A71T9999")', 1)
+            check(coverage_problems(broken_touch, no_tch) != [],
+                  "M7b breaking TCH0 A71T0001 coverage is caught")
 
             row = [r for r in rows if r["name"] == "qcadc7150"][0]
             inf = "X:\\a71\\drivers\\vendor\\%s\\%s" % (row["name"], row["inf"])

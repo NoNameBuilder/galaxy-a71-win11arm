@@ -179,7 +179,8 @@ WLAN/Bluetooth stack (qcglink, qcuart, qcipcrouter, qcremotefs, QcTftpKmdf,
 qcpdsr, qcpilEXT, qcsubsys, qcbtfmuart + ext, qcbtaddvscregistry, qcwlan)
 and all remaining complete ACPI-bound peripheral vendor packages (PMIC
 GPIO/apps, GPIO, I2C, SPI, ADC, ABD, BAM, cache, GPI, shutdown, UCSI, GNSS,
-cellular, ADSP RPC, audio service, camera, touch 556A, PEP/MPSS extensions),
+cellular, ADSP RPC, audio service, camera + ISP, touch 556A, PEP/MPSS
+extensions, crash dump injector, FM transport, hardware LED, SoC partition),
 including Bluetooth firmware TLVs/BINs and WLAN bdwlan/WLANMDSP/Data.msc.
 Its INFs and binaries are byte-equal to vendor/drivers; each package catalog
 is re-signed with the A71 test certificate because the BSP catalogs do not
