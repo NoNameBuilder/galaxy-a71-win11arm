@@ -306,8 +306,8 @@ the write firmware embeds the patched WinPE BCD and its write path.
                   install.esd sha256 `93b4351128efcaf45816a240becb6597dbcf08b071d79c76cb9cd15f12e83fe7`
                   one image, Windows 11 Pro, ARM64, 16,019,017,042 bytes unpacked,
                   LZMS solid; `wimlib-imagex verify` passes
-    boot.wim        451,993,998 bytes
-                  boot.wim sha256 `153fc476e48a48d254ef71d3b74c7f6796df393a5b696ac6f40bf808a4848b95`
+    boot.wim        453,453,574 bytes
+                  boot.wim sha256 `721eec3601e78ad94107ac0e9e2daafb7af39d95ff6f2133ec65f2cb03dc7ca2`
                   one image, WinRE-based WinPE, LZX; verify passes
 
 Shipped host artifacts built for the media:

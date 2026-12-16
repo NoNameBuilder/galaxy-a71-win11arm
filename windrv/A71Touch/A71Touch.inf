@@ -16,19 +16,19 @@ DriverVer=12/15/2026,1.0.0.0
 PnpLockdown=1
 
 [Manufacturer]
-%ManufacturerString%=Samsung,NT$ARCH$.10.0...19041
+%ManufacturerString%=Samsung,NTARM64.10.0...19041
 
-[Samsung.NT$ARCH$.10.0...19041]
+[Samsung.NTARM64.10.0...19041]
 %DeviceDesc%=A71Touch, ACPI\A71T0001
 %DeviceDesc%=A71Touch, ACPI\A71T0000
 
-[A71Touch.NT$ARCH$]
+[A71Touch.NTARM64]
 CopyFiles=KMDriverCopy
 
-[A71Touch.NT$ARCH$.hw]
+[A71Touch.NTARM64.hw]
 AddReg=A71Touch_AddReg
 
-[A71Touch.NT$ARCH$.Services]
+[A71Touch.NTARM64.Services]
 AddService=A71Touch,0x00000002,A71Touch_Service_Inst
 
 [A71Touch_AddReg]

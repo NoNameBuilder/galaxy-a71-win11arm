@@ -205,7 +205,8 @@ def inf_ok(inf):
         re.search(r'addservice\s*=\s*a71guard\s*,.*a71guard_service_inst', low) is not None and
         "servicetype=1" in low and "starttype=0" in low and "errorcontrol=3" in low and
         "servicebinary=%12%\\a71guard.sys" in low and
-        re.search(r'\[a71guard_copyfiles\]\s*a71guard\.sys', low) is not None
+        re.search(r'\[a71guard_copyfiles\]\s*a71guard\.sys', low) is not None and
+        "$arch$" not in low and "ntarm64" in low
     )
 
 
@@ -343,6 +344,8 @@ def main():
              "M5 non-boot StartType is caught", "")
     cs.check(not inf_ok(inf_text.replace("A71Guard.sys", "Other.sys")),
              "M6 wrong service binary is caught", "")
+    cs.check(not inf_ok(inf_text.replace("NTARM64", "NT$ARCH$")),
+             "M6b an unexpanded $ARCH$ placeholder in the INF is caught", "")
     cs.check(not report_blob_ok(driver_data.replace(DEFAULT_REPORT, b"\0" * len(DEFAULT_REPORT))),
              "M7 missing default DENY report is caught", "")
     cs.check(not driver_imports_ok({"ntoskrnl.exe": ["IoCreateDevice"],

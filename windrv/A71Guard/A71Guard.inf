@@ -25,9 +25,9 @@ DriverVer=12/16/2026,1.0.0.0
 PnpLockdown=1
 
 [Manufacturer]
-%ManufacturerString%=A71Guard,NT$ARCH$.10.0...19041
+%ManufacturerString%=A71Guard,NTARM64.10.0...19041
 
-[A71Guard.NT$ARCH$.10.0...19041]
+[A71Guard.NTARM64.10.0...19041]
 %DeviceDesc%=A71Guard_Install, SCSI\Disk
 
 [A71Guard_Install]

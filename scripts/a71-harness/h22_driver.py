@@ -248,6 +248,8 @@ def main():
     check("ACPI\\A71T0001" in inf, "the INF binds ACPI\\A71T0001")
     check("mshidkmdf" in inf.lower(), "the INF installs the mshidkmdf upper filter")
     check("HIDClass" in inf, "the INF is HIDClass")
+    check("$ARCH$" not in inf and "NTARM64" in inf,
+          "the INF uses the concrete NTARM64 architecture, no build placeholder")
     check("A71Touch.sys" in inf, "the service binary is named")
 
     # mutants
@@ -262,6 +264,9 @@ def main():
     fake = bytes(desc) + bytes([0x05, 0x0D, 0x09, 0x22, 0xA1, 0x02, 0xC0])
     check(count_items(fake, 0, 10) - 1 == 6, "M4 a sixth collection is visible")
     check("0xDEED" not in inf, "M5 a vendor id is not hardcoded in the ACPI match")
+    bad_inf = inf.replace("NTARM64", "NT$ARCH$")
+    check(not ("$ARCH$" not in bad_inf and "NTARM64" in bad_inf),
+          "M5b an unexpanded $ARCH$ placeholder in the INF is caught")
     bad_sig = bytearray(data)
     bad_sig[0x1000] ^= 1
     check(not lib.pe_signature(bytes(bad_sig), scratch=TMP)[0],
