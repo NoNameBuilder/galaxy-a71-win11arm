@@ -94,8 +94,10 @@ the ESP.
 y771 command set and event parser), `Report.c` (five-finger contact tracking
 and the 32-byte HID report), and the KMDF HID miniport `A71Touch.c` with
 `A71Touch.inf`. Host tests are H19 (transport against a bit-level I2C slave),
-H21 (report state), H22 (the built `A71Touch.sys` PE), and H23 (TCH0 `_CRS`
-windows equal the pages the driver maps). It is not yet loaded on the phone;
+H21 (report state), H22 (the built `A71Touch.sys` PE), H23 (TCH0 `_CRS`
+windows equal the pages the driver maps), and H40 (the real `A71Touch.c`
+WDF/HID driver compiled against a mock WDF layer: 94 checks, 17 mutants).
+It is not yet loaded on the phone;
 `docs/touch/TOUCH-PLAN.md` records the build and test steps. The bundle in
 `boot.wim` carries `A71Touch.sys` and `A71Touch.inf`; `install.cmd` adds them
 to the applied image, copies the `.sys` to `System32\drivers` and turns on
@@ -162,10 +164,11 @@ embedded constants of the shipped artifacts), H38 (real `A71Guard.c` dispatch,
 completion, sense, selector and IOCTL behavior compiled against a mock WDK:
 124 host checks, 10 mutants), H39 (real `a71lun0.c` console/service entry,
 diskpart rewrite and `--write-gpt` order/read-back/failure cleanup compiled
-against a mock Win32 layer: 112 host checks, 11 mutants), H22 (the signed touch
-driver PE), H24 (WinPE media and signed guard) and H26 (bundle scripts, signed
-staged drivers and registration). Running the guard and tool under Windows
-remains NOT-EVIDENCED.
+against a mock Win32 layer: 112 host checks, 11 mutants), H40 (real
+`A71Touch.c` WDF/HID driver against a mock WDF layer: 94 host checks, 17
+mutants), H22 (the signed touch driver PE), H24 (WinPE media and signed guard)
+and H26 (bundle scripts, signed staged drivers and registration). Running
+the guard and tool under Windows remains NOT-EVIDENCED.
 
 ## The exact table change, generated and checked
 
@@ -318,8 +321,8 @@ the write firmware embeds the patched WinPE BCD and its write path.
                   install.esd sha256 `93b4351128efcaf45816a240becb6597dbcf08b071d79c76cb9cd15f12e83fe7`
                   one image, Windows 11 Pro, ARM64, 16,019,017,042 bytes unpacked,
                   LZMS solid; `wimlib-imagex verify` passes
-    boot.wim        449,062,998 bytes
-                  boot.wim sha256 `69b3ce04e94a675be18eef0760415885890e642c6f81b1403f17e5a6ac4321de`
+    boot.wim        449,066,366 bytes
+                  boot.wim sha256 `c98e2be9faac604b41f6e2a23600ba4c7dbd137290b3c94885ccc707b7c9edb3`
                   one image, WinRE-based WinPE, LZX; verify passes
 
 Shipped host artifacts built for the media:
@@ -327,11 +330,11 @@ Shipped host artifacts built for the media:
     A71Guard.sys    12,744 bytes (test-signed)
                     sha256 `f7fa4cd7b416e6a7dba672ec956ad19b69fe81da01f79c412bb81be739631a34`
     A71Touch.sys    23,496 bytes (test-signed)
-                    sha256 `03780753380025acfbcc800859f7ce0429241a7c12155838a844c0141f80bf3e`
+                    sha256 `bd76fe6bfb174009ae0a3c3d6d32b57ad811388b3ea1013f0908b1f8000e61ac`
     A71Guard.cat     1,761 bytes (v2 SHA-256, test-signed INF+SYS)
                     sha256 `038ab3c77e643ba9a90bb712972f39fd2975d1683ad5ef9bf2b5c05845d2f822`
     A71Touch.cat     1,761 bytes (v2 SHA-256, test-signed INF+SYS)
-                    sha256 `8dca6d1783c2d37869531eba32f4c28fdc794fe692bcca5ea79d3294a2b3629a`
+                    sha256 `445d878c2ddd09123e56f8770703c8d1bd1404fc3ada2f160054bb15d210d41b`
     BCD-winpe-test.bin 16,384 bytes (old ESP BCD + testsigning in both loaders)
                     sha256 `7c24b3b6eb261395412af61ae51c9d69a7ea7c4af19ba9a102656a5730d039fa`
     SILICIUM_UEFI-write.fd

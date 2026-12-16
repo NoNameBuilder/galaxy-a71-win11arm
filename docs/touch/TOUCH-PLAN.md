@@ -67,6 +67,7 @@ the driver reports `STATUS_DEVICE_NOT_READY`.
 | H21 | `Report.c` with parsed frames: exact 32-byte reports, five contacts, id and coordinate byte order, release, off-panel refusal, short buffer (22 checks) |
 | H22 | the built `A71Touch.sys`: PE32+ ARM64, native subsystem, imports only ntoskrnl/HAL/WDFLDR, KMDF bind present, report descriptor decoded out of the image (id, five fingers, maxima 1079/2399, 248 payload bits) (25 checks) |
 | H23 | the TCH0 `_CRS` in the built DSDT: exactly two Memory32Fixed windows, bases and lengths equal to the pins the driver maps (12 checks) |
+| H40 | the real `A71Touch.c` with `Transport.c`/`Report.c` against a mock WDF/HID layer: DriverEntry/AddDevice failure paths, FDO filter, queue/timer setup, Prepare/ReleaseHardware mapping, D0Entry/Exit AVDD ownership, 70 ms settle and boot drain, 8-event polling, report suppression, reset/restart, powered-off idle and every HID IOCTL (94 checks, 17 mutants) |
 
 Not verified: any of it on the phone. There is no Windows machine here, so the
 driver is built with the WDK headers and LLVM, and the tests run the same C

@@ -88,10 +88,7 @@ static const HID_DESCRIPTOR gA71tHidDescriptor = {
   0x0111,
   0,
   1,
-  HID_REPORT_DESCRIPTOR_TYPE,
-  sizeof (gA71tReportDescriptor),
-  0,
-  0
+  { { HID_REPORT_DESCRIPTOR_TYPE, sizeof (gA71tReportDescriptor) } }
 };
 
 /* ---- hardware access -------------------------------------------------------- */
@@ -249,7 +246,8 @@ A71tStart (
       }
 
       RtlZeroMemory (&Frame, sizeof (Frame));
-      if (A71tParseEvent (Event, &Frame) && Frame.Boot) {
+      (VOID) A71tParseEvent (Event, &Frame);
+      if (Frame.Boot) {
         Context->Powered = TRUE;
         return TRUE;
       }

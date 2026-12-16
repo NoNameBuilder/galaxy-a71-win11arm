@@ -98,6 +98,13 @@ H2 asserts its absence.
   read-back table check and failure cleanup. Every failure after arming
   broadcasts DENY and leaves all guarded disks in DENY. This is host
   simulation, not Windows storage stack or SCM execution.
+- **H40** (94 host checks, 17 mutants): the real `A71Touch.c` compiled with
+  `Transport.c` and `Report.c` against a mock WDF/HID layer. It drives
+  DriverEntry/AddDevice failure paths, the FDO filter, queue/timer setup,
+  Prepare/ReleaseHardware mapping, D0Entry/Exit AVDD ownership, the 70 ms
+  settle and boot-status drain, 8-event polling, unchanged-report suppression,
+  reset/restart, powered-off idle and every HID IOCTL. This is host
+  simulation, not Windows kernel/HID class execution.
 
 ## Windows-side guard
 

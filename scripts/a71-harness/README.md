@@ -48,6 +48,7 @@ python3 scripts/a71-harness/run-all.py
 | H37 | `h37_bcd_winpe.py` | the WinPE BCD patch adds testsigning value `01` to both loader objects, idempotently, and rejects incomplete patches |
 | H38 | `h38_guard_dispatch.py` | compiles the real `A71Guard.c` + `GuardCore.c` against a mock WDK and drives DriverEntry/AddDevice/dispatch: control IOCTLs, selector collisions, capacity completion, sense bytes, WINDOW writes, remove/power, 10 mutants |
 | H39 | `h39_lun0_tool.py` | compiles the real `a71lun0.c` against a mock Win32/IOCTL layer and drives console/service entry, diskpart template rewrite, `--write-gpt` block order/readback, failure DENY cleanup, 11 mutants |
+| H40 | `h40_touch_driver.py` | compiles the real `A71Touch.c` + `Transport.c` + `Report.c` against a mock WDF/HID layer and drives DriverEntry/AddDevice/PnP/PrepareHardware/timer/IOCTL: AVDD ownership, boot drain, polling/report suppression/reset/restart and every HID IOCTL, 94 checks, 17 mutants |
 
 ## Building the two FDs
 
