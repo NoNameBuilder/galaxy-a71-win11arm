@@ -20,7 +20,10 @@ result back:
     on the device), enables testsigning, and restores the six pinned GPT
     blocks with a71lun0.exe --write-gpt
   - both staged drivers carry a valid embedded Authenticode test signature
-  - the bundle ships the exact built A71Touch/A71Guard binaries, a71lun0.exe,
+  - both staged driver packages carry their test-signed catalog, and
+    install.cmd checks the catalogs exist in the bundle
+  - the bundle ships the exact built A71Touch/A71Guard binaries and catalogs,
+    a71lun0.exe,
     the six GPT blocks repartition-a71.py produces, the host BCD that
     make-bcd.py produces, and the ESP's EFI boot files
   - the README's LBA ranges equal the table H20 checked and names the
@@ -177,6 +180,10 @@ def main():
     check("/Add-Driver" in inst and "/Driver:X:\\a71\\drivers\\A71Touch.inf" in inst,
           "install.cmd adds the touch driver to the applied image")
     check("/ForceUnsigned" in inst, "the touch driver package is forced in")
+    check("if not exist X:\\a71\\drivers\\A71Touch.cat goto fail" in inst,
+          "install.cmd checks the touch driver catalog exists")
+    check("if not exist X:\\a71\\drivers\\A71Guard.cat goto fail" in inst,
+          "install.cmd checks the guard driver catalog exists")
     check("copy /y X:\\a71\\drivers\\A71Touch.sys W:\\Windows\\System32\\drivers\\A71Touch.sys" in inst,
           "install.cmd copies A71Touch.sys to drivers")
     check("copy /y X:\\a71\\drivers\\A71Guard.sys W:\\Windows\\System32\\drivers\\A71Guard.sys" in inst,
@@ -220,18 +227,21 @@ def main():
           "arming is a LocalSystem service, not a per-user Run key")
 
     drv = os.path.join(TMP, "drivers")
-    for name in ("A71Touch.sys", "A71Touch.inf", "A71Guard.sys", "A71Guard.inf"):
+    for name in ("A71Touch.sys", "A71Touch.inf", "A71Touch.cat",
+                 "A71Guard.sys", "A71Guard.inf", "A71Guard.cat"):
         check(os.path.isfile(os.path.join(drv, name)), "the bundle ships %s" % name)
     check(os.path.isfile(os.path.join(TMP, "a71lun0.exe")), "the bundle ships a71lun0.exe")
-    for name, out in (("A71Touch.sys", os.path.join(ROOT, "windrv", "A71Touch", "out", "A71Touch.sys")),
-                      ("A71Guard.sys", os.path.join(ROOT, "windrv", "A71Guard", "out", "A71Guard.sys")),
-                      ("A71Guard.inf", os.path.join(ROOT, "windrv", "A71Guard", "A71Guard.inf"))):
-        src = out if name.endswith(".sys") or name.endswith(".inf") else None
-        if name == "A71Guard.inf":
-            src = os.path.join(ROOT, "windrv", "A71Guard", "A71Guard.inf")
+    for name, out in (
+        ("A71Touch.sys", os.path.join(ROOT, "windrv", "A71Touch", "out", "A71Touch.sys")),
+        ("A71Touch.inf", os.path.join(ROOT, "windrv", "A71Touch", "A71Touch.inf")),
+        ("A71Touch.cat", os.path.join(ROOT, "windrv", "A71Touch", "out", "A71Touch.cat")),
+        ("A71Guard.sys", os.path.join(ROOT, "windrv", "A71Guard", "out", "A71Guard.sys")),
+        ("A71Guard.inf", os.path.join(ROOT, "windrv", "A71Guard", "A71Guard.inf")),
+        ("A71Guard.cat", os.path.join(ROOT, "windrv", "A71Guard", "out", "A71Guard.cat")),
+    ):
         staged = os.path.join(drv, name)
-        check(src and os.path.isfile(staged) and
-              open(src, "rb").read() == open(staged, "rb").read(),
+        check(os.path.isfile(out) and os.path.isfile(staged) and
+              open(out, "rb").read() == open(staged, "rb").read(),
               "the staged %s is byte-equal to the built file" % name)
     staged_tool = os.path.join(TMP, "a71lun0.exe")
     out_tool = os.path.join(ROOT, "windrv", "a71lun0", "out", "a71lun0.exe")
@@ -242,6 +252,17 @@ def main():
         sp = os.path.join(drv, name)
         ok, why = lib.pe_signature(open(sp, "rb").read(), scratch=TMP) if os.path.isfile(sp) else (False, "missing")
         check(ok, "the staged %s carries a valid test signature" % name, why)
+    for pkg in ("A71Touch", "A71Guard"):
+        infp = os.path.join(drv, pkg + ".inf")
+        sysp = os.path.join(drv, pkg + ".sys")
+        catp = os.path.join(drv, pkg + ".cat")
+        if all(os.path.isfile(p) for p in (infp, sysp, catp)):
+            ok, why = lib.catalog_signature(open(catp, "rb").read(),
+                                            [open(infp, "rb").read(),
+                                             open(sysp, "rb").read()])
+        else:
+            ok, why = False, "missing staged files"
+        check(ok, "the staged %s.cat is a valid test-signed catalog for INF+SYS" % pkg, why)
 
     # The staged GPT blocks must equal repartition-a71.py's output, and the
     # staged BCD must equal make-bcd.py's output for the pinned GPT.
@@ -340,6 +361,9 @@ def main():
     check(str(WIN_FIRST) not in bad, "M5 a shifted LBA is caught")
     bad = inst.replace(" /ForceUnsigned", "")
     check("/ForceUnsigned" not in bad, "M6 a driver added without /ForceUnsigned is caught")
+    bad = inst.replace("if not exist X:\\a71\\drivers\\A71Touch.cat goto fail\n", "")
+    check("X:\\a71\\drivers\\A71Touch.cat goto fail" not in bad,
+          "M6b a missing touch catalog check is caught")
     bad = inst.replace("testsigning on", "testsigning off")
     check("testsigning on" not in bad, "M7 testsigning off is caught")
     bad = start.replace("if not exist X:\\Windows\\System32\\drivers\\A71Guard.sys goto fail\n", "")

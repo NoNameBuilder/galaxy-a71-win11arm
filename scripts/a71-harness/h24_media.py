@@ -12,8 +12,9 @@ Checks the files `scripts/uup-to-media.sh` produces, using wimlib's own reader:
   - A71Guard is installed in the WinPE image: the offline SYSTEM hive has the
     boot-start service and DiskDrive class LowerFilters, and the driver file
     under Windows\\System32\\drivers is byte-equal to the built A71Guard.sys
-  - the embedded /a71 scripts, tool, driver files, BCD and WinPE
-    startnet/winpeshl.ini are byte-equal to freshly generated/checked files
+  - the embedded /a71 scripts, tool, driver files, test-signed driver
+    catalogs, BCD and WinPE startnet/winpeshl.ini are byte-equal to freshly
+    generated/checked files, and each WIM catalog validates its INF+SYS
   - the recorded sha256 matches, so the bytes on disk are the bytes noted in
     docs/install/WIN11-PLAN.md
 
@@ -110,8 +111,10 @@ def main():
     check("a71/install.cmd" in low, "WinPE carries the install script")
     check("a71/drivers/a71touch.sys" in low, "WinPE carries the touch driver")
     check("a71/drivers/a71touch.inf" in low, "WinPE carries the touch INF")
+    check("a71/drivers/a71touch.cat" in low, "WinPE carries the touch catalog")
     check("a71/drivers/a71guard.sys" in low, "WinPE carries the write guard driver")
     check("a71/drivers/a71guard.inf" in low, "WinPE carries the write guard INF")
+    check("a71/drivers/a71guard.cat" in low, "WinPE carries the guard catalog")
     check("a71/a71lun0.exe" in low, "WinPE carries the LUN0 arming tool")
     check("a71/bcd" in low, "WinPE carries the host-built BCD")
     for name in ("lba1-primary-header.bin", "lba2-primary-entries.bin",
@@ -199,7 +202,10 @@ def main():
                 ("/a71/a71lun0.exe", os.path.join(ROOT, "windrv", "a71lun0", "out", "a71lun0.exe")),
                 ("/a71/drivers/A71Touch.sys", os.path.join(ROOT, "windrv", "A71Touch", "out", "A71Touch.sys")),
                 ("/a71/drivers/A71Touch.inf", os.path.join(ROOT, "windrv", "A71Touch", "A71Touch.inf")),
+                ("/a71/drivers/A71Touch.cat", os.path.join(ROOT, "windrv", "A71Touch", "out", "A71Touch.cat")),
+                ("/a71/drivers/A71Guard.sys", os.path.join(ROOT, "windrv", "A71Guard", "out", "A71Guard.sys")),
                 ("/a71/drivers/A71Guard.inf", os.path.join(ROOT, "windrv", "A71Guard", "A71Guard.inf")),
+                ("/a71/drivers/A71Guard.cat", os.path.join(ROOT, "windrv", "A71Guard", "out", "A71Guard.cat")),
                 ("/a71/BCD", os.path.join(stage, "BCD")),
             ]
             for wpath, disk in pairs:
@@ -213,6 +219,22 @@ def main():
                        open(out, "rb").read() == open(disk, "rb").read())
                 check(okb, "WinPE %s is the current generated file" % wpath,
                       (rx.stderr or "")[-120:])
+            for pkg in ("A71Touch", "A71Guard"):
+                blobs = {}
+                for ext in (".inf", ".sys", ".cat"):
+                    wpath = "/a71/drivers/" + pkg + ext
+                    shutil.rmtree(xdir, ignore_errors=True)
+                    os.makedirs(xdir)
+                    rx = subprocess.run(["wimlib-imagex", "extract", BOOT, "1", wpath,
+                                         "--dest-dir", xdir], capture_output=True, text=True)
+                    out = os.path.join(xdir, pkg + ext)
+                    blobs[ext] = open(out, "rb").read() if rx.returncode == 0 and os.path.isfile(out) else None
+                if all(blobs[e] is not None for e in (".inf", ".sys", ".cat")):
+                    okc, whyc = lib.catalog_signature(blobs[".cat"],
+                                                      [blobs[".inf"], blobs[".sys"]])
+                else:
+                    okc, whyc = False, "missing WIM driver files"
+                check(okc, "WinPE %s.cat validates the WIM INF+SYS" % pkg, whyc)
         shutil.rmtree(xdir, ignore_errors=True)
         os.makedirs(xdir)
         rx = subprocess.run(["wimlib-imagex", "extract", BOOT, "1",

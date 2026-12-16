@@ -8,7 +8,9 @@ Builds both artifacts with their own scripts and reads the bytes back:
     and the 64-byte default A71G report embedded in .rdata (magic 'A71G',
     version 3, mode DENY, role 0).
   - A71Guard.inf: DiskDrive class, LowerFilters=%REG_MULTI_SZ% "A71Guard",
-    a boot-start native service whose binary is A71Guard.sys.
+    a boot-start native service whose binary is A71Guard.sys, concrete
+    NTARM64 sections and CatalogFile=A71Guard.cat.
+  - A71Guard.cat: deterministic test-signed v2 SHA-256 catalog for INF+SYS.
   - a71lun0.exe: PE32+, ARM64, console subsystem, imports only kernel32.dll
     and advapi32.dll (the SCM service entry point) and none of the CRT, the
     wide PhysicalDrive path, the PASS/FAIL banner, the three pinned 64-bit
@@ -39,6 +41,7 @@ TOOL = os.path.join(ROOT, "windrv", "a71lun0")
 TMP = os.path.join(ROOT, "tmp", "h36")
 
 DRIVER = os.path.join(GUARD, "out", "A71Guard.sys")
+CAT = os.path.join(GUARD, "out", "A71Guard.cat")
 TOOL_EXE = os.path.join(TOOL, "out", "a71lun0.exe")
 INF = os.path.join(GUARD, "A71Guard.inf")
 
@@ -206,11 +209,12 @@ def inf_ok(inf):
         "servicetype=1" in low and "starttype=0" in low and "errorcontrol=3" in low and
         "servicebinary=%12%\\a71guard.sys" in low and
         re.search(r'\[a71guard_copyfiles\]\s*a71guard\.sys', low) is not None and
-        "$arch$" not in low and "ntarm64" in low
+        "$arch$" not in low and "ntarm64" in low and
+        re.search(r'(?im)^\s*catalogfile\s*=\s*a71guard\.cat\s*$', low) is not None
     )
 
 
-def check_driver(data, inf_text):
+def check_driver(data, inf_text, inf_bytes, cat_data):
     cs.check(pe_ok(data, 0xAA64, 1),
              "A71Guard.sys: PE32+ ARM64 native image",
              "")
@@ -231,6 +235,9 @@ def check_driver(data, inf_text):
              "")
     ok, why = lib.pe_signature(data, scratch=TMP)
     cs.check(ok, "A71Guard.sys: embedded Authenticode test signature", why)
+    ok_cat, why_cat = (lib.catalog_signature(cat_data, [inf_bytes, data])
+                       if cat_data else (False, "missing A71Guard.cat"))
+    cs.check(ok_cat, "A71Guard.cat: valid test-signed v2 catalog for INF+SYS", why_cat)
 
 
 def check_tool(data):
@@ -269,10 +276,20 @@ def main():
 
     driver_data = open(DRIVER, "rb").read()
     tool_data = open(TOOL_EXE, "rb").read()
-    inf_text = open(INF, encoding="utf-8", errors="replace").read()
+    inf_bytes = open(INF, "rb").read()
+    inf_text = inf_bytes.decode("utf-8", "replace")
+    cat_data = open(CAT, "rb").read() if os.path.isfile(CAT) else b""
 
-    check_driver(driver_data, inf_text)
+    check_driver(driver_data, inf_text, inf_bytes, cat_data)
     check_tool(tool_data)
+    recat = os.path.join(TMP, "A71Guard-recat.cat")
+    rcat = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "a71-catalog.py"),
+                           "--inf", INF, "--sys", DRIVER, "--out", recat],
+                          capture_output=True, text=True)
+    cs.check(rcat.returncode == 0 and os.path.isfile(recat) and
+             open(recat, "rb").read() == cat_data,
+             "A71Guard.cat is reproducible from the current INF+SYS",
+             (rcat.stderr or rcat.stdout)[-200:])
 
     # Source-level checks: the tool must compile the pinned table/checker,
     # not a forked copy, and the guard must expose the exact IOCTL ABI.
@@ -346,6 +363,8 @@ def main():
              "M6 wrong service binary is caught", "")
     cs.check(not inf_ok(inf_text.replace("NTARM64", "NT$ARCH$")),
              "M6b an unexpanded $ARCH$ placeholder in the INF is caught", "")
+    cs.check(not inf_ok(inf_text.replace("CatalogFile=A71Guard.cat\n", "")),
+             "M6c a missing CatalogFile directive is caught", "")
     cs.check(not report_blob_ok(driver_data.replace(DEFAULT_REPORT, b"\0" * len(DEFAULT_REPORT))),
              "M7 missing default DENY report is caught", "")
     cs.check(not driver_imports_ok({"ntoskrnl.exe": ["IoCreateDevice"],
@@ -378,6 +397,13 @@ def main():
     bad_sig[0x1000] ^= 1
     cs.check(not lib.pe_signature(bytes(bad_sig), scratch=TMP)[0],
              "M15 changed guard signature is caught", "")
+    bad_cat = bytearray(cat_data)
+    if bad_cat:
+        bad_cat[-1] ^= 1
+    cs.check(not lib.catalog_signature(bytes(bad_cat), [inf_bytes, driver_data])[0],
+             "M16 changed guard catalog signature is caught", "")
+    cs.check(not lib.catalog_signature(cat_data, [inf_bytes + b";", driver_data])[0],
+             "M17 a catalog for different guard files is caught", "")
 
     return report()
 

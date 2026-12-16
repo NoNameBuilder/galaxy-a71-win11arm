@@ -129,9 +129,12 @@ the first.
 `Windows\System32\drivers` and adds the boot-start service and DiskDrive
 class `LowerFilters` (`EhStorClass\0A71Guard`) to the offline WinPE SYSTEM hive.
 Both drivers are signed with the test-only certificate in `windrv/test-sign`
-using Mono `signcode` (embedded SHA-256 Authenticode signature; no catalog
-file is shipped). Testsigned boot drivers also need testsigning enabled in the
-WinPE loader's BCD. The old ESP BCD has no testsigning element
+using Mono `signcode` (embedded SHA-256 Authenticode signature). Each package
+also ships a deterministic v2 SHA-256 catalog (`A71Touch.cat`, `A71Guard.cat`)
+generated and signed by `scripts/a71-catalog.py`; both INFs name the catalog
+and pass WDK `Inf2Cat /nocat` signability under Wine (Wine cannot run
+makecat's msasn1 encoder, so the catalog CMS is written directly). Testsigned
+boot drivers also need testsigning enabled in the WinPE loader's BCD. The old ESP BCD has no testsigning element
 (`16000049`), so the write-enabled firmware embeds the patched 16 KiB hive
 `firmware/BCD-winpe-test.bin` (generated with `scripts/a71-bcd-winpe.py`),
 writes it to `\EFI\Microsoft\Boot\BCD` through its bounded write path before
@@ -287,8 +290,9 @@ image has none of those tools. `winpeshl.ini` is replaced with one line that
 runs `X:\Windows\System32\startnet.cmd`, and `\a71` holds the generated
 diskpart/install scripts.
 
-`\a71\drivers` carries the built `A71Touch.sys`/INF and `A71Guard.sys`/INF,
-and `\a71\a71lun0.exe` is the arming tool. `\Windows\System32\drivers\A71Guard.sys`
+`\a71\drivers` carries the built `A71Touch.sys`/INF/`.cat` and
+`A71Guard.sys`/INF/`.cat`, and `\a71\a71lun0.exe` is the arming tool.
+`\Windows\System32\drivers\A71Guard.sys`
 is the driver the patched WinPE SYSTEM hive loads at boot. install.cmd adds the touch driver
 with `dism /Add-Driver /ForceUnsigned`, copies the `.sys` files to
 `System32\drivers`, registers `A71Guard` as the boot-start DiskDrive lower
@@ -306,8 +310,8 @@ the write firmware embeds the patched WinPE BCD and its write path.
                   install.esd sha256 `93b4351128efcaf45816a240becb6597dbcf08b071d79c76cb9cd15f12e83fe7`
                   one image, Windows 11 Pro, ARM64, 16,019,017,042 bytes unpacked,
                   LZMS solid; `wimlib-imagex verify` passes
-    boot.wim        453,453,574 bytes
-                  boot.wim sha256 `721eec3601e78ad94107ac0e9e2daafb7af39d95ff6f2133ec65f2cb03dc7ca2`
+    boot.wim        454,918,174 bytes
+                  boot.wim sha256 `b4de7a5c94b8903635c5a58688520e3751061fce88112648cff7a3e37b9aafca`
                   one image, WinRE-based WinPE, LZX; verify passes
 
 Shipped host artifacts built for the media:
@@ -316,6 +320,10 @@ Shipped host artifacts built for the media:
                     sha256 `f7fa4cd7b416e6a7dba672ec956ad19b69fe81da01f79c412bb81be739631a34`
     A71Touch.sys    23,496 bytes (test-signed)
                     sha256 `03780753380025acfbcc800859f7ce0429241a7c12155838a844c0141f80bf3e`
+    A71Guard.cat     1,761 bytes (v2 SHA-256, test-signed INF+SYS)
+                    sha256 `038ab3c77e643ba9a90bb712972f39fd2975d1683ad5ef9bf2b5c05845d2f822`
+    A71Touch.cat     1,761 bytes (v2 SHA-256, test-signed INF+SYS)
+                    sha256 `8dca6d1783c2d37869531eba32f4c28fdc794fe692bcca5ea79d3294a2b3629a`
     BCD-winpe-test.bin 16,384 bytes (old ESP BCD + testsigning in both loaders)
                     sha256 `7c24b3b6eb261395412af61ae51c9d69a7ea7c4af19ba9a102656a5730d039fa`
     SILICIUM_UEFI-write.fd

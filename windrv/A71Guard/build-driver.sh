@@ -48,4 +48,6 @@ ${LLD_LINK:-lld-link} /nologo /Brepro /subsystem:native /driver /machine:arm64 \
   $LIBS
 
 sh "$ROOT/windrv/test-sign/sign.sh" "$OUT/A71Guard.sys"
+python3 "$ROOT/scripts/a71-catalog.py" --inf "$HERE/A71Guard.inf" \
+  --sys "$OUT/A71Guard.sys" --out "$OUT/A71Guard.cat"
 echo "built $OUT/A71Guard.sys ($(wc -c < "$OUT/A71Guard.sys") bytes)"

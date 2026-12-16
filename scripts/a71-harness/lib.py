@@ -119,6 +119,260 @@ def pe_signature(data, cert_path=TEST_CERT, scratch=None):
         return False, "chktrust did not verify the signature: " + out[-120:]
     return True, "PKCS#7 %d bytes, cert matches, chktrust digest ok" % size
 
+
+# -------------------------------------------------------- catalog signature --
+
+def _cat_len(n):
+    if n < 128:
+        return bytes([n])
+    b = n.to_bytes((n.bit_length() + 7) // 8, "big")
+    return bytes([0x80 | len(b)]) + b
+
+
+def _cat_tlv(tag, content):
+    return bytes([tag]) + _cat_len(len(content)) + content
+
+
+def _cat_parse(data, off):
+    if off + 2 > len(data):
+        raise ValueError("short DER item")
+    tag = data[off]
+    n = data[off + 1]
+    hdr = 2
+    if n & 0x80:
+        cnt = n & 0x7F
+        if cnt == 0 or cnt > 4 or off + 2 + cnt > len(data):
+            raise ValueError("bad DER length")
+        n = int.from_bytes(data[off + 2:off + 2 + cnt], "big")
+        hdr = 2 + cnt
+    start = off + hdr
+    end = start + n
+    if end > len(data):
+        raise ValueError("DER item past end")
+    return tag, data[off:end], data[start:end], start, end
+
+
+def _cat_kids(buf):
+    items = []
+    pos = 0
+    while pos < len(buf):
+        item = _cat_parse(buf, pos)
+        items.append(item)
+        if item[4] <= pos:
+            raise ValueError("DER no progress")
+        pos = item[4]
+    return items
+
+
+def _cat_oid_bytes(text):
+    parts = [int(x) for x in text.split(".")]
+    out = bytearray([40 * parts[0] + parts[1]])
+    for value in parts[2:]:
+        chunk = [value & 0x7F]
+        value >>= 7
+        while value:
+            chunk.append(0x80 | (value & 0x7F))
+            value >>= 7
+        out.extend(reversed(chunk))
+    return bytes(out)
+
+
+def _cat_oid(item, text):
+    return item[0] == 0x06 and item[2] == _cat_oid_bytes(text)
+
+
+def _cat_uint(item):
+    if item[0] != 0x02 or not item[2] or item[2][0] & 0x80:
+        raise ValueError("bad DER integer")
+    return int.from_bytes(item[2], "big")
+
+
+def _cat_alg(item, oid_text):
+    kids = _cat_kids(item[2])
+    return (item[0] == 0x30 and len(kids) == 2 and
+            _cat_oid(kids[0], oid_text) and kids[1][0] == 0x05 and kids[1][2] == b"")
+
+
+def catalog_signature(data, file_blobs, cert_path=TEST_CERT):
+    """Verify a v2 SHA-256 A71 catalog and its CMS test signature.
+
+    Checks every DER layer, the catalog's SHA-1+SHA-256 member entries for
+    `file_blobs`, the CTL message digest and the RSA PKCS#1 v1.5 signature
+    against the exact A71 test certificate embedded in the catalog.
+    Returns (ok, detail).
+    """
+    try:
+        from cryptography import x509
+        from cryptography.hazmat.primitives import hashes
+        from cryptography.hazmat.primitives.asymmetric import padding
+        import hashlib
+
+        cert_der = open(cert_path, "rb").read()
+        root = _cat_parse(data, 0)
+        if root[0] != 0x30 or root[4] != len(data):
+            return False, "catalog root is not one DER SEQUENCE"
+        ci = _cat_kids(root[2])
+        if len(ci) != 2 or not _cat_oid(ci[0], "1.2.840.113549.1.7.2") or ci[1][0] != 0xA0:
+            return False, "not a PKCS#7 SignedData ContentInfo"
+        sd_kids = _cat_kids(ci[1][2])
+        if len(sd_kids) != 1 or sd_kids[0][0] != 0x30:
+            return False, "SignedData is not one SEQUENCE"
+        sd = _cat_kids(sd_kids[0][2])
+        if len(sd) != 5:
+            return False, "SignedData has unexpected fields"
+        if _cat_uint(sd[0]) != 1:
+            return False, "SignedData version is not 1"
+        digest_algs = _cat_kids(sd[1][2])
+        if sd[1][0] != 0x31 or len(digest_algs) != 1 or not _cat_alg(
+                digest_algs[0], "2.16.840.1.101.3.4.2.1"):
+            return False, "digestAlgorithms is not exactly SHA-256"
+        eci = _cat_kids(sd[2][2])
+        if (sd[2][0] != 0x30 or len(eci) != 2 or
+                not _cat_oid(eci[0], "1.3.6.1.4.1.311.10.1") or
+                eci[1][0] != 0xA0):
+            return False, "encapsulated content is not a CTL"
+        ctl_box = _cat_kids(eci[1][2])
+        if len(ctl_box) != 1 or ctl_box[0][0] != 0x30:
+            return False, "CTL is not one SEQUENCE"
+        ctl = _cat_kids(ctl_box[0][2])
+        ctl_body = ctl_box[0][2]
+
+        # Certificates [0] IMPLICIT: exactly the A71 test certificate here.
+        certs = _cat_kids(sd[3][2])
+        if sd[3][0] != 0xA0 or len(certs) != 1 or certs[0][1] != cert_der:
+            return False, "catalog does not embed exactly the A71 test certificate"
+        cert = x509.load_der_x509_certificate(cert_der)
+
+        # CTL: subjectUsage, listIdentifier, thisUpdate, subjectAlgorithm,
+        # trustedSubjects. Version/sequenceNumber/nextUpdate/extensions omitted.
+        if len(ctl) != 5:
+            return False, "CTL has unexpected fields"
+        usage = _cat_kids(ctl[0][2])
+        if (ctl[0][0] != 0x30 or len(usage) != 1 or
+                not _cat_oid(usage[0], "1.3.6.1.4.1.311.12.1.1")):
+            return False, "CTL subjectUsage is not CATALOG_LIST"
+        if ctl[1][0] != 0x04 or len(ctl[1][2]) != 16:
+            return False, "CTL listIdentifier is not 16 bytes"
+        if ctl[2][0] != 0x17 or len(ctl[2][2]) != 13:
+            return False, "CTL thisUpdate is not a UTCTime"
+        if not _cat_alg(ctl[3], "1.3.6.1.4.1.311.12.1.3"):
+            return False, "CTL subjectAlgorithm is not CATALOG_LIST_MEMBER_V2"
+        if ctl[4][0] != 0x30:
+            return False, "CTL trustedSubjects is not a SEQUENCE"
+
+        expected = {}
+        for blob in file_blobs:
+            expected[hashlib.sha1(blob).digest()] = None
+            sha = hashlib.sha256(blob).digest()
+            expected[sha] = sha
+        seen = {}
+        last_id = b""
+        members = _cat_kids(ctl[4][2])
+        for member in members:
+            if member[0] != 0x30:
+                return False, "CTL member is not a SEQUENCE"
+            mk = _cat_kids(member[2])
+            if len(mk) != 2 or mk[0][0] != 0x04 or mk[1][0] != 0x31:
+                return False, "CTL member shape is wrong"
+            ident = mk[0][2]
+            if ident < last_id:
+                return False, "CTL members are not sorted"
+            last_id = ident
+            if ident in seen:
+                return False, "duplicate CTL member identifier"
+            info2 = None
+            indirect = None
+            for attr in _cat_kids(mk[1][2]):
+                ak = _cat_kids(attr[2])
+                if attr[0] != 0x30 or len(ak) != 2 or ak[1][0] != 0x31:
+                    return False, "CTL attribute shape is wrong"
+                if _cat_oid(ak[0], "1.3.6.1.4.1.311.12.2.3"):
+                    info2 = ak[1]
+                elif _cat_oid(ak[0], "1.3.6.1.4.1.311.2.1.4"):
+                    indirect = ak[1]
+                else:
+                    return False, "unknown CTL member attribute"
+            if info2 is None or len(_cat_kids(info2[2])) != 1:
+                return False, "CTL member lacks CAT_MEMBERINFO2"
+            marker = _cat_kids(info2[2])[0]
+            if marker[0] != 0x82 or marker[2] != b"":
+                return False, "CAT_MEMBERINFO2 marker is malformed"
+            digest = None
+            if indirect is not None:
+                vals = _cat_kids(indirect[2])
+                if len(vals) != 1 or vals[0][0] != 0x30:
+                    return False, "SPC_INDIRECT_DATA is malformed"
+                spc = _cat_kids(vals[0][2])
+                if len(spc) != 2 or spc[0][0] != 0x30 or spc[1][0] != 0x30:
+                    return False, "SpcIndirectDataContent shape is wrong"
+                link = _cat_kids(spc[0][2])
+                if len(link) != 2 or not _cat_oid(link[0], "1.3.6.1.4.1.311.2.1.25"):
+                    return False, "SpcLinkData OID is wrong"
+                if link[1][0] != 0xA2 or len(_cat_kids(link[1][2])) != 1:
+                    return False, "SpcLinkData file tag is wrong"
+                if _cat_kids(link[1][2])[0][0] != 0x80 or _cat_kids(link[1][2])[0][2] != b"":
+                    return False, "SpcLinkData unicode tag is wrong"
+                detail = _cat_kids(spc[1][2])
+                if (len(detail) != 2 or not _cat_alg(detail[0], "2.16.840.1.101.3.4.2.1") or
+                        detail[1][0] != 0x04):
+                    return False, "SpcIndirectData digest is malformed"
+                digest = detail[1][2]
+                if digest != ident or len(digest) != 32:
+                    return False, "SPC digest does not match its member identifier"
+            seen[ident] = digest
+        if seen != expected:
+            return False, "CTL members do not match INF+SYS hashes"
+
+        # SignerInfos SET: one SignerInfo, issuerAndSerialNumber + SHA-256.
+        signers = _cat_kids(sd[4][2])
+        if sd[4][0] != 0x31 or len(signers) != 1 or signers[0][0] != 0x30:
+            return False, "expected exactly one SignerInfo"
+        si = _cat_kids(signers[0][2])
+        if (len(si) != 6 or _cat_uint(si[0]) != 1 or si[1][0] != 0x30 or
+                si[3][0] != 0xA0 or si[5][0] != 0x04):
+            return False, "SignerInfo shape is wrong"
+        sid = _cat_kids(si[1][2])
+        if (len(sid) != 2 or sid[0][1] != cert.issuer.public_bytes() or
+                sid[1][0] != 0x02 or _cat_uint(sid[1]) != cert.serial_number):
+            return False, "SignerInfo issuer/serial does not match the cert"
+        if not _cat_alg(si[2], "2.16.840.1.101.3.4.2.1"):
+            return False, "SignerInfo digest algorithm is not SHA-256"
+        if not _cat_alg(si[4], "1.2.840.113549.1.1.1"):
+            return False, "SignerInfo signature algorithm is not RSA"
+
+        attrs = _cat_kids(si[3][2])
+        raw_attrs = []
+        content_type = None
+        message_digest = None
+        pos = 0
+        for attr in attrs:
+            raw_attrs.append(si[3][2][pos:pos + len(attr[1])])
+            pos += len(attr[1])
+            ak = _cat_kids(attr[2])
+            if attr[0] != 0x30 or len(ak) != 2 or ak[1][0] != 0x31:
+                return False, "signed attribute shape is wrong"
+            vals = _cat_kids(ak[1][2])
+            if len(vals) != 1:
+                return False, "signed attribute must have one value"
+            if _cat_oid(ak[0], "1.2.840.113549.1.9.3"):
+                content_type = vals[0]
+            elif _cat_oid(ak[0], "1.2.840.113549.1.9.4"):
+                message_digest = vals[0]
+        if raw_attrs != sorted(raw_attrs):
+            return False, "signed attributes are not DER sorted"
+        if content_type is None or not _cat_oid(content_type, "1.3.6.1.4.1.311.10.1"):
+            return False, "signed contentType attribute is not the CTL"
+        if (message_digest is None or message_digest[0] != 0x04 or
+                message_digest[2] != hashlib.sha256(ctl_body).digest()):
+            return False, "signed messageDigest does not match the CTL"
+        signed = _cat_tlv(0x31, si[3][2])
+        cert.public_key().verify(si[5][2], signed, padding.PKCS1v15(),
+                                 hashes.SHA256())
+        return True, "CMS SignedData %d bytes, %d members, cert %s, digest+sig ok" % (
+            len(data), len(seen), cert.subject.rfc4514_string())
+    except Exception as e:
+        return False, "catalog verify failed: %s" % e
+
 # ---------------------------------------------------------------- LZMA (EFI) --
 
 def efi_lzma_decompress(blob):

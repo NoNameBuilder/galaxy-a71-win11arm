@@ -63,17 +63,19 @@ H2 asserts its absence.
   with the detected UFS disk index before running `diskpart`, and install.cmd
   registers the applied-image guard service/filter. H24 checks that the WinPE
   SYSTEM hive carries the boot-start `A71Guard` service and DiskDrive
-  `LowerFilters` (`EhStorClass` + `A71Guard`) and that the driver shipped at
-  `Windows\System32\drivers\A71Guard.sys` is the built binary.
+  `LowerFilters` (`EhStorClass` + `A71Guard`), that the driver shipped at
+  `Windows\System32\drivers\A71Guard.sys` is the built binary, and that each
+  staged driver package includes a catalog that validates its INF+SYS.
 - **H35** (21 constant checks, 5 mutants): `windrv/A71Guard/GuardCore.c` matches
   the Python model over 6,282 CDB cases, 27 ABI/IOCTL scenarios and 14
   request/selector validation cases; block 0 and straddles are refused, only
   the exact LUN 0 window can be armed, all unrecognised data-out commands are
   denied.
-- **H36** (24 checks, 15 mutants): the built `A71Guard.sys` is an ARM64 WDM
+- **H36** (39 checks, 20 mutants): the built `A71Guard.sys` is an ARM64 WDM
   native PE importing only ntoskrnl, carries its embedded test Authenticode
-  signature, embeds the default DENY report, and its INF declares the
-  DiskDrive lower filter and boot-start service;
+  signature and test-signed `A71Guard.cat`, embeds the default DENY report,
+  and its INF declares the DiskDrive lower filter, boot-start service and
+  concrete NTARM64 sections;
   `a71lun0.exe` is ARM64 console, imports only kernel32/advapi32 (no CRT),
   embeds the PhysicalDrive path, PASS/FAIL banner, pinned limits and the SCM
   service entry point.

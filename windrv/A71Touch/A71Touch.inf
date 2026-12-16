@@ -13,6 +13,7 @@ Class=HIDClass
 ClassGuid={745A17A0-74D3-11D0-B6FE-00A0C90F57DA}
 Provider=%ProviderString%
 DriverVer=12/15/2026,1.0.0.0
+CatalogFile=A71Touch.cat
 PnpLockdown=1
 
 [Manufacturer]

@@ -67,8 +67,10 @@ python3 "$ROOT/scripts/patch-winpe.py" --wim "$WORK/boot.wim" \
   echo "add $BUNDLE/a71lun0.exe /a71/a71lun0.exe"
   echo "add $BUNDLE/drivers/A71Touch.sys /a71/drivers/A71Touch.sys"
   echo "add $BUNDLE/drivers/A71Touch.inf /a71/drivers/A71Touch.inf"
+  echo "add $BUNDLE/drivers/A71Touch.cat /a71/drivers/A71Touch.cat"
   echo "add $BUNDLE/drivers/A71Guard.sys /a71/drivers/A71Guard.sys"
   echo "add $BUNDLE/drivers/A71Guard.inf /a71/drivers/A71Guard.inf"
+  echo "add $BUNDLE/drivers/A71Guard.cat /a71/drivers/A71Guard.cat"
   for f in "$BUNDLE"/gpt/*.bin; do
     echo "add $f /a71/gpt/$(basename "$f")"
   done

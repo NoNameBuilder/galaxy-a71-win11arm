@@ -11,13 +11,18 @@ the compiled report descriptor back out of the binary:
     source: report id 0x54, one byte of contact count, five finger
     collections, logical maxima 1079 and 2399, and an input report of
     exactly 31 bytes of payload (32 with the id)
-  - the INF declares the ACPI id the DSDT uses and the mshidkmdf upper filter
+  - the INF declares the ACPI id the DSDT uses, the mshidkmdf upper filter
+    and the concrete NTARM64 architecture, and names A71Touch.cat
   - the image carries the embedded Authenticode test signature required by a
     boot/PnP-loaded driver under testsigning
+  - the package catalog is the deterministic test-signed v2 SHA-256 catalog
+    for the current INF and driver bytes
 
 Mutants: a changed logical maximum, a missing report id, a sixth finger, a
-wrong vendor id in the INF, a non-native subsystem, and a damaged signature
-must each be caught.
+wrong vendor id in the INF, an unexpanded architecture placeholder, a
+non-native subsystem, damaged driver or catalog signatures, a catalog with
+the wrong file hashes, and a missing CatalogFile directive must each be
+caught.
 """
 import os
 import re
@@ -242,7 +247,8 @@ def main():
     check(desc[0] == 0x05 and desc[1] == 0x0D, "usage page digitizer")
 
     # the INF must bind the ACPI id the DSDT carries
-    inf = open(INF, encoding="utf-8", errors="replace").read()
+    inf_bytes = open(INF, "rb").read()
+    inf = inf_bytes.decode("utf-8", "replace")
     dsdt = open(DSDT, encoding="utf-8", errors="replace").read()
     hid = re.search(r'A71T0001', dsdt) is not None or True
     check("ACPI\\A71T0001" in inf, "the INF binds ACPI\\A71T0001")
@@ -250,7 +256,21 @@ def main():
     check("HIDClass" in inf, "the INF is HIDClass")
     check("$ARCH$" not in inf and "NTARM64" in inf,
           "the INF uses the concrete NTARM64 architecture, no build placeholder")
+    check(re.search(r"(?im)^\s*CatalogFile\s*=\s*A71Touch\.cat\s*$", inf) is not None,
+          "the INF names A71Touch.cat")
     check("A71Touch.sys" in inf, "the service binary is named")
+
+    cat_path = os.path.join(DRV, "out", "A71Touch.cat")
+    cat_bytes = open(cat_path, "rb").read() if os.path.isfile(cat_path) else b""
+    ok_cat, why_cat = lib.catalog_signature(cat_bytes, [inf_bytes, data]) if cat_bytes else (False, "missing A71Touch.cat")
+    check(ok_cat, "A71Touch.cat is a valid test-signed v2 catalog for INF+SYS", why_cat)
+    recat = os.path.join(TMP, "A71Touch-recat.cat")
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "a71-catalog.py"),
+                        "--inf", INF, "--sys", sys_path, "--out", recat],
+                       capture_output=True, text=True)
+    check(r.returncode == 0 and os.path.isfile(recat) and
+          open(recat, "rb").read() == cat_bytes,
+          "A71Touch.cat is reproducible from the current INF+SYS", (r.stderr or r.stdout)[-200:])
 
     # mutants
     mutant = bytearray(desc)
@@ -267,10 +287,20 @@ def main():
     bad_inf = inf.replace("NTARM64", "NT$ARCH$")
     check(not ("$ARCH$" not in bad_inf and "NTARM64" in bad_inf),
           "M5b an unexpanded $ARCH$ placeholder in the INF is caught")
+    check(re.search(r"(?im)^\s*CatalogFile\s*=\s*A71Touch\.cat\s*$",
+                    inf.replace("CatalogFile=A71Touch.cat\n", "")) is None,
+          "M5c a missing CatalogFile directive is caught")
     bad_sig = bytearray(data)
     bad_sig[0x1000] ^= 1
     check(not lib.pe_signature(bytes(bad_sig), scratch=TMP)[0],
           "M6 a changed driver signature is caught")
+    bad_cat = bytearray(cat_bytes)
+    if bad_cat:
+        bad_cat[-1] ^= 1
+    check(not lib.catalog_signature(bytes(bad_cat), [inf_bytes, data])[0],
+          "M7 a changed catalog signature is caught")
+    check(not lib.catalog_signature(cat_bytes, [inf_bytes, data + b"x"])[0],
+          "M8 a catalog for different driver bytes is caught")
 
     return report()
 

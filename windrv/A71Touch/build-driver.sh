@@ -57,4 +57,6 @@ ${LLD_LINK:-lld-link} /nologo /Brepro /subsystem:native /driver /machine:arm64 \
   $LIBS
 
 sh "$ROOT/windrv/test-sign/sign.sh" "$OUT/A71Touch.sys"
+python3 "$ROOT/scripts/a71-catalog.py" --inf "$HERE/A71Touch.inf" \
+  --sys "$OUT/A71Touch.sys" --out "$OUT/A71Touch.cat"
 echo "built $OUT/A71Touch.sys ($(wc -c < "$OUT/A71Touch.sys") bytes)"

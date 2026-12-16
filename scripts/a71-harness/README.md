@@ -32,7 +32,7 @@ python3 scripts/a71-harness/run-all.py
 | H19 | `h19_touch.py` | bit-banged I2C and sec_ts events against a bit-level slave model |
 | H20 | `h20_repartition.py` | the win/ESP split: both GPT headers, CRCs and the guard window |
 | H21 | `h21_report.py` | the 32-byte HID touch report and contact tracking |
-| H22 | `h22_driver.py` | the shipped `A71Touch.sys`: ARM64 PE, imports, decoded report descriptor |
+| H22 | `h22_driver.py` | the shipped `A71Touch.sys`: ARM64 PE, imports, decoded report descriptor, test-signed catalog |
 | H23 | `h23_touch_acpi.py` | the TCH0 `_CRS` windows equal the pages the touch driver maps |
 | H24 | `h24_media.py` | `install.esd`/`boot.wim`: ARM64 Professional, WinPE tools, storufs |
 | H25 | `h25_ufswrite.py` | the UFS WRITE(10) CDB, window/budget gate, UPIU/TRD/PRDT builders and response check |
@@ -44,7 +44,7 @@ python3 scripts/a71-harness/run-all.py
 | H33 | `h33_write_transport.py` | the real `SendWrite`/`A71UfsWriteBlocks` from `UfsRead.c` against a UFS controller model: doorbell, DMA addresses, budget, stop-for-good |
 | H34 | `h34_write_path.py` | write-enabled `WinBootCore.h` `A71BootWriteData` differential fuzz: block 0 refused, four ranges, straddle refusal, 8-block pieces, failed/closed latch |
 | H35 | `h35_guard_core.py` | `GuardCore.c` differential test: 6,226 CDB cases, 27 ABI scenarios, pinned constants, 5 mutants |
-| H36 | `h36_guard_artifacts.py` | built `A71Guard.sys`/`a71lun0.exe`: ARM64 PE, imports, default DENY report, INF filter/service, embedded limits |
+| H36 | `h36_guard_artifacts.py` | built `A71Guard.sys`/`a71lun0.exe`: ARM64 PE, imports, default DENY report, INF filter/service, test-signed catalog, embedded limits |
 | H37 | `h37_bcd_winpe.py` | the WinPE BCD patch adds testsigning value `01` to both loader objects, idempotently, and rejects incomplete patches |
 
 ## Building the two FDs

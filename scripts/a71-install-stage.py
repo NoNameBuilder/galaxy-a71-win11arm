@@ -71,12 +71,14 @@ if errorlevel 1 goto fail
 rem the drivers carry test signatures: testsigning is required for them to load
 if not exist X:\\a71\\drivers\\A71Touch.inf goto fail
 if not exist X:\\a71\\drivers\\A71Touch.sys goto fail
+if not exist X:\\a71\\drivers\\A71Touch.cat goto fail
 dism /Image:W:\\ /Add-Driver /Driver:X:\\a71\\drivers\\A71Touch.inf /ForceUnsigned
 if errorlevel 1 goto fail
 copy /y X:\\a71\\drivers\\A71Touch.sys W:\\Windows\\System32\\drivers\\A71Touch.sys
 if errorlevel 1 goto fail
 rem A71Guard is the boot-start DiskDrive lower filter and a71lun0 arms it
 if not exist X:\\a71\\drivers\\A71Guard.sys goto fail
+if not exist X:\\a71\\drivers\\A71Guard.cat goto fail
 if not exist X:\\a71\\a71lun0.exe goto fail
 copy /y X:\\a71\\drivers\\A71Guard.sys W:\\Windows\\System32\\drivers\\A71Guard.sys
 if errorlevel 1 goto fail
@@ -164,8 +166,9 @@ A71 WinPE bundle
 ================
 
 This directory is already inside boot.wim as \\a71, together with
-\\a71\\drivers (A71Touch and A71Guard). Put install.esd from tmp/uup/media
-on the volume WinPE reads, and tell install.cmd its drive letter with --media.
+\\a71\\drivers (A71Touch and A71Guard, each with a test-signed .cat catalog).
+Put install.esd from tmp/uup/media on the volume WinPE reads, and tell
+install.cmd its drive letter with --media.
 
 This bundle uses the write-enabled firmware variant
 (scripts/build-a71-fd.py --write), whose UEFI write path is bounded to the same
@@ -203,6 +206,9 @@ def main():
         if os.path.exists(sysfile):
             shutil.copy(sysfile, dest)
             shutil.copy(os.path.join(drv, name + ".inf"), dest)
+            catfile = os.path.join(drv, "out", name + ".cat")
+            if os.path.exists(catfile):
+                shutil.copy(catfile, dest)
     tool = os.path.join(ROOT, "windrv", "a71lun0", "out", "a71lun0.exe")
     if os.path.exists(tool):
         shutil.copy(tool, a.out)
