@@ -47,6 +47,7 @@ python3 scripts/a71-harness/run-all.py
 | H36 | `h36_guard_artifacts.py` | built `A71Guard.sys`/`a71lun0.exe`: ARM64 PE, imports, default DENY report, INF filter/service, test-signed catalog, embedded limits |
 | H37 | `h37_bcd_winpe.py` | the WinPE BCD patch adds testsigning value `01` to both loader objects, idempotently, and rejects incomplete patches |
 | H38 | `h38_guard_dispatch.py` | compiles the real `A71Guard.c` + `GuardCore.c` against a mock WDK and drives DriverEntry/AddDevice/dispatch: control IOCTLs, selector collisions, capacity completion, sense bytes, WINDOW writes, remove/power, 10 mutants |
+| H39 | `h39_lun0_tool.py` | compiles the real `a71lun0.c` against a mock Win32/IOCTL layer and drives console/service entry, diskpart template rewrite, `--write-gpt` block order/readback, failure DENY cleanup, 11 mutants |
 
 ## Building the two FDs
 

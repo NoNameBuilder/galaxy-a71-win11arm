@@ -160,9 +160,12 @@ H35 (6,282 CDB cases, 27 ABI scenarios, 14 selector cases against
 `GuardCore.c`), H36 (ARM64 PE, imports, embedded test signature, INF and
 embedded constants of the shipped artifacts), H38 (real `A71Guard.c` dispatch,
 completion, sense, selector and IOCTL behavior compiled against a mock WDK:
-124 host checks, 10 mutants), H22 (the signed touch driver
-PE), H24 (WinPE media and signed guard) and H26 (bundle scripts, signed
-staged drivers and registration). Running the guard under Windows remains NOT-EVIDENCED.
+124 host checks, 10 mutants), H39 (real `a71lun0.c` console/service entry,
+diskpart rewrite and `--write-gpt` order/read-back/failure cleanup compiled
+against a mock Win32 layer: 112 host checks, 11 mutants), H22 (the signed touch
+driver PE), H24 (WinPE media and signed guard) and H26 (bundle scripts, signed
+staged drivers and registration). Running the guard and tool under Windows
+remains NOT-EVIDENCED.
 
 ## The exact table change, generated and checked
 
@@ -301,8 +304,10 @@ with `dism /Add-Driver /ForceUnsigned`, copies the `.sys` files to
 `System32\drivers`, registers `A71Guard` as the boot-start DiskDrive lower
 filter and `A71Lun0` as a LocalSystem auto-start service in the applied SYSTEM
 hive, copies the host-built EFI boot files and BCD, turns testsigning on in
-that BCD because the drivers carry embedded test-only signatures, and
-restores the pinned GPT blocks. H26 pins the order (apply, drivers, guard
+that BCD (`bcdedit /store ... /set {default} testsigning on`, so the installed
+Windows default loader is the target even when run from WinPE) because the
+drivers carry embedded test-only signatures, and restores the pinned GPT
+blocks. H26 pins the order (apply, drivers, guard
 registration, EFI/BCD, testsigning, GPT restore), the exact registry values
 and the embedded signatures on the staged drivers. H32 also checks that only
 the write firmware embeds the patched WinPE BCD and its write path.

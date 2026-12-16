@@ -50,6 +50,7 @@ SUITE = [
     ("H36", "h36_guard_artifacts.py", "A71Guard.sys/a71lun0.exe: ARM64 PE, imports, INF, constants"),
     ("H37", "h37_bcd_winpe.py", "WinPE BCD patch adds testsigning value 01 to both loaders"),
     ("H38", "h38_guard_dispatch.py", "real A71Guard.c dispatch/completion host test with mock WDK"),
+    ("H39", "h39_lun0_tool.py", "real a71lun0.c console/service/diskpart/write-gpt host test with mock Win32"),
 ]
 
 

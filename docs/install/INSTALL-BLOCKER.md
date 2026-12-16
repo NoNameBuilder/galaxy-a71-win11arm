@@ -89,6 +89,15 @@ H2 asserts its absence.
   CDB denial sense bytes, allowed/refused WINDOW writes and straddles,
   IRP_MN_REMOVE_DEVICE detach/delete and POWER dispatch. This is host
   simulation, not Windows kernel/classpnp/storufs execution.
+- **H39** (112 host checks, 11 mutants): the real `a71lun0.c` compiles against
+  a mock Win32/IOCTL layer and runs its console and service entry points. It
+  covers the SCM dispatcher 1063 fallback, `PhysicalDrive0..15` scan and
+  QUERY/CONFIGURE/WINDOW sequencing, LUN1-3 offline+read-only attributes,
+  `--write-diskpart` template rewriting for one/two-digit indexes, and
+  `--write-gpt` pinned-file loading, header-last six-block write order, flush,
+  read-back table check and failure cleanup. Every failure after arming
+  broadcasts DENY and leaves all guarded disks in DENY. This is host
+  simulation, not Windows storage stack or SCM execution.
 
 ## Windows-side guard
 
