@@ -68,7 +68,7 @@ INSTALL = """\
 rem Runs inside WinPE, after diskpart.txt. {media} is where install.esd lives.
 dism /Apply-Image /ImageFile:{media}\\install.esd /Index:1 /ApplyDir:W:\\
 if errorlevel 1 goto fail
-rem the drivers are unsigned: testsigning is required for them to load
+rem the drivers carry test signatures: testsigning is required for them to load
 if not exist X:\\a71\\drivers\\A71Touch.inf goto fail
 if not exist X:\\a71\\drivers\\A71Touch.sys goto fail
 dism /Image:W:\\ /Add-Driver /Driver:X:\\a71\\drivers\\A71Touch.inf /ForceUnsigned
@@ -169,7 +169,8 @@ on the volume WinPE reads, and tell install.cmd its drive letter with --media.
 
 This bundle uses the write-enabled firmware variant
 (scripts/build-a71-fd.py --write), whose UEFI write path is bounded to the same
-four GPT ranges as Windows-side A71Guard.
+four GPT ranges as Windows-side A71Guard. Before bootmgfw runs, that firmware
+patches the old ESP BCD so testsigning is enabled for the WinPE guard driver.
 
 Order: startnet.cmd (A71Guard is already installed in the WinPE SYSTEM hive
 and loaded at boot) -> a71lun0.exe checks the GPT and arms LUN0's window ->

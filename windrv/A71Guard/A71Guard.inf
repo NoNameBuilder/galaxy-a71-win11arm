@@ -6,8 +6,8 @@
 ; user-mode a71lun0.exe tool verifies LUN 0's GPT table and arms WINDOW mode
 ; on that one disk via IOCTL_A71GUARD_WINDOW.
 ;
-; The driver is unsigned, so testsigning must be on (set in the installed
-; Windows BCD). Do NOT install this INF with pnputil /install: a filter INF
+; The driver is test-signed (embedded Authenticode signature), so testsigning
+; must be on (set in the installed Windows BCD). Do NOT install this INF with pnputil /install: a filter INF
 ; can rank as the disk function driver. WinPE gets the service and class
 ; LowerFilters in its offline SYSTEM hive (scripts/patch-winpe.py) and the
 ; applied Windows image gets them from install.cmd; this file documents the
@@ -22,7 +22,6 @@ Class=DiskDrive
 ClassGuid={4D36E967-E325-11CE-BFC1-08002BE10318}
 Provider=%ProviderString%
 DriverVer=12/16/2026,1.0.0.0
-CatalogFile=A71Guard.cat
 PnpLockdown=1
 
 [Manufacturer]

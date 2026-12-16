@@ -26,6 +26,10 @@ import shutil
 import subprocess
 import sys
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import lib
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 WORK = os.path.join(ROOT, "tmp", "uup", "media")
 ESD = os.path.join(WORK, "install.esd")
@@ -169,6 +173,8 @@ def main():
               os.path.isfile(built) and
               open(drv_out, "rb").read() == open(built, "rb").read(),
               "WinPE drivers\\A71Guard.sys is byte-equal to the built driver")
+        ok_sig, why_sig = lib.pe_signature(open(drv_out, "rb").read(), scratch=hdir) if os.path.isfile(drv_out) else (False, "missing")
+        check(ok_sig, "WinPE A71Guard.sys carries a valid test signature", why_sig)
     finally:
         shutil.rmtree(hdir, ignore_errors=True)
 

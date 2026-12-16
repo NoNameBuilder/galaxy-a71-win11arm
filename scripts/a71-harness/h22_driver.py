@@ -12,9 +12,12 @@ the compiled report descriptor back out of the binary:
     collections, logical maxima 1079 and 2399, and an input report of
     exactly 31 bytes of payload (32 with the id)
   - the INF declares the ACPI id the DSDT uses and the mshidkmdf upper filter
+  - the image carries the embedded Authenticode test signature required by a
+    boot/PnP-loaded driver under testsigning
 
 Mutants: a changed logical maximum, a missing report id, a sixth finger, a
-wrong vendor id in the INF, and a non-native subsystem must each be caught.
+wrong vendor id in the INF, a non-native subsystem, and a damaged signature
+must each be caught.
 """
 import os
 import re
@@ -22,6 +25,10 @@ import shutil
 import struct
 import subprocess
 import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import lib
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DRV = os.path.join(ROOT, "windrv", "A71Touch")
@@ -205,6 +212,9 @@ def main():
     check(hdr["magic"] == 0x20B, "PE32+ (0x20B)", hex(hdr["magic"]))
     check(hdr["subsystem"] == 1, "native subsystem (1)", str(hdr["subsystem"]))
 
+    ok, why = lib.pe_signature(data, scratch=TMP)
+    check(ok, "embedded Authenticode test signature is valid", why)
+
     imp = imports(data)
     check(set(imp) == {"ntoskrnl.exe", "HAL.dll", "WDFLDR.SYS"},
           "imports are exactly ntoskrnl, HAL and WDFLDR", str(sorted(imp)))
@@ -252,6 +262,10 @@ def main():
     fake = bytes(desc) + bytes([0x05, 0x0D, 0x09, 0x22, 0xA1, 0x02, 0xC0])
     check(count_items(fake, 0, 10) - 1 == 6, "M4 a sixth collection is visible")
     check("0xDEED" not in inf, "M5 a vendor id is not hardcoded in the ACPI match")
+    bad_sig = bytearray(data)
+    bad_sig[0x1000] ^= 1
+    check(not lib.pe_signature(bytes(bad_sig), scratch=TMP)[0],
+          "M6 a changed driver signature is caught")
 
     return report()
 

@@ -19,6 +19,7 @@ result back:
     arming service, installs the host-built EFI boot files + BCD (no bcdboot
     on the device), enables testsigning, and restores the six pinned GPT
     blocks with a71lun0.exe --write-gpt
+  - both staged drivers carry a valid embedded Authenticode test signature
   - the bundle ships the exact built A71Touch/A71Guard binaries, a71lun0.exe,
     the six GPT blocks repartition-a71.py produces, the host BCD that
     make-bcd.py produces, and the ESP's EFI boot files
@@ -35,6 +36,10 @@ import re
 import shutil
 import subprocess
 import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import lib
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 TMP = os.path.join(ROOT, "tmp", "h26")
@@ -171,7 +176,7 @@ def main():
           "install.cmd restores the pinned GPT blocks")
     check("/Add-Driver" in inst and "/Driver:X:\\a71\\drivers\\A71Touch.inf" in inst,
           "install.cmd adds the touch driver to the applied image")
-    check("/ForceUnsigned" in inst, "the unsigned touch driver is forced in")
+    check("/ForceUnsigned" in inst, "the touch driver package is forced in")
     check("copy /y X:\\a71\\drivers\\A71Touch.sys W:\\Windows\\System32\\drivers\\A71Touch.sys" in inst,
           "install.cmd copies A71Touch.sys to drivers")
     check("copy /y X:\\a71\\drivers\\A71Guard.sys W:\\Windows\\System32\\drivers\\A71Guard.sys" in inst,
@@ -233,6 +238,10 @@ def main():
     check(os.path.isfile(staged_tool) and
           open(staged_tool, "rb").read() == open(out_tool, "rb").read(),
           "the staged a71lun0.exe is byte-equal to the built file")
+    for name in ("A71Touch.sys", "A71Guard.sys"):
+        sp = os.path.join(drv, name)
+        ok, why = lib.pe_signature(open(sp, "rb").read(), scratch=TMP) if os.path.isfile(sp) else (False, "missing")
+        check(ok, "the staged %s carries a valid test signature" % name, why)
 
     # The staged GPT blocks must equal repartition-a71.py's output, and the
     # staged BCD must equal make-bcd.py's output for the pinned GPT.

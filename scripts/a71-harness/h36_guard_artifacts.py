@@ -228,6 +228,8 @@ def check_driver(data, inf_text):
     cs.check(inf_ok(inf_text),
              "A71Guard.inf: DiskDrive LowerFilters + boot-start service",
              "")
+    ok, why = lib.pe_signature(data, scratch=TMP)
+    cs.check(ok, "A71Guard.sys: embedded Authenticode test signature", why)
 
 
 def check_tool(data):
@@ -300,6 +302,22 @@ def main():
              "A71GFindLocked" in guard_src and
              "LowerFilters" in inf_text,
              "guard wires CDB check, window IOCTL, SCSI dispatch and control device", "")
+    guard_identity_ok = lambda src: (
+        "A71GCapacityComplete" in src and
+        "A71GStorageQueryComplete" in src and
+        "IOCTL_STORAGE_QUERY_PROPERTY" in src and
+        "SeenBlocks == Request->Blocks" in src and
+        "STATUS_OBJECT_NAME_COLLISION" in src and
+        "A71GDenySrb" in src and
+        "SCSISTAT_CHECK_CONDITION" in src and
+        "SRB_STATUS_AUTOSENSE_VALID" in src)
+    cs.check(guard_identity_ok(guard_src),
+             "guard matches control selectors by observed capacity and bus type, rejecting collisions", "")
+    cs.check("WriteDiskpartScript" in tool_src and
+             "--write-diskpart" in tool_src and
+             "select disk 0" in tool_src and
+             "select disk " in tool_src,
+             "tool rewrites the diskpart template at the detected UFS disk index", "")
     cs.check("IOCTL_A71GUARD_QUERY" in core_h and
              "A71G_MAGIC" in core_h and "A71G_VERSION          3u" in core_h,
              "GuardCore.h declares the v3 ABI", "")
@@ -347,6 +365,16 @@ def main():
     cs.check(not tool_limits_ok(tool_data.replace(struct.pack("<Q", 31218688),
                                                   struct.pack("<Q", 31218689))),
              "M12 wrong disk block count is caught", "")
+    cs.check(not guard_identity_ok(guard_src.replace("SeenBlocks == Request->Blocks",
+                                                     "SeenBlocks != Request->Blocks")),
+             "M13 wrong capacity selector match is caught", "")
+    cs.check(not ("WriteDiskpartScript" in tool_src.replace("WriteDiskpartScript",
+                                                            "WriteFixedDiskpart")),
+             "M14 missing runtime diskpart writer is caught", "")
+    bad_sig = bytearray(driver_data)
+    bad_sig[0x1000] ^= 1
+    cs.check(not lib.pe_signature(bytes(bad_sig), scratch=TMP)[0],
+             "M15 changed guard signature is caught", "")
 
     return report()
 

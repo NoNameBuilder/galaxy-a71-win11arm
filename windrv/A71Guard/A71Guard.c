@@ -43,6 +43,9 @@ typedef struct _A71G_DEVICE_EXTENSION {
   ULONG           SeenLun;
   ULONG           HaveBus;
   ULONG           SeenBus;
+  ULONG           HaveCapacity;
+  ULONG           SeenBlockSize;
+  uint64_t        SeenBlocks;
 } A71G_DEVICE_EXTENSION, *PA71G_DEVICE_EXTENSION;
 
 static LIST_ENTRY     gDevices;
@@ -105,9 +108,22 @@ A71GFindLocked (
   for (entry = gDevices.Flink; entry != &gDevices; entry = entry->Flink) {
     PA71G_DEVICE_EXTENSION ext =
       CONTAINING_RECORD (entry, A71G_DEVICE_EXTENSION, Link);
-    if (ext->HaveSeen && ext->HaveBus && ext->SeenBus == Request->BusType &&
-        ext->SeenPath == Request->PathId &&
-        ext->SeenTarget == Request->TargetId && ext->SeenLun == Request->Lun) {
+    ULONG identity = 0;
+
+    if (!ext->HaveSeen || ext->SeenPath != Request->PathId ||
+        ext->SeenTarget != Request->TargetId || ext->SeenLun != Request->Lun) {
+      continue;
+    }
+    /* Capacity comes from the disk's own READ CAPACITY reply, which always
+       passes through this filter. BusType is a fallback for a selector issued
+       before any capacity request has completed. */
+    if (ext->HaveCapacity) {
+      identity = (ext->SeenBlockSize == Request->BlockSize &&
+                  ext->SeenBlocks == Request->Blocks);
+    } else if (ext->HaveBus) {
+      identity = (ext->SeenBus == Request->BusType);
+    }
+    if (identity) {
       if (found != NULL) {
         *Status = STATUS_OBJECT_NAME_COLLISION;
         return NULL;
@@ -117,6 +133,96 @@ A71GFindLocked (
   }
   *Status = (found != NULL) ? STATUS_SUCCESS : STATUS_OBJECT_NAME_NOT_FOUND;
   return found;
+}
+
+static uint32_t
+A71GReadBe32 (
+  const UCHAR *p)
+{
+  return ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) |
+         ((uint32_t)p[2] << 8) | (uint32_t)p[3];
+}
+
+static uint64_t
+A71GReadBe64 (
+  const UCHAR *p)
+{
+  return ((uint64_t)A71GReadBe32 (p) << 32) | (uint64_t)A71GReadBe32 (p + 4);
+}
+
+static NTSTATUS
+A71GCapacityComplete (
+  IN PDEVICE_OBJECT DeviceObject,
+  IN PIRP           Irp,
+  IN PVOID          Context)
+{
+  PA71G_DEVICE_EXTENSION ext = (PA71G_DEVICE_EXTENSION)Context;
+  PIO_STACK_LOCATION     irpSp = IoGetCurrentIrpStackLocation (Irp);
+  PSCSI_REQUEST_BLOCK    srb;
+
+  UNREFERENCED_PARAMETER (DeviceObject);
+
+  if (NT_SUCCESS (Irp->IoStatus.Status) &&
+      irpSp->MajorFunction == IRP_MJ_SCSI) {
+    srb = (PSCSI_REQUEST_BLOCK)irpSp->Parameters.Scsi.Srb;
+    if (srb != NULL && SrbGetSrbStatus (srb) == SRB_STATUS_SUCCESS) {
+      PUCHAR   cdb = (PUCHAR)SrbGetCdb (srb);
+      PUCHAR   buf = (PUCHAR)SrbGetDataBuffer (srb);
+      ULONG    len = SrbGetDataTransferLength (srb);
+      uint64_t blocks = 0;
+      uint64_t blockSize = 0;
+
+      if (cdb != NULL && buf != NULL && cdb[0] == 0x25 && len >= 8) {
+        blocks = (uint64_t)A71GReadBe32 (buf) + 1u;
+        blockSize = (uint64_t)A71GReadBe32 (buf + 4);
+      } else if (cdb != NULL && buf != NULL && cdb[0] == 0x9E &&
+                 (cdb[1] & 0x1F) == 0x10 && len >= 32) {
+        blocks = A71GReadBe64 (buf) + 1u;
+        blockSize = (uint64_t)A71GReadBe32 (buf + 8);
+      }
+      if (blocks != 0 && blockSize != 0 && blockSize <= 0xFFFFFFFFull) {
+        KIRQL old;
+        KeAcquireSpinLock (&ext->Lock, &old);
+        ext->SeenBlocks = blocks;
+        ext->SeenBlockSize = (ULONG)blockSize;
+        ext->HaveCapacity = 1;
+        KeReleaseSpinLock (&ext->Lock, old);
+      }
+    }
+  }
+  if (Irp->PendingReturned) {
+    IoMarkIrpPending (Irp);
+  }
+  return STATUS_SUCCESS;
+}
+
+static NTSTATUS
+A71GDenySrb (
+  IN PVOID Srb,
+  IN int   rc)
+{
+  UCHAR *sense = (UCHAR *)SrbGetSenseInfoBuffer (Srb);
+  UCHAR len = SrbGetSenseInfoBufferLength (Srb);
+  int   haveSense = 0;
+
+  if (sense != NULL && len >= 18) {
+    ULONG i;
+    for (i = 0; i < 18; i++) {
+      sense[i] = 0;
+    }
+    sense[0] = 0x70;                  /* current error, fixed format */
+    sense[2] = (rc == A71G_DENY_SHAPE) ? 0x05 : 0x07; /* ILLEGAL REQUEST / DATA PROTECT */
+    sense[7] = 10;                    /* additional sense length */
+    sense[12] = (rc == A71G_DENY_SHAPE) ? 0x24 : 0x27; /* invalid field in CDB / write protected */
+    SrbSetSenseInfoBufferLength (Srb, 18);
+    haveSense = 1;
+  }
+  SrbSetScsiStatus (Srb, SCSISTAT_CHECK_CONDITION);
+  SrbSetSrbStatus (Srb, SRB_STATUS_ERROR |
+                        (haveSense ? SRB_STATUS_AUTOSENSE_VALID : 0));
+  SrbSetDataTransferLength (Srb, 0);
+  return (rc == A71G_DENY_SHAPE) ? STATUS_INVALID_DEVICE_REQUEST
+                                 : STATUS_MEDIA_WRITE_PROTECTED;
 }
 
 static NTSTATUS
@@ -315,12 +421,14 @@ A71GDispatchScsi (
       KeReleaseSpinLock (&ext->Lock, old);
 
       if (rc != A71G_OK) {
-        SrbSetSrbStatus (srb, SRB_STATUS_ACCESS_DENIED);
-        SrbSetDataTransferLength (srb, 0);
-        return A71GComplete (Irp,
-                             (rc == A71G_DENY_SHAPE) ? STATUS_INVALID_DEVICE_REQUEST
-                                                     : STATUS_MEDIA_WRITE_PROTECTED,
-                             0);
+        return A71GComplete (Irp, A71GDenySrb (srb, rc), 0);
+      }
+      if (cdb != NULL && dataOut == 0 && cdbLength >= 6 &&
+          (cdb[0] == 0x25 || (cdb[0] == 0x9E && cdbLength >= 16 &&
+                              (cdb[1] & 0x1F) == 0x10))) {
+        IoCopyCurrentIrpStackLocationToNext (Irp);
+        IoSetCompletionRoutine (Irp, A71GCapacityComplete, ext, TRUE, TRUE, TRUE);
+        return IoCallDriver (ext->Lower, Irp);
       }
     }
   }

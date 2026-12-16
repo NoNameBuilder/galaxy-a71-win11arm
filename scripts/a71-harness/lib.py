@@ -11,6 +11,7 @@ time and requires the check to fail: a harness that cannot fail proves nothing.
 import lzma
 import os
 import struct
+import subprocess
 
 PROJECT = "/home/signalss/galaxy-a71-win11arm"
 UEFI = "/home/signalss/a71/uefi"
@@ -63,6 +64,60 @@ def mutate_runner(cs, mutate, checks_fn, label):
         return False
     return True
 
+
+
+# --------------------------------------------------------- PE signature ----
+
+TEST_CERT = "/home/signalss/galaxy-a71-win11arm/windrv/test-sign/A71-test.cer"
+
+
+def pe_signature(data, cert_path=TEST_CERT, scratch=None):
+    """Return (ok, detail) for an embedded Authenticode test signature."""
+    if len(data) < 0x40 or data[:2] != b"MZ":
+        return False, "not a PE image"
+    pe = struct.unpack_from("<I", data, 0x3C)[0]
+    if pe + 24 > len(data) or data[pe:pe + 4] != b"PE\0\0":
+        return False, "bad PE header"
+    opt = pe + 24
+    magic = struct.unpack_from("<H", data, opt)[0]
+    if magic not in (0x10B, 0x20B):
+        return False, "bad optional header magic"
+    dirs = opt + (112 if magic == 0x20B else 96)
+    off, size = struct.unpack_from("<II", data, dirs + 32)
+    if off == 0 or size == 0:
+        return False, "no certificate table"
+    if off + size > len(data) or size < 16:
+        return False, "certificate table outside file"
+    wlen, rev, typ = struct.unpack_from("<IHH", data, off)
+    if wlen != size or rev != 0x0200 or typ != 0x0002:
+        return False, "bad WIN_CERTIFICATE header (%d %#x %d)" % (wlen, rev, typ)
+    der = data[off + 8:off + wlen]
+    if len(der) < 32 or der[0] != 0x30:
+        return False, "certificate table is not PKCS#7"
+    try:
+        cert = open(cert_path, "rb").read()
+    except OSError as e:
+        return False, "test certificate unreadable: %s" % e
+    if cert not in der:
+        return False, "signature does not carry the A71 test certificate"
+    # Mono chktrust verifies the PE Authenticode digest; rc is 1 only because
+    # the throw-away test root is not trusted.
+    scratch = scratch or "/home/signalss/galaxy-a71-win11arm/tmp"
+    os.makedirs(scratch, exist_ok=True)
+    tmp = os.path.join(scratch, "sig-check-%d.sys" % os.getpid())
+    try:
+        open(tmp, "wb").write(data)
+        r = subprocess.run(["chktrust", "-v", tmp], capture_output=True,
+                           text=True, timeout=30)
+        out = r.stdout + r.stderr
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+    if "digital signature is invalid" in out or "not signed" in out.lower():
+        return False, "chktrust rejected the image"
+    if "trusted root" not in out and "signature is valid" not in out.lower():
+        return False, "chktrust did not verify the signature: " + out[-120:]
+    return True, "PKCS#7 %d bytes, cert matches, chktrust digest ok" % size
 
 # ---------------------------------------------------------------- LZMA (EFI) --
 

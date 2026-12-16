@@ -15,6 +15,8 @@ This harness reads both images as bytes and checks:
     and does not carry the write-progress line;
   - the write image carries the WRITE-ENABLED publish line and the write
     progress/refusal texts, and does not carry the READ-ONLY publish line;
+  - only the write image embeds the testsigning-patched ESP BCD and the code
+    that rewrites the old ESP BCD before bootmgfw runs;
   - neither image names LUN 1..3 as writable;
   - the write FV is larger than the read FV (UfsWrite.c is linked in) but the
     whole thing still fits the 3 MiB FD.
@@ -39,6 +41,8 @@ WRITE_PUB = b"A71: LUN 0 published WRITE-ENABLED"
 WRITE_PROGRESS = b"A71: write %d blocks at %d refused"
 READ_REFUSAL = b"A71: %a refused a write of 0x%08x to 0x%08x"
 NO_LUN123 = b"no LUN 1-3"
+BCD_PATCH = os.path.join(lib.PROJECT, "firmware", "BCD-winpe-test.bin")
+BCD_MARK = b"A71: BCD: testsigning enabled in the ESP WinPE hive"
 
 
 def parse(fd):
@@ -89,6 +93,20 @@ def check(rfiles, rtext, wfiles, wtext, rfv, wfv):
 
     if len(wfv) <= len(rfv):
         fails.append("write FV %d is not larger than read FV %d" % (len(wfv), len(rfv)))
+
+    try:
+        bcd = open(BCD_PATCH, "rb").read()
+    except OSError as e:
+        fails.append("cannot read patched BCD fixture: %s" % e)
+    else:
+        if bcd not in wfv:
+            fails.append("write FV does not embed the patched ESP BCD fixture")
+        if bcd in rfv:
+            fails.append("read FV embeds the patched ESP BCD fixture")
+    if BCD_MARK not in wtext:
+        fails.append("write image has no BCD-patch success line")
+    if BCD_MARK in rtext:
+        fails.append("read image carries the BCD-patch success line")
     return fails
 
 
@@ -141,8 +159,16 @@ def main():
         if not run(r[:-4096], w):
             print("SELF-TEST FAIL: truncated image passed")
             bad += 1
+        bcd = open(BCD_PATCH, "rb").read()
+        nobcd = wfv.replace(bcd, b"\0" * len(bcd))
+        if not check(wfiles, wtext, wfiles, wtext, rfv, nobcd):
+            print("SELF-TEST FAIL: write image without patched BCD passed")
+            bad += 1
+        if not check(rfiles, rtext, rfiles, rtext, rfv, wfv):
+            print("SELF-TEST FAIL: read image accepted as write failed to fail")
+            bad += 1
 
-        print("self-test: %d/4 mutants rejected" % (4 - bad))
+        print("self-test: %d/6 mutants rejected" % (6 - bad))
         if bad:
             return 1
     return 0

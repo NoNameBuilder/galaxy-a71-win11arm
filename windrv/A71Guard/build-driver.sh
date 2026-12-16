@@ -47,4 +47,5 @@ ${LLD_LINK:-lld-link} /nologo /Brepro /subsystem:native /driver /machine:arm64 \
   "$OUT/GuardCore.obj" "$OUT/A71Guard.obj" \
   $LIBS
 
+sh "$ROOT/windrv/test-sign/sign.sh" "$OUT/A71Guard.sys"
 echo "built $OUT/A71Guard.sys ($(wc -c < "$OUT/A71Guard.sys") bytes)"

@@ -51,9 +51,10 @@ H2 asserts its absence.
   and failed/closed latches stop further backend calls.
 - **H3** (11 mutants): the default `Variant.h` has no write option and the
   default INF does not link `UfsWrite.c`.
-- **H32** (4 mutants): both FDs carry the same 48 FFS files in the same order;
+- **H32** (6 mutants): both FDs carry the same 48 FFS files in the same order;
   the read FD contains the READ-ONLY publish line and no write-progress line;
-  the write FD is the opposite and its FV is larger.
+  the write FD is the opposite and its FV is larger; only the write FD embeds
+  the patched WinPE BCD fixture and the BCD-patch code before `bootmgfw.efi`.
 - **H20/H26**: the GPT split and the WinPE scripts agree on the same ranges,
   the generated startnet arms the guard and rewrites the diskpart template
   with the detected UFS disk index before running `diskpart`, and install.cmd
@@ -66,9 +67,10 @@ H2 asserts its absence.
   request/selector validation cases; block 0 and straddles are refused, only
   the exact LUN 0 window can be armed, all unrecognised data-out commands are
   denied.
-- **H36** (23 checks, 13 mutants): the built `A71Guard.sys` is an ARM64 WDM
-  native PE importing only ntoskrnl, embeds the default DENY report, and its
-  INF declares the DiskDrive lower filter and boot-start service;
+- **H36** (24 checks, 15 mutants): the built `A71Guard.sys` is an ARM64 WDM
+  native PE importing only ntoskrnl, carries its embedded test Authenticode
+  signature, embeds the default DENY report, and its INF declares the
+  DiskDrive lower filter and boot-start service;
   `a71lun0.exe` is ARM64 console, imports only kernel32/advapi32 (no CRT),
   embeds the PhysicalDrive path, PASS/FAIL banner, pinned limits and the SCM
   service entry point.
@@ -86,7 +88,14 @@ The WinPE image already carries the guard: `scripts/patch-winpe.py` adds the
 boot-start service and DiskDrive lower-filter class entry to the offline
 WinPE SYSTEM hive and puts `A71Guard.sys` in `Windows\System32\drivers`;
 startnet only checks the driver and runs the tool before `diskpart` (no
-`pnputil`/`drvload` function-driver install). install.cmd copies `A71Guard.sys` and `a71lun0.exe` into the applied Windows
+`pnputil`/`drvload` function-driver install). Both drivers carry embedded
+SHA-256 test signatures (`windrv/test-sign`), so testsigning must be enabled.
+The installed Windows BCD is patched with `bcdedit /set testsigning on`.
+The old ESP BCD that loads WinPE has no testsigning element, so the
+write-enabled firmware overwrites it with the patched 16 KiB
+`firmware/BCD-winpe-test.bin` (both loader objects get element `16000049`)
+before starting `bootmgfw.efi`, reads it back and refuses to boot if that
+fails; the read-only firmware contains no patch code. install.cmd copies `A71Guard.sys` and `a71lun0.exe` into the applied Windows
 image and writes the `A71Guard` boot-start lower-filter service (`SCSI Class`,
 `LowerFilters=EhStorClass\0A71Guard`) and the `A71Lun0` LocalSystem auto-start
 service into the applied SYSTEM hive. It also copies the host-built EFI boot
@@ -101,14 +110,28 @@ authorised. Open runtime risks that the host harnesses cannot settle:
   the `A71Lun0` auto-start service runs (for example pagefile or NTFS/registry
   updates) will fail until the service arms the window; the phone test must
   show whether Windows boots through that interval.
-- The control selector now learns each guard instance's BusType by completing
-  `IOCTL_STORAGE_QUERY_PROPERTY` requests and requires BusType plus PathId,
-  TargetId and Lun to match; more than one match returns a collision. That
-  completion path and the collision check have not run on Windows, so install
-  media testing with the real USB device attached remains required.
+- The control selector now learns each guard instance's capacity by completing
+  `READ CAPACITY(10)/(16)` replies and its BusType by completing
+  `IOCTL_STORAGE_QUERY_PROPERTY` requests. It matches BlockSize/Blocks (or
+  BusType before capacity is known) plus PathId, TargetId and Lun; more than
+  one match returns a collision. Those completion paths and the collision
+  check have not run on Windows, so install media testing with the real USB
+  device attached remains required.
+- The SRB denial path now fills standard CHECK CONDITION sense data (DATA
+  PROTECT/ILLEGAL REQUEST) and sets `SRB_STATUS_ERROR | AUTOSENSE_VALID`; it
+  has not been exercised by Windows classpnp/disk.sys.
 - `diskpart` offset/alignment handling, the runtime `--write-diskpart` index
   rewrite and `a71lun0.exe` re-querying LUN 1-3 after setting them offline are
   checked only as generated script bytes and model code, not on Windows.
+- The firmware's WinPE BCD replacement path runs through the real ESP file
+  system only on the phone. The host checks the embedded 16 KiB fixture and
+  the code bytes, not FAT write behavior or `bootmgfw.efi` accepting the
+  test-signed guard under testsigning. The test-only certificate is not
+  installed into the Windows Root/TrustedPublisher stores, which is valid only
+  while testsigning is on (Windows kernel test-signing policy accepts an
+  embedded signature without trusting its root). If WinPE rejects the
+  test-signed boot driver, `storufs.sys` will own UFS without the guard, so the
+  phone-side test must confirm the guard is loaded before running diskpart.
 
 ## What that means for the plan
 

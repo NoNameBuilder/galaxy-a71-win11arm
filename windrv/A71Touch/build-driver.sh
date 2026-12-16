@@ -56,4 +56,5 @@ ${LLD_LINK:-lld-link} /nologo /Brepro /subsystem:native /driver /machine:arm64 \
   "$OUT/Transport.obj" "$OUT/Report.obj" "$OUT/A71Touch.obj" \
   $LIBS
 
+sh "$ROOT/windrv/test-sign/sign.sh" "$OUT/A71Touch.sys"
 echo "built $OUT/A71Touch.sys ($(wc -c < "$OUT/A71Touch.sys") bytes)"

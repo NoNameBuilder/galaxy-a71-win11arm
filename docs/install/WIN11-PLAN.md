@@ -72,7 +72,11 @@ Windows Setup.
    with `a71lun0.exe` as a LocalSystem auto-start service, copies the host-built
    EFI boot files and BCD, enables testsigning, and calls
    `a71lun0.exe --write-gpt` to restore the six pinned GPT blocks that
-   diskpart's create/format replaced, then shuts down.
+   diskpart's create/format replaced, then shuts down. Before loading
+   `bootmgfw.efi`, the write firmware also replaces the old ESP BCD (16 KiB,
+   no testsigning element) with the patched WinPE hive so the test-signed
+   boot-start guard can load in WinPE; the installed Windows BCD is separate
+   and already carries testsigning.
 5. Rebuild the firmware with the new pinned CRCs and geometry, flash `boot`
    only, and boot Windows 11 with the disk read-only again. The Windows-side
    guard keeps the same four-range write allow-list at runtime; H35/H36 check
@@ -94,7 +98,8 @@ windows equal the pages the driver maps). It is not yet loaded on the phone;
 `docs/touch/TOUCH-PLAN.md` records the build and test steps. The bundle in
 `boot.wim` carries `A71Touch.sys` and `A71Touch.inf`; `install.cmd` adds them
 to the applied image, copies the `.sys` to `System32\drivers` and turns on
-testsigning for the unsigned build.
+testsigning because the drivers carry an embedded test-only Authenticode
+signature rather than a production signature.
 
 ## Windows write guard (`A71Guard` + `a71lun0.exe`)
 
@@ -102,6 +107,8 @@ testsigning for the unsigned build.
 classpnp, `LowerFilters` with `EhStorClass` preserved). It starts in DENY mode
 for every disk and parses SCSI CDBs in `IRP_MJ_SCSI`; only the same four
 inclusive LBA ranges as the UEFI write path are ever allowed in WINDOW mode.
+Denied CDBs complete with CHECK CONDITION, DATA PROTECT (or ILLEGAL REQUEST
+for malformed CDBs) sense data and `STATUS_MEDIA_WRITE_PROTECTED`.
 `windrv/a71lun0` is the ARM64 arming tool: it verifies the pinned GPT table
 with `A71Lun0Core.c`, configures the guard identity, arms the exact
 `20937474..31218654` window on UFS path 0 target 0 LUN 0, marks boot LUNs 1-3
@@ -110,15 +117,27 @@ console command (WinPE startnet) and as a LocalSystem service (Windows boot).
 Because a disk lower filter cannot receive custom IOCTLs through
 `\\.\PhysicalDriveN` (the function driver above it rejects unknown requests),
 the driver creates its own `\Device\A71Guard` control device
-(`\\.\A71Guard`). The guard learns each disk's bus type from the
-`IOCTL_STORAGE_QUERY_PROPERTY` descriptor it passes down, and the tool selects
-a disk instance by BusType plus the path/target/LUN identity observed in that
-instance's SCSI traffic. A selector that matches more than one instance fails
-with a collision instead of choosing the first.
+(`\\.\A71Guard`). The guard learns each disk's capacity from the
+`READ CAPACITY(10)/(16)` replies it passes down, and its bus type from the
+`IOCTL_STORAGE_QUERY_PROPERTY` descriptor. The tool selects a disk instance by
+BlockSize/Blocks (or BusType before capacity has been observed) plus the
+path/target/LUN identity observed in that instance's SCSI traffic. A selector
+that matches more than one instance fails with a collision instead of choosing
+the first.
 
 `scripts/patch-winpe.py` installs `A71Guard.sys` into `boot.wim` at
 `Windows\System32\drivers` and adds the boot-start service and DiskDrive
 class `LowerFilters` (`EhStorClass\0A71Guard`) to the offline WinPE SYSTEM hive.
+Both drivers are signed with the test-only certificate in `windrv/test-sign`
+using Mono `signcode` (embedded SHA-256 Authenticode signature; no catalog
+file is shipped). Testsigned boot drivers also need testsigning enabled in the
+WinPE loader's BCD. The old ESP BCD has no testsigning element
+(`16000049`), so the write-enabled firmware embeds the patched 16 KiB hive
+`firmware/BCD-winpe-test.bin` (generated with `scripts/a71-bcd-winpe.py`),
+writes it to `\EFI\Microsoft\Boot\BCD` through its bounded write path before
+loading `bootmgfw.efi`, verifies the readback and refuses to start Windows if
+the write fails. A BCD that already names the element (the installed Windows
+BCD) is left unchanged; the read-only firmware has no patch code.
 The WinPE startnet order is guard presence check, arm (`a71lun0.exe`),
 runtime diskpart template rewrite (`a71lun0.exe --write-diskpart`), `diskpart`,
 `install.cmd`; it never runs `pnputil`/`drvload` on the guard (a
@@ -128,12 +147,15 @@ step stops the install on error. `install.cmd` copies `A71Guard.sys` and `a71lun
 DiskDrive class `LowerFilters` to `EhStorClass\0A71Guard` (the base image
 ships `EhStorClass`), registers the `A71Lun0` LocalSystem auto-start service
 in the applied SYSTEM hive, copies the host-built EFI tree and BCD (no
-`bcdboot` on the device), enables testsigning with `bcdedit /store`, and calls
+`bcdboot` on the device), enables testsigning with `bcdedit /store` for the
+test-signed drivers, and calls
 `a71lun0.exe --write-gpt` to put back the exact six pinned GPT blocks (the tool
 verifies the blocks and the read-back with `A71Lun0CheckTable`). Host evidence is
 H35 (6,282 CDB cases, 27 ABI scenarios, 14 selector cases against
-`GuardCore.c`), H36 (ARM64 PE, imports, INF and embedded constants of the
-shipped artifacts) and H26 (bundle scripts/registration). Running the guard under Windows remains NOT-EVIDENCED.
+`GuardCore.c`), H36 (ARM64 PE, imports, embedded test signature, INF and
+embedded constants of the shipped artifacts), H22 (the signed touch driver
+PE), H24 (WinPE media and signed guard) and H26 (bundle scripts, signed
+staged drivers and registration). Running the guard under Windows remains NOT-EVIDENCED.
 
 ## The exact table change, generated and checked
 
@@ -271,9 +293,11 @@ with `dism /Add-Driver /ForceUnsigned`, copies the `.sys` files to
 `System32\drivers`, registers `A71Guard` as the boot-start DiskDrive lower
 filter and `A71Lun0` as a LocalSystem auto-start service in the applied SYSTEM
 hive, copies the host-built EFI boot files and BCD, turns testsigning on in
-that BCD because the drivers are not signed, and restores the pinned GPT
-blocks. H26 pins the order (apply, drivers, guard registration, EFI/BCD,
-testsigning, GPT restore) and the exact registry values.
+that BCD because the drivers carry embedded test-only signatures, and
+restores the pinned GPT blocks. H26 pins the order (apply, drivers, guard
+registration, EFI/BCD, testsigning, GPT restore), the exact registry values
+and the embedded signatures on the staged drivers. H32 also checks that only
+the write firmware embeds the patched WinPE BCD and its write path.
 
 ## Built media (verified)
 
@@ -281,9 +305,22 @@ testsigning, GPT restore) and the exact registry values.
                   install.esd sha256 `93b4351128efcaf45816a240becb6597dbcf08b071d79c76cb9cd15f12e83fe7`
                   one image, Windows 11 Pro, ARM64, 16,019,017,042 bytes unpacked,
                   LZMS solid; `wimlib-imagex verify` passes
-    boot.wim        449,059,948 bytes
-                  boot.wim sha256 `e1bbf22e6ba790ba479db6e9014d09f8ea6d3681d8ab446f4acbbcd43cd71ac4`
+    boot.wim        451,993,998 bytes
+                  boot.wim sha256 `153fc476e48a48d254ef71d3b74c7f6796df393a5b696ac6f40bf808a4848b95`
                   one image, WinRE-based WinPE, LZX; verify passes
+
+Shipped host artifacts built for the media:
+
+    A71Guard.sys    12,744 bytes (test-signed)
+                    sha256 `f7fa4cd7b416e6a7dba672ec956ad19b69fe81da01f79c412bb81be739631a34`
+    A71Touch.sys    23,496 bytes (test-signed)
+                    sha256 `03780753380025acfbcc800859f7ce0429241a7c12155838a844c0141f80bf3e`
+    BCD-winpe-test.bin 16,384 bytes (old ESP BCD + testsigning in both loaders)
+                    sha256 `7c24b3b6eb261395412af61ae51c9d69a7ea7c4af19ba9a102656a5730d039fa`
+    SILICIUM_UEFI-write.fd
+                    sha256 `cf9167736a3fe91a0e5ebe9f98501bcbbab81dcc7f92d6432003a61052958e93`
+    SILICIUM_UEFI-read.fd
+                    sha256 `619752d5b6d6ae7efc9bd97499f169f99670fa6d7dd95e94ef317c91a1a5ac9e`
 
 Build them with `scripts/uup-to-media.sh`. The install.esd export needs about
 3 GiB of free space and roughly 25 minutes; it writes straight from the
