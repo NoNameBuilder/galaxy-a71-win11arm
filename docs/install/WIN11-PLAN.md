@@ -215,8 +215,11 @@ order/read-back/failure cleanup compiled against a mock Win32 layer: 112 host
 checks, 11 mutants), H40 (real `A71Touch.c` WDF/HID driver against a mock WDF
 layer: 94 host checks, 17 mutants), H44 (adversarial UFS guard/gate/transport
 safety audit with static and compiled mutants: 14 checks), H22 (the signed
-touch driver PE), H24 (WinPE media and signed guard) and H26 (bundle scripts,
-signed staged drivers and registration). Running the guard and tool under
+touch driver PE), H24 (WinPE media, signed guard, and the applied image's
+`Select\Current`/DiskDrive `LowerFilters`), H26 (bundle scripts, signed
+staged drivers, `Select\Current` fail-closed check and registration) and H45
+(compiled firmware `BootEnableTestSigning`/`BootHasTestSigning` against a mock
+EFI file system: 13 checks, 10 mutants). Running the guard and tool under
 Windows remains NOT-EVIDENCED.
 
 ## The exact table change, generated and checked
@@ -371,8 +374,8 @@ the write firmware embeds the patched WinPE BCD and its write path.
                   install.esd sha256 `93b4351128efcaf45816a240becb6597dbcf08b071d79c76cb9cd15f12e83fe7`
                   one image, Windows 11 Pro, ARM64, 16,019,017,042 bytes unpacked,
                   LZMS solid; `wimlib-imagex verify` passes
-    boot.wim        551,771,098 bytes
-                  boot.wim sha256 `721bc87616f65dd26d19d79506c2dc7f680eba40aff0fd314f3f22a3bff6d261`
+    boot.wim        554,741,526 bytes
+                  boot.wim sha256 `966ef92e5ebed16868b05f0d6594f333b869eb094cc7a6d2df82216c501b3b1c`
                   one image, WinRE-based WinPE, LZX; verify passes
 
 Shipped host artifacts built for the media:

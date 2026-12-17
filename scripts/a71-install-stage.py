@@ -89,6 +89,10 @@ copy /y X:\\a71\\a71lun0.exe W:\\Windows\\System32\\a71lun0.exe
 if errorlevel 1 goto fail
 reg load HKLM\\A71SYSTEM W:\\Windows\\System32\\config\\SYSTEM
 if errorlevel 1 goto fail
+rem fail closed unless the applied image's current control set is ControlSet001
+set A71CS=
+for /f "tokens=3" %%A in ('reg query HKLM\\A71SYSTEM\\Select /v Current 2^>nul ^| findstr /i /c:"Current"') do set A71CS=%%A
+if /i not "%A71CS%"=="0x1" goto fail
 rem the checked Win11 image has LowerFilters=EhStorClass; keep it before A71Guard
 reg add "HKLM\\A71SYSTEM\\ControlSet001\\Control\\Class\\{{4D36E967-E325-11CE-BFC1-08002BE10318}}" /v LowerFilters /t REG_MULTI_SZ /d "EhStorClass\\0A71Guard" /f
 if errorlevel 1 goto fail

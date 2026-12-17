@@ -74,6 +74,26 @@ def guard_order_ok(start):
         return False
 
 
+def select_current_failures(inst):
+    bad = []
+    load = "reg load HKLM\\A71SYSTEM W:\\Windows\\System32\\config\\SYSTEM"
+    reset = "set A71CS="
+    query = ("for /f \"tokens=3\" %%A in ('reg query HKLM\\A71SYSTEM\\Select /v Current "
+             "2^>nul ^| findstr /i /c:\"Current\"') do set A71CS=%%A")
+    checkline = "if /i not \"%A71CS%\"==\"0x1\" goto fail"
+    first_add = 'reg add "HKLM\\A71SYSTEM\\ControlSet001'
+    for needle, label in ((load, "load"), (reset, "reset"), (query, "query"),
+                          (checkline, "check"), (first_add, "first-add")):
+        if needle not in inst:
+            bad.append(label)
+    if bad:
+        return bad
+    if not (inst.index(load) < inst.index(reset) < inst.index(query) <
+            inst.index(checkline) < inst.index(first_add)):
+        bad.append("order")
+    return bad
+
+
 def diskpart_failures(dp):
     low = dp.lower()
     win_cmd = "create partition primary size=%d offset=%d align=4" % (
@@ -202,6 +222,9 @@ def main():
     check("reg load HKLM\\A71SYSTEM W:\\Windows\\System32\\config\\SYSTEM" in inst and
           "reg unload HKLM\\A71SYSTEM" in inst,
           "install.cmd loads and unloads the applied SYSTEM hive")
+    check(select_current_failures(inst) == [],
+          "install.cmd verifies Select\\Current is ControlSet001 before any guard registry add",
+          str(select_current_failures(inst)))
     check("Control\\Class\\{4D36E967-E325-11CE-BFC1-08002BE10318}" in inst and
           "/v LowerFilters /t REG_MULTI_SZ /d \"EhStorClass\\0A71Guard\"" in inst,
           "A71Guard is appended to the checked DiskDrive LowerFilters")
@@ -390,6 +413,18 @@ def main():
     check(not guard_order_ok(bad), "M9d reverting to hard-coded disk 0 template is caught")
     bad = inst.replace("/v LowerFilters /t REG_MULTI_SZ /d \"EhStorClass\\0A71Guard\"", "")
     check("EhStorClass\\0A71Guard" not in bad, "M10 missing class LowerFilters is caught")
+    bad = inst.replace("if /i not \"%A71CS%\"==\"0x1\" goto fail\n", "")
+    check(select_current_failures(bad) != [],
+          "M10a missing Select\\Current fail-closed check is caught")
+    bad = inst.replace("if /i not \"%A71CS%\"==\"0x1\" goto fail\n", "")
+    anchor = ("reg add \"HKLM\\A71SYSTEM\\ControlSet001\\Control\\Class\\"
+              "{4D36E967-E325-11CE-BFC1-08002BE10318}\" /v LowerFilters /t "
+              "REG_MULTI_SZ /d \"EhStorClass\\0A71Guard\" /f\n"
+              "if errorlevel 1 goto fail\n")
+    check(anchor in bad, "M10b Select\\Current mutant anchor exists", anchor)
+    bad = bad.replace(anchor, anchor + "if /i not \"%A71CS%\"==\"0x1\" goto fail\n", 1)
+    check("order" in select_current_failures(bad),
+          "M10b Select\\Current check after the first reg add is caught")
     bad = inst.replace("/v ImagePath /t REG_EXPAND_SZ /d \"%%SystemRoot%%\\System32\\a71lun0.exe\"", "")
     check("a71lun0.exe\" /f" not in bad, "M11 missing arming service ImagePath is caught")
     bad = inst.replace("copy /y X:\\a71\\a71lun0.exe W:\\Windows\\System32\\a71lun0.exe", "")

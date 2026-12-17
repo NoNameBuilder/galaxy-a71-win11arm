@@ -63,11 +63,16 @@ H2 asserts its absence.
 - **H20/H26**: the GPT split and the WinPE scripts agree on the same ranges,
   the generated startnet arms the guard and rewrites the diskpart template
   with the detected UFS disk index before running `diskpart`, and install.cmd
-  registers the applied-image guard service/filter. H24 checks that the WinPE
-  SYSTEM hive carries the boot-start `A71Guard` service and DiskDrive
-  `LowerFilters` (`EhStorClass` + `A71Guard`), that the driver shipped at
-  `Windows\System32\drivers\A71Guard.sys` is the built binary, and that each
-  staged driver package includes a catalog that validates its INF+SYS.
+  registers the applied-image guard service/filter. install.cmd first queries
+  the applied image's `Select\Current` and aborts unless it is `0x1`
+  (`ControlSet001`) before any guard registry add; H24 reads the applied
+  `install.esd` SYSTEM hive and confirms `Select\Current` is `0x1` and
+  DiskDrive `LowerFilters` is exactly `EhStorClass`, and also checks that the
+  WinPE SYSTEM hive carries `Select\Current` `0x1`, the boot-start `A71Guard`
+  service and DiskDrive `LowerFilters` (`EhStorClass` + `A71Guard`), that the
+  driver shipped at `Windows\System32\drivers\A71Guard.sys` is the built
+  binary, and that each staged driver package includes a catalog that
+  validates its INF+SYS.
 - **H35** (21 constant checks, 5 mutants): `windrv/A71Guard/GuardCore.c` matches
   the Python model over 6,282 CDB cases, 27 ABI/IOCTL scenarios and 14
   request/selector validation cases; block 0 and straddles are refused, only
@@ -119,6 +124,18 @@ H2 asserts its absence.
   and response/residual/status handling. Compiled mutants that restore old
   permissive behavior or drop the gate are rejected. This is host evidence;
   Windows storage-stack execution and phone hardware remain NOT-EVIDENCED.
+- **H45** (13 checks, 10 mutants): compiles the real
+  `BootHasTestSigning`/`BootEnableTestSigning` from `WinBoot.h` against a mock
+  EFI file system. The old 16 KiB ESP BCD is replaced, flushed and read back
+  byte-equal to the pinned fixture; an already-patched hive, a larger file
+  naming `16000049`, and the tag at the end of a 16 KiB hive are left
+  untouched; `16000048` is not accepted as testsigning; 8192/16383/16385-byte
+  files are refused; open/read/write/short-write/SetPosition/Flush/read-back
+  failures all return FALSE before boot. Static checks require `A71_BCD_WRITE`
+  to depend on `A71_UFS_WRITE_PATH`, absent from the read-only variant, and the
+  call to fail closed before `bootmgfw.efi`/`LoadImage`. This is host code
+  evidence; real ESP FAT write/flush and `bootmgfw.efi` acceptance remain
+  NOT-EVIDENCED.
 
 ## Windows-side guard
 
@@ -199,13 +216,24 @@ authorised. Open runtime risks that the host harnesses cannot settle:
 - The SRB denial path now fills standard CHECK CONDITION sense data (DATA
   PROTECT/ILLEGAL REQUEST) and sets `SRB_STATUS_ERROR | AUTOSENSE_VALID`; it
   has not been exercised by Windows classpnp/disk.sys.
+- `A71Guard` creates `\Device\A71Guard` and its symbolic link with the
+  default device security (no explicit SDDL/DACL), so the effective local-user
+  access rights for QUERY/CONFIGURE/WINDOW/DENY have not been independently
+  verified. CONFIGURE/WINDOW remain pinned to observed UFS geometry and the
+  exact LUN 0 window, but DENY is a bounded denial-of-writes action if an
+  untrusted local caller can open the control device.
+- `A71Guard` has no `IO_REMOVE_LOCK` synchronization between in-flight
+  dispatch/completion routines and `IRP_MN_REMOVE_DEVICE`; the soldered UFS
+  disk is not expected to be surprise-removed during install, but the remove
+  race is not hardened or host-tested.
 - `diskpart` offset/alignment handling, the runtime `--write-diskpart` index
   rewrite and `a71lun0.exe` re-querying LUN 1-3 after setting them offline are
   checked only as generated script bytes and model code, not on Windows.
 - The firmware's WinPE BCD replacement path runs through the real ESP file
-  system only on the phone. The host checks the embedded 16 KiB fixture and
-  the code bytes, not FAT write behavior or `bootmgfw.efi` accepting the
-  test-signed guard under testsigning. The test-only certificate is not
+  system only on the phone. H45 compiles the real patch functions against a
+  mock EFI file protocol and rejects static/compiled mutants, but real ESP FAT
+  write/flush behavior and `bootmgfw.efi` accepting the test-signed guard
+  under testsigning remain NOT-EVIDENCED. The test-only certificate is not
   installed into the Windows Root/TrustedPublisher stores, which is valid only
   while testsigning is on (Windows kernel test-signing policy accepts an
   embedded signature without trusting its root). If WinPE rejects the

@@ -69,6 +69,13 @@ def listdir(path, index):
     return r.stdout if r.returncode == 0 else ""
 
 
+def export_reg(hive, key, out):
+    r = subprocess.run(["reged", "-x", hive, "HKEY_LOCAL_MACHINE", key, out],
+                       capture_output=True, text=True)
+    text = open(out, encoding="utf-8", errors="replace").read() if os.path.exists(out) else ""
+    return r.returncode == 0, text
+
+
 def main():
     if not os.path.exists(ESD) or not os.path.exists(BOOT):
         print("SKIP: no install media yet (%s)" % WORK)
@@ -91,6 +98,35 @@ def main():
     size = field(out, "Total Bytes")
     check(size is not None and int(re.sub(r"[^0-9]", "", size) or 0) > (1 << 30),
           "the image is larger than 1 GiB", str(size))
+
+    # install.cmd writes the guard into ControlSet001 and overwrites LowerFilters
+    # with EhStorClass\0A71Guard; prove both assumptions against the applied image.
+    esdh = os.path.join(ROOT, "tmp", "h24-esd-hive")
+    shutil.rmtree(esdh, ignore_errors=True)
+    os.makedirs(esdh)
+    try:
+        r = subprocess.run(["wimlib-imagex", "extract", ESD, "1",
+                            "/Windows/System32/config/SYSTEM", "--dest-dir", esdh],
+                           capture_output=True, text=True)
+        ehive = os.path.join(esdh, "SYSTEM")
+        check(r.returncode == 0 and os.path.isfile(ehive),
+              "install.esd carries the applied SYSTEM hive", (r.stderr or "")[-200:])
+        if os.path.isfile(ehive):
+            oks, sel = export_reg(ehive, r"Select", os.path.join(esdh, "select.reg"))
+            check(oks and '"Current"=dword:00000001' in sel,
+                  "applied image Select\\Current is ControlSet001 (install.cmd hard-codes it)")
+            okc, cls = export_reg(
+                ehive,
+                r"ControlSet001\Control\Class\{4d36e967-e325-11ce-bfc1-08002be10318}",
+                os.path.join(esdh, "class.reg"))
+            joined = re.sub(r"\\\r?\n\s*", "", cls)
+            ehhex = ",".join("%02x" % b for b in
+                             ("EhStorClass\0".encode("utf-16-le") + b"\0\0"))
+            check(okc and '"LowerFilters"=hex(7):' in joined and ehhex in joined and
+                  joined.count('"LowerFilters"=') == 1,
+                  "applied DiskDrive LowerFilters is exactly EhStorClass (install.cmd adds A71Guard)")
+    finally:
+        shutil.rmtree(esdh, ignore_errors=True)
 
     ok, bout = wiminfo(BOOT)
     check(ok == 0, "wimlib reads boot.wim", bout[-200:])
@@ -155,6 +191,9 @@ def main():
         check(r.returncode == 0 and hive is not None,
               "WinPE SYSTEM hive extracts", r.stderr[-200:])
         if hive:
+            oksel, sel = export_reg(hive, r"Select", os.path.join(hdir, "select.reg"))
+            check(oksel and '"Current"=dword:00000001' in sel,
+                  "WinPE SYSTEM hive Select\\Current is ControlSet001")
             svc_reg = os.path.join(hdir, "svc.reg")
             cls_reg = os.path.join(hdir, "class.reg")
             r1 = subprocess.run(["reged", "-x", hive, "HKEY_LOCAL_MACHINE",

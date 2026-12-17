@@ -56,6 +56,7 @@ SUITE = [
     ("H42", "h42_wlan_driver_bundle.py", "WLAN/BT driver closure staged, test-signed and added by install.cmd"),
     ("H43", "h43_system_driver_bundle.py", "complete ACPI peripheral vendor packages staged, test-signed and added"),
     ("H44", "h44_ufs_safety.py", "adversarial UFS write safety audit: guard, gate, transport"),
+    ("H45", "h45_bcd_patch.py", "firmware WinPE BCD testsigning patch: compiled real code + mutants"),
 ]
 
 
